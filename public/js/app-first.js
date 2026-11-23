@@ -1,4 +1,4 @@
-const APP_BUILD='fc08bdb61a';
+const APP_BUILD='8d2496f931';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -336,10 +336,20 @@ const lessonParts=m=>(m&&m.tabs&&m.tabs.length)||3;   // a lesson with fewer tab
 function curLessonOf(list){ const L=list.filter(l=>l.file); if(!L.length) return null; const lt=LAST[subjKey()], lm=lt&&L.find(l=>l.id===lt.id); if(lm) return lm; let f=-1; L.forEach((l,i)=>{ if(lessonTouched(l)) f=i; });
   if(f<0) return L[0]; return lessonStars(L[f].id)>=lessonParts(L[f])&&L[f+1]?L[f+1]:L[f]; }
 function paintHud(){ $$('[data-hud]').forEach(h=>h.innerHTML=`<span class="ic">${STAR(true)}</span><span>${total()}</span>`); if(typeof coinPaint==='function') coinPaint(); }
-const PARTS=[['read','Lesson'],['words','Vocabulary'],['quiz','Questions'],['booklet','Booklet'],['workbook','PTS'],['grammar','Grammar']];   // names go through tr() when shown
+// THE tab names (inventory 2026-11-21): ONE table. bar = English tab-bar name, part = name in PARTS/TABNAME when it differs, ar = Arabic tab-bar name, rpAr/rpEn = names in the problem-report form, icon = tab icon.
+const TABDEF={read:{bar:'Lesson',ar:'الدرس',icon:'book',rpAr:'الدرس',rpEn:'Lesson'},words:{bar:'Vocabulary',ar:'كلمات',icon:'abc',rpAr:'الكلمات',rpEn:'Vocabulary'},quiz:{bar:'Questions',ar:'أسئلة',icon:'quiz',rpAr:'أسئلة الكتاب',rpEn:'Book questions'},workbook:{bar:'Assignments',part:'PTS',ar:'كتاب التقييمات',icon:'quiz',rpAr:'كتاب التقييمات',rpEn:'Assessments'},booklet:{bar:'Booklet',ar:'كُتيب',icon:'quiz',rpAr:'الكُتيب',rpEn:'Booklet'},grammar:{bar:'Grammar',ar:'القواعد',icon:'hint',rpAr:'القواعد',rpEn:'Grammar'}};
+// THE tab names per subject family (Ahmed 2026-11-21), order = tab order. Map key and slots use the same names.
+const TABNAMES={ar:{read:'الدرس',words:'الكلمات',quiz:'أسئلة الكتاب',workbook:'كتاب التقييمات',booklet:'الكتيب',grammar:'القواعد'},
+  mar:{read:'الدرس',words:'الكلمات',quiz:'هيا نتدرب',workbook:'كتاب التقييمات',booklet:'الكتيب',grammar:'القواعد'},
+  en:{read:'Lesson',words:'Vocabulary',quiz:"Book's Questions",workbook:"Assessments' Book",booklet:'Booklet',grammar:'Grammar'},
+  math:{read:'Lesson',words:'Vocabulary',quiz:'Exercise',workbook:"Assessments' Book",booklet:'Booklet',grammar:'Grammar'}};
+const tabName=k=>{ const id=(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id)||''; const f=id==='math-ar'?'mar':/^math/.test(id)?'math':(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.rtl)?'ar':'en'; return TABNAMES[f][k]; };
+const PARTS=Object.entries(TABDEF).map(([k,d])=>[k,d.part||d.bar]);   // names go through tr() when shown
 
 // the star waits until the last sound of the lesson / question has finished (no overlap), at most 6 s
-function award(id,part){ const t0=Date.now(), busyNow=()=>{ try{ return !!(vs.src||(player&&player.run)||speechSynthesis.speaking); }catch(e){ return false; } };
+const _awP={};
+function award(id,part){ if(part==='read'&&typeof SUBJECT!=='undefined'&&SUBJECT&&/^math/.test(SUBJECT.id)){ if((STARS[id]&&STARS[id][part])||_awP[id]) return; _awP[id]=1; setTimeout(()=>{ delete _awP[id]; },20000); }   // Math listening lesson: ONE star, once; replaying the audio never gives it again
+  const t0=Date.now(), busyNow=()=>{ try{ return !!(vs.src||(player&&player.run)||speechSynthesis.speaking); }catch(e){ return false; } };
   const wait=()=>{ if(busyNow()&&Date.now()-t0<6000) return setTimeout(wait,150); setTimeout(()=>awardNow(id,part),Date.now()-t0>400?250:0); }; setTimeout(wait,250); }   // short first pause: a sound that was only just started is not playing yet
 function awardNow(id,part){
   const isNew=!(STARS[id]&&STARS[id][part]);
@@ -361,7 +371,7 @@ function awardNow(id,part){
 }
 function levelUp(id,isNew){
   const o=$('#levelUp'), t=$('#lvlTitle'); const word=tr(isNew?'Great!':'Super!'); t.textContent=word; t.dataset.t=word; $('#lvlAgain').textContent=tr('Again'); $('#lvlMap').textContent=tr('Map');
-  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
+  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
   { const sl=$('#slots'), n=sl.children.length; sl.style.setProperty('--n',n); sl.classList.toggle('n3',n<=3); sl.classList.toggle('many',n>3); }
   putCar($('#lvlCar'),'wow'); o.hidden=false; spinRays(o);
   if(!anim) return;
@@ -386,7 +396,7 @@ const AR_UI={'Models':'تقييمات','Tests':'اختبارات','Test':'اخت
   'Great!':'ممتاز!','Super!':'رائع!','Again':'تاني','Map':'الخريطة','Nice!':'تمام!','Unit':'الوحدة','Soon':'قريبًا','Book':'الكتاب','Loading...':'لحظة...','Coming soon!':'قريبًا!','Soon!':'قريبًا!','Oops!':'أوبس!','Primary 1':'الصف الأول','Term 1':'الترم الأول'};
 const isAr=()=>!!(SUBJECT&&SUBJECT.rtl);
 const ptsName=()=>isAr()?'كتاب التقييمات':(SUBJECT&&/^math/.test(SUBJECT.id)?'PTS':'Assessments');   // the Workbook: languages call it Assessments
-const tr=s=>(SUBJECT&&SUBJECT.labels&&SUBJECT.labels[s])||(s==='PTS'?ptsName():isAr()&&AR_UI[s]||s);   // a subject can rename tabs / signs with "labels" in its subject.json (English OL: Book's questions, Performance book)
+const tr=s=>(s==='PTS'?tabName('workbook'):s==='Booklet'?tabName('booklet'):null)||(SUBJECT&&SUBJECT.labels&&SUBJECT.labels[s])||(s==='PTS'?ptsName():isAr()&&AR_UI[s]||s);   // a subject can rename tabs / signs with "labels" in its subject.json (English OL: Book's questions, Performance book)
 // Arabic letters come with their marks (a letter + fatha/damma/kasra/sukun/shadda = one glyph); other text is split per character
 const AR_MARKS='\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED';
 function glyphs(s){ if(!/[\u0600-\u06FF]/.test(s)) return [...s]; const out=[]; for(const ch of s){ if(new RegExp('['+AR_MARKS+']').test(ch)&&out.length) out[out.length-1]+=ch; else out.push(ch); } return out; }
@@ -675,6 +685,9 @@ let ESET={coins:{enabled:false,shares:[]},items:{},access:{}};
 const coinParent=()=>(window.ACCOUNT&&ACCOUNT.id)||'local';
 const coinChild=()=>(window.CHILD&&CHILD.id)||'';
 const CS=()=>ESET.coins||{};
+// the ONE place of fallback values for the dashboard settings (settings.json / admin dashboard always win, even 0): used only when a setting was never saved. Defaults = data/settings.json (Ahmed 2026-11-21 inventory).
+const CDEF={lessonCost:3,dailyCap:20,shareCoins:1,shareMinSec:8,freeCount:1};
+const CV=k=>CS()[k]!=null?+CS()[k]:CDEF[k];
 const coinsOn=()=>!!CS().enabled;
 const cGet=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } };
 const cSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
@@ -723,7 +736,7 @@ const unitIdOf=(s,l)=>'u:'+s.id+':'+l.unit;
    4. coins on: the free policy (ESET.access.free) decides; everything else is locked and costs coins (lesson or whole unit) */
 function coinAccess(o,hasContent,id,idx,kind){
   const it=(id&&ESET.items[id])||{}, C=CS(), A=COURSE.access||{}, un=new Set(cGet(unlockKey(),[]));
-  const cost=it.coins!=null?it.coins:o.coins!=null?o.coins:id&&id[0]==='l'?(+C.lessonCost||0):(A.coins||0);
+  const cost=it.coins!=null?it.coins:o.coins!=null?o.coins:id&&id[0]==='l'?CV('lessonCost'):(A.coins||0);
   const out=st=>({st,coins:cost,kind:kind||(id&&id[0]==='l'?'lesson':'subject')});
   if(it.st==='soon') return out('soon');
   if(!hasContent) return out('soon');
@@ -748,7 +761,7 @@ const coinUnlocked=id=>promoOpen(new Set(cGet(unlockKey(),[])),id);
 //  pickUnit   = the child picks <count> whole units anywhere
 //  list       = only the lessons / units the admin listed (ids like l:arabic-u1l1, u:math:1)
 function isFree(id,kind,idx){
-  const F=(ESET.access&&ESET.access.free)||{mode:'first',count:3}, s=subjOf(id); if(!s) return true;
+  const F=(ESET.access&&ESET.access.free)||{mode:'first',count:CDEF.freeCount}, s=subjOf(id); if(!s) return true;
   const n=(F.per&&F.per[s.id]!=null&&F.per[s.id]!==''&&+F.per[s.id]>=0)?+F.per[s.id]:(+F.count||0);   // per-subject free count (dashboard) or the default
   if(kind==='unit'){ const ui=(s.units||[]).findIndex(u=>'u:'+s.id+':'+u.unit===id);
     if(F.mode==='firstUnit') return ui<n;
@@ -856,7 +869,7 @@ function sharePick(onGo,after,noPay){ const w=wallet(), p=noPay?0:sharePays(w);
     $$('[data-sh]',pp).forEach(b=>b.addEventListener('click',()=>{ if(onGo) onGo(b.dataset.sh); shareGo(b.dataset.sh); }));
     if(after) $('.popx',pp).addEventListener('click',after); }); }
 // how many credits one share pays now (0 = today's cap of shares is reached)
-function sharePays(w){ const C=CS(), per=C.shareCoins!=null?+C.shareCoins:1, cap=C.dailyCap!=null?+C.dailyCap:20, day=new Date().toDateString(),
+function sharePays(w){ const C=CS(), per=CV('shareCoins'), cap=CV('dailyCap'), day=new Date().toDateString(),
     n=w.hist.filter(h=>h.k==='share'&&new Date(h.at).toDateString()===day).length;
   return n<cap?per:0; }
 /* SHARE CHECK (Marwa 2026-11-05: "do the most we can to make sure the share happened"). A web page can never see inside WhatsApp / Facebook,
@@ -865,7 +878,7 @@ function sharePays(w){ const C=CS(), per=C.shareCoins!=null?+C.shareCoins:1, cap
    and come BACK. A tap with no leaving, or a quick bounce back, pays nothing. On top: one pay per type per cooldownH, the day cap, and on the
    server the per-account / device / IP limits plus the referral bonus (the only share that is fully proven: a new parent registers). */
 let SHR=null;
-const shareMin=()=>(CS().shareMinSec!=null?+CS().shareMinSec:8)*1000;
+const shareMin=()=>CV('shareMinSec')*1000;
 function shareArm(k,p,after){ const me=SHR={p,at:Date.now(),left:0,after}, copy=k==='ms'&&!shareMobile(), leaveIn=copy?60000:6000;
   setTimeout(()=>{ if(SHR===me&&!SHR.left){ SHR=null; shareNote(copy?'copied':'no',after); } },leaveIn); }
 function shareStart(after){ const w=wallet(), p=sharePays(w);
@@ -917,7 +930,7 @@ function invitePage(tried,after){
   const A=window.ACCOUNT||{}, ok=!!(A.ref&&A.token), url=ok?shareLink():'', R=CS().referral||{}, n=Math.max(0,+R.subCoins||0), n0=R.on===false?0:Math.max(0,+R.coins||0),
     HH=((wallet().hist)||[]), sg=HH.filter(h=>h.k==='ref'||h.k==='referral'), sb=HH.filter(h=>h.k==='refsub'), tot=a=>a.reduce((x,h)=>x+(+h.n||0),0);
   const wait=!ok&&tried!=='done';
-  const C=CS(), per=C.shareCoins!=null?+C.shareCoins:1, cap=C.dailyCap!=null?+C.dailyCap:20, pay=sharePays(wallet()), CI=x=>`<bdi class="cre cinl" dir="ltr"><span class="cico">${COIN}</span>${EN(x)}</bdi>`;
+  const C=CS(), per=CV('shareCoins'), cap=CV('dailyCap'), pay=sharePays(wallet()), CI=x=>`<bdi class="cre cinl" dir="ltr"><span class="cico">${COIN}</span>${EN(x)}</bdi>`;
   const steps=[['ابعت لينكك لأصحابك',''],...(n0?[[`لما صديقك يسجّل حساب جديد من لينكك هتاخد ${CI(n0)} كريدت`,'']]:[]),...(n?[[`ولما صديقك يشترك اشتراك مدفوع هتاخد ${CI(n)} كريدت`,'']]:[]),...(per?[[`كل مرة تشارك التطبيق هتاخد ${CI(per)} كريدت${cap?` (لحد ${num(cap)} مشاركة في اليوم)`:''}`,'']]:[])];
   o.innerHTML=`<div class="ac-top"><button class="rb ac-back inv-back" aria-label="Back">${ICON.back}</button><h2>دعوة صديق</h2></div>
     <div class="ac-in inv-card"><section class="ac-card inv-hero"><i class="inv-ic">${ACH.inv}</i><h3>شارك لينكك واكسب كريدتس</h3><p>كل ما صاحب ليك يستخدم التطبيق من لينكك، رصيدك بيزيد.</p></section>
@@ -968,7 +981,7 @@ function lockTap(kind,item,cost,art,onOpen){
   const C=CS(), title=CT('مقفول','Locked');
   const kid=typeof kidNow==='function'?kidNow():null, subOk=kind==='lesson'&&!!kid&&typeof subIsOn==='function'&&subIsOn()&&typeof subTermsFor==='function'&&subTermsFor(kid).some(x=>x[0]===subTermNow());
   if(kind!=='lesson'||(!coinsOn()&&!subOk)){ message(title,kind==='lesson'&&cost?CT(`تفتحه بـ ${COINTXT(cost)}`,`Open it with ${COINTXT(cost)}!`):CT('ده هيتفتح قريبًا','This opens later!'),art); return; }
-  const lid='l:'+item.id, lc=cost||(+C.lessonCost||3);   // credits open LESSONS only (Ahmed 2026-11-11): no whole-unit buy, no sign-up gift
+  const lid='l:'+item.id, lc=cost||CV('lessonCost');   // credits open LESSONS only (Ahmed 2026-11-11): no whole-unit buy, no sign-up gift
   const done=()=>{ coinClose(); paintHud(); if(typeof chime==='function') chime(3); onOpen&&onOpen(); };
   const again=()=>lockTap(kind,item,cost,art,onOpen);
   parentGate(()=>{ const bal=coinBal(), ok=bal>=lc, on=coinsOn(), t=subTermNow(), pr=subOk?subPrice(kid.grade||'p1',t):null;
@@ -1736,7 +1749,7 @@ function notifsOpen(){ const on=subIsOn();
         rejected:`مقدرناش نتأكد من الدفع لاشتراك <b>${wlEsc(n.k.name)}</b> في ${tn}، فالدروس اتقفلت.`,
         closed:`اشتراك <b>${wlEsc(n.k.name)}</b> في ${tn} اتقفل.`,
         pending:`إيصال اشتراك <b>${wlEsc(n.k.name)}</b> في ${tn} وصلنا وبنراجعه.`}[kind]||'';
-      return `<article class="ac-card sp-n ${kind}${notifUnread(n)?' unread':''}" data-nk="${n.k.id}|${n.key}"><div class="sp-nh"><b>${ttl}</b><small>${n.t?subDate(n.t):''}</small></div><p>${txt}</p>${kind==='rejected'?`<p class="sp-why"><span>السبب</span>${wlEsc(n.r.note||'مقدرناش نتأكد من الدفع').replace(/\n/g,'<br>')}</p>`:''}${kind==='rejected'&&on?`<button class="pill green sp-buy" data-k="${n.k.id}" data-t="${t}">ابعت الإيصال تاني</button>`:''}</article>`; }).join('')}</div>`
+      return `<article class="ac-card sp-n ${kind}${notifUnread(n)?' unread':''}" data-nk="${n.k.id}|${n.key}"><div class="sp-nh"><b>${ttl}</b><small>${n.t?subDate(n.t):''}</small></div><p>${txt}</p>${kind==='rejected'?(n.r.note?`<p class="sp-why"><span>تم رفض الإيصال لعدم صلاحيته</span>${wlEsc(n.r.note).replace(/\n/g,'<br>')}</p>`:`<p class="sp-why"><span>تم رفض الإيصال لعدم صلاحيته</span></p>`):''}${kind==='pending'&&Date.now()-(n.r.at||0)>=864e5?`<p class="sp-why"><span>لم يتم التأكد من الإيصال</span></p>`:''}${kind==='rejected'&&on?`<button class="pill green sp-buy" data-k="${n.k.id}" data-t="${t}">ابعت الإيصال تاني</button>`:''}</article>`; }).join('')}</div>`
     :`<section class="ac-card"><p class="sp-empty">${NF.f==='unread'?'مفيش إشعارات غير مقروءة.':'مفيش إشعارات لسه.'}</p></section>`;
   o.innerHTML=`<div class="ac-top"><button class="rb ac-back nf-back" aria-label="Back">${ICON.back}</button><h2>الإشعارات</h2></div><div class="ac-in"><section class="ac-card nf-push" hidden></section>${tabs}${nu?'<button class="pill yellow nf-all" type="button">تعليم الكل كمقروء</button>':''}${list}</div>`;
   $('.nf-back',o).addEventListener('click',()=>{ o.hidden=true; notifRefresh(); });

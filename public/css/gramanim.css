@@ -1,27 +1,27 @@
 /* GRAMMAR ANIMATION template (js/gramanim.js): one animated page per grammar card. Relative units only; white text on colour. */
 .gan{display:grid;grid-template-areas:none;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:.5rem 1rem 4.2rem;gap:.4rem;container-type:size;overflow:hidden}
 .gan-title{margin:0;text-align:center;font:400 clamp(1.1rem,4cqw,1.8rem)/1.2 var(--f-title);color:var(--c-hint)}
-.gan-box{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;container-type:size;background:rgba(255,255,255,.18);border:.15rem solid rgba(255,255,255,.35);border-radius:1.2rem;box-shadow:0 .25rem 0 rgba(90,52,24,.3);padding:.6rem;color:var(--c-white);overflow:hidden}
+.gan-box{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;container-type:size;background:var(--gramanim-gan-box-bg);border:.15rem solid var(--gramanim-gan-box-line);border-radius:var(--r-1p2rem);box-shadow:0 .25rem 0 var(--gramanim-gan-box-shadow);padding:.6rem;color:var(--c-white);overflow:hidden}
 .gan-dots{display:flex;justify-content:center;gap:.7rem}
-.gan-dot{width:.9rem;height:.9rem;border-radius:50%;border:.14rem solid #fff;background:transparent;padding:0}
-.gan-dot.ok{background:rgba(255,255,255,.55)}.gan-dot.on{background:var(--c-hint);border-color:var(--c-hint);transform:scale(1.3)}
+.gan-dot{width:.9rem;height:.9rem;border-radius:var(--r-50pc);border:.14rem solid var(--gramanim-gan-dot-line);background:transparent;padding:0}
+.gan-dot.ok{background:var(--gramanim-ok-bg)}.gan-dot.on{background:var(--c-hint);border-color:var(--c-hint);transform:scale(1.3)}
 /* sort: words fly into the bucket of their verb */
 .gs-tray{min-height:14cqh;display:flex;align-items:center;justify-content:center}
 .gs-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;width:100%;align-items:start}
-.gs-bin{min-height:48cqh;border-radius:1rem;display:flex;flex-direction:column;align-items:center;padding:.4rem;gap:.4rem;min-height:0;background:var(--bc)}
-.gs-h{font:400 min(11cqh,10cqw)/1 var(--f-title);color:#fff;text-shadow:0 .15rem 0 rgba(0,0,0,.25)}
+.gs-bin{min-height:48cqh;border-radius:var(--r-1rem);display:flex;flex-direction:column;align-items:center;padding:.4rem;gap:.4rem;min-height:0;background:var(--bc)}
+.gs-h{font:400 min(11cqh,10cqw)/1 var(--f-title);color:var(--gramanim-gs-h-text);text-shadow:0 .15rem 0 var(--gramanim-gs-h-shadow)}
 .gs-stack{display:flex;flex-direction:column;gap:.35rem;align-items:center;width:100%}
-.gs-chip{font:700 min(8cqh,8.2cqw)/1.1 var(--f-read);background:rgba(255,255,255,.22);border:.14rem solid #fff;color:#fff;border-radius:.8rem;padding:.3rem .7rem;white-space:nowrap}
-.gs-tray .gs-chip{background:var(--bc);font-size:min(11cqh,10cqw)}
+.gs-chip{font:700 min(8cqh,8.2cqw)/1.1 var(--f-read);background:var(--gramanim-gs-chip-bg);border:.14rem solid var(--gramanim-gs-chip-line);color:var(--gramanim-gs-chip-text);border-radius:var(--r-p8rem);padding:.3rem .7rem;white-space:nowrap}
+.gs-tray .gs-chip{background:var(--bc);font-size:var(--fs-gramanim-gs-chip)}
 .gs-v{color:var(--c-hint)}
-.c0{--bc:#E8782A}.c1{--bc:#2E8FEA}.c2{--bc:#3A9A2C}
+.c0{--bc:var(--gramanim-bc-val)}.c1{--bc:var(--gramanim-bc-val-2)}.c2{--bc:var(--gramanim-bc-val-3)}
 /* morph: the long sentence turns into the short one / the question */
 .gm-stack{display:grid;width:100%;place-items:center}
 .gm-line{grid-area:1/1;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .6em;font:700 min(14cqh,11.5cqw)/1.35 var(--f-read);text-align:center}
-.gm-w{display:inline-block;color:#fff}
+.gm-w{display:inline-block;color:var(--gramanim-gm-w-text)}
 .gm-t.chg{color:var(--c-hint)}
-.gm-ap{font-style:normal;color:#FF6A5C;display:inline-block;transform:scale(1.3)}
-.gm-ans{font:700 min(9cqh,8cqw)/1.3 var(--f-read);color:#E8F4EA}
+.gm-ap{font-style:normal;color:var(--gramanim-gm-ap-text);display:inline-block;transform:scale(1.3)}
+.gm-ans{font:700 min(9cqh,8cqw)/1.3 var(--f-read);color:var(--gramanim-gm-ans-text)}
 /* reveal: a picture and its sentence */
 .gr-list{display:flex;flex-direction:column;gap:.5rem;align-items:center;width:100%}
 .gr-list.one{height:100%;justify-content:center}
@@ -29,22 +29,22 @@
 .gr-list:not(.one) .gr-row{flex-direction:row;gap:1rem}
 .gr-fig{width:min(85cqw,52cqh)}
 .gr-svg{width:100%;height:auto;display:block;overflow:visible}
-.gr-t{font:700 min(11cqh,9cqw)/1.3 var(--f-read);text-align:center;color:#fff}
-.gr-list:not(.one) .gr-t{font-size:min(8cqh,5.6cqw)}
+.gr-t{font:700 min(11cqh,9cqw)/1.3 var(--f-read);text-align:center;color:var(--gramanim-gr-t-text)}
+.gr-list:not(.one) .gr-t{font-size:var(--fs-gramanim-gr-t)}
 .gr-hl{color:var(--c-hint)}
 /* pair: opposites */
 .gp-list{width:100%}
 .gp-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2cqw}
-.gp-w{font:400 min(14cqh,9cqw)/1.1 var(--f-title);text-align:center;color:#fff;background:var(--bc);border-radius:1rem;padding:.8rem .4rem}
+.gp-w{font:400 min(14cqh,9cqw)/1.1 var(--f-title);text-align:center;color:var(--gramanim-gp-w-text);background:var(--bc);border-radius:var(--r-1rem);padding:.8rem .4rem}
 .gp-m{width:min(14cqw,16cqh)}.gp-m svg{width:100%}
 
 /* kind "text": the book's example lines on the app background (Ahmed 2026-11-15: never the book's green box) */
 .gan .gt-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;width:100%;padding:.5rem 1rem}
-.gan .gt-pic{width:auto;max-width:92%;max-height:30vh;object-fit:contain;border-radius:.8rem;flex:none}
-.gan .gt-list{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start;background:rgba(255,255,255,.9);border-radius:1rem;padding:.8rem 1.2rem;color:#3a2410;font:700 min(1.5rem,4.6vw)/1.4 var(--f-read);max-width:94%}
-.gan .gt-line{padding:.1rem .3rem;border-radius:.5rem;transition:background .2s}
-.gan .gt-line.on{background:#FFE08A}
-.gan .gr-hl{color:#E5352B}
+.gan .gt-pic{width:auto;max-width:92%;max-height:30vh;object-fit:contain;border-radius:var(--r-p8rem);flex:none}
+.gan .gt-list{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start;background:var(--gramanim-gt-list-bg);border-radius:var(--r-1rem);padding:.8rem 1.2rem;color:var(--gramanim-gt-list-text);font:700 min(1.5rem,4.6vw)/1.4 var(--f-read);max-width:94%}
+.gan .gt-line{padding:.1rem .3rem;border-radius:var(--r-p5rem);transition:background .2s}
+.gan .gt-line.on{background:var(--gramanim-on-bg)}
+.gan .gr-hl{color:var(--gramanim-gr-hl-text)}
 .gan-box.gt{background:none;box-shadow:none}
 .gan .gt-wrap{overflow:auto;justify-content:safe center}
 @media (min-aspect-ratio:1/1){.gan .gt-wrap{flex-direction:row;height:100%;gap:1.2rem}.gan .gt-pic{max-width:50%;max-height:100%}.gan .gt-list{max-width:48%}}

@@ -6,7 +6,7 @@
   .scene::before{content:"";display:block;flex:0 1 auto;height:min(30vh,60vw);min-height:5.625rem;background:var(--scene) center 20%/cover;border-bottom:3px solid var(--ol)}
   .note{width:auto;flex:1 1 0;min-height:0;max-height:none;margin:-0.75rem 0.625rem 0.75rem;transform:none}
   .scene.book{background:var(--cream);padding:0.5rem}.scene.book::before,.scene.pics::before{display:none}.scene.book .note{margin:0.375rem 0.125rem 0.125rem}
-  .tabs{gap:0.4rem}.tab{font-size:1rem;padding:.3em .8em .4em;gap:0.25rem}.tab svg{width:1.1rem;height:1.1rem}.tab .st{width:1.15rem;height:1.15rem}
-  .line{grid-template-columns:1fr;gap:0}.who{font-size:1rem;line-height:1.2;margin-top:0.25rem}
+  .tabs{gap:0.4rem}.tab{font-size:var(--fs-1rem);padding:.3em .8em .4em;gap:0.25rem}.tab svg{width:1.1rem;height:1.1rem}.tab .st{width:1.15rem;height:1.15rem}
+  .line{grid-template-columns:1fr;gap:0}.who{font-size:var(--fs-1rem);line-height:1.2;margin-top:0.25rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

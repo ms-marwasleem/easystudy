@@ -333,10 +333,20 @@ const lessonParts=m=>(m&&m.tabs&&m.tabs.length)||3;   // a lesson with fewer tab
 function curLessonOf(list){ const L=list.filter(l=>l.file); if(!L.length) return null; const lt=LAST[subjKey()], lm=lt&&L.find(l=>l.id===lt.id); if(lm) return lm; let f=-1; L.forEach((l,i)=>{ if(lessonTouched(l)) f=i; });
   if(f<0) return L[0]; return lessonStars(L[f].id)>=lessonParts(L[f])&&L[f+1]?L[f+1]:L[f]; }
 function paintHud(){ $$('[data-hud]').forEach(h=>h.innerHTML=`<span class="ic">${STAR(true)}</span><span>${total()}</span>`); if(typeof coinPaint==='function') coinPaint(); }
-const PARTS=[['read','Lesson'],['words','Vocabulary'],['quiz','Questions'],['booklet','Booklet'],['workbook','PTS'],['grammar','Grammar']];   // names go through tr() when shown
+// THE tab names (inventory 2026-11-21): ONE table. bar = English tab-bar name, part = name in PARTS/TABNAME when it differs, ar = Arabic tab-bar name, rpAr/rpEn = names in the problem-report form, icon = tab icon.
+const TABDEF={read:{bar:'Lesson',ar:'الدرس',icon:'book',rpAr:'الدرس',rpEn:'Lesson'},words:{bar:'Vocabulary',ar:'كلمات',icon:'abc',rpAr:'الكلمات',rpEn:'Vocabulary'},quiz:{bar:'Questions',ar:'أسئلة',icon:'quiz',rpAr:'أسئلة الكتاب',rpEn:'Book questions'},workbook:{bar:'Assignments',part:'PTS',ar:'كتاب التقييمات',icon:'quiz',rpAr:'كتاب التقييمات',rpEn:'Assessments'},booklet:{bar:'Booklet',ar:'كُتيب',icon:'quiz',rpAr:'الكُتيب',rpEn:'Booklet'},grammar:{bar:'Grammar',ar:'القواعد',icon:'hint',rpAr:'القواعد',rpEn:'Grammar'}};
+// THE tab names per subject family (Ahmed 2026-11-21), order = tab order. Map key and slots use the same names.
+const TABNAMES={ar:{read:'الدرس',words:'الكلمات',quiz:'أسئلة الكتاب',workbook:'كتاب التقييمات',booklet:'الكتيب',grammar:'القواعد'},
+  mar:{read:'الدرس',words:'الكلمات',quiz:'هيا نتدرب',workbook:'كتاب التقييمات',booklet:'الكتيب',grammar:'القواعد'},
+  en:{read:'Lesson',words:'Vocabulary',quiz:"Book's Questions",workbook:"Assessments' Book",booklet:'Booklet',grammar:'Grammar'},
+  math:{read:'Lesson',words:'Vocabulary',quiz:'Exercise',workbook:"Assessments' Book",booklet:'Booklet',grammar:'Grammar'}};
+const tabName=k=>{ const id=(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id)||''; const f=id==='math-ar'?'mar':/^math/.test(id)?'math':(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.rtl)?'ar':'en'; return TABNAMES[f][k]; };
+const PARTS=Object.entries(TABDEF).map(([k,d])=>[k,d.part||d.bar]);   // names go through tr() when shown
 
 // the star waits until the last sound of the lesson / question has finished (no overlap), at most 6 s
-function award(id,part){ const t0=Date.now(), busyNow=()=>{ try{ return !!(vs.src||(player&&player.run)||speechSynthesis.speaking); }catch(e){ return false; } };
+const _awP={};
+function award(id,part){ if(part==='read'&&typeof SUBJECT!=='undefined'&&SUBJECT&&/^math/.test(SUBJECT.id)){ if((STARS[id]&&STARS[id][part])||_awP[id]) return; _awP[id]=1; setTimeout(()=>{ delete _awP[id]; },20000); }   // Math listening lesson: ONE star, once; replaying the audio never gives it again
+  const t0=Date.now(), busyNow=()=>{ try{ return !!(vs.src||(player&&player.run)||speechSynthesis.speaking); }catch(e){ return false; } };
   const wait=()=>{ if(busyNow()&&Date.now()-t0<6000) return setTimeout(wait,150); setTimeout(()=>awardNow(id,part),Date.now()-t0>400?250:0); }; setTimeout(wait,250); }   // short first pause: a sound that was only just started is not playing yet
 function awardNow(id,part){
   const isNew=!(STARS[id]&&STARS[id][part]);
@@ -358,7 +368,7 @@ function awardNow(id,part){
 }
 function levelUp(id,isNew){
   const o=$('#levelUp'), t=$('#lvlTitle'); const word=tr(isNew?'Great!':'Super!'); t.textContent=word; t.dataset.t=word; $('#lvlAgain').textContent=tr('Again'); $('#lvlMap').textContent=tr('Map');
-  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
+  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
   { const sl=$('#slots'), n=sl.children.length; sl.style.setProperty('--n',n); sl.classList.toggle('n3',n<=3); sl.classList.toggle('many',n>3); }
   putCar($('#lvlCar'),'wow'); o.hidden=false; spinRays(o);
   if(!anim) return;
@@ -383,7 +393,7 @@ const AR_UI={'Models':'تقييمات','Tests':'اختبارات','Test':'اخت
   'Great!':'ممتاز!','Super!':'رائع!','Again':'تاني','Map':'الخريطة','Nice!':'تمام!','Unit':'الوحدة','Soon':'قريبًا','Book':'الكتاب','Loading...':'لحظة...','Coming soon!':'قريبًا!','Soon!':'قريبًا!','Oops!':'أوبس!','Primary 1':'الصف الأول','Term 1':'الترم الأول'};
 const isAr=()=>!!(SUBJECT&&SUBJECT.rtl);
 const ptsName=()=>isAr()?'كتاب التقييمات':(SUBJECT&&/^math/.test(SUBJECT.id)?'PTS':'Assessments');   // the Workbook: languages call it Assessments
-const tr=s=>(SUBJECT&&SUBJECT.labels&&SUBJECT.labels[s])||(s==='PTS'?ptsName():isAr()&&AR_UI[s]||s);   // a subject can rename tabs / signs with "labels" in its subject.json (English OL: Book's questions, Performance book)
+const tr=s=>(s==='PTS'?tabName('workbook'):s==='Booklet'?tabName('booklet'):null)||(SUBJECT&&SUBJECT.labels&&SUBJECT.labels[s])||(s==='PTS'?ptsName():isAr()&&AR_UI[s]||s);   // a subject can rename tabs / signs with "labels" in its subject.json (English OL: Book's questions, Performance book)
 // Arabic letters come with their marks (a letter + fatha/damma/kasra/sukun/shadda = one glyph); other text is split per character
 const AR_MARKS='\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED';
 function glyphs(s){ if(!/[\u0600-\u06FF]/.test(s)) return [...s]; const out=[]; for(const ch of s){ if(new RegExp('['+AR_MARKS+']').test(ch)&&out.length) out[out.length-1]+=ch; else out.push(ch); } return out; }

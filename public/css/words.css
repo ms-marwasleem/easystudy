@@ -5,36 +5,36 @@
    ===================================================================== */
 :root[data-theme="words"]{
   /* palette: teal ink on white notebook paper */
-  --ew-ink:#16346b; --ew-teal:#2f80e6; --ew-teal-dk:#1c58b8; --ew-teal-lt:#cfe6fb; --ew-paper:#fbfaf6; --ew-line:#d5e6f7;
-  --ew-gold:#ffc83a; --ew-red:#f2584a; --ew-green:#3cbf62; --ew-purple:#a057e6; --ew-orange:#ff9a3c; --ew-navy:#27306b;
-  --ol:var(--ew-ink); --logo-ol:var(--ew-ink); --btn-ol:var(--ew-ink); --btn-rim:var(--ew-teal-dk);
-  --btn1:#6fc4fb; --btn2:#2b74dc; --btn-shadow:0 .1rem 0 rgba(22,52,107,.75),0 .3rem .45rem rgba(22,52,107,.25);
-  --kraft:var(--ew-teal); --kraft-lt:#79bdf5; --kraft-dk:var(--ew-teal-dk); --kraft-deep:var(--ew-ink);
-  --bg-hi:#fff; --bg-mid:#9fe3f2; --bg-lo:#e7ece9; --bg-pat:none; --bg-patp:none; --page-tint:#fff;
-  --c-accent:var(--ew-teal); --c-accent-dk:var(--ew-teal-dk); --c-text:#1b2f55; --c-on-bg:var(--ew-ink); --c-muted:#5b7aa3; --c-good:var(--ew-green); --c-bad:var(--ew-red);
-  --c-pink:var(--ew-teal); --c-paper2:#fff; --c-hint:#fff2b8; --hud:rgba(22,52,107,.12);
-  --star-on:var(--ew-gold); --star-off:#d9e2e3; --gold1:#ffe58a; --gold2:var(--ew-gold); --gold-ol:#8a6410;
-  --btn-bg:#fff; --btn-ink:var(--ew-ink); --btn-border:.19rem solid var(--ew-ink); --btn-shadow:0 .22rem 0 rgba(22,52,107,.35);
-  --blue1:#7fd0ff; --blue2:#2b74dc; --green1:#8cec8c; --green2:#2fb04e; --yellow1:#ffe680; --yellow2:#f5b61c; --red1:#ff9b8a; --red2:#e8453a; --help-icon:#a97a0a;
+  --ew-ink:var(--words-ew-ink-val); --ew-teal:var(--words-ew-teal-val); --ew-teal-dk:var(--words-ew-teal-dk-val); --ew-teal-lt:var(--words-ew-teal-lt-val); --ew-paper:var(--words-ew-paper-val); --ew-line:var(--words-ew-line-val);
+  --ew-gold:var(--words-ew-gold-val); --ew-red:var(--words-ew-red-val); --ew-green:var(--words-ew-green-val); --ew-purple:var(--words-ew-purple-val); --ew-orange:var(--words-ew-orange-val); --ew-navy:var(--words-ew-navy-val);
+  --ol:var(--ew-ink); --t-ink:var(--ew-ink); --logo-ol:var(--ew-ink); --btn-ol:var(--ew-ink); --btn-rim:var(--ew-teal-dk);
+  --btn1:var(--words-btn1-val); --btn2:var(--words-btn2-val); --btn-shadow:0 .1rem 0 var(--words-btn-shadow-val),0 .3rem .45rem var(--words-btn-shadow-val-2);
+  --kraft:var(--ew-teal); --kraft-lt:var(--words-kraft-lt-val); --kraft-dk:var(--ew-teal-dk); --kraft-deep:var(--ew-ink);
+  --bg-hi:var(--words-bg-hi-val); --bg-mid:var(--words-bg-mid-val); --bg-lo:var(--words-bg-lo-val); --bg-pat:none; --bg-patp:none; --page-tint:var(--words-page-tint-val);
+  --c-accent:var(--ew-teal); --c-accent-dk:var(--ew-teal-dk); --c-text:var(--words-c-text-val); --c-on-bg:var(--ew-ink); --q-head-color:var(--c-on-bg); --q-body-color:var(--c-on-bg); --q-line-color:var(--c-on-bg-line); --q-blank-color:var(--c-on-bg); --q-head-icon:var(--c-on-bg); --q-body-icon:var(--c-on-bg); --c-muted:var(--words-c-muted-val); --c-good:var(--ew-green); --c-bad:var(--ew-red);
+  --c-pink:var(--ew-teal); --c-paper2:var(--words-c-paper2-val); --c-hint:var(--words-c-hint-val); --hud:var(--words-hud-val);
+  --star-on:var(--ew-gold); --star-off:var(--words-star-off-val); --gold1:var(--words-gold1-val); --gold2:var(--ew-gold); --gold-ol:var(--words-gold-ol-val);
+  --btn-bg:var(--words-btn-bg-val); --btn-ink:var(--ew-ink); --btn-border:.19rem solid var(--ew-ink); --btn-shadow:0 .22rem 0 var(--words-btn-shadow-val-3);
+  --blue1:var(--words-blue1-val); --blue2:var(--words-blue2-val); --green1:var(--words-green1-val); --green2:var(--words-green2-val); --yellow1:var(--words-yellow1-val); --yellow2:var(--words-yellow2-val); --red1:var(--words-red1-val); --red2:var(--words-red2-val); --help-icon:var(--words-help-icon-val);
   --f-ui:"Baloo Bhaijaan 2","Tahoma",sans-serif; --f-title:"Luckiest Guy","Baloo Bhaijaan 2",sans-serif;
-  --speaker:var(--ew-teal); --cut-ring:drop-shadow(0 0 .2rem rgba(47,122,134,.95)) drop-shadow(0 0 .1rem rgba(47,122,134,.95));
-  --c-on-bg-line:rgba(22,52,107,.38); --c-now-bg:#b86f00; --c-newword:#b8325f; --dot-off:rgba(22,52,107,.25); --dot-on:var(--ew-teal); --pop-dim:rgba(14,40,90,.6); --pop-rim:#fff;
-  --ew-sheet:rgba(255,255,255,.82); --ew-card:0 .15rem 0 rgba(22,52,107,.22),0 .5rem .9rem rgba(22,52,107,.12);
+  --speaker:var(--ew-teal); --cut-ring:drop-shadow(0 0 .2rem var(--words-cut-ring-val)) drop-shadow(0 0 .1rem var(--words-cut-ring-val));
+  --c-on-bg-line:var(--words-c-on-bg-line-val); --c-now-bg:var(--words-c-now-bg-val); --c-newword:var(--words-c-newword-val); --dot-off:var(--words-dot-off-val); --dot-on:var(--ew-teal); --pop-dim:var(--words-pop-dim-val); --pop-rim:var(--words-pop-rim-val);
+  --ew-sheet:var(--words-ew-sheet-val); --ew-card:0 .15rem 0 var(--words-ew-card-val),0 .5rem .9rem var(--words-ew-card-val-2);
 }
-html[data-theme="words"],html[data-theme="words"] body{background:radial-gradient(ellipse 60% 38% at 18% 8%,rgba(255,255,255,.75),transparent 70%),radial-gradient(ellipse 45% 30% at 88% 30%,rgba(255,255,255,.45),transparent 70%),radial-gradient(ellipse 70% 35% at 50% 100%,rgba(190,235,255,.7),transparent 70%),linear-gradient(180deg,#8ff0e6 0%,#7fd6f4 45%,#62aef2 100%);background-attachment:fixed;color:var(--ew-ink)}
+html[data-theme="words"],html[data-theme="words"] body{background:radial-gradient(ellipse 60% 38% at 18% 8%,var(--words-htmldatathemewords-words-bg),transparent 70%),radial-gradient(ellipse 45% 30% at 88% 30%,var(--words-htmldatathemewords-words-bg-2),transparent 70%),radial-gradient(ellipse 70% 35% at 50% 100%,var(--words-htmldatathemewords-words-bg-3),transparent 70%),linear-gradient(180deg,var(--words-htmldatathemewords-words-bg-4) 0%,var(--words-htmldatathemewords-words-bg-5) 45%,var(--words-htmldatathemewords-words-bg-6) 100%);background-attachment:fixed;color:var(--ew-ink)}
 
 /* ---------- parts used by every screen ---------- */
 .ewt{font-family:"Luckiest Guy","Baloo Bhaijaan 2",sans-serif;paint-order:stroke fill;stroke-linejoin:round}   /* (fill and stroke colour are attributes in the svg: a url(#id) in a css file would point at the css file) */
 .ewa{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800}
-.ew-hatch{background:var(--ew-teal) repeating-linear-gradient(-35deg,transparent 0 .32rem,rgba(28,88,184,.7) .32rem .46rem)}   /* the teal pencil-hatched sticker of the notebook theme */
+.ew-hatch{background:var(--ew-teal) repeating-linear-gradient(-35deg,transparent 0 .32rem,var(--words-ew-hatch-bg) .32rem .46rem)}   /* the teal pencil-hatched sticker of the notebook theme */
 .ew-top{padding-inline:clamp(.4rem,1.4vw,1.2rem)}
 .ew-top .topr{display:flex;align-items:center;gap:.7rem}
-.ew-title{margin:0;font-family:var(--f-title);font-weight:400;font-size:clamp(1.5rem,4.2vw,2.5rem);color:var(--ew-ink);letter-spacing:.03em;text-align:center;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ew-title{margin:0;font-family:var(--f-title);font-weight:400;font-size:var(--fs-words-ew-title);color:var(--ew-ink);letter-spacing:.03em;text-align:center;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ew-title[dir=rtl]{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;letter-spacing:0}
 .ew-logo{width:clamp(7rem,16vw,11rem);flex:none}.ew-logo svg{display:block;width:100%;height:auto;overflow:visible}
 .ew-logo.big{width:clamp(11rem,34vw,17rem);margin:0 auto}
-.ew-chip{font-family:var(--f-ui);font-weight:800;font-size:1.1rem;color:var(--ew-ink);background:#fff;border:var(--btn-border);border-radius:62rem;padding:.25em .9em;box-shadow:var(--btn-shadow);cursor:pointer}
-.ew-q{font-family:var(--f-title);font-size:2rem;color:#fff}.ew-q span{line-height:1}
+.ew-chip{font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p1rem);color:var(--ew-ink);background:var(--words-ew-chip-bg);border:var(--btn-border);border-radius:var(--r-62rem);padding:.25em .9em;box-shadow:var(--btn-shadow);cursor:pointer}
+.ew-q{font-family:var(--f-title);font-size:var(--fs-2rem);color:var(--words-ew-q-text)}.ew-q span{line-height:1}
 .ew-rep svg{width:1.5rem;height:1.5rem}
 .ew-empty,.ewt-help{font-family:var(--f-ui);font-weight:600;color:var(--c-muted);text-align:center;margin:.6rem}
 .ew-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.2rem clamp(.6rem,2.4vw,1.8rem) 1.4rem}
@@ -42,11 +42,11 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 /* ---------- picker (first open) ---------- */
 #welcome{align-content:center;justify-items:center}
 .ew-pick{display:flex;flex-direction:column;align-items:center;gap:1.4rem;padding:1rem;width:min(100%,34rem)}
-.ew-h{margin:0;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:2rem;color:var(--ew-ink)}
+.ew-h{margin:0;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-2rem);color:var(--ew-ink)}
 .ew-picks{display:grid;gap:.9rem;width:100%}
-.ew-pickb{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.7rem 1rem;border-radius:1.1rem;background:#fff;border:var(--btn-border);box-shadow:var(--btn-shadow);cursor:pointer;font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--ew-ink)}
-.ew-pickb b{font-size:2rem;font-weight:800;line-height:1.2}.ew-pickb small{font-size:1rem;font-weight:600;color:var(--c-muted)}
-.ew-pickb:active{transform:translateY(.15rem);box-shadow:0 .08rem 0 rgba(22,52,107,.35)}
+.ew-pickb{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.7rem 1rem;border-radius:var(--r-1p1rem);background:var(--words-ew-pickb-bg);border:var(--btn-border);box-shadow:var(--btn-shadow);cursor:pointer;font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--ew-ink)}
+.ew-pickb b{font-size:var(--fs-2rem);font-weight:800;line-height:1.2}.ew-pickb small{font-size:var(--fs-1rem);font-weight:600;color:var(--c-muted)}
+.ew-pickb:active{transform:translateY(.15rem);box-shadow:0 .08rem 0 var(--words-ew-pickb-active-shadow)}
 
 /* ---------- home: the subjects as icons ---------- */
 #subjects{grid-template-rows:auto minmax(0,1fr)}
@@ -58,50 +58,50 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 @media (max-aspect-ratio:1/1){.ew-subj{width:min(58cqw,calc((100cqh - 4cqh - 2.2rem)/3))}}
 @media (min-aspect-ratio:1/1){.ew-subj{width:min(26cqw,calc(100cqh - 2.2rem))}}}
 @media (min-aspect-ratio:1/1){.ew-home{flex-wrap:nowrap}.ew-subj{width:min(26vw,40vh);min-width:0}}
-.ew-icon{display:block;aspect-ratio:1;background:radial-gradient(ellipse 70% 40% at 30% 10%,rgba(255,255,255,.85),transparent 70%),linear-gradient(#7fd0f8,#3f8cec);border-radius:26%;box-shadow:0 .35rem 0 #1c58b8,0 .8rem 1.1rem rgba(22,52,107,.3),inset 0 0 0 .14rem rgba(255,255,255,.85),inset 0 -.5rem .8rem rgba(28,88,184,.35);overflow:hidden;transition:transform .15s}
+.ew-icon{display:block;aspect-ratio:1;background:radial-gradient(ellipse 70% 40% at 30% 10%,var(--words-ew-icon-bg),transparent 70%),linear-gradient(var(--words-ew-icon-bg-2),var(--words-ew-icon-bg-3));border-radius:var(--r-26pc);box-shadow:0 .35rem 0 var(--words-ew-icon-shadow),0 .8rem 1.1rem var(--words-ew-icon-shadow-2),inset 0 0 0 .14rem var(--words-ew-icon-shadow-3),inset 0 -.5rem .8rem var(--words-ew-icon-shadow-4);overflow:hidden;transition:transform .15s}
 .ew-icon svg{display:block;width:100%;height:100%}
 .ew-subj:active .ew-icon{transform:scale(.95)}
 
 /* ---------- subject map: unit = file, lesson = square, word = square; everything open ---------- */
 #map{grid-template-rows:auto minmax(0,1fr);gap:.4rem}
 .ew-unit{margin:0 0 1.5rem}
-.ew-utab{display:inline-block;margin-inline:.8rem 0;position:relative;z-index:1;padding:.3rem 1.2rem .35rem;border-radius:.9rem .9rem 0 0;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.25rem;color:#fff;text-shadow:0 .1rem 0 var(--ew-ink);border:.19rem solid #fff;border-bottom:0;box-shadow:0 -.1rem .4rem rgba(22,52,107,.18);background:var(--ew-teal) repeating-linear-gradient(-35deg,transparent 0 .32rem,rgba(28,88,184,.7) .32rem .46rem)}
-.ew-ubody{margin-top:-.19rem;padding:.9rem;border:.19rem solid var(--ew-teal);border-radius:1rem;background:rgba(255,255,255,.82);box-shadow:var(--ew-card);display:flex;flex-wrap:wrap;align-items:flex-start;gap:.9rem .7rem}
+.ew-utab{display:inline-block;margin-inline:.8rem 0;position:relative;z-index:1;padding:.3rem 1.2rem .35rem;border-radius:var(--r-words-ew-utab);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p25rem);color:var(--words-ew-utab-text);text-shadow:0 .1rem 0 var(--ew-ink);border:.19rem solid var(--words-ew-utab-line);border-bottom:0;box-shadow:0 -.1rem .4rem var(--words-ew-utab-shadow);background:var(--ew-teal) repeating-linear-gradient(-35deg,transparent 0 .32rem,var(--words-ew-utab-bg) .32rem .46rem)}
+.ew-ubody{margin-top:-.19rem;padding:.9rem;border:.19rem solid var(--ew-teal);border-radius:var(--r-1rem);background:var(--words-ew-ubody-bg);box-shadow:var(--ew-card);display:flex;flex-wrap:wrap;align-items:flex-start;gap:.9rem .7rem}
 .ew-lrow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.7rem;flex:1 1 100%}.ew-lrow.solo{flex:0 0 auto}
-.ew-lsq,.ew-wsq{--sq:clamp(7rem,15vw,10.5rem);position:relative;width:var(--sq);height:var(--sq);flex:none;border-radius:.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.4rem;box-sizing:border-box;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
-.ew-lsq{border:.19rem solid #fff;box-shadow:0 .18rem 0 var(--ew-teal-dk),0 .5rem .8rem rgba(22,52,107,.22);color:#fff;background:var(--ew-teal) repeating-linear-gradient(-35deg,transparent 0 .32rem,rgba(28,88,184,.7) .32rem .46rem)}
-.ew-lnum{font-family:var(--f-title);font-weight:400;font-size:2.6rem;line-height:1;color:#fff;-webkit-text-stroke:.14rem var(--ew-ink);paint-order:stroke fill}
-.ew-lname{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:.95rem;line-height:1.1;color:#fff;text-shadow:0 .08rem 0 var(--ew-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
-.ew-lsq i{position:absolute;inset-inline:.3rem;bottom:.3rem;font-style:normal;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:.85rem;background:#fff;color:var(--ew-ink);border-radius:62rem;padding:0 .4rem}
+.ew-lsq,.ew-wsq{--sq:clamp(7rem,15vw,10.5rem);position:relative;width:var(--sq);height:var(--sq);flex:none;border-radius:var(--r-p9rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.4rem;box-sizing:border-box;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.ew-lsq{border:.19rem solid var(--words-ew-lsq-line);box-shadow:0 .18rem 0 var(--ew-teal-dk),0 .5rem .8rem var(--words-ew-lsq-shadow);color:var(--words-ew-lsq-text);background:var(--ew-teal) repeating-linear-gradient(-35deg,transparent 0 .32rem,var(--words-ew-lsq-bg) .32rem .46rem)}
+.ew-lnum{font-family:var(--f-title);font-weight:400;font-size:var(--fs-2p6rem);line-height:1;color:var(--words-ew-lnum-text);-webkit-text-stroke:.14rem var(--ew-ink);paint-order:stroke fill}
+.ew-lname{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-p95rem);line-height:1.1;color:var(--words-ew-lname-text);text-shadow:0 .08rem 0 var(--ew-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.ew-lsq i{position:absolute;inset-inline:.3rem;bottom:.3rem;font-style:normal;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-p85rem);background:var(--words-ew-lsq-bg-2);color:var(--ew-ink);border-radius:var(--r-62rem);padding:0 .4rem}
 .ew-lsq.soon{opacity:.55;filter:saturate(.7);cursor:default}
 .ew-lsq:not(.soon):active,.ew-wsq:active{transform:translateY(.15rem)}
 .ew-words{display:flex;flex-wrap:wrap;gap:.7rem;align-items:stretch}
-.ew-wsq{background:#fff;border:.19rem solid var(--ew-teal);box-shadow:0 .18rem 0 rgba(28,88,184,.4);color:var(--ew-ink);justify-content:space-between;padding:.35rem .35rem .3rem}
+.ew-wsq{background:var(--words-ew-wsq-bg);border:.19rem solid var(--ew-teal);box-shadow:0 .18rem 0 var(--words-ew-wsq-shadow);color:var(--ew-ink);justify-content:space-between;padding:.35rem .35rem .3rem}
 .ew-wimg{flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center}
 .ew-wimg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .ew-wimg img.cut{filter:var(--cut-shadow)}
-.ew-wsq b{flex:none;font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:1.1rem;line-height:1.15;max-width:100%;overflow-wrap:anywhere;color:var(--ew-ink)}
-.ew-wsq b[dir=rtl]{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.3rem}
+.ew-wsq b{flex:none;font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:var(--fs-1p1rem);line-height:1.15;max-width:100%;overflow-wrap:anywhere;color:var(--ew-ink)}
+.ew-wsq b[dir=rtl]{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p3rem)}
 .ew-wsq .vst{position:absolute;top:-.55rem;inset-inline-end:-.55rem;width:1.7rem;height:1.7rem}.ew-wsq .vst svg{width:100%;height:100%}
 .ew-words.rep .ew-wsq{--sq:clamp(5.5rem,11vw,8rem);cursor:default}
 
-.hud{color:var(--ew-ink)!important;background:rgba(22,52,107,.1)}
+.hud{color:var(--ew-ink)!important;background:var(--words-hud-bg)}
 
 /* ---------- lesson screen on the notebook paper (the curriculum app's own lesson parts; only colours differ) ---------- */
 #lesson .dash>span:not(.rb),.vtools .dash>span:not(.rb){color:var(--ew-ink)}
-#lesson :is(.vsay,.vm-say,.qsay){color:var(--ew-teal)}
+#lesson :is(.vsay,.vm-say,.qsay){color:var(--ew-ink)}
 
 /* ---------- practice templates ---------- */
 #lesson.q-land .quiz.ep[data-ep],#lesson.q-port .quiz.ep[data-ep],#lesson .quiz.ep[data-ep]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "dots" "word" "play" "ans"}
 #lesson.q-land .quiz.ep .qans{flex-direction:row}
 .quiz.ep .qans{min-height:0}
 .quiz.ep .qans.ep-tiles{flex-wrap:wrap;gap:.6rem;padding:.2rem .5rem .5rem}
-.eptile{all:unset;box-sizing:border-box;cursor:pointer;min-width:3.6rem;height:3.6rem;padding:0 .5rem;display:grid;place-items:center;border-radius:.9rem;background:#fff;border:.19rem solid var(--ew-teal);box-shadow:0 .2rem 0 var(--ew-teal-dk);font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:2rem;color:var(--ew-ink);-webkit-tap-highlight-color:transparent}
-.eptile .ewa{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2.2rem}
+.eptile{all:unset;box-sizing:border-box;cursor:pointer;min-width:3.6rem;height:3.6rem;padding:0 .5rem;display:grid;place-items:center;border-radius:var(--r-p9rem);background:var(--words-eptile-bg);border:.19rem solid var(--ew-teal);box-shadow:0 .2rem 0 var(--ew-teal-dk);font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-2rem);color:var(--ew-ink);-webkit-tap-highlight-color:transparent}
+.eptile .ewa{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:var(--fs-2p2rem)}
 .eptile:active{transform:translateY(.15rem);box-shadow:0 .05rem 0 var(--ew-teal-dk)}
 .eptile.used{opacity:.25;pointer-events:none}
 .eptile.glow,.epm-b.glow{animation:ewglow .5s ease-in-out 4 alternate}
-@keyframes ewglow{to{box-shadow:0 0 0 .35rem rgba(255,200,40,.9);transform:scale(1.08)}}
+@keyframes ewglow{to{box-shadow:0 0 0 .35rem var(--words-to-shadow);transform:scale(1.08)}}
 .eptile.shake,.epm-b.shake{animation:ewshake .4s}
 @keyframes ewshake{25%{transform:translateX(-.35rem)}75%{transform:translateX(.35rem)}}
 #lesson .quiz.ep[data-type="link"][data-ep]{grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head" "dots" "play"}
@@ -109,11 +109,11 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 .quiz.ep[data-type="link"] .qplay{display:block;min-height:0}
 .epm{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(5rem,26vh,9rem);gap:clamp(.8rem,6vw,4rem);width:min(100%,44rem);margin-inline:auto;padding:.2rem .5rem;min-height:0}
 .epm-w,.epm-p{display:grid;grid-auto-rows:minmax(0,1fr);gap:.6rem;min-height:0}
-.epm-b{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;min-height:0;padding:.3rem;border-radius:.9rem;background:#fff;border:.19rem solid var(--ew-teal);box-shadow:0 .2rem 0 var(--ew-teal-dk);font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(1.3rem,3.4vh,2rem);color:var(--ew-ink);-webkit-tap-highlight-color:transparent}
+.epm-b{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;min-height:0;padding:.3rem;border-radius:var(--r-p9rem);background:var(--words-epm-b-bg);border:.19rem solid var(--ew-teal);box-shadow:0 .2rem 0 var(--ew-teal-dk);font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-words-epm-b);color:var(--ew-ink);-webkit-tap-highlight-color:transparent}
 .epm-b[dir=rtl]{font-family:"Baloo Bhaijaan 2",sans-serif}
-.epm-b.sel{background:#fff3c4;border-color:#e0a000;transform:scale(1.04)}
-.epm-b.done{opacity:.35;pointer-events:none;background:#d9f2e0}
-.epm .epm-b.epm-pic{position:relative;overflow:hidden}.epm .epm-b.epm-pic img{position:absolute;inset:.3rem;width:calc(100% - .6rem);height:calc(100% - .6rem);max-width:none;max-height:none;object-fit:contain;border:0;box-shadow:none;transform:none;border-radius:.5rem}
+.epm-b.sel{background:var(--words-sel-bg);border-color:var(--words-sel-line);transform:scale(1.04)}
+.epm-b.done{opacity:.35;pointer-events:none;background:var(--words-done-bg)}
+.epm .epm-b.epm-pic{position:relative;overflow:hidden}.epm .epm-b.epm-pic img{position:absolute;inset:.3rem;width:calc(100% - .6rem);height:calc(100% - .6rem);max-width:none;max-height:none;object-fit:contain;border:0;box-shadow:none;transform:none;border-radius:var(--r-p5rem)}
 .epm-pic img.cut{filter:var(--cut-shadow)}
 .ew-stars{display:flex;justify-content:center;gap:.5rem;margin:.3rem 0}
 .ew-stars i{width:3.6rem;height:3.6rem;display:block;opacity:.5}.ew-stars i.on{opacity:1}.ew-stars svg{width:100%;height:100%}
@@ -123,87 +123,87 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 /* ---------- test builder (a collapsed tree) ---------- */
 #ewTest,#ewReport{grid-template-rows:auto minmax(0,1fr)}
 .ewt-tree{display:grid;gap:.6rem;max-width:44rem;margin-inline:auto}
-.ewt-node{border-radius:.9rem;background:rgba(255,255,255,.85);border:.16rem solid var(--ew-teal);overflow:hidden}
-.ewt-node .ewt-node{border-width:.12rem;margin:.1rem .5rem .5rem;background:#fff}
-.ewt-unit>.ewt-row{background:var(--ew-teal);color:#fff}
-.ewt-unit>.ewt-row .ewt-name{color:#fff}
+.ewt-node{border-radius:var(--r-p9rem);background:var(--words-ewt-node-bg);border:.16rem solid var(--ew-teal);overflow:hidden}
+.ewt-node .ewt-node{border-width:.12rem;margin:.1rem .5rem .5rem;background:var(--words-ewt-node-bg-2)}
+.ewt-unit>.ewt-row{background:var(--ew-teal);color:var(--words-ewt-row-text)}
+.ewt-unit>.ewt-row .ewt-name{color:var(--words-ewt-name-text)}
 .ewt-row{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;cursor:pointer}
-.ewt-name{all:unset;flex:1;min-width:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.15rem;color:var(--ew-ink)}
-.ewt-cnt{font-size:.9rem;font-weight:700;opacity:.8;font-style:normal}
-.ewt-chk{all:unset;flex:none;width:1.7rem;height:1.7rem;border-radius:.45rem;background:#fff;border:.15rem solid var(--ew-teal);cursor:pointer;display:grid;place-items:center;box-sizing:border-box}
+.ewt-name{all:unset;flex:1;min-width:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p15rem);color:var(--ew-ink)}
+.ewt-cnt{font-size:var(--fs-p9rem);font-weight:700;opacity:.8;font-style:normal}
+.ewt-chk{all:unset;flex:none;width:1.7rem;height:1.7rem;border-radius:var(--r-p45rem);background:var(--words-ewt-chk-bg);border:.15rem solid var(--ew-teal);cursor:pointer;display:grid;place-items:center;box-sizing:border-box}
 .ewt-node.all>.ewt-row .ewt-chk{background:var(--ew-green);border-color:var(--ew-green)}
-.ewt-node.all>.ewt-row .ewt-chk::after{content:"";width:.45rem;height:.8rem;border:solid #fff;border-width:0 .2rem .2rem 0;transform:rotate(45deg) translate(-.05rem,-.05rem)}
-.ewt-node.some>.ewt-row .ewt-chk{background:#cfe9d7}
-.ewt-node.some>.ewt-row .ewt-chk::after{content:"";width:.8rem;height:.2rem;background:var(--ew-green);border-radius:1rem}
+.ewt-node.all>.ewt-row .ewt-chk::after{content:"";width:.45rem;height:.8rem;border:solid var(--words-ewt-chk-line);border-width:0 .2rem .2rem 0;transform:rotate(45deg) translate(-.05rem,-.05rem)}
+.ewt-node.some>.ewt-row .ewt-chk{background:var(--words-ewt-chk-bg-2)}
+.ewt-node.some>.ewt-row .ewt-chk::after{content:"";width:.8rem;height:.2rem;background:var(--ew-green);border-radius:var(--r-1rem)}
 .ewt-chev{flex:none;width:.7rem;height:.7rem;border:solid currentColor;border-width:0 .2rem .2rem 0;transform:rotate(45deg);transition:transform .2s;color:var(--ew-ink);opacity:.7}
-.ewt-unit>.ewt-row .ewt-chev{color:#fff}
+.ewt-unit>.ewt-row .ewt-chev{color:var(--words-ewt-chev-text)}
 .ewt-node.open>.ewt-row .ewt-chev{transform:rotate(-135deg)}
 .ewt-word>.ewt-row .ewt-chev,.ewt-node.soon .ewt-chev{display:none}
 .ewt-kids{display:none}.ewt-node.open>.ewt-kids{display:block}
 .ewt-node.soon{opacity:.55}
 .ewt-wimg{flex:none;width:2.6rem;height:2.6rem;display:grid;place-items:center}.ewt-wimg img{max-width:100%;max-height:100%;object-fit:contain}
-.ewt-word b{font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-size:1.1rem;color:var(--ew-ink);flex:1}.ewt-word b[dir=rtl]{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.25rem}
+.ewt-word b{font-family:"Andika","Baloo Bhaijaan 2",sans-serif;font-size:var(--fs-1p1rem);color:var(--ew-ink);flex:1}.ewt-word b[dir=rtl]{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p25rem)}
 .ewt-opts{max-width:44rem;margin:1rem auto 0;display:grid;gap:.9rem}
-.ewt-grp{display:grid;gap:.4rem}.ewt-grp>b{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.1rem;color:var(--ew-ink)}
+.ewt-grp{display:grid;gap:.4rem}.ewt-grp>b{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p1rem);color:var(--ew-ink)}
 .ewt-chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.ewt-chip{all:unset;cursor:pointer;padding:.3rem .9rem;border-radius:62rem;background:#fff;border:.15rem solid var(--ew-teal);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.05rem;color:var(--ew-ink)}
-.ewt-chip.on{background:var(--ew-teal);color:#fff}
+.ewt-chip{all:unset;cursor:pointer;padding:.3rem .9rem;border-radius:var(--r-62rem);background:var(--words-ewt-chip-bg);border:.15rem solid var(--ew-teal);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p05rem);color:var(--ew-ink)}
+.ewt-chip.on{background:var(--ew-teal);color:var(--words-on-text)}
 .ewt-go{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
-.ewt-weak,.ewt-all{all:unset;cursor:pointer;padding:.3rem .9rem;border-radius:.8rem;background:#fff;border:.15rem dashed var(--ew-teal);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;color:var(--ew-ink)}
+.ewt-weak,.ewt-all{all:unset;cursor:pointer;padding:.3rem .9rem;border-radius:var(--r-p8rem);background:var(--words-ewt-weak-bg);border:.15rem dashed var(--ew-teal);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;color:var(--ew-ink)}
 .ewt-sum{flex:1 1 100%;font-weight:700;color:var(--c-muted);font-family:"Baloo Bhaijaan 2",sans-serif}
 .ewt-start{margin-inline:auto}.ewt-start:disabled{opacity:.45}
 .great{color:var(--ew-ink)}
 
 /* ---------- report ---------- */
 .ew-rsum{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:44rem;margin:.2rem auto 1rem}
-.ew-rsum>div{background:#fff;border:.16rem solid var(--ew-teal);border-radius:.9rem;padding:.5rem .3rem;text-align:center;display:grid;gap:.1rem}
-.ew-rsum b{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.8rem;color:var(--ew-ink)}.ew-rsum span{font-size:.85rem;font-weight:700;color:var(--c-muted);font-family:"Baloo Bhaijaan 2",sans-serif}
-.ew-rsec{max-width:44rem;margin:0 auto 1.2rem;padding:.6rem;border-radius:1rem;background:rgba(255,255,255,.85);border:.16rem solid var(--ew-teal)}
+.ew-rsum>div{background:var(--words-ew-rsum-bg);border:.16rem solid var(--ew-teal);border-radius:var(--r-p9rem);padding:.5rem .3rem;text-align:center;display:grid;gap:.1rem}
+.ew-rsum b{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p8rem);color:var(--ew-ink)}.ew-rsum span{font-size:var(--fs-p85rem);font-weight:700;color:var(--c-muted);font-family:"Baloo Bhaijaan 2",sans-serif}
+.ew-rsec{max-width:44rem;margin:0 auto 1.2rem;padding:.6rem;border-radius:var(--r-1rem);background:var(--words-ew-rsec-bg);border:.16rem solid var(--ew-teal)}
 .ew-rsec.weak{border-color:var(--ew-red)}.ew-rsec.good{border-color:var(--ew-green)}.ew-rsec.review{border-color:var(--ew-gold)}
 .ew-rhead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
-.ew-rhead h3{margin:0;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.2rem;color:var(--ew-ink)}.ew-rhead em{font-style:normal;opacity:.7}
+.ew-rhead h3{margin:0;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p2rem);color:var(--ew-ink)}.ew-rhead em{font-style:normal;opacity:.7}
 .ew-wsq .ew-wimg{position:relative}.ew-wsq .ew-wimg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border:0;box-shadow:none;background:none}
 
 /* ---------- Easy Words screens, round 2 (Ahmed 2026-11-14) ---------- */
 /* home: logo with the school year and term in small letters (the curriculum itself is changed in the account / student settings) */
 .ew-brand{display:flex;flex-direction:column;align-items:center;gap:.1rem;flex:none}
-.ew-grade{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:.8rem;color:var(--ew-ink);opacity:.8}
+.ew-grade{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:var(--fs-p8rem);color:var(--ew-ink);opacity:.8}
 /* lesson header: the subject name beside the buttons, a smaller unit / lesson line */
 #lesson .l-head{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"nav meta hud" "sign sign sign"}
-#lesson .l-head .ew-meta{grid-area:meta;justify-self:start;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1rem;color:var(--ew-ink);padding-inline:.4rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lesson .l-head .ew-meta{grid-area:meta;justify-self:start;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1rem);color:var(--ew-ink);padding-inline:.4rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lesson.ar .l-head .ew-meta{direction:rtl}
-#lesson .sign h1.outline{font-size:clamp(.9rem,3.1vw,1.25rem)}
+#lesson .sign h1.outline{font-size:var(--fs-words-outline)}
 /* the dots under the question: groups */
-:root[data-theme="words"]{--dot-off:rgba(22,52,107,.28);--dot-on:var(--ew-teal)}
+:root[data-theme="words"]{--dot-off:var(--words-dot-off-val-2);--dot-on:var(--ew-teal)}
 /* the words tab's help: the hidden letter shows faintly (the curriculum rule needs .hid, which the help removes) */
 #lesson .ws .lt.peek:not(.got){color:color-mix(in srgb,var(--ew-ink) 30%,transparent)!important}
 /* the stars popup */
-.ew-pop{width:min(92vw,30rem);padding:2.6rem 1.2rem 1.2rem;background:linear-gradient(#eef8ff,#cfe8fb);border:.2rem solid #fff;border-radius:1.4rem;box-shadow:0 .6rem 0 rgba(22,52,107,.25),0 1rem 2rem rgba(0,0,0,.3);position:relative;display:grid;gap:.9rem;justify-items:center}
-.ew-ribbon{position:absolute;top:-1.6rem;left:50%;transform:translateX(-50%);min-width:62%;text-align:center;padding:.35rem 2.2rem;background:linear-gradient(#b8e0fb,#79bdf5);border:.15rem solid #fff;border-radius:.8rem;box-shadow:0 .25rem 0 rgba(22,52,107,.3)}
-.ew-ribbon::before,.ew-ribbon::after{content:"";position:absolute;top:.5rem;width:1.6rem;height:100%;background:#5aa6f0;z-index:-1;border:.15rem solid #fff}
+.ew-pop{width:min(92vw,30rem);padding:2.6rem 1.2rem 1.2rem;background:linear-gradient(var(--words-ew-pop-bg),var(--words-ew-pop-bg-2));border:.2rem solid var(--words-ew-pop-line);border-radius:var(--r-1p4rem);box-shadow:0 .6rem 0 var(--words-ew-pop-shadow),0 1rem 2rem var(--words-ew-pop-shadow-2);position:relative;display:grid;gap:.9rem;justify-items:center}
+.ew-ribbon{position:absolute;top:-1.6rem;left:50%;transform:translateX(-50%);min-width:62%;text-align:center;padding:.35rem 2.2rem;background:linear-gradient(var(--words-ew-ribbon-bg),var(--words-ew-ribbon-bg-2));border:.15rem solid var(--words-ew-ribbon-line);border-radius:var(--r-p8rem);box-shadow:0 .25rem 0 var(--words-ew-ribbon-shadow)}
+.ew-ribbon::before,.ew-ribbon::after{content:"";position:absolute;top:.5rem;width:1.6rem;height:100%;background:var(--words-ew-ribbon-bg-3);z-index:-1;border:.15rem solid var(--words-ew-ribbon-line)}
 .ew-ribbon::before{left:-1.1rem;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}.ew-ribbon::after{right:-1.1rem;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
-.ew-ribbon span{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.7rem;color:#fff;text-shadow:0 .1rem 0 var(--ew-ink)}
+.ew-ribbon span{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1p7rem);color:var(--words-ew-ribbon-text);text-shadow:0 .1rem 0 var(--ew-ink)}
 .ew-pstars{display:flex;justify-content:center;gap:1.4rem;margin-top:.6rem}
 .ew-ps{display:grid;justify-items:center;gap:.2rem}.ew-ps i{display:block;width:5.2rem;height:5.2rem}.ew-ps i svg{width:100%;height:100%}
 .ew-ps:not(.on) i{filter:grayscale(1) opacity(.55)}
-.ew-ps small{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:.95rem;color:var(--ew-ink)}
+.ew-ps small{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-p95rem);color:var(--ew-ink)}
 .ew-ptxt{margin:0;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--ew-ink);text-align:center}
-.ew-bar{position:relative;width:min(100%,19rem);height:2rem;border-radius:62rem;background:#27306b;border:.15rem solid #f3c14a;overflow:visible;display:flex;align-items:center;justify-content:center}
-.ew-fill{position:absolute;left:0;top:0;bottom:0;border-radius:62rem;background:linear-gradient(#ffd966,#f2b632)}
-.ew-bar b{position:relative;font-family:"Baloo Bhaijaan 2",sans-serif;font-style:italic;font-weight:800;font-size:1.15rem;color:#fff;text-shadow:0 .08rem 0 #000}
+.ew-bar{position:relative;width:min(100%,19rem);height:2rem;border-radius:var(--r-62rem);background:var(--words-ew-bar-bg);border:.15rem solid var(--words-ew-bar-line);overflow:visible;display:flex;align-items:center;justify-content:center}
+.ew-fill{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-62rem);background:linear-gradient(var(--words-ew-fill-bg),var(--words-ew-fill-bg-2))}
+.ew-bar b{position:relative;font-family:"Baloo Bhaijaan 2",sans-serif;font-style:italic;font-weight:800;font-size:var(--fs-1p15rem);color:var(--words-ew-bar-text);text-shadow:0 .08rem 0 var(--words-ew-bar-shadow)}
 .ew-bstar{position:absolute;right:-1.1rem;top:50%;width:2.6rem;height:2.6rem;transform:translateY(-50%)}.ew-bstar svg{width:100%;height:100%}
 .ew-pbtns{display:flex;justify-content:center;gap:1rem;margin-top:.2rem}
-.ew-pb{all:unset;cursor:pointer;width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff 0,transparent 35%),var(--ew-teal);border:.18rem solid #fff;box-shadow:0 .25rem 0 var(--ew-teal-dk),0 .5rem .8rem rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent}
-.ew-pb svg{width:1.9rem;height:1.9rem;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.ew-pb.again{background:radial-gradient(circle at 35% 30%,#fff 0,transparent 35%),#5bc3f5}.ew-pb.map{background:radial-gradient(circle at 35% 30%,#fff 0,transparent 35%),var(--ew-green)}
+.ew-pb{all:unset;cursor:pointer;width:3.6rem;height:3.6rem;border-radius:var(--r-50pc);display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--words-ew-pb-bg) 0,transparent 35%),var(--ew-teal);border:.18rem solid var(--words-ew-pb-line);box-shadow:0 .25rem 0 var(--ew-teal-dk),0 .5rem .8rem var(--words-ew-pb-shadow);-webkit-tap-highlight-color:transparent}
+.ew-pb svg{width:1.9rem;height:1.9rem;fill:none;stroke:var(--words-ew-pb-fill);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ew-pb.again{background:radial-gradient(circle at 35% 30%,var(--words-again-bg) 0,transparent 35%),var(--words-again-bg-2)}.ew-pb.map{background:radial-gradient(circle at 35% 30%,var(--words-map-bg) 0,transparent 35%),var(--ew-green)}
 .ew-pb:active{transform:translateY(.2rem)}.ew-pb:disabled{opacity:.35;pointer-events:none;filter:grayscale(.6)}
 .quiz.ep .qtask{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--ew-ink)}
-#lesson .l-head .ew-meta{font-size:.85rem;max-width:100%}
+#lesson .l-head .ew-meta{font-size:var(--fs-p85rem);max-width:100%}
 .ew-bar{width:min(calc(100% - 2.6rem),19rem)}
 :root[data-theme="words"]{--c-edge:var(--ew-teal)}
 #lesson .quiz.ep[data-ep] .qplay{height:auto;min-height:0}
 .ew-brand{align-items:flex-start}
-.eptile{min-width:3.1rem;height:3.1rem;font-size:1.8rem}
+.eptile{min-width:3.1rem;height:3.1rem;font-size:var(--fs-1p8rem)}
 
 /* round 3: no stars above the question, a dot per question under it; the map header */
 .quiz.ep .qdots{display:none}
@@ -214,13 +214,13 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 .quiz.ep{touch-action:pan-y}
 #map .ew-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"nav . hud" "title title title";align-items:center;gap:.2rem .6rem}
 #map .ew-top .navbtns{grid-area:nav;display:flex;gap:.6rem}#map .ew-top .topr{grid-area:hud}
-#map .ew-top .ew-title{grid-area:title;font-size:clamp(.95rem,3vw,1.3rem);text-align:start;padding-inline:.4rem}
+#map .ew-top .ew-title{grid-area:title;font-size:var(--fs-words-ew-title-2);text-align:start;padding-inline:.4rem}
 #lmDots{max-width:min(70vw,30rem)}#lmDots .ldot{width:.85rem;height:.85rem;padding:.2rem}#lmDots .ldot.gs{margin-inline-start:.5rem}
 
 /* round 4: thin helper-button labels; the subject name sits low, level with the bottom of the round buttons */
 #lesson .dash>span:not(.rb),.vtools .dash>span:not(.rb){font-family:"Baloo Bhaijaan 2",sans-serif!important;font-weight:600!important;-webkit-text-stroke:0!important;text-shadow:none!important;letter-spacing:0}
 #lesson .l-head .ew-meta{align-self:end;padding-bottom:.3rem}
-#lesson .l-head .ew-meta{font-size:.75rem}
+#lesson .l-head .ew-meta{font-size:var(--fs-p75rem)}
 
 /* =====================================================================
    ROUND 5 — THE "JOYFUL GLASS" SKIN (Ahmed 2026-11-14): light-aqua to sky-blue gradient with soft glows, glossy glass buttons (red / green / yellow / blue / purple),
@@ -228,103 +228,103 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
    Everything reads the tokens in the :root block above, so a colour is changed in one place.
    ===================================================================== */
 :root[data-theme="words"]{
-  --ew-gloss:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.08));
-  --ew-glass:rgba(255,255,255,.62);--ew-glass-rim:rgba(255,255,255,.9);
-  --btn-rim:#1c58b8;--btn-edge:.12rem;--btn-shadow:0 .22rem 0 rgba(28,88,184,.85),0 .55rem .8rem rgba(22,52,107,.25);
-  --btn-text-shadow:0 .08rem 0 rgba(22,52,107,.55);
-  --hud:rgba(39,48,107,.78);
+  --ew-gloss:linear-gradient(var(--words-ew-gloss-val),var(--words-ew-gloss-val-2));
+  --ew-glass:var(--words-ew-glass-val);--ew-glass-rim:var(--words-ew-glass-rim-val);
+  --btn-rim:var(--words-btn-rim-val);--btn-edge:.12rem;--btn-shadow:0 .22rem 0 var(--words-btn-shadow-val-4),0 .55rem .8rem var(--words-btn-shadow-val-2);
+  --btn-text-shadow:0 .08rem 0 var(--words-btn-text-shadow-val);
+  --hud:var(--words-hud-val-2);
 }
 /* glass: every white card / sheet becomes frosted glass with a bright rim */
-.ew-ubody,.ewt-node,.ew-rsec,.ew-rsum>div{background:var(--ew-glass);border-color:var(--ew-glass-rim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 .2rem 0 rgba(255,255,255,.7) inset,var(--ew-card)}
-.ewt-node .ewt-node{background:rgba(255,255,255,.7)}
+.ew-ubody,.ewt-node,.ew-rsec,.ew-rsum>div{background:var(--ew-glass);border-color:var(--ew-glass-rim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 .2rem 0 var(--words-ew-ubody-shadow) inset,var(--ew-card)}
+.ewt-node .ewt-node{background:var(--words-ewt-node-bg-3)}
 .ew-ubody{border-width:.16rem}
 /* the unit tab: a glossy blue label */
-.ew-utab{border:.16rem solid #fff;border-bottom:0;color:#fff;text-shadow:0 .1rem 0 rgba(22,52,107,.6);background:linear-gradient(#7fd0ff,#2b74dc);position:relative;overflow:hidden}
-.ew-utab::before{content:"";position:absolute;left:8%;right:8%;top:6%;height:38%;border-radius:62rem;background:var(--ew-gloss);pointer-events:none}
+.ew-utab{border:.16rem solid var(--words-ew-utab-line);border-bottom:0;color:var(--words-ew-utab-text);text-shadow:0 .1rem 0 var(--words-ew-utab-shadow-2);background:linear-gradient(var(--words-ew-utab-bg-2),var(--words-ew-utab-bg-3));position:relative;overflow:hidden}
+.ew-utab::before{content:"";position:absolute;left:8%;right:8%;top:6%;height:38%;border-radius:var(--r-62rem);background:var(--ew-gloss);pointer-events:none}
 /* lesson squares: glossy glass tiles, each lesson a different bright colour in turn */
-.ew-lsq{--t:#7fd0ff;--b:#2b74dc;--e:#1c58b8;border:.16rem solid #fff;background:linear-gradient(var(--t),var(--b));box-shadow:0 .22rem 0 var(--e),0 .6rem .8rem rgba(22,52,107,.25);overflow:hidden}
-.ew-lsq::before{content:"";position:absolute;left:8%;right:8%;top:5%;height:30%;border-radius:62rem;background:var(--ew-gloss);pointer-events:none}
-.ew-lsq:nth-child(5n+2){--t:#a9f09a;--b:#2fb04e;--e:#1f8238}
-.ew-lsq:nth-child(5n+3){--t:#ffe680;--b:#f5b61c;--e:#b97c05}
-.ew-lsq:nth-child(5n+4){--t:#d9a5ff;--b:#9a55e0;--e:#6a30aa}
-.ew-lsq:nth-child(5n+5){--t:#ffa59a;--b:#ee4f43;--e:#a8281f}
-.ew-lnum{-webkit-text-stroke:.16rem rgba(22,52,107,.85);position:relative}
-.ew-lname{position:relative}.ew-lsq i{z-index:1;background:rgba(255,255,255,.92);box-shadow:0 .06rem 0 rgba(0,0,0,.12)}
+.ew-lsq{--t:var(--words-t-val);--b:var(--words-b-val);--e:var(--words-e-val);border:.16rem solid var(--words-ew-lsq-line);background:linear-gradient(var(--t),var(--b));box-shadow:0 .22rem 0 var(--e),0 .6rem .8rem var(--words-ew-lsq-shadow-2);overflow:hidden}
+.ew-lsq::before{content:"";position:absolute;left:8%;right:8%;top:5%;height:30%;border-radius:var(--r-62rem);background:var(--ew-gloss);pointer-events:none}
+.ew-lsq:nth-child(5n+2){--t:var(--words-t-val-2);--b:var(--words-b-val-2);--e:var(--words-e-val-2)}
+.ew-lsq:nth-child(5n+3){--t:var(--words-t-val-3);--b:var(--words-b-val-3);--e:var(--words-e-val-3)}
+.ew-lsq:nth-child(5n+4){--t:var(--words-t-val-4);--b:var(--words-b-val-4);--e:var(--words-e-val-4)}
+.ew-lsq:nth-child(5n+5){--t:var(--words-t-val-5);--b:var(--words-b-val-5);--e:var(--words-e-val-5)}
+.ew-lnum{-webkit-text-stroke:.16rem var(--words-ew-lnum-col);position:relative}
+.ew-lname{position:relative}.ew-lsq i{z-index:1;background:var(--words-ew-lsq-bg-3);box-shadow:0 .06rem 0 var(--words-ew-lsq-shadow-3)}
 .ew-lsq.soon{filter:grayscale(.75) brightness(1.05);opacity:.5}
 /* word squares: white glass cards with a blue rim */
-.ew-wsq{background:linear-gradient(#fff,#eaf5ff);border:.16rem solid #fff;box-shadow:0 .2rem 0 #8fc6f4,0 .5rem .7rem rgba(22,52,107,.2)}
+.ew-wsq{background:linear-gradient(var(--words-ew-wsq-bg),var(--words-ew-wsq-bg-2));border:.16rem solid var(--words-ew-wsq-line);box-shadow:0 .2rem 0 var(--words-ew-wsq-shadow-2),0 .5rem .7rem var(--words-ew-wsq-shadow-3)}
 .ew-wsq b{color:var(--ew-ink)}
 /* subject picker buttons and chips: white glass pills */
-.ew-pickb,.ew-chip{background:linear-gradient(#fff,#e3f1ff);border:.14rem solid #fff;box-shadow:0 .22rem 0 #8fc6f4,0 .5rem .7rem rgba(22,52,107,.18)}
-.ew-pickb:active{box-shadow:0 .06rem 0 #8fc6f4}
+.ew-pickb,.ew-chip{background:linear-gradient(var(--words-ew-pickb-bg),var(--words-ew-pickb-bg-2));border:.14rem solid var(--words-ew-pickb-line);box-shadow:0 .22rem 0 var(--words-ew-pickb-shadow),0 .5rem .7rem var(--words-ew-pickb-shadow-2)}
+.ew-pickb:active{box-shadow:0 .06rem 0 var(--words-ew-pickb-active-shadow-2)}
 /* header round buttons: colourful glass in turn (home blue, back green, ? yellow) */
-#lesson .navbtns .rb:nth-child(2),#map .navbtns .rb:nth-child(2):not(.ew-q){--t:#a9f09a;--b:#2fb04e}
-.rb.ew-q,#ewTestBtn{--t:#ffe680;--b:#f5b61c}
-.ew-q{color:#fff;text-shadow:0 .08rem 0 rgba(130,80,0,.7)}
-#ewTestBack,.ew-top .navbtns .rb[data-icon="back"]{--t:#a9f09a;--b:#2fb04e}
-.rb,.pill{--btn-rim:rgba(255,255,255,.95)}
-.rb{box-shadow:0 .2rem 0 rgba(22,52,107,.55),0 .5rem .7rem rgba(22,52,107,.22);border-width:.14rem}
-.rb::after{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.15))}
-.rb::before{border-color:rgba(255,255,255,.55)}
-.rb svg{filter:drop-shadow(0 .06rem 0 rgba(22,52,107,.55))}
-.pill{border-width:.14rem;box-shadow:0 .22rem 0 rgba(22,52,107,.45),0 .55rem .8rem rgba(22,52,107,.22)}
-.pill::before{background:var(--ew-gloss)}.pill::after{border-color:rgba(255,255,255,.55);border-top-color:rgba(255,255,255,.2)}
-.pill.green{--t:#a9f09a;--b:#2fb04e}
+#lesson .navbtns .rb:nth-child(2),#map .navbtns .rb:nth-child(2):not(.ew-q){--t:var(--words-t-val-2);--b:var(--words-b-val-2)}
+.rb.ew-q,#ewTestBtn{--t:var(--words-t-val-3);--b:var(--words-b-val-3)}
+.ew-q{color:var(--words-ew-q-text);text-shadow:0 .08rem 0 var(--words-ew-q-shadow)}
+#ewTestBack,.ew-top .navbtns .rb[data-icon="back"]{--t:var(--words-t-val-2);--b:var(--words-b-val-2)}
+.rb,.pill{--btn-rim:var(--words-btn-rim-val-2)}
+.rb{box-shadow:0 .2rem 0 var(--words-rb-shadow),0 .5rem .7rem var(--words-rb-shadow-2);border-width:.14rem}
+.rb::after{background:linear-gradient(90deg,var(--words-rb-bg),var(--words-rb-bg-2))}
+.rb::before{border-color:var(--words-rb-line)}
+.rb svg{filter:drop-shadow(0 .06rem 0 var(--words-rb-shadow))}
+.pill{border-width:.14rem;box-shadow:0 .22rem 0 var(--words-pill-shadow),0 .55rem .8rem var(--words-pill-shadow-2)}
+.pill::before{background:var(--ew-gloss)}.pill::after{border-color:var(--words-pill-line);border-top-color:var(--words-pill-line-2)}
+.pill.green{--t:var(--words-t-val-2);--b:var(--words-b-val-2)}
 /* practice tiles and matching buttons */
-.eptile,.epm-b{background:linear-gradient(#fff,#e6f2ff);border:.16rem solid #fff;box-shadow:0 .22rem 0 #7fb8ee,0 .5rem .7rem rgba(22,52,107,.18)}
-.eptile:active{box-shadow:0 .05rem 0 #7fb8ee}
-.epm-b.sel{background:linear-gradient(#fff6c8,#ffe27a);border-color:#fff;box-shadow:0 .22rem 0 #e0a000,0 0 0 .25rem rgba(255,215,80,.7)}
-.epm-b.done{background:linear-gradient(#e4fbe4,#b5f0b5)}
+.eptile,.epm-b{background:linear-gradient(var(--words-eptile-bg),var(--words-eptile-bg-2));border:.16rem solid var(--words-eptile-line);box-shadow:0 .22rem 0 var(--words-eptile-shadow),0 .5rem .7rem var(--words-eptile-shadow-2)}
+.eptile:active{box-shadow:0 .05rem 0 var(--words-eptile-active-shadow)}
+.epm-b.sel{background:linear-gradient(var(--words-sel-bg-2),var(--words-sel-bg-3));border-color:var(--words-sel-line-2);box-shadow:0 .22rem 0 var(--words-sel-shadow),0 0 0 .25rem var(--words-sel-shadow-2)}
+.epm-b.done{background:linear-gradient(var(--words-done-bg-2),var(--words-done-bg-3))}
 /* the counter and the pickers */
-.hud{border:.12rem solid rgba(255,255,255,.7);color:#fff!important;-webkit-text-stroke:0;text-shadow:0 .06rem 0 rgba(0,0,0,.4);box-shadow:0 .15rem .4rem rgba(22,52,107,.2)}
-.ewt-chip,.ewt-weak,.ewt-all{background:linear-gradient(#fff,#e6f2ff);border-color:#fff;box-shadow:0 .16rem 0 #8fc6f4}
-.ewt-chip.on{background:linear-gradient(#7fd0ff,#2b74dc);color:#fff;border-color:#fff;text-shadow:0 .06rem 0 rgba(22,52,107,.5)}
-.ewt-unit>.ewt-row{background:linear-gradient(#7fd0ff,#2b74dc)}
-.ewt-chk{border-color:#8fc6f4}
-.ew-pb{background:radial-gradient(circle at 35% 25%,#fff 0,transparent 38%),linear-gradient(#7fd0ff,#2b74dc);border-color:#fff}
-.ew-pb.map{background:radial-gradient(circle at 35% 25%,#fff 0,transparent 38%),linear-gradient(#a9f09a,#2fb04e)}
-.ew-pb.again{background:radial-gradient(circle at 35% 25%,#fff 0,transparent 38%),linear-gradient(#ffe680,#f5b61c)}
-.ew-pop{background:linear-gradient(#f2fbff,#cfe8fb);border-color:#fff}
-.ew-ribbon{background:linear-gradient(#7fd0ff,#2b74dc)}
-.ew-ribbon::before,.ew-ribbon::after{background:#1f63c7}
-.ew-bar{border-color:#fff;box-shadow:0 .15rem 0 rgba(22,52,107,.3)}
-.ew-fill{background:linear-gradient(#a9f09a,#2fb04e)}
+.hud{border:.12rem solid var(--words-hud-line);color:var(--words-hud-text)!important;-webkit-text-stroke:0;text-shadow:0 .06rem 0 var(--words-hud-shadow);box-shadow:0 .15rem .4rem var(--words-hud-shadow-2)}
+.ewt-chip,.ewt-weak,.ewt-all{background:linear-gradient(var(--words-ewt-chip-bg),var(--words-ewt-chip-bg-2));border-color:var(--words-ewt-chip-line);box-shadow:0 .16rem 0 var(--words-ewt-chip-shadow)}
+.ewt-chip.on{background:linear-gradient(var(--words-on-bg),var(--words-on-bg-2));color:var(--words-on-text);border-color:var(--words-on-line);text-shadow:0 .06rem 0 var(--words-on-shadow)}
+.ewt-unit>.ewt-row{background:linear-gradient(var(--words-ewt-row-bg),var(--words-ewt-row-bg-2))}
+.ewt-chk{border-color:var(--words-ewt-chk-line-2)}
+.ew-pb{background:radial-gradient(circle at 35% 25%,var(--words-ew-pb-bg) 0,transparent 38%),linear-gradient(var(--words-ew-pb-bg-2),var(--words-ew-pb-bg-3));border-color:var(--words-ew-pb-line)}
+.ew-pb.map{background:radial-gradient(circle at 35% 25%,var(--words-map-bg) 0,transparent 38%),linear-gradient(var(--words-map-bg-2),var(--words-map-bg-3))}
+.ew-pb.again{background:radial-gradient(circle at 35% 25%,var(--words-again-bg) 0,transparent 38%),linear-gradient(var(--words-again-bg-3),var(--words-again-bg-4))}
+.ew-pop{background:linear-gradient(var(--words-ew-pop-bg-3),var(--words-ew-pop-bg-2));border-color:var(--words-ew-pop-line)}
+.ew-ribbon{background:linear-gradient(var(--words-ew-ribbon-bg-4),var(--words-ew-ribbon-bg-5))}
+.ew-ribbon::before,.ew-ribbon::after{background:var(--words-ew-ribbon-bg-6)}
+.ew-bar{border-color:var(--words-ew-bar-line-2);box-shadow:0 .15rem 0 var(--words-ew-bar-shadow-2)}
+.ew-fill{background:linear-gradient(var(--words-ew-fill-bg-3),var(--words-ew-fill-bg-4))}
 /* the page titles read on the sky: white with a blue edge */
-.ew-title{color:#fff;-webkit-text-stroke:.28rem #2b6bd2;paint-order:stroke fill;text-shadow:0 .22rem 0 #1c4fa8}
-.ew-title[dir=rtl]{-webkit-text-stroke:.3rem #2b6bd2}
-.ew-h{color:#fff;-webkit-text-stroke:.28rem #2b6bd2;paint-order:stroke fill;text-shadow:0 .22rem 0 #1c4fa8}
-.ew-grade{color:#16346b;background:rgba(255,255,255,.7);padding:.05rem .6rem;border-radius:62rem;opacity:1}
-.ew-logo svg,.ew-logo.big svg{filter:drop-shadow(0 .25rem .4rem rgba(22,52,107,.3))}
-.ew-lname,#lesson .l-head .ew-meta{color:#fff}
-#lesson .l-head .ew-meta{color:#16346b;text-shadow:0 .06rem 0 rgba(255,255,255,.7)}
+.ew-title{color:var(--words-ew-title-text);-webkit-text-stroke:.28rem var(--words-ew-title-col);paint-order:stroke fill;text-shadow:0 .22rem 0 var(--words-ew-title-shadow)}
+.ew-title[dir=rtl]{-webkit-text-stroke:.3rem var(--words-ew-title-rtl-col)}
+.ew-h{color:var(--words-ew-h-text);-webkit-text-stroke:.28rem var(--words-ew-h-col);paint-order:stroke fill;text-shadow:0 .22rem 0 var(--words-ew-h-shadow)}
+.ew-grade{color:var(--words-ew-grade-text);background:var(--words-ew-grade-bg);padding:.05rem .6rem;border-radius:var(--r-62rem);opacity:1}
+.ew-logo svg,.ew-logo.big svg{filter:drop-shadow(0 .25rem .4rem var(--words-ew-logo-shadow))}
+.ew-lname,#lesson .l-head .ew-meta{color:var(--words-ew-lname-text)}
+#lesson .l-head .ew-meta{color:var(--words-ew-meta-text);text-shadow:0 .06rem 0 var(--words-ew-meta-shadow)}
 
 /* ---------- the bottom tabs: colourful rounded-top tabs sitting on a dark rounded bar, white bold labels ---------- */
-#lesson .foot .tabs{gap:0;justify-content:stretch;align-items:flex-end;margin:0 .4rem;padding:.35rem .5rem 0;background:#27306b;border-radius:1.5rem 1.5rem 0 0;box-shadow:0 -.2rem .8rem rgba(22,52,107,.25),inset 0 .12rem 0 rgba(255,255,255,.18);min-height:3.4rem}
+#lesson .foot .tabs{gap:0;justify-content:stretch;align-items:flex-end;margin:0 .4rem;padding:.35rem .5rem 0;background:var(--words-tabs-bg);border-radius:var(--r-words-tabs);box-shadow:0 -.2rem .8rem var(--words-tabs-shadow),inset 0 .12rem 0 var(--words-tabs-shadow-2);min-height:3.4rem}
 #lesson .foot .tabs .tab{all:unset;box-sizing:border-box;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.4rem;height:2.7rem;cursor:pointer;
-  background:linear-gradient(var(--tt),var(--tb));border-radius:1.5rem 1.5rem 0 0;font-family:"Baloo Bhaijaan 2","Tahoma",sans-serif;font-weight:800;font-size:1.15rem;color:#fff;-webkit-text-stroke:0;text-shadow:0 .08rem 0 rgba(0,0,0,.28);position:relative;overflow:hidden;transition:height .15s;-webkit-tap-highlight-color:transparent;padding:0 .6rem}
-#lesson .foot .tabs .tab::before{content:"";position:absolute;left:10%;right:10%;top:6%;height:30%;border-radius:62rem;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none;display:block;inset-inline:10%;bottom:auto}
+  background:linear-gradient(var(--tt),var(--tb));border-radius:var(--r-words-tab);font-family:"Baloo Bhaijaan 2","Tahoma",sans-serif;font-weight:800;font-size:var(--fs-1p15rem);color:var(--words-tab-text);-webkit-text-stroke:0;text-shadow:0 .08rem 0 var(--words-tab-shadow);position:relative;overflow:hidden;transition:height .15s;-webkit-tap-highlight-color:transparent;padding:0 .6rem}
+#lesson .foot .tabs .tab::before{content:"";position:absolute;left:10%;right:10%;top:6%;height:30%;border-radius:var(--r-62rem);background:linear-gradient(var(--words-tab-bg),var(--words-tab-bg-2));pointer-events:none;display:block;inset-inline:10%;bottom:auto}
 #lesson .foot .tabs .tab::after{display:none}
-#lesson .foot .tabs .tab[data-tab="words"]{--tt:#a07be8;--tb:#6f4fc4}
-#lesson .foot .tabs .tab[data-tab="practice"]{--tt:#ffd860;--tb:#f4b01c}
+#lesson .foot .tabs .tab[data-tab="words"]{--tt:var(--words-tt-val);--tb:var(--words-tb-val)}
+#lesson .foot .tabs .tab[data-tab="practice"]{--tt:var(--words-tt-val-2);--tb:var(--words-tb-val-2)}
 #lesson .foot .tabs .tab[aria-selected="true"]{height:3.1rem}
 #lesson .foot .tabs .tab[aria-selected="false"]{filter:saturate(.85) brightness(.97);height:2.55rem}
-#lesson .foot .tabs .tab svg{stroke:#fff;filter:drop-shadow(0 .06rem 0 rgba(0,0,0,.25))}
+#lesson .foot .tabs .tab svg{stroke:var(--words-tab-fill);filter:drop-shadow(0 .06rem 0 var(--words-tab-shadow-2))}
 @media (max-aspect-ratio:1/1){#lesson .foot .tabs,#lesson .foot .tabs.many{padding-inline-end:.5rem}}
 /* round 5 fixes: readable "soon" tiles, the counter pill dark glass, the tab bar rounded all round */
-.ew-lsq.soon{background:linear-gradient(#e4eef8,#bccfe3);box-shadow:0 .2rem 0 #98afc9;filter:none;opacity:.8}
-.ew-lsq.soon .ew-lnum{color:#fff;-webkit-text-stroke:.16rem #7f98b8}.ew-lsq.soon .ew-lname{color:#46608a;text-shadow:none}
-.hud{background:linear-gradient(rgba(60,72,150,.9),rgba(39,48,107,.92))}
-#lesson .foot .tabs{border-radius:1.6rem;margin:0 .6rem .5rem;padding:.4rem .5rem 0;overflow:hidden}
+.ew-lsq.soon{background:linear-gradient(var(--words-soon-bg),var(--words-soon-bg-2));box-shadow:0 .2rem 0 var(--words-soon-shadow);filter:none;opacity:.8}
+.ew-lsq.soon .ew-lnum{color:var(--words-ew-lnum-text);-webkit-text-stroke:.16rem var(--words-ew-lnum-col-2)}.ew-lsq.soon .ew-lname{color:var(--words-ew-lname-text-2);text-shadow:none}
+.hud{background:linear-gradient(var(--words-hud-bg-2),var(--words-hud-bg-3))}
+#lesson .foot .tabs{border-radius:var(--r-1p6rem);margin:0 .6rem .5rem;padding:.4rem .5rem 0;overflow:hidden}
 
 /* =====================================================================
    ROUND 6 (Ahmed 2026-11-14, from his phone screenshots)
    ===================================================================== */
 :root[data-theme="words"]{--ws-size:clamp(3.2rem,min(17vw,11.5vh),6.6rem)}   /* the word the child studies / writes: bigger */
 /* the bottom tabs: no dark bar behind them, just the colourful rounded-top tabs */
-#lesson .foot .tabs{background:none;box-shadow:none;border-radius:0;overflow:visible;padding:0;margin:0 .6rem;align-items:flex-end;gap:.35rem;min-height:0}
-#lesson .foot .tabs .tab{border-radius:1.5rem 1.5rem .5rem .5rem;box-shadow:0 .2rem .5rem rgba(22,52,107,.28)}
+#lesson .foot .tabs{background:none;box-shadow:none;border-radius:var(--r-words-tabs-2);overflow:visible;padding:0;margin:0 .6rem;align-items:flex-end;gap:.35rem;min-height:0}
+#lesson .foot .tabs .tab{border-radius:var(--r-words-tab-2);box-shadow:0 .2rem .5rem var(--words-tab-shadow-3)}
 /* the page and subject titles: dark, so they read on the sky */
-.ew-title{color:var(--ew-ink);-webkit-text-stroke:0;text-shadow:0 .08rem 0 rgba(255,255,255,.75);letter-spacing:.02em}
+.ew-title{color:var(--ew-ink);-webkit-text-stroke:0;text-shadow:0 .08rem 0 var(--words-ew-title-shadow-2);letter-spacing:.02em}
 .ew-title[dir=rtl]{-webkit-text-stroke:0}
 /* words tab: the picture sits closer under the buttons; the word is bigger */
 #lesson .vimgwrap{align-self:start;place-items:start center}
@@ -340,7 +340,7 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 .quiz.ep .qhead .qhelpb{margin-inline-start:auto}
 /* Arabic letters on the tiles: a little smaller so they stay inside the button */
 .eptile{overflow:hidden;line-height:1}
-.eptile .ewa{font-size:1.5rem;line-height:1.7}
+.eptile .ewa{font-size:var(--fs-1p5rem);line-height:1.7}
 /* round 6b: the word takes the whole row (big), the speaker and the help bulb stand together under it, always in the same place */
 .quiz.ep .qword{flex-wrap:wrap;justify-content:center;column-gap:.9rem;row-gap:.5rem}
 .quiz.ep .qword b{flex:0 0 100%;text-align:center;font-size:min(var(--ws-size),calc((94vw - 1rem) / (var(--n,5) * .8 + .4)))}
@@ -353,24 +353,24 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 .ewt-tree{display:block;max-width:44rem;margin-inline:auto;direction:ltr}.ewt-ar .ewt-tree{direction:rtl}
 .ewt-tree .ew-unit{margin-bottom:1rem}
 .ewt-tree .ew-lsq,.ewt-tree .ew-wsq{--sq:clamp(3.6rem,17.5vw,5.2rem);padding:.2rem}
-.ewt-tree .ew-lnum{font-size:1.4rem}.ewt-tree .ew-lname{font-size:.7rem;-webkit-line-clamp:2}
-.ewt-tree .ew-wsq b{font-size:.8rem}.ewt-tree .ew-wsq b[dir=rtl]{font-size:.95rem}
+.ewt-tree .ew-lnum{font-size:var(--fs-1p4rem)}.ewt-tree .ew-lname{font-size:var(--fs-p7rem);-webkit-line-clamp:2}
+.ewt-tree .ew-wsq b{font-size:var(--fs-p8rem)}.ewt-tree .ew-wsq b[dir=rtl]{font-size:var(--fs-p95rem)}
 .ewt-tree .ew-ubody{padding:.6rem;gap:.6rem .5rem}.ewt-tree .ew-lrow,.ewt-tree .ew-words{gap:.5rem}
-.ewt-tree .ew-lsq i{font-size:.65rem;bottom:.2rem}
-.ewt-tree .ew-utab{font-size:1.05rem;cursor:pointer}
+.ewt-tree .ew-lsq i{font-size:var(--fs-p65rem);bottom:.2rem}
+.ewt-tree .ew-utab{font-size:var(--fs-1p05rem);cursor:pointer}
 /* not chosen: faded; chosen (all or part): full colour with a check */
 .ewt-pick:not(.soon){opacity:.5;filter:saturate(.55);transition:opacity .15s,filter .15s,transform .15s}
 .ewt-pick.all,.ewt-pick.some{opacity:1;filter:none}
 .ewt-pick.some:not(.all){opacity:.8;filter:saturate(.85)}
-.ew-lsq.ewt-pick.all::after,.ew-wsq.ewt-pick.all::after{content:"✓";position:absolute;z-index:3;top:.2rem;inset-inline-end:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#3cbf62;border:.12rem solid #fff;box-shadow:0 .08rem .2rem rgba(0,0,0,.25);color:#fff;font:800 .85rem/1.05rem "Baloo Bhaijaan 2",sans-serif;text-align:center}
-.ew-utab.ewt-pick.all{box-shadow:0 0 0 .2rem #3cbf62}
-.ewt-weak{background:linear-gradient(#fff,#e6f2ff);border:.15rem solid #fff;border-radius:62rem;box-shadow:0 .16rem 0 #8fc6f4}
+.ew-lsq.ewt-pick.all::after,.ew-wsq.ewt-pick.all::after{content:"✓";position:absolute;z-index:3;top:.2rem;inset-inline-end:.2rem;width:1.3rem;height:1.3rem;border-radius:var(--r-50pc);background:var(--words-all-bg);border:.12rem solid var(--words-all-line);box-shadow:0 .08rem .2rem var(--words-all-shadow);color:var(--words-all-text);font:800 .85rem/1.05rem "Baloo Bhaijaan 2",sans-serif;text-align:center}
+.ew-utab.ewt-pick.all{box-shadow:0 0 0 .2rem var(--words-all-shadow-2)}
+.ewt-weak{background:linear-gradient(var(--words-ewt-weak-bg),var(--words-ewt-weak-bg-2));border:.15rem solid var(--words-ewt-weak-line);border-radius:var(--r-62rem);box-shadow:0 .16rem 0 var(--words-ewt-weak-shadow)}
 /* ROUND 7b: Arabic choices start at the right; the weak-words button under the sentence; the start button at the very end */
 .ewt-ar .ewt-opts,.ewt-ar .ewt-help,.ewt-ar .ewt-weak{direction:rtl;text-align:start}
 .ewt-ar .ewt-chips{direction:rtl}
-.ewt-weak{display:block;margin:.1rem 0 .8rem;padding:.35rem 1.1rem;font-size:1.05rem}
+.ewt-weak{display:block;margin:.1rem 0 .8rem;padding:.35rem 1.1rem;font-size:var(--fs-1p05rem)}
 .ewt-ar .ewt-weak{margin-inline-start:0;margin-inline-end:auto}
-.ewt-weak.on{background:linear-gradient(#ffa59a,#ee4f43);color:#fff;text-shadow:0 .06rem 0 rgba(120,20,10,.5);box-shadow:0 .16rem 0 #a8281f}
+.ewt-weak.on{background:linear-gradient(var(--words-on-bg-3),var(--words-on-bg-4));color:var(--words-on-text);text-shadow:0 .06rem 0 var(--words-on-shadow-2);box-shadow:0 .16rem 0 var(--words-on-shadow-3)}
 .ewt-go{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin:1rem auto 1.5rem;max-width:44rem}
 .ewt-ar .ewt-sum{text-align:center}
 .ewt-tree .ew-lsq.soon .ew-lname{display:none}
@@ -388,33 +388,33 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 .wl-logo .ew-wllogo{margin:0 auto}
 #welcome:not([data-step="curr"]) .wl-logo .ew-wllogo{width:clamp(6rem,24vw,8.5rem)}
 #welcome[data-step="form"] .wl-logo .ew-wllogo{width:clamp(5rem,20vw,7rem)}
-.wl-about .wl-tag{color:#fff;text-shadow:0 1px 0 rgba(22,52,107,.35)}
+.wl-about .wl-tag{color:var(--words-wl-tag-text);text-shadow:0 1px 0 var(--words-wl-tag-shadow)}
 
 .ew-lsq.locked{cursor:pointer}
 .ew-lsq.locked i.lk{display:flex;align-items:center;justify-content:center;gap:.2rem}
-.ewlock{width:1em;height:1em;fill:#f5b61c;stroke:#8a5a00;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ewlock{width:1em;height:1em;fill:var(--words-ewlock-fill);stroke:var(--words-ewlock-fill-2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .jlockbig .ewlock{width:4.5rem;height:4.5rem}
-.rpbtn{color:#16346b}
+.rpbtn{color:var(--words-rpbtn-text)}
 
 /* ROUND 10: text on the light-blue screens is thin and dark (was thick white with an outline); white stays only on coloured buttons / tiles */
-.wl-h,.wl-form label > span,.wl-field > span,.wl-note,.wl-note2,.wl-sum,.wl-tag,.wl-pts,.wl-pts li,.wl-who,.wl-about,.wl-about p,.wl-form,.wl-chip{color:#16346b;-webkit-text-stroke:0;text-shadow:none;paint-order:normal;font-weight:500}
-.wl-about .wl-tag{color:#16346b;text-shadow:none;font-weight:500}
-.wl-form label > span small,.wl-field > span small,.wl-h small{color:#16346b;font-weight:500}
-.wl-form input{font-weight:500;color:#16346b}
+.wl-h,.wl-form label > span,.wl-field > span,.wl-note,.wl-note2,.wl-sum,.wl-tag,.wl-pts,.wl-pts li,.wl-who,.wl-about,.wl-about p,.wl-form,.wl-chip{color:var(--words-wl-h-text);-webkit-text-stroke:0;text-shadow:none;paint-order:normal;font-weight:500}
+.wl-about .wl-tag{color:var(--words-wl-tag-text-2);text-shadow:none;font-weight:500}
+.wl-form label > span small,.wl-field > span small,.wl-h small{color:var(--words-wl-form-text);font-weight:500}
+.wl-form input{font-weight:500;color:var(--words-wl-form-text)}
 .pill.wl-chip{font-weight:500}
 .pill.wl-big,.pill.wl-big small{font-weight:600}
 /* the report as a page in the account area (js/words-report.js) */
 .rp-kids{display:flex;flex-wrap:wrap;gap:.5rem}
-.rp-kid{border:.15rem solid #F2C27A;background:#fff;border-radius:99rem;padding:.5rem 1.1rem;font:inherit;font-weight:800;font-size:1.05rem;color:var(--ol);cursor:pointer}
-.rp-kid.on{background:#FFB21F}
-.rp-one{margin:0;font-size:1.4rem}
+.rp-kid{border:.15rem solid var(--words-rp-kid-line);background:var(--words-rp-kid-bg);border-radius:var(--r-99rem);padding:.5rem 1.1rem;font:inherit;font-weight:800;font-size:var(--fs-1p05rem);color:var(--t-ink);cursor:pointer}
+.rp-kid.on{background:var(--words-on-bg-5)}
+.rp-one{margin:0;font-size:var(--fs-1p4rem)}
 .rp-body{display:flex;flex-direction:column;gap:1rem}
-.rp-sec{margin:0}.rp-sec.weak{border-color:#D8432F}.rp-sec.good{border-color:#2E9E4F}.rp-sec.review{border-color:#E0A21A}
+.rp-sec{margin:0}.rp-sec.weak{border-color:var(--words-weak-line)}.rp-sec.good{border-color:var(--words-good-line)}.rp-sec.review{border-color:var(--words-review-line)}
 .rp-sum{margin:0;max-width:none}
 
 /* map folding (Ahmed 2026-11-16): expand/collapse all (top right), arrow per unit and per lesson; a lesson's words flow right beside it */
 .ew-mapbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;direction:ltr;position:sticky;top:0;z-index:5;padding:.2rem 0 .6rem;pointer-events:none}
-.ew-foldall{pointer-events:auto;display:inline-flex;align-items:center;gap:.4rem;direction:rtl;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1rem;color:#fff;text-shadow:0 .08rem 0 rgba(22,52,107,.6);padding:.3rem .9rem .3rem .6rem;border:.16rem solid #fff;border-radius:62rem;background:linear-gradient(#a9f09a,#2fb04e);box-shadow:0 .2rem 0 #1f8238,0 .5rem .7rem rgba(22,52,107,.22);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ew-foldall{pointer-events:auto;display:inline-flex;align-items:center;gap:.4rem;direction:rtl;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1rem);color:var(--words-ew-foldall-text);text-shadow:0 .08rem 0 var(--words-ew-foldall-shadow);padding:.3rem .9rem .3rem .6rem;border:.16rem solid var(--words-ew-foldall-line);border-radius:var(--r-62rem);background:linear-gradient(var(--words-ew-foldall-bg),var(--words-ew-foldall-bg-2));box-shadow:0 .2rem 0 var(--words-ew-foldall-shadow-2),0 .5rem .7rem var(--words-ew-foldall-shadow-3);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ew-foldall:active{transform:translateY(.15rem)}
 .ew-chev{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;font-style:normal;transition:transform .2s}
 .ew-chev svg,.ew-lfold svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
@@ -423,9 +423,9 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 .ew-utab .ew-chev{position:relative;z-index:1}
 .ew-unit.closed .ew-utab .ew-chev{transform:rotate(90deg)}
 .ew-unit.closed .ew-ubody{display:none}
-.ew-unit.closed .ew-utab{border-bottom:.16rem solid #fff;border-radius:.9rem}
+.ew-unit.closed .ew-utab{border-bottom:.16rem solid var(--words-ew-utab-line);border-radius:var(--r-p9rem)}
 .ew-lwrap{position:relative;flex:none}
-.ew-lfold{position:absolute;z-index:3;top:-.5rem;inset-inline-start:-.5rem;width:1.8rem;height:1.8rem;padding:.25rem;border-radius:50%;border:.14rem solid #fff;background:linear-gradient(#ffe680,#f5b61c);color:var(--ew-ink);box-shadow:0 .1rem .25rem rgba(22,52,107,.3);cursor:pointer}
+.ew-lfold{position:absolute;z-index:3;top:-.5rem;inset-inline-start:-.5rem;width:1.8rem;height:1.8rem;padding:.25rem;border-radius:var(--r-50pc);border:.14rem solid var(--words-ew-lfold-line);background:linear-gradient(var(--words-ew-lfold-bg),var(--words-ew-lfold-bg-2));color:var(--ew-ink);box-shadow:0 .1rem .25rem var(--words-ew-lfold-shadow);cursor:pointer}
 .ew-lfold svg{transition:transform .2s}
 .ew-lrow.closed .ew-lfold svg{transform:rotate(90deg)}
 #ewMapBody .ew-words{display:contents}
@@ -437,7 +437,7 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-opts,#ewTestBody .ewt-help,#ewTestBody .ewt-weak,#ewTestBody .ewt-chips{direction:rtl;text-align:start}
 #ewTestBody .ewt-weak{margin-inline-start:0;margin-inline-end:auto}
 
-.ew-learnpick{pointer-events:auto;direction:rtl;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1rem;color:#fff;text-shadow:0 .08rem 0 rgba(22,52,107,.6);padding:.3rem .9rem;border:.16rem solid #fff;border-radius:62rem;background:linear-gradient(#ffe680,#f5b61c);box-shadow:0 .2rem 0 #b07d0a,0 .5rem .7rem rgba(22,52,107,.22);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ew-learnpick{pointer-events:auto;direction:rtl;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-1rem);color:var(--words-ew-learnpick-text);text-shadow:0 .08rem 0 var(--words-ew-learnpick-shadow);padding:.3rem .9rem;border:.16rem solid var(--words-ew-learnpick-line);border-radius:var(--r-62rem);background:linear-gradient(var(--words-ew-learnpick-bg),var(--words-ew-learnpick-bg-2));box-shadow:0 .2rem 0 var(--words-ew-learnpick-shadow-2),0 .5rem .7rem var(--words-ew-learnpick-shadow-3);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ew-learnpick:active{transform:translateY(.15rem)}
 /* Arabic subject (Ahmed 2026-11-16): the map reads right to left and a lesson's words start on the line under the lesson square (map + test map) */
 #ewMapBody.ew-ar,.ewt-ar .ewt-tree{direction:rtl}

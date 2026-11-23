@@ -9,7 +9,194 @@
  "speakers": {},
  "vocab": [],
  "tabs": [
+  "read",
   "quiz",
   "booklet"
- ]
+ ],
+ "partsSource": {
+  "warm": {
+   "type": "shade",
+   "ex": 1,
+   "page": 6,
+   "task": "Look at the picture and colour the same number of things.",
+   "taskAudio": "../u1l1/q/task-book-shade.mp3",
+   "items": [
+    {
+     "img": "../../pics/dog.png#2",
+     "n": 2,
+     "group": true,
+     "audio": "words/two.mp3"
+    },
+    {
+     "img": "../../pics/cat.png#5",
+     "n": 5,
+     "group": true,
+     "audio": "words/five.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "shade",
+   "ex": 2,
+   "page": 7,
+   "task": "Look at the picture and colour the same number of things.",
+   "taskAudio": "../u1l1/q/task-book-shade.mp3",
+   "items": [
+    {
+     "img": "../../pics/fa-camel2.png#3",
+     "n": 3,
+     "group": true,
+     "audio": "words/three.mp3"
+    },
+    {
+     "img": "../../pics/tulip.png#8",
+     "n": 8,
+     "group": true,
+     "audio": "../u1l10/words/eight.mp3"
+    }
+   ]
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../u1l2/words/one.mp3",
+   "2": "../u1l2/words/two.mp3",
+   "3": "../u1l2/words/three.mp3",
+   "4": "../u1l2/words/four.mp3",
+   "5": "../u1l2/words/five.mp3",
+   "6": "../u1l4/words/six.mp3",
+   "7": "../u1l4/words/seven.mp3",
+   "8": "../u1l4/words/eight.mp3",
+   "9": "../u1l4/words/nine.mp3",
+   "10": "../u1l4/words/ten.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "pic",
+        "img": "../../pics/mscene-u1l1-warm.jpg",
+        "w": 1000,
+        "h": 792
+       }
+      ]
+     },
+     {
+      "say": "Look at the picture and colour the same number of things.",
+      "do": [
+       {
+        "circles": {
+         "rows": [
+          {
+           "n": 2,
+           "icon": "../../pics/dog-face.png"
+          },
+          {
+           "n": 6,
+           "icon": "../../pics/cat-face.png"
+          }
+         ],
+         "slots": 10
+        }
+       }
+      ],
+      "audio": "../u1l1/q/task-book-shade.mp3"
+     },
+     {
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "free",
+        "ih": 360,
+        "top": 20,
+        "frame": false,
+        "bg": "<rect x=\"90\" y=\"0\" width=\"360\" height=\"360\" rx=\"24\" fill=\"#fff\" stroke=\"#e7d5bd\" stroke-width=\"3\"/><rect x=\"590\" y=\"0\" width=\"360\" height=\"360\" rx=\"24\" fill=\"#fff\" stroke=\"#e7d5bd\" stroke-width=\"3\"/>",
+        "items": [
+         {
+          "id": "a0",
+          "img": "../../pics/fa-camel2.png#3",
+          "x": 100,
+          "y": 127,
+          "w": 340,
+          "h": 105
+         },
+         {
+          "id": "a1",
+          "img": "../../pics/tulip.png#8",
+          "x": 600,
+          "y": 97,
+          "w": 340,
+          "h": 165
+         }
+        ]
+       },
+       {
+        "reveal": {
+         "ids": [
+          "a0",
+          "a1"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "say": "Look at the picture and colour the same number of things.",
+      "do": [
+       {
+        "circles": {
+         "rows": [
+          {
+           "n": 3
+          },
+          {
+           "n": 8
+          }
+         ],
+         "slots": 10,
+         "block": true
+        }
+       }
+      ],
+      "audio": "../u1l1/q/task-book-shade.mp3"
+     },
+     {
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   }
+  ]
+ },
+ "layout": "explain",
+ "pages": 2,
+ "pageNums": [
+  6,
+  7
+ ],
+ "tabLabels": {
+  "read": "Lesson"
+ },
+ "readQuiz": true
 }

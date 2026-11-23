@@ -1,0 +1,351 @@
+{
+ "id": "u1l2b",
+ "unit": 1,
+ "lesson": 3,
+ "title": "Let's count! (1 to 5)",
+ "task": "Write the number.",
+ "lines": [],
+ "end": 1,
+ "speakers": {},
+ "vocab": [],
+ "tabs": [
+  "read",
+  "quiz",
+  "workbook"
+ ],
+ "layout": "explain",
+ "pages": 5,
+ "pageNums": [
+  10,
+  10,
+  10,
+  11,
+  11
+ ],
+ "tabLabels": {
+  "read": "Lesson",
+  "quiz": "Exercise",
+  "workbook": "Assessment Book"
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../u1l2/words/one.mp3",
+   "2": "../u1l2/words/two.mp3",
+   "3": "../u1l2/words/three.mp3",
+   "4": "../u1l2/words/four.mp3",
+   "5": "../u1l2/words/five.mp3"
+  },
+  "steps": [
+   {
+    "name": "Point!",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/bird.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          247,
+          44
+         ],
+         [
+          500,
+          44
+         ],
+         [
+          753,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Three.",
+      "audio": "../u1l2/words/three.mp3",
+      "do": [
+       {
+        "add": "3",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 2,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/cat.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          310,
+          44
+         ],
+         [
+          690,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Two.",
+      "audio": "../u1l2/words/two.mp3",
+      "do": [
+       {
+        "add": "2",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 4,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/balloon.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          215,
+          44
+         ],
+         [
+          405,
+          44
+         ],
+         [
+          595,
+          44
+         ],
+         [
+          785,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Four.",
+      "audio": "../u1l2/words/four.mp3",
+      "do": [
+       {
+        "add": "4",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/truck-white.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Write the number.",
+      "do": [
+       {
+        "write": {
+         "text": "1",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../u1l10/../u1l10/q/task-1.mp3"
+     },
+     {
+      "say": "One.",
+      "audio": "../u1l2/words/one.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 5,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/butterfly.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Write the number.",
+      "do": [
+       {
+        "write": {
+         "text": "5",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../u1l10/../u1l10/q/task-1.mp3"
+     },
+     {
+      "say": "Five.",
+      "audio": "../u1l2/words/five.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   }
+  ]
+ },
+ "partsSource": {
+  "warm": {
+   "type": "count",
+   "ex": 1,
+   "page": 10,
+   "typed": true,
+   "task": "Write the number.",
+   "taskAudio": "../u1l10/../u1l10/q/task-1.mp3",
+   "items": [
+    {
+     "img": "../../pics/cat.png#2",
+     "n": 2,
+     "group": true,
+     "audio": "../u1l2/words/two.mp3"
+    },
+    {
+     "img": "../../pics/balloon.png#4",
+     "n": 4,
+     "group": true,
+     "audio": "../u1l2/words/four.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "count",
+   "ex": 2,
+   "page": 11,
+   "typed": true,
+   "task": "Write the number.",
+   "taskAudio": "../u1l10/../u1l10/q/task-1.mp3",
+   "items": [
+    {
+     "img": "../../pics/truck-white.png",
+     "n": 1,
+     "group": true,
+     "audio": "../u1l2/words/one.mp3"
+    },
+    {
+     "img": "../../pics/butterfly.png#5",
+     "n": 5,
+     "group": true,
+     "audio": "../u1l2/words/five.mp3"
+    }
+   ]
+  }
+ }
+}

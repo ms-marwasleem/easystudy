@@ -12,37 +12,37 @@
 .xpl .xa.moving .xb-wing{animation:xflap .16s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 90%}
 .xpl .xa.moving .xb-tail{animation:xflap .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 50%}
 @keyframes xflap{to{transform:scaleY(-.7)}}
-.xpl .xring{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.xpl .xbadge text,.xpl .xfly text{font:400 34px var(--f-title);fill:#fff}
-.xpl .xfly text{font-size:48px}
+.xpl .xring{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1}   /* the gap is longer than the path: a hidden (not yet drawn) stroke leaves no round-cap dot at its end */
+.xpl .xbadge text,.xpl .xfly text{font:400 34px var(--f-title);fill:var(--explainer-xbadge-fill)}
+.xpl .xfly text{font-size:var(--fs-48px)}
 .xpl .xeq rect{fill:var(--c-paper2);stroke:var(--ol);stroke-width:5}
 .xpl .xeq text{font:400 84px var(--f-title);fill:var(--ol)}
-.xpl .xeq.op text{font-size:96px;fill:#fff;stroke:var(--ol);stroke-width:5;paint-order:stroke}
-.xpl .xeq.dim rect{fill:rgba(255,255,255,.55);stroke:var(--c-muted);stroke-dasharray:14 10}
+.xpl .xeq.op text{font-size:var(--fs-96px);fill:var(--explainer-op-fill);stroke:var(--ol);stroke-width:5;paint-order:stroke}
+.xpl .xeq.dim rect{fill:var(--explainer-dim-fill);stroke:var(--c-muted);stroke-dasharray:14 10}
 .xpl .xeq.dim text{fill:var(--c-muted)}
 .xpl .xeq.op.dim text{opacity:.45}
-.xpl .xeq.lit rect{fill:var(--xc);stroke:#fff;stroke-width:6}
-.xpl .xeq.lit text{fill:#fff;stroke:rgba(0,0,0,.25);stroke-width:4;paint-order:stroke}
+.xpl .xeq.lit rect{fill:var(--xc);stroke:var(--explainer-lit-fill);stroke-width:6}
+.xpl .xeq.lit text{fill:var(--explainer-lit-fill);stroke:var(--explainer-lit-fill-2);stroke-width:4;paint-order:stroke}
 /* the writing zone (.fit = size container): the line being said, then the story written like normal text */
 .xpl-cap{container-type:size;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;padding:0 .5rem;
   --xfs:min(11cqh,10cqw,3.4rem);--xf:calc(var(--xfs)*var(--xk,1))}
-.xpl-capt{margin:auto 0;font:700 var(--xf)/1.35 var(--f-read);color:var(--c-on-bg);text-align:center;unicode-bidi:plaintext}
+.xpl-capt{margin:auto 0;font:700 var(--xf)/1.35 var(--f-read);color:var(--t-dark);text-align:center;unicode-bidi:plaintext}   /* caption lines inside a lesson are DARK (Ahmed 2026-11-22) */
 .xpl-capt[dir="rtl"]{font-family:var(--f-ar)}
 .xpl-cap.asking .xpl-capt{display:none}
 .xpl-ask{display:none;gap:clamp(.8rem,4cqw,1.6rem)}
 .xpl-cap.asking .xpl-ask{display:flex}
 /* the child's answer: the app's round number choices */
-.xpl-opt{width:var(--q-choice);height:var(--q-choice);border-radius:50%;border:.22rem solid var(--ol);background:var(--c-paper2);color:var(--ol);
-  font:400 calc(var(--q-choice)*.55) var(--f-title);cursor:pointer;box-shadow:0 .25rem 0 rgba(110,37,9,.45)}
-.xpl-opt.yes{background:var(--c-good);color:#fff;border-color:#fff}
-.xpl-opt.no{animation:xshake .45s;background:var(--c-bad);color:#fff}
+.xpl-opt{width:var(--q-choice);height:var(--q-choice);border-radius:var(--r-50pc);border:.22rem solid var(--ol);background:var(--c-paper2);color:var(--t-ink);
+  font:400 calc(var(--q-choice)*.55) var(--f-title);cursor:pointer;box-shadow:0 .25rem 0 var(--explainer-xpl-opt-shadow)}
+.xpl-opt.yes{background:var(--c-good);color:var(--explainer-yes-text);border-color:var(--explainer-yes-line)}
+.xpl-opt.no{animation:xshake .45s;background:var(--c-bad);color:var(--explainer-no-text)}
 @keyframes xshake{20%,60%{transform:translateX(-.5rem)}40%,80%{transform:translateX(.5rem)}}
 /* the story sentence: written on the page like story text (no boxes); group words in their colour; read-aloud word lights up */
-.xpl-line{display:none;margin:auto 0;text-align:center;font:700 var(--xf)/1.45 var(--f-read);color:var(--c-on-bg)}
+.xpl-line{display:none;margin:auto 0;text-align:center;font:700 var(--xf)/1.45 var(--f-read);color:var(--t-dark)}
 .xpl-cap.built .xpl-line{display:block}
 .xpl-cap.built .xpl-capt{display:none}
 .xpl-cap.asking.built .xpl-line{margin:0;min-height:2.9em}
-.xpl-line .xtw{display:inline-block;border-radius:.3em;transition:background .15s,color .15s}
+.xpl-line .xtw{display:inline-block;border-radius:var(--r-p3em);transition:background .15s,color .15s}
 /* a group's words: plain text with a thick underline in the group's ring colour (no outline on letters) */
 .xpl-line .xtw.xcol{text-decoration:underline .14em var(--xc);text-underline-offset:.18em;text-decoration-skip-ink:none}
 .xpl-line .xtw.reading{background:var(--c-now-bg);color:var(--c-text);box-shadow:0 0 0 .12em var(--c-now-bg)}
@@ -58,19 +58,19 @@
 .xpl-ask .xpick.no{animation:xshake .45s}
 .xpl .xcross{stroke-width:11}
 .xpl .xhit{cursor:pointer;pointer-events:all}
-.xpl .xhold text{font-size:44px}
+.xpl .xhold text{font-size:var(--fs-44px)}
 
 /* the answer with its word as ONE card (Marwa 2026-11-03: number and word not loose with lines under them) */
-.xtw.xcard{display:inline-block;color:var(--c-text);background:var(--c-paper2,#FFF7E8);border-radius:.7rem;padding:.05em .55em;box-shadow:0 .2rem 0 var(--c-paper3,#E8D2A8);text-decoration:none}
+.xtw.xcard{display:inline-block;color:var(--c-text);background:var(--c-paper2,var(--explainer-xcard-bg));border-radius:var(--r-p7rem);padding:.05em .55em;box-shadow:0 .2rem 0 var(--c-paper3,var(--explainer-xcard-shadow));text-decoration:none}
 /* write (Try): the sentence places with a dash under each, the keypad under the writing */
 .xpl-ask .xkeys{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.3rem,1.2cqw,.6rem)}
 .xpl-ask .xkeys .qmn{--q-choice:clamp(2.4rem,min(11cqw,13cqh),3.8rem)}
 .xpl-ask .xkeys .qmn.no,.xpl-ask .xans.no{animation:xshake .45s}
-.xpl-ask .xans.yes{background:var(--c-good);color:#fff}
+.xpl-ask .xans.yes{background:var(--c-good);color:var(--explainer-yes-text)}
 
 /* line scene (Front / Back ends; the end counting starts from lights up) */
-.xpl .xl-end{font:400 40px var(--f-title);fill:rgba(255,255,255,.8);paint-order:stroke;stroke:none}
-.xpl .xl-end.on{fill:#fff;font-size:50px}
+.xpl .xl-end{font:400 40px var(--f-title);fill:var(--explainer-xl-end-fill);paint-order:stroke;stroke:none}
+.xpl .xl-end.on{fill:var(--explainer-on-fill);font-size:var(--fs-50px)}
 
 /* wide = a LINE lesson (data explain.wide): the picture takes the whole width, the answer is written under it, in landscape too */
 .xpl.xwide{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,76fr) minmax(0,24fr)}
@@ -81,10 +81,10 @@
 .xpl.xclockl .xtw.xcard{font-size:calc(var(--xf)*1.6);padding:.1em .6em}
 
 /* the number sentence is written under the picture in LARGE type, part by part, as it is said (Ahmed 2026-11-14) */
-.xpl-line .xtw.xbig{font:400 calc(var(--xf)*2.3)/1.1 var(--f-title);margin:0 .1em;color:var(--c-on-bg)}
+.xpl-line .xtw.xbig{font:400 calc(var(--xf)*2.3)/1.1 var(--f-title);margin:0 .1em;color:var(--t-dark)}
 .xpl-line .xtw.xbig.xcard{padding:.02em .4em}
 .xpl-line .xtw.xbig.xcard{color:var(--c-text)}
-.xpl .xhead text{font:400 118px var(--f-title);fill:#fff;stroke:var(--ol);stroke-width:8;paint-order:stroke;stroke-linejoin:round}
+.xpl .xhead text{font:400 118px var(--f-title);fill:var(--explainer-xhead-fill);stroke:var(--ol);stroke-width:8;paint-order:stroke;stroke-linejoin:round}
 @media (orientation:portrait){.xpl.xtall{grid-template-rows:minmax(0,76fr) minmax(0,24fr)}.xpl.xtall .xpl-cap{--xfs:min(22cqh,9cqw,2.6rem)}}
 
 /* portrait: a book picture scene gets the zone height it needs for the FULL width (picture as wide as possible, number sentence as big as in the addition lesson); the writing takes the rest (Ahmed 2026-11-18) */
@@ -95,13 +95,29 @@
 
 /* Try / Warm Up label sign (Ahmed 2026-11-18) */
 .xpl-stage{position:relative}
-.xkind{position:absolute;top:.5rem;inset-inline-end:.5rem;z-index:3;padding:.2rem .8rem;border-radius:999px;background:var(--c-accent-dk,#c0561b);color:#fff;font-weight:800;font-size:clamp(.8rem,2.8cqw,1.1rem);box-shadow:0 2px 0 rgba(0,0,0,.2);pointer-events:none}
+.xkind{position:absolute;top:.5rem;inset-inline-end:.5rem;z-index:3;padding:.2rem .8rem;border-radius:var(--r-999px);background:var(--c-accent-dk,var(--explainer-xkind-bg));color:var(--explainer-xkind-text);font-weight:800;font-size:var(--fs-explainer-xkind);box-shadow:0 2px 0 var(--explainer-xkind-shadow);pointer-events:none}
 .xkind[hidden]{display:none}
 
 /* number sentence under the picture: larger + a light pop per number / sign (Ahmed 2026-11-18) */
-.xpl-line .xtw.xeq{font:400 calc(var(--xf)*1.7)/1.15 var(--f-title);margin:0 .12em;color:var(--c-on-bg)}
+.xpl-line .xtw.xeq{font:400 calc(var(--xf)*1.7)/1.15 var(--f-title);margin:0 .12em;color:var(--t-dark)}
 @keyframes xpop{0%{transform:scale(.55)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
 .xpl-line .xtw.xpop{animation:xpop .36s ease-out}
 
 /* the Try / Warm Up sign gets its own strip: the picture starts below it and is never covered (Ahmed 2026-11-20) */
 .xpl-stage:has(.xkind:not([hidden])){padding-top:clamp(2.1rem,7cqw,2.8rem);box-sizing:border-box}
+/* SHADE slide (Math 1-1): the 10 circles stand in ONE row under the things */
+.xpl-ask .xcirc{flex-wrap:nowrap;width:100%;gap:clamp(.2rem,1.2cqw,.5rem);margin:0;justify-content:center}
+.xpl-ask .xcirc .qcirc{width:var(--z-circ);flex:none}   /* shade explainer: the fixed circle zone size */
+.xpl-ask .xcrows{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.xcrow{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%}.xcicon{height:calc(var(--z-icon));width:auto;flex:none}
+.xpl-ask .xcrows.xblock{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1rem 2rem}.xpl-ask .xcrows.xblock .xcirc{display:grid;grid-template-columns:repeat(5,var(--z-circ));width:auto;gap:.3rem}
+
+.xpl-ask .xcrows.xblock .xcrow{flex-direction:column;width:auto;gap:.4rem}.xpl-ask .xcrows.xblock .xcicon{height:var(--z-pic);max-width:calc(var(--z-pic)*1.4);object-fit:contain;background:var(--math-mlthings-bg);border-radius:var(--r-1p2rem);padding:.4rem;box-sizing:border-box}
+
+.xpl-ask .xcrows.xblock{display:grid;grid-template-columns:1fr 1fr;justify-items:center;width:100%;gap:0}
+/* landscape / short screens: the circle rows + their icons must fit under the picture (never cut) */
+@media (orientation:landscape){.xpl-ask .xcrows:not(.xblock) .qcirc{width:min(var(--z-circ),4.4vh)}.xpl-ask .xcrows:not(.xblock) .xcicon{height:min(var(--z-icon),6vh)}.xpl-ask .xcrows:not(.xblock){gap:.15rem}.xpl-ask .xcrows.xblock .xcicon{height:min(var(--z-pic),20vh)}.xpl-ask .xcrows.xblock .qcirc{width:min(var(--z-circ),4.4vh)}.xpl-ask .xcrows.xblock .xcirc{grid-template-columns:repeat(5,min(var(--z-circ),4.4vh))}}
+
+/* the direction arrow (front / back) and its start dot are DARK so they show on the page (Ahmed 2026-11-22) */
+.xpl .xdir{stroke:var(--t-dark)}
+.xpl .xdirdot{fill:var(--t-dark);stroke:var(--t-light)}

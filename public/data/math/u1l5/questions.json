@@ -1,8 +1,17 @@
 {
  "sets": [
   {
+   "type": "mxlearn",
+   "task": "What makes 6?",
+   "book": "lesson",
+   "kind": "learn",
+   "items": [
+    {}
+   ],
+   "page": 13
+  },
+  {
    "type": "bond",
-   "ex": 1,
    "page": 18,
    "typed": true,
    "boxed": true,
@@ -25,11 +34,12 @@
      ],
      "audio": "words/one-and-five-make-six.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "warm"
   },
   {
    "type": "bond",
-   "ex": 2,
    "page": 19,
    "typed": true,
    "boxed": true,
@@ -68,11 +78,13 @@
      ],
      "audio": "words/four-and-two-make-six.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "bond",
-   "ex": 3,
+   "ex": 1,
    "page": 19,
    "typed": true,
    "boxed": true,
@@ -253,78 +265,8 @@
      "audio": "words/two.mp3"
     }
    ],
-   "book": "booklet"
-  },
-  {
-   "type": "write",
-   "ex": 2,
-   "page": 14,
-   "task": "Write the word.",
-   "taskAudio": "q/task-3.mp3",
-   "lang": "en",
-   "items": [
-    {
-     "pic": "../../pics/starfish.png#3",
-     "word": "three",
-     "audio": "words/three.mp3"
-    },
-    {
-     "pic": "../../pics/bird.png",
-     "word": "one",
-     "audio": "words/one.mp3"
-    },
-    {
-     "pic": "../../pics/duck.png#2",
-     "word": "two",
-     "audio": "words/two.mp3"
-    },
-    {
-     "pic": "../../pics/trophy.png#9",
-     "word": "nine",
-     "audio": "words/nine.mp3"
-    },
-    {
-     "pic": "../../pics/tomato.png#5",
-     "word": "five",
-     "audio": "words/five.mp3"
-    },
-    {
-     "pic": "../../pics/apple-toon.png#7",
-     "word": "seven",
-     "audio": "words/seven.mp3"
-    },
-    {
-     "pic": "../../pics/almond.png#6",
-     "word": "six",
-     "audio": "words/six.mp3"
-    },
-    {
-     "pic": "../../pics/book.png#8",
-     "word": "eight",
-     "audio": "words/eight.mp3"
-    },
-    {
-     "pic": "../../pics/carrot.png#4",
-     "word": "four",
-     "audio": "words/four.mp3"
-    },
-    {
-     "pic": "../../pics/pencil.png#10",
-     "word": "ten",
-     "audio": "words/ten.mp3"
-    },
-    {
-     "pic": "../../pics/candle.png#6",
-     "word": "six",
-     "audio": "words/six.mp3"
-    },
-    {
-     "pic": "../../pics/hands-u3l4.png",
-     "word": "two",
-     "audio": "words/two.mp3"
-    }
-   ],
-   "book": "booklet"
+   "book": "booklet",
+   "both": true
   },
   {
    "type": "count",

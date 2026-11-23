@@ -165,5 +165,485 @@
   "vocabWrite": "اكتب الكلمة حرف حرف",
   "word": "اضغط على أي كلمة تسمعها"
  },
- "vocabRepeats": 3
+ "vocabRepeats": 3,
+ "partsSource": {
+  "warm": {
+   "type": "link",
+   "ex": 1,
+   "page": 8,
+   "task": "نصِلُ كل صورة بالعدد الصحيح.",
+   "items": [
+    {
+     "word": "3",
+     "pic": "../../pics/frog.png#3"
+    },
+    {
+     "word": "5",
+     "pic": "../../pics/flower.png#5"
+    },
+    {
+     "word": "2",
+     "pic": "../../pics/ice-cream.png#2"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/a62b48f0e4.mp3"
+  },
+  "try": {
+   "type": "link",
+   "ex": 2,
+   "page": 9,
+   "task": "نصِلُ كل صورة بالعدد الصحيح.",
+   "items": [
+    {
+     "word": "1",
+     "pic": "../../pics/airplane.png"
+    },
+    {
+     "word": "4",
+     "pic": "../../pics/pepper-green-bell.png#4"
+    },
+    {
+     "word": "3",
+     "pic": "../../pics/cat.png#3"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/a62b48f0e4.mp3"
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../../math-ar-audio/33307fa285.mp3",
+   "2": "../../math-ar-audio/d7287ea3a6.mp3",
+   "3": "../../math-ar-audio/eaf34ddbf8.mp3",
+   "4": "../../math-ar-audio/c6b58ddd38.mp3",
+   "5": "../../math-ar-audio/3704f61fe7.mp3",
+   "6": "../../math-ar-audio/aa58e3f451.mp3",
+   "7": "../../math-ar-audio/af472ea0bb.mp3",
+   "8": "../../math-ar-audio/9aa73bb6e5.mp3",
+   "9": "../../math-ar-audio/9ac1436afd.mp3",
+   "10": "../../math-ar-audio/00aaa8ea55.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/frog.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "هيا نعد.",
+      "audio": "../../math-ar-audio/2f42da5622.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          753,
+          44
+         ],
+         [
+          500,
+          44
+         ],
+         [
+          247,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "5",
+          "2"
+         ],
+         "answer": "3"
+        }
+       }
+      ]
+     },
+     {
+      "say": "ثلاثة.",
+      "audio": "../../math-ar-audio/eaf34ddbf8.mp3",
+      "do": [
+       {
+        "add": "٣",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 5,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/flower.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "هيا نعد.",
+      "audio": "../../math-ar-audio/2f42da5622.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          804,
+          44
+         ],
+         [
+          652,
+          44
+         ],
+         [
+          500,
+          44
+         ],
+         [
+          348,
+          44
+         ],
+         [
+          196,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "5",
+          "2"
+         ],
+         "answer": "5"
+        }
+       }
+      ]
+     },
+     {
+      "say": "خمسة.",
+      "audio": "../../math-ar-audio/3704f61fe7.mp3",
+      "do": [
+       {
+        "add": "٥",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 2,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/ice-cream.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "هيا نعد.",
+      "audio": "../../math-ar-audio/2f42da5622.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          690,
+          44
+         ],
+         [
+          310,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "5",
+          "2"
+         ],
+         "answer": "2"
+        }
+       }
+      ]
+     },
+     {
+      "say": "اثنان.",
+      "audio": "../../math-ar-audio/d7287ea3a6.mp3",
+      "do": [
+       {
+        "add": "٢",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/airplane.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "4",
+          "3"
+         ],
+         "answer": "1"
+        }
+       }
+      ]
+     },
+     {
+      "say": "واحد.",
+      "audio": "../../math-ar-audio/33307fa285.mp3",
+      "do": [
+       {
+        "add": "١",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 4,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/pepper-green-bell.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "4",
+          "3"
+         ],
+         "answer": "4"
+        }
+       }
+      ]
+     },
+     {
+      "say": "أربعة.",
+      "audio": "../../math-ar-audio/c6b58ddd38.mp3",
+      "do": [
+       {
+        "add": "٤",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/cat.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "4",
+          "3"
+         ],
+         "answer": "3"
+        }
+       }
+      ]
+     },
+     {
+      "say": "ثلاثة.",
+      "audio": "../../math-ar-audio/eaf34ddbf8.mp3",
+      "do": [
+       {
+        "add": "٣",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   }
+  ],
+  "skip": 1,
+  "rtl": true,
+  "lang": "ar"
+ },
+ "layout": "explain",
+ "pages": 7,
+ "pageNums": [
+  8,
+  8,
+  8,
+  8,
+  9,
+  9,
+  9
+ ],
+ "pageLayouts": [
+  "math",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain"
+ ],
+ "readQuiz": true
 }

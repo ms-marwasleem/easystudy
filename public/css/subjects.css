@@ -4,10 +4,10 @@
 .box{position:relative;container-type:size;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh}
 .box .cube{height:min(74cqh,78cqw);aspect-ratio:200/210;flex:none}
 .box .cube > svg{width:100%;height:100%;display:block}
-.box .name{font-size:clamp(0.875rem,min(11cqh,13cqw),2.25rem);-webkit-text-stroke-width:0.09rem;white-space:nowrap}
+.box .name{font-size:var(--fs-subjects-name);-webkit-text-stroke-width:0.09rem;white-space:nowrap}
 .box .name.ar{font-family:var(--f-ui);font-weight:800}
-.box .tag{position:absolute;top:calc(50% - min(37cqh,39cqw) + 9cqh);right:6%;font-family:var(--f-title);font-size:clamp(0.6875rem,min(8cqh,9cqw),1.375rem);color:var(--c-white);
-  -webkit-text-stroke:0.07rem var(--ol);paint-order:stroke fill;background:var(--hud);border-radius:62.4375rem;padding:.1em .8em;display:flex;align-items:center;gap:.3em}
+.box .tag{position:absolute;top:calc(50% - min(37cqh,39cqw) + 9cqh);right:6%;font-family:var(--f-title);font-size:var(--fs-subjects-tag);color:var(--c-white);
+  -webkit-text-stroke:0.07rem var(--ol);paint-order:stroke fill;background:var(--hud);border-radius:var(--r-62p4375rem);padding:.1em .8em;display:flex;align-items:center;gap:.3em}
 .box .tag svg{width:1.1em;height:1.1em}
 .box.soon .bkimg{filter:brightness(1.22) saturate(.9)}   /* soon: the book itself is lighter, the Soon label (drawn on the book) stays clear */
 /* 3 books (عام / تجريبي, Marwa 2026-11-05): side by side in landscape, one above the other in portrait */

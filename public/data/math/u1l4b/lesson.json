@@ -15,11 +15,14 @@
   "workbook"
  ],
  "layout": "explain",
- "pages": 3,
+ "pages": 6,
  "pageNums": [
   16,
   16,
-  16
+  16,
+  17,
+  17,
+  17
  ],
  "tabLabels": {
   "read": "Lesson",
@@ -58,6 +61,20 @@
          "",
          ""
         ]
+       },
+       {
+        "add": "Point and count",
+        "card": true,
+        "color": "blue"
+       }
+      ],
+      "say": "When we count, we point to each picture and say its number.",
+      "gap": 600
+     },
+     {
+      "do": [
+       {
+        "line": "clear"
        }
       ]
      },
@@ -185,7 +202,7 @@
      },
      {
       "say": "Nine.",
-      "audio": "../u1l4/words/nine.mp3",
+      "audio": "words/nine.mp3",
       "do": [
        {
         "add": "9",
@@ -255,7 +272,7 @@
      },
      {
       "say": "Six.",
-      "audio": "../u1l4/words/six.mp3",
+      "audio": "words/six.mp3",
       "do": [
        {
         "add": "6",
@@ -266,7 +283,191 @@
       "gap": 1400
      }
     ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 8,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/butterfly.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Write the number.",
+      "do": [
+       {
+        "write": {
+         "text": "8",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../u1l10/../u1l10/q/task-1.mp3"
+     },
+     {
+      "say": "Eight.",
+      "audio": "words/eight.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 10,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/ice-cream.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Write the number.",
+      "do": [
+       {
+        "write": {
+         "text": "10",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../u1l10/../u1l10/q/task-1.mp3"
+     },
+     {
+      "say": "Ten.",
+      "audio": "../u1l10/words/ten.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/bike.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Write the number.",
+      "do": [
+       {
+        "write": {
+         "text": "3",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../u1l10/../u1l10/q/task-1.mp3"
+     },
+     {
+      "say": "Three.",
+      "audio": "words/three.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
    }
   ]
+ },
+ "partsSource": {
+  "warm": {
+   "type": "count",
+   "ex": 1,
+   "page": 16,
+   "typed": true,
+   "task": "Write the number.",
+   "taskAudio": "../u1l10/../u1l10/q/task-1.mp3",
+   "items": [
+    {
+     "img": "../../pics/rabbit.png#9",
+     "n": 9,
+     "group": true,
+     "audio": "words/nine.mp3"
+    },
+    {
+     "img": "../../pics/ball-blue.png#6",
+     "n": 6,
+     "group": true,
+     "audio": "words/six.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "count",
+   "ex": 2,
+   "page": 17,
+   "typed": true,
+   "task": "Write the number.",
+   "taskAudio": "../u1l10/../u1l10/q/task-1.mp3",
+   "items": [
+    {
+     "img": "../../pics/butterfly.png#8",
+     "n": 8,
+     "group": true,
+     "audio": "words/eight.mp3"
+    },
+    {
+     "img": "../../pics/ice-cream.png#10",
+     "n": 10,
+     "group": true,
+     "audio": "../u1l10/words/ten.mp3"
+    },
+    {
+     "img": "../../pics/bike.png#3",
+     "n": 3,
+     "group": true,
+     "audio": "words/three.mp3"
+    }
+   ]
+  }
  }
 }

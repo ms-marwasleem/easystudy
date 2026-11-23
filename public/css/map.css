@@ -9,48 +9,48 @@
 /* the page title: small, WHITE on the coloured background, fixed over the top of the map (does not scroll). It sits on the map screen in the
    map's grid cell, so its left edge lines up with the home button and the toggle's right edge with the star counter (Marwa 2026-11-05) */
 #map>.mtitle{grid-row:2;grid-column:1;align-self:start;position:relative;height:0;z-index:5;pointer-events:none}
-.mtitle>div{position:absolute;left:0;top:1.3rem;line-height:1.05;font-size:1rem}
-.mtitle b{display:block;font-family:var(--f-title);font-weight:400;font-size:1.25em;color:var(--c-white);text-shadow:0 .08em .15em rgba(0,0,0,.35)}
+.mtitle>div{position:absolute;left:0;top:1.3rem;line-height:1.05;font-size:var(--fs-1rem)}
+.mtitle b{display:block;font-family:var(--f-title);font-weight:400;font-size:var(--fs-1p25em);color:var(--c-white);text-shadow:0 .08em .15em var(--map-mtitle-shadow)}
 .mtitle b.ar{font-family:var(--f-ui);font-weight:800}
-.mtitle small{display:block;font-family:var(--f-ui);font-weight:600;font-size:.7em;color:var(--c-white);letter-spacing:.03em;text-shadow:0 .08em .15em rgba(0,0,0,.35)}
+.mtitle small{display:block;font-family:var(--f-ui);font-weight:600;font-size:var(--fs-p7em);color:var(--c-white);letter-spacing:.03em;text-shadow:0 .08em .15em var(--map-mtitle-shadow)}
 /* the big lettering (white, chunky, tilted letters) is kept for the unit books */
-.gt{font-family:var(--f-logo);font-weight:400;color:#fff;letter-spacing:.02em;text-shadow:0 0.05em 0 var(--ol),0.025em 0 0 var(--ol),-0.025em 0 0 var(--ol),0 -0.025em 0 var(--ol)}
+.gt{font-family:var(--f-logo);font-weight:400;color:var(--map-gt-text);letter-spacing:.02em;text-shadow:0 0.05em 0 var(--ol),0.025em 0 0 var(--ol),-0.025em 0 0 var(--ol),0 -0.025em 0 var(--ol)}
 .gt .w{display:inline-block;white-space:nowrap}.gt i{font-style:normal;display:inline-block}
 .gt i:nth-child(3n+1){transform:rotate(-4deg) translateY(.02em)}.gt i:nth-child(3n+2){transform:rotate(3deg) scale(1.1)}.gt i:nth-child(3n){transform:rotate(-2deg) translateY(-.04em)}
 .gt.ar{font-family:var(--f-ui);font-weight:800}
 /* the road: ONE soft orange-tan band; a little deeper where the car has already driven */
 .jroad{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
-.jroad .rdash{stroke:#fff;opacity:.85}   /* dashed white centre line, like a car road */
+.jroad .rdash{stroke:var(--map-rdash-fill);opacity:.85}   /* dashed white centre line, like a car road */
 .jroad .rbase{stroke:var(--road)}.jroad .rdone{stroke:var(--road-done)}
 /* a unit: a small book with its number on the cover */
 .jend{position:absolute;z-index:2;transform:translateX(-50%)}
 .ubox{position:relative;cursor:pointer;width:4.7em;line-height:0}
-.ubox img{width:100%;height:auto;display:block;filter:drop-shadow(0 0.2rem 0 rgba(80,35,0,.28));pointer-events:none}
+.ubox img{width:100%;height:auto;display:block;filter:drop-shadow(0 0.2rem 0 var(--map-ubox-shadow));pointer-events:none}
 /* unit word + number in the middle of the whole book (left-right), and in the middle of its blue cover (top-bottom) (Marwa 2026-11-05) */
 .ubox b{position:absolute;left:0;right:0;top:4%;height:70%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.9}
-.ubox b small{font-size:.8em;line-height:1;text-box:trim-both cap alphabetic;margin-bottom:.25em}.ubox b .n{font-size:1.7em;line-height:1;text-box:trim-both cap alphabetic}
-.ubox b.lab{font-size:.72em;line-height:1.15;text-align:center;padding:0 .1em}.ubox b.lab span{display:block}
-.ubox.locked b{top:3%;height:44%}.ubox.locked b .n{font-size:1.3em}
+.ubox b small{font-size:var(--fs-p8em);line-height:1;text-box:trim-both cap alphabetic;margin-bottom:.25em}.ubox b .n{font-size:var(--fs-1p7em);line-height:1;text-box:trim-both cap alphabetic}
+.ubox b.lab{font-size:var(--fs-p72em);line-height:1.15;text-align:center;padding:0 .1em}.ubox b.lab span{display:block}
+.ubox.locked b{top:3%;height:44%}.ubox.locked b .n{font-size:var(--fs-1p3em)}
 .ubox.soon img{filter:saturate(.3) brightness(1.12) opacity(.6)}.ubox.soon b{opacity:.75}
-.usoon{position:absolute;left:50%;bottom:-.5em;transform:translateX(-50%);font-family:var(--f-title);font-size:.72em;line-height:1;color:#fff;background:var(--c-soon);border-radius:1em;padding:.2em .7em .28em;box-shadow:0 0.15rem 0 var(--c-soon-dk)}
+.usoon{position:absolute;left:50%;bottom:-.5em;transform:translateX(-50%);font-family:var(--f-title);font-size:var(--fs-p72em);line-height:1;color:var(--map-usoon-text);background:var(--c-soon);border-radius:var(--r-1em);padding:.2em .7em .28em;box-shadow:0 0.15rem 0 var(--c-soon-dk)}
 .uchain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* a lesson: the old look (cream rounded square, green edge, green number) with its three stars above; its name is written on the page beside it */
 .jl{position:absolute;z-index:3;width:0;height:0}
 .jbox{position:absolute;left:0;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;cursor:pointer}
 .js{display:flex;align-items:flex-end;gap:0;margin-bottom:-.6em;position:relative;z-index:3}
 .js span{display:block;width:1.45em;height:1.45em}.js span:nth-child(2){width:1.85em;height:1.85em;transform:translateY(-.25em)}   /* bigger stars, sitting on the circle (Marwa 2026-11-04) */
-.js svg{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(90,52,24,.3))}
-.jcard{position:relative;width:2.5em;height:2.5em;border-radius:50%;display:grid;place-items:center;background:linear-gradient(var(--btn1),var(--btn2));border:var(--btn-edge) solid var(--btn-rim);box-shadow:var(--btn-shadow);padding:0}
-.jcard::before{content:"";position:absolute;inset:.17em;border-radius:50%;border:0.075em solid rgba(255,225,200,.5);pointer-events:none}
-.jcard::after{content:"";position:absolute;left:14%;top:7%;width:46%;height:20%;border-radius:62.4375rem;background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,.1));transform:rotate(-12deg);pointer-events:none}
-.jn{font-family:var(--f-logo);font-weight:400;font-size:1.4em;color:var(--c-white);line-height:1;text-box:trim-both cap alphabetic;display:block;text-align:center;text-shadow:var(--btn-text-shadow);position:relative;z-index:1}
-.jn.two{font-size:1.05em;white-space:nowrap}
-.jt{position:absolute;z-index:3;margin-top:.45em;transform:translateX(-50%) rotate(-2deg);width:max-content;max-width:min(12.5em,86vw);white-space:normal;text-align:center;font-size:1.05em;line-height:1.1;
-  background:linear-gradient(var(--btn1),var(--btn2));border:var(--btn-edge) solid var(--btn-rim);border-radius:1em;padding:.18em .8em .26em;box-shadow:var(--btn-shadow);cursor:pointer}
+.js svg{width:100%;height:100%;filter:drop-shadow(0 2px 0 var(--map-js-shadow))}
+.jcard{position:relative;width:2.5em;height:2.5em;border-radius:var(--r-50pc);display:grid;place-items:center;background:linear-gradient(var(--btn1),var(--btn2));border:var(--btn-edge) solid var(--btn-rim);box-shadow:var(--btn-shadow);padding:0}
+.jcard::before{content:"";position:absolute;inset:.17em;border-radius:var(--r-50pc);border:0.075em solid var(--map-jcard-line);pointer-events:none}
+.jcard::after{content:"";position:absolute;left:14%;top:7%;width:46%;height:20%;border-radius:var(--r-62p4375rem);background:linear-gradient(90deg,var(--map-jcard-bg),var(--map-jcard-bg-2));transform:rotate(-12deg);pointer-events:none}
+.jn{font-family:var(--f-logo);font-weight:400;font-size:var(--fs-1p4em);color:var(--c-white);line-height:1;text-box:trim-both cap alphabetic;display:block;text-align:center;text-shadow:var(--btn-text-shadow);position:relative;z-index:1}
+.jn.two{font-size:var(--fs-1p05em);white-space:nowrap}
+.jt{position:absolute;z-index:3;margin-top:.45em;transform:translateX(-50%) rotate(-2deg);width:max-content;max-width:min(12.5em,86vw);white-space:normal;text-align:center;font-size:var(--fs-1p05em);line-height:1.1;
+  background:linear-gradient(var(--btn1),var(--btn2));border:var(--btn-edge) solid var(--btn-rim);border-radius:var(--r-1em);padding:.18em .8em .26em;box-shadow:var(--btn-shadow);cursor:pointer}
 .jt.gt{font-family:var(--f-title);letter-spacing:.03em}
 .jt.ar{font-family:var(--f-ui);font-weight:800}
-:is(.jl,.gl).soon .jcard{opacity:.6;background:linear-gradient(color-mix(in srgb,var(--btn1) 30%,#c4b4a6),color-mix(in srgb,var(--btn2) 30%,#a99686));border-color:color-mix(in srgb,var(--btn-rim) 30%,#7d6a5c)}   /* greyed by colour, not by a filter (see below) */
-.jsoon{font-family:var(--f-title);font-size:.62em;line-height:1;color:#fff;background:var(--c-soon);border-radius:1em;padding:.2em .7em .28em;margin-bottom:-.2em;position:relative;z-index:3;box-shadow:0 0.12rem 0 var(--c-soon-dk)}
+:is(.jl,.gl).soon .jcard{opacity:.6;background:linear-gradient(color-mix(in srgb,var(--btn1) 30%,var(--map-jl-bg)),color-mix(in srgb,var(--btn2) 30%,var(--map-jl-bg-2)));border-color:color-mix(in srgb,var(--btn-rim) 30%,var(--map-jl-line))}   /* greyed by colour, not by a filter (see below) */
+.jsoon{font-family:var(--f-title);font-size:var(--fs-p62em);line-height:1;color:var(--map-jsoon-text);background:var(--c-soon);border-radius:var(--r-1em);padding:.2em .7em .28em;margin-bottom:-.2em;position:relative;z-index:3;box-shadow:0 0.12rem 0 var(--c-soon-dk)}
 .jt.soon{opacity:.7;white-space:normal;max-width:10em}
 :is(.jl,.gl).locked .jcard{overflow:visible}
 .jlockbig{display:block;width:7rem}.jlockbig svg{width:100%}
@@ -58,7 +58,7 @@
 :is(.jl,.gl).open[data-touched="0"] .js{opacity:.75}
 /* not opened yet = a bit paler. NEVER a CSS filter on the map's many circles / names / page signs: Safari (iPad) then used gigabytes of memory,
    the map never showed (blurry piece) and the page reloaded again and again (2026-11-07). A white veil + opacity gives the same look. */
-:is(.jl,.gl).open[data-touched="0"] .jcard,.jt[data-touched="0"]{background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),linear-gradient(var(--btn1),var(--btn2))}
+:is(.jl,.gl).open[data-touched="0"] .jcard,.jt[data-touched="0"]{background:linear-gradient(var(--map-jl-bg-3),var(--map-jl-bg-3)),linear-gradient(var(--btn1),var(--btn2))}
 :is(.jl,.gl).open[data-touched="0"] .jcard,.jt[data-touched="0"]:not(.soon),.jpg[data-touched="0"]{opacity:.85}.jt.soon[data-touched="0"]{opacity:.6}
 /* page signs: the old speech-bubble cards (white, coloured edge + number), standing ON the road left / right in turn, tied to it by a small dotted line */
 .jpg{position:absolute;z-index:2;--sb:2.3em;display:flex;align-items:center;font-size:var(--fs)}
@@ -66,7 +66,7 @@
 .jsl{display:block;height:0;border-top:0.2rem dotted var(--c-dots);flex:none}
 .jpm{--g:var(--c-good);--bg:var(--sign-bg);position:relative;flex:none;min-width:calc(var(--sb)*1.2);height:calc(var(--sb)*1.18);padding:0 .35em;border-radius:calc(var(--sb)*.3);
   display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(var(--c-paper2),var(--bg));border:2px solid var(--g);
-  box-shadow:0 0.1875rem 0 rgba(90,52,24,.3);font-family:var(--f-title);font-weight:400;color:var(--g);line-height:1}
+  box-shadow:0 0.1875rem 0 var(--map-jpm-shadow);font-family:var(--f-title);font-weight:400;color:var(--g);line-height:1}
 .jpm small{display:none;font-size:max(0.625rem,calc(var(--sb)*.26));white-space:nowrap}
 .jpm b{font-weight:400;font-size:calc(var(--sb)*.62);line-height:.95}
 .jpm::before{content:"";position:absolute;inset:-0.25rem -0.1875rem}
@@ -75,21 +75,21 @@
 .jpm.pts{--g:var(--sign-pts);--bg:var(--sign-pts-bg)}.jpm.bk{--g:var(--sign-bk);--bg:var(--sign-bk-bg)}.jpm.ex,.jpm.rv{--g:var(--sign-ex);--bg:var(--sign-ex-bg)}
 .jpm .jex{display:block;width:calc(var(--sb)*.62);height:calc(var(--sb)*.62)}.jpm .jex svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* a tool: an outline gear with the tool's name inside */
-.jpm.tl{--g:var(--sign-tl);background:var(--gear-img) center/100% 100% no-repeat;border:0;box-shadow:none;width:3.9em;height:3.9em;min-width:0;max-width:none;max-height:none;padding:0;border-radius:0}
+.jpm.tl{--g:var(--sign-tl);background:var(--gear-img) center/100% 100% no-repeat;border:0;box-shadow:none;width:3.9em;height:3.9em;min-width:0;max-width:none;max-height:none;padding:0;border-radius:var(--r-map-tl)}
 .jpm.tl small{display:none}
-.jpm .jex.jtx{width:auto;height:auto;font-size:.82em;font-weight:700;letter-spacing:.04em;color:var(--c-tool-ink);line-height:1.05;text-align:center;white-space:nowrap;-webkit-text-stroke:0;text-shadow:none}
+.jpm .jex.jtx{width:auto;height:auto;font-size:var(--fs-p82em);font-weight:700;letter-spacing:.04em;color:var(--c-tool-ink);line-height:1.05;text-align:center;white-space:nowrap;-webkit-text-stroke:0;text-shadow:none}
 .jpm.soon{opacity:.6}.jlk{width:calc(var(--sb)*.42);display:block}.jlk svg{width:100%;display:block}
 .jcar{position:absolute;width:var(--cw);transform:translate(-50%,-50%);z-index:4;pointer-events:none}
 .jcar svg{width:100%;display:block}
 /* the bookmarks hanging under the page: Marwa's shield shape, gold edge, the book's colour, the name; only the kinds the subject has */
 .mtabs{width:100%;display:flex;justify-content:center;align-items:flex-start;gap:.5rem;margin-top:0;position:relative;z-index:2;pointer-events:none}
 .mtabs:empty{display:none}
-.mtab{pointer-events:auto;--c:var(--tab-bk0);--c2:var(--tab-bk0-dk);position:relative;width:5.4rem;height:3.5rem;padding:0 0 .6rem;display:grid;place-items:center;color:#fff;font-family:var(--f-title);font-size:.85rem;line-height:1;text-shadow:0.06rem 0.08rem 0 rgba(30,10,0,.7);
+.mtab{pointer-events:auto;--c:var(--tab-bk0);--c2:var(--tab-bk0-dk);position:relative;width:5.4rem;height:3.5rem;padding:0 0 .6rem;display:grid;place-items:center;color:var(--map-mtab-text);font-family:var(--f-title);font-size:var(--fs-p85rem);line-height:1;text-shadow:0.06rem 0.08rem 0 var(--map-mtab-shadow);
   background:var(--c-gold);clip-path:polygon(4% 0,96% 0,100% 8%,100% 70%,50% 100%,0 70%,0 8%);transition:transform .15s}
-.mtab::before{content:"";position:absolute;inset:.22rem .22rem .3rem;background:linear-gradient(105deg,rgba(255,255,255,.25) 0 14%,transparent 15%),linear-gradient(var(--c),var(--c2));clip-path:polygon(4% 0,96% 0,100% 8%,100% 70%,50% 100%,0 70%,0 8%)}
+.mtab::before{content:"";position:absolute;inset:.22rem .22rem .3rem;background:linear-gradient(105deg,var(--map-mtab-bg) 0 14%,transparent 15%),linear-gradient(var(--c),var(--c2));clip-path:polygon(4% 0,96% 0,100% 8%,100% 70%,50% 100%,0 70%,0 8%)}
 .mtab span{position:relative;max-width:92%;text-align:center}
-.mtab.mt-pts{--c:var(--tab-pts);--c2:var(--tab-pts-dk)}.mtab.mt-bk{--c:var(--tab-bk);--c2:var(--tab-bk-dk)}.mtab.mt-tl{--c:var(--tab-tl);--c2:var(--tab-tl-dk);color:#fff}.mtab.mt-ex{--c:var(--tab-ex);--c2:var(--tab-ex-dk)}
-.mtab.on{transform:translateY(.4rem) scale(1.07);background:#fff}
+.mtab.mt-pts{--c:var(--tab-pts);--c2:var(--tab-pts-dk)}.mtab.mt-bk{--c:var(--tab-bk);--c2:var(--tab-bk-dk)}.mtab.mt-tl{--c:var(--tab-tl);--c2:var(--tab-tl-dk);color:var(--map-mt-tl-text)}.mtab.mt-ex{--c:var(--tab-ex);--c2:var(--tab-ex-dk)}
+.mtab.on{transform:translateY(.4rem) scale(1.07);background:var(--map-on-bg)}
 .mtabs:has(.on) .mtab:not(.on){filter:saturate(.6) brightness(.92)}
 
 /* ---------- GRID VIEW: the map's second face (js/map.js buildGrid). Top-right toggle (#mapView) switches road <-> grid; the choice is remembered. ---------- */
@@ -97,11 +97,11 @@
 #map[data-view="grid"] .journey{height:0!important;overflow:hidden;visibility:hidden;pointer-events:none}
 #map[data-view="grid"] .mtabs{display:none}
 #map:not([data-view="grid"]) .mgrid{display:none}
-.mgrid{--g:1rem;position:relative;width:100%;max-width:44rem;margin:0 auto;padding:2.6rem 0 1rem;font-size:1rem;display:flex;flex-direction:column;gap:1.1rem}
+.mgrid{--g:1rem;position:relative;width:100%;max-width:44rem;margin:0 auto;padding:2.6rem 0 1rem;font-size:var(--fs-1rem);display:flex;flex-direction:column;gap:1.1rem}
 .gu{display:flex;align-items:flex-start;gap:.7rem}
-.gub{flex:none;width:4.2rem;cursor:pointer;line-height:0;font-size:.9rem}
+.gub{flex:none;width:4.2rem;cursor:pointer;line-height:0;font-size:var(--fs-p9rem)}
 .gub img{width:100%;height:auto;display:block}
-.gub .usoon{font-size:.6rem}
+.gub .usoon{font-size:var(--fs-p6rem)}
 .gcells{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(3.5rem,1fr));gap:.55rem .4rem;align-items:start}
 .gc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;min-height:4.2rem}
 .gc:active{transform:scale(.93)}
@@ -114,19 +114,19 @@
 .gl .js svg{display:block}
 .gl .jsoon{max-width:100%;white-space:nowrap}
 /* the lesson's name, small, under its circle (Marwa 2026-11-04) */
-.gname{display:block;max-width:100%;margin-top:.2rem;font-family:var(--f-title);font-size:.58rem;line-height:1.12;color:var(--c-white);text-shadow:0 .06rem .12rem rgba(0,0,0,.35);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.gname{display:block;max-width:100%;margin-top:.2rem;font-family:var(--f-title);font-size:var(--fs-p58rem);line-height:1.12;color:var(--c-white);text-shadow:0 .06rem .12rem var(--map-gname-shadow);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .gl.soon .gname{opacity:.55}
 /* tests / reviews / tools: the red sign (or the tool's name) with its label, straight after their lesson */
 .gt{gap:.2rem}
 .gc.gt{flex-direction:column-reverse;justify-content:flex-end;padding-top:1.05rem}   /* the test's name sits UNDER its icon, like the lesson names (Ahmed 2026-11-16) */
-.gc.gt small{font-family:var(--f-title);font-size:.58rem;line-height:1.12;color:var(--c-white);white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere;text-shadow:0 .06rem .12rem rgba(0,0,0,.35)}   /* only the grid's test label: the unit book's word 'Unit' (.ubox b.gt small) stays white (Marwa 2026-11-04) */
-.gt .jex{display:block;width:2.2rem;height:2.2rem;padding:.35rem;box-sizing:border-box;border-radius:.7rem;border:2px solid var(--sign-ex);background:linear-gradient(var(--c-paper2),var(--sign-ex-bg));color:var(--sign-ex);box-shadow:0 .15rem 0 rgba(90,52,24,.3)}
+.gc.gt small{font-family:var(--f-title);font-size:var(--fs-p58rem);line-height:1.12;color:var(--c-white);white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere;text-shadow:0 .06rem .12rem var(--map-gt-shadow)}   /* only the grid's test label: the unit book's word 'Unit' (.ubox b.gt small) stays white (Marwa 2026-11-04) */
+.gt .jex{display:block;width:2.2rem;height:2.2rem;padding:.35rem;box-sizing:border-box;border-radius:var(--r-p7rem);border:2px solid var(--sign-ex);background:linear-gradient(var(--c-paper2),var(--sign-ex-bg));color:var(--sign-ex);box-shadow:0 .15rem 0 var(--map-jex-shadow)}
 .gt .jex svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.gt.tl small{display:none}.gt.tl .jex{background:var(--gear-img) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;color:var(--c-tool-ink);font-size:.78rem;font-weight:700;letter-spacing:.03em;line-height:1;white-space:nowrap;display:grid;place-items:center;width:3rem;height:3rem;padding:0}
+.gt.tl small{display:none}.gt.tl .jex{background:var(--gear-img) center/100% 100% no-repeat;border:0;border-radius:var(--r-map-jex);box-shadow:none;color:var(--c-tool-ink);font-size:var(--fs-p78rem);font-weight:700;letter-spacing:.03em;line-height:1;white-space:nowrap;display:grid;place-items:center;width:3rem;height:3rem;padding:0}
 .gt b{font-weight:400}
 
 /* map view toggle (road / grid): a white icon at the top-right, its right edge under the star counter, same white as the subject title */
-.mview{position:absolute;right:0;top:1.3rem;width:2.1rem;height:2.1rem;padding:.2rem;border:0;background:none;cursor:pointer;color:var(--c-white);pointer-events:auto;filter:drop-shadow(0 .08rem .12rem rgba(0,0,0,.35))}
+.mview{position:absolute;right:0;top:1.3rem;width:2.1rem;height:2.1rem;padding:.2rem;border:0;background:none;cursor:pointer;color:var(--c-white);pointer-events:auto;filter:drop-shadow(0 .08rem .12rem var(--map-mview-shadow))}
 .mview svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mview:active{transform:scale(.9)}
 

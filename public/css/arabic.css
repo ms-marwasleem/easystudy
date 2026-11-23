@@ -28,7 +28,7 @@
 #lesson.ar.q-short .qsrc{gap:0.75rem}
 #lesson.ar.q-short .qarr{width:2.125rem;height:2.125rem}
 #lesson.ar.q-short .qsb{height:1.875rem}
-#lesson.ar.q-short .qtask{font-size:clamp(0.875rem,2.4vw,1.1875rem)}
+#lesson.ar.q-short .qtask{font-size:var(--fs-arabic-qtask)}
 /* smaller listen icon beside a story paragraph */
 .who.say{width:1.75rem;height:1.75rem}.who.say svg{width:1.3125rem;height:1.3125rem}
 

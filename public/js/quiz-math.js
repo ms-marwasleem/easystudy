@@ -4,7 +4,7 @@
              optional "options":[3,6,2,9] (else a keypad 0-10, "max" on the item changes the top number).
    bond    = number tree (book: 5 -> 3 and ?). item: {whole:5, parts:[3,null]} or {whole:null, parts:[3,2]}: tap the missing number. optional "options".
    bigger  = pick the bigger / smaller number. item: {nums:[3,7], find:"bigger"|"smaller", dots:true}; "dots":true shows red dots under each number.
-   count   = count the pictures and tap the number. item: {img:"apple.png", n:4, options:[3,4,5]} (no options = keypad 0-10); no "img" = red dots; "group":true = the picture already shows all n, shown once. Count pictures are ONE unit repeated: write "img":"../../pics/bee.png#4" (core.js cpicFill) — never a library picture per count. "cols" sets the pictures per row.
+   count   = count the pictures and tap the number. item: {img:"../../pics/apple-toon.png", n:4, options:[3,4,5]} (no options = keypad 0-10); no "img" = red dots; "group":true = the picture already shows all n, shown once. Count pictures are ONE unit repeated: write "img":"../../pics/bee.png#4" (core.js cpicFill) — never a library picture per count. "cols" sets the pictures per row.
    mwrite  = the child WRITES a number sentence or an answer on lines (like the word writing), with the app's own keypad: 0-9 and + − = (no phone keyboard).
              item: {pics, ask, lead:"Addition sentence:", word:"3 + 4 = 7", tail:"bicycles" (a card after the lines), keys:"0123456789+−=" (default digits), askAudio, audio}
              a wrong key: the line shakes with a soft buzz; done: the full sentence is said (audio), then on.
@@ -37,11 +37,12 @@ function mNumline(box,q,s,run){
     if(v!==ans[g]) return false; const c=gaps[g]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+g*60,.05); g++;
     if(g<gaps.length) gaps[g].classList.add('cur'); else qxWin(line,q,1600); return true; });
 }
-function mBond(box,q,s,run){
+function mBond(box,q,s,run){   // ONE look for every language/subject: numbers are written in SQUARE boxes (Ahmed 2026-11-21); the shape never depends on a set's task text or flag
+
   const parts=q.parts, miss=q.whole==null?-1:parts.findIndex(v=>v==null), ans=miss<0?parts[0]+parts[1]:q.whole-parts[1-miss];
   q.word=q.word||`${mW(miss===0?ans:parts[0])} and ${mW(miss===1?ans:parts[1])} make ${mW(q.whole==null?ans:q.whole)}`;
   if(!q.ask) q.ask=`${miss===0?'what':mW(parts[0])} and ${miss===1?'what':mW(parts[1])} make ${q.whole==null?'what':mW(q.whole)}`;   // the question never says its own answer
-  const t=el('div','qmbond'+(/\bbox/i.test(s.task||'')||s.boxed?' box':'')); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
+  const t=el('div','qmbond box'); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
   const mk=(cls,v)=>{ const c=el('div','qmb '+cls+(v==null?' gap cur':''),`<b>${v==null?'':v}</b>`); t.append(c); return c; };
   const top=mk('top',q.whole), a=mk(isAr()?'r':'l',parts[0]), b=mk(isAr()?'l':'r',parts[1]), target=q.whole==null?top:miss===0?a:b;
   box.append(t);
@@ -105,6 +106,10 @@ function mWrite(box,q,s,run){
 }
 /* line = "Circle the answer" on a LINE of things (book 2-1 What's the Position?): item {unit | img, n (things, or equal slots of the strip), from:"front"|"back", at:k (the k-th thing from that end), group:true ("4 cats from the front") }.
    The child taps the k-th thing (for a group: its last one); right = the frame is drawn round it / round the group, wrong = shake. */
+/* ONE source of number pronunciation (Ahmed 2026-11-21): data/math-numbers.json maps each number to its clip in the shared audio library (man voice), per subject (math / math-ar).
+   Connect-question rectangles and number rows read it here; nothing else generates number clips. */
+let _mn=null; const mathNumsLoad=()=>_mn?Promise.resolve(_mn):fetch('data/math-numbers.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>_mn=j);
+const mathNumSrc=n=>{ const t=_mn&&SUBJECT&&_mn[SUBJECT.id], f=t&&t[String(n)]; return f?'data/'+f:''; };
 const arDb=s=>window.arDigitsBack?arDigitsBack(s):s;   // math-ar shows ٠-٩ (js/math-ar.js): turn shown digits back before comparing
 const mEnds=()=>isAr()?['أمام','خلف']:['Front','Back'];   // Arabic book: Front at the RIGHT end (css .mlrtl)
 const M_ORD_AR=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
@@ -182,20 +187,45 @@ QM.count={sheet:'box', bulb:0, draw:mCount};
 // shade = the book's "Color the same number of things" (performance book): the picture of n things on top, a row of empty circles under it; the child taps circles to colour them,
 // the star comes when exactly n are coloured (one tap more than n = shake, that circle stays empty; tap a coloured one to take it back). item {img "x.png#n" + group:true | img + n, n, slots (circles, default 10), audio, word}
 function mShade(box,q,s,run){
-  const n=q.n; q.word=q.word||mW(n); q.hush=1; const slots=q.slots||10;
-  const grid=el('div','qmcount grp'); grid.style.setProperty('--c',1); grid.style.setProperty('--r',1);
-  if(!q.img){ const nb=el('div','qmbignum',String(n)); grid.append(nb); }   // no picture: the number itself is shown ("Color the given number")
-  else if(q.group){ const im=new Image(); im.src=R_Q(q.img); im.alt=''; grid.append(im); } else { const im=new Image(); im.alt=''; cpicMake(new URL(R_Q(q.img),location.href).href,n).then(u=>{ im.src=u; }); grid.append(im); }
-  const row=el('div','qmcirc');
+  q.hush=1; const its=q.items||[q], slots=s.slots||10, scene=s.scene, done=its.map(()=>false);
+  const wrap=el('div','qshd'+(scene?' scene':'')); wrap.style.setProperty('--n',its.length); { const nn=its.length, cc=nn<=3?nn:(nn===4?2:3), P=(k,v)=>wrap.style.setProperty(k,v); P('--cp',scene?1:cc); P('--rp',scene?1:Math.ceil(nn/cc)); P('--cl',scene?1:Math.min(nn,5)); P('--rl',1); }   // portrait: up to 3 per row; landscape: all in one row (css/math.css)
+  if(scene){ const im=new Image(); im.src=R_Q(scene); im.alt=''; im.className='qshdscene'; wrap.append(im); }
+  const rows=el('div','qshdrows'); wrap.append(rows);
+  its.forEach((it,ix)=>{
+    const card=el('div','qshdc'); const n=it.n;
+    const pic=new Image(); pic.alt=''; pic.className='qshdpic';
+    if(scene) pic.src=R_Q(it.icon); else if(it.group) pic.src=R_Q(it.img); else cpicMake(new URL(R_Q(it.img),location.href).href,n).then(u=>{ pic.src=u; });
+    if(!scene) pic.addEventListener('load',()=>{ if(pic.naturalWidth) pic.style.width='calc('+(pic.naturalWidth/260).toFixed(3)+' * var(--zs-cell))'; });   /* every object = the SAME size on every page: the composed picture is scaled by the one cell token, never fitted to a box */
+    const pw=el('div','qshdp'); pw.append(pic);
+    const row=el('div','qshdcirc'); row.dataset.n=n;
+    for(let i=0;i<slots;i++){ const b=el('button','qcirc'); b.setAttribute('aria-label','circle '+(i+1)); row.append(b);
+      b.addEventListener('click',()=>{ if(qz.busy||q.solved||done[ix]) return;
+        if(b.classList.contains('on')){ b.classList.remove('on'); return; }
+        if($$('.qcirc.on',row).length>=n) return qxBad(b);
+        b.classList.add('on'); { const k=$$('.qcirc.on',row).length, f=typeof mathNumSrc==='function'?mathNumSrc(k):''; vStop(); if(f) playFile(f).catch(()=>{}); else blip(520+k*40,.05); } /*    each circle says its number aloud (the count) */
+        if($$('.qcirc.on',row).length===n){ done[ix]=true; row.classList.add('ok'); celebrate(row); if(done.every(Boolean)) setTimeout(()=>qxWin(wrap,q,1600),700); else if(it.audio) setTimeout(()=>playFile(R_Q(it.audio)).catch(()=>{}),700); } /*    the right count celebrates at once, then the answer is said */ }); }
+    card.append(pw,row); rows.append(card); });
+  box.append(wrap);
+}
+QM.shade={sheet:'box', onePage:1, draw:mShade, help:(q,w)=>{ const r=$$('.qshdcirc',w).find(x=>!x.classList.contains('ok')); return r?$$('.qcirc',r).filter((b,i)=>i<+r.dataset.n):[]; }};
+// shadebond = the performance book's "Color the given number, then count the remaining uncoloured circles and write the number inside the box" (Math 1-4 p.10 q5): ONE question on ONE page:
+// the number bond (whole over the given part n and an empty box) + a row of empty circles. Step 1 the child colours exactly n circles; step 2 (the keypad appears) he writes the remaining number in the empty box.
+// item {whole:5, n:3, slots:5, audio, word}
+function mShadeBond(box,q,s,run){
+  const n=q.n, whole=q.whole, ans=whole-n, slots=q.slots||whole; q.hush=1; q.word=q.word||`${mW(n)} and ${mW(ans)} make ${mW(whole)}`;
+  const t=el('div','qmbond box'); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
+  const mk=(cls,v)=>{ const c=el('div','qmb '+cls+(v==null?' gap':''),`<b>${v==null?'':v}</b>`); t.append(c); return c; };
+  mk('top',whole); mk(isAr()?'r':'l',n); const target=mk(isAr()?'l':'r',null);
+  const row=el('div','qmcirc'); let stage=1;
   for(let i=0;i<slots;i++){ const b=el('button','qcirc'); b.setAttribute('aria-label','circle '+(i+1)); row.append(b);
-    b.addEventListener('click',()=>{ if(qz.busy||q.solved) return;
+    b.addEventListener('click',()=>{ if(qz.busy||q.solved||stage!==1) return;
       if(b.classList.contains('on')){ b.classList.remove('on'); return; }
       if($$('.qcirc.on',row).length>=n) return qxBad(b);
-      b.classList.add('on'); blip(520+$$('.qcirc.on',row).length*40,.05);
-      if($$('.qcirc.on',row).length===n) qxWin(row,q,1600); }); }
-  box.append(grid,row);
+      b.classList.add('on'); { const k=$$('.qcirc.on',row).length, f=typeof mathNumSrc==='function'?mathNumSrc(k):''; vStop(); if(f) playFile(f).catch(()=>{}); else blip(520+k*40,.05); } /*    each circle says its number aloud (the count) */
+      if($$('.qcirc.on',row).length===n){ stage=2; target.classList.add('cur'); mPad(box,mKeys(Math.max(whole,10)),(v)=>{ if(v!==ans) return false; $('b',target).textContent=v; target.classList.remove('cur','gap'); target.classList.add('got'); qxWin(t,q,1600); return true; }); } }); }
+  box.append(t,row);
 }
-QM.shade={sheet:'box', draw:mShade, help:(q,w)=>$$('.qcirc',w).filter((b,i)=>i<q.n)};
+QM.shadebond={sheet:'box', bulb:0, draw:mShadeBond};
 QM.mwrite={sheet:'box', own:1, draw:mWrite, help:(q,w)=>{ if(q.stage===2) return $$('.mwchips .qch',w).filter(b=>+b.dataset.k===q.then.answer); const n=qxNext($('.mwline .qxw',w)); return n?$$('.mwkeys .qmn',w).filter(b=>b.dataset.v===arDb(n.textContent)):[]; }};
 
 
@@ -252,3 +282,27 @@ function mClock(box,q,s,run){
   const hb=helpBtn('qxhelp qmhelp'); let undo=null; hb.onclick=()=>{ if(qz.busy||q.solved) return; if(undo) undo(); undo=cw.hint(); setTimeout(()=>{ if(undo){ undo(); undo=null; } },1800); }; qHelpHost(hb);
 }
 QM.clock={sheet:'box', noword:1, bulb:0, draw:mClock};
+
+/* mxlearn = the Lesson-tab EXPLANATION page of a math lesson (the tables of js/math-explain.js: number table / bond table / number line), shown INSIDE the unified question page
+   (header zone + label place + centred active area). Content comes from LESSON.math (rows | bonds | line). It PLAYS BY ITSELF when the page opens (every row in order, like the original Listen); a tap on a row hears it alone. Done when every row was heard. */
+function mxLearn(box,q,s,run){
+  q.hush=1; q.word=' '; const M=LESSON.math||{}, B=M.bonds, LN=M.line, ROWS=LN?LN.rows:(B?B.rows:(M.rows||[])), heard=new Set(); mx.all++; mx.hook=i=>{ heard.add(i); };
+  const scene=el('div','scene pics mx mxin'); let rows=[];
+  const fin=()=>{ if(!q.solved&&heard.size>=ROWS.length){ q.solved=true; setTimeout(()=>{ if(run===qz.run) qxWin(scene,q,900); },900); } };
+  const tap=(b,r,i)=>b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; heard.add(i); b.classList.add('heard'); mxSay(r,b).then(()=>{ if(run===qz.run) fin(); }); });
+  if(LN){
+    const line=el('div','mxline'); const end=(c,o)=>{ const b=el('button','mxend '+c,`${o.img?`<img src="${o.img}" alt="">`:''}<b>${o.word}</b>`); b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; mxSay(o,b); }); return b; };
+    const stones=el('div','mxstones'); ROWS.forEach((r,i)=>{ const b=el('button','mxstone',`<b>${r.n}</b>`); b.style.background=MX_STONE[i]; b.style.setProperty('--k',i+1); b.setAttribute('aria-label',r.word); tap(b,r,i); stones.append(b); });
+    const cap=el('button','mxcap',`<span>${LN.text}</span><i class="mxsay">${SAY_LN}</i>`); cap.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; mxSay({audio:LN.textAudio},cap); });
+    line.append(end('sm',LN.small),stones,end('bg',LN.big),cap); scene.append(line);
+    box.append(scene);
+    whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; mxAnim().then(()=>{ if(run===qz.run) fin(); }); },450));
+    return;
+  }
+  const grid=el('div','mxgrid'); grid.style.setProperty('--n',ROWS.length); scene.append(grid);
+  ROWS.forEach((r,i)=>{ const b=B?mxBondRow(r,B.whole):el('button','mxrow',`<span class="mxdots"><img src="${mDots(r.n)}" alt=""></span><b class="mxnum">${r.n}</b><span class="mxword">${r.word}</span><i class="mxsay">${SAY_LN}</i>`);
+    tap(b,r,i); grid.append(b); rows.push(b); });
+  box.append(scene);
+  whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; mxSeq(rows); },450));
+}
+QM.mxlearn={sheet:'box', own:1, noword:1, bulb:0, draw:mxLearn};

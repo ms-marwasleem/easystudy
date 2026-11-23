@@ -2,28 +2,27 @@
  "sets": [
   {
    "type": "shade",
-   "ex": 1,
    "page": 6,
    "task": "Look at the picture and colour the same number of things.",
    "taskAudio": "../u1l1/q/task-book-shade.mp3",
    "items": [
     {
-     "img": "../../pics/dog.png#2",
      "n": 2,
-     "group": true,
+     "icon": "../../pics/dog-face.png",
      "audio": "words/two.mp3"
     },
     {
-     "img": "../../pics/cat.png#6",
-     "n": 6,
-     "group": true,
-     "audio": "../u1l10/words/six.mp3"
+     "n": 5,
+     "icon": "../../pics/cat-face.png",
+     "audio": "words/five.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "warm",
+   "scene": "../../pics/mscene-u1l1-warm.jpg"
   },
   {
    "type": "shade",
-   "ex": 2,
    "page": 7,
    "task": "Look at the picture and colour the same number of things.",
    "taskAudio": "../u1l1/q/task-book-shade.mp3",
@@ -40,11 +39,13 @@
      "group": true,
      "audio": "../u1l10/words/eight.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "shade",
-   "ex": 3,
+   "ex": 1,
    "page": 7,
    "task": "Look at the picture and colour the same number of things.",
    "taskAudio": "../u1l1/q/task-book-shade.mp3",

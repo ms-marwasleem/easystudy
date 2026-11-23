@@ -15,7 +15,7 @@
   "workbook"
  ],
  "tabLabels": {
-  "read": "Explain",
+  "read": "Lesson",
   "workbook": "Assessment Book"
  },
  "type": "math",
@@ -49,5 +49,423 @@
     }
    ]
   }
- }
+ },
+ "partsSource": {
+  "warm": {
+   "type": "bond",
+   "ex": 1,
+   "page": 12,
+   "typed": true,
+   "boxed": true,
+   "task": "What two numbers make 5? Write the missing number in the square.",
+   "taskAudio": "../u1l3/../u1l3/q/task-bk-what-two-numbers-make-write-the-missing-number-in-the-square.mp3",
+   "items": [
+    {
+     "whole": 5,
+     "parts": [
+      3,
+      null
+     ],
+     "audio": "words/three-and-two-make-five.mp3"
+    },
+    {
+     "whole": 5,
+     "parts": [
+      null,
+      4
+     ],
+     "audio": "words/one-and-four-make-five.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "bond",
+   "ex": 2,
+   "page": 13,
+   "typed": true,
+   "boxed": true,
+   "task": "What two numbers make 5? Write the missing number in the square.",
+   "taskAudio": "../u1l3/../u1l3/q/task-bk-what-two-numbers-make-write-the-missing-number-in-the-square.mp3",
+   "items": [
+    {
+     "whole": 5,
+     "parts": [
+      2,
+      null
+     ],
+     "audio": "words/two-and-three-make-five.mp3"
+    },
+    {
+     "whole": 5,
+     "parts": [
+      4,
+      null
+     ],
+     "audio": "words/four-and-one-make-five.mp3"
+    },
+    {
+     "whole": 5,
+     "parts": [
+      null,
+      3
+     ],
+     "audio": "words/two-and-three-make-five.mp3"
+    },
+    {
+     "whole": 5,
+     "parts": [
+      null,
+      1
+     ],
+     "audio": "words/four-and-one-make-five.mp3"
+    }
+   ]
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../u1l2/words/one.mp3",
+   "2": "../u1l2/words/two.mp3",
+   "3": "../u1l2/words/three.mp3",
+   "4": "../u1l2/words/four.mp3",
+   "5": "../u1l2/words/five.mp3",
+   "6": "../u1l4/words/six.mp3",
+   "7": "../u1l4/words/seven.mp3",
+   "8": "../u1l4/words/eight.mp3",
+   "9": "../u1l4/words/nine.mp3",
+   "10": "../u1l4/words/ten.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 5,
+        "a": 3,
+        "b": null,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "2",
+          "3"
+         ],
+         "answer": "2"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/three-and-two-make-five.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "2"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 5,
+        "a": null,
+        "b": 4,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "0",
+          "1",
+          "2"
+         ],
+         "answer": "1"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/one-and-four-make-five.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "1"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 5,
+        "a": 2,
+        "b": null,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "2",
+          "3",
+          "4"
+         ],
+         "answer": "3"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/two-and-three-make-five.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "3"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 5,
+        "a": 4,
+        "b": null,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "0",
+          "1",
+          "2"
+         ],
+         "answer": "1"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/four-and-one-make-five.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "1"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 5,
+        "a": null,
+        "b": 3,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "2",
+          "3"
+         ],
+         "answer": "2"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/two-and-three-make-five.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "2"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (4)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 5,
+        "a": null,
+        "b": 1,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "4",
+          "5"
+         ],
+         "answer": "4"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/four-and-one-make-five.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "4"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   }
+  ],
+  "skip": 1
+ },
+ "layout": "explain",
+ "pages": 7,
+ "pageNums": [
+  6,
+  12,
+  12,
+  13,
+  13,
+  13,
+  13
+ ],
+ "pageLayouts": [
+  "math",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain"
+ ],
+ "readQuiz": true
 }

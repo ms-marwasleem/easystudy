@@ -1,7 +1,7 @@
 {
  "id": "u1l2",
  "unit": 1,
- "lesson": "2-3",
+ "lesson": 2,
  "title": "Numbers 1 to 5",
  "task": "Numbers from 1 to 5",
  "lines": [],
@@ -121,7 +121,7 @@
   "workbook"
  ],
  "tabLabels": {
-  "read": "Explain",
+  "read": "Lesson",
   "workbook": "Assessment Book",
   "words": "Words"
  },
@@ -161,5 +161,489 @@
   "vocabWrite": "Write the word letter by letter",
   "word": "Tap any word you hear"
  },
- "vocabRepeats": 3
+ "vocabRepeats": 3,
+ "partsSource": {
+  "warm": {
+   "type": "link",
+   "ex": 1,
+   "page": 8,
+   "task": "Match each image to its correct number.",
+   "taskAudio": "../u1l2/../u1l2/q/task-bk-match-each-image-to-its-correct-number.mp3",
+   "items": [
+    {
+     "word": "3",
+     "pic": "../../pics/frog.png#3",
+     "audio": "words/three.mp3"
+    },
+    {
+     "word": "5",
+     "pic": "../../pics/flower.png#5",
+     "audio": "words/five.mp3"
+    },
+    {
+     "word": "2",
+     "pic": "../../pics/ice-cream.png#2",
+     "audio": "words/two.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "link",
+   "ex": 2,
+   "page": 9,
+   "task": "Match each image to its correct number.",
+   "taskAudio": "../u1l2/../u1l2/q/task-bk-match-each-image-to-its-correct-number.mp3",
+   "items": [
+    {
+     "word": "1",
+     "pic": "../../pics/airplane.png",
+     "audio": "words/one.mp3"
+    },
+    {
+     "word": "4",
+     "pic": "../../pics/pepper-green-bell.png#4",
+     "audio": "words/four.mp3"
+    },
+    {
+     "word": "3",
+     "pic": "../../pics/cat.png#3",
+     "audio": "words/three.mp3"
+    }
+   ]
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "words/one.mp3",
+   "2": "words/two.mp3",
+   "3": "words/three.mp3",
+   "4": "words/four.mp3",
+   "5": "words/five.mp3",
+   "6": "../u1l4/words/six.mp3",
+   "7": "../u1l4/words/seven.mp3",
+   "8": "../u1l4/words/eight.mp3",
+   "9": "../u1l4/words/nine.mp3",
+   "10": "../u1l4/words/ten.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/frog.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          247,
+          44
+         ],
+         [
+          500,
+          44
+         ],
+         [
+          753,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "5",
+          "2"
+         ],
+         "answer": "3"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Three.",
+      "audio": "words/three.mp3",
+      "do": [
+       {
+        "add": "3",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 5,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/flower.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          196,
+          44
+         ],
+         [
+          348,
+          44
+         ],
+         [
+          500,
+          44
+         ],
+         [
+          652,
+          44
+         ],
+         [
+          804,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "5",
+          "2"
+         ],
+         "answer": "5"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Five.",
+      "audio": "words/five.mp3",
+      "do": [
+       {
+        "add": "5",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 2,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/ice-cream.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          310,
+          44
+         ],
+         [
+          690,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "5",
+          "2"
+         ],
+         "answer": "2"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Two.",
+      "audio": "words/two.mp3",
+      "do": [
+       {
+        "add": "2",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/airplane.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "4",
+          "3"
+         ],
+         "answer": "1"
+        }
+       }
+      ]
+     },
+     {
+      "say": "One.",
+      "audio": "words/one.mp3",
+      "do": [
+       {
+        "add": "1",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 4,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/pepper-green-bell.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "4",
+          "3"
+         ],
+         "answer": "4"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Four.",
+      "audio": "words/four.mp3",
+      "do": [
+       {
+        "add": "4",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/cat.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "1",
+          "4",
+          "3"
+         ],
+         "answer": "3"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Three.",
+      "audio": "words/three.mp3",
+      "do": [
+       {
+        "add": "3",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   }
+  ],
+  "skip": 1
+ },
+ "layout": "explain",
+ "pages": 7,
+ "pageNums": [
+  3,
+  8,
+  8,
+  8,
+  9,
+  9,
+  9
+ ],
+ "pageLayouts": [
+  "math",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain"
+ ],
+ "readQuiz": true
 }

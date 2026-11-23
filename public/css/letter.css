@@ -6,17 +6,17 @@
 .lgrid.p2{grid-template-rows:minmax(0,1fr)}
 .lgrid.p3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
 .lhead{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4cqw;min-height:0}
-.lhead img{height:100%;max-width:30cqw;object-fit:contain;filter:drop-shadow(0 0.1875rem 2px rgba(90,52,24,.25))}
-.lbig{font-weight:700;font-size:min(30cqh,22cqw);line-height:1;color:var(--c-pink);-webkit-text-stroke:max(0.3125rem,1cqh) var(--c-white);paint-order:stroke fill;filter:drop-shadow(0 0.1875rem 2px rgba(90,52,24,.35))}
+.lhead img{height:100%;max-width:30cqw;object-fit:contain;filter:drop-shadow(0 0.1875rem 2px var(--letter-lhead-shadow))}
+.lbig{font-weight:700;font-size:var(--fs-letter-lbig);line-height:1;color:var(--c-pink);-webkit-text-stroke:max(0.3125rem,1cqh) var(--c-white);paint-order:stroke fill;filter:drop-shadow(0 0.1875rem 2px var(--letter-lbig-shadow))}
 .lcard{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,1cqh,0.625rem);padding:0.375rem;
-  background:var(--paper);border:0.1875rem solid var(--ol);border-radius:0.875rem;box-shadow:0 0.25rem 0 rgba(90,52,24,.4);cursor:pointer;color:var(--c-text)}
+  background:var(--paper);border:0.1875rem solid var(--ol);border-radius:var(--r-0p875rem);box-shadow:0 0.25rem 0 var(--letter-lcard-shadow);cursor:pointer;color:var(--c-text)}
 .lcard:active{transform:scale(.97)}
-.lcard.on{border-color:var(--c-accent);box-shadow:0 0.25rem 0 rgba(90,52,24,.4),0 0 0 0.25rem rgba(42,127,216,.35)}
+.lcard.on{border-color:var(--c-accent);box-shadow:0 0.25rem 0 var(--letter-on-shadow),0 0 0 0.25rem var(--letter-on-shadow-2)}
 .lst{position:absolute;top:0.3125rem;left:0.375rem;width:1.375rem;height:1.375rem;opacity:0}.lst svg{width:100%;height:100%}
 .lcard.heard .lst{opacity:1}
-.lglyph{font-weight:700;line-height:1.25;font-size:min(22cqh,14cqw);color:var(--c-accent)}
-.lgrid.p2 .lglyph{font-size:min(20cqh,13cqw)}
-.llab{font-family:var(--f-ui);font-weight:800;font-size:clamp(0.8125rem,min(4.2cqh,3cqw),1.375rem);color:var(--c-brown);text-align:center;line-height:1.15}
+.lglyph{font-weight:700;line-height:1.25;font-size:var(--fs-letter-lglyph);color:var(--c-accent)}
+.lgrid.p2 .lglyph{font-size:var(--fs-letter-lglyph-2)}
+.llab{font-family:var(--f-ui);font-weight:800;font-size:var(--fs-letter-llab);color:var(--c-brown);text-align:center;line-height:1.15}
 .lcard img{min-height:0;object-fit:contain}
 .lgrid.p2 .lcard img{flex:1 1 0;max-width:80%}
 /* page 3: picture beside the syllables, the joined word under them */
@@ -24,74 +24,74 @@
 .lpic{grid-row:1/4;grid-column:1;display:grid;place-items:center;min-height:0}
 .lpic{position:relative;align-self:stretch}.lpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .lchips{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:0.375rem;flex-wrap:wrap;align-self:end}
-.lchips u{text-decoration:none;color:var(--c-muted);font-family:var(--f-ui);font-weight:800;font-size:clamp(0.875rem,3cqh,1.375rem)}
-.lchip{font-style:normal;font-weight:700;font-size:min(10cqh,6.5cqw);line-height:1.5;padding:0 .35em;border-radius:.4em;color:var(--c-accent-dk);background:rgba(42,127,216,.12);cursor:pointer}
+.lchips u{text-decoration:none;color:var(--c-muted);font-family:var(--f-ui);font-weight:800;font-size:var(--fs-letter-lchips)}
+.lchip{font-style:normal;font-weight:700;font-size:var(--fs-letter-lchip);line-height:1.5;padding:0 .35em;border-radius:var(--r-p4em);color:var(--c-accent-dk);background:var(--letter-lchip-bg);cursor:pointer}
 .lchip.on{background:var(--c-accent);color:var(--c-white)}
-.lmerged{grid-column:2;grid-row:2;font-weight:700;font-size:min(12cqh,8cqw);line-height:1.4;color:var(--c-text);opacity:0;transition:opacity .2s}
+.lmerged{grid-column:2;grid-row:2;font-weight:700;font-size:var(--fs-letter-lmerged);line-height:1.4;color:var(--c-text);opacity:0;transition:opacity .2s}
 .lmerged.show{opacity:1}
-.lgo{position:absolute;left:0.5rem;bottom:0.5rem;width:clamp(1.625rem,5cqh,2.125rem);height:clamp(1.625rem,5cqh,2.125rem);display:grid;place-items:center;border-radius:50%;color:var(--c-white);background:linear-gradient(var(--green1),var(--green2));border:0.1562rem solid var(--ol)}
+.lgo{position:absolute;left:0.5rem;bottom:0.5rem;width:clamp(1.625rem,5cqh,2.125rem);height:clamp(1.625rem,5cqh,2.125rem);display:grid;place-items:center;border-radius:var(--r-50pc);color:var(--c-white);background:linear-gradient(var(--green1),var(--green2));border:0.1562rem solid var(--ol)}
 .lgo svg{width:60%;height:60%;fill:var(--c-white);stroke:var(--c-white)}
 /* tall screens */
 @media (max-aspect-ratio:5/4){
   .lgrid.p1{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,.7fr) repeat(2,minmax(0,1fr))}
   .lgrid.p2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
   .lgrid.p3{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}
-  .lglyph{font-size:min(20cqh,22cqw)}.lgrid.p2 .lglyph{font-size:min(14cqh,20cqw)}
-  .lcard.mrg{grid-template-rows:1fr 1fr;padding:0.25rem 0.5rem}.lpic{grid-row:1/3}.lchips{grid-row:1;gap:0.1875rem;align-self:center}.lchips u{font-size:0.75rem}.lmerged{grid-row:2;align-self:center}
-  .lchip{font-size:min(6.5cqh,8.2cqw);padding:0 .2em}.lmerged{font-size:min(7.5cqh,10cqw);line-height:1.2}
+  .lglyph{font-size:var(--fs-letter-lglyph-3)}.lgrid.p2 .lglyph{font-size:var(--fs-letter-lglyph-4)}
+  .lcard.mrg{grid-template-rows:1fr 1fr;padding:0.25rem 0.5rem}.lpic{grid-row:1/3}.lchips{grid-row:1;gap:0.1875rem;align-self:center}.lchips u{font-size:var(--fs-0p75rem)}.lmerged{grid-row:2;align-self:center}
+  .lchip{font-size:var(--fs-letter-lchip-2);padding:0 .2em}.lmerged{font-size:var(--fs-letter-lmerged-2);line-height:1.2}
 }
 
 /* ---------- Questions: letter-lesson types (js/quiz-letters.js) ---------- */
 .quiz:is([data-type="position"],[data-type="vowel"],[data-type="write"],[data-type="arrange"],[data-type="mad"]) :is(.qword,.qans){display:none}
 .qx{width:100%;height:100%;min-height:0;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(0.5rem,2.4cqh,1.25rem);font-family:var(--f-ar)}
 .qxpic{flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center}
-.qxpic img{max-width:80%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0.1875rem 0.1875rem rgba(90,52,24,.3))}
-.qxw{font-weight:700;font-size:min(14cqh,18cqw);line-height:1.5;color:var(--c-text);text-align:center;white-space:nowrap}
-.qx.sent .qxw{white-space:normal;font-size:min(10cqh,8.5cqw);line-height:1.6}
+.qxpic img{max-width:80%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0.1875rem 0.1875rem var(--letter-qxpic-shadow))}
+.qxw{font-weight:700;font-size:var(--fs-letter-qxw);line-height:1.5;color:var(--c-text);text-align:center;white-space:nowrap}
+.qx.sent .qxw{white-space:normal;font-size:var(--fs-letter-qxw-2);line-height:1.6}
 .qx-write.sent .qxline{max-width:96%}
 /* position */
 .qxcircles{display:flex;gap:min(3cqw,2.4cqh,1.125rem);justify-content:center}
-.qxc{--cs:min(17cqw,18cqh,calc((100cqw - 2.75rem) / var(--n,5) - min(3cqw,2.4cqh,1.125rem)));width:var(--cs);aspect-ratio:1;border-radius:50%;border:0.25rem solid #4F8FD4;background:var(--c-white);display:grid;place-items:center;padding:0}
-.qxc span{font-weight:700;font-size:min(10cqh,10cqw);line-height:1;color:var(--c-text);opacity:0}
+.qxc{--cs:min(17cqw,18cqh,calc((100cqw - 2.75rem) / var(--n,5) - min(3cqw,2.4cqh,1.125rem)));width:var(--cs);aspect-ratio:1;border-radius:var(--r-50pc);border:0.25rem solid var(--letter-qxc-line);background:var(--c-white);display:grid;place-items:center;padding:0}
+.qxc span{font-weight:700;font-size:var(--fs-letter-qxc);line-height:1;color:var(--c-text);opacity:0}
 .qxc.show span{opacity:1}
 .qxc.right{background:var(--c-good-bg);border-color:var(--c-good)}
 /* vowel */
 .qxchoices{display:flex;gap:clamp(0.625rem,3cqw,1.625rem);justify-content:center;flex-wrap:wrap}
 .qxchoices .qlet{width:clamp(3.5rem,min(20cqw,16cqh),5.75rem);height:clamp(3.5rem,min(20cqw,16cqh),5.75rem);--rb-ink:var(--ol);--t:var(--c-paper2);--b:var(--c-paper3)}
-.qxchoices .qlet span{font-family:var(--f-ar);font-size:clamp(1.875rem,min(10cqh,10cqw),3.25rem);line-height:1.2}
+.qxchoices .qlet span{font-family:var(--f-ar);font-size:var(--fs-letter-qlet);line-height:1.2}
 .qxchoices .qlet.on{--t:var(--green1);--b:var(--green2)}.qxchoices .qlet.on span{color:var(--c-white)}
 /* write / arrange: the word's places underlined, letters appear as they are found */
 .qxline{position:relative;display:flex;align-items:center;justify-content:center;cursor:text;max-width:100%}
 @keyframes qxpop{from{transform:scale(1.4)}to{transform:none}}
 .qxchips{display:flex;gap:0.375rem;align-items:center;justify-content:center;flex-wrap:wrap}
-.qxchips i{font-style:normal;font-weight:700;font-size:min(10cqh,13cqw);line-height:1.5;color:var(--c-accent-dk);background:rgba(42,127,216,.12);padding:0 .35em;border-radius:.4em}
+.qxchips i{font-style:normal;font-weight:700;font-size:var(--fs-letter-qxchips);line-height:1.5;color:var(--c-accent-dk);background:var(--letter-qxchips-bg);padding:0 .35em;border-radius:var(--r-p4em)}
 .qxchips u{text-decoration:none;color:var(--c-muted);font-family:var(--f-ui);font-weight:800}
-.qxhelp{width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;padding:0;color:#C98A00;background:linear-gradient(var(--yellow1),var(--yellow2));border:0.1875rem solid var(--ol);box-shadow:0 0.1875rem 0 rgba(90,52,24,.4)}
+.qxhelp{width:2.75rem;height:2.75rem;border-radius:var(--r-50pc);display:grid;place-items:center;padding:0;color:var(--letter-qxhelp-text);background:linear-gradient(var(--yellow1),var(--yellow2));border:0.1875rem solid var(--ol);box-shadow:0 0.1875rem 0 var(--letter-qxhelp-shadow)}
 .qxhelp svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
 .qxtiles{display:flex;gap:clamp(0.5rem,2.4cqw,1.125rem);justify-content:center;flex-wrap:wrap}
-.qxtile{touch-action:none;width:clamp(3rem,min(17cqw,15cqh),5.25rem);height:clamp(3.375rem,min(19cqw,17cqh),5.75rem);display:grid;place-items:center;padding:0;border-radius:0.875rem;background:linear-gradient(var(--c-paper2),var(--c-paper3));border:0.1875rem solid var(--ol);box-shadow:0 0.25rem 0 rgba(90,52,24,.4);cursor:grab}
-.qxtile span{font-family:var(--f-ar);font-weight:700;font-size:min(9cqh,11cqw);font-size:clamp(1.75rem,7vh,3rem);line-height:1.3;color:var(--c-text)}
-.qxtile.used{opacity:.18;pointer-events:none}.qxtile.lift{opacity:.4}.qxtile.ghost{opacity:.95;transform:scale(1.1);box-shadow:0 0.5rem 0.875rem rgba(0,0,0,.3)}
+.qxtile{touch-action:none;width:clamp(3rem,min(17cqw,15cqh),5.25rem);height:clamp(3.375rem,min(19cqw,17cqh),5.75rem);display:grid;place-items:center;padding:0;border-radius:var(--r-0p875rem);background:linear-gradient(var(--c-paper2),var(--c-paper3));border:0.1875rem solid var(--ol);box-shadow:0 0.25rem 0 var(--letter-qxtile-shadow);cursor:grab}
+.qxtile span{font-family:var(--f-ar);font-weight:700;font-size:var(--fs-letter-qxtile);font-size:var(--fs-letter-qxtile-2);line-height:1.3;color:var(--c-text)}
+.qxtile.used{opacity:.18;pointer-events:none}.qxtile.lift{opacity:.4}.qxtile.ghost{opacity:.95;transform:scale(1.1);box-shadow:0 0.5rem 0.875rem var(--letter-ghost-shadow)}
 /* tall screens: the picture and the word stay in the upper part, above the phone keyboard */
 #lesson.q-port .quiz[data-type="write"]{grid-template-rows:auto auto auto auto auto minmax(0,1fr);grid-template-areas:"head" "dots" "word" "play" "ans" "."}
 #lesson.q-port .quiz[data-type="write"] .qplay{height:min(31vh,66vw)}
 
-.qx{position:relative}.qxsay{position:absolute;top:0;left:0;z-index:2;display:grid;place-items:center;width:3.25rem;height:3.25rem;color:var(--c-accent);background:none;border-radius:0.75rem}
+.qx{position:relative}.qxsay{position:absolute;top:0;left:0;z-index:2;display:grid;place-items:center;color:var(--c-accent);background:none;border-radius:var(--r-0p75rem)}
 .qxsay svg{width:2.125rem;height:2.125rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #lesson.q-port .qboard.bigP .qmp{--w:var(--wfit,min(29cqw,22cqh))}
-.qxchoices .qlet span{font-size:clamp(2.5rem,min(14cqh,13cqw),4rem)!important;line-height:1.5}
+.qxchoices .qlet span{font-size:var(--fs-letter-qlet-2) !important;line-height:1.5}
 
 /* qa: question (red) and answer (blue) as two big lines under the picture; the line being read lights up */
-.qxqa{display:flex;flex-direction:column;align-items:center;gap:clamp(0.375rem,2cqh,1.125rem);text-align:center;font-family:var(--f-read);font-weight:700;font-size:clamp(1.375rem,min(5.4vw,5.6cqh),2.875rem);line-height:1.4}
-.qxqq,.qxqa-a{font:inherit;background:none;border:0;padding:.05em .3em;border-radius:.3em;cursor:pointer;transition:background .2s}
-.qxqq{color:#C2362B}.qxqa-a{color:var(--c-accent-dk)}
-.qxqq.lit,.qxqa-a.lit{background:rgba(255,200,60,.35)}
+.qxqa{display:flex;flex-direction:column;align-items:center;gap:clamp(0.375rem,2cqh,1.125rem);text-align:center;font-family:var(--f-read);font-weight:700;font-size:var(--fs-letter-qxqa);line-height:1.4}
+.qxqq,.qxqa-a{font:inherit;background:none;border:0;padding:.05em .3em;border-radius:var(--r-p3em);cursor:pointer;transition:background .2s}
+.qxqq{color:var(--letter-qxqq-text)}.qxqa-a{color:var(--c-accent-dk)}
+.qxqq.lit,.qxqa-a.lit{background:var(--letter-lit-bg)}
 .quiz[data-type="qa"] :is(.qword,.qans){display:none}
 
 
 /* letter page 1: the speaker sits beside the picture */
-.lspk{display:grid;place-items:center;flex:none;width:3.25rem;height:3.25rem;padding:0;color:var(--c-accent);background:none;border-radius:0.75rem}
-.lspk svg{width:2.25rem;height:2.25rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lspk{display:grid;place-items:center;flex:none;padding:0;color:var(--c-accent);background:none;border-radius:var(--r-0p75rem)}
+.lspk svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lspk:active{transform:scale(.9)}
 /* write question: a box (underline) per syllable; Help shows the next syllable faintly for a moment */
 
@@ -101,13 +101,13 @@
   .scene.letter>.task{margin-bottom:0}
   .scene.letter.paged{padding-bottom:2.125rem!important}.scene.letter .lgrid{gap:0.5rem}
   .lgrid.p1{grid-template-rows:minmax(0,.85fr) minmax(0,1.15fr)}
-  .lgrid.p1 .lglyph{font-size:min(40cqh,16cqw);line-height:1.3}
-  .lgrid.p1 .lcard{gap:0}.lgrid.p1 .llab{font-size:clamp(0.875rem,min(9cqh,3.2cqw),1.25rem)}
-  .lbig{font-size:min(44cqh,24cqw)}
+  .lgrid.p1 .lglyph{font-size:var(--fs-letter-lglyph-5);line-height:1.3}
+  .lgrid.p1 .lcard{gap:0}.lgrid.p1 .llab{font-size:var(--fs-letter-llab-2)}
+  .lbig{font-size:var(--fs-letter-lbig-2)}
   .lgrid.p2 .lcard{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;gap:0 0.25rem;padding:0.375rem 0.5rem}
   .lgrid.p2 .lcard img{grid-row:1/3;grid-column:1;flex:none;width:100%;max-width:none;height:100%}
-  .lgrid.p2 .lglyph{grid-column:2;grid-row:1;font-size:min(36cqh,13cqw);line-height:1.3}
-  .lgrid.p2 .llab{grid-column:2;grid-row:2;font-size:clamp(0.875rem,min(9cqh,3.2cqw),1.25rem)}
+  .lgrid.p2 .lglyph{grid-column:2;grid-row:1;font-size:var(--fs-letter-lglyph-6);line-height:1.3}
+  .lgrid.p2 .llab{grid-column:2;grid-row:2;font-size:var(--fs-letter-llab-2)}
 }
 
 
@@ -118,16 +118,16 @@
 
 /* letter page cards: every card is its own size box, so the letter, its hamza and the label are always sized from the card itself and stay inside it on any screen */
 .lgrid:is(.p1,.p2) .lcard{container-type:size;overflow:hidden;gap:0}
-.lgrid:is(.p1,.p2) .lglyph{font-size:min(68cqh,40cqw);line-height:1.25;flex:none}
-.lgrid.p2 .lglyph{font-size:min(44cqh,32cqw)}
-.lgrid:is(.p1,.p2) .llab{flex:none;font-size:clamp(0.75rem,min(13cqh,9cqw),1.375rem);line-height:1.2}
+.lgrid:is(.p1,.p2) .lglyph{font-size:var(--fs-letter-p1);line-height:1.25;flex:none}
+.lgrid.p2 .lglyph{font-size:var(--fs-letter-lglyph-7)}
+.lgrid:is(.p1,.p2) .llab{flex:none;font-size:var(--fs-letter-p1-2);line-height:1.2}
 .lgrid.p2 .lcard img{flex:1 1 0;min-height:0}
 /* the boy picture stays clear of the letter + its mark under it (the mark rises above the letter's line box) */
 .lgrid.p2 .lcard img{margin-bottom:.35em;max-height:78%;object-position:center bottom}
 .lgrid.p2 .lglyph{position:relative;z-index:1;padding-top:.15em}
 @media (max-aspect-ratio:5/4){
-  .lgrid:is(.p1,.p2) .lglyph{font-size:min(44cqh,40cqw)}
-  .lgrid.p2 .lglyph{font-size:min(30cqh,34cqw)}
+  .lgrid:is(.p1,.p2) .lglyph{font-size:var(--fs-letter-p1-3)}
+  .lgrid.p2 .lglyph{font-size:var(--fs-letter-lglyph-8)}
 }
 
 /* Word popup (the pen next to a lesson word): a real popup card over the dimmed lesson page (tokens --pop-* in theme.css). The page behind is a still copy (.wpback) so it shows through the dim. */
@@ -143,39 +143,39 @@
 #lesson.wpop .vimgwrap{grid-row:auto}
 
 /* ---------- smaller listen icons, each one beside the thing that is read ---------- */
-.qxsay{position:static;width:2.25rem;height:2.25rem;flex:none;border-radius:0.625rem}
+.qxsay{position:static;width:2.25rem;height:2.25rem;flex:none;border-radius:var(--r-0p625rem)}
 .qxsay svg{width:1.5rem;height:1.5rem}
 .qxsay.onpic{position:absolute;top:2px;left:2px}
 .qxrow{display:flex;align-items:center;justify-content:center;gap:0.25rem;max-width:100%}
 .qxrow>.qxline,.qxrow>.qxw,.qxrow>.qxqa,.qxrow>.qxcircles{min-width:0}
 .qxrow>.qxcircles>.qxc{--cs:min(17cqw,18cqh,var(--q-choice),calc((100cqw - 6rem) / var(--n,5) - min(3cqw,2.4cqh,1.125rem)))}
-.lspk{width:2.25rem;height:2.25rem}.lspk svg{width:1.5rem;height:1.5rem}
+/* .lspk size: ONLY --spk-box / --spk-icon (qlayout.css) */
 .qxhelp{width:2.125rem;height:2.125rem;border-width:0.1562rem}
 /* qa together: three pairs on one page + listen all / stop */
 .qx.qa-together{justify-content:flex-start;gap:clamp(0.375rem,1.6cqh,0.875rem)}
 .qabar{display:flex;gap:0.625rem;justify-content:center;flex:none}
-.qabtn{display:flex;align-items:center;gap:0.375rem;padding:0.25rem 0.875rem 0.25rem 0.625rem;border-radius:62.4375rem;border:0.1875rem solid var(--ol);box-shadow:0 0.1875rem 0 rgba(90,52,24,.4);font-family:var(--f-ui);font-weight:800;font-size:0.9375rem;color:var(--c-white);cursor:pointer}
+.qabtn{display:flex;align-items:center;gap:0.375rem;padding:0.25rem 0.875rem 0.25rem 0.625rem;border-radius:var(--r-62p4375rem);border:0.1875rem solid var(--ol);box-shadow:0 0.1875rem 0 var(--letter-qabtn-shadow);font-family:var(--f-ui);font-weight:800;font-size:var(--fs-0p9375rem);color:var(--c-white);cursor:pointer}
 .qabtn svg{width:1rem;height:1rem;fill:var(--c-white)}
-.qabtn.go{background:linear-gradient(var(--green1),var(--green2))}.qabtn.stop{background:linear-gradient(#F26B5B,#D8402F)}
+.qabtn.go{background:linear-gradient(var(--green1),var(--green2))}.qabtn.stop{background:linear-gradient(var(--letter-stop-bg),var(--letter-stop-bg-2))}
 .qabtn:active{transform:scale(.96)}
 .qaall{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:space-evenly;gap:0.375rem;overflow:hidden}
-.qarow{display:flex;align-items:center;justify-content:center;gap:clamp(0.375rem,2cqw,1.125rem);padding:0.25rem 0.5rem;border-radius:0.875rem;min-height:0}
-.qarow.on{background:rgba(255,200,60,.18)}
+.qarow{display:flex;align-items:center;justify-content:center;gap:clamp(0.375rem,2cqw,1.125rem);padding:0.25rem 0.5rem;border-radius:var(--r-0p875rem);min-height:0}
+.qarow.on{background:var(--letter-on-bg)}
 .qarpic{flex:none;height:min(14cqh,5.25rem);aspect-ratio:1;display:grid;place-items:center}
 .qarpic img{max-width:calc(100% - .5rem);max-height:calc(100% - .5rem);object-fit:contain}   /* room for the picture frame (a tall page picture was cut by 4px) */
-.qartxt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;font-family:var(--f-read);font-weight:700;font-size:clamp(1.0625rem,min(4.2vw,3.8cqh),2rem);line-height:1.4}
-.qarsay{flex:none;width:2.25rem;height:2.25rem;display:grid;place-items:center;color:var(--c-accent);background:none;border-radius:0.625rem}
+.qartxt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;font-family:var(--f-read);font-weight:700;font-size:var(--fs-letter-qartxt);line-height:1.4}
+.qarsay{flex:none;width:2.25rem;height:2.25rem;display:grid;place-items:center;color:var(--c-accent);background:none;border-radius:var(--r-0p625rem)}
 .qarsay svg{width:1.5rem;height:1.5rem}
 .qx-qa.qa-together .qxqq,.qx-qa.qa-together .qxqa-a{text-align:right}
 .qaall{justify-content:space-around;max-width:56.25rem}
 .qarow{width:100%}
-.qartxt{flex:1 1 0;font-size:clamp(1.25rem,min(5vw,4.6cqh),2.375rem)}
+.qartxt{flex:1 1 0;font-size:var(--fs-letter-qartxt-2)}
 .qarpic{height:min(20cqh,7.5rem)}
 .qaall{width:fit-content;align-self:center;max-width:100%}
-.scene.letter>.task{font-size:clamp(0.8125rem,1.8vw,1.0625rem)}.scene.letter>.task svg{width:1.375rem;height:1.375rem}
+.scene.letter>.task{font-size:var(--fs-letter-task)}.scene.letter>.task svg{width:1.375rem;height:1.375rem}
 /* the letters with their marks stay inside the circles */
-.qxchoices .qlet span{font-size:clamp(1.625rem,min(8.5cqh,8cqw),2.625rem)!important;line-height:1.2!important;transform:translateY(.02em)}
-.qxchoices .qlet span{font-size:clamp(1.75rem,min(9.5cqh,9cqw),2.875rem)!important}
+.qxchoices .qlet span{font-size:var(--fs-letter-qlet-3) !important;line-height:1.2!important;transform:translateY(.02em)}
+.qxchoices .qlet span{font-size:var(--fs-letter-qlet-4) !important}
 
 .qaline{display:flex;align-items:center;gap:0.375rem}
 .qaline .qarsay{order:-1}
@@ -183,7 +183,7 @@
 .qaall .qarow{width:fit-content;max-width:100%}
 .qaall{width:100%}   /* the rows centre in the whole sheet: a fit-content box here squeezed the text to one word per line */
 /* portrait: beside the side button there is no room for picture + text side by side: the picture stands above its question and answer */
-@media (max-aspect-ratio:1/1){.qaall .qarow{flex-direction:column;gap:0.25rem;padding:0.25rem}.qaall .qarpic{height:min(15cqh,6rem)}.qaall .qartxt{font-size:clamp(1rem,min(4.4vw,3.6cqh),1.5rem);line-height:1.35}}
+@media (max-aspect-ratio:1/1){.qaall .qarow{flex-direction:column;gap:0.25rem;padding:0.25rem}.qaall .qarpic{height:min(15cqh,6rem)}.qaall .qartxt{font-size:var(--fs-letter-qartxt-3);line-height:1.35}}
 /* English words in the write type: the letters sit in a row like the vocab writing (the Arabic rule above makes them inline) */
 /* RULE (every subject): whatever the child must write shows a dash under each place, empty or faint; the place being typed is blue */
 
@@ -194,12 +194,12 @@
 .qxchoices .qlet{--bs:clamp(4.25rem,min(22cqw,19cqh),6.5rem);width:var(--bs)!important;height:var(--bs)!important}
 .qans .qlet,.qxchoices .qlet{background:var(--c-paper2)!important}
 .qans .qlet::after,.qxchoices .qlet::after{display:none}
-.qlet.on,.qxchoices .qlet.on{background:#E4F5D2!important;border-color:var(--c-good)!important;box-shadow:0 0.25rem 0 var(--c-good)!important}
+.qlet.on,.qxchoices .qlet.on{background:var(--letter-on-bg-2)!important;border-color:var(--c-good)!important;box-shadow:0 0.25rem 0 var(--c-good)!important}
 .qlet.on span,.qxchoices .qlet.on span{color:var(--c-text)!important}
 .qlet span,.qxc span,.qxtile span{display:block;line-height:2.2!important;padding:0;transform:none!important;text-align:center;white-space:nowrap}
 .qxchoices .qlet span{font-size:calc(var(--bs)*.4)!important}
 .qxc span{font-size:calc(var(--cs)*.42)}
-.qxc.right{background:#E4F5D2;border-color:var(--c-good)}
+.qxc.right{background:var(--letter-right-bg);border-color:var(--c-good)}
 .qxc.right span{color:var(--c-text)}
 .qxtile{--th:clamp(3.75rem,min(21cqw,19cqh),6.25rem);height:var(--th)}
 .qxtile span{font-size:calc(var(--th)*.42)}
@@ -207,26 +207,26 @@
 
 /* the places to write in are always plainly visible (a thick line under each), the current one in blue */
 
-.qxtile.wide{width:auto;min-width:clamp(3rem,min(17cqw,15cqh),5.25rem);padding:0 .7rem}.qxtile.wide span{font-size:clamp(1.4rem,5.5vh,2.4rem)}
+.qxtile.wide{width:auto;min-width:clamp(3rem,min(17cqw,15cqh),5.25rem);padding:0 .7rem}.qxtile.wide span{font-size:var(--fs-letter-wide)}
 .qxwords{display:flex;flex-wrap:wrap;gap:.4em .5em;justify-content:center}.qxwords .lt{margin:0}
 
 /* CHANT page: the book picture + the chant lines (Arabic text rtl comes from arabic.css .txt) */
 .lchant{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;gap:4cqw;padding:0.25rem 2px 0.5rem;font-family:var(--f-ar)}
 .lchant .cpic{flex:0 1 46%;min-width:0;height:100%;}
-.lchant .cpic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:1rem;box-shadow:0 0.25rem 0.75rem rgba(90,52,24,.3)}
+.lchant .cpic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r-1rem);box-shadow:0 0.25rem 0.75rem var(--letter-cpic-shadow)}
 .lchant .ctx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3cqh;justify-content:center}
-.lchant .cl{border:0;background:none;font-family:inherit;font-weight:700;color:var(--c-text);cursor:pointer;line-height:1.5;padding:0.25em 0.4em;border-radius:0.6em;font-size:min(11cqh,6.5cqw)}
+.lchant .cl{border:0;background:none;font-family:inherit;font-weight:700;color:var(--c-text);cursor:pointer;line-height:1.5;padding:0.25em 0.4em;border-radius:var(--r-0p6em);font-size:var(--fs-letter-cl)}
 .lchant .cl.now{background:none}   /* the WORD lights (.w.reading), never a box round the line */
-@media (orientation:portrait){.lchant{flex-direction:column}.lchant .cpic{flex:0 1 56%;width:100%;height:auto;min-height:0}.lchant .ctx{flex:1 1 0;width:100%;min-height:0}.lchant .cl{font-size:min(5.2cqh,8.5cqw)}}
+@media (orientation:portrait){.lchant{flex-direction:column}.lchant .cpic{flex:0 1 56%;width:100%;height:auto;min-height:0}.lchant .ctx{flex:1 1 0;width:100%;min-height:0}.lchant .cl{font-size:var(--fs-letter-cl-2)}}
 
 /* mad: the word as big tiles on top, two places under it (the mad letter, the elongated letter) */
-.qxjoin{font-family:var(--f-ar);font-weight:700;white-space:nowrap;line-height:1.7;color:var(--c-on-bg);font-size:min(calc(92cqw / (var(--n,5) * .62)),20cqh,6.5rem);touch-action:none;user-select:none;-webkit-user-select:none}
+.qxjoin{font-family:var(--f-ar);font-weight:700;white-space:nowrap;line-height:1.7;color:var(--q-body-color);font-size:min(calc(92cqw / (var(--n,5) * .62)),20cqh,6.5rem);touch-action:none;user-select:none;-webkit-user-select:none}
 .qxl{cursor:grab;touch-action:none}.qxl.used{opacity:.22}.qxl.lift{opacity:.35}
 .qxslots{display:flex;gap:clamp(1rem,6cqw,2.5rem);justify-content:center}
 .qxslot{display:flex;flex-direction:column;align-items:center;gap:.4rem}
-.qxslot .qxsg{display:grid;place-items:center;--sg:clamp(3.75rem,min(21cqw,19cqh),6.25rem);width:var(--sg);height:var(--sg);border-radius:.875rem;border:.25rem dashed var(--c-accent);font-family:var(--f-ar);font-size:calc(var(--sg) * .5);line-height:1;overflow:hidden;font-weight:700;color:var(--c-text);background:var(--c-paper2)}
+.qxslot .qxsg{display:grid;place-items:center;--sg:clamp(3.75rem,min(21cqw,19cqh),6.25rem);width:var(--sg);height:var(--sg);border-radius:var(--r-p875rem);border:.25rem dashed var(--c-accent);font-family:var(--f-ar);font-size:calc(var(--sg) * .5);line-height:1;overflow:hidden;font-weight:700;color:var(--c-text);background:var(--c-paper2)}
 .qxslot.got .qxsg{border-style:solid}
-.qxslot small{font-family:var(--f-ar);font-weight:700;font-size:clamp(1rem,3.2vh,1.5rem);color:var(--c-on-bg)}
+.qxslot small{font-family:var(--f-ar);font-weight:700;font-size:var(--fs-letter-qxslot);color:var(--q-body-color)}
 
 /* 2026-11-02: "mad" question in landscape (tablet): the picture takes the whole left half (full height), word + places sit on the right, so the picture is never a tiny strip between the word and the places */
 @media (orientation:landscape){
@@ -244,7 +244,7 @@
 .qx.qa-slides{position:relative;flex:1 1 0;min-height:0;width:100%;align-self:stretch}
 .qx.qa-slides .scene.qasl{position:absolute;inset:0;background:none}
 .qx.qa-slides .scene.qasl.slide .scard .note{height:36% !important}
-.qx.qa-slides .scene.qasl.slide .scard .note .in{font-size:8.5cqw}
+.qx.qa-slides .scene.qasl.slide .scard .note .in{font-size:var(--fs-letter-in)}
 #lesson.ar .qx.qa-slides .scene.qasl .note :is(.in,.txt,.w){font-family:var(--f-story-ar);font-weight:600}
 .qx.qa-slides .scene.qasl .note .line{display:block;cursor:pointer}
 .qx.qa-slides .scene.qasl .note .qa-a .w{color:var(--c-accent-dk,var(--c-accent))}
@@ -252,63 +252,63 @@
 .qx.qa-slides .scene.qasl.slide .scard{--ar:.95}
 @media (min-aspect-ratio:5/4){.qx.qa-slides .scene.qasl.slide .scard{--ar:1.7}}
 /* the library pictures are small and of any shape: they sit whole above the caption on a soft sky (the frame hugs nothing white round them) */
-.qx.qa-slides .scene.qasl .pbox{display:flex;justify-content:center;align-items:center;padding:2% 3% calc(38% / var(--ar));background:linear-gradient(#DFF3FB,#FFF6E3)}   /* the room under the picture = the caption panel (a % of the card HEIGHT = 1 / --ar of its width), so the picture is as big as the card allows on every screen shape */
-.qx.qa-slides .scene.qasl .pbox img{width:auto;height:100%;max-width:100%;object-fit:contain;background:none;border-radius:1rem}
+.qx.qa-slides .scene.qasl .pbox{display:flex;justify-content:center;align-items:center;padding:2% 3% calc(38% / var(--ar));background:linear-gradient(var(--letter-pbox-bg),var(--letter-pbox-bg-2))}   /* the room under the picture = the caption panel (a % of the card HEIGHT = 1 / --ar of its width), so the picture is as big as the card allows on every screen shape */
+.qx.qa-slides .scene.qasl .pbox img{width:auto;height:100%;max-width:100%;object-fit:contain;background:none;border-radius:var(--r-1rem)}
 .qx.qa-slides .scene.qasl .pfig{margin:0}   /* the question area already keeps clear of the side buttons */
 
 /* build: all the letters on top (used again and again), places for 3-4 words below | first: a letter under each picture, then the merged word */
 .qxbank{margin-bottom:clamp(.6rem,2.4vh,1.2rem)}
 .qxbplaces{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.4rem,1.6vh,.9rem) clamp(.5rem,3cqw,1.2rem);width:min(92%,38rem);margin-inline:auto}
-.qxbp{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(2.8rem,9vh,4.4rem);border-bottom:.28rem solid var(--c-on-bg,#fff);border-radius:.14rem}   /* one writing line per place, the letters stand on it (no boxes) */
-.qxbp.got{border-bottom-color:var(--c-ok,#2e9e5b)}
+.qxbp{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(2.8rem,9vh,4.4rem);border-bottom:.28rem solid var(--q-blank-color);border-radius:var(--r-p14rem)}   /* one writing line per place, the letters stand on it (no boxes) */
+.qxbp.got{border-bottom-color:var(--c-ok,var(--letter-got-line))}
 .qxbcol{display:flex;flex-direction:column;align-items:center;gap:clamp(.3rem,1.2vh,.7rem);min-width:0}
 .qxbcol .qxfp2 img{max-height:clamp(3rem,15vh,8rem);max-width:min(40vw,14rem);height:auto}
-.qxbc{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.7em;border-radius:.5rem;border:.18rem solid var(--c-accent);background:#fff;line-height:1}
-.qxbp.got .qxbc{border-color:var(--c-ok,#2e9e5b)}
-.qxbw{font-family:var(--f-ar);font-weight:700;font-size:clamp(1.6rem,6.4vh,2.8rem);line-height:1.5;color:var(--c-text);direction:rtl}
-.qxbx{position:absolute;inset-inline-start:.4rem;top:50%;transform:translateY(-50%);width:1.8rem;height:1.8rem;border:0;border-radius:50%;background:rgba(0,0,0,.12);color:var(--c-text);font-size:1.2rem;line-height:1;padding:0;cursor:pointer}
+.qxbc{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.7em;border-radius:var(--r-p5rem);border:.18rem solid var(--c-accent);background:var(--letter-qxbc-bg);line-height:1}
+.qxbp.got .qxbc{border-color:var(--c-ok,var(--letter-qxbc-line))}
+.qxbw{font-family:var(--f-ar);font-weight:700;font-size:var(--fs-letter-qxbw);line-height:1.5;color:var(--c-text);direction:rtl}
+.qxbx{position:absolute;inset-inline-start:.4rem;top:50%;transform:translateY(-50%);width:1.8rem;height:1.8rem;border:0;border-radius:var(--r-50pc);background:var(--letter-qxbx-bg);color:var(--c-text);font-size:var(--fs-1p2rem);line-height:1;padding:0;cursor:pointer}
 .qxbp:not(:has(.qxbw:not(:empty))) .qxbx,.qxbp.got .qxbx{display:none}
 .qxfirsts{display:flex;max-width:100%;gap:clamp(.3rem,2vw,1.5rem);justify-content:center;align-items:flex-end;direction:rtl}
 .qxfi{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .qxfp2 img{display:block;height:clamp(3rem,15vh,8rem);width:auto;max-width:min(22vw,9rem);object-fit:contain}
 .qxbpics .qxfp2 img{height:auto;max-height:clamp(3rem,15vh,8rem);max-width:min(44vw,14rem)}   /* build with "pics": a wide picture keeps its height */
 .qxfh .qxline{min-width:3rem}
-.qxeq{align-self:center;font-family:var(--f-ar);font-weight:700;font-size:clamp(1.6rem,6vh,2.6rem);color:var(--c-on-bg)}
+.qxeq{align-self:center;font-family:var(--f-ar);font-weight:700;font-size:var(--fs-letter-qxeq);color:var(--q-body-color)}
 
 /* split = analyse a word into syllables/letters (js/quiz-letters.js qxSplit): one place per part, "/" between, one box per letter (reuses .qxbc) */
-.qxsplit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(.3rem,1.6vh,.8rem) .5rem;width:min(94%,40rem);margin:clamp(.6rem,2.4vh,1.2rem) auto 0;font-family:var(--f-ar);font-size:clamp(1.2rem,4.6vh,1.9rem);line-height:1}
-.qxsy{color:var(--c-text);font-weight:700;display:flex;gap:.2rem;padding:.3rem;border-radius:.875rem;border:.25rem dashed var(--c-accent);background:var(--c-paper2)}
+.qxsplit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(.3rem,1.6vh,.8rem) .5rem;width:min(94%,40rem);margin:clamp(.6rem,2.4vh,1.2rem) auto 0;font-family:var(--f-ar);font-size:var(--fs-letter-qxsplit);line-height:1}
+.qxsy{color:var(--c-text);font-weight:700;display:flex;gap:.2rem;padding:.3rem;border-radius:var(--r-p875rem);border:.25rem dashed var(--c-accent);background:var(--c-paper2)}
 .qxsy.got{border-style:solid}
-.qxsy.got .qxbc{border-color:var(--c-ok,#2e9e5b)}
+.qxsy.got .qxbc{border-color:var(--c-ok,var(--letter-qxbc-line))}
 .qxsl{font-weight:700;color:var(--c-text)}
 .qxsplit .qxbc{width:1.3em;height:1.5em}
 .qxsplit .qxsy{gap:.12rem;padding:.2rem}
 .qxtile.used{opacity:.25;pointer-events:none}
 
 /* ring = circle the letter inside the word (js/quiz-letters.js qxRing): the tapped right letter gets a circle round it */
-.qxw.ring{font-size:clamp(3.2rem,13vh,5.6rem)}
+.qxw.ring{font-size:var(--fs-letter-ring)}
 .qxw.ring .lt{cursor:pointer;position:relative}
-.qxw.ring .lt.rung::after{content:'';position:absolute;left:50%;top:56%;width:.78em;height:.78em;transform:translate(-50%,-50%);border:.05em solid var(--c-pink);border-radius:50%;pointer-events:none}
+.qxw.ring .lt.rung::after{content:'';position:absolute;left:50%;top:56%;width:.78em;height:.78em;transform:translate(-50%,-50%);border:.05em solid var(--c-pink);border-radius:var(--r-50pc);pointer-events:none}
 
 /* ringword = circle the WORD in the sentence (js/quiz-letters.js qxRingWord): question line on top, every word of the sentence is a tap target; the right word gets a circle (same ring colour as `ring`) */
-.qxask{font-weight:700;font-size:clamp(1.2rem,min(4.6vh,3.6vw),2rem);line-height:1.5;color:var(--c-on-bg);text-align:center}
-.qxsent{direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .3em;max-width:100%;box-sizing:border-box;padding:.3em .6em;border-radius:.6em;background:rgba(255,255,255,.14);font-weight:700;font-size:clamp(1.7rem,min(7vh,6.4vw),3rem);line-height:1.6}
+.qxask{font-weight:700;font-size:var(--fs-letter-qxask);line-height:1.5;color:var(--q-body-color);text-align:center}
+.qxsent{direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .3em;max-width:100%;box-sizing:border-box;padding:.3em .6em;border-radius:var(--r-p6em);background:var(--letter-qxsent-bg);font-weight:700;font-size:var(--fs-letter-qxsent);line-height:1.6}
 .qxcw{cursor:pointer;position:relative;padding:.05em .12em;white-space:nowrap}
-.qxcw.rung::after{content:'';position:absolute;inset:-.02em 0;border:.07em solid var(--c-pink);border-radius:999px;pointer-events:none}
+.qxcw.rung::after{content:'';position:absolute;inset:-.02em 0;border:.07em solid var(--c-pink);border-radius:var(--r-999px);pointer-events:none}
 
 .qxsbank{box-sizing:border-box;padding-inline:3rem}
 
 /* arrange words (sentence order): the words the child has not placed yet are blank, never the finished sentence */
 :is(#lesson,#exam) .qxwords .lt.hid{color:transparent;border-bottom:.1em dashed var(--c-accent);min-width:1.6em}
-:is(#lesson,#exam) .qxwords .lt.got{color:var(--ws-ink,#fff);border-bottom:0}
+:is(#lesson,#exam) .qxwords .lt.got{color:var(--ws-ink,var(--letter-lesson-text));border-bottom:0}
 
 /* circle board with "dense":true (28 letters in rows of 6): smaller buttons, only this set */
 .qboard.dense .qmp{--w:min(14cqw,15cqh)}
 .qboard.dense .qmp.tx{min-width:0;padding:.05em .3em .1em}
-.qboard.dense .qmp.tx b{font-size:min(6.5cqw,11cqh);line-height:1.15}
+.qboard.dense .qmp.tx b{font-size:var(--fs-letter-tx);line-height:1.15}
 
 /* build with picWords: a built word is one joined written word (js/quiz-letters.js qxBuild) */
-.qxbjoin{font-family:var(--f-ar);font-weight:700;font-size:1.25em;color:var(--c-text);line-height:1.5;padding:0 .4rem}
+.qxbjoin{font-family:var(--f-ar);font-weight:700;font-size:var(--fs-1p25em);color:var(--c-text);line-height:1.5;padding:0 .4rem}
 
 /* Q&A slides in LANDSCAPE = the reading template (Marwa 2026-11-08): picture on the LEFT, big text on the RIGHT (never a tiny caption under a small picture) */
 @media (min-aspect-ratio:5/4){
@@ -316,13 +316,13 @@
 .qx.qa-slides .scene.qasl.slide .scard .pbox{position:absolute;inset:0 auto 0 0;width:59%;max-height:none;aspect-ratio:auto;padding:2.5%}
 .qx.qa-slides .scene.qasl.slide .scard .pbox img{width:100%;height:auto;max-height:100%;align-self:center}
 .qx.qa-slides .scene.qasl.slide .scard .note{position:absolute;top:4%;bottom:4%;left:auto;right:1.5%;width:38%;min-height:0;max-height:none;height:auto !important}
-.qx.qa-slides .scene.qasl.slide .scard .note .in{font-size:4.2cqw;padding:0 .4rem}
+.qx.qa-slides .scene.qasl.slide .scard .note .in{font-size:var(--fs-letter-in-2);padding:0 .4rem}
 .qx.qa-slides .scene.qasl.slide .scard .note .line{margin:.25em 0}
 }
 /* Q&A slides in PORTRAIT: the picture keeps its own shape (a wide scene is not letterboxed in a tall white card); the big text panel sits right under it */
 @media (max-aspect-ratio:5/4){
-.qx.qa-slides .scene.qasl.slide .scard .pbox{aspect-ratio:auto;padding:2% 3%;max-height:none;background:none;border:0;box-shadow:none;border-radius:0;align-items:center}
-.qx.qa-slides .scene.qasl.slide .scard .pbox img{width:auto;height:auto;max-width:100%;max-height:100%;border:.25rem solid var(--story-frame);box-shadow:0 .35rem 1rem rgba(20,40,40,.3);border-radius:1rem}
+.qx.qa-slides .scene.qasl.slide .scard .pbox{aspect-ratio:auto;padding:2% 3%;max-height:none;background:none;border:0;box-shadow:none;border-radius:var(--r-letter-pbox);align-items:center}
+.qx.qa-slides .scene.qasl.slide .scard .pbox img{width:auto;height:auto;max-width:100%;max-height:100%;border:.25rem solid var(--story-frame);box-shadow:0 .35rem 1rem var(--letter-pbox-shadow);border-radius:var(--r-1rem)}
 .qx.qa-slides .scene.qasl.slide .scard{height:100%}
 .qx.qa-slides .scene.qasl.slide .scard .pbox{flex:1 1 0;min-height:0;width:100%;justify-content:center}
 }
@@ -332,9 +332,24 @@
 .qxchoices .qlet.qlet{display:flex;align-items:center;justify-content:center;padding:0}
 .qxchoices .qlet.qlet span{font-size:calc(var(--q-choice)*.4)!important;line-height:1.5!important;padding:0!important;transform:translateY(.06em)!important;height:auto;display:block}
 
-.qxftx{font-size:clamp(1.3rem,5vw,2.2rem);font-weight:700;line-height:1.3;text-align:center;padding:.2rem .5rem}   /* first: a word instead of a picture */
+.qxftx{font-size:var(--fs-letter-qxftx);font-weight:700;line-height:1.3;text-align:center;padding:.2rem .5rem}   /* first: a word instead of a picture */
 
 /* common: the shared-letter place under the pictures (booklet u4l3 ex12) */
 .qxcommon{margin-bottom:.8rem}
 .qxcc{margin-top:.6rem;display:flex;justify-content:center}
 .qxcc .qxline{min-width:4.5rem}
+
+/* ONE ordering template (qxArrange): word / sentence pieces are THE word pill (qChBtn) with the same moves as the letter tiles (Ahmed 2026-11-21) */
+.qxpill{touch-action:none}
+.qxpill.used{opacity:.25;pointer-events:none}.qxpill.lift{opacity:.4}.qxpill.ghost{opacity:.95;transform:scale(1.1);box-shadow:0 0.5rem 0.875rem var(--letter-ghost-shadow)}
+.qx.many .qxpill.qch.wd{--q-word:clamp(2.5rem,min(5.6vh,11vw),3.2rem)}   /* a sentence of many pieces (>7): the same pill, a little smaller, so the picture keeps its room */
+.qxwords .alend{font:inherit;color:inherit}
+.qx.sent .qxwords{font-size:var(--fs-letter-qxwords);line-height:1.5;gap:.2em .5em}
+.qx.sent .qxwords .lt{min-width:2.2em}
+/* sentence pieces with a picture on a wide screen: picture on the left (full height), the line and the pieces on the right (as the old reorder page did) */
+#lesson.q-land .qx.sent:has(>.qxpic){display:grid;flex-wrap:nowrap;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;column-gap:clamp(1rem,3cqw,2rem);row-gap:clamp(.5rem,2cqh,1rem)}
+#lesson.q-land .qx.sent:has(>.qxpic)>.qxpic{grid-column:1;grid-row:1/-1;height:100%}
+#lesson.q-land .qx.sent:has(>.qxpic)>.qxline{grid-column:2;grid-row:2;align-self:end;width:100%;max-width:none}
+#lesson.q-land .qx.sent:has(>.qxpic)>.qxtiles{grid-column:2;grid-row:3;align-self:start;width:100%;max-width:none}
+#lesson.q-land .qx.many .qxpill.qch.wd{--q-word:clamp(2rem,min(4.4vh,9vw),2.5rem)}   /* wide screen, 12+ pieces: smaller pills so every piece stays inside the page */
+.qx.sent:not(:has(>.qxpic)){flex-wrap:nowrap}

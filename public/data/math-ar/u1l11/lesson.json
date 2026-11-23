@@ -23,7 +23,7 @@
   "bonds": {
    "whole": 10,
    "and": "و",
-   "mk": "يُكوّنان",
+   "mk": "يُكَوِّنَان",
    "rows": [
     {
      "a": 1,
@@ -77,5 +77,528 @@
     }
    ]
   }
- }
+ },
+ "partsSource": {
+  "warm": {
+   "type": "bond",
+   "ex": 1,
+   "page": 26,
+   "task": "أي عددين يُكَوِّنَان العدد 10؟ نكتب العدد الناقص في المربع.",
+   "typed": true,
+   "boxed": true,
+   "items": [
+    {
+     "whole": 10,
+     "parts": [
+      2,
+      null
+     ],
+     "word": "اثنان وثمانية يُكَوِّنَان عشرة",
+     "ask": "اثنان و كم يُكَوِّنَان عشرة؟",
+     "audio": "../../math-ar-audio/4ffe48bafb.mp3",
+     "askAudio": [
+      "../../math-ar-audio/333cdc9321.mp3",
+      "../../math-ar-audio/016d44a9b8.mp3",
+      "../../math-ar-audio/4854ee954a.mp3"
+     ]
+    },
+    {
+     "whole": 10,
+     "parts": [
+      null,
+      4
+     ],
+     "word": "ستة وأربعة يُكَوِّنَان عشرة",
+     "ask": "كم وأربعة يُكَوِّنَان عشرة؟",
+     "audio": "../../math-ar-audio/17998e6409.mp3",
+     "askAudio": [
+      "../../math-ar-audio/0ae4e0e9bb.mp3",
+      "../../math-ar-audio/17571172b7.mp3",
+      "../../math-ar-audio/4940b4739d.mp3",
+      "../../math-ar-audio/4854ee954a.mp3"
+     ]
+    }
+   ]
+  },
+  "try": {
+   "type": "bond",
+   "ex": 2,
+   "page": 27,
+   "task": "أي عددين يُكَوِّنَان العدد 10؟ نكتب العدد الناقص في المربع.",
+   "typed": true,
+   "boxed": true,
+   "items": [
+    {
+     "whole": 10,
+     "parts": [
+      5,
+      null
+     ],
+     "word": "خمسة وخمسة يُكَوِّنَان عشرة",
+     "ask": "خمسة و كم يُكَوِّنَان عشرة؟",
+     "audio": "../../math-ar-audio/977b422306.mp3",
+     "askAudio": [
+      "../../math-ar-audio/9e2e223b9d.mp3",
+      "../../math-ar-audio/016d44a9b8.mp3",
+      "../../math-ar-audio/4854ee954a.mp3"
+     ]
+    },
+    {
+     "whole": 10,
+     "parts": [
+      6,
+      null
+     ],
+     "word": "ستة وأربعة يُكَوِّنَان عشرة",
+     "ask": "ستة و كم يُكَوِّنَان عشرة؟",
+     "audio": "../../math-ar-audio/17998e6409.mp3",
+     "askAudio": [
+      "../../math-ar-audio/8e900d23cc.mp3",
+      "../../math-ar-audio/016d44a9b8.mp3",
+      "../../math-ar-audio/4854ee954a.mp3"
+     ]
+    },
+    {
+     "whole": 10,
+     "parts": [
+      null,
+      2
+     ],
+     "word": "ثمانية واثنان يُكَوِّنَان عشرة",
+     "ask": "كم واثنان يُكَوِّنَان عشرة؟",
+     "audio": "../../math-ar-audio/258c699317.mp3",
+     "askAudio": [
+      "../../math-ar-audio/0ae4e0e9bb.mp3",
+      "../../math-ar-audio/30ddc266a5.mp3",
+      "../../math-ar-audio/4940b4739d.mp3",
+      "../../math-ar-audio/4854ee954a.mp3"
+     ]
+    },
+    {
+     "whole": 10,
+     "parts": [
+      null,
+      9
+     ],
+     "word": "واحد وتسعة يُكَوِّنَان عشرة",
+     "ask": "كم وتسعة يُكَوِّنَان عشرة؟",
+     "audio": "../../math-ar-audio/be182f7fb3.mp3",
+     "askAudio": [
+      "../../math-ar-audio/0ae4e0e9bb.mp3",
+      "../../math-ar-audio/c084fcdbd3.mp3",
+      "../../math-ar-audio/4940b4739d.mp3",
+      "../../math-ar-audio/4854ee954a.mp3"
+     ]
+    }
+   ]
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../../math-ar-audio/33307fa285.mp3",
+   "2": "../../math-ar-audio/d7287ea3a6.mp3",
+   "3": "../../math-ar-audio/eaf34ddbf8.mp3",
+   "4": "../../math-ar-audio/c6b58ddd38.mp3",
+   "5": "../../math-ar-audio/3704f61fe7.mp3",
+   "6": "../../math-ar-audio/aa58e3f451.mp3",
+   "7": "../../math-ar-audio/af472ea0bb.mp3",
+   "8": "../../math-ar-audio/9aa73bb6e5.mp3",
+   "9": "../../math-ar-audio/9ac1436afd.mp3",
+   "10": "../../math-ar-audio/00aaa8ea55.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 10,
+        "a": 2,
+        "b": null,
+        "rtl": true
+       }
+      ]
+     },
+     {
+      "say": "اثنان و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/333cdc9321.mp3"
+     },
+     {
+      "say": "اثنان و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/016d44a9b8.mp3"
+     },
+     {
+      "say": "اثنان و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4854ee954a.mp3"
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "7",
+          "8",
+          "9"
+         ],
+         "answer": "8"
+        }
+       }
+      ]
+     },
+     {
+      "say": "اثنان وثمانية يُكَوِّنَان عشرة",
+      "audio": "../../math-ar-audio/4ffe48bafb.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "8"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 10,
+        "a": null,
+        "b": 4,
+        "rtl": true
+       }
+      ]
+     },
+     {
+      "say": "كم وأربعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/0ae4e0e9bb.mp3"
+     },
+     {
+      "say": "كم وأربعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/17571172b7.mp3"
+     },
+     {
+      "say": "كم وأربعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4940b4739d.mp3"
+     },
+     {
+      "say": "كم وأربعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4854ee954a.mp3"
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "5",
+          "6",
+          "7"
+         ],
+         "answer": "6"
+        }
+       }
+      ]
+     },
+     {
+      "say": "ستة وأربعة يُكَوِّنَان عشرة",
+      "audio": "../../math-ar-audio/17998e6409.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "6"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 10,
+        "a": 5,
+        "b": null,
+        "rtl": true
+       }
+      ]
+     },
+     {
+      "say": "خمسة و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/9e2e223b9d.mp3"
+     },
+     {
+      "say": "خمسة و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/016d44a9b8.mp3"
+     },
+     {
+      "say": "خمسة و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4854ee954a.mp3"
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "4",
+          "5",
+          "6"
+         ],
+         "answer": "5"
+        }
+       }
+      ]
+     },
+     {
+      "say": "خمسة وخمسة يُكَوِّنَان عشرة",
+      "audio": "../../math-ar-audio/977b422306.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "5"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 10,
+        "a": 6,
+        "b": null,
+        "rtl": true
+       }
+      ]
+     },
+     {
+      "say": "ستة و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/8e900d23cc.mp3"
+     },
+     {
+      "say": "ستة و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/016d44a9b8.mp3"
+     },
+     {
+      "say": "ستة و كم يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4854ee954a.mp3"
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "4",
+          "5"
+         ],
+         "answer": "4"
+        }
+       }
+      ]
+     },
+     {
+      "say": "ستة وأربعة يُكَوِّنَان عشرة",
+      "audio": "../../math-ar-audio/17998e6409.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "4"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 10,
+        "a": null,
+        "b": 2,
+        "rtl": true
+       }
+      ]
+     },
+     {
+      "say": "كم واثنان يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/0ae4e0e9bb.mp3"
+     },
+     {
+      "say": "كم واثنان يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/30ddc266a5.mp3"
+     },
+     {
+      "say": "كم واثنان يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4940b4739d.mp3"
+     },
+     {
+      "say": "كم واثنان يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4854ee954a.mp3"
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "7",
+          "8",
+          "9"
+         ],
+         "answer": "8"
+        }
+       }
+      ]
+     },
+     {
+      "say": "ثمانية واثنان يُكَوِّنَان عشرة",
+      "audio": "../../math-ar-audio/258c699317.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "8"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (4)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 10,
+        "a": null,
+        "b": 9,
+        "rtl": true
+       }
+      ]
+     },
+     {
+      "say": "كم وتسعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/0ae4e0e9bb.mp3"
+     },
+     {
+      "say": "كم وتسعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/c084fcdbd3.mp3"
+     },
+     {
+      "say": "كم وتسعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4940b4739d.mp3"
+     },
+     {
+      "say": "كم وتسعة يُكَوِّنَان عشرة؟",
+      "audio": "../../math-ar-audio/4854ee954a.mp3"
+     },
+     {
+      "say": "اضغط على العدد.",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "0",
+          "1",
+          "2"
+         ],
+         "answer": "1"
+        }
+       }
+      ]
+     },
+     {
+      "say": "واحد وتسعة يُكَوِّنَان عشرة",
+      "audio": "../../math-ar-audio/be182f7fb3.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "1"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   }
+  ],
+  "skip": 1,
+  "rtl": true,
+  "lang": "ar"
+ },
+ "layout": "explain",
+ "pages": 7,
+ "pageNums": [
+  26,
+  26,
+  26,
+  27,
+  27,
+  27,
+  27
+ ],
+ "pageLayouts": [
+  "math",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain"
+ ],
+ "readQuiz": true
 }

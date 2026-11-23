@@ -225,6 +225,7 @@ async function openLesson(m,_ok){
     try{ LESSON=fixPaths(await get(m.file), m.file); LESSON.id=m.id; if(LESSON.tabs) LESSON.tabs=currTabs(LESSON.tabs); }catch(e){ busy(false); message('Oops!','This lesson did not load. Check the internet and try again.'); return; }
     if(typeof mVocabPics==='function'&&(LESSON.vocab||[]).some(v=>/^data:draw,/.test(v.img||''))) await mVocabPics(LESSON);   // maths WORDS tab: the pictures are drawn
     preloadImgs([LESSON.scene,LESSON.picture,...(LESSON.pagePictures||[]),...(LESSON.vocab||[]).map(v=>v.img),...(LESSON.lines||[]).map(l=>l.pic),...Object.values(LESSON.bk||{}).map(b=>b.img)]);
+    if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
     player.bufs={}; player.ready=null; vs.i=0; rd.page=1; rd.done={}; ensureAudio().catch(()=>{}); busy(false);   // an Arabic story not recorded yet (requested slot) stays silent: no error
   }
   rd.halted=false; rd.hold=false; show('lesson'); LESSON.tool=m.tool||null; LESSON.toolN=m.toolN||5;
@@ -324,17 +325,17 @@ function endPlay(full){
 
 /* ---------- Tabs + rail ---------- */
 const stage=$('#stage'), rail=$('#rail'); let tab='read';
-const TABAR={Lesson:'الدرس',Vocab:'كلمات',Q:'أسئلة',Vocabulary:'كلمات',Questions:'أسئلة',Exercise:'هيا نتدرب',Assignments:'كتاب التقييمات','Book Questions':'أسئلة الكتاب','Assessment Book':'كتاب التقييمات',Booklet:'كُتيب',PTS:'كتاب التقييمات',Grammar:'القواعد'};   // the bottom tabs in Arabic lessons
-const TABS={read:['Lesson','book'],words:['Vocabulary','abc'],quiz:['Questions','quiz'],booklet:['Booklet','quiz'],workbook:['Assignments','quiz'],grammar:['Grammar','hint']};
+const TABAR={Vocab:'كلمات',Q:'أسئلة',Exercise:'هيا نتدرب','Book Questions':'أسئلة الكتاب','Assessment Book':'كتاب التقييمات'}; Object.values(TABDEF).forEach(d=>{ TABAR[d.bar]=d.ar; if(d.part) TABAR[d.part]=d.ar; });   // the bottom tabs in Arabic lessons
+const TABS=Object.fromEntries(Object.entries(TABDEF).map(([k,d])=>[k,[d.bar,d.icon]]));
 // English AL: the Lesson tab (book parts) and the Booklet tab both run on the questions engine (quiz.js); inQ() = a questions-style sheet is on screen
-const isAL=()=>!!(LESSON&&LESSON.type==='al'), inQ=()=>tab==='quiz'||tab==='workbook'||tab==='booklet'||(isAL()&&tab==='read'), alSrc=()=>tab==='booklet'?'booklet':tab==='quiz'?'bq':'lesson', qKey=()=>isAL()||tab==='booklet'||tab==='workbook'?tab:'quiz';
+const isAL=()=>!!(LESSON&&LESSON.type==='al'), rq=()=>isAL()||!!(LESSON&&LESSON.readQuiz), inQ=()=>tab==='quiz'||tab==='workbook'||tab==='booklet'||(rq()&&tab==='read'), alSrc=()=>tab==='booklet'?'booklet':tab==='quiz'?'bq':'lesson', qKey=()=>isAL()||tab==='booklet'||tab==='workbook'?tab:'quiz';
 const KEYTAB={read:'book',quiz:'book',grammar:'book',booklet:'bk',workbook:'pts'};   // the map-key colour each tab belongs to (Words has none)
-function paintTabs(){ $$('.tab').forEach(b=>{ const [l0,ic]=TABS[b.dataset.tab], l=(LESSON&&LESSON.tabLabels&&LESSON.tabLabels[b.dataset.tab])||(b.dataset.tab==='quiz'&&SUBJECT&&/^math/.test(SUBJECT.id)?'Exercise':l0), got=LESSON&&STARS[LESSON.id]&&STARS[LESSON.id][b.dataset.tab];
-  b.dataset.book=KEYTAB[b.dataset.tab]||''; b.innerHTML=ICON[ic]+`<span>${isAr()&&TABAR[l]||tr(l)}</span>`+(b.dataset.book?'<i class="kd"></i>':'')+(got?`<span class="st">${STAR(true)}</span>`:''); b.hidden=LESSON&&LESSON.tabs?!LESSON.tabs.includes(b.dataset.tab):['booklet','workbook'].includes(b.dataset.tab)?!hasBook(b.dataset.tab):b.dataset.tab==='grammar'||(b.dataset.tab==='quiz'&&SUBJECT&&SUBJECT.id==='arabic'&&!hasBook('quiz')); b.setAttribute('aria-selected',b.dataset.tab===tab); b.style.order=(isAL()&&LESSON.tabs)?LESSON.tabs.indexOf(b.dataset.tab):''; }); const tb=$('.tabs'); if(tb){ const nt=$$('.tab:not([hidden])').length; tb.classList.toggle('many',nt>3); tb.classList.toggle('many5',nt>4); const on=$('.tab[aria-selected="true"]',tb); if(on) tb.scrollTo({left:on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2,behavior:'auto'}); } }   // optional "tabs": ["read","quiz"] in lesson.json shows only those tabs (Math: explanation + questions, or questions only)
+function paintTabs(){ $$('.tab').forEach(b=>{ const [l0,ic]=TABS[b.dataset.tab], l=(b.dataset.tab==='read'&&SUBJECT&&/^math/.test(SUBJECT.id)?(SUBJECT.id==='math-ar'?'الدرس':'Lesson'):LESSON&&LESSON.tabLabels&&LESSON.tabLabels[b.dataset.tab])||(b.dataset.tab==='quiz'&&SUBJECT&&/^math/.test(SUBJECT.id)?'Exercise':l0), got=LESSON&&STARS[LESSON.id]&&STARS[LESSON.id][b.dataset.tab];
+  b.dataset.book=KEYTAB[b.dataset.tab]||''; b.innerHTML=ICON[ic]+`<span>${(LESSON&&LESSON.tabLabels&&LESSON.tabLabels[b.dataset.tab]?null:tabName(b.dataset.tab))||(isAr()&&TABAR[l]||tr(l))}</span>`+(b.dataset.book?'<i class="kd"></i>':'')+(got?`<span class="st">${STAR(true)}</span>`:''); b.hidden=LESSON&&LESSON.tabs?!LESSON.tabs.includes(b.dataset.tab):['booklet','workbook'].includes(b.dataset.tab)?!hasBook(b.dataset.tab):b.dataset.tab==='grammar'||(b.dataset.tab==='quiz'&&SUBJECT&&SUBJECT.id==='arabic'&&!hasBook('quiz')); b.setAttribute('aria-selected',b.dataset.tab===tab); b.style.order=(isAL()&&LESSON.tabs)?LESSON.tabs.indexOf(b.dataset.tab):''; }); const tb=$('.tabs'); if(tb){ const nt=$$('.tab:not([hidden])').length; tb.classList.toggle('many',nt>3); tb.classList.toggle('many5',nt>4); const on=$('.tab[aria-selected="true"]',tb); if(on) tb.scrollTo({left:on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2,behavior:'auto'}); } }   // optional "tabs": ["read","quiz"] in lesson.json shows only those tabs (Math: explanation + questions, or questions only)
 // a default lesson shows Booklet / PTS only when it has that book (its pages in subject.json, or questions of that book)
 function hasBook(k){ const m=SUBJECT&&LESSON&&SUBJECT.lessons.find(l=>l.id===LESSON.id); return !!(m&&m.pages&&[].concat(m.pages[k]||[]).length)||!!(qz.sets&&qz.file&&LESSON&&qz.file.includes('/'+(m&&m.folder)+'/')&&qz.all.some(q=>qSrcOf(q.set)===k)); }
 function setRail(items){ rail.innerHTML=''; items.forEach(it=>{ const b=el('button','dash '+it.kind+(it.on?' on':'')+(it.icon==='restart'?' ln':''),`<span class="rb${it.kind==='tool'?' tgear':''}">${it.kind==='tool'?toolLabel(LESSON.tool):ICON[it.icon]}</span><span>${it.label}</span>`); b.addEventListener('click',it.click); rail.append(b); }); }
-function switchTab(t,at){ setLook(t); if(typeof WP!=='undefined'&&WP.saved) wpClose(); stopVoice(); { const r=$('#lmeta .lm-r'); if(r) r.innerHTML=''; } hideHint(); $('#lesson').classList.remove('vtab','qtab','story','poem'); document.body.classList.remove('typing','kb'); tab=t; paintTabs(); lnavPaint(); carAt(0); (t==='booklet'||t==='workbook'||(t==='read'||t==='quiz')&&isAL())?showQuiz(at):t==='grammar'?showGrammar():t==='read'?showRead():t==='words'&&LESSON.vocab?showWords():t==='quiz'&&typeof showQuiz==='function'?showQuiz(at):showGarage(); if(typeof bookTag==='function') bookTag(); pop('#stage > *',{scale:.85,y:10}); pop('#rail .dash',{x:30,y:0}); if(t==='read') readAuto(); }
+function switchTab(t,at){ setLook(t); if(typeof WP!=='undefined'&&WP.saved) wpClose(); stopVoice(); { const r=$('#lmeta .lm-r'); if(r) r.innerHTML=''; } hideHint(); $('#lesson').classList.remove('vtab','qtab','story','poem'); document.body.classList.remove('typing','kb'); tab=t; paintTabs(); lnavPaint(); carAt(0); (t==='booklet'||t==='workbook'||(t==='read'&&rq())||(t==='quiz'&&isAL()))?showQuiz(at):t==='grammar'?showGrammar():t==='read'?showRead():t==='words'&&LESSON.vocab?showWords():t==='quiz'&&typeof showQuiz==='function'?showQuiz(at):showGarage(); if(typeof bookTag==='function') bookTag(); pop('#stage > *',{scale:.85,y:10}); pop('#rail .dash',{x:30,y:0}); if(t==='read') readAuto(); }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 
 // default speed: always normal; a child's own choice per page wins
@@ -349,8 +350,8 @@ const LT={
 function showRead(){
   { const k=LESSON.id+':'+rd.page; rd.slow=k in rd.pick?rd.pick[k]:pageDefaultSlow(); }
   stage.innerHTML=''; rd.words=[]; rd.lineEls=[]; rd.spotEls=[]; rd.cur=-1; rd.curLine=-1; $('#lesson').classList.remove('story','poem');
-  if((LESSON.type==='letter'&&typeof showLetter==='function')||(LESSON.type==='math'&&typeof showMathExplain==='function')) return LT[LESSON.type].show();
   const pl=(LESSON.pageLayouts||[])[rd.page-1];   // optional per page: a name from the LT registry (below)
+  if(!pl&&((LESSON.type==='letter'&&typeof showLetter==='function')||(LESSON.type==='math'&&typeof showMathExplain==='function'))) return LT[LESSON.type].show();   // a page with its own layout wins (Math table page 1 + Warm Up / Try slides after it, Ahmed 2026-11-21)
   const m=LT[pl]||LT[LESSON.layout]; return (m?m.show:showStory)();   // stories and dialogs: picture as the background, words on a soft panel (below)
 }
 // EVERY page of a reading / nasheed lesson reads by itself (Ahmed 2026-11-13): opening the lesson, coming back to the Lesson tab, any new page (one slide or many).
@@ -605,7 +606,7 @@ function showGarage(){
 // a new word of the lesson (its Vocabulary list) inside the reading text gets its own colour
 function markNewWords(){
   if(!LESSON||!LESSON.vocab) return; const set=new Set(LESSON.vocab.map(v=>String(v.word).toLowerCase().replace(/[^\p{L}\p{N}' ]/gu,'').trim()).filter(Boolean));
-  $$('#stage .w').forEach(w=>{ const t=w.textContent.toLowerCase().replace(/[^\p{L}\p{N}']/gu,''); w.classList.toggle('nw',!!t&&set.has(t)); });
+  $$('#stage .w').filter(w=>!w.closest('.lchant')).forEach(w=>{ const t=w.textContent.toLowerCase().replace(/[^\p{L}\p{N}']/gu,''); w.classList.toggle('nw',!!t&&set.has(t)); });
 }
 { const _sr=showRead; showRead=function(){ const r=_sr.apply(this,arguments); try{ markNewWords(); }catch(e){} return r; }; }
 
@@ -1114,7 +1115,7 @@ const qSrcOf=s=>s.book||'book';
 const tabSrc=()=>({workbook:'workbook',booklet:'booklet'}[tab]||'book');   // the book a Questions-style tab shows: Q = Book, PTS = Workbook, Booklet
 // the books that really have questions in this lesson (a book with none yet shows no button); other books (booklet ...) can be added by a set's "book":"booklet"
 const qSrcInfo=k=>Q_SRC[k]||[k[0].toUpperCase()+k.slice(1),ICON.book];
-const qSrcList=()=>isAL()?[]:[...new Set(['book',...qz.all.map(q=>qSrcOf(q.set))])].filter(k=>qz.all.some(q=>qSrcOf(q.set)===k)).sort((a,b)=>(Object.keys(Q_SRC).indexOf(a)+1||9)-(Object.keys(Q_SRC).indexOf(b)+1||9)).map(k=>[k,qSrcInfo(k)]);
+const qSrcList=()=>isAL()?[]:[...new Set(['book',...qz.all.map(q=>qSrcOf(q.set))])].filter(k=>k!=='lesson'&&qz.all.some(q=>qSrcOf(q.set)===k)).sort((a,b)=>(Object.keys(Q_SRC).indexOf(a)+1||9)-(Object.keys(Q_SRC).indexOf(b)+1||9)).map(k=>[k,qSrcInfo(k)]);
 const Q_ARR='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
 const Q_KEY='<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h1M11.5 10h1M16.5 10h1M8 14h8"/></svg>';
 const Q_TICK='<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg>', Q_CROSS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -1124,11 +1125,13 @@ async function qLoad(){
   const file=m.file.replace(/lesson\.json$/,'questions.json');
   if(qz.file===file&&qz.sets) return true;
   const base=file.slice(0,file.lastIndexOf('/')+1), R=p=>p&&!/^(https?:|\/|data:)/.test(p)?base+p:p;
+  if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
   try{ const d=await get(file); qz.sets=currSets(d.sets); qz.file=file; }catch(e){ qz.sets=null; qz.file=null; return false; }
   qz.all=[]; qz.sets.forEach((s,si)=>{ s.taskSrc=Array.isArray(s.taskAudio)?s.taskAudio.map(R):R(s.taskAudioShort&&qBank(s).words.length?s.taskAudioShort:s.taskAudio);   // taskAudio: one file, or a list played in order (prompt + letter name)
    
     if(s.type==='link') s.items.forEach(it=>{ it.answer=true; it.fullSrc=[].concat(it.full||[]).map(R); });
     if((QM[s.type]||{}).sheet==='board'){ s.centerSrc=R(s.centerAudio); s.items.forEach(it=>{ it.src=Array.isArray(it.audio)?it.audio.map(R):R(it.audio); it.src2=it.audio2?R(it.audio2):it.src; it.psrc=it.paudio?R(it.paudio):''; it.picSrc=R(it.pic); it.wpicSrc=it.wpic?R(it.wpic):''; if(it.dots&&typeof mDots==='function') it.picSrc=mDots(it.dots); });
+      if(s.type==='link'&&typeof mathNumSrc==='function') s.items.forEach(it=>{ const f=/^\d+$/.test(String(it.word))?mathNumSrc(it.word):''; if(f){ it.src=f; it.src2=f; } });   // Math: a number rectangle says the number from the one number library (js/quiz-math.js)
       if(s.type==='circle'&&s.shuffle&&!s._sh){ s._sh=1; const ps=s.items.map(it=>it.pos); for(let t=0;t<20;t++){ ps.sort(()=>Math.random()-.5); if(ps.some((p,k)=>p!==s.items[k].pos)) break; } s.items.forEach((it,k)=>it.pos=ps[k]); }   // "shuffle": the options swap their places (the book order is not kept)
       if(s.type==='circle'&&s.center&&!s.centerAt&&s.items.length>=7&&s.items.every(it=>!it.pos)){ const T=s.items.length+1, rows=Math.ceil(T/3), mr=Math.floor(rows/2), mid=mr*3+1; let cell=0; s.items.forEach(it=>{ if(cell===mid) cell++; it.pos=[(cell%3+.5)*100/3,(Math.floor(cell/3)+.5)*100/rows]; cell++; }); s._cAt=[50,(mr+.5)*100/rows]; }   // a letter in the middle of 7+ pictures with no "pos": the letter takes the middle cell of the grid, the pictures the other cells (never on the letter)
       if(s.type==='circle') s.items.forEach((it,k)=>{ if(!it.pos){ const n=s.items.length, cols=3, rows=Math.ceil(n/cols), r=Math.floor(k/cols), c=k%cols, inRow=Math.min(cols,n-r*cols);
@@ -1136,6 +1139,7 @@ async function qLoad(){
       s.items.filter(it=>it.answer).forEach((it,k)=>qz.all.push({set:s,si,k,word:s.center||''})); return; }
     if(s.type==='colour'&&s.table){ qz.all.push({set:s,si,k:0,table:1,items:s.items}); return; }   // "table": ONE question, the whole table to colour
     if(s.type==='sound'){ qz.all.push({set:s,si,k:0,items:s.items}); return; }   // "sound": all the pictures of the exercise on ONE page
+    if((QM[s.type]||{}).onePage&&s.scene){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it})),askTask:1,word:' '}); return; }   // a model with onePage:1 (shade): ALL the things of the exercise (the book's side-by-side boxes, or one scene + table rows) on ONE page (Ahmed 2026-11-22)
     if(s.type==='qa'&&s.together){ qz.all.push({set:s,si,k:0,together:1,items:s.items.map(it=>({...it,audio:R(it.audio),ansAudio:it.ansAudio,pic:R(it.pic)}))}); return; }   // "together": all the question+answer pairs on one page
     s.items.forEach((it,k)=>{
     const q={...it,set:s,si,k,audio:R(it.audio)}; if(it.pics) q.pics=it.pics.map(R); if(it.picsTall) q.picsTall=it.picsTall.map(R); if(it.pic) q.pic=R(it.pic); qz.all.push(q); }); });
@@ -1148,7 +1152,7 @@ async function showQuiz(start){
   if(!inQ()||me!==qz.show) return;   // another tab, or a newer call (e.g. a book page jump) took over
   stage.innerHTML='';
   if(!ok||!qz.all.length){ $('#lesson').classList.remove('qtab'); showGarage(); return; }
-  qPick(isAL()?alSrc():tabSrc());
+  qPick(isAL()?alSrc():tab==='read'?'lesson':tabSrc());   // a math lesson with readQuiz: its Lesson tab = Warm Up + Try questions (sets with book:'lesson')
   if(!qz.list.length){ $('#lesson').classList.remove('qtab'); showGarage(); return; }
   const wrap=el('div','quiz');
   wrap.innerHTML=`<div class="qhead"><span class="qex"></span><span class="qtask"></span><button class="qsay qtsay" aria-label="Hear the question">${typeof SAY_LN==="string"?SAY_LN:ICON.sound}</button>${LESSON.tool?`<button class="qtool tgear" aria-label="${toolName(LESSON.tool)}">${toolLabel(LESSON.tool)}</button>`:''}</div>
@@ -1189,7 +1193,7 @@ function qGo(i){
   q.solved=false;   // every visit draws the question unsolved, so its speaker reads the question again (never the answer)
   w.dataset.type=s.type;
   { const old=$('.qmodel',w); if(old) old.remove(); }   // the paper's heading (Classroom / Homework / Weekly C) is no longer shown on any question
-  $('.qex',w).textContent=s.ex?num(s.ex):'?'; $('.qex',w).hidden=false; { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
+  $('.qex',w).textContent=s.ex?num(s.ex):'?'; $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
     if(bk.words.length){ const bx=el('div','qbank'); bk.words.forEach(t=>bx.append(el('b','qbw',t))); hd.prepend(bx); } } qFitTask();   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
   footPage(s.page); lnavPaint();
   qCur(i);
@@ -1474,14 +1478,15 @@ function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._s
   // the WHOLE word must sit inside its rectangle: shrink until the widest text fits its box (never cut, never over the connector dot)
   for(let k=0;k<30&&fs>10;k++){ const bad=$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(getComputedStyle(bx).paddingLeft)-parseFloat(getComputedStyle(bx).paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||(sent&&bx.offsetHeight>B.height/n*.96)); }); if(!bad) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
   qLinkUnify(bd); qLinkLines(); }
-/* repeated pictures (counts, e.g. the ants of a count picture): every unit the SAME size = the one that fits the fullest picture; never one big and one small */
-function qLinkUnify(bd){ const ims=$$('.qlkp img,.qlkw img',bd).filter(i=>/cpic=1/.test(i.src)); if(ims.length<2) return;
+/* picture cards: repeated units (counts, e.g. the ants of a count picture) AND a plain single picture of the same exercise show the unit at ONE size = the one that fits the fullest card; never one big and one small.
+   An exercise with no count picture: each picture just fits its own card (CSS). */
+function qLinkUnify(bd){ const cards=$$('.qlkp:not(.tx),.qlkw.pw',bd), ims=cards.map(c=>$('img',c)).filter(Boolean), pad=16; if(!ims.length) return;
   if(ims.some(i=>!i.naturalWidth)){ Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>0):0)).then(()=>{ if(bd.isConnected){ qLinkUnify(bd); qLinkLines(); } }); return; }
-  const cols=bd.classList.contains('cols'), n=bd._set.items.length, B=bd.getBoundingClientRect(), pc=$('.qlp',bd);
-  const aw=cols?pc.clientWidth:pc.clientWidth/n-12, ah=cols?pc.clientHeight/n-8:B.height*.3;
-  ims.forEach(i=>{ i.style.width=i.style.height=''; i.style.maxWidth=i.style.maxHeight=''; });
-  let k=1; ims.forEach(i=>{ k=Math.min(k,aw/i.naturalWidth,ah/i.naturalHeight); });
-  ims.forEach(i=>{ i.style.maxWidth=i.style.maxHeight='none'; i.style.width=Math.floor(i.naturalWidth*k)+'px'; i.style.height=Math.floor(i.naturalHeight*k)+'px'; }); }
+  ims.forEach(i=>{ i.style.width=i.style.height=''; });
+  if(!ims.some(i=>/cpic=1/.test(i.src))) return;
+  const sc=i=>/cpic=1/.test(i.src)?1:Math.min(1,260/Math.max(i.naturalWidth,i.naturalHeight));   // a plain picture = one unit, scaled like cpicMake scales a unit
+  let k=1; cards.forEach(c=>{ const i=$('img',c); if(i) k=Math.min(k,(c.clientWidth-pad)/(i.naturalWidth*sc(i)),(c.clientHeight-pad)/(i.naturalHeight*sc(i))); });
+  ims.forEach(i=>{ i.style.width=Math.floor(i.naturalWidth*sc(i)*k)+'px'; i.style.height=Math.floor(i.naturalHeight*sc(i)*k)+'px'; }); }
 /* what a joined pair says: "full" (whole phrase) if given; else, when the partner has its own recording ("audio2"), the word then the partner; else the word */
 async function qLinkSay(it){ vStop(); const vr=vs.run; if(it.psrc){ for(const f of [it.src,it.psrc]){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; }   /* "paudio" = the picture's own word: a right join says the letter (with its harakah) then that word */ if(it.fullSrc&&it.fullSrc.length){ for(const f of it.fullSrc){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; } if(it.text2&&it.audio2&&it.src2&&it.src2!==it.src){ for(const f of [it.src,it.src2]){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; } return qSound(it.src,it.word); }
 async function qLinkTry(bd,s,a,b){
@@ -1677,7 +1682,7 @@ function qxFit(box){ if(!box.isConnected) return; box.style.gap=''; const cs=get
 function qxGo(w,q,i,run){
   const s=q.set, play=$('.qplay',w), ans=$('.qans',w); if(kbTyping()) kbKeep(); play.innerHTML=''; ans.innerHTML=''; $('.qword b',w).innerHTML='';
   const box=el('div','qx qx-'+s.type+(s.sentence?' sent':'')); play.append(box);
-  const m=QM[s.type], quiet=()=>q.together||q.hush||m.own; { const qw=$('.qword',w); if(qw) qw.hidden=!!m.noword; const ts=$('.qtsay',w); if(ts) ts.hidden=!!m.notsay; }
+  const m=QM[s.type], quiet=()=>q.together||q.hush||m.own||m.quiet; { const qw=$('.qword',w); if(qw) qw.hidden=!!m.noword; const ts=$('.qtsay',w); if(ts) ts.hidden=!!m.notsay; }
   let sp=null; if(!quiet()&&(q.audio||q.word)){ sp=el('button','qsay qxsay',SAY_LN); sp.setAttribute('aria-label','Listen'); sp.onclick=()=>s.type==='qa'?qxQAPlay(q,qz.run):qSay(); }
   if(q.pic) box.append(el('div','qxpic',`<img src="${q.pic}" alt="">`));
   (q.together?qxQAAll:m.draw)(box,q,s,run);
@@ -1752,21 +1757,26 @@ document.addEventListener('keydown',e=>{ const inp=$('#qxin'); if(!inp||!inQ()||
 // tapping the empty dashed box (number bond, number line gap, any gap cell) where the child writes the number opens the keyboard, same as tapping the writing line
 document.addEventListener('click',e=>{ const g=e.target.closest&&e.target.closest('.qmb.gap,.qmb.cur,.qmcell.gap,.qmcell.cur'); const inp=$('#qxin'); if(!g||!inp||!inQ()||!document.body.contains(inp)) return; inp.focus({preventScroll:true}); });
 function qxArrange(box,q,s,run){
-  const WS=!!(q.words||s.words), wd=WS?el('b','qxw qxwords'):qxWordEl(q.word,q.split), line=el('div','qxline');   // q.split = [group,...]: the whole word is shown above, the blanks are grouped with slashes (letters or syllables); the tiles are still single letters
+  // ONE ordering template for letters, syllables, words and sentence pieces (Ahmed 2026-11-21): `arrange` (a word or sentence in item.word, set.words = whole words) and
+  // `order` (item.chunks, optional item.end / item.say / item.img) are two type names of THIS function; the data only says what the pieces are.
+  const CH=Array.isArray(q.chunks)&&q.chunks.length?q.chunks:null, WS=!!(CH||q.words||s.words), wd=WS?el('b','qxw qxwords'):qxWordEl(q.word,q.split), line=el('div','qxline');   // q.split = [group,...]: the whole word is shown above, the blanks are grouped with slashes (letters or syllables); the tiles are still single letters
+  if(CH&&CH.length>7) box.classList.add('many');
+  if(WS) box.classList.add('sent');   // pieces of a sentence: smaller line (css .qx.sent .qxw)
   if(q.split&&!WS){ box.append(el('b','qxw qxshow',q.word)); wd.classList.add('qxsplit'); }   // words: the tiles are whole words of a sentence
-  if(WS){ q.word.split(' ').forEach(w=>wd.append(el('span','lt hid',w))); }
+  if(WS){ (CH||q.word.split(' ')).forEach(w=>wd.append(el('span','lt hid',w))); }
   line.append(wd); box.append(line);
-  const gs=WS?q.word.split(' '):qxLetters(q.word).filter(g=>g!==' '), tg=(!WS&&q.scr)?qxLetters(q.scr).filter(g=>g!==' '):gs;   // q.scr = the letters already scrambled by the book
+  const gs=CH||(WS?q.word.split(' '):qxLetters(q.word).filter(g=>g!==' ')), tg=(!WS&&q.scr)?qxLetters(q.scr).filter(g=>g!==' '):gs;   // q.scr = the letters already scrambled by the book
   let ord=tg.map((g,k)=>k); if(tg===gs) for(let t=0;t<30;t++){ ord.sort(()=>Math.random()-.5); if(gs.length<2||ord.some((v,k)=>v!==k)) break; }
   const tiles=el('div','qxtiles'); box.append(tiles);
-  // ORDER RULE (Marwa 2026-11-01): the tiles are put in order, first letter first. A tile only goes in when it is the letter of the NEXT empty slot (a tap or a drop anywhere on the word); any other tile is a mistake: it goes back + wrong shake.
-  const fill=tile=>{ const n=qxNext(wd); if(!n||tile.classList.contains('used')||!sameLetter(tile.dataset.g,n.textContent)) return false;
+  // ORDER RULE (Marwa 2026-11-01): the tiles are put in order, first piece first. A tile only goes in when it is the piece of the NEXT empty slot (a tap or a drop anywhere on the line); any other tile is a mistake: it goes back + wrong shake.
+  const fill=tile=>{ const n=qxNext(wd); if(!n||tile.classList.contains('used')||!(CH?tile.dataset.g===n.textContent:sameLetter(tile.dataset.g,n.textContent))) return false;   // sentence/syllable pieces must match exactly (a syllable with its vowel mark is not the bare letter)
     n.classList.remove('hid'); n.classList.add('got'); tile.classList.add('used'); blip(560+$$('.lt.got',wd).length*40,.05);
-    if(qxDone(wd)) qxWin(wd,q,1700); return true; };
+    if(CH&&typeof alWordSrc==='function'){ const i=$$('.lt.got',wd).length-1, t=(q.say||CH)[i]; qSound(alWordSrc(t),t); }   // order pieces are read as they are placed
+    if(qxDone(wd)){ if(q.end) wd.append(el('span','alend',q.end)); q.solved=true; qxWin(wd,q,CH?(q.winMs||2300):1700); } return true; };
   const place=tile=>fill(tile);
-  ord.forEach(k=>{ const t=el('button','qxtile'+(WS?' wide':''),`<span>${tg[k]}</span>`); t.dataset.g=tg[k]; tiles.append(t); });
+  ord.forEach(k=>{ let t; if(WS){ t=qChBtn(tg[k],true); t.classList.add('qxpill'); } else { t=el('button','qxtile',`<span>${tg[k]}</span>`); } t.dataset.g=tg[k]; tiles.append(t); });   // THE word pill for words / sentence pieces (qChBtn); a round letter tile for single letters
   let drag=null;
-  tiles.addEventListener('pointerdown',e=>{ const t=e.target.closest('.qxtile'); if(!t||qz.busy||t.classList.contains('used')) return; e.preventDefault(); hideHint();
+  tiles.addEventListener('pointerdown',e=>{ const t=e.target.closest('.qxtile,.qxpill'); if(!t||qz.busy||t.classList.contains('used')) return; e.preventDefault(); hideHint();
     drag={t,x:e.clientX,y:e.clientY,moved:false,g:null}; try{ tiles.setPointerCapture(e.pointerId); }catch(_){} });
   tiles.addEventListener('pointermove',e=>{ if(!drag) return; if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10) return;
     if(!drag.moved){ drag.moved=true; const r=drag.t.getBoundingClientRect(), g=drag.t.cloneNode(true); g.classList.add('ghost'); g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:50;pointer-events:none;margin:0`; document.body.append(g); drag.g=g; drag.t.classList.add('lift'); drag.ox=e.clientX-r.left; drag.oy=e.clientY-r.top; }
@@ -1777,6 +1787,8 @@ function qxArrange(box,q,s,run){
     if(!place(d.t)) qxBad(d.t); };
   tiles.addEventListener('pointerup',end); tiles.addEventListener('pointercancel',end);
 }
+// `order` = the same template; its picture is item.img (arrange uses item.pic)
+function qxOrder(box,q,s,run){ if(q.img&&!$('.qxpic',box)) box.prepend(el('div','qxpic',`<img src="${R_Q(q.img)}" alt="">`)); qxArrange(box,q,s,run); }
 
 function qxMad(box,q,s,run){
   const gs=qxLetters(q.word), want=[gs[q.mad],gs[q.mm]], labels=s.labels||['',''];
@@ -2027,7 +2039,8 @@ QM.position={sheet:'box', draw:qxPosition, help:(q,w)=>[$$('.qxc',w)[q.at]]};
 QM.vowel={sheet:'box', draw:qxVowel, help:(q,w)=>$$('.qxchoices .qlet',w).filter(b=>b.textContent===q.answer)};
 QM.write={sheet:'box', bulb:0, draw:qxWrite};
 QM.mad={sheet:'box', draw:qxMad, help:(q,w)=>{ const k=$$('.qxslot',w).findIndex(d=>!d.classList.contains('got')); if(k<0) return []; const g=glyphs(q.word)[k?q.mm:q.mad]; return $$('.qxl:not(.used)',w).filter(b=>sameLetter(b.dataset.g,g)).slice(0,1); }};
-QM.arrange={sheet:'box', draw:qxArrange, help:(q,w)=>{ const n=$('.qxw .lt.hid',w); return n?$$('.qxtile:not(.used)',w).filter(b=>sameLetter(b.dataset.g,n.textContent)).slice(0,1):[]; }};
+QM.arrange={sheet:'box', draw:qxArrange, help:(q,w)=>{ const n=$('.qxw .lt.hid',w); return n?$$('.qxtile:not(.used),.qxpill:not(.used)',w).filter(b=>q.chunks?b.dataset.g===n.textContent:sameLetter(b.dataset.g,n.textContent)).slice(0,1):[]; }};
+QM.order={sheet:'box', quiet:1, draw:qxOrder, help:QM.arrange.help};   // same template as arrange (see qxArrange); quiet = no speaker, nothing read before the child orders the pieces
 QM.qa={sheet:'box', bulb:0, draw:qxQA};
 
 /* RULE: while the phone keyboard is open the word stays above it, and the Help bulb moves beside the word: shared, js/wordslots.js (wsKeep) */
@@ -2144,7 +2157,8 @@ function qxSplit(box,q,s,run){
   bank.addEventListener('pointermove',e=>{ if(!drag) return; if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10) return;
     if(!drag.moved){ drag.moved=true; const g=el('div','qxtile ghost',`<span>${drag.t.dataset.g}</span>`); g.style.cssText='position:fixed;z-index:50;pointer-events:none;margin:0'; document.body.append(g); drag.g=g; drag.t.classList.add('lift'); }
     const r=drag.g.getBoundingClientRect(); drag.g.style.left=(e.clientX-r.width/2)+'px'; drag.g.style.top=(e.clientY-r.height*.8)+'px'; });
-  const end=e=>{ if(!drag) return; const d=drag; drag=null; if(d.g) d.g.remove(); d.t.classList.remove('lift'); if(e.type==='pointercancel'||!d.moved) return;   // a plain tap does nothing: the child must drag
+  const end=e=>{ if(!drag) return; const d=drag; drag=null; if(d.g) d.g.remove(); d.t.classList.remove('lift'); if(e.type==='pointercancel') return;
+    if(!d.moved){ const p=P.find(x=>x.n<x.g.length); if(!p||!put(d.t,p)) qxBad(d.t); return; }   // a TAP puts the letter in the next empty cell, in order (first syllable first); a wrong letter goes back + shake. Dragging still works.
     const pad=14, p=P.find(x=>{ const r=x.d.getBoundingClientRect(); return e.clientX>r.left-pad&&e.clientX<r.right+pad&&e.clientY>r.top-pad&&e.clientY<r.bottom+pad; });
     if(!p) return;   // dropped elsewhere: it just goes back
     if(!put(d.t,p)) qxBad(d.t); };
@@ -2376,23 +2390,6 @@ function alUnderline(box,q,s,run){
 }
 
 /* ---------- order ---------- */
-function alOrder(box,q,s,run){
-  const w=el('div','alorder'+(q.chunks.length>7?' many':'')); box.append(w);
-  if(q.img){ const pc=el('div','alspellpic',''); const im=el('img','',''); im.src=R_Q(q.img); im.alt=''; pc.append(im); w.append(pc); }
-  const line=el('div','alsent'); const pool=el('div','alpool'); w.append(line,pool); const chunks=q.chunks, end=q.end||'';
-  let seq=[]; const tiles=[];
-  let order=chunks.map((c,k)=>k); for(let t=0;t<30;t++){ order.sort(()=>Math.random()-.5); if(chunks.length<2||order.some((v,k)=>v!==k)) break; }
-  const draw=()=>{ line.innerHTML=''; seq.forEach(k=>{ const b=el('span','alword placed',''); b.textContent=chunks[k]; line.append(b); });   // only the right next piece is ever placed, so nothing to take back
-    if(!seq.length) line.append(el('span','alph','…')); else if(end&&seq.length===chunks.length) line.append(el('span','alend',end)); };
-  order.forEach(k=>{ const b=qChBtn(chunks[k],true); b.classList.add('alopt','alchip'); tiles[k]=b; pool.append(b);   // THE choice button (Marwa 2026-11-06: the same pill as every word choice)
-    // Marwa 2026-11-03: only the piece whose turn it is goes on the line (same text = same piece); any other one shakes with a soft buzz and stays
-    b.addEventListener('click',()=>{ if(qz.busy||b.classList.contains('used')) return; hideHint();
-      if(chunks[k]!==chunks[seq.length]){ qxBad(b); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),700); return; }
-      b.classList.add('used'); seq.push(k); draw(); qSound(alWordSrc((q.say||chunks)[k]),(q.say||chunks)[k]);
-      if(seq.length===chunks.length){ q.solved=true; $$('.placed',line).forEach(x=>x.classList.add('good')); qxWin(line,q,q.winMs||2300); } }); chipDrag(b,line,()=>!qz.busy); });
-  draw();
-}
-
 /* ---------- check: tick boxes next to words / sentences; item {words:[..], n:how many to tick, ok:[indices that are right] (omit = any), audio/word: read when done} ---------- */
 function alCheck(box,q,s,run){
   const w=el('div','alcheck'); box.append(w); const picked=new Set(); const n=q.n||1;
@@ -2416,7 +2413,6 @@ QM.mcq={sheet:'box', own:1, draw:alMcq, help:(q,w)=>[$$('.alopt',w)[q.answer]],
     const e=$$('.alopt',w)[q.answer]; if(!e) return; e.classList.remove('qhl'); void e.offsetWidth; e.classList.add('qhl'); setTimeout(()=>e.classList.remove('qhl'),2000); }};
 QM.cloze={sheet:'box', own:1, draw:alCloze, help:(q,w)=>{ const bl=$$('.alblank',w).find(b=>!b.classList.contains('got')); if(!bl) return []; const a=String((q.text.match(/\[\[(.+?)\]\]/g)||[])[+bl.dataset.n]||'').replace(/\[|\]/g,''); return $$('.alchip:not(.used)',w).filter(x=>x.textContent.toLowerCase()===a.toLowerCase()).slice(0,1); }};
 QM.underline={sheet:'box', own:1, draw:alUnderline, help:(q,w)=>$$('.alans:not(.right)',w).slice(0,1)};
-QM.order={sheet:'box', own:1, draw:alOrder, help:(q,w)=>{ const k=$$('.placed',w).length; return $$('.alpool .alchip',w).filter(x=>!x.classList.contains('used')&&x.textContent===q.chunks[k]).slice(0,1); }};
 QM.check={sheet:'box', own:1, draw:alCheck, help:(q,w)=>{ const ok=q.ok||q.words.map((x,k)=>k); return $$('.alck',w).filter(x=>ok.includes(+x.dataset.k)&&!x.classList.contains('on')).slice(0,1); }};
 
 /* ---------- Grammar tab: the lesson's grammar boxes (lesson.json "grammar":[{title, rows:[[{t,a},..],..]}]); tap a row to hear it, hear them all = star ---------- */
@@ -2443,7 +2439,7 @@ function showGrammar(){
              optional "options":[3,6,2,9] (else a keypad 0-10, "max" on the item changes the top number).
    bond    = number tree (book: 5 -> 3 and ?). item: {whole:5, parts:[3,null]} or {whole:null, parts:[3,2]}: tap the missing number. optional "options".
    bigger  = pick the bigger / smaller number. item: {nums:[3,7], find:"bigger"|"smaller", dots:true}; "dots":true shows red dots under each number.
-   count   = count the pictures and tap the number. item: {img:"apple.png", n:4, options:[3,4,5]} (no options = keypad 0-10); no "img" = red dots; "group":true = the picture already shows all n, shown once. Count pictures are ONE unit repeated: write "img":"../../pics/bee.png#4" (core.js cpicFill) — never a library picture per count. "cols" sets the pictures per row.
+   count   = count the pictures and tap the number. item: {img:"../../pics/apple-toon.png", n:4, options:[3,4,5]} (no options = keypad 0-10); no "img" = red dots; "group":true = the picture already shows all n, shown once. Count pictures are ONE unit repeated: write "img":"../../pics/bee.png#4" (core.js cpicFill) — never a library picture per count. "cols" sets the pictures per row.
    mwrite  = the child WRITES a number sentence or an answer on lines (like the word writing), with the app's own keypad: 0-9 and + − = (no phone keyboard).
              item: {pics, ask, lead:"Addition sentence:", word:"3 + 4 = 7", tail:"bicycles" (a card after the lines), keys:"0123456789+−=" (default digits), askAudio, audio}
              a wrong key: the line shakes with a soft buzz; done: the full sentence is said (audio), then on.
@@ -2476,11 +2472,12 @@ function mNumline(box,q,s,run){
     if(v!==ans[g]) return false; const c=gaps[g]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+g*60,.05); g++;
     if(g<gaps.length) gaps[g].classList.add('cur'); else qxWin(line,q,1600); return true; });
 }
-function mBond(box,q,s,run){
+function mBond(box,q,s,run){   // ONE look for every language/subject: numbers are written in SQUARE boxes (Ahmed 2026-11-21); the shape never depends on a set's task text or flag
+
   const parts=q.parts, miss=q.whole==null?-1:parts.findIndex(v=>v==null), ans=miss<0?parts[0]+parts[1]:q.whole-parts[1-miss];
   q.word=q.word||`${mW(miss===0?ans:parts[0])} and ${mW(miss===1?ans:parts[1])} make ${mW(q.whole==null?ans:q.whole)}`;
   if(!q.ask) q.ask=`${miss===0?'what':mW(parts[0])} and ${miss===1?'what':mW(parts[1])} make ${q.whole==null?'what':mW(q.whole)}`;   // the question never says its own answer
-  const t=el('div','qmbond'+(/\bbox/i.test(s.task||'')||s.boxed?' box':'')); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
+  const t=el('div','qmbond box'); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
   const mk=(cls,v)=>{ const c=el('div','qmb '+cls+(v==null?' gap cur':''),`<b>${v==null?'':v}</b>`); t.append(c); return c; };
   const top=mk('top',q.whole), a=mk(isAr()?'r':'l',parts[0]), b=mk(isAr()?'l':'r',parts[1]), target=q.whole==null?top:miss===0?a:b;
   box.append(t);
@@ -2544,6 +2541,10 @@ function mWrite(box,q,s,run){
 }
 /* line = "Circle the answer" on a LINE of things (book 2-1 What's the Position?): item {unit | img, n (things, or equal slots of the strip), from:"front"|"back", at:k (the k-th thing from that end), group:true ("4 cats from the front") }.
    The child taps the k-th thing (for a group: its last one); right = the frame is drawn round it / round the group, wrong = shake. */
+/* ONE source of number pronunciation (Ahmed 2026-11-21): data/math-numbers.json maps each number to its clip in the shared audio library (man voice), per subject (math / math-ar).
+   Connect-question rectangles and number rows read it here; nothing else generates number clips. */
+let _mn=null; const mathNumsLoad=()=>_mn?Promise.resolve(_mn):fetch('data/math-numbers.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>_mn=j);
+const mathNumSrc=n=>{ const t=_mn&&SUBJECT&&_mn[SUBJECT.id], f=t&&t[String(n)]; return f?'data/'+f:''; };
 const arDb=s=>window.arDigitsBack?arDigitsBack(s):s;   // math-ar shows ٠-٩ (js/math-ar.js): turn shown digits back before comparing
 const mEnds=()=>isAr()?['أمام','خلف']:['Front','Back'];   // Arabic book: Front at the RIGHT end (css .mlrtl)
 const M_ORD_AR=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
@@ -2621,20 +2622,45 @@ QM.count={sheet:'box', bulb:0, draw:mCount};
 // shade = the book's "Color the same number of things" (performance book): the picture of n things on top, a row of empty circles under it; the child taps circles to colour them,
 // the star comes when exactly n are coloured (one tap more than n = shake, that circle stays empty; tap a coloured one to take it back). item {img "x.png#n" + group:true | img + n, n, slots (circles, default 10), audio, word}
 function mShade(box,q,s,run){
-  const n=q.n; q.word=q.word||mW(n); q.hush=1; const slots=q.slots||10;
-  const grid=el('div','qmcount grp'); grid.style.setProperty('--c',1); grid.style.setProperty('--r',1);
-  if(!q.img){ const nb=el('div','qmbignum',String(n)); grid.append(nb); }   // no picture: the number itself is shown ("Color the given number")
-  else if(q.group){ const im=new Image(); im.src=R_Q(q.img); im.alt=''; grid.append(im); } else { const im=new Image(); im.alt=''; cpicMake(new URL(R_Q(q.img),location.href).href,n).then(u=>{ im.src=u; }); grid.append(im); }
-  const row=el('div','qmcirc');
+  q.hush=1; const its=q.items||[q], slots=s.slots||10, scene=s.scene, done=its.map(()=>false);
+  const wrap=el('div','qshd'+(scene?' scene':'')); wrap.style.setProperty('--n',its.length); { const nn=its.length, cc=nn<=3?nn:(nn===4?2:3), P=(k,v)=>wrap.style.setProperty(k,v); P('--cp',scene?1:cc); P('--rp',scene?1:Math.ceil(nn/cc)); P('--cl',scene?1:Math.min(nn,5)); P('--rl',1); }   // portrait: up to 3 per row; landscape: all in one row (css/math.css)
+  if(scene){ const im=new Image(); im.src=R_Q(scene); im.alt=''; im.className='qshdscene'; wrap.append(im); }
+  const rows=el('div','qshdrows'); wrap.append(rows);
+  its.forEach((it,ix)=>{
+    const card=el('div','qshdc'); const n=it.n;
+    const pic=new Image(); pic.alt=''; pic.className='qshdpic';
+    if(scene) pic.src=R_Q(it.icon); else if(it.group) pic.src=R_Q(it.img); else cpicMake(new URL(R_Q(it.img),location.href).href,n).then(u=>{ pic.src=u; });
+    if(!scene) pic.addEventListener('load',()=>{ if(pic.naturalWidth) pic.style.width='calc('+(pic.naturalWidth/260).toFixed(3)+' * var(--zs-cell))'; });   /* every object = the SAME size on every page: the composed picture is scaled by the one cell token, never fitted to a box */
+    const pw=el('div','qshdp'); pw.append(pic);
+    const row=el('div','qshdcirc'); row.dataset.n=n;
+    for(let i=0;i<slots;i++){ const b=el('button','qcirc'); b.setAttribute('aria-label','circle '+(i+1)); row.append(b);
+      b.addEventListener('click',()=>{ if(qz.busy||q.solved||done[ix]) return;
+        if(b.classList.contains('on')){ b.classList.remove('on'); return; }
+        if($$('.qcirc.on',row).length>=n) return qxBad(b);
+        b.classList.add('on'); { const k=$$('.qcirc.on',row).length, f=typeof mathNumSrc==='function'?mathNumSrc(k):''; vStop(); if(f) playFile(f).catch(()=>{}); else blip(520+k*40,.05); } /*    each circle says its number aloud (the count) */
+        if($$('.qcirc.on',row).length===n){ done[ix]=true; row.classList.add('ok'); celebrate(row); if(done.every(Boolean)) setTimeout(()=>qxWin(wrap,q,1600),700); else if(it.audio) setTimeout(()=>playFile(R_Q(it.audio)).catch(()=>{}),700); } /*    the right count celebrates at once, then the answer is said */ }); }
+    card.append(pw,row); rows.append(card); });
+  box.append(wrap);
+}
+QM.shade={sheet:'box', onePage:1, draw:mShade, help:(q,w)=>{ const r=$$('.qshdcirc',w).find(x=>!x.classList.contains('ok')); return r?$$('.qcirc',r).filter((b,i)=>i<+r.dataset.n):[]; }};
+// shadebond = the performance book's "Color the given number, then count the remaining uncoloured circles and write the number inside the box" (Math 1-4 p.10 q5): ONE question on ONE page:
+// the number bond (whole over the given part n and an empty box) + a row of empty circles. Step 1 the child colours exactly n circles; step 2 (the keypad appears) he writes the remaining number in the empty box.
+// item {whole:5, n:3, slots:5, audio, word}
+function mShadeBond(box,q,s,run){
+  const n=q.n, whole=q.whole, ans=whole-n, slots=q.slots||whole; q.hush=1; q.word=q.word||`${mW(n)} and ${mW(ans)} make ${mW(whole)}`;
+  const t=el('div','qmbond box'); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
+  const mk=(cls,v)=>{ const c=el('div','qmb '+cls+(v==null?' gap':''),`<b>${v==null?'':v}</b>`); t.append(c); return c; };
+  mk('top',whole); mk(isAr()?'r':'l',n); const target=mk(isAr()?'l':'r',null);
+  const row=el('div','qmcirc'); let stage=1;
   for(let i=0;i<slots;i++){ const b=el('button','qcirc'); b.setAttribute('aria-label','circle '+(i+1)); row.append(b);
-    b.addEventListener('click',()=>{ if(qz.busy||q.solved) return;
+    b.addEventListener('click',()=>{ if(qz.busy||q.solved||stage!==1) return;
       if(b.classList.contains('on')){ b.classList.remove('on'); return; }
       if($$('.qcirc.on',row).length>=n) return qxBad(b);
-      b.classList.add('on'); blip(520+$$('.qcirc.on',row).length*40,.05);
-      if($$('.qcirc.on',row).length===n) qxWin(row,q,1600); }); }
-  box.append(grid,row);
+      b.classList.add('on'); { const k=$$('.qcirc.on',row).length, f=typeof mathNumSrc==='function'?mathNumSrc(k):''; vStop(); if(f) playFile(f).catch(()=>{}); else blip(520+k*40,.05); } /*    each circle says its number aloud (the count) */
+      if($$('.qcirc.on',row).length===n){ stage=2; target.classList.add('cur'); mPad(box,mKeys(Math.max(whole,10)),(v)=>{ if(v!==ans) return false; $('b',target).textContent=v; target.classList.remove('cur','gap'); target.classList.add('got'); qxWin(t,q,1600); return true; }); } }); }
+  box.append(t,row);
 }
-QM.shade={sheet:'box', draw:mShade, help:(q,w)=>$$('.qcirc',w).filter((b,i)=>i<q.n)};
+QM.shadebond={sheet:'box', bulb:0, draw:mShadeBond};
 QM.mwrite={sheet:'box', own:1, draw:mWrite, help:(q,w)=>{ if(q.stage===2) return $$('.mwchips .qch',w).filter(b=>+b.dataset.k===q.then.answer); const n=qxNext($('.mwline .qxw',w)); return n?$$('.mwkeys .qmn',w).filter(b=>b.dataset.v===arDb(n.textContent)):[]; }};
 
 
@@ -2691,6 +2717,30 @@ function mClock(box,q,s,run){
   const hb=helpBtn('qxhelp qmhelp'); let undo=null; hb.onclick=()=>{ if(qz.busy||q.solved) return; if(undo) undo(); undo=cw.hint(); setTimeout(()=>{ if(undo){ undo(); undo=null; } },1800); }; qHelpHost(hb);
 }
 QM.clock={sheet:'box', noword:1, bulb:0, draw:mClock};
+
+/* mxlearn = the Lesson-tab EXPLANATION page of a math lesson (the tables of js/math-explain.js: number table / bond table / number line), shown INSIDE the unified question page
+   (header zone + label place + centred active area). Content comes from LESSON.math (rows | bonds | line). It PLAYS BY ITSELF when the page opens (every row in order, like the original Listen); a tap on a row hears it alone. Done when every row was heard. */
+function mxLearn(box,q,s,run){
+  q.hush=1; q.word=' '; const M=LESSON.math||{}, B=M.bonds, LN=M.line, ROWS=LN?LN.rows:(B?B.rows:(M.rows||[])), heard=new Set(); mx.all++; mx.hook=i=>{ heard.add(i); };
+  const scene=el('div','scene pics mx mxin'); let rows=[];
+  const fin=()=>{ if(!q.solved&&heard.size>=ROWS.length){ q.solved=true; setTimeout(()=>{ if(run===qz.run) qxWin(scene,q,900); },900); } };
+  const tap=(b,r,i)=>b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; heard.add(i); b.classList.add('heard'); mxSay(r,b).then(()=>{ if(run===qz.run) fin(); }); });
+  if(LN){
+    const line=el('div','mxline'); const end=(c,o)=>{ const b=el('button','mxend '+c,`${o.img?`<img src="${o.img}" alt="">`:''}<b>${o.word}</b>`); b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; mxSay(o,b); }); return b; };
+    const stones=el('div','mxstones'); ROWS.forEach((r,i)=>{ const b=el('button','mxstone',`<b>${r.n}</b>`); b.style.background=MX_STONE[i]; b.style.setProperty('--k',i+1); b.setAttribute('aria-label',r.word); tap(b,r,i); stones.append(b); });
+    const cap=el('button','mxcap',`<span>${LN.text}</span><i class="mxsay">${SAY_LN}</i>`); cap.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; mxSay({audio:LN.textAudio},cap); });
+    line.append(end('sm',LN.small),stones,end('bg',LN.big),cap); scene.append(line);
+    box.append(scene);
+    whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; mxAnim().then(()=>{ if(run===qz.run) fin(); }); },450));
+    return;
+  }
+  const grid=el('div','mxgrid'); grid.style.setProperty('--n',ROWS.length); scene.append(grid);
+  ROWS.forEach((r,i)=>{ const b=B?mxBondRow(r,B.whole):el('button','mxrow',`<span class="mxdots"><img src="${mDots(r.n)}" alt=""></span><b class="mxnum">${r.n}</b><span class="mxword">${r.word}</span><i class="mxsay">${SAY_LN}</i>`);
+    tap(b,r,i); grid.append(b); rows.push(b); });
+  box.append(scene);
+  whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; mxSeq(rows); },450));
+}
+QM.mxlearn={sheet:'box', own:1, noword:1, bulb:0, draw:mxLearn};
 ;
 /* ===== js/math-draw.js ===== */
 /* WORDS tab of the maths lessons (Ahmed 2026-11-18): the picture of a word is DRAWN here from its spec (no picture files):
@@ -2724,12 +2774,12 @@ async function mVocabPics(L){
 const mx={run:0,all:0,heard:{}};
 window.mathStop=()=>{ mx.all++; mx.run++; };   // core.js stopVoice: leaving the lesson/tab ends the running animation/sequence (its timers and queued clips see a new token and quit)
 const mxHeard=()=>mx.heard[LESSON.id]=mx.heard[LESSON.id]||{};
-function mxMark(i,row){ const h=mxHeard(); h[i]=1; row.classList.add('heard'); carFrac(Object.keys(h).length/(LESSON.math.bonds||LESSON.math.line||LESSON.math).rows.length); }
+function mxMark(i,row){ const h=mxHeard(); h[i]=1; row.classList.add('heard'); if(inQ()){ if(mx.hook) mx.hook(i); return; } /* inside the question frame the page itself counts */ carFrac(Object.keys(h).length/(LESSON.math.bonds||LESSON.math.line||LESSON.math).rows.length); }
 // the star comes only after the last row's sound has finished
-function mxDone(){ if(Object.keys(mxHeard()).length>=(LESSON.math.bonds||LESSON.math.line||LESSON.math).rows.length) award(LESSON.id,'read'); }
+function mxDone(){ if(inQ()) return; if(Object.keys(mxHeard()).length>=(LESSON.math.bonds||LESSON.math.line||LESSON.math).rows.length) award(LESSON.id,'read'); }
 // "What makes N?" rows: while the sentence is said the dots pop in one by one (the CSS delay puts them at the word "make")
 function mxPop(btn,on){ $$('.mxbond.pop').forEach(x=>x.classList.remove('pop')); if(on&&btn.classList.contains('mxbond')){ void btn.offsetWidth; btn.classList.add('pop'); } }
-async function mxSay(r,btn){ vStop(); const run=++mx.run; btn.classList.add('on'); mxPop(btn,true); try{ await playFile(r.audio); }catch(e){} if(run===mx.run){ btn.classList.remove('on'); setTimeout(()=>{ if(run===mx.run) mxPop(btn,false); },400); if(!btn.classList.contains('mxcap')) mxDone(); } }   // the sentence under the stones only says itself (it never ends the lesson / opens the star)
+async function mxSay(r,btn){ vStop(); const run=++mx.run; btn.classList.add('on'); mxPop(btn,true); try{ await playFile((r.n!=null&&mathNumSrc(r.n))||r.audio); }catch(e){} if(run===mx.run){ btn.classList.remove('on'); setTimeout(()=>{ if(run===mx.run) mxPop(btn,false); },400); if(!btn.classList.contains('mxcap')) mxDone(); } }   // the sentence under the stones only says itself (it never ends the lesson / opens the star)
 // "What makes N?" table: M.bonds = {whole:8, rows:[{a:1,b:7,audio}]}: red + blue dots in a frame, "1 and 7 make 8" (tap = the sentence is said)
 function mxBondDots(a,b,bAt){ const R=5,s=40,n=a+b,rows=Math.ceil(n/R),W=Math.min(n,R)*s, flip=typeof isAr==='function'&&isAr();   // the red dots (a) come WITH the first number and the blue dots (b) WITH the second: each colour appears together (--dl = when its number is said); Arabic is mirrored: red at the right (front), like the red number
   const c=Array.from({length:n},(_,k)=>{ const x=(k%R)*s+s/2; return `<circle class="mxd" style="--dl:${k<a?0:(bAt||.6)}s" cx="${flip?W-x:x}" cy="${Math.floor(k/R)*s+s/2}" r="17" fill="${k<a?'#E0412C':'#2A7FD8'}" stroke="#5A3418" stroke-width="3"/>`; }).join('');
@@ -2744,7 +2794,7 @@ function showMathLine(){
   const stones=el('div','mxstones'); L.rows.forEach((r,i)=>{ const b=bind(el('button','mxstone'+(h[i]?' heard':''),`<b>${r.n}</b>`),r,i); b.style.background=MX_STONE[i]; b.style.setProperty('--k',i+1);   /* the stones grow from 1 to 10 (small -> big) */ b.setAttribute('aria-label',r.word); stones.append(b); });
   const cap=bind(el('button','mxcap',`<span>${L.text}</span><i class="mxsay">${SAY_LN}</i>`),{audio:L.textAudio});
   box.append(end('sm',L.small),stones,end('bg',L.big),cap); scene.append(box); stage.append(scene); carFrac(Object.keys(h).length/L.rows.length);
-  mxPlayRail(false,mxAnim);
+  mxPlayRail(false,mxAnim); mxAuto(mxAnim);
   if(typeof bookTag==='function') bookTag();
 }
 
@@ -2778,6 +2828,8 @@ async function mxAnim(){
   await done; if(!live()) return stop();
   box.classList.remove('mxplay'); clean(); mxDone(); mxPlayRail(false,mxAnim);
 }
+// the listening lesson starts by itself when the student enters it (Ahmed 2026-11-21); whenSound waits for the first tap where the browser blocks sound; a tap before it starts cancels it
+function mxAuto(go){ const id=LESSON&&LESSON.id, st=stage.firstChild, t=mx.all; whenSound(()=>setTimeout(()=>{ if(!LESSON||LESSON.id!==id||tab!=='read'||!st||!st.isConnected||t!==mx.all) return; go(); },350)); }
 function showMathExplain(){
   if(LESSON.math.line) return showMathLine();
   const M=LESSON.math, h=mxHeard(); stage.innerHTML=''; mx.run++;
@@ -2788,13 +2840,13 @@ function showMathExplain(){
     `<span class="mxdots"><img src="${mDots(r.n)}" alt=""></span><b class="mxnum">${r.n}</b><span class="mxword">${r.word}</span><i class="mxsay">${SAY_LN}</i>`);
     if(B&&h[i]) b.classList.add('heard'); b.setAttribute('aria-label',B?`${r.a} and ${r.b} make ${B.whole}`:r.word); b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; mxMark(i,b); mxSay(r,b); }); grid.append(b); });
   stage.append(scene); carFrac(Object.keys(h).length/ROWS.length);
-  mxPlayRail(false,mxAll);
+  mxPlayRail(false,mxAll); mxAuto(mxAll);
   if(typeof bookTag==='function') bookTag();
 }
 // Listen (the big green button): every row in order, each one after the last has finished; a tap on a row stops the sequence
 async function mxSeq(els){ vStop(); const tok=++mx.all; for(const r of els){ if(tok!==mx.all) return; r.click(); await new Promise(x=>setTimeout(x,120)); while(tok===mx.all&&r.classList.contains('on')) await new Promise(x=>setTimeout(x,80)); await new Promise(x=>setTimeout(x,200)); } }
 // the Listen button turns into Pause while the sound plays and back to Listen when it ends or is stopped (Ahmed 2026-11-16)
-function mxPlayRail(on,go){ setRail([on?{kind:'stop',icon:'pause',label:tr('Pause'),click:()=>{ mx.all++; mx.run++; vStop(); mxPlayRail(false,go); }}:{kind:'go',icon:'play',label:tr('Listen'),click:go},...mxTool()]); }
+function mxPlayRail(on,go){ if(inQ()) return; setRail([on?{kind:'stop',icon:'pause',label:tr('Pause'),click:()=>{ mx.all++; mx.run++; vStop(); mxPlayRail(false,go); }}:{kind:'go',icon:'play',label:tr('Listen'),click:go},...mxTool()]); }
 const mxAll=async()=>{ mxPlayRail(true,mxAll); await mxSeq($$('.mxgrid .mxrow')); if($('.mxgrid')) mxPlayRail(false,mxAll); };
 
 const mxTool=()=>LESSON.tool?[{kind:'tool',icon:'arcs',label:toolName(LESSON.tool),click:()=>toolOpen(LESSON.toolN)}]:[];
@@ -2835,7 +2887,7 @@ function bookIndex(){
   }));
   return out;
 }
-const TABNAME={read:'Lesson',words:'Vocabulary',quiz:'Questions',workbook:'PTS',booklet:'Booklet',grammar:'Grammar'};
+const TABNAME=Object.fromEntries(Object.entries(TABDEF).map(([k,d])=>[k,d.part||d.bar]));
 
 // the book page of the tab in use, in the same style and spot as the page on the Questions sheet:
 // pinned to the top-right corner of the stage in every tab (on the Lesson picture it sits on a small paper chip, or in the reading card's corner when the card or the book picture is there). Questions show their own page per question set.
@@ -3117,7 +3169,7 @@ function xPage(pg,pi,d){
   const flow=el('div','xflow'); p.append(flow);
   let sec=null;
   (pg.blocks||[]).forEach(b=>{
-    if(b.t==='section'){ flow.append(el('h3','xsec',`<span class="xpi">${xArt('pencilicon')}</span><span>${b.text}</span>`)); }
+    if(b.t==='section'){ flow.append(el('h3','xsec',`<span>${b.text}</span>`)); }
     else if(b.t==='art'){ const f=el('div','xfloat '+(b.float||'right')+(b.frame?' frame':'')); f.style.width=(b.w||14)+'em'; if(b.clear) f.style.clear='both'; f.innerHTML=xArt(b.art,X.base); flow.append(f); }
     else if(b.t==='q') flow.append(xQuestion(b,pi));
     else if(b.t==='clr') flow.append(el('div','xclr')); // clears the floated picture before the next question
@@ -3419,7 +3471,7 @@ async function toolPick(a){
      {fly:"2", from:ringId, to:i, color}             a group's number flies into the sentence
      {add:"text", color, card} {line:"break"|"clear"} the story is WRITTEN as normal text (colour = underline of the group; card:true = one card, e.g. the answer "8 cats")
      {order:{chunks, colors, audios}}                Try: the child taps or drags the pieces in order; they are written as text
-     {ask:{options, answer, to, color}} {cheer:true} {wait:ms}
+     {ask:{options, answer, to, color}} {circles:{n,slots}} {cheer:true} {wait:ms}
      {write:{text:"2 + 3 = 5", keys}}              Try: the child WRITES the sentence with the app keypad (dash under each place)
      {pick:{boxes:[[x0,y0,x1,y1]..], answer}}       the child taps the right part of the picture (e.g. picture A, B or C)
    read:true on a beat = it re-reads the last written sentence; hl = [[start,end] s per word] -> the word lights up while the line re-reads the story (made by tools/lessons/explain_voice.py). */
@@ -3523,7 +3575,7 @@ function mount(root, data, opt){
   function freeScene(d){ PIC={k:1}; const ih=d.ih||420; VH=TOP+ih; const tag=[];
     if(d.frame!==false) tag.push(`<rect x="-9" y="${TOP-9}" width="1018" height="${ih+18}" rx="30" fill="#fff" style="filter:drop-shadow(0 6px 8px rgba(90,52,24,.3))"/>`);
     if(d.bg) tag.push(`<g transform="translate(0 ${TOP})">${d.bg}</g>`);   // a drawn backdrop (svg shapes in picture px: sky, grass, benches), under the pictures (Math 4-5 park)
-    (d.items||[]).forEach((o,i)=>tag.push(`<image data-i="${i}" href="${base+o.img}" x="${o.x}" y="${TOP+o.y}" width="${o.w}" height="${o.h}" preserveAspectRatio="none"${o.op!=null?` opacity="${o.op}"`:''}/>`));
+    (d.items||[]).forEach((o,i)=>tag.push(`<image data-i="${i}" href="${/^(data:|https?:|\/)/.test(o.img)?o.img:base+o.img}" x="${o.x}" y="${TOP+o.y}" width="${o.w}" height="${o.h}" preserveAspectRatio="none"${o.op!=null?` opacity="${o.op}"`:''}/>`));
     (d.labels||[]).forEach(l=>tag.push(`<text x="${l.x}" y="${TOP+l.y}" font-size="${l.s||38}" font-weight="700" fill="#5a3418" text-anchor="middle" font-family="var(--f-title),sans-serif">${l.t}</text>`));   // A / B / C of a "which picture" choice
     Lbg.innerHTML=tag.join(''); IT={};   // (scene() empties the actors layer afterwards, so the things live in the background layer)
     (d.items||[]).forEach((o,i)=>{ IT[o.id]={e:Lbg.querySelector(`image[data-i="${i}"]`),x:o.x,y:o.y}; }); }
@@ -3819,6 +3871,23 @@ function mount(root, data, opt){
       X.rejAsk=rej;
     });
   }
+  /* SHADE (Math 1-1 "colour the same number of things"): a row of empty circles; the child taps exactly o.n of them (one tap more = shake; tap a coloured one to take it back). o.slots = circles (10). */
+  function circles(o){
+    /* o.rows = [{n, icon?}]: SEVERAL things to colour on ONE page (a scene + table rows: icon + 10 circles; or side-by-side blocks o.block = 2x5 circles). Done when every row has exactly its n coloured. */
+    const g=X.gen; askRow.innerHTML=''; cap.classList.add('asking'); const slots=o.slots||10, rows=o.rows||[{n:o.n}], wrap=hel('div','xcrows'+(o.block?' xblock':'')); if(data.lang==='ar') wrap.dir='rtl';
+    if(X.fast){ cap.classList.remove('asking'); return Promise.resolve(); }
+    return new Promise(res=>{ X.rejAsk=()=>{}; const left=new Set(rows.map((_,i)=>i));
+      rows.forEach((r,ri)=>{ const item=hel('div','xcrow'), row=hel('div','qmcirc xcirc'); if(data.lang==='ar') row.dir='rtl';
+        const on=()=>row.querySelectorAll('.qcirc.on').length;
+        if(r.icon){ const im=new Image(); im.alt=''; im.className='xcicon'; im.src=/^(data:|https?:|\/)/.test(r.icon)?r.icon:base+r.icon; item.append(im); }
+        for(let k=0;k<slots;k++){ const b=hel('button','qcirc'); b.addEventListener('click',()=>{ if(g!==X.gen) return;
+          if(b.classList.contains('on')){ b.classList.remove('on'); return; }
+          if(on()>=r.n){ b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); if(opt.wrong) opt.wrong(); return; }
+          b.classList.add('on'); if(typeof blip==='function') blip(520+on()*40,.05);
+          if(on()===r.n){ row.querySelectorAll('button').forEach(x=>x.disabled=true); left.delete(ri); if(!left.size) setTimeout(()=>{ cap.classList.remove('asking'); askRow.innerHTML=''; res(); },700); } }); row.append(b); }
+        item.append(row); wrap.append(item); });
+      askRow.append(wrap); });
+  }
   /* the child WRITES the number sentence: a dash under each place, the app keypad 0-9 + − = (Marwa 2026-11-03; same as the Exercise model mwrite) */
   function write(o){
     const g=X.gen; cap.classList.add('built'); const wd=qxWordEl(o.text,null,false,data.lang!=='ar'); wd.classList.add('xwrite');   // Arabic: the sentence is written from the RIGHT (first number at the right), like the exercise (Ahmed 2026-11-18)
@@ -3865,16 +3934,16 @@ function mount(root, data, opt){
   async function dir(side,color){ Leq.innerHTML=''; eqT=[]; const c=col(color||'orange'), fr=side!=='back';
     if(SC.vert){ if(LAB.f){ LAB.f.classList.toggle('on',fr); LAB.b.classList.toggle('on',!fr); }
       const ya=TOP+SC.y0+(fr?14:SC.ch*SC.n-14), yb=TOP+SC.y0+(fr?SC.ch*SC.n-14:14), x=SC.ax, g=mk('g'); Leq.append(g);
-      const p=mk('path',{d:`M${x} ${ya} L${x} ${yb}`,class:'xring',stroke:c,pathLength:'1'}); p.style.strokeWidth='14px'; g.append(p);
-      const h=mk('path',{d:`M${x-28} ${yb+(fr?-34:34)} L${x} ${yb} L${x+28} ${yb+(fr?-34:34)}`,class:'xring',stroke:c,pathLength:'1'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; h.style.strokeLinejoin='round'; g.append(h);
-      g.append(mk('circle',{cx:x,cy:ya,r:20,fill:c,stroke:'#fff','stroke-width':6}));
+      const p=mk('path',{d:`M${x} ${ya} L${x} ${yb}`,class:'xring xdir',stroke:c,pathLength:'1'}); p.style.strokeWidth='14px'; g.append(p);
+      const h=mk('path',{d:`M${x-28} ${yb+(fr?-34:34)} L${x} ${yb} L${x+28} ${yb+(fr?-34:34)}`,class:'xring xdir',stroke:c,pathLength:'1'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; h.style.strokeLinejoin='round'; g.append(h);
+      g.append(mk('circle',{cx:x,cy:ya,r:20,fill:c,stroke:'#fff','stroke-width':6,class:'xdirdot'}));
       await tween(X.fast?1:1300,v=>{ p.style.strokeDashoffset=1-v; }); await tween(X.fast?1:260,v=>{ h.style.strokeDashoffset=1-v; }); return; }
     const xa=(fr!==!!SC.mir)?150:850, xb=(fr!==!!SC.mir)?850:150, y=92;   // (mirrored line: the Front end is at the right)
     if(LAB.f){ LAB.f.classList.toggle('on',fr); LAB.b.classList.toggle('on',!fr); }
     const g=mk('g'); Leq.append(g);
-    const p=mk('path',{d:`M${xa} ${y} L${xb} ${y}`,class:'xring',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round'}); p.style.strokeWidth='14px'; g.append(p);
-    const h=mk('path',{d:`M${xb+(xb>xa?-34:34)} ${y-28} L${xb} ${y} L${xb+(xb>xa?-34:34)} ${y+28}`,class:'xring',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; g.append(h);
-    const dot=mk('circle',{cx:xa,cy:y,r:20,fill:c,stroke:'#fff','stroke-width':6}); g.append(dot);
+    const p=mk('path',{d:`M${xa} ${y} L${xb} ${y}`,class:'xring xdir',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round'}); p.style.strokeWidth='14px'; g.append(p);
+    const h=mk('path',{d:`M${xb+(xb>xa?-34:34)} ${y-28} L${xb} ${y} L${xb+(xb>xa?-34:34)} ${y+28}`,class:'xring xdir',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; g.append(h);
+    const dot=mk('circle',{cx:xa,cy:y,r:20,fill:c,stroke:'#fff','stroke-width':6,class:'xdirdot'}); g.append(dot);
     await tween(X.fast?1:1300,v=>{ p.style.strokeDashoffset=1-v; }); await tween(X.fast?1:260,v=>{ h.style.strokeDashoffset=1-v; }); }
   /* a rounded rectangle is DRAWN round a part of the line (the book's orange frame): box in picture px */
   async function frame(o){ const [x0,y0]=P(o.box[0],o.box[1]), [x1,y1]=P(o.box[2],o.box[3]), r=Math.min(26,(y1-y0)/3);
@@ -3932,6 +4001,7 @@ function mount(root, data, opt){
     if(d.pulse!=null) return lit(d.pulse);
     if(d.fly!=null) return fly(d.fly,d.from,d.to,d.color);
     if(d.ask) return ask(d.ask);
+    if(d.circles) return circles(d.circles);
     if(d.write) return write(d.write);
     if(d.order) return order(d.order);
     if(d.bondset) return bondSet(d.bondset);
@@ -3984,16 +4054,16 @@ const xp={done:{}};
 function showExplain(){
   $('#lesson').classList.remove('story');
   const host=el('div','scene xhost'); stage.append(host);
-  const i=rd.page-1, np=nPages(), done=xp.done[LESSON.id]=xp.done[LESSON.id]||{};
+  const off=+(LESSON.explain&&LESSON.explain.skip)||0, i=rd.page-1-off, np=nPages(), done=xp.done[LESSON.id]=xp.done[LESSON.id]||{};   // explain.skip = pages before the first slide that are another layout (the Math table page)
   const rail=on=>{ if(!host.isConnected||tab!=='read') return; setRail([
       on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; x.stop(); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; x.play(rd.page-1); }},
       {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; x.play(rd.page-1); }}]); };
   if(typeof vStop==='function') vStop();
   const x=Explainer.mount(host,LESSON.explain,{base:LESSON.base,play:u=>{ if(typeof vStop==='function') vStop(); return playFile(u); },stop:()=>{ if(typeof vStop==='function') vStop(); },wrong:()=>{ if(typeof tone==='function') tone(170,'square',.06,.18); },onState:rail,
-    onBeat:(k,f)=>{ if(host.isConnected&&tab==='read') carFrac((k+f)/np); },
-    onDone:k=>{ done[k]=1; carFrac((k+1)/np); if(Object.keys(done).length>=np) award(LESSON.id,'read');
+    onBeat:(k,f)=>{ if(host.isConnected&&tab==='read') carFrac((k+off+f)/np); },
+    onDone:k=>{ done[k]=1; carFrac((k+off+1)/np); if(Object.keys(done).length>=np-off) award(LESSON.id,'read');
       if(rd.auto!==false&&rd.page<np) rd.autoT=setTimeout(()=>{ if(tab==='read'&&host.isConnected) readGo(1,true); },900); }});
-  carFrac(i/np); rail(false); if(typeof bookTag==='function') bookTag();
+  carFrac((i+off)/np); rail(false); if(typeof bookTag==='function') bookTag();
   window.explainStop=()=>{ try{ x.stop(); }catch(e){} };   // core.js stopVoice: leaving the lesson/tab stops the explain animation and its queued clips
   rd.auto=true; x.play(i);   // a new page always starts by itself
 }
@@ -4305,10 +4375,10 @@ const RP={open:false};
 const RPT={
   ar:{title:'بلّغ عن مشكلة',kinds:[['answer','الإجابة غلط'],['picture','الصورة غلط'],['sound','الصوت غلط'],['text','كلمة مكتوبة غلط'],['other','حاجة تانية']],
     ph:'اكتب المشكلة (اختياري)',send:'ابعت',cancel:'إلغاء',thanks:'شكرًا! وصل البلاغ',kept:'اتحفظ وهيتبعت لما النت يرجع',unit:'الوحدة',lesson:'الدرس',page:'صفحة',q:'سؤال',word:'كلمة',
-    tab:{read:'الدرس',words:'الكلمات',quiz:'أسئلة الكتاب',booklet:'الكُتيب',workbook:'كتاب التقييمات',grammar:'القواعد',exam:'ورقة تقييم'}},
+    tab:{...Object.fromEntries(Object.entries(TABDEF).map(([k,d])=>[k,d.rpAr])),exam:'ورقة تقييم'}},
   en:{title:'Report a problem',kinds:[['answer','Wrong answer'],['picture','Wrong picture'],['sound','Wrong sound'],['text','Spelling mistake'],['other','Something else']],
     ph:'Tell us what is wrong (optional)',send:'Send',cancel:'Cancel',thanks:'Thank you! Report sent',kept:'Saved. It will be sent when the internet is back',unit:'Unit',lesson:'Lesson',page:'Page',q:'Question',word:'Word',
-    tab:{read:'Lesson',words:'Vocabulary',quiz:'Book questions',booklet:'Booklet',workbook:'Assessments',grammar:'Grammar',exam:'Exam paper'}}};
+    tab:{...Object.fromEntries(Object.entries(TABDEF).map(([k,d])=>[k,d.rpEn])),exam:'Exam paper'}}};
 const rpT=()=>RPT[isAr()?'ar':'en'];
 const RPFLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg>';
 

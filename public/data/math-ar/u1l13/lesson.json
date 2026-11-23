@@ -19,10 +19,15 @@
   "workbook": "كتاب التقييمات"
  },
  "layout": "explain",
- "pages": 2,
+ "pages": 7,
  "pageNums": [
   30,
-  30
+  30,
+  30,
+  30,
+  31,
+  31,
+  31
  ],
  "explain": {
   "caption": false,
@@ -185,9 +190,294 @@
       "gap": 1600
      }
     ]
+   },
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 4,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/orange.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "هيا نعد.",
+      "audio": "../../math-ar-audio/2f42da5622.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          785,
+          44
+         ],
+         [
+          595,
+          44
+         ],
+         [
+          405,
+          44
+         ],
+         [
+          215,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "أربعة.",
+      "audio": "../../math-ar-audio/a28f76c6d2.mp3",
+      "do": [
+       {
+        "add": "٤",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/plate.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "صفر.",
+      "audio": "../../math-ar-audio/8fe6e53eb0.mp3",
+      "do": [
+       {
+        "add": "٠",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/pot-tulips-5.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الورود.",
+      "do": [
+       {
+        "write": {
+         "text": "5",
+         "keys": "0123456789"
+        }
+       }
+      ]
+     },
+     {
+      "say": "خمسة.",
+      "audio": "../../math-ar-audio/9e2e223b9d.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/pot-empty.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الورود.",
+      "do": [
+       {
+        "write": {
+         "text": "0",
+         "keys": "0123456789"
+        }
+       }
+      ]
+     },
+     {
+      "say": "صفر.",
+      "audio": "../../math-ar-audio/8fe6e53eb0.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/pot-tulips-2.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الورود.",
+      "do": [
+       {
+        "write": {
+         "text": "2",
+         "keys": "0123456789"
+        }
+       }
+      ]
+     },
+     {
+      "say": "اثنان.",
+      "audio": "../../math-ar-audio/333cdc9321.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
    }
   ],
   "rtl": true,
   "lang": "ar"
+ },
+ "partsSource": {
+  "warm": {
+   "type": "count",
+   "ex": 1,
+   "page": 30,
+   "task": "نكتب عدد البرتقالات.",
+   "typed": true,
+   "items": [
+    {
+     "img": "../../pics/orange.png#4",
+     "n": 4,
+     "group": true,
+     "word": "أربعة",
+     "audio": "../../math-ar-audio/a28f76c6d2.mp3"
+    },
+    {
+     "img": "../../pics/plate.png",
+     "n": 0,
+     "group": true,
+     "word": "صفر",
+     "audio": "../../math-ar-audio/8fe6e53eb0.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "count",
+   "ex": 2,
+   "page": 31,
+   "task": "نكتب عدد الورود.",
+   "typed": true,
+   "items": [
+    {
+     "img": "../../pics/pot-tulips-5.png",
+     "n": 5,
+     "group": true,
+     "word": "خمسة",
+     "audio": "../../math-ar-audio/9e2e223b9d.mp3"
+    },
+    {
+     "img": "../../pics/pot-empty.png",
+     "n": 0,
+     "group": true,
+     "word": "صفر",
+     "audio": "../../math-ar-audio/8fe6e53eb0.mp3"
+    },
+    {
+     "img": "../../pics/pot-tulips-2.png",
+     "n": 2,
+     "group": true,
+     "word": "اثنان",
+     "audio": "../../math-ar-audio/333cdc9321.mp3"
+    }
+   ]
+  }
  }
 }

@@ -36,7 +36,7 @@ function xPage(pg,pi,d){
   const flow=el('div','xflow'); p.append(flow);
   let sec=null;
   (pg.blocks||[]).forEach(b=>{
-    if(b.t==='section'){ flow.append(el('h3','xsec',`<span class="xpi">${xArt('pencilicon')}</span><span>${b.text}</span>`)); }
+    if(b.t==='section'){ flow.append(el('h3','xsec',`<span>${b.text}</span>`)); }
     else if(b.t==='art'){ const f=el('div','xfloat '+(b.float||'right')+(b.frame?' frame':'')); f.style.width=(b.w||14)+'em'; if(b.clear) f.style.clear='both'; f.innerHTML=xArt(b.art,X.base); flow.append(f); }
     else if(b.t==='q') flow.append(xQuestion(b,pi));
     else if(b.t==='clr') flow.append(el('div','xclr')); // clears the floated picture before the next question

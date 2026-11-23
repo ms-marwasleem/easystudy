@@ -1,8 +1,17 @@
 {
  "sets": [
   {
+   "type": "mxlearn",
+   "task": "What makes 9?",
+   "book": "lesson",
+   "kind": "learn",
+   "items": [
+    {}
+   ],
+   "page": 18
+  },
+  {
    "type": "bond",
-   "ex": 1,
    "page": 24,
    "typed": true,
    "boxed": true,
@@ -25,11 +34,12 @@
      ],
      "audio": "words/four-and-five-make-nine.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "warm"
   },
   {
    "type": "bond",
-   "ex": 2,
    "page": 25,
    "typed": true,
    "boxed": true,
@@ -68,11 +78,13 @@
      ],
      "audio": "words/one-and-eight-make-nine.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "bond",
-   "ex": 3,
+   "ex": 1,
    "page": 25,
    "typed": true,
    "boxed": true,

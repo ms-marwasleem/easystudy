@@ -3,59 +3,6 @@
   {
    "type": "count",
    "ex": 1,
-   "page": 30,
-   "task": "نكتب عدد البرتقالات.",
-   "typed": true,
-   "items": [
-    {
-     "img": "../../pics/orange.png#4",
-     "n": 4,
-     "group": true,
-     "word": "أربعة",
-     "audio": "../../math-ar-audio/a28f76c6d2.mp3"
-    },
-    {
-     "img": "../../pics/plate.png",
-     "n": 0,
-     "group": true,
-     "word": "صفر",
-     "audio": "../../math-ar-audio/8fe6e53eb0.mp3"
-    }
-   ]
-  },
-  {
-   "type": "count",
-   "ex": 2,
-   "page": 31,
-   "task": "نكتب عدد الورود.",
-   "typed": true,
-   "items": [
-    {
-     "img": "../../pics/pot-tulips-5.png",
-     "n": 5,
-     "group": true,
-     "word": "خمسة",
-     "audio": "../../math-ar-audio/9e2e223b9d.mp3"
-    },
-    {
-     "img": "../../pics/pot-empty.png",
-     "n": 0,
-     "group": true,
-     "word": "صفر",
-     "audio": "../../math-ar-audio/8fe6e53eb0.mp3"
-    },
-    {
-     "img": "../../pics/pot-tulips-2.png",
-     "n": 2,
-     "group": true,
-     "word": "اثنان",
-     "audio": "../../math-ar-audio/333cdc9321.mp3"
-    }
-   ]
-  },
-  {
-   "type": "count",
-   "ex": 3,
    "page": 31,
    "task": "نكتب عدد الضفادع.",
    "typed": true,

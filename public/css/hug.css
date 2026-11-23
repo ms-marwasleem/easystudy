@@ -26,5 +26,5 @@
 .qsdp img:is(:not([src$=".png" i]),.pf):not([src^="data:"]){box-sizing:content-box;width:calc(82% * min(1,var(--ar,1)) - 2 * var(--pf-border))}
 
 /* ONE speaker-icon size everywhere (Marwa 2026-11-04): --icon-speaker in theme.css; the touch box is the icon + a margin */
-:is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay) svg{width:var(--icon-speaker);height:var(--icon-speaker)}
-:is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay){width:calc(var(--icon-speaker) + .7rem);height:calc(var(--icon-speaker) + .7rem);margin:0}
+:is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay) svg{width:var(--spk-icon);height:var(--spk-icon)}
+:is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay){width:var(--spk-box);height:var(--spk-box);margin:0}

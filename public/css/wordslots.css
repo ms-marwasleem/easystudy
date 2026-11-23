@@ -16,7 +16,7 @@
 #lesson .ws:not(.ws-ar){display:inline-block;direction:ltr;font-size:min(var(--ws-size),calc((90vw - 3.5rem) / (var(--n,5) * .8 + .4)))   /* room for the speaker beside it */;padding:.04em 0 .1em}
 #lesson .ws:not(.ws-ar) .wsg{display:inline}
 #lesson .ws:not(.ws-ar) .lt{display:inline-grid;place-items:center;vertical-align:bottom;min-width:.62em;height:1.2em;margin:0 .06em;padding:0;
-  border:0;border-bottom:.055em solid var(--ws-line);border-radius:0;text-decoration:none}
+  border:0;border-bottom:.055em solid var(--ws-line);border-radius:var(--r-wordslots-lt);text-decoration:none}
 #lesson .ws:not(.ws-ar) .sp{display:inline-block;width:.4em}
 #lesson .ws:not(.ws-ar) .lt.cur{border-bottom-color:var(--ws-now)}
 
@@ -35,19 +35,19 @@
 #lesson .ws .lt.hid.peek{color:color-mix(in srgb,var(--ws-ink) 45%,transparent)}               /* Help: the letter shows see-through for a moment */
 #lesson .ws .lt.hid.fnt:not(.peek){color:color-mix(in srgb,var(--ws-ink) 35%,transparent)}     /* "copy the example": the letters show faintly */
 #lesson .ws:not(.ws-ar) .lt.bad{animation:wsno .4s ease-out}
-#lesson .ws.ws-ar .lt.bad{animation:none;text-decoration-color:#ffb3b3}   /* Arabic: no transform on a letter (it would unjoin the word in iOS Safari) */                         /* wrong: never written, the place shakes */
+#lesson .ws.ws-ar .lt.bad{animation:none;text-decoration-color:var(--wordslots-bad-text)}   /* Arabic: no transform on a letter (it would unjoin the word in iOS Safari) */                         /* wrong: never written, the place shakes */
 @keyframes wsno{20%{transform:translateX(-.1em)}60%{transform:translateX(.1em)}}
 
 /* where the word stands: the Words tab sizes it to its room (JS fit), the question sheets to their box, a word inside a sentence takes the sentence's size */
 #lesson .vword.ws:not(.ws-ar){display:block;font-size:min(var(--ws-size),var(--wfs,5rem) * 1.25)}
 #lesson .qx .ws:not(.ws-ar){font-size:min(var(--ws-size),16cqh,calc(92cqw / (var(--n,6) * .78 + .4)))}
-#lesson .qx.sent .ws:not(.ws-ar){white-space:normal;font-size:min(10cqh,8.5cqw);line-height:1.6}
+#lesson .qx.sent .ws:not(.ws-ar){white-space:normal;font-size:var(--fs-wordslots-ws-ar);line-height:1.6}
 #lesson .xpl-cap .ws{font-size:inherit;vertical-align:bottom}
-#lesson .qx .mwline .ws:not(.ws-ar){font-size:clamp(1.8rem,min(9cqw,9cqh),3.4rem)}
+#lesson .qx .mwline .ws:not(.ws-ar){font-size:var(--fs-wordslots-ws-ar-2)}
 
 
 /* Words tab: the word stands in the middle, right above the middle of the Help / Teach / Write buttons (an empty place the size of the speaker balances it) */
-#lesson .vwrow:not(:has(>.vboy:not([hidden])))::before{content:"";flex:none;width:calc(var(--icon-speaker) + .7rem)}
+#lesson .vwrow:not(:has(>.vboy:not([hidden])))::before{content:"";flex:none;width:var(--spk-box)}
 
 /* while the phone keyboard is open (js/wordslots.js): the word is lifted above it; the progress stars make room; the Help bulb stands right under the word;
    with little room (phone on its side) the title, lesson name and road step aside */
@@ -66,7 +66,7 @@ body.ws-typing .ws-side{width:1.75rem!important;height:1.75rem!important;border-
 /* the circle round a letter (ring question) is drawn by qxRingMark in js/quiz-letters.js, on top, at the letter's real place */
 #lesson .qxw.ring{position:relative}
 #lesson .qxw.ring .lt.rung::after{display:none}
-.qxring{position:absolute;box-sizing:border-box;border:.07em solid var(--c-pink);border-radius:50%;pointer-events:none;z-index:3}
+.qxring{position:absolute;box-sizing:border-box;border:.07em solid var(--c-pink);border-radius:var(--r-50pc);pointer-events:none;z-index:3}
 
 /* keyboard open while typing (Ahmed 2026-11-16): nothing is pushed up or covered. The lesson page ends right above the keyboard (the same as the other screens),
    so the picture shrinks inside its own room, the title / stars / road stay where they are and the word stands above the keyboard. The bottom bar steps aside (the keyboard covers it anyway). */

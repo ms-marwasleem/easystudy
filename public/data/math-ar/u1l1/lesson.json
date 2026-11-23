@@ -9,6 +9,7 @@
  "speakers": {},
  "vocab": [],
  "tabs": [
+  "read",
   "quiz",
   "workbook"
  ],
@@ -16,5 +17,194 @@
   "read": "الدرس",
   "quiz": "هيا نتدرب",
   "workbook": "كتاب التقييمات"
- }
+ },
+ "partsSource": {
+  "warm": {
+   "type": "shade",
+   "ex": 1,
+   "page": 6,
+   "task": "ننظر إلى الصورة، ونلوّن نفس العدد من الأشياء.",
+   "items": [
+    {
+     "img": "../../pics/dog.png#2",
+     "n": 2,
+     "group": true,
+     "word": "اثنان",
+     "audio": "../../math-ar-audio/333cdc9321.mp3"
+    },
+    {
+     "img": "../../pics/cat.png#5",
+     "n": 5,
+     "group": true,
+     "word": "خمسة",
+     "audio": "../../math-ar-audio/3704f61fe7.mp3"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/c1c3965aa0.mp3"
+  },
+  "try": {
+   "type": "shade",
+   "ex": 2,
+   "page": 7,
+   "task": "ننظر إلى الصورة، ونلوّن نفس العدد من الأشياء.",
+   "items": [
+    {
+     "img": "../../pics/fa-camel2.png#3",
+     "n": 3,
+     "group": true,
+     "word": "ثلاثة",
+     "audio": "../../math-ar-audio/91ad537182.mp3"
+    },
+    {
+     "img": "../../pics/tulip.png#8",
+     "n": 8,
+     "group": true,
+     "word": "ثمانية",
+     "audio": "../../math-ar-audio/8130f65cce.mp3"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/c1c3965aa0.mp3"
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../../math-ar-audio/33307fa285.mp3",
+   "2": "../../math-ar-audio/d7287ea3a6.mp3",
+   "3": "../../math-ar-audio/eaf34ddbf8.mp3",
+   "4": "../../math-ar-audio/c6b58ddd38.mp3",
+   "5": "../../math-ar-audio/3704f61fe7.mp3",
+   "6": "../../math-ar-audio/aa58e3f451.mp3",
+   "7": "../../math-ar-audio/af472ea0bb.mp3",
+   "8": "../../math-ar-audio/9aa73bb6e5.mp3",
+   "9": "../../math-ar-audio/9ac1436afd.mp3",
+   "10": "../../math-ar-audio/00aaa8ea55.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "pic",
+        "img": "../../pics/mscene-u1l1-warm.jpg",
+        "w": 1000,
+        "h": 792
+       }
+      ]
+     },
+     {
+      "say": "ننظر إلى الصورة، ونلوّن نفس العدد من الأشياء.",
+      "do": [
+       {
+        "circles": {
+         "rows": [
+          {
+           "n": 2,
+           "icon": "../../pics/dog-face.png"
+          },
+          {
+           "n": 6,
+           "icon": "../../pics/cat-face.png"
+          }
+         ],
+         "slots": 10
+        }
+       }
+      ],
+      "audio": "../../math-ar-audio/c1c3965aa0.mp3"
+     },
+     {
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "free",
+        "ih": 360,
+        "top": 20,
+        "frame": false,
+        "bg": "<rect x=\"590\" y=\"0\" width=\"360\" height=\"360\" rx=\"24\" fill=\"#fff\" stroke=\"#e7d5bd\" stroke-width=\"3\"/><rect x=\"90\" y=\"0\" width=\"360\" height=\"360\" rx=\"24\" fill=\"#fff\" stroke=\"#e7d5bd\" stroke-width=\"3\"/>",
+        "items": [
+         {
+          "id": "a0",
+          "img": "../../pics/fa-camel2.png#3",
+          "x": 600,
+          "y": 127,
+          "w": 340,
+          "h": 105
+         },
+         {
+          "id": "a1",
+          "img": "../../pics/tulip.png#8",
+          "x": 100,
+          "y": 97,
+          "w": 340,
+          "h": 165
+         }
+        ]
+       },
+       {
+        "reveal": {
+         "ids": [
+          "a0",
+          "a1"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "say": "ننظر إلى الصورة، ونلوّن نفس العدد من الأشياء.",
+      "do": [
+       {
+        "circles": {
+         "rows": [
+          {
+           "n": 3
+          },
+          {
+           "n": 8
+          }
+         ],
+         "slots": 10,
+         "block": true
+        }
+       }
+      ],
+      "audio": "../../math-ar-audio/c1c3965aa0.mp3"
+     },
+     {
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   }
+  ],
+  "rtl": true,
+  "lang": "ar"
+ },
+ "layout": "explain",
+ "pages": 2,
+ "pageNums": [
+  6,
+  7
+ ],
+ "readQuiz": true
 }

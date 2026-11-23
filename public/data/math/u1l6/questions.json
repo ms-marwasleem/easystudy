@@ -1,8 +1,17 @@
 {
  "sets": [
   {
+   "type": "mxlearn",
+   "task": "What makes 8?",
+   "book": "lesson",
+   "kind": "learn",
+   "items": [
+    {}
+   ],
+   "page": 17
+  },
+  {
    "type": "bond",
-   "ex": 1,
    "page": 22,
    "typed": true,
    "boxed": true,
@@ -25,11 +34,12 @@
      ],
      "audio": "words/three-and-five-make-eight.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "warm"
   },
   {
    "type": "bond",
-   "ex": 2,
    "page": 23,
    "typed": true,
    "boxed": true,
@@ -68,11 +78,13 @@
      ],
      "audio": "words/five-and-three-make-eight.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "bond",
-   "ex": 3,
+   "ex": 1,
    "page": 23,
    "typed": true,
    "boxed": true,

@@ -1,0 +1,79 @@
+{
+ "sets": [
+  {
+   "type": "count",
+   "ex": 1,
+   "page": 11,
+   "typed": true,
+   "task": "Write the number.",
+   "taskAudio": "../u1l10/../u1l10/q/task-1.mp3",
+   "items": [
+    {
+     "img": "../../pics/ball-blue.png#3",
+     "n": 3,
+     "group": true,
+     "audio": "../u1l2/words/three.mp3"
+    },
+    {
+     "img": "../../pics/horse.png",
+     "n": 1,
+     "group": true,
+     "audio": "../u1l2/words/one.mp3"
+    },
+    {
+     "img": "../../pics/airplane.png#2",
+     "n": 2,
+     "group": true,
+     "audio": "../u1l2/words/two.mp3"
+    },
+    {
+     "img": "../../pics/frog.png#5",
+     "n": 5,
+     "group": true,
+     "audio": "../u1l2/words/five.mp3"
+    },
+    {
+     "img": "../../pics/bear.png#4",
+     "n": 4,
+     "group": true,
+     "audio": "../u1l2/words/four.mp3"
+    }
+   ]
+  },
+  {
+   "type": "count",
+   "typed": true,
+   "page": 9,
+   "task": "Write the number.",
+   "taskAudio": "../u1l2/q/task-bk-write-the-number.mp3",
+   "items": [
+    {
+     "img": "../../pics/car.png#2",
+     "n": 2,
+     "group": true,
+     "audio": "../u1l2/words/two.mp3"
+    },
+    {
+     "img": "../../pics/cat.png#5",
+     "n": 5,
+     "group": true,
+     "audio": "../u1l2/words/five.mp3"
+    },
+    {
+     "img": "../../pics/balloon.png#3",
+     "n": 3,
+     "group": true,
+     "audio": "../u1l2/words/three.mp3"
+    },
+    {
+     "img": "../../pics/butterfly.png#4",
+     "n": 4,
+     "group": true,
+     "audio": "../u1l2/words/four.mp3"
+    }
+   ],
+   "book": "workbook",
+   "ex": 6
+  }
+ ]
+}

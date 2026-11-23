@@ -132,7 +132,7 @@
   "workbook"
  ],
  "tabLabels": {
-  "read": "Explain",
+  "read": "Lesson",
   "workbook": "Assessment Book",
   "words": "Words"
  },
@@ -172,5 +172,541 @@
   "vocabWrite": "Write the word letter by letter",
   "word": "Tap any word you hear"
  },
- "vocabRepeats": 3
+ "vocabRepeats": 3,
+ "partsSource": {
+  "warm": {
+   "type": "link",
+   "ex": 1,
+   "page": 14,
+   "task": "Match each image to its correct number.",
+   "taskAudio": "../u1l2/../u1l2/../u1l2/q/task-bk-match-each-image-to-its-correct-number.mp3",
+   "items": [
+    {
+     "word": "7",
+     "pic": "../../pics/ant.png#7",
+     "audio": "words/seven.mp3"
+    },
+    {
+     "word": "6",
+     "pic": "../../pics/flower.png#6",
+     "audio": "words/six.mp3"
+    },
+    {
+     "word": "10",
+     "pic": "../../pics/cap.png#10",
+     "audio": "words/ten.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "link",
+   "ex": 2,
+   "page": 15,
+   "task": "Match each image to its correct number.",
+   "taskAudio": "../u1l2/../u1l2/../u1l2/q/task-bk-match-each-image-to-its-correct-number.mp3",
+   "items": [
+    {
+     "word": "8",
+     "pic": "../../pics/burger-cheese.png#8",
+     "audio": "words/eight.mp3"
+    },
+    {
+     "word": "6",
+     "pic": "../../pics/cat.png#6",
+     "audio": "words/six.mp3"
+    },
+    {
+     "word": "9",
+     "pic": "../../pics/frog.png#9",
+     "audio": "words/nine.mp3"
+    }
+   ]
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../u1l2/words/one.mp3",
+   "2": "../u1l2/words/two.mp3",
+   "3": "../u1l2/words/three.mp3",
+   "4": "../u1l2/words/four.mp3",
+   "5": "../u1l2/words/five.mp3",
+   "6": "words/six.mp3",
+   "7": "words/seven.mp3",
+   "8": "words/eight.mp3",
+   "9": "words/nine.mp3",
+   "10": "words/ten.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 7,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/ant.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          174,
+          44
+         ],
+         [
+          283,
+          44
+         ],
+         [
+          391,
+          44
+         ],
+         [
+          500,
+          44
+         ],
+         [
+          609,
+          44
+         ],
+         [
+          717,
+          44
+         ],
+         [
+          826,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "7",
+          "6",
+          "10"
+         ],
+         "answer": "7"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Seven.",
+      "audio": "words/seven.mp3",
+      "do": [
+       {
+        "add": "7",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 6,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/flower.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          183,
+          44
+         ],
+         [
+          310,
+          44
+         ],
+         [
+          437,
+          44
+         ],
+         [
+          563,
+          44
+         ],
+         [
+          690,
+          44
+         ],
+         [
+          817,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "7",
+          "6",
+          "10"
+         ],
+         "answer": "6"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Six.",
+      "audio": "words/six.mp3",
+      "do": [
+       {
+        "add": "6",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 10,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/cap.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Let's count.",
+      "audio": "../u2l1/explain/lets-count.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          158,
+          44
+         ],
+         [
+          234,
+          44
+         ],
+         [
+          310,
+          44
+         ],
+         [
+          386,
+          44
+         ],
+         [
+          462,
+          44
+         ],
+         [
+          538,
+          44
+         ],
+         [
+          614,
+          44
+         ],
+         [
+          690,
+          44
+         ],
+         [
+          766,
+          44
+         ],
+         [
+          842,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "7",
+          "6",
+          "10"
+         ],
+         "answer": "10"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Ten.",
+      "audio": "words/ten.mp3",
+      "do": [
+       {
+        "add": "10",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 8,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/burger-cheese.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "8",
+          "6",
+          "9"
+         ],
+         "answer": "8"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Eight.",
+      "audio": "words/eight.mp3",
+      "do": [
+       {
+        "add": "8",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 6,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/cat.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "8",
+          "6",
+          "9"
+         ],
+         "answer": "6"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Six.",
+      "audio": "words/six.mp3",
+      "do": [
+       {
+        "add": "6",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 9,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/frog.png",
+        "ends": [
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "8",
+          "6",
+          "9"
+         ],
+         "answer": "9"
+        }
+       }
+      ]
+     },
+     {
+      "say": "Nine.",
+      "audio": "words/nine.mp3",
+      "do": [
+       {
+        "add": "9",
+        "card": true,
+        "color": "orange"
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   }
+  ],
+  "skip": 1
+ },
+ "layout": "explain",
+ "pages": 7,
+ "pageNums": [
+  11,
+  14,
+  14,
+  14,
+  15,
+  15,
+  15
+ ],
+ "pageLayouts": [
+  "math",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain"
+ ],
+ "readQuiz": true
 }

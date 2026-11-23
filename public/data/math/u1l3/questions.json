@@ -1,8 +1,17 @@
 {
  "sets": [
   {
+   "type": "mxlearn",
+   "task": "What makes 5?",
+   "book": "lesson",
+   "kind": "learn",
+   "items": [
+    {}
+   ],
+   "page": 6
+  },
+  {
    "type": "bond",
-   "ex": 1,
    "page": 12,
    "typed": true,
    "boxed": true,
@@ -25,11 +34,12 @@
      ],
      "audio": "words/one-and-four-make-five.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "warm"
   },
   {
    "type": "bond",
-   "ex": 2,
    "page": 13,
    "typed": true,
    "boxed": true,
@@ -68,11 +78,13 @@
      ],
      "audio": "words/four-and-one-make-five.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "bond",
-   "ex": 3,
+   "ex": 1,
    "page": 13,
    "typed": true,
    "boxed": true,
@@ -211,63 +223,8 @@
      "audio": "words/three.mp3"
     }
    ],
-   "book": "booklet"
-  },
-  {
-   "type": "write",
-   "ex": 3,
-   "page": 8,
-   "task": "Write the word.",
-   "taskAudio": "q/task-3.mp3",
-   "lang": "en",
-   "items": [
-    {
-     "pic": "../../pics/broccoli.png#5",
-     "word": "five",
-     "audio": "words/five.mp3"
-    },
-    {
-     "pic": "../../pics/strawberry-u4l3.png#4",
-     "word": "four",
-     "audio": "words/four.mp3"
-    },
-    {
-     "pic": "../../pics/goldfish.png#3",
-     "word": "three",
-     "audio": "words/three.mp3"
-    },
-    {
-     "pic": "../../pics/cactus.png#2",
-     "word": "two",
-     "audio": "words/two.mp3"
-    },
-    {
-     "pic": "../../pics/cookie.png",
-     "word": "one",
-     "audio": "words/one.mp3"
-    },
-    {
-     "pic": "../../pics/duck.png#4",
-     "word": "four",
-     "audio": "words/four.mp3"
-    },
-    {
-     "pic": "../../pics/bee.png#5",
-     "word": "five",
-     "audio": "words/five.mp3"
-    },
-    {
-     "pic": "../../pics/circus-truck.png",
-     "word": "one",
-     "audio": "words/one.mp3"
-    },
-    {
-     "pic": "../../pics/potato-face.png#3",
-     "word": "three",
-     "audio": "words/three.mp3"
-    }
-   ],
-   "book": "booklet"
+   "book": "booklet",
+   "both": true
   },
   {
    "type": "count",
@@ -435,15 +392,17 @@
    "book": "workbook"
   },
   {
-   "type": "shade",
+   "type": "shadebond",
    "page": 10,
-   "task": "Color the given number of circles.",
-   "taskAudio": "q/task-bk-color-the-given-number-of-circles.mp3",
+   "ex": 5,
+   "task": "Color the given number, then count the remaining uncolored circles and write the number inside the box.",
+   "taskAudio": "q/task-bk-color-then-count-remaining.mp3",
    "items": [
     {
+     "whole": 5,
      "n": 3,
      "slots": 5,
-     "audio": "words/three.mp3"
+     "audio": "words/three-and-two-make-five.mp3"
     }
    ],
    "book": "workbook"

@@ -1,8 +1,17 @@
 {
  "sets": [
   {
+   "type": "mxlearn",
+   "task": "الأعداد من ١ إلى ٥",
+   "book": "lesson",
+   "kind": "learn",
+   "page": 8,
+   "items": [
+    {}
+   ]
+  },
+  {
    "type": "link",
-   "ex": 1,
    "page": 8,
    "task": "نصِلُ كل صورة بالعدد الصحيح.",
    "items": [
@@ -19,11 +28,12 @@
      "pic": "../../pics/ice-cream.png#2"
     }
    ],
-   "taskAudio": "../../math-ar-audio/a62b48f0e4.mp3"
+   "taskAudio": "../../math-ar-audio/a62b48f0e4.mp3",
+   "book": "lesson",
+   "kind": "warm"
   },
   {
    "type": "link",
-   "ex": 2,
    "page": 9,
    "task": "نصِلُ كل صورة بالعدد الصحيح.",
    "items": [
@@ -40,11 +50,13 @@
      "pic": "../../pics/cat.png#3"
     }
    ],
-   "taskAudio": "../../math-ar-audio/a62b48f0e4.mp3"
+   "taskAudio": "../../math-ar-audio/a62b48f0e4.mp3",
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "link",
-   "ex": 3,
+   "ex": 1,
    "page": 9,
    "task": "نصِلُ كل صورة بالعدد الصحيح.",
    "items": [

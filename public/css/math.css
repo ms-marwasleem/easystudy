@@ -3,30 +3,30 @@
 .quiz:is([data-type="numline"],[data-type="bond"],[data-type="bigger"],[data-type="count"]) .qx{font-family:var(--f-read);gap:clamp(0.875rem,5cqh,2.5rem)}
 .qmpad{display:flex;flex-wrap:wrap;gap:clamp(0.5rem,2cqw,1rem);justify-content:center;max-width:96%}
 .qmpad .qmn{width:clamp(3rem,min(13cqw,13cqh),5rem);height:clamp(3rem,min(13cqw,13cqh),5rem);--rb-ink:var(--ol);--t:var(--c-paper2);--b:var(--c-paper3)}
-.qmpad .qmn span{font-family:var(--f-read);font-weight:700;font-size:clamp(1.625rem,min(7.5cqh,7.5cqw),2.75rem);line-height:1;color:var(--c-text)}
+.qmpad .qmn span{font-family:var(--f-read);font-weight:700;font-size:var(--fs-math-qmn);line-height:1;color:var(--c-text)}
 .qmpad .qmn.on{--t:var(--green1);--b:var(--green2)}.qmpad .qmn.on span{color:var(--c-white)}
 /* numline: numbers on a line with an arrow; the gap is a blue ring */
 .qmline{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(0.25rem,1.4cqw,0.875rem);width:min(96%,calc(var(--n) * 7.5rem));align-items:center}
-.qmline::before{content:"";position:absolute;left:0;right:0.75rem;top:50%;height:0.375rem;border-radius:0.1875rem;background:#2A7FD8;transform:translateY(-50%);opacity:.35}
+.qmline::before{content:"";position:absolute;left:0;right:0.75rem;top:50%;height:0.375rem;border-radius:var(--r-0p1875rem);background:var(--math-qmline-bg);transform:translateY(-50%);opacity:.35}
 .qmarrow{position:absolute;right:0;top:50%;width:0;height:0;border:0.625rem solid transparent;border-left:1rem solid var(--c-accent);border-right:0;transform:translateY(-50%);opacity:.5}
-.qmcell{position:relative;aspect-ratio:1;border-radius:50%;background:var(--paper);display:grid;place-items:center;max-height:22cqh}
-.qmcell b{font-weight:700;font-size:min(9cqh,7cqw);line-height:1;color:var(--c-text)}
+.qmcell{position:relative;aspect-ratio:1;border-radius:var(--r-50pc);background:var(--paper);display:grid;place-items:center;max-height:22cqh}
+.qmcell b{font-weight:700;font-size:var(--fs-math-qmcell);line-height:1;color:var(--c-text)}
 .qmcell.gap{background:var(--c-white);border:0.25rem dashed var(--c-accent)}
 .qmcell.cur{animation:qmpulse 1.1s ease-in-out infinite}
 .qmcell.got{background:var(--c-good-bg)}
-@keyframes qmpulse{50%{box-shadow:0 0 0 0.5rem rgba(42,127,216,.25)}}
+@keyframes qmpulse{50%{box-shadow:0 0 0 0.5rem var(--math-root-shadow)}}
 /* bond: a number tree, whole on top (blue), two parts under it (red) */
 .qmbond{position:relative;width:min(70cqw,48cqh);aspect-ratio:5/4}
 .qmbond svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--c-brown-dk);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .qmbond svg path{vector-effect:non-scaling-stroke}
-.qmb{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);border:0.25rem solid var(--c-accent);background:var(--c-white)}
-.qmb b{font-weight:700;font-size:min(10cqh,8cqw);line-height:1;color:var(--c-text)}
+.qmb{position:absolute;width:34%;aspect-ratio:1;border-radius:var(--r-50pc);display:grid;place-items:center;transform:translate(-50%,-50%);border:0.25rem solid var(--c-accent);background:var(--c-white)}
+.qmb b{font-weight:700;font-size:var(--fs-math-qmb);line-height:1;color:var(--c-text)}
 .qmb.top{left:50%;top:18%}.qmb.l{left:22%;top:78%;border-color:var(--c-bad)}.qmb.r{left:78%;top:78%;border-color:var(--c-bad)}
 .qmb.gap{border-style:dashed}.qmb.got{background:var(--c-good-bg);border-style:solid}.qmb.cur{animation:qmpulse 1.1s ease-in-out infinite}
 /* bigger / smaller: two big numbers to tap */
 .qmbig{display:flex;gap:clamp(1.25rem,8cqw,3.75rem);justify-content:center;align-items:center;width:100%}
-.qmbn{display:grid;gap:clamp(0.375rem,2cqh,1rem);justify-items:center;padding:clamp(0.625rem,3cqh,1.5rem) clamp(1.125rem,5cqw,2.75rem);border-radius:50% / 40%;background:var(--paper);position:relative}
-.qmbn b{font-weight:700;font-size:min(22cqh,22cqw);line-height:1;color:var(--c-text)}
+.qmbn{display:grid;gap:clamp(0.375rem,2cqh,1rem);justify-items:center;padding:clamp(0.625rem,3cqh,1.5rem) clamp(1.125rem,5cqw,2.75rem);border-radius:var(--r-math-qmbn);background:var(--paper);position:relative}
+.qmbn b{font-weight:700;font-size:var(--fs-math-qmbn);line-height:1;color:var(--c-text)}
 .qmbn img{height:min(12cqh,12cqw);max-width:30cqw}
 .qmbn.dim{opacity:.35}.qmbn.got{background:var(--c-good-bg)}
 /* count: the pictures to count */
@@ -37,21 +37,21 @@
 .scene.mx{background:var(--noise),var(--cream)}
 .mxgrid{flex:1 1 0;min-height:0;container-type:size;display:grid;grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:clamp(0.375rem,1.6cqh,0.875rem);padding:0.25rem 2px 0.5rem;max-width:47.5rem;width:100%;margin:0 auto}
 .mxrow{position:relative;min-height:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.1fr) minmax(0,2.4fr) auto;align-items:center;gap:clamp(0.5rem,3cqw,1.75rem);padding:0.25rem clamp(0.625rem,3cqw,1.625rem);
-  background:var(--paper);border:0.1875rem solid var(--ol);border-radius:0.875rem;box-shadow:0 0.25rem 0 rgba(90,52,24,.4);cursor:pointer;color:var(--c-text);font-family:var(--f-read)}
+  background:var(--paper);border:0.1875rem solid var(--ol);border-radius:var(--r-0p875rem);box-shadow:0 0.25rem 0 var(--math-mxrow-shadow);cursor:pointer;color:var(--c-text);font-family:var(--f-read)}
 .mxrow:active{transform:scale(.98)}
-.mxrow.on{border-color:var(--c-accent);box-shadow:0 0.25rem 0 rgba(90,52,24,.4),0 0 0 0.25rem rgba(42,127,216,.35)}
+.mxrow.on{border-color:var(--c-accent);box-shadow:0 0.25rem 0 var(--math-on-shadow),0 0 0 0.25rem var(--math-on-shadow-2)}
 .mxdots{position:relative;overflow:hidden;height:100%;min-height:0}.mxdots img{position:absolute;inset:8% 0;width:100%;height:84%;object-fit:contain}   /* the dots always sit inside the row's rectangle */
-.mxnum{font-weight:700;font-size:min(13cqh,16cqw);line-height:1;text-align:center}
-.mxword{font-weight:700;font-size:min(9cqh,11cqw);line-height:1;color:var(--c-bad)}
+.mxnum{font-weight:700;font-size:var(--fs-math-mxnum);line-height:1;text-align:center}
+.mxword{font-weight:700;font-size:var(--fs-math-mxword);line-height:1;color:var(--c-bad)}
 .mxsay{width:clamp(1.625rem,5.5cqh,2.375rem);height:clamp(1.625rem,5.5cqh,2.375rem);display:grid;place-items:center}.mxsay svg{width:100%;height:100%;fill:none;stroke:var(--c-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mxrow .lst{position:absolute;top:0.25rem;left:0.375rem;width:1.25rem;height:1.25rem;opacity:0}.mxrow .lst svg{width:100%;height:100%}.mxrow.heard .lst{opacity:1}
 .qmcount.grp>img{width:min(86cqw,28.75rem);max-height:44cqh}
-@media (max-aspect-ratio:5/4){.mxrow{grid-template-columns:minmax(0,2.4fr) minmax(0,.8fr) minmax(0,2.8fr) auto;gap:0.375rem;padding:0.25rem 0.5rem}.mxword{font-size:min(8cqh,9.5cqw)}}
+@media (max-aspect-ratio:5/4){.mxrow{grid-template-columns:minmax(0,2.4fr) minmax(0,.8fr) minmax(0,2.8fr) auto;gap:0.375rem;padding:0.25rem 0.5rem}.mxword{font-size:var(--fs-math-mxword-2)}}
 /* Explain, "What makes N?" rows: dots frame | 1 and 7 | make 8 */
-.mxbond .mxdots{overflow:hidden}.mxbond .mxdots img{box-sizing:border-box;height:auto;width:auto;max-width:100%;max-height:calc(78cqh/max(var(--n),7));object-fit:contain;border:0;padding:0;padding:0.25rem 0.375rem;border:0.1875rem solid var(--c-brown-dk);border-radius:0.375rem;background:var(--c-white)}
+.mxbond .mxdots{overflow:hidden}.mxbond .mxdots img{box-sizing:border-box;height:auto;width:auto;max-width:100%;max-height:calc(78cqh/max(var(--n),7));object-fit:contain;border:0;padding:0;padding:0.25rem 0.375rem;border:0.1875rem solid var(--c-brown-dk);border-radius:var(--r-0p375rem);background:var(--c-white)}
 .mxeq{display:flex;align-items:baseline;justify-content:center;gap:clamp(0.375rem,2cqw,1.125rem);font-weight:700;line-height:1}
 .mxeq b{font-size:min(calc(84cqh/max(var(--n),7)),15cqw)}.mxeq b.r{color:var(--c-bad)}.mxeq b.b{color:var(--c-accent)}.mxeq i{font-style:normal;font-size:min(calc(52cqh/max(var(--n),7)),9cqw);color:var(--c-brown-dk)}
-.mxmk{font-weight:700;font-size:min(calc(52cqh/max(var(--n),7)),9cqw);line-height:1;color:var(--c-brown-dk);white-space:nowrap}.mxmk b{color:var(--c-accent);font-size:1.35em}
+.mxmk{font-weight:700;font-size:min(calc(52cqh/max(var(--n),7)),9cqw);line-height:1;color:var(--c-brown-dk);white-space:nowrap}.mxmk b{color:var(--c-accent);font-size:var(--fs-1p35em)}
 
 /* number line explain (u1l9, Marwa 2026-11-04): small -> big, mouse -> elephant. The stones GROW from 1 to 10 (--k), read left to right.
    Wide screens: one row  [mouse] 1 2 3 ... 10 [elephant].  Tall screens: [mouse] on top, 1-5, 6-10, [elephant] at the bottom right.
@@ -68,14 +68,14 @@
 .mxend{grid-row:1;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:end;height:100%;max-height:44cqh;min-height:0;gap:.25rem;padding:0;align-self:end}
 .mxend.sm{grid-column:1;max-height:26cqh}.mxend.bg{grid-column:12;max-height:56cqh}
 .mxend img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
-.mxend b{font-size:clamp(.85rem,min(4.4cqh,2.4cqw),1.4rem);color:var(--c-on-bg);line-height:1;font-weight:700}
-.mxstone{grid-row:1;align-self:end;justify-self:center;position:relative;width:calc(100% * (.5 + .05 * var(--k)));aspect-ratio:1;max-height:calc(44cqh * (.5 + .05 * var(--k)));border-radius:50%;
-  border:.1875rem solid var(--c-brown-dk);box-shadow:0 .25rem 0 rgba(90,52,24,.4);color:var(--c-white);font-weight:700;font-size:calc(min(5cqw,10cqh) * (.6 + .04 * var(--k)));line-height:1;
-  display:flex;align-items:center;justify-content:center;text-shadow:0 2px 0 rgba(0,0,0,.25);transform:none}
+.mxend b{font-size:var(--fs-math-mxend);color:var(--q-body-color);line-height:1;font-weight:700}
+.mxstone{grid-row:1;align-self:end;justify-self:center;position:relative;width:calc(100% * (.5 + .05 * var(--k)));aspect-ratio:1;max-height:calc(44cqh * (.5 + .05 * var(--k)));border-radius:var(--r-50pc);
+  border:.1875rem solid var(--c-brown-dk);box-shadow:0 .25rem 0 var(--math-mxstone-shadow);color:var(--c-white);font-weight:700;font-size:calc(min(5cqw,10cqh) * (.6 + .04 * var(--k)));line-height:1;
+  display:flex;align-items:center;justify-content:center;text-shadow:0 2px 0 var(--math-mxstone-shadow-2);transform:none}
 .mxstone b{display:block;line-height:1}
-.mxstone:active,.mxstone.on{transform:scale(.94)}.mxstone.on{box-shadow:0 0 0 .25rem rgba(255,255,255,.6)}
+.mxstone:active,.mxstone.on{transform:scale(.94)}.mxstone.on{box-shadow:0 0 0 .25rem var(--math-on-shadow-3)}
 .mxstone .lst{position:absolute;top:-.25rem;left:-.25rem;width:1.25rem;height:1.25rem;opacity:0}.mxstone .lst svg{width:100%;height:100%}.mxstone.heard .lst{opacity:1}
-.mxcap{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:center;gap:.625rem;font-weight:700;font-size:clamp(1rem,min(5.2cqh,3.4cqw),1.8rem);color:var(--c-on-bg);text-align:center;line-height:1.2;padding:.375rem .75rem}.mxcap .mxsay{flex:none}
+.mxcap{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:center;gap:.625rem;font-weight:700;font-size:var(--fs-math-mxcap);color:var(--q-body-color);text-align:center;line-height:1.2;padding:.375rem .75rem}.mxcap .mxsay{flex:none}
 @media (max-aspect-ratio:5/4){
   .mxline{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) auto;align-items:center;row-gap:min(2.5cqh,1rem)}
   .mxend{max-height:none;height:100%}
@@ -86,7 +86,7 @@
   .mxcap{grid-row:5}
 }
 .qmhelp{align-self:center;margin-top:0.5rem}
-.qmcell.peek b,.qmb.peek b{color:rgba(46,27,12,.28)}
+.qmcell.peek b,.qmb.peek b{color:var(--math-peek-text)}
 .qxduo{display:flex;align-items:flex-end;justify-content:center;gap:1rem 3rem;flex-wrap:wrap}
 /* everything stays inside the sheet, margins equal on the sides; the book-page tag has its own strip at the bottom */
 .scene.mx{padding:0.5rem 0.5rem 1.75rem}
@@ -95,8 +95,8 @@
 }
 /* mwrite: write a number sentence / an answer on lines with the app's keypad (0-9 + − =) */
 .mwline{flex:1 0 100%;flex-wrap:wrap;gap:.2rem .6rem;cursor:default}
-.mwline .mwlead{font-family:var(--f-read);font-weight:700;color:var(--c-on-bg);font-size:clamp(1.2rem,min(5cqw,5.5cqh),2.2rem)}
-.mwline .mwcard{font-family:var(--f-read);font-weight:700;font-size:clamp(1.2rem,min(5cqw,5.5cqh),2.2rem);color:var(--c-text);background:var(--c-paper2,#FFF7E8);border-radius:.8rem;padding:.15em .7em;box-shadow:0 .2rem 0 var(--c-paper3,#E8D2A8)}
+.mwline .mwlead{font-family:var(--f-read);font-weight:700;color:var(--q-body-color);font-size:var(--fs-math-mwlead)}
+.mwline .mwcard{font-family:var(--f-read);font-weight:700;font-size:var(--fs-math-mwcard);color:var(--c-text);background:var(--c-paper2,var(--math-mwcard-bg));border-radius:var(--r-p8rem);padding:.15em .7em;box-shadow:0 .2rem 0 var(--c-paper3,var(--math-mwcard-shadow))}
 .mwkeys{gap:clamp(.35rem,1.4cqw,.7rem);max-width:min(100%,34rem);margin:0 auto}
 .mwkeys .qmn{--q-choice:clamp(2.6rem,min(10.5cqw,9cqh),4.2rem)}
 .almcq.mwrite.haspic{grid-template-rows:minmax(30%,1fr) auto auto;row-gap:min(1.6cqh,.8rem)}
@@ -119,20 +119,20 @@
 /* line question (book 2-1): a row of things, Front at the left, Back at the right; the frame is drawn over the chosen slots */
 .mline{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh}
 .mlrow{display:flex;align-items:center;gap:1.4rem;width:100%;justify-content:center}
-.mlend{font:400 1.5rem var(--f-title);color:#fff;opacity:.85;flex:none;text-shadow:0 2px 0 rgba(0,0,0,.2)}
-.mlend.on{opacity:1;color:#FFE45C;font-size:1.9rem}
-.mlthings{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.3rem;flex:1 1 auto;max-width:46rem;background:#fff;border-radius:1.4rem;padding:1rem .6rem;align-items:end}
+.mlend{font:400 1.5rem var(--f-title);color:var(--math-mlend-text);opacity:.85;flex:none;text-shadow:0 2px 0 var(--math-mlend-shadow)}
+.mlend.on{opacity:1;color:var(--math-on-text);font-size:var(--fs-1p9rem)}
+.mlthings{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.3rem;flex:1 1 auto;max-width:46rem;background:var(--math-mlthings-bg);border-radius:var(--r-1p4rem);padding:1rem .6rem;align-items:end}
 .mlthings.strip>img{position:absolute;inset:1rem .6rem;width:calc(100% - 1.2rem);height:calc(100% - 2rem);object-fit:fill;pointer-events:none}
 .mlthings.strip{min-height:9rem}
 .mlt{appearance:none;border:0;background:none;padding:.2rem;display:flex;align-items:flex-end;justify-content:center;min-height:5rem;position:relative;z-index:1;cursor:pointer}
 .mlt img{width:100%;max-height:7rem;object-fit:contain}
-.mlframe{position:absolute;top:.35rem;bottom:.35rem;left:calc(.6rem + (100% - 1.2rem) * var(--a) / var(--n));width:calc((100% - 1.2rem) * (var(--b) - var(--a)) / var(--n));border:.45rem solid #FF8A1F;border-radius:1.2rem;pointer-events:none;animation:mlpop .5s ease-out}
+.mlframe{position:absolute;top:.35rem;bottom:.35rem;left:calc(.6rem + (100% - 1.2rem) * var(--a) / var(--n));width:calc((100% - 1.2rem) * (var(--b) - var(--a)) / var(--n));border:.45rem solid var(--math-mlframe-line);border-radius:var(--r-1p2rem);pointer-events:none;animation:mlpop .5s ease-out}
 @keyframes mlpop{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:none}}
 
 .mlord .mlthings{align-items:center}
-.mlc{display:flex;align-items:center;justify-content:center;padding:.3rem;border-radius:1rem}
+.mlc{display:flex;align-items:center;justify-content:center;padding:.3rem;border-radius:var(--r-1rem)}
 .mlc img{width:100%;max-height:6rem;object-fit:contain}
-.mlc.mark{outline:.4rem solid #2E8FEA;outline-offset:-.3rem}
+.mlc.mark{outline:.4rem solid var(--math-mark-line);outline-offset:-.3rem}
 .mlv .mlthings{grid-template-columns:minmax(0,9rem);grid-template-rows:repeat(var(--n),auto);gap:.2rem}
 .mlv .mlrow{flex-direction:column}
 .mlchips{margin-top:1rem}
@@ -140,7 +140,7 @@
 .mlv .mlchips{flex-direction:column;margin-top:0}
 .mlv .mlc img{max-height:min(2.1rem,4vh)}
 .mlv .mlrow{gap:.2rem}
-.mlv .mlend{font-size:1.2rem}
+.mlv .mlend{font-size:var(--fs-1p2rem)}
 .mlv .mlc{padding:.1rem}
 .mlv .mlchips{gap:.3rem}
 .mlv .mlthings{padding:.5rem .6rem}
@@ -168,34 +168,34 @@
 
 /* clock models (quiz-math.js clockWidget): the face is an SVG, the chips choose the hand / the time words */
 .mclock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1.6cqh,.8rem);width:100%;height:100%;min-height:0}
-.clkask{margin:0;font-weight:800;font-size:clamp(1.2rem,4.2cqh,2.2rem);color:var(--c-on-bg,#fff);text-align:center}
+.clkask{margin:0;font-weight:800;font-size:var(--fs-math-clkask);color:var(--q-body-color);text-align:center}
 .clkw{display:flex;flex-direction:column;align-items:center;gap:min(1.4cqh,.7rem);min-height:0}
 .clkface{width:min(27vh,64vw,20rem);height:auto;touch-action:manipulation;cursor:pointer}
 /* in a question the clock takes only the room that is LEFT after the question line and the time choices, so the choices are never cut off (Ahmed 2026-11-14) */
 .mclock .clkw{flex:1 1 0;min-height:0;width:100%}
 .mclock .clkface{flex:1 1 0;min-height:0;width:auto;height:auto;max-width:min(64vw,20rem);aspect-ratio:1/1}
 .mclock .clkchips,.mclock .clkopts{flex:none}
-.clkask .clkspk{display:inline-grid;vertical-align:middle;margin-inline-start:.5rem;width:1.9rem;height:1.9rem;background:none;border:0;padding:0}
-.clkask .clkspk svg{width:100%;height:100%}
+.clkask .clkspk{display:inline-grid;vertical-align:middle;margin-inline-start:.5rem;background:none;border:0;padding:0}
+/* .clkspk size: ONLY --spk-box / --spk-icon (qlayout.css) */
 .clkw.clk-read .clkface,.clkw.clkdone .clkface{cursor:default}
 .clkchips,.clkopts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-.clkchip{font:inherit;font-weight:800;font-size:clamp(.95rem,2.6cqh,1.3rem);padding:.45em .9em;border-radius:1.2em;border:.18em solid #8a4a1a;background:#fff8e8;color:#3a2a1a;cursor:pointer}
-.clkchip.on{background:#FFC94A;border-color:#B8741A}.clkchip.ok{background:#bdf0c0;border-color:#2c8a3a}.clkchip.peek{outline:.25em solid #FFC94A}
+.clkchip{font:inherit;font-weight:800;font-size:var(--fs-math-clkchip);padding:.45em .9em;border-radius:var(--r-1p2em);border:.18em solid var(--math-clkchip-line);background:var(--math-clkchip-bg);color:var(--math-clkchip-text);cursor:pointer}
+.clkchip.on{background:var(--math-on-bg);border-color:var(--math-on-line)}.clkchip.ok{background:var(--math-ok-bg);border-color:var(--math-ok-line)}.clkchip.peek{outline:.25em solid var(--math-peek-line)}
 /* in the weekly papers */
 .xclk{display:flex;flex-direction:column;align-items:center;gap:.4em;margin:.3em 0}
-.xclk .clkface{width:6.6em;height:auto;max-height:none}.xclk .clkchip{font-size:.8em}
+.xclk .clkface{width:6.6em;height:auto;max-height:none}.xclk .clkchip{font-size:var(--fs-p8em)}
 
 /* Arabic math: number sentences / answer line right to left, bigger numbers (Ahmed 2026-11-14) */
 .alstem .altx.mrtl{direction:rtl;font-size:calc(var(--q-sentence-size) * 1.05)}
-#lesson.ar .mwline .lt,#lesson.ar .mwline .mwlead{font-size:clamp(1.6rem,min(7cqw,7cqh),3rem)}
+#lesson.ar .mwline .lt,#lesson.ar .mwline .mwlead{font-size:var(--fs-math-lt)}
 
 /* colour (performance book "color the same number"): a row of empty circles to tap */
 .qmcirc{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(0.5rem,2.4cqw,1rem);width:min(94%,36rem);margin-top:clamp(0.5rem,2cqh,1.25rem)}
-.qcirc{width:clamp(2.2rem,9cqw,3.4rem);aspect-ratio:1;border-radius:50%;border:0.2rem solid #5a3b1a;background:#fff;padding:0;cursor:pointer;transition:background .15s,transform .15s}
-.qcirc.on{background:#ffb21e;transform:scale(1.06)}
-.qmbignum{font-size:clamp(3rem,16cqw,6rem);font-weight:800;line-height:1;color:#5a3b1a;text-align:center;grid-column:1/-1}
+.qcirc{width:clamp(2.2rem,9cqw,3.4rem);aspect-ratio:1;border-radius:var(--r-50pc);border:0.2rem solid var(--math-qcirc-line);background:var(--math-qcirc-bg);padding:0;cursor:pointer;transition:background .15s,transform .15s}
+.qcirc.on{background:var(--math-on-bg-2);transform:scale(1.06)}
+.qmbignum{font-size:var(--fs-math-qmbignum);font-weight:800;line-height:1;color:var(--q-body-color);text-align:center;grid-column:1/-1}
 /* typed number bond: the question line with its own speaker above the tree; the writing line stays in the page (it holds the keyboard input) but is not shown */
-.qmask{display:flex;align-items:center;justify-content:center;gap:.75rem;margin:0 0 clamp(.5rem,2cqh,1.25rem)}.qmask .qmaskt{font-family:var(--f-read);font-weight:700;font-size:min(7cqh,6cqw);color:var(--c-text)}
+.qmask{display:flex;align-items:center;justify-content:center;gap:.75rem;margin:0 0 clamp(.5rem,2cqh,1.25rem)}.qmask .qmaskt{font-family:var(--f-read);font-weight:700;font-size:var(--fs-math-qmaskt);color:var(--q-body-color)}
 .qmask .qmaskb{display:grid;place-items:center;width:2.75rem;height:2.75rem;color:var(--speaker);background:none;border:0;flex:none}
 .qxline.qmhide{position:absolute;left:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 
@@ -209,11 +209,11 @@
 .mxrow.mxbond{padding-block:0;overflow:hidden}.mxrow.mxbond>*{align-self:center;max-height:100%}.mxbond .mxeq,.mxbond .mxmk{margin-top:0}
 /* line questions: the card fits the things (no tall empty white), a tapped thing on the way shows its count, the labels sit under the card on phones */
 .mlt{min-height:0;align-items:center}.mlthings{align-items:center;padding:.6rem .6rem}.mlthings.strip{min-height:0}
-.mlt.cnt::after{content:attr(data-n);position:absolute;top:-.1rem;right:-.1rem;min-width:1.4rem;height:1.4rem;border-radius:50%;background:var(--c-pink);color:#fff;font:700 .9rem/1.4rem var(--f-title,inherit);text-align:center}
+.mlt.cnt::after{content:attr(data-n);position:absolute;top:-.1rem;right:-.1rem;min-width:1.4rem;height:1.4rem;border-radius:var(--r-50pc);background:var(--c-pink);color:var(--math-cnt-text);font:700 .9rem/1.4rem var(--f-title,inherit);text-align:center}
 @media (max-width:700px){.mline:not(.mlord) .mlrow,.mline.mlord:not(.mlv) .mlrow{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .6rem}.mline:not(.mlv) .mlthings{grid-column:1/-1;grid-row:1;max-width:none}.mline:not(.mlv) .mlend:first-child{grid-row:2;grid-column:1;text-align:left}.mline:not(.mlv) .mlend:last-child{grid-row:2;grid-column:2;text-align:right}.mline.mlrtl .mlrow{direction:rtl}.mline.mlrtl .mlend:first-child{text-align:right}.mline.mlrtl .mlend:last-child{text-align:left}}
 /* column questions (top/bottom): the pictures use the free height above and below, big enough to see (Ahmed 2026-11-18) */
-.mlv .mlc img{max-height:min(5.4rem,calc(46vh/var(--n)))}.mlv .mlthings{grid-template-columns:minmax(0,11rem);padding:.7rem .8rem}.mlv .mlend{font-size:1.5rem}.mlv .mlc{padding:.15rem}
-@media (min-aspect-ratio:1/1){.mlv .mlc img{max-height:min(5.4rem,calc(30vh/var(--n)))}.mlv .mlend{font-size:1.2rem}}
+.mlv .mlc img{max-height:min(5.4rem,calc(46vh/var(--n)))}.mlv .mlthings{grid-template-columns:minmax(0,11rem);padding:.7rem .8rem}.mlv .mlend{font-size:var(--fs-1p5rem)}.mlv .mlc{padding:.15rem}
+@media (min-aspect-ratio:1/1){.mlv .mlc img{max-height:min(5.4rem,calc(30vh/var(--n)))}.mlv .mlend{font-size:var(--fs-1p2rem)}}
 
 /* (a picture whose file name has "-line" = the children in line: it brings its OWN white card, Front / Back are written in white outside it) */
 /* math questions: a transparent (png) picture sits on a white rounded card so the child sees where the picture is (Ahmed 2026-11-18); dots / numbers drawn by the app keep their look */
@@ -223,27 +223,114 @@
 
 /* one-slide word problem: the answer line + choices under the sentence (Ahmed 2026-11-18) */
 .mwans .mwblank{min-width:3.2em;text-align:center}
-.mwans .mwblank.got{background:var(--c-white,#fff)}
+.mwans .mwblank.got{background:var(--c-white,var(--math-got-bg))}
 .mwchips{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.5rem,2cqw,1rem);margin:0 auto;max-width:min(100%,34rem)}
 
 /* tap the squares to count (item.cells, quiz-al.js alCells) (Ahmed 2026-11-18) */
 .alfig .alcells{position:absolute;pointer-events:none;z-index:2}
 .alcell{position:absolute;pointer-events:auto;background:transparent;border:0;padding:0;margin:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.alcell i{font-style:normal;font-weight:800;color:#fff;background:var(--c-orange,#ff8a1f);border:.08rem solid #fff;border-radius:50%;width:100%;max-width:1.5rem;aspect-ratio:1;display:grid;place-items:center;font-size:.55rem;line-height:1;box-shadow:0 .1rem .2rem rgba(90,52,24,.35)}
+.alcell i{font-style:normal;font-weight:800;color:var(--math-alcell-text);background:var(--c-orange,var(--math-alcell-bg));border:.08rem solid var(--math-alcell-line);border-radius:var(--r-50pc);width:100%;max-width:1.5rem;aspect-ratio:1;display:grid;place-items:center;font-size:var(--fs-p55rem);line-height:1;box-shadow:0 .1rem .2rem var(--math-alcell-shadow)}
 
-.qmnl{width:min(96%,60rem);background:#fff;border-radius:1.2rem;padding:0.6rem 0.8rem;box-shadow:0 0.3rem 0.5rem rgba(90,52,24,.25);direction:ltr}
+.qmnl{width:min(96%,60rem);background:var(--math-qmnl-bg);border-radius:var(--r-1p2rem);padding:0.6rem 0.8rem;box-shadow:0 0.3rem 0.5rem var(--math-qmnl-shadow);direction:ltr}
 .qmnl svg{display:block;width:100%;height:auto}
 .qmord{display:flex;justify-content:center;gap:2.4rem;width:auto;max-width:96%}
 .qmord::before{display:none}
-.qmord .qmcell{width:5.6rem;flex:none;border-radius:0.9rem}
-.qmord .qmcell:not(:last-child)::after{content:"\279C";position:absolute;inset-inline-end:-1.9rem;top:50%;transform:translateY(-50%);color:#888;font-size:1.5rem}
+.qmord .qmcell{width:5.6rem;flex:none;border-radius:var(--r-0p9rem)}
+.qmord .qmcell:not(:last-child)::after{content:"\279C";position:absolute;inset-inline-end:-1.9rem;top:50%;transform:translateY(-50%);color:var(--math-qmcell-last-child-text);font-size:var(--fs-1p5rem)}
 .qmord.rtl{direction:rtl}.qmord.rtl .qmcell:not(:last-child)::after{transform:translateY(-50%) scaleX(-1)}
 .qmline.rtl{direction:rtl}.qmline.rtl::before{left:.75rem;right:0}.qmline.rtl .qmarrow{right:auto;left:0;transform:translateY(-50%) scaleX(-1)}
 .qmcal{display:grid;grid-template-columns:repeat(7,1fr);gap:0.3rem;width:min(96%,46rem)}.qmcal.rtl{direction:rtl}
-.qmch{font-weight:800;text-align:center;color:#fff;font-size:min(4cqh,2.8cqw)}
-.qmcd{aspect-ratio:1.9;background:#FFD9B8;border-radius:0.5rem;display:grid;place-items:center;max-height:11cqh}.qmcd b{font-weight:800;font-size:min(5.6cqh,4cqw);color:var(--c-text)}
-.qmcd.gap{background:var(--c-white);border:0.22rem dashed var(--c-accent)}.qmcd.cur{animation:qmpulse 1.1s ease-in-out infinite}.qmcd.got b{color:#E8560C}
+.qmch{font-weight:800;text-align:center;color:var(--math-qmch-text);font-size:var(--fs-math-qmch)}
+.qmcd{aspect-ratio:1.9;background:var(--math-qmcd-bg);border-radius:var(--r-0p5rem);display:grid;place-items:center;max-height:11cqh}.qmcd b{font-weight:800;font-size:var(--fs-math-qmcd);color:var(--c-text)}
+.qmcd.gap{background:var(--c-white);border:0.22rem dashed var(--c-accent)}.qmcd.cur{animation:qmpulse 1.1s ease-in-out infinite}.qmcd.got b{color:var(--math-got-text)}
 
 /* picture-choice questions (pick): every choice picture sits on its own white rounded card so each reads as a separate picture (Ahmed 2026-11-20) */
 :root[data-subj="math"] .qpic img[src$=".png" i]:not(.pf):not([src^="data:image/svg"]),
 :root[data-subj="math-ar"] .qpic img[src$=".png" i]:not(.pf):not([src^="data:image/svg"]){background:var(--c-white);border:var(--pf-border) solid var(--c-white);border-radius:var(--pf-radius);box-shadow:var(--pf-shadow);filter:none;box-sizing:border-box;padding:.4rem}
+
+/* shade = the book's "Color the same number of things" (Ahmed 2026-11-22): ALL its things on ONE page, in FIXED zones: a picture zone (every picture box the same size, --z-pic) and under each box its circle zone
+   (2x5 circles, every circle the same size, --z-circ). With a scene (.scene): the scene (--z-scene high) + table rows (icon --z-icon + 10 circles). Sizes are fixed rem tokens (theme.css), never container-relative. */
+.qshd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;width:100%}
+.qshdrows{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1rem .5rem;width:100%}
+#lesson.ar .qshdrows{direction:rtl}
+.qshdc{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:var(--z-pic);flex:none}
+.qshdp{width:var(--z-pic);height:var(--z-pic);display:grid;place-items:center;background:var(--math-mlthings-bg);border-radius:var(--r-1p2rem);padding:.4rem;box-sizing:border-box}
+.qshdpic{max-width:100%;max-height:100%;object-fit:contain}
+.qshdcirc{display:grid;grid-template-columns:repeat(5,var(--z-circ));gap:.2rem}
+.qshdcirc .qcirc{width:var(--z-circ);border-width:.14rem}
+#lesson.ar .qshdcirc{direction:rtl}
+.qshd.scene .qshdscene{display:block;height:var(--z-scene);width:auto;max-width:100%;object-fit:contain;border-radius:var(--r-1p2rem);border:.25rem solid #fff}
+.qshd.scene .qshdrows{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;width:auto;background:var(--math-mlthings-bg);border-radius:var(--r-1rem);padding:.3rem .5rem}
+.qshd.scene .qshdc{flex-direction:row-reverse;gap:.6rem;align-items:center;width:auto}
+#lesson.ar .qshd.scene .qshdc{flex-direction:row}
+.qshd.scene .qshdp{width:var(--z-icon);height:var(--z-icon);padding:0;background:none}
+.qshd.scene .qshdcirc{grid-template-columns:repeat(10,var(--z-circ))}
+.qshdcirc.ok .qcirc.on{background:var(--math-ok-bg,var(--math-on-bg-2))}
+
+/* FIXED ZONES for the match (link) question of the math subjects (Ahmed 2026-11-22): every number box and every picture box are the SAME fixed size (--z-pic wide, --z-box / --z-pic high), the gap between the two rows is --z-gap: fixed rem tokens, never container-relative. */
+:root[data-subj^="math"] .qlink:not(.cols){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--z-gap);padding:0}
+:root[data-subj^="math"] .qlink:not(.cols) :is(.qlw,.qlp){display:flex;justify-content:center;gap:.5rem;width:auto;height:auto}
+:root[data-subj^="math"] .qlink:not(.cols) .qlkw{box-sizing:border-box;flex:none;width:var(--z-pic);height:calc(var(--z-box)*1.6);min-width:0;max-width:none;max-height:none}
+:root[data-subj^="math"] .qlink:not(.cols) .qlkp:not(.tx){box-sizing:border-box;flex:none;width:var(--z-pic);height:var(--z-pic);min-width:0;max-width:none;max-height:none;align-self:center}
+:root[data-subj^="math"] .qlink:not(.cols) .qlkp:not(.tx) img{position:absolute;inset:0;margin:auto;width:calc(100% - 1rem)!important;height:calc(100% - 1rem)!important;object-fit:contain}
+/* FIXED ZONES for the count question and the number keypad of the math subjects: the picture zone = one fixed height (--z-scene), every keypad button = --z-key */
+:root[data-subj^="math"] .qmcount.grp>img,:root[data-subj^="math"] .qmcount>img:only-child{width:auto;height:var(--z-scene);max-width:92%;max-height:none;object-fit:contain}
+:root[data-subj^="math"] .qmpad .qmn{width:var(--z-key);height:var(--z-key)}
+/* math lessons, landscape: the content is centred on the PAGE, the stop/restart rail sits in its own lane at the right (a mirror lane at the left keeps the centre) */
+@media (orientation:landscape){:root[data-subj^="math"] #lesson:not(.qtab):not(.vtab) .mid{grid-template-columns:5.375rem minmax(0,1fr) 5.375rem}:root[data-subj^="math"] #lesson:not(.qtab):not(.vtab) .mid>.stage{grid-column:2;grid-row:1}:root[data-subj^="math"] #lesson:not(.qtab):not(.vtab) .mid>.rail{grid-column:3;grid-row:1}}
+/* math: lighter header lines, label + box lifted (Ahmed 2026-11-22) */
+:root[data-subj^="math"]{--head-title-stroke:0.03rem;--head-gap:0}
+:root[data-subj^="math"] .sign h1{font-weight:500}
+:root[data-subj^="math"] .xkind{top:0;font-weight:600;padding:.1rem .7rem}
+:root[data-subj^="math"] .xpl-stage:has(.xkind:not([hidden])){padding-top:1.6rem}
+/* Lesson-tab label (Warm Up fuchsia / Try green) at the far side of the header row, never replacing the book's question header */
+.qhead .qkind{flex:none;margin-inline-start:auto;padding:.1rem .8rem;border-radius:var(--r-999px);color:#fff;font-weight:600;font-size:.85rem;white-space:nowrap}
+.qhead .qkind[data-kind="warm"]{background:#c2185b}.qhead .qkind[data-kind="try"]{background:#2e9e4f}
+.qhead:has(.qkind:not([hidden])){justify-content:flex-start!important;width:100%;box-sizing:border-box}.qhead .qkind{margin-inline:0 auto}
+#lesson:not(.ar) .qhead .qkind{margin-inline:auto 0}
+:root[data-subj^="math"] .qmbond{width:min(86cqw,62cqh)}
+/* speakers: ONE side in math - always AFTER the text (left in Arabic, right in English) (Ahmed 2026-11-22) */
+:root[data-subj^="math"] .qmask .qmaskb{order:2}
+:root[data-subj="math-ar"] #lesson .qword{direction:rtl}
+/* shade scene page: the blank word row (just a speaker) is dropped; landscape = picture beside the circle rows so nothing is cut */
+.quiz:has(.qshd) .qword{display:none}
+@media (orientation:landscape){.qshd.scene{flex-direction:row;gap:1.5rem}#lesson.ar .qshd.scene{flex-direction:row-reverse}.qshd.scene .qshdscene{height:min(var(--z-scene),44vh)}}
+/* shade pages: bigger picture (shade has its own zone tokens), transparent (no white box); uses the empty space (Ahmed 2026-11-22) */
+:root{--zs-pic:14rem}
+@media (min-width:700px){:root{--zs-pic:16rem}}
+@media (min-width:700px) and (max-height:760px){:root{--zs-pic:11.5rem}}
+.qshd:not(.scene) .qshdc{width:var(--zs-pic)}
+.qshd:not(.scene) .qshdp{width:var(--zs-pic);height:var(--zs-pic);background:none;padding:0}
+.qshd:not(.scene) .qshdcirc{grid-template-columns:repeat(5,var(--z-circ))}
+/* shade pictures fill their whole zone: wide strips (3 camels) use the zone WIDTH, not just a square */
+:root{--zs-w:22rem;--zs-circ:var(--z-circ)}
+@media (min-width:700px){:root{--zs-w:30rem}}
+@media (min-width:700px) and (max-height:760px){:root{--zs-pic:11rem;--zs-w:28rem;--zs-circ:2rem}}
+.qshd:not(.scene) .qshdc{width:var(--zs-w)}
+.qshd:not(.scene) .qshdp{width:var(--zs-w);height:var(--zs-pic)}
+.qshd:not(.scene) .qshdpic{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.qshd:not(.scene) .qshdcirc{grid-template-columns:repeat(5,var(--zs-circ))}.qshd:not(.scene) .qshdcirc .qcirc{width:var(--zs-circ)}
+/* landscape, a bit taller screens: use the room under the circles too */
+/* shade: ONE object size (cell) for every page; the picture block is as big as its content, centred; nothing is fitted to a box, so nothing overlaps */
+:root{--zs-cell:4rem}
+@media (min-width:700px){:root{--zs-cell:6rem}}
+@media (min-width:700px) and (max-height:679px){:root{--zs-cell:5.2rem}}
+@media (min-width:700px) and (min-height:680px) and (max-height:760px){:root{--zs-cell:6.2rem}}
+@media (min-width:700px) and (min-height:761px){:root{--zs-cell:8rem}}
+.qshd:not(.scene) .qshdc{width:auto}
+.qshd:not(.scene) .qshdp{width:auto;height:auto;min-height:0}
+.qshd:not(.scene) .qshdpic{width:auto;height:auto;max-width:none;max-height:none;object-fit:fill}
+/* shade: the picture zone has ONE fixed height (two rows of cells), the picture sits in the middle of it, so the circles and everything else are at the same place on every page */
+.qshd:not(.scene) .qshdp{height:calc(var(--zs-cell)*2.25);display:grid;place-items:center}
+/* explanation page (Lesson tab) with the Listen button rail: same symmetric lanes, so the page stays centred */
+@media (orientation:landscape){:root[data-subj^="math"] #lesson.qtab.qrail .mid{grid-template-columns:5.375rem minmax(0,1fr) 5.375rem}:root[data-subj^="math"] #lesson.qtab.qrail .mid>.stage{grid-column:2;grid-row:1}:root[data-subj^="math"] #lesson.qtab.qrail .mid>.rail{grid-column:3;grid-row:1}}
+.qhead .qkind[data-kind="learn"]{background:#f57c00}
+/* explanation table inside the unified page: one fixed zone (height token), centred */
+.scene.mxin{display:flex;flex-direction:column;width:min(100%,47rem);height:var(--zmx-h);margin:0 auto;padding:0;background:none}
+:root{--zmx-h:22rem}@media (min-width:700px) and (max-height:760px){:root{--zmx-h:16rem}}@media (min-width:700px) and (min-height:761px){:root{--zmx-h:24rem}}
+/* number bond + keyboard open (Ahmed 2026-11-22): the squares sit in the room between the question line and the keyboard, a little smaller so nothing scrolls or is cut; the sheet never scrolls here */
+body.kb-open:not(.ws-typing) #lesson .quiz:has(.qmbond){overflow:hidden}
+body.kb-open:not(.ws-typing) #lesson .quiz:has(.qmbond) .qmbond{width:min(86cqw,max(9rem,calc((100dvh - var(--kb,0px) - 24rem)*1.25)))}
+
+/* writing under the play / stop / restart buttons inside a lesson is DARK (Ahmed 2026-11-22; token --t-dark); the story page keeps its own light-on-dark style */
+#lesson:not(.story) .rail .dash>span:last-child,#lesson:not(.story) .vtools .dash>span:last-child{color:var(--t-dark);-webkit-text-stroke:0;text-shadow:none;paint-order:normal}

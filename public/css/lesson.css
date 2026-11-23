@@ -6,16 +6,16 @@
 .sign{min-width:0;text-align:center;display:flex;flex-direction:column-reverse;align-items:center}   /* name first, subject under it (the subject line stays first in the html) */
 .sign small{display:block;max-width:100%;font-family:var(--f-thin);font-weight:var(--thin-weight);font-size:var(--head-sub-size);letter-spacing:.02em;color:var(--c-white);-webkit-text-stroke:var(--head-sub-stroke) var(--ol);paint-order:stroke fill}
 .sign h1{margin:0;font-size:var(--head-title-size);-webkit-text-stroke-width:var(--head-title-stroke)}
-.track{position:relative;height:var(--head-track-h);border-radius:62.4375rem;background:#5C606C;border:0.2188rem solid var(--ol);box-shadow:inset 0 -0.3125rem 0 rgba(0,0,0,.25),0 0.25rem 0 var(--ol);overflow:hidden}
-.track::before{content:"";position:absolute;left:0.875rem;right:2.75rem;top:50%;height:0.3125rem;margin-top:-2px;background:repeating-linear-gradient(90deg,#FFCB2E 0 1.125rem,transparent 1.125rem 2.125rem)}
-.track .flag{position:absolute;right:0.75rem;top:50%;width:1.5rem;height:1.5rem;transform:translateY(-50%);border:0.1562rem solid var(--ol);border-radius:0.1875rem;
+.track{position:relative;height:var(--head-track-h);border-radius:var(--r-62p4375rem);background:var(--lesson-track-bg);border:0.2188rem solid var(--ol);box-shadow:inset 0 -0.3125rem 0 var(--lesson-track-shadow),0 0.25rem 0 var(--ol);overflow:hidden}
+.track::before{content:"";position:absolute;left:0.875rem;right:2.75rem;top:50%;height:0.3125rem;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--lesson-track-bg-2) 0 1.125rem,transparent 1.125rem 2.125rem)}
+.track .flag{position:absolute;right:0.75rem;top:50%;width:1.5rem;height:1.5rem;transform:translateY(-50%);border:0.1562rem solid var(--ol);border-radius:var(--r-0p1875rem);
   background:conic-gradient(var(--c-white) 0 25%,var(--ol) 0 50%,var(--c-white) 0 75%,var(--ol) 0) 0 0/0.75rem 0.75rem}
 .track .car{position:absolute;left:0.375rem;top:50%;width:3.75rem;transform:translate(0,-56%);transition:transform .3s linear;will-change:transform}
 
 .mid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0.75rem;min-height:0}
 .stage{min-height:0;position:relative}
 .rail{display:flex;flex-direction:column;align-items:center;gap:0.625rem;width:5.375rem;padding-top:2px}
-.dash{display:flex;flex-direction:column;align-items:center;gap:0.1875rem;font-family:var(--f-title);font-size:1rem;color:var(--c-white);-webkit-text-stroke:0.07rem var(--ol);paint-order:stroke fill;letter-spacing:.3px}
+.dash{display:flex;flex-direction:column;align-items:center;gap:0.1875rem;font-family:var(--f-title);font-size:var(--fs-1rem);color:var(--c-white);-webkit-text-stroke:0.07rem var(--ol);paint-order:stroke fill;letter-spacing:.3px}
 .dash .rb{width:3.625rem;height:3.625rem}
 .dash .rb svg{width:1.625rem;height:1.625rem;fill:currentColor;stroke:none}
 .dash.go .rb{--t:var(--btn1);--b:var(--btn2)}
@@ -23,13 +23,13 @@
 .dash.again .rb{--t:var(--btn1);--b:var(--btn2)}
 .dash.again .rb svg{fill:none;stroke:currentColor;stroke-width:3.2}
 .dash.speed .rb{--t:var(--btn1);--b:var(--btn2)}
-.dash.on .rb{box-shadow:var(--btn-shadow),0 0 0 0.3125rem rgba(255,255,255,.7)}
+.dash.on .rb{box-shadow:var(--btn-shadow),0 0 0 0.3125rem var(--lesson-rb-shadow)}
 
-.scene{position:relative;height:100%;border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
-  background:#8EC3E8 var(--scene) center top/cover no-repeat;border:0.2188rem solid var(--ol);box-shadow:0 0.375rem 0 rgba(90,52,24,.45),inset 0 0 0 0.4375rem var(--c-white)}
+.scene{position:relative;height:100%;border-radius:var(--r-1rem);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  background:var(--lesson-scene-bg) var(--scene) center top/cover no-repeat;border:0.2188rem solid var(--ol);box-shadow:0 0.375rem 0 var(--lesson-scene-shadow),inset 0 0 0 0.4375rem var(--c-white)}
 .note{position:relative;margin:1rem auto;width:min(100% - 1.75rem,45rem);max-height:calc(100% - 2rem);display:flex;flex-direction:column;
-  background:var(--paper);border:0.1875rem solid var(--ol);border-radius:0.75rem;box-shadow:0 0.375rem 0 rgba(90,52,24,.5);transform:rotate(-.6deg)}
-.note::before{content:"";position:absolute;top:-0.875rem;left:50%;width:5.625rem;height:1.625rem;transform:translateX(-50%) rotate(-3deg);background:rgba(255,246,220,.85);z-index:2}
+  background:var(--paper);border:0.1875rem solid var(--ol);border-radius:var(--r-0p75rem);box-shadow:0 0.375rem 0 var(--lesson-note-shadow);transform:rotate(-.6deg)}
+.note::before{content:"";position:absolute;top:-0.875rem;left:50%;width:5.625rem;height:1.625rem;transform:translateX(-50%) rotate(-3deg);background:var(--lesson-note-bg);z-index:2}
 .note .in{overflow:auto;padding:1rem clamp(0.75rem,3vw,1.625rem) 0.625rem;min-height:0}
 @media (min-aspect-ratio:5/4){.scene{justify-content:center;align-items:flex-end}.note{width:min(56%,38.75rem);margin:1rem 1.125rem}}
 /* a lesson with a book picture: the whole picture (never cropped) beside the words, above them on tall screens.
@@ -37,8 +37,8 @@
 .scene.book{background:var(--cream);flex-direction:row;align-items:stretch;justify-content:flex-start;gap:0.25rem;padding:0.625rem}
 .bpic{flex:1 1 0;min-width:0;min-height:0;container-type:size;display:grid;place-items:center}
 .bfit{position:relative;aspect-ratio:var(--ar,.75);width:min(100cqw,calc(100cqh * var(--ar,.75)))}
-.bfit img{display:block;width:100%;height:100%;border-radius:0.75rem;border:0.1875rem solid var(--ol);box-shadow:0 0.25rem 0 rgba(90,52,24,.35)}
-.spot{position:absolute;border-radius:1rem;border:0.3125rem solid transparent;cursor:pointer;padding:0;background:none}
+.bfit img{display:block;width:100%;height:100%;border-radius:var(--r-0p75rem);border:0.1875rem solid var(--ol);box-shadow:0 0.25rem 0 var(--lesson-bfit-shadow)}
+.spot{position:absolute;border-radius:var(--r-1rem);border:0.3125rem solid transparent;cursor:pointer;padding:0;background:none}
 .spot.on{border-color:var(--mark);box-shadow:0 0 0 0.1875rem var(--ol),inset 0 0 0 0.1875rem var(--ol)}
 .scene.book .note{flex:1 1 0;width:auto;max-width:38.75rem;margin:0.375rem 0.5rem;align-self:center}
 @media (max-aspect-ratio:5/4){.scene.book{flex-direction:column}.scene.book .note{flex:0 1 auto;max-height:46%;align-self:stretch;max-width:none}}
@@ -51,19 +51,19 @@
 /* every picture + its word sits in an equal cell (columns x rows from lesson.js showPics) */
 .pk{position:relative;flex:0 0 calc(100% / var(--pc));height:calc(100% / var(--pr));min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--f-read)}
 .pkpic{display:block;padding:0;background:none;border:0;cursor:pointer}
-.pkpic img{display:block;height:calc(var(--k,1) * min(19cqh,34cqw));max-width:var(--mw,34cqw);object-fit:contain;transition:transform .25s ease-out;filter:drop-shadow(0 0.1875rem 2px rgba(90,52,24,.25))}
+.pkpic img{display:block;height:calc(var(--k,1) * min(19cqh,34cqw));max-width:var(--mw,34cqw);object-fit:contain;transition:transform .25s ease-out;filter:drop-shadow(0 0.1875rem 2px var(--lesson-pkpic-shadow))}
 .pk.on .pkpic img{transform:scale(1.15)}
-.pk .txt{font-size:clamp(1.125rem,min(7cqh,5cqw),2.125rem);line-height:1.2;white-space:nowrap}
-.task{display:flex;align-items:center;gap:0.5rem;font-family:var(--f-hand);font-size:clamp(1.0625rem,2.4vw,1.375rem);margin:0 0 0.25rem;color:var(--c-brown)}
+.pk .txt{font-size:var(--fs-lesson-txt);line-height:1.2;white-space:nowrap}
+.task{display:flex;align-items:center;gap:0.5rem;font-family:var(--f-hand);font-size:var(--fs-lesson-task);margin:0 0 0.25rem;color:var(--c-brown)}
 .task svg{width:1.75rem;height:1.75rem;flex:none}
 .lines{margin:0;padding:0;list-style:none;font-family:var(--f-read)}
-.line{display:grid;grid-template-columns:auto 1fr;gap:2px 0.75rem;align-items:baseline;border-radius:0.75rem;padding:2px 0.5rem;transition:background .2s}
-.line.on{background:rgba(255,203,46,.28)}
-.who{font-weight:700;font-size:clamp(1rem,min(3vw,3.4vh),1.625rem);line-height:1.5;min-width:3.4em;cursor:pointer;text-align:left;font-family:var(--f-read)}
-.txt{font-size:clamp(1.125rem,min(3.4vw,4vh),1.875rem);line-height:1.5;color:var(--c-text)}
-.w{border-radius:0.625rem;padding:1px 0.25rem;cursor:pointer;display:inline-block;transition:background .12s}
+.line{display:grid;grid-template-columns:auto 1fr;gap:2px 0.75rem;align-items:baseline;border-radius:var(--r-0p75rem);padding:2px 0.5rem;transition:background .2s}
+.line.on{background:var(--lesson-on-bg)}
+.who{font-weight:700;font-size:var(--fs-lesson-who);line-height:1.5;min-width:3.4em;cursor:pointer;text-align:left;font-family:var(--f-read)}
+.txt{font-size:var(--fs-lesson-txt-2);line-height:1.5;color:var(--c-text)}
+.w{border-radius:var(--r-0p625rem);padding:1px 0.25rem;cursor:pointer;display:inline-block;transition:background .12s}
 .w.reading{background:var(--mark);box-shadow:0 0 0 0.1562rem var(--ol)}
-.act{color:#8A5A32;font-family:var(--f-hand);font-size:.85em;white-space:nowrap}
+.act{color:var(--lesson-act-text);font-family:var(--f-hand);font-size:var(--fs-p85em);white-space:nowrap}
 /* the moving picture beside a stage direction (two hands shaking): still until its line is read, then it shakes for a moment */
 .acticon{display:inline-block;width:2.4em;height:1.2em;margin-left:.3em;vertical-align:-.25em}
 .acticon svg{width:100%;height:100%;display:block;overflow:visible}
@@ -71,13 +71,13 @@
 .line.acting .acticon .hs{animation:hshake .28s ease-in-out infinite alternate}
 @keyframes hshake{from{transform:translateY(-12%) rotate(-4deg)}to{transform:translateY(12%) rotate(4deg)}}
 
-.garage{height:100%;display:grid;place-items:center;text-align:center;padding:1.5rem;background:var(--corr),var(--noise),var(--cream);border:0.2188rem solid var(--ol);border-radius:1rem;box-shadow:0 0.375rem 0 rgba(90,52,24,.45)}
+.garage{height:100%;display:grid;place-items:center;text-align:center;padding:1.5rem;background:var(--corr),var(--noise),var(--cream);border:0.2188rem solid var(--ol);border-radius:var(--r-1rem);box-shadow:0 0.375rem 0 var(--lesson-garage-shadow)}
 .garage .car{width:10.625rem;display:block;margin:0 auto}
-.garage p{font-size:2.125rem;margin:0.625rem 0 0.375rem}
-.garage span{font-family:var(--f-hand);font-size:1.375rem}
+.garage p{font-size:var(--fs-2p125rem);margin:0.625rem 0 0.375rem}
+.garage span{font-family:var(--f-hand);font-size:var(--fs-1p375rem)}
 
 .tabs{display:flex;justify-content:center;gap:0.625rem;min-width:0;padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - .9rem))}   /* the phone home bar needs only a little room (Marwa 2026-11-03: empty band under the tabs) */
-.tab{font-size:1.25rem;padding:.3em 1.1em .4em;--t:#FFF8E6;--b:#F1D9A8;color:var(--ol);-webkit-text-stroke:0;text-shadow:none}
+.tab{font-size:var(--fs-1p25rem);padding:.3em 1.1em .4em;--t:var(--lesson-t-val);--b:var(--lesson-b-val);color:var(--t-ink);-webkit-text-stroke:0;text-shadow:none}
 .tab svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .tab .st{width:1.5rem;height:1.5rem;display:inline-block}
 .tab .st svg{width:100%;height:100%;stroke:none}
@@ -90,15 +90,15 @@
 .scene.paged{padding-bottom:3.75rem!important}
 
 /* "compact": true on a lesson = a long dialog: smaller text, the speaker's name beside the line, so everything fits without scrolling */
-.scene.long .txt{font-size:clamp(0.875rem,min(2.6vw,3.2vh),1.5rem);line-height:1.3}
-.scene.long .who{font-size:clamp(0.8125rem,min(2.3vw,2.8vh),1.3125rem);line-height:1.3;min-width:0;margin-top:0}
+.scene.long .txt{font-size:var(--fs-lesson-txt-3);line-height:1.3}
+.scene.long .who{font-size:var(--fs-lesson-who-2);line-height:1.3;min-width:0;margin-top:0}
 .scene.long .line{grid-template-columns:auto 1fr;gap:0 0.5rem;padding:1px 0.375rem}
-.scene.long .task{font-size:clamp(0.875rem,2vw,1.1875rem)}
+.scene.long .task{font-size:var(--fs-lesson-task-2)}
 @media (min-aspect-ratio:5/4){.scene.long .note{width:min(62%,43.75rem)}}
 @media (max-aspect-ratio:5/4){.scene.long::before{height:min(24vh,52vw)}.scene.long .note .in{padding-top:0.625rem}}
 
 /* "pkWrap": true on a lesson = the words under the reading pictures are sentences: they may wrap into 2 lines (narrow screens) */
-.scene.pics.wrap .pk .txt{white-space:normal;text-align:center;max-width:44cqw;font-size:clamp(0.9375rem,min(6cqh,4.2cqw),1.875rem);line-height:1.15}
+.scene.pics.wrap .pk .txt{white-space:normal;text-align:center;max-width:44cqw;font-size:var(--fs-lesson-txt-4);line-height:1.15}
 
 /* "bubbles" page: a canvas (kept in proportion, fitted into the stage) with the picture and the book's speech bubbles on it; each bubble's place
    comes from lesson.json (two sets: wide screen / tall screen). Text sizes are % of the canvas width, so it all scales together. */
@@ -107,17 +107,17 @@
 .bk{--c:var(--ar);position:relative;aspect-ratio:var(--c);width:min(100cqw,calc(100cqh * var(--c)));container-type:inline-size}
 .bkpic{position:absolute;left:var(--lx);top:var(--ly);width:var(--lw);height:auto;display:block;pointer-events:none}
 .bkb{position:absolute;left:var(--lx);top:var(--ly);width:var(--lw);font-size:calc(var(--lf) * 1cqw);box-sizing:border-box;padding:.4em .6em .45em;
-  background:var(--c-white);border:.13em solid #8FD0F0;border-radius:1.2em;text-align:center;font-family:var(--f-read);line-height:1.28;color:var(--c-text)}
-.bkb.round{border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;padding:.2em}
+  background:var(--c-white);border:.13em solid var(--lesson-bkb-line);border-radius:var(--r-1p2em);text-align:center;font-family:var(--f-read);line-height:1.28;color:var(--c-text)}
+.bkb.round{border-radius:var(--r-50pc);aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;padding:.2em}
 .bkb::before,.bkb::after{content:"";position:absolute;left:var(--tx);clip-path:polygon(0 0,100% 0,50% 100%)}
-.bkb::before{width:.95em;height:calc(var(--tl) + .2em);margin-left:-.475em;bottom:calc(-1 * var(--tl) - .13em);background:#8FD0F0}
+.bkb::before{width:.95em;height:calc(var(--tl) + .2em);margin-left:-.475em;bottom:calc(-1 * var(--tl) - .13em);background:var(--lesson-bkb-bg)}
 .bkb::after{width:.62em;height:calc(var(--tl) + .2em);margin-left:-.31em;bottom:calc(-1 * var(--tl) + .0em);background:var(--c-white)}
-.bks{margin:0;padding:0 .15em;border-radius:.4em;cursor:pointer;transition:background .2s}
-.bks.on{background:rgba(255,203,46,.35)}
+.bks{margin:0;padding:0 .15em;border-radius:var(--r-p4em);cursor:pointer;transition:background .2s}
+.bks.on{background:var(--lesson-on-bg-2)}
 .bks .w{padding:0 .08em}
-.pk .txt.on{background:rgba(255,203,46,.35);border-radius:.4em}
+.pk .txt.on{background:var(--lesson-on-bg-2);border-radius:var(--r-p4em)}
 /* a lesson page 1 with the whole picture beside a long dialog: give the words the larger share */
-@media (min-aspect-ratio:5/4){.scene.book.long .bpic{flex:.85 1 0}.scene.book.long .note{flex:1.25 1 0;max-width:none;margin:0 0.5rem}.scene.book.long .txt{font-size:clamp(0.8125rem,min(2.4vw,3vh),1.4375rem);line-height:1.25}.scene.book.long .who{font-size:clamp(0.75rem,min(2.1vw,2.6vh),1.25rem)}}
+@media (min-aspect-ratio:5/4){.scene.book.long .bpic{flex:.85 1 0}.scene.book.long .note{flex:1.25 1 0;max-width:none;margin:0 0.5rem}.scene.book.long .txt{font-size:var(--fs-lesson-txt-5);line-height:1.25}.scene.book.long .who{font-size:var(--fs-lesson-who-3)}}
 @media (max-aspect-ratio:5/4){.scene.book.long .note{max-height:66%}}
 @media (max-aspect-ratio:5/4){
   .bk{--c:var(--arP)}
@@ -139,16 +139,16 @@
 .ln-items{display:flex;align-items:center;gap:0.375rem;min-width:0;flex:none;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0.25rem 0.125rem 0.375rem;scroll-snap-type:x mandatory;scroll-padding-inline:0.125rem}
 .ln-items::-webkit-scrollbar{display:none}
 .lnav .ln-arr{flex:none;width:clamp(2.25rem,6vh,2.875rem);height:clamp(2.25rem,6vh,2.875rem);padding:0!important;min-width:0!important}
-.ln-it{flex:none;scroll-snap-align:start;font-family:var(--f-title);font-size:clamp(0.9375rem,2.4vh,1.1875rem);color:var(--c-brown);background:var(--paper);border:0.1875rem solid var(--c-edge);box-shadow:0 0.1875rem 0 rgba(90,52,24,.3);cursor:pointer}
-.ln-sec .ln-it{height:clamp(2rem,5vh,2.5rem);padding:0 1rem;border-radius:62.4375rem;white-space:nowrap}
-.ln-pg .ln-it{width:clamp(2rem,5vh,2.5rem);height:clamp(2rem,5vh,2.5rem);padding:0;border-radius:50%}
-.ln-it.on{color:var(--c-white);background:linear-gradient(var(--blue1),var(--blue2));border-color:var(--ol);-webkit-text-stroke:0.06rem rgba(20,60,120,.7);paint-order:stroke fill}
+.ln-it{flex:none;scroll-snap-align:start;font-family:var(--f-title);font-size:var(--fs-lesson-ln-it);color:var(--c-brown);background:var(--paper);border:0.1875rem solid var(--c-edge);box-shadow:0 0.1875rem 0 var(--lesson-ln-it-shadow);cursor:pointer}
+.ln-sec .ln-it{height:clamp(2rem,5vh,2.5rem);padding:0 1rem;border-radius:var(--r-62p4375rem);white-space:nowrap}
+.ln-pg .ln-it{width:clamp(2rem,5vh,2.5rem);height:clamp(2rem,5vh,2.5rem);padding:0;border-radius:var(--r-50pc)}
+.ln-it.on{color:var(--c-white);background:linear-gradient(var(--blue1),var(--blue2));border-color:var(--ol);-webkit-text-stroke:0.06rem var(--lesson-on-col);paint-order:stroke fill}
 .ln-it:active{transform:scale(.94)}
 .tabs{position:relative}
-.pgtag{position:absolute;inset-inline-end:0.25rem;bottom:0.25rem;display:flex;align-items:center;gap:0.25rem;padding:0;background:none;border:0;font-family:var(--f-ui);font-weight:800;font-size:0.75rem;color:var(--c-brown);opacity:.9;cursor:pointer}
+.pgtag{position:absolute;inset-inline-end:0.25rem;bottom:0.25rem;display:flex;align-items:center;gap:0.25rem;padding:0;background:none;border:0;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-0p75rem);color:var(--c-brown);opacity:.9;cursor:pointer}
 .pgtag svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
 @media (max-aspect-ratio:1/1){.tabs{padding-inline-end:3.4rem}.tabs.many{padding-inline-end:3.2rem}.tabs.many .tab{padding:.3em .55em .4em}}
-@media (max-aspect-ratio:1/1){.tabs.many.many5{gap:.12rem;padding-inline-end:2.7rem}.tabs.many.many5 .tab{font-size:min(.8rem,3.3vw);padding:.3em .3em .4em;gap:.1rem}.tabs.many.many5 .tab .kd{transform:scale(.8)}}   /* five tabs (Lesson Vocab Q Booklet Assessments) on a phone */
+@media (max-aspect-ratio:1/1){.tabs.many.many5{gap:.12rem;padding-inline-end:2.7rem}.tabs.many.many5 .tab{font-size:var(--fs-lesson-tab);padding:.3em .3em .4em;gap:.1rem}.tabs.many.many5 .tab .kd{transform:scale(.8)}}   /* five tabs (Lesson Vocab Q Booklet Assessments) on a phone */
 /* a cell with sentences under its picture ("more" lines, e.g. What shape is this? / This is a circle.): smaller picture, the sentences under it, all inside the cell (fitPk shrinks the text) */
 .scene.pics .pk.sent{justify-content:center;gap:.15rem;padding:0 .2rem}
 .scene.pics .pk.sent .pkpic img{width:min(calc(.5 * 100cqw / var(--pc,2)),calc(.28 * 100cqh / var(--pr,2) * var(--ar,1)));height:auto}

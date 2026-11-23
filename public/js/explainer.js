@@ -21,7 +21,7 @@
      {fly:"2", from:ringId, to:i, color}             a group's number flies into the sentence
      {add:"text", color, card} {line:"break"|"clear"} the story is WRITTEN as normal text (colour = underline of the group; card:true = one card, e.g. the answer "8 cats")
      {order:{chunks, colors, audios}}                Try: the child taps or drags the pieces in order; they are written as text
-     {ask:{options, answer, to, color}} {cheer:true} {wait:ms}
+     {ask:{options, answer, to, color}} {circles:{n,slots}} {cheer:true} {wait:ms}
      {write:{text:"2 + 3 = 5", keys}}              Try: the child WRITES the sentence with the app keypad (dash under each place)
      {pick:{boxes:[[x0,y0,x1,y1]..], answer}}       the child taps the right part of the picture (e.g. picture A, B or C)
    read:true on a beat = it re-reads the last written sentence; hl = [[start,end] s per word] -> the word lights up while the line re-reads the story (made by tools/lessons/explain_voice.py). */
@@ -125,7 +125,7 @@ function mount(root, data, opt){
   function freeScene(d){ PIC={k:1}; const ih=d.ih||420; VH=TOP+ih; const tag=[];
     if(d.frame!==false) tag.push(`<rect x="-9" y="${TOP-9}" width="1018" height="${ih+18}" rx="30" fill="#fff" style="filter:drop-shadow(0 6px 8px rgba(90,52,24,.3))"/>`);
     if(d.bg) tag.push(`<g transform="translate(0 ${TOP})">${d.bg}</g>`);   // a drawn backdrop (svg shapes in picture px: sky, grass, benches), under the pictures (Math 4-5 park)
-    (d.items||[]).forEach((o,i)=>tag.push(`<image data-i="${i}" href="${base+o.img}" x="${o.x}" y="${TOP+o.y}" width="${o.w}" height="${o.h}" preserveAspectRatio="none"${o.op!=null?` opacity="${o.op}"`:''}/>`));
+    (d.items||[]).forEach((o,i)=>tag.push(`<image data-i="${i}" href="${/^(data:|https?:|\/)/.test(o.img)?o.img:base+o.img}" x="${o.x}" y="${TOP+o.y}" width="${o.w}" height="${o.h}" preserveAspectRatio="none"${o.op!=null?` opacity="${o.op}"`:''}/>`));
     (d.labels||[]).forEach(l=>tag.push(`<text x="${l.x}" y="${TOP+l.y}" font-size="${l.s||38}" font-weight="700" fill="#5a3418" text-anchor="middle" font-family="var(--f-title),sans-serif">${l.t}</text>`));   // A / B / C of a "which picture" choice
     Lbg.innerHTML=tag.join(''); IT={};   // (scene() empties the actors layer afterwards, so the things live in the background layer)
     (d.items||[]).forEach((o,i)=>{ IT[o.id]={e:Lbg.querySelector(`image[data-i="${i}"]`),x:o.x,y:o.y}; }); }
@@ -421,6 +421,23 @@ function mount(root, data, opt){
       X.rejAsk=rej;
     });
   }
+  /* SHADE (Math 1-1 "colour the same number of things"): a row of empty circles; the child taps exactly o.n of them (one tap more = shake; tap a coloured one to take it back). o.slots = circles (10). */
+  function circles(o){
+    /* o.rows = [{n, icon?}]: SEVERAL things to colour on ONE page (a scene + table rows: icon + 10 circles; or side-by-side blocks o.block = 2x5 circles). Done when every row has exactly its n coloured. */
+    const g=X.gen; askRow.innerHTML=''; cap.classList.add('asking'); const slots=o.slots||10, rows=o.rows||[{n:o.n}], wrap=hel('div','xcrows'+(o.block?' xblock':'')); if(data.lang==='ar') wrap.dir='rtl';
+    if(X.fast){ cap.classList.remove('asking'); return Promise.resolve(); }
+    return new Promise(res=>{ X.rejAsk=()=>{}; const left=new Set(rows.map((_,i)=>i));
+      rows.forEach((r,ri)=>{ const item=hel('div','xcrow'), row=hel('div','qmcirc xcirc'); if(data.lang==='ar') row.dir='rtl';
+        const on=()=>row.querySelectorAll('.qcirc.on').length;
+        if(r.icon){ const im=new Image(); im.alt=''; im.className='xcicon'; im.src=/^(data:|https?:|\/)/.test(r.icon)?r.icon:base+r.icon; item.append(im); }
+        for(let k=0;k<slots;k++){ const b=hel('button','qcirc'); b.addEventListener('click',()=>{ if(g!==X.gen) return;
+          if(b.classList.contains('on')){ b.classList.remove('on'); return; }
+          if(on()>=r.n){ b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); if(opt.wrong) opt.wrong(); return; }
+          b.classList.add('on'); if(typeof blip==='function') blip(520+on()*40,.05);
+          if(on()===r.n){ row.querySelectorAll('button').forEach(x=>x.disabled=true); left.delete(ri); if(!left.size) setTimeout(()=>{ cap.classList.remove('asking'); askRow.innerHTML=''; res(); },700); } }); row.append(b); }
+        item.append(row); wrap.append(item); });
+      askRow.append(wrap); });
+  }
   /* the child WRITES the number sentence: a dash under each place, the app keypad 0-9 + − = (Marwa 2026-11-03; same as the Exercise model mwrite) */
   function write(o){
     const g=X.gen; cap.classList.add('built'); const wd=qxWordEl(o.text,null,false,data.lang!=='ar'); wd.classList.add('xwrite');   // Arabic: the sentence is written from the RIGHT (first number at the right), like the exercise (Ahmed 2026-11-18)
@@ -467,16 +484,16 @@ function mount(root, data, opt){
   async function dir(side,color){ Leq.innerHTML=''; eqT=[]; const c=col(color||'orange'), fr=side!=='back';
     if(SC.vert){ if(LAB.f){ LAB.f.classList.toggle('on',fr); LAB.b.classList.toggle('on',!fr); }
       const ya=TOP+SC.y0+(fr?14:SC.ch*SC.n-14), yb=TOP+SC.y0+(fr?SC.ch*SC.n-14:14), x=SC.ax, g=mk('g'); Leq.append(g);
-      const p=mk('path',{d:`M${x} ${ya} L${x} ${yb}`,class:'xring',stroke:c,pathLength:'1'}); p.style.strokeWidth='14px'; g.append(p);
-      const h=mk('path',{d:`M${x-28} ${yb+(fr?-34:34)} L${x} ${yb} L${x+28} ${yb+(fr?-34:34)}`,class:'xring',stroke:c,pathLength:'1'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; h.style.strokeLinejoin='round'; g.append(h);
-      g.append(mk('circle',{cx:x,cy:ya,r:20,fill:c,stroke:'#fff','stroke-width':6}));
+      const p=mk('path',{d:`M${x} ${ya} L${x} ${yb}`,class:'xring xdir',stroke:c,pathLength:'1'}); p.style.strokeWidth='14px'; g.append(p);
+      const h=mk('path',{d:`M${x-28} ${yb+(fr?-34:34)} L${x} ${yb} L${x+28} ${yb+(fr?-34:34)}`,class:'xring xdir',stroke:c,pathLength:'1'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; h.style.strokeLinejoin='round'; g.append(h);
+      g.append(mk('circle',{cx:x,cy:ya,r:20,fill:c,stroke:'#fff','stroke-width':6,class:'xdirdot'}));
       await tween(X.fast?1:1300,v=>{ p.style.strokeDashoffset=1-v; }); await tween(X.fast?1:260,v=>{ h.style.strokeDashoffset=1-v; }); return; }
     const xa=(fr!==!!SC.mir)?150:850, xb=(fr!==!!SC.mir)?850:150, y=92;   // (mirrored line: the Front end is at the right)
     if(LAB.f){ LAB.f.classList.toggle('on',fr); LAB.b.classList.toggle('on',!fr); }
     const g=mk('g'); Leq.append(g);
-    const p=mk('path',{d:`M${xa} ${y} L${xb} ${y}`,class:'xring',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round'}); p.style.strokeWidth='14px'; g.append(p);
-    const h=mk('path',{d:`M${xb+(xb>xa?-34:34)} ${y-28} L${xb} ${y} L${xb+(xb>xa?-34:34)} ${y+28}`,class:'xring',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; g.append(h);
-    const dot=mk('circle',{cx:xa,cy:y,r:20,fill:c,stroke:'#fff','stroke-width':6}); g.append(dot);
+    const p=mk('path',{d:`M${xa} ${y} L${xb} ${y}`,class:'xring xdir',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round'}); p.style.strokeWidth='14px'; g.append(p);
+    const h=mk('path',{d:`M${xb+(xb>xa?-34:34)} ${y-28} L${xb} ${y} L${xb+(xb>xa?-34:34)} ${y+28}`,class:'xring xdir',stroke:c,'stroke-width':14,pathLength:'1','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'}); h.style.strokeDashoffset=1; h.style.strokeWidth='14px'; g.append(h);
+    const dot=mk('circle',{cx:xa,cy:y,r:20,fill:c,stroke:'#fff','stroke-width':6,class:'xdirdot'}); g.append(dot);
     await tween(X.fast?1:1300,v=>{ p.style.strokeDashoffset=1-v; }); await tween(X.fast?1:260,v=>{ h.style.strokeDashoffset=1-v; }); }
   /* a rounded rectangle is DRAWN round a part of the line (the book's orange frame): box in picture px */
   async function frame(o){ const [x0,y0]=P(o.box[0],o.box[1]), [x1,y1]=P(o.box[2],o.box[3]), r=Math.min(26,(y1-y0)/3);
@@ -534,6 +551,7 @@ function mount(root, data, opt){
     if(d.pulse!=null) return lit(d.pulse);
     if(d.fly!=null) return fly(d.fly,d.from,d.to,d.color);
     if(d.ask) return ask(d.ask);
+    if(d.circles) return circles(d.circles);
     if(d.write) return write(d.write);
     if(d.order) return order(d.order);
     if(d.bondset) return bondSet(d.bondset);
@@ -586,16 +604,16 @@ const xp={done:{}};
 function showExplain(){
   $('#lesson').classList.remove('story');
   const host=el('div','scene xhost'); stage.append(host);
-  const i=rd.page-1, np=nPages(), done=xp.done[LESSON.id]=xp.done[LESSON.id]||{};
+  const off=+(LESSON.explain&&LESSON.explain.skip)||0, i=rd.page-1-off, np=nPages(), done=xp.done[LESSON.id]=xp.done[LESSON.id]||{};   // explain.skip = pages before the first slide that are another layout (the Math table page)
   const rail=on=>{ if(!host.isConnected||tab!=='read') return; setRail([
       on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; x.stop(); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; x.play(rd.page-1); }},
       {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; x.play(rd.page-1); }}]); };
   if(typeof vStop==='function') vStop();
   const x=Explainer.mount(host,LESSON.explain,{base:LESSON.base,play:u=>{ if(typeof vStop==='function') vStop(); return playFile(u); },stop:()=>{ if(typeof vStop==='function') vStop(); },wrong:()=>{ if(typeof tone==='function') tone(170,'square',.06,.18); },onState:rail,
-    onBeat:(k,f)=>{ if(host.isConnected&&tab==='read') carFrac((k+f)/np); },
-    onDone:k=>{ done[k]=1; carFrac((k+1)/np); if(Object.keys(done).length>=np) award(LESSON.id,'read');
+    onBeat:(k,f)=>{ if(host.isConnected&&tab==='read') carFrac((k+off+f)/np); },
+    onDone:k=>{ done[k]=1; carFrac((k+off+1)/np); if(Object.keys(done).length>=np-off) award(LESSON.id,'read');
       if(rd.auto!==false&&rd.page<np) rd.autoT=setTimeout(()=>{ if(tab==='read'&&host.isConnected) readGo(1,true); },900); }});
-  carFrac(i/np); rail(false); if(typeof bookTag==='function') bookTag();
+  carFrac((i+off)/np); rail(false); if(typeof bookTag==='function') bookTag();
   window.explainStop=()=>{ try{ x.stop(); }catch(e){} };   // core.js stopVoice: leaving the lesson/tab stops the explain animation and its queued clips
   rd.auto=true; x.play(i);   // a new page always starts by itself
 }

@@ -15,7 +15,7 @@
   "workbook"
  ],
  "tabLabels": {
-  "read": "Explain"
+  "read": "Lesson"
  },
  "type": "math",
  "math": {
@@ -60,5 +60,423 @@
     }
    ]
   }
- }
+ },
+ "partsSource": {
+  "warm": {
+   "type": "bond",
+   "ex": 1,
+   "page": 20,
+   "typed": true,
+   "boxed": true,
+   "task": "What two numbers make 7? Write the missing number in the square.",
+   "taskAudio": "../u1l3/q/task-book-bond-7.mp3",
+   "items": [
+    {
+     "whole": 7,
+     "parts": [
+      6,
+      null
+     ],
+     "audio": "words/six-and-one-make-seven.mp3"
+    },
+    {
+     "whole": 7,
+     "parts": [
+      null,
+      3
+     ],
+     "audio": "words/four-and-three-make-seven.mp3"
+    }
+   ]
+  },
+  "try": {
+   "type": "bond",
+   "ex": 2,
+   "page": 21,
+   "typed": true,
+   "boxed": true,
+   "task": "What two numbers make 7? Write the missing number in the square.",
+   "taskAudio": "../u1l3/q/task-book-bond-7.mp3",
+   "items": [
+    {
+     "whole": 7,
+     "parts": [
+      2,
+      null
+     ],
+     "audio": "words/two-and-five-make-seven.mp3"
+    },
+    {
+     "whole": 7,
+     "parts": [
+      4,
+      null
+     ],
+     "audio": "words/four-and-three-make-seven.mp3"
+    },
+    {
+     "whole": 7,
+     "parts": [
+      null,
+      1
+     ],
+     "audio": "words/six-and-one-make-seven.mp3"
+    },
+    {
+     "whole": 7,
+     "parts": [
+      null,
+      6
+     ],
+     "audio": "words/one-and-six-make-seven.mp3"
+    }
+   ]
+  }
+ },
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../u1l2/words/one.mp3",
+   "2": "../u1l2/words/two.mp3",
+   "3": "../u1l2/words/three.mp3",
+   "4": "../u1l2/words/four.mp3",
+   "5": "../u1l2/words/five.mp3",
+   "6": "../u1l4/words/six.mp3",
+   "7": "../u1l4/words/seven.mp3",
+   "8": "../u1l4/words/eight.mp3",
+   "9": "../u1l4/words/nine.mp3",
+   "10": "../u1l4/words/ten.mp3"
+  },
+  "steps": [
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 7,
+        "a": 6,
+        "b": null,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "0",
+          "1",
+          "2"
+         ],
+         "answer": "1"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/six-and-one-make-seven.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "1"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 7,
+        "a": null,
+        "b": 3,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "3",
+          "4",
+          "5"
+         ],
+         "answer": "4"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/four-and-three-make-seven.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "4"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 7,
+        "a": 2,
+        "b": null,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "4",
+          "5",
+          "6"
+         ],
+         "answer": "5"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/two-and-five-make-seven.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "5"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 7,
+        "a": 4,
+        "b": null,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "2",
+          "3",
+          "4"
+         ],
+         "answer": "3"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/four-and-three-make-seven.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "b",
+         "v": "3"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 7,
+        "a": null,
+        "b": 1,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "5",
+          "6",
+          "7"
+         ],
+         "answer": "6"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/six-and-one-make-seven.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "6"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   },
+   {
+    "name": "Try (4)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "bond",
+        "whole": 7,
+        "a": null,
+        "b": 6,
+        "rtl": false
+       }
+      ]
+     },
+     {
+      "say": ""
+     },
+     {
+      "say": "Tap the number.",
+      "audio": "../u7l2/explain/v3-t1-2.mp3",
+      "do": [
+       {
+        "ask": {
+         "options": [
+          "0",
+          "1",
+          "2"
+         ],
+         "answer": "1"
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "audio": "words/one-and-six-make-seven.mp3",
+      "do": [
+       {
+        "bondset": {
+         "k": "a",
+         "v": "1"
+        }
+       },
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 1000
+     }
+    ]
+   }
+  ],
+  "skip": 1
+ },
+ "layout": "explain",
+ "pages": 7,
+ "pageNums": [
+  16,
+  20,
+  20,
+  21,
+  21,
+  21,
+  21
+ ],
+ "pageLayouts": [
+  "math",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain",
+  "explain"
+ ],
+ "readQuiz": true
 }

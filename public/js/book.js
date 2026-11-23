@@ -12,7 +12,7 @@ function bookIndex(){
   }));
   return out;
 }
-const TABNAME={read:'Lesson',words:'Vocabulary',quiz:'Questions',workbook:'PTS',booklet:'Booklet',grammar:'Grammar'};
+const TABNAME=Object.fromEntries(Object.entries(TABDEF).map(([k,d])=>[k,d.part||d.bar]));
 
 // the book page of the tab in use, in the same style and spot as the page on the Questions sheet:
 // pinned to the top-right corner of the stage in every tab (on the Lesson picture it sits on a small paper chip, or in the reading card's corner when the card or the book picture is there). Questions show their own page per question set.

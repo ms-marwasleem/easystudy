@@ -212,8 +212,9 @@ async function me(env, pid) {
 async function kidPut(req, env, p, id) {
   if (!/^k[\w]{2,30}$/.test(id)) return ERR('bad-id');
   const b = await body(req); if (!b) return ERR('bad-body');
-  const k = await env.DB.prepare('SELECT parent_id FROM children WHERE id=?').bind(id).first();
+  const k = await env.DB.prepare('SELECT parent_id,deleted FROM children WHERE id=?').bind(id).first();
   if (k && k.parent_id !== p.id) return ERR('not-yours', 403);
+  if (k && k.deleted) return J({ ok: true, deleted: true });   // deleted by the parent or the admin: another device that still has the student must drop it, not bring it back
   if (!k) { const n = await env.DB.prepare('SELECT COUNT(*) n FROM children WHERE parent_id=? AND deleted=0').bind(p.id).first(); if (n.n >= 10) return ERR('too-many-kids'); }
   const name = clip(b.name, 40); if (!name) return ERR('bad-name');
   await env.DB.prepare('INSERT INTO children(id,parent_id,name,grade,curr,created) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,grade=excluded.grade,curr=excluded.curr,deleted=0')
@@ -459,6 +460,23 @@ async function adminUserDelete(env, id) {
   for (const [q, a] of st) { try { await env.DB.prepare(q).bind(...a).run(); } catch (e) { miss.push(String(e && e.message || e).slice(0, 120)); } }
   try { await env.DB.prepare('DELETE FROM parents WHERE id=?').bind(id).run(); } catch (e) { return ERR('delete-failed: ' + String(e && e.message || e).slice(0, 160), 500); }
   return J({ ok: true, skipped: miss });
+}
+// DELETE ONE STUDENT (Ahmed 2026-11-21; the parent's account page and the dashboard both come here): the student's subscriptions + receipts, unlocks, promo uses, progress and name are removed
+// in BOTH apps (the students table is shared); the row stays only as a hidden marker (deleted=1) so another device that still has the student cannot bring it back. The parent, the other students,
+// the parent's credits balance and the credits history are not touched. One statement at a time, like adminUserDelete.
+async function kidPurge(env, id, parentId) {
+  const k = await env.DB.prepare('SELECT id,parent_id FROM children WHERE id=?').bind(id).first();
+  if (!k || (parentId && k.parent_id !== parentId)) return null;
+  const st = [
+    ['DELETE FROM subs WHERE child_id=?', [id]], ['DELETE FROM unlocks WHERE child_id=?', [id]], ['DELETE FROM promo_uses WHERE child_id=?', [id]],
+    ["UPDATE children SET deleted=1, name='', progress='{}', progress_w='{}', progress_at=0, progress_at_w=0, curr='{}', sgrant=0 WHERE id=?", [id]]];
+  const miss = [];
+  for (const [q, a] of st) { try { await env.DB.prepare(q).bind(...a).run(); } catch (e) { miss.push(String(e && e.message || e).slice(0, 120)); } }
+  return { ok: !miss.some(m => /children/.test(m)), skipped: miss };
+}
+// POST /api/admin/kid/<id>/delete: the dashboard's delete button beside a student
+async function adminKidDelete(env, id) {
+  const r = await kidPurge(env, id, null); return r ? J({ ok: true, skipped: r.skipped }) : ERR('not-found', 404);
 }
 async function adminKidEdit(req, env, id) {
   const b = await body(req); if (!b) return ERR('bad-body'); const name = clip(b.name, 40), grade = clip(b.grade, 10); if (!name) return ERR('bad-name');
@@ -887,6 +905,7 @@ export default {
         const ka = path.match(/^\/api\/admin\/user\/(p_\w+)\/kid$/); if (ka && m === 'POST') return await adminKidAdd(req, env, ka[1]);
         const ue = path.match(/^\/api\/admin\/user\/(p_\w+)(\/delete)?$/); if (ue && m === 'POST') return ue[2] ? await adminUserDelete(env, ue[1]) : await adminUserEdit(req, env, ue[1]);
         const ke = path.match(/^\/api\/admin\/kid\/(k\w+)$/); if (ke && m === 'POST') return await adminKidEdit(req, env, ke[1]);
+        const kd = path.match(/^\/api\/admin\/kid\/(k\w+)\/delete$/); if (kd && m === 'POST') return await adminKidDelete(env, kd[1]);
         const kg = path.match(/^\/api\/admin\/kid\/(k\w+)\/grant$/); if (kg && m === 'POST') return await adminKidGrant(req, env, kg[1]);
         const ap = path.match(/^\/api\/admin\/parent\/(p_\w+)$/); if (ap && m === 'POST') return await adminParent(req, env, ap[1]);
         return ERR('not-found', 404);
@@ -903,7 +922,7 @@ export default {
       if (path === '/api/auth/signout' && m === 'POST') { await env.DB.prepare('DELETE FROM sessions WHERE hash=?').bind(p.session).run(); return J({ ok: true }); }
       const kp = path.match(/^\/api\/kids\/(k\w+)(\/progress)?$/); if (kp) kp[1] = await kidId(env, kp[1]);
       if (kp && m === 'PUT') return kp[2] ? await kidProgress(req, env, p, kp[1]) : await kidPut(req, env, p, kp[1]);
-      if (kp && m === 'DELETE' && !kp[2]) { await env.DB.prepare('UPDATE children SET deleted=1 WHERE id=? AND parent_id=?').bind(kp[1], p.id).run(); return J({ ok: true }); }
+      if (kp && m === 'DELETE' && !kp[2]) { const r = await kidPurge(env, kp[1], p.id); return r ? J({ ok: true }) : ERR('not-found', 404); }
       const child = await kidId(env, clip(url.searchParams.get('child'), 32));
       if (path === '/api/wallet' && m === 'GET') return J({ ok: true, ...(await walletOf(env, p.id, child && await childOk(env, p, child) ? child : '')) });
       if (path === '/api/share' && m === 'POST') return await share(req, env, p, ip, child && await childOk(env, p, child) ? child : '');

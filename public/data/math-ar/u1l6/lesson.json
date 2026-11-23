@@ -19,11 +19,14 @@
   "workbook": "كتاب التقييمات"
  },
  "layout": "explain",
- "pages": 3,
+ "pages": 6,
  "pageNums": [
   16,
   16,
-  16
+  16,
+  17,
+  17,
+  17
  ],
  "explain": {
   "caption": false,
@@ -59,6 +62,20 @@
          ""
         ],
         "mirror": true
+       },
+       {
+        "add": "نشير ونعدّ",
+        "card": true,
+        "color": "blue"
+       }
+      ],
+      "say": "عندما نعدّ، نشير إلى كل صورة بأصابعنا وننطق العدد.",
+      "gap": 600
+     },
+     {
+      "do": [
+       {
+        "line": "clear"
        }
       ]
      },
@@ -258,7 +275,7 @@
      },
      {
       "say": "ستة.",
-      "audio": "../../math-ar-audio/aa58e3f451.mp3",
+      "audio": "../../math-ar-audio/8e900d23cc.mp3",
       "do": [
        {
         "add": "٦",
@@ -269,9 +286,201 @@
       "gap": 1400
      }
     ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 8,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/butterfly.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الأشياء التي نراها.",
+      "do": [
+       {
+        "write": {
+         "text": "8",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../../math-ar-audio/410803868f.mp3"
+     },
+     {
+      "say": "ثمانية.",
+      "audio": "../../math-ar-audio/8130f65cce.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 10,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/ice-cream.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الأشياء التي نراها.",
+      "do": [
+       {
+        "write": {
+         "text": "10",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../../math-ar-audio/410803868f.mp3"
+     },
+     {
+      "say": "عشرة.",
+      "audio": "../../math-ar-audio/00aaa8ea55.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (3)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/bike.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الأشياء التي نراها.",
+      "do": [
+       {
+        "write": {
+         "text": "3",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../../math-ar-audio/410803868f.mp3"
+     },
+     {
+      "say": "ثلاثة.",
+      "audio": "../../math-ar-audio/91ad537182.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
    }
   ],
   "rtl": true,
   "lang": "ar"
+ },
+ "partsSource": {
+  "warm": {
+   "type": "count",
+   "ex": 1,
+   "page": 16,
+   "task": "نكتب عدد الأشياء التي نراها.",
+   "typed": true,
+   "items": [
+    {
+     "img": "../../pics/rabbit.png#9",
+     "n": 9,
+     "group": true,
+     "word": "تسعة",
+     "audio": "../../math-ar-audio/9ac1436afd.mp3"
+    },
+    {
+     "img": "../../pics/ball-blue.png#6",
+     "n": 6,
+     "group": true,
+     "word": "ستة",
+     "audio": "../../math-ar-audio/8e900d23cc.mp3"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/410803868f.mp3"
+  },
+  "try": {
+   "type": "count",
+   "ex": 2,
+   "page": 17,
+   "task": "نكتب عدد الأشياء التي نراها.",
+   "typed": true,
+   "items": [
+    {
+     "img": "../../pics/butterfly.png#8",
+     "n": 8,
+     "group": true,
+     "word": "ثمانية",
+     "audio": "../../math-ar-audio/8130f65cce.mp3"
+    },
+    {
+     "img": "../../pics/ice-cream.png#10",
+     "n": 10,
+     "group": true,
+     "word": "عشرة",
+     "audio": "../../math-ar-audio/00aaa8ea55.mp3"
+    },
+    {
+     "img": "../../pics/bike.png#3",
+     "n": 3,
+     "group": true,
+     "word": "ثلاثة",
+     "audio": "../../math-ar-audio/91ad537182.mp3"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/410803868f.mp3"
+  }
  }
 }

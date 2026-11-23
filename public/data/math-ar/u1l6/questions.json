@@ -3,61 +3,6 @@
   {
    "type": "count",
    "ex": 1,
-   "page": 16,
-   "task": "نكتب عدد الأشياء التي نراها.",
-   "typed": true,
-   "items": [
-    {
-     "img": "../../pics/rabbit.png#9",
-     "n": 9,
-     "group": true,
-     "word": "تسعة",
-     "audio": "../../math-ar-audio/9ac1436afd.mp3"
-    },
-    {
-     "img": "../../pics/ball-blue.png#6",
-     "n": 6,
-     "group": true,
-     "word": "ستة",
-     "audio": "../../math-ar-audio/8e900d23cc.mp3"
-    }
-   ],
-   "taskAudio": "../../math-ar-audio/410803868f.mp3"
-  },
-  {
-   "type": "count",
-   "ex": 2,
-   "page": 17,
-   "task": "نكتب عدد الأشياء التي نراها.",
-   "typed": true,
-   "items": [
-    {
-     "img": "../../pics/butterfly.png#8",
-     "n": 8,
-     "group": true,
-     "word": "ثمانية",
-     "audio": "../../math-ar-audio/8130f65cce.mp3"
-    },
-    {
-     "img": "../../pics/ice-cream.png#10",
-     "n": 10,
-     "group": true,
-     "word": "عشرة",
-     "audio": "../../math-ar-audio/00aaa8ea55.mp3"
-    },
-    {
-     "img": "../../pics/bike.png#3",
-     "n": 3,
-     "group": true,
-     "word": "ثلاثة",
-     "audio": "../../math-ar-audio/91ad537182.mp3"
-    }
-   ],
-   "taskAudio": "../../math-ar-audio/410803868f.mp3"
-  },
-  {
-   "type": "count",
-   "ex": 3,
    "page": 17,
    "task": "نكتب عدد الأشياء التي نراها.",
    "typed": true,

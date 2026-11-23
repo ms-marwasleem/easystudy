@@ -1,8 +1,17 @@
 {
  "sets": [
   {
+   "type": "mxlearn",
+   "task": "Compare numbers",
+   "book": "lesson",
+   "kind": "learn",
+   "items": [
+    {}
+   ],
+   "page": 20
+  },
+  {
    "type": "bigger",
-   "ex": 1,
    "page": 28,
    "task": "Circle the bigger number.",
    "taskAudio": "../u1l9/../u1l9/q/task-bk-circle-the-bigger-number.mp3",
@@ -15,11 +24,12 @@
      "find": "bigger",
      "audio": "words/seven.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "warm"
   },
   {
    "type": "bigger",
-   "ex": 2,
    "page": 29,
    "task": "Circle the bigger number.",
    "taskAudio": "../u1l9/../u1l9/q/task-bk-circle-the-bigger-number.mp3",
@@ -40,11 +50,13 @@
      "find": "bigger",
      "audio": "words/five.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "bigger",
-   "ex": 3,
+   "ex": 1,
    "page": 29,
    "task": "Circle the smaller number.",
    "taskAudio": "../u1l9/../u1l9/q/task-1.mp3",
@@ -69,7 +81,7 @@
   },
   {
    "type": "bigger",
-   "ex": 4,
+   "ex": 2,
    "page": 29,
    "task": "Circle the bigger number.",
    "taskAudio": "../u1l9/../u1l9/q/task-bk-circle-the-bigger-number.mp3",
@@ -110,7 +122,7 @@
   },
   {
    "type": "bigger",
-   "ex": 5,
+   "ex": 3,
    "page": 29,
    "task": "Circle the smaller number.",
    "taskAudio": "../u1l9/../u1l9/q/task-1.mp3",

@@ -3,54 +3,6 @@
   {
    "type": "count",
    "ex": 1,
-   "page": 10,
-   "task": "نكتب عدد الأشياء التي نراها.",
-   "typed": true,
-   "items": [
-    {
-     "img": "../../pics/cat.png#2",
-     "n": 2,
-     "group": true,
-     "word": "اثنان",
-     "audio": "../../math-ar-audio/333cdc9321.mp3"
-    },
-    {
-     "img": "../../pics/balloon.png#4",
-     "n": 4,
-     "group": true,
-     "word": "أربعة",
-     "audio": "../../math-ar-audio/a28f76c6d2.mp3"
-    }
-   ],
-   "taskAudio": "../../math-ar-audio/410803868f.mp3"
-  },
-  {
-   "type": "count",
-   "ex": 2,
-   "page": 11,
-   "task": "نكتب عدد الأشياء التي نراها.",
-   "typed": true,
-   "items": [
-    {
-     "img": "../../pics/truck-white.png",
-     "n": 1,
-     "group": true,
-     "word": "واحد",
-     "audio": "../../math-ar-audio/91bd5660dc.mp3"
-    },
-    {
-     "img": "../../pics/butterfly.png#5",
-     "n": 5,
-     "group": true,
-     "word": "خمسة",
-     "audio": "../../math-ar-audio/9e2e223b9d.mp3"
-    }
-   ],
-   "taskAudio": "../../math-ar-audio/410803868f.mp3"
-  },
-  {
-   "type": "count",
-   "ex": 3,
    "page": 11,
    "task": "نكتب عدد الأشياء التي نراها.",
    "typed": true,

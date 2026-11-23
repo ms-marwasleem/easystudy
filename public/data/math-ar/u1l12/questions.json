@@ -1,8 +1,17 @@
 {
  "sets": [
   {
+   "type": "mxlearn",
+   "task": "هيا نقارن الأعداد",
+   "book": "lesson",
+   "kind": "learn",
+   "items": [
+    {}
+   ],
+   "page": 28
+  },
+  {
    "type": "bigger",
-   "ex": 1,
    "page": 28,
    "task": "نضع دائرة حول العدد الأكبر.",
    "items": [
@@ -15,11 +24,12 @@
      "word": "سبعة",
      "audio": "../../math-ar-audio/2aa605ccfe.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "warm"
   },
   {
    "type": "bigger",
-   "ex": 2,
    "page": 29,
    "task": "نضع دائرة حول العدد الأكبر.",
    "items": [
@@ -41,11 +51,13 @@
      "word": "خمسة",
      "audio": "../../math-ar-audio/9e2e223b9d.mp3"
     }
-   ]
+   ],
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "bigger",
-   "ex": 3,
+   "ex": 1,
    "page": 29,
    "task": "نضع دائرة حول العدد الأصغر.",
    "items": [
@@ -71,7 +83,7 @@
   },
   {
    "type": "bigger",
-   "ex": 4,
+   "ex": 2,
    "page": 29,
    "task": "نضع دائرة حول العدد الأكبر.",
    "items": [
@@ -115,7 +127,7 @@
   },
   {
    "type": "bigger",
-   "ex": 5,
+   "ex": 3,
    "page": 29,
    "task": "نضع دائرة حول العدد الأصغر.",
    "items": [

@@ -9,6 +9,7 @@
  "speakers": {},
  "vocab": [],
  "tabs": [
+  "read",
   "quiz",
   "workbook"
  ],
@@ -16,5 +17,346 @@
   "read": "الدرس",
   "quiz": "هيا نتدرب",
   "workbook": "كتاب التقييمات"
+ },
+ "layout": "explain",
+ "pages": 5,
+ "pageNums": [
+  10,
+  10,
+  10,
+  11,
+  11
+ ],
+ "explain": {
+  "caption": false,
+  "wide": true,
+  "nums": {
+   "1": "../../math-ar-audio/33307fa285.mp3",
+   "2": "../../math-ar-audio/d7287ea3a6.mp3",
+   "3": "../../math-ar-audio/eaf34ddbf8.mp3",
+   "4": "../../math-ar-audio/c6b58ddd38.mp3",
+   "5": "../../math-ar-audio/3704f61fe7.mp3"
+  },
+  "steps": [
+   {
+    "name": "Point!",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 3,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/bird.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "هيا نعد.",
+      "audio": "../../math-ar-audio/2f42da5622.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          753,
+          44
+         ],
+         [
+          500,
+          44
+         ],
+         [
+          247,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "ثلاثة.",
+      "audio": "../../math-ar-audio/eaf34ddbf8.mp3",
+      "do": [
+       {
+        "add": "٣",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 2,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/cat.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "هيا نعد.",
+      "audio": "../../math-ar-audio/2f42da5622.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          690,
+          44
+         ],
+         [
+          310,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "اثنان.",
+      "audio": "../../math-ar-audio/333cdc9321.mp3",
+      "do": [
+       {
+        "add": "٢",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Warm Up (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 4,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/balloon.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "هيا نعد.",
+      "audio": "../../math-ar-audio/2f42da5622.mp3",
+      "do": [
+       {
+        "pts": [
+         [
+          785,
+          44
+         ],
+         [
+          595,
+          44
+         ],
+         [
+          405,
+          44
+         ],
+         [
+          215,
+          44
+         ]
+        ],
+        "color": "orange",
+        "count": []
+       }
+      ]
+     },
+     {
+      "say": "أربعة.",
+      "audio": "../../math-ar-audio/a28f76c6d2.mp3",
+      "do": [
+       {
+        "add": "٤",
+        "card": true,
+        "color": "orange"
+       }
+      ],
+      "gap": 1400
+     }
+    ]
+   },
+   {
+    "name": "Try (1)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 1,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 190,
+        "maxw": 190,
+        "unit": "../../pics/truck-white.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الأشياء التي نراها.",
+      "do": [
+       {
+        "write": {
+         "text": "1",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../../math-ar-audio/410803868f.mp3"
+     },
+     {
+      "say": "واحد.",
+      "audio": "../../math-ar-audio/91bd5660dc.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   },
+   {
+    "name": "Try (2)",
+    "beats": [
+     {
+      "do": [
+       {
+        "scene": "line",
+        "n": 5,
+        "ih": 240,
+        "floor": 215,
+        "maxh": 130,
+        "maxw": 130,
+        "unit": "../../pics/butterfly.png",
+        "ends": [
+         "",
+         ""
+        ],
+        "mirror": true
+       }
+      ]
+     },
+     {
+      "say": "نكتب عدد الأشياء التي نراها.",
+      "do": [
+       {
+        "write": {
+         "text": "5",
+         "keys": "0123456789"
+        }
+       }
+      ],
+      "audio": "../../math-ar-audio/410803868f.mp3"
+     },
+     {
+      "say": "خمسة.",
+      "audio": "../../math-ar-audio/9e2e223b9d.mp3",
+      "do": [
+       {
+        "cheer": true
+       }
+      ],
+      "gap": 900
+     }
+    ]
+   }
+  ],
+  "rtl": true,
+  "lang": "ar"
+ },
+ "partsSource": {
+  "warm": {
+   "type": "count",
+   "ex": 1,
+   "page": 10,
+   "task": "نكتب عدد الأشياء التي نراها.",
+   "typed": true,
+   "items": [
+    {
+     "img": "../../pics/cat.png#2",
+     "n": 2,
+     "group": true,
+     "word": "اثنان",
+     "audio": "../../math-ar-audio/333cdc9321.mp3"
+    },
+    {
+     "img": "../../pics/balloon.png#4",
+     "n": 4,
+     "group": true,
+     "word": "أربعة",
+     "audio": "../../math-ar-audio/a28f76c6d2.mp3"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/410803868f.mp3"
+  },
+  "try": {
+   "type": "count",
+   "ex": 2,
+   "page": 11,
+   "task": "نكتب عدد الأشياء التي نراها.",
+   "typed": true,
+   "items": [
+    {
+     "img": "../../pics/truck-white.png",
+     "n": 1,
+     "group": true,
+     "word": "واحد",
+     "audio": "../../math-ar-audio/91bd5660dc.mp3"
+    },
+    {
+     "img": "../../pics/butterfly.png#5",
+     "n": 5,
+     "group": true,
+     "word": "خمسة",
+     "audio": "../../math-ar-audio/9e2e223b9d.mp3"
+    }
+   ],
+   "taskAudio": "../../math-ar-audio/410803868f.mp3"
+  }
  }
 }

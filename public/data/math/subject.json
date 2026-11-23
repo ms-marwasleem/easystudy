@@ -36,6 +36,9 @@
    "folder": "u1l1",
    "title": "How many?",
    "pages": {
+    "read": [
+     6
+    ],
     "quiz": [
      6,
      7
@@ -45,13 +48,14 @@
     ]
    },
    "tabs": [
+    "read",
     "quiz",
     "booklet"
    ]
   },
   {
    "unit": 1,
-   "lesson": "2-3",
+   "lesson": 2,
    "folder": "u1l2",
    "title": "Numbers 1 to 5",
    "pages": {
@@ -60,13 +64,10 @@
     ],
     "quiz": [
      8,
-     9,
-     10,
-     11
+     9
     ],
     "workbook": [
-     6,
-     9
+     6
     ],
     "booklet": [
      3,
@@ -100,6 +101,29 @@
       8
      ]
     }
+   ]
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "folder": "u1l2b",
+   "title": "Let's count! (1 to 5)",
+   "pages": {
+    "read": [
+     10
+    ],
+    "quiz": [
+     10,
+     11
+    ],
+    "workbook": [
+     9
+    ]
+   },
+   "tabs": [
+    "read",
+    "quiz",
+    "workbook"
    ]
   },
   {

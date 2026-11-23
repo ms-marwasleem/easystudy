@@ -2,30 +2,29 @@
  "sets": [
   {
    "type": "shade",
-   "ex": 1,
    "page": 6,
    "task": "ننظر إلى الصورة، ونلوّن نفس العدد من الأشياء.",
    "items": [
     {
-     "img": "../../pics/dog.png#2",
      "n": 2,
-     "group": true,
-     "word": "اثنان",
-     "audio": "../../math-ar-audio/333cdc9321.mp3"
+     "icon": "../../pics/dog-face.png",
+     "audio": "../../math-ar-audio/333cdc9321.mp3",
+     "word": "اثنان"
     },
     {
-     "img": "../../pics/cat.png#6",
-     "n": 6,
-     "group": true,
-     "word": "ستة",
-     "audio": "../../math-ar-audio/8e900d23cc.mp3"
+     "n": 5,
+     "icon": "../../pics/cat-face.png",
+     "audio": "../../math-ar-audio/3704f61fe7.mp3",
+     "word": "خمسة"
     }
    ],
-   "taskAudio": "../../math-ar-audio/c1c3965aa0.mp3"
+   "taskAudio": "../../math-ar-audio/c1c3965aa0.mp3",
+   "book": "lesson",
+   "kind": "warm",
+   "scene": "../../pics/mscene-u1l1-warm.jpg"
   },
   {
    "type": "shade",
-   "ex": 2,
    "page": 7,
    "task": "ننظر إلى الصورة، ونلوّن نفس العدد من الأشياء.",
    "items": [
@@ -44,11 +43,13 @@
      "audio": "../../math-ar-audio/8130f65cce.mp3"
     }
    ],
-   "taskAudio": "../../math-ar-audio/c1c3965aa0.mp3"
+   "taskAudio": "../../math-ar-audio/c1c3965aa0.mp3",
+   "book": "lesson",
+   "kind": "try"
   },
   {
    "type": "shade",
-   "ex": 3,
+   "ex": 1,
    "page": 7,
    "task": "ننظر إلى الصورة، ونلوّن نفس العدد من الأشياء.",
    "items": [

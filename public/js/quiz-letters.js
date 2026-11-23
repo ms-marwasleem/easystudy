@@ -15,7 +15,7 @@ function qxFit(box){ if(!box.isConnected) return; box.style.gap=''; const cs=get
 function qxGo(w,q,i,run){
   const s=q.set, play=$('.qplay',w), ans=$('.qans',w); if(kbTyping()) kbKeep(); play.innerHTML=''; ans.innerHTML=''; $('.qword b',w).innerHTML='';
   const box=el('div','qx qx-'+s.type+(s.sentence?' sent':'')); play.append(box);
-  const m=QM[s.type], quiet=()=>q.together||q.hush||m.own; { const qw=$('.qword',w); if(qw) qw.hidden=!!m.noword; const ts=$('.qtsay',w); if(ts) ts.hidden=!!m.notsay; }
+  const m=QM[s.type], quiet=()=>q.together||q.hush||m.own||m.quiet; { const qw=$('.qword',w); if(qw) qw.hidden=!!m.noword; const ts=$('.qtsay',w); if(ts) ts.hidden=!!m.notsay; }
   let sp=null; if(!quiet()&&(q.audio||q.word)){ sp=el('button','qsay qxsay',SAY_LN); sp.setAttribute('aria-label','Listen'); sp.onclick=()=>s.type==='qa'?qxQAPlay(q,qz.run):qSay(); }
   if(q.pic) box.append(el('div','qxpic',`<img src="${q.pic}" alt="">`));
   (q.together?qxQAAll:m.draw)(box,q,s,run);
@@ -90,21 +90,26 @@ document.addEventListener('keydown',e=>{ const inp=$('#qxin'); if(!inp||!inQ()||
 // tapping the empty dashed box (number bond, number line gap, any gap cell) where the child writes the number opens the keyboard, same as tapping the writing line
 document.addEventListener('click',e=>{ const g=e.target.closest&&e.target.closest('.qmb.gap,.qmb.cur,.qmcell.gap,.qmcell.cur'); const inp=$('#qxin'); if(!g||!inp||!inQ()||!document.body.contains(inp)) return; inp.focus({preventScroll:true}); });
 function qxArrange(box,q,s,run){
-  const WS=!!(q.words||s.words), wd=WS?el('b','qxw qxwords'):qxWordEl(q.word,q.split), line=el('div','qxline');   // q.split = [group,...]: the whole word is shown above, the blanks are grouped with slashes (letters or syllables); the tiles are still single letters
+  // ONE ordering template for letters, syllables, words and sentence pieces (Ahmed 2026-11-21): `arrange` (a word or sentence in item.word, set.words = whole words) and
+  // `order` (item.chunks, optional item.end / item.say / item.img) are two type names of THIS function; the data only says what the pieces are.
+  const CH=Array.isArray(q.chunks)&&q.chunks.length?q.chunks:null, WS=!!(CH||q.words||s.words), wd=WS?el('b','qxw qxwords'):qxWordEl(q.word,q.split), line=el('div','qxline');   // q.split = [group,...]: the whole word is shown above, the blanks are grouped with slashes (letters or syllables); the tiles are still single letters
+  if(CH&&CH.length>7) box.classList.add('many');
+  if(WS) box.classList.add('sent');   // pieces of a sentence: smaller line (css .qx.sent .qxw)
   if(q.split&&!WS){ box.append(el('b','qxw qxshow',q.word)); wd.classList.add('qxsplit'); }   // words: the tiles are whole words of a sentence
-  if(WS){ q.word.split(' ').forEach(w=>wd.append(el('span','lt hid',w))); }
+  if(WS){ (CH||q.word.split(' ')).forEach(w=>wd.append(el('span','lt hid',w))); }
   line.append(wd); box.append(line);
-  const gs=WS?q.word.split(' '):qxLetters(q.word).filter(g=>g!==' '), tg=(!WS&&q.scr)?qxLetters(q.scr).filter(g=>g!==' '):gs;   // q.scr = the letters already scrambled by the book
+  const gs=CH||(WS?q.word.split(' '):qxLetters(q.word).filter(g=>g!==' ')), tg=(!WS&&q.scr)?qxLetters(q.scr).filter(g=>g!==' '):gs;   // q.scr = the letters already scrambled by the book
   let ord=tg.map((g,k)=>k); if(tg===gs) for(let t=0;t<30;t++){ ord.sort(()=>Math.random()-.5); if(gs.length<2||ord.some((v,k)=>v!==k)) break; }
   const tiles=el('div','qxtiles'); box.append(tiles);
-  // ORDER RULE (Marwa 2026-11-01): the tiles are put in order, first letter first. A tile only goes in when it is the letter of the NEXT empty slot (a tap or a drop anywhere on the word); any other tile is a mistake: it goes back + wrong shake.
-  const fill=tile=>{ const n=qxNext(wd); if(!n||tile.classList.contains('used')||!sameLetter(tile.dataset.g,n.textContent)) return false;
+  // ORDER RULE (Marwa 2026-11-01): the tiles are put in order, first piece first. A tile only goes in when it is the piece of the NEXT empty slot (a tap or a drop anywhere on the line); any other tile is a mistake: it goes back + wrong shake.
+  const fill=tile=>{ const n=qxNext(wd); if(!n||tile.classList.contains('used')||!(CH?tile.dataset.g===n.textContent:sameLetter(tile.dataset.g,n.textContent))) return false;   // sentence/syllable pieces must match exactly (a syllable with its vowel mark is not the bare letter)
     n.classList.remove('hid'); n.classList.add('got'); tile.classList.add('used'); blip(560+$$('.lt.got',wd).length*40,.05);
-    if(qxDone(wd)) qxWin(wd,q,1700); return true; };
+    if(CH&&typeof alWordSrc==='function'){ const i=$$('.lt.got',wd).length-1, t=(q.say||CH)[i]; qSound(alWordSrc(t),t); }   // order pieces are read as they are placed
+    if(qxDone(wd)){ if(q.end) wd.append(el('span','alend',q.end)); q.solved=true; qxWin(wd,q,CH?(q.winMs||2300):1700); } return true; };
   const place=tile=>fill(tile);
-  ord.forEach(k=>{ const t=el('button','qxtile'+(WS?' wide':''),`<span>${tg[k]}</span>`); t.dataset.g=tg[k]; tiles.append(t); });
+  ord.forEach(k=>{ let t; if(WS){ t=qChBtn(tg[k],true); t.classList.add('qxpill'); } else { t=el('button','qxtile',`<span>${tg[k]}</span>`); } t.dataset.g=tg[k]; tiles.append(t); });   // THE word pill for words / sentence pieces (qChBtn); a round letter tile for single letters
   let drag=null;
-  tiles.addEventListener('pointerdown',e=>{ const t=e.target.closest('.qxtile'); if(!t||qz.busy||t.classList.contains('used')) return; e.preventDefault(); hideHint();
+  tiles.addEventListener('pointerdown',e=>{ const t=e.target.closest('.qxtile,.qxpill'); if(!t||qz.busy||t.classList.contains('used')) return; e.preventDefault(); hideHint();
     drag={t,x:e.clientX,y:e.clientY,moved:false,g:null}; try{ tiles.setPointerCapture(e.pointerId); }catch(_){} });
   tiles.addEventListener('pointermove',e=>{ if(!drag) return; if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10) return;
     if(!drag.moved){ drag.moved=true; const r=drag.t.getBoundingClientRect(), g=drag.t.cloneNode(true); g.classList.add('ghost'); g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:50;pointer-events:none;margin:0`; document.body.append(g); drag.g=g; drag.t.classList.add('lift'); drag.ox=e.clientX-r.left; drag.oy=e.clientY-r.top; }
@@ -115,6 +120,8 @@ function qxArrange(box,q,s,run){
     if(!place(d.t)) qxBad(d.t); };
   tiles.addEventListener('pointerup',end); tiles.addEventListener('pointercancel',end);
 }
+// `order` = the same template; its picture is item.img (arrange uses item.pic)
+function qxOrder(box,q,s,run){ if(q.img&&!$('.qxpic',box)) box.prepend(el('div','qxpic',`<img src="${R_Q(q.img)}" alt="">`)); qxArrange(box,q,s,run); }
 
 function qxMad(box,q,s,run){
   const gs=qxLetters(q.word), want=[gs[q.mad],gs[q.mm]], labels=s.labels||['',''];
@@ -365,7 +372,8 @@ QM.position={sheet:'box', draw:qxPosition, help:(q,w)=>[$$('.qxc',w)[q.at]]};
 QM.vowel={sheet:'box', draw:qxVowel, help:(q,w)=>$$('.qxchoices .qlet',w).filter(b=>b.textContent===q.answer)};
 QM.write={sheet:'box', bulb:0, draw:qxWrite};
 QM.mad={sheet:'box', draw:qxMad, help:(q,w)=>{ const k=$$('.qxslot',w).findIndex(d=>!d.classList.contains('got')); if(k<0) return []; const g=glyphs(q.word)[k?q.mm:q.mad]; return $$('.qxl:not(.used)',w).filter(b=>sameLetter(b.dataset.g,g)).slice(0,1); }};
-QM.arrange={sheet:'box', draw:qxArrange, help:(q,w)=>{ const n=$('.qxw .lt.hid',w); return n?$$('.qxtile:not(.used)',w).filter(b=>sameLetter(b.dataset.g,n.textContent)).slice(0,1):[]; }};
+QM.arrange={sheet:'box', draw:qxArrange, help:(q,w)=>{ const n=$('.qxw .lt.hid',w); return n?$$('.qxtile:not(.used),.qxpill:not(.used)',w).filter(b=>q.chunks?b.dataset.g===n.textContent:sameLetter(b.dataset.g,n.textContent)).slice(0,1):[]; }};
+QM.order={sheet:'box', quiet:1, draw:qxOrder, help:QM.arrange.help};   // same template as arrange (see qxArrange); quiet = no speaker, nothing read before the child orders the pieces
 QM.qa={sheet:'box', bulb:0, draw:qxQA};
 
 /* RULE: while the phone keyboard is open the word stays above it, and the Help bulb moves beside the word: shared, js/wordslots.js (wsKeep) */
@@ -482,7 +490,8 @@ function qxSplit(box,q,s,run){
   bank.addEventListener('pointermove',e=>{ if(!drag) return; if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10) return;
     if(!drag.moved){ drag.moved=true; const g=el('div','qxtile ghost',`<span>${drag.t.dataset.g}</span>`); g.style.cssText='position:fixed;z-index:50;pointer-events:none;margin:0'; document.body.append(g); drag.g=g; drag.t.classList.add('lift'); }
     const r=drag.g.getBoundingClientRect(); drag.g.style.left=(e.clientX-r.width/2)+'px'; drag.g.style.top=(e.clientY-r.height*.8)+'px'; });
-  const end=e=>{ if(!drag) return; const d=drag; drag=null; if(d.g) d.g.remove(); d.t.classList.remove('lift'); if(e.type==='pointercancel'||!d.moved) return;   // a plain tap does nothing: the child must drag
+  const end=e=>{ if(!drag) return; const d=drag; drag=null; if(d.g) d.g.remove(); d.t.classList.remove('lift'); if(e.type==='pointercancel') return;
+    if(!d.moved){ const p=P.find(x=>x.n<x.g.length); if(!p||!put(d.t,p)) qxBad(d.t); return; }   // a TAP puts the letter in the next empty cell, in order (first syllable first); a wrong letter goes back + shake. Dragging still works.
     const pad=14, p=P.find(x=>{ const r=x.d.getBoundingClientRect(); return e.clientX>r.left-pad&&e.clientX<r.right+pad&&e.clientY>r.top-pad&&e.clientY<r.bottom+pad; });
     if(!p) return;   // dropped elsewhere: it just goes back
     if(!put(d.t,p)) qxBad(d.t); };
