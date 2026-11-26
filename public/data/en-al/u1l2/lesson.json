@@ -327,18 +327,18 @@
    "parts": [
     {
      "t": "d",
-     "ph": "d",
-     "audio": "../../phonics/d.mp3"
+     "ph": "rn:d",
+     "audio": "../../phonics/rn/61892fb0cb.mp3"
     },
     {
      "t": "o",
-     "ph": "o",
-     "audio": "../../phonics/o.mp3"
+     "ph": "rn:o",
+     "audio": "../../phonics/rn/fa86507e91.mp3"
     },
     {
      "t": "ll",
-     "ph": "l",
-     "audio": "../../phonics/l.mp3"
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
     }
    ],
    "audio": {

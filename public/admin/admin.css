@@ -224,3 +224,4 @@ button{font-weight:400;line-height:1.25}
 .stabs button:hover{background:#FFF1DA;color:#3b2a14}.stabs button.on,.stabs button.on:hover{background:#ff9f1c;color:#fff;border-color:#ff9f1c}
 .kpi b{font-weight:500}.card h2{font-weight:500;font-size:1.15rem}
 .sctbl td,.sctbl th{padding:.35rem .8rem}.sctbl .sw{margin:0}
+.card button.sel{background:var(--acc-dk);color:#fff}

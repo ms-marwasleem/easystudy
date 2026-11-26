@@ -210,23 +210,23 @@
    "parts": [
     {
      "t": "l",
-     "ph": "l",
-     "audio": "../../phonics/l.mp3"
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
     },
     {
      "t": "a",
-     "ph": "a",
-     "audio": "../../phonics/a.mp3"
+     "ph": "rn:a",
+     "audio": "../../phonics/rn/5bb2a0a487.mp3"
     },
     {
      "t": "m",
-     "ph": "m",
-     "audio": "../../phonics/m.mp3"
+     "ph": "rn:m",
+     "audio": "../../phonics/rn/c5c30a20c9.mp3"
     },
     {
      "t": "p",
-     "ph": "p",
-     "audio": "../../phonics/p.mp3"
+     "ph": "rn:p",
+     "audio": "../../phonics/rn/57654fcd25.mp3"
     }
    ],
    "audio": {

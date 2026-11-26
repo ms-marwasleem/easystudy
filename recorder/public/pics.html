@@ -77,11 +77,11 @@ a.ib{text-decoration:none}
  <h1>مكتبة الصور</h1>
  <p class="how">كل صور التطبيق هنا (التطبيقين)، صورة واحدة لكل شيء وكل المواد والدروس بتستخدمها. لو عايز تغيّر صورة: ارفع صورة جديدة (السهم) وهتظهر في التطبيق على طول بدون أي نشر. «رجوع للأصلية» يرجّع الصورة اللي في التطبيق. زر «استبدال» بيرفع صورة جديدة مكان الصورة والتطبيق بيستخدمها فورا. السهم لأسفل لتنزيل الصورة الحالية. الأيقونة الحمرا (سلة) بتعلّم الصورة للحذف، والسهم لأسفل بيحمّلها. المكتبة مقسّمة: أشكال شفافة، مشاهد، وإنجليش AL.</p>
  <div id="msg" role="status"></div>
- <section class="sec" id="gate"><h2>كلمة السر</h2><div class="add"><input type="text" id="pw" placeholder="كلمة السر" autocomplete="off"><button class="btn" id="pwbtn">دخول</button></div><p class="how" id="pwnote"></p></section>
  <section class="sec"><div class="add"><input type="text" id="find" placeholder="ابحث (اسم الصورة أو الدرس)" autocomplete="off" style="direction:ltr"></div>
   <div class="filters"><label><input type="checkbox" id="onlyMine"> المتغيّرة فقط</label><label><input type="checkbox" id="onlyDup"> اللي لها صورة تانية لنفس الشيء</label><label><input type="checkbox" id="onlyDel"> المعلّمة للحذف</label><label><input type="checkbox" id="onlyUnused"> غير المستخدمة</label></div></section>
  <section class="sec" id="groups"></section>
 </main>
+<script src="lib-auth.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const mk=(t,c,h)=>{const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;};
@@ -95,8 +95,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let mt;
 const say=(m,k)=>{ const e=$('#msg'); e.textContent=m||''; e.className=k||''; clearTimeout(mt); if(m&&k==='ok') mt=setTimeout(()=>say(''),3500); };
 async function api(method,path,body,raw){
- const r=await fetch(path,{method,headers:{'x-pw':PW,...(raw?{'content-type':raw}:body?{'content-type':'application/json'}:{})},body:raw?body:(body?JSON.stringify(body):undefined)});
- if(r.status===401){ gate('كلمة السر غير صحيحة أو انتهت، ادخلي من جديد'); throw new Error('auth'); }
+ const r=await fetch(path,{method,headers:{'x-token':LA.token,...(raw?{'content-type':raw}:body?{'content-type':'application/json'}:{})},body:raw?body:(body?JSON.stringify(body):undefined)});
+ if(r.status===401){ LA.out(); throw new Error('auth'); }
  return r;
 }
 const byPath=p=>items.find(i=>i.path===p);
@@ -180,29 +180,14 @@ $('#onlyDup').onchange=e=>{ dup=e.target.checked; filter(); };
 $('#onlyDel').onchange=e=>{ odel=e.target.checked; filter(); };
 $('#onlyUnused').onchange=e=>{ ounu=e.target.checked; filter(); };
 async function load(){ const r=await api('GET','/api/list'); const d=await r.json(); if(!r.ok||d.error) throw new Error(d.error==='not-migrated'?'المكتبة تحتاج تحديث على الخادم':'خطأ من الخادم '+r.status); pics={}; (d.pics||[]).forEach(m=>{ pics[m.id]=m; }); dels={}; (d.picdel||[]).forEach(m=>{ dels[m.id]=m; }); const seen={}; reqs=[]; [...needed,...(d.picreq||[])].forEach(x=>{ seen[x.id]=x; }); reqs=Object.values(seen); render(); }
-async function gate(why){
- document.body.classList.remove('in'); $('#gate').hidden=false; let claimed=true;
- const note=(m,k)=>{ const n=$('#pwnote'); n.textContent=m||''; n.style.color=k==='err'?'#c0392b':k==='ok'?'#1e8449':''; n.style.fontWeight=m?'700':''; n.style.fontSize=m?'17px':''; say(m,k==='err'?'':k); };
- try{ claimed=(await (await fetch('/api/state')).json()).claimed; }catch(e){}
- $('#pwbtn').textContent=claimed?'دخول':'تعيين كلمة السر';
- note(why||(claimed?'اكتبي كلمة السر لعرض المكتبة':'أول مرة: اختاري كلمة سر (4 أحرف على الأقل) واحفظيها.'),why?'err':'');
- const go=async()=>{ const v=$('#pw').value.trim(); if(!v) return note('اكتبي كلمة السر أولا','err');
-  $('#pwbtn').disabled=true; note('جاري التحقق...');
-  try{
-   if(!claimed){ const r=await fetch('/api/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:v})}); if(!r.ok){ $('#pwbtn').disabled=false; return note('كلمة السر قصيرة (4 أحرف على الأقل) أو معيّنة من قبل','err'); } }
-   const r=await fetch('/api/check',{headers:{'x-pw':v}}); if(!r.ok){ $('#pwbtn').disabled=false; return note('كلمة السر غير صحيحة ❌ حاولي مرة أخرى','err'); }
-   PW=v; try{ localStorage.setItem('pw',v); }catch(e){}
-  }catch(e){ $('#pwbtn').disabled=false; return note('لا يوجد اتصال بالإنترنت، حاولي مرة أخرى','err'); }
-  $('#pwbtn').disabled=false; note('تم تسجيل الدخول ✓ جاري تحميل المحتوى...','ok'); await enter(); };
- $('#pwbtn').onclick=go; $('#pw').onkeydown=e=>{ if(e.key==='Enter') go(); };
-}
-async function enter(){
- try{ await load(); document.body.classList.add('in'); $('#gate').hidden=true; say('تم تسجيل الدخول ✓','ok'); }
- catch(e){ if(e.message==='auth') return; const n=$('#pwnote'); n.textContent='تم الدخول لكن تعذر تحميل المحتوى ('+e.message+'). اضغطي دخول للمحاولة مرة أخرى.'; n.style.color='#c0392b'; }
+async function enter(me){
+ if(!(me.admin||me.libs.includes('pics'))){ document.body.innerHTML=''; return; }   // an editor without the pictures library sees nothing
+ const t=document.querySelector('.tabs'); if(t&&!me.admin) t.remove();   // only the admin moves between libraries
+ try{ await load(); document.body.classList.add('in'); }catch(e){ say('تعذر تحميل المحتوى ('+e.message+')'); }
 }
 (async function(){
- items=(await (await fetch('pics-items.json')).json()).items; try{ needed=await (await fetch('pics-needed.json')).json(); }catch(e){} 
- try{ const r=PW?await fetch('/api/check',{headers:{'x-pw':PW}}):null; if(r&&r.ok) await enter(); else gate(PW?'كلمة السر المحفوظة غير صحيحة، ادخلي من جديد':''); }catch(e){ gate('لا يوجد اتصال بالإنترنت'); }
+ items=(await (await fetch('pics-items.json')).json()).items; try{ needed=await (await fetch('pics-needed.json')).json(); }catch(e){}
+ LA.start(enter);
 })();
 </script>
 </body></html>

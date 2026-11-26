@@ -1,4 +1,4 @@
-const EW_BUILD='db6de9c18c';
+const EW_BUILD='f19b4fc129';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -494,8 +494,8 @@ function libIndex(man){
   const idx={};
   Object.entries(man||{}).forEach(([id,m])=>{
     if(!m||!m.ts) return;
-    if(m.parts&&m.parts.length) m.parts.forEach((p,i)=>{ idx[p]={id,ts:m.ts,part:i,n:m.parts.length}; });
-    else [m.path].concat(m.alt||[]).forEach(p=>{ if(p&&!/^grp:/.test(p)) idx[p]={id,ts:m.ts}; });
+    if(m.parts&&m.parts.length) m.parts.forEach((p,i)=>{ idx[p]={id,ts:m.ts,part:i,n:m.parts.length,mute:m.mute}; });
+    else [m.path].concat(m.alt||[]).forEach(p=>{ if(p&&!/^grp:/.test(p)) idx[p]={id,ts:m.ts,mute:m.mute}; });
   });
   return idx;
 }
@@ -503,13 +503,25 @@ function libIndex(man){
    when the child moves to another screen (libNav) and the last check is older than LIB_EVERY, never in the middle of a question.
    Each sound has a versioned address; its bytes are kept on the device (Cache Storage) and downloaded again only when its number changes. */
 const LIB_EVERY=60000;
-try{ const s=JSON.parse(localStorage.getItem('es-libman')||'null'); if(s&&s.man){ LIB.man=s.man; LIB.idx=libIndex(s.man); LIB.at=s.at||0; } }catch(e){}
+try{ const s=JSON.parse(localStorage.getItem('es-libman2')||'null'); if(s&&s.man){ LIB.man=s.man; LIB.idx=libIndex(s.man); LIB.at=s.at||0; } }catch(e){}
 function libRefresh(){   // one small request for the list, in the background; later sounds use the new list
   if(LIB.pending) return LIB.pending;
-  LIB.pending=Promise.race([fetch(LIB.url+'/pub/manifest',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }),new Promise((_,no)=>setTimeout(no,2500))])
-    .then(m=>{ LIB.man=m; LIB.idx=libIndex(m); LIB.tries=0; try{ localStorage.setItem('es-libman',JSON.stringify({man:m,at:Date.now()})); }catch(e){} }).catch(()=>{ LIB.tries++; })
+  LIB.pending=Promise.race([fetch(LIB.url+'/pub/active',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }),new Promise((_,no)=>setTimeout(no,2500))])
+    .then(m=>{ libSplitsLoad(); LIB.man=m; LIB.idx=libIndex(m); LIB.tries=0; try{ localStorage.setItem('es-libman2',JSON.stringify({man:m,at:Date.now()})); }catch(e){} }).catch(()=>{ LIB.tries++; })
     .finally(()=>{ LIB.at=Date.now(); LIB.pending=null; });
   return LIB.pending;
+}
+/* SPLITS applied from the library («طبّق التقسيمة»): {ar:{<id>:{word,parts:[text]}}}. A word of an Arabic lesson with an applied split gets those syllables at once;
+   a syllable that already has a file keeps it, a new one points at syl-ar/<codepoints>.mp3 (silent until it is recorded/uploaded and the library lists it). */
+try{ LIB.splits=JSON.parse(localStorage.getItem('es-libsplit')||'null'); }catch(e){}
+function libSplitsLoad(){ fetch(LIB.url+'/pub/splits',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{ if(d){ LIB.splits=d; try{ localStorage.setItem('es-libsplit',JSON.stringify(d)); }catch(e){} } }).catch(()=>{}); }
+function libSplitFix(vocab){
+  const S=LIB.splits&&LIB.splits.ar; if(!S||!vocab) return;
+  const byWord={}; Object.values(S).forEach(x=>{ if(x&&x.word&&x.parts&&x.parts.length) byWord[x.word]=x.parts; });
+  vocab.forEach(v=>{ const np=byWord[v.word]; if(!np||!v.parts||!/syl-ar|words\//.test(JSON.stringify(v.parts)+JSON.stringify(v.audio||''))) return;
+    const old={}; v.parts.forEach(p=>{ if(p.audio) old[p.t]=p.audio; }); const a=typeof v.audio==='object'&&v.audio?v.audio.word:v.audio, hx=t=>[...t].map(c=>c.codePointAt(0).toString(16)).join('-');
+    const ref=JSON.stringify(v.parts)+JSON.stringify(v.audio||''), pm=/"([^"]*?)(?:syl-ar\/|arabic\/)/.exec(ref), pre=pm?pm[1]:'../../';   // fixPaths may already have made the paths absolute: keep the same prefix
+    v.parts=np.map(t=>t.trim()===''?{t}:{t,audio:old[t]||(np.length===1&&a?a:pre+'syl-ar/'+hx(t)+'.mp3')}); });
 }
 function libSync(){
   if(LIB.man) return LIB.pending||Promise.resolve();   // a saved list exists: use it, no waiting, no request
@@ -556,6 +568,7 @@ function libCut(d,sr,n){   // find n sounds separated by pauses; several thresho
 async function libBuffer(url,ctx){
   const path=libPath(url); if(!path) return null;
   await libSync(); const e=LIB.idx[path]; if(!e) return null;
+  if(e.mute) return ctx.createBuffer(1,1,22050);   // a ready sound switched off in the library: silence
   const key=path+'@'+e.ts; if(LIB.bufs[key]) return LIB.bufs[key];
   LIB.bufs[key]=(async()=>{
     try{
@@ -1946,7 +1959,7 @@ async function openLesson(m,_ok){
   stopVoice(); markOpened(m.id);
   if(!LESSON || LESSON.id!==m.id){
     busy(true);
-    try{ LESSON=fixPaths(await get(m.file), m.file); LESSON.id=m.id; if(LESSON.tabs) LESSON.tabs=currTabs(LESSON.tabs); }catch(e){ busy(false); message('Oops!','This lesson did not load. Check the internet and try again.'); return; }
+    try{ LESSON=fixPaths(await get(m.file), m.file); LESSON.id=m.id; if(LESSON.tabs) LESSON.tabs=currTabs(LESSON.tabs); if(typeof libSplitFix==='function'&&SUBJECT&&SUBJECT.id==='arabic') libSplitFix(LESSON.vocab); }catch(e){ busy(false); message('Oops!','This lesson did not load. Check the internet and try again.'); return; }
     if(typeof mVocabPics==='function'&&(LESSON.vocab||[]).some(v=>/^data:draw,/.test(v.img||''))) await mVocabPics(LESSON);   // maths WORDS tab: the pictures are drawn
     preloadImgs([LESSON.scene,LESSON.picture,...(LESSON.pagePictures||[]),...(LESSON.vocab||[]).map(v=>v.img),...(LESSON.lines||[]).map(l=>l.pic),...Object.values(LESSON.bk||{}).map(b=>b.img)]);
     if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
@@ -3434,7 +3447,7 @@ const ewT=(t,x,y,fs,sw,rot,ar)=>{ const a=`x="${x}" y="${y}" text-anchor="middle
 const ewStar=(x,y,s)=>`<g filter="url(#ews)" transform="translate(${x},${y}) scale(${s})"><use href="#ewstar"/></g>`;
 // kind: 'app' | a subject id. Same layout as the Easy Study logo: small word on top, big word below, a big sticker where the star is.
 function ewIcon(kind){
-  if(kind==='app') return `<svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(0,-4)">${ewT('EASY',100,112,46,8,-5)}${ewT('WORDS',120,178,66,11,2)}${ewStar(196,88,1.2)}${ewStar(34,82,.5)}</g></svg>`;
+  if(kind==='app') return `<svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(120 120) scale(.92) translate(-120 -120) translate(0,4)">${ewT('EASY',104,106,60,9,-5)}${ewT('WORDS',120,180,66,11,2)}${ewStar(196,78,1.05)}${ewStar(28,72,.5)}</g></svg>`;
   const d=EW_SUBJ[kind]; if(!d) return ''; const sm='<g transform="translate(120 120) scale(.76) translate(-120 -120)">', e='</g></svg>';   // (the writing stays well inside the square)
   if(d.lang==='ar') return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,120,86,60,9,-3,1)}${ewT(d.big,120,188,84,11,2,1)}${e}`;
   if(!d.small) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.big,120,96,92,11,-3)}${ewT(d.sub,120,182,66,11,2)}${e}`;
@@ -3522,7 +3535,7 @@ function ewTitle(L,s){
 }
 // open a prepared lesson object (a real lesson, or a made-up one of words picked from many lessons)
 function ewEnter(L,at){
-  stopVoice(); LESSON=L; player.bufs={}; player.ready=null; rd.page=1; rd.done={}; rd.halted=false; rd.hold=false; vs.i=Math.max(0,Math.min(at||0,L.vocab.length-1));
+  stopVoice(); LESSON=L; if(typeof libSplitFix==='function') libSplitFix(L.vocab); player.bufs={}; player.ready=null; rd.page=1; rd.done={}; rd.halted=false; rd.hold=false; vs.i=Math.max(0,Math.min(at||0,L.vocab.length-1));
   const s=ewSubjOf(L.vocab[0]?L.vocab[0].lid:L.id)||SUBJECT; SUBJECT=s; show('lesson'); $('#lesson').classList.toggle('ewtest',L.epSrc==='test');   // a test has no tabs
   $('#lessonMeta').textContent=L.virtual?'Easy Words':EW_SUBJ[s.id].name; $('#lessonTitle').textContent=ewTitle(L,s);
   $('#lessonTitle').dir=L.virtual||EW_SUBJ[s.id].lang==='ar'?'rtl':'ltr';

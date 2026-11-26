@@ -393,18 +393,18 @@
    "parts": [
     {
      "t": "b",
-     "ph": "b",
-     "audio": "../../phonics/b.mp3"
+     "ph": "rn:b",
+     "audio": "../../phonics/rn/e35ea16b67.mp3"
     },
     {
      "t": "l",
-     "ph": "l",
-     "audio": "../../phonics/l.mp3"
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
     },
     {
      "t": "ue",
-     "ph": "oo",
-     "audio": "../../phonics/oo.mp3"
+     "ph": "rn:oo",
+     "audio": "../../phonics/rn/510b49b2df.mp3"
     }
    ],
    "audio": {

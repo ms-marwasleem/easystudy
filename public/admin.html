@@ -20,6 +20,7 @@
     <button data-p="subs">الاشتراكات</button>
     <button data-p="shares">المشاركات</button>
     <button data-p="push">الإشعارات</button>
+    <button data-p="editors">المحررين</button>
     <button data-p="reports">البلاغات <b id="repBadge" hidden></b></button>
   </nav>
 </header>
@@ -163,6 +164,24 @@
       <div class="filters"><select id="rp-status"><option value="open">المفتوحة</option><option value="done">اللي اتحلت</option><option value="all">الكل</option></select>
         <select id="rp-subj"></select><input type="text" id="rp-q" placeholder="بحث في التعليق أو المكان"><span class="legend" id="rp-count"></span></div>
       <div id="reports"></div>
+    </div>
+  </section>
+
+  <section id="p-editors" class="page" hidden>
+    <div class="card"><h2>المحررين ومكتبات الأصوات والصور</h2>
+      <p class="hint">كل محرر بيدخل مكتبة الأصوات بيوزر وباسورد بس (من غير أي حاجة تانية تظهر له)، وبيشوف المكتبات والأقسام اللي سامحة له بيها بس. الباسورد بيتحفظ مشفّر على الخادم ومش بيتعرض تاني. تقدري تعدّلي الصلاحيات أو تحذفي المحرر في أي وقت.</p>
+      <div class="grid" id="ed-new">
+        <label>اسم المستخدم <input type="text" id="ed-u" dir="ltr" autocomplete="off" placeholder="sara"></label>
+        <label>الباسورد <input type="text" id="ed-p" dir="ltr" autocomplete="off" placeholder="6 حروف على الأقل"></label>
+      </div>
+      <div class="row" id="ed-perm-new" style="gap:1rem;flex-wrap:wrap;margin:.5rem 0"></div>
+      <button type="button" id="ed-add">تأكيد: إضافة محرر</button>
+      <p class="note" id="ed-msg" aria-live="polite"></p>
+      <div class="utwrap"><table class="utbl"><thead><tr><th>المستخدم</th><th>المكتبات المسموحة</th><th>الأصوات</th><th>باسورد جديد</th><th></th></tr></thead><tbody id="ed-body"></tbody></table></div>
+    </div>
+    <div class="card"><h2>الأصوات اللي التطبيق بيشغّلها</h2>
+      <p class="hint">نفس الاختيار موجود في حسابك على المكتبة والاتنين متزامنين (مخزّن في مكان واحد على الخادم). التغيير بيطبق على التطبيقين مباشرة (التطبيق بيقرأ التحديث خلال دقيقة تقريبًا).</p>
+      <div id="ed-src"></div>
     </div>
   </section>
 

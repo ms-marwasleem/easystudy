@@ -48,14 +48,14 @@
    "img": "../../pics/eye-u4l1.png",
    "parts": [
     {
-     "t": "s",
-     "ph": "s",
-     "audio": "../../phonics/s.mp3"
+     "t": "se",
+     "ph": "rn:s",
+     "audio": "../../phonics/rn/36c6ea4082.mp3"
     },
     {
-     "t": "ee",
-     "ph": "ee",
-     "audio": "../../phonics/ee.mp3"
+     "t": "e",
+     "ph": "rn:ee",
+     "audio": "../../phonics/rn/4ee0a26cfe.mp3"
     }
    ],
    "audio": {
@@ -69,15 +69,19 @@
    "img": "../../pics/ear.png",
    "parts": [
     {
-     "t": "he",
-     "ph": "h_ear",
-     "audio": "../../phonics/chunks/h_ear.mp3"
+     "t": "h",
+     "ph": "rn:h",
+     "audio": "../../phonics/rn/ab48b348ae.mp3"
     },
     {
-     "t": "ar",
-     "spell": true,
-     "ph": "a",
-     "audio": "../../phonics/a.mp3"
+     "t": "ea",
+     "ph": "rn:ee",
+     "audio": "../../phonics/rn/4ee0a26cfe.mp3"
+    },
+    {
+     "t": "r",
+     "ph": "rn:r",
+     "audio": "../../phonics/rn/86cf938d42.mp3"
     }
    ],
    "audio": {
@@ -92,18 +96,23 @@
    "parts": [
     {
      "t": "s",
-     "ph": "s",
-     "audio": "../../phonics/s.mp3"
+     "ph": "rn:s",
+     "audio": "../../phonics/rn/36c6ea4082.mp3"
     },
     {
-     "t": "me",
-     "ph": "m_e",
-     "audio": "../../phonics/chunks/m_e.mp3"
+     "t": "m",
+     "ph": "rn:m",
+     "audio": "../../phonics/rn/c5c30a20c9.mp3"
+    },
+    {
+     "t": "e",
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/336a4cffb5.mp3"
     },
     {
      "t": "ll",
-     "ph": "l",
-     "audio": "../../phonics/l.mp3"
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
     }
    ],
    "audio": {
@@ -117,24 +126,29 @@
    "img": "../../pics/tongue.png",
    "parts": [
     {
-     "t": "ta",
-     "ph": "t_ai",
-     "audio": "../../phonics/chunks/t_ai.mp3"
+     "t": "t",
+     "ph": "rn:t",
+     "audio": "../../phonics/rn/2120222872.mp3"
+    },
+    {
+     "t": "a",
+     "ph": "rn:ai",
+     "audio": "../../phonics/rn/f9e19d5f48.mp3"
     },
     {
      "t": "s",
-     "ph": "s",
-     "audio": "../../phonics/s.mp3"
+     "ph": "rn:s",
+     "audio": "../../phonics/rn/36c6ea4082.mp3"
     },
     {
      "t": "t",
-     "ph": "t",
-     "audio": "../../phonics/t.mp3"
+     "ph": "rn:t",
+     "audio": "../../phonics/rn/2120222872.mp3"
     },
     {
      "t": "e",
-     "ph": "e",
-     "audio": "../../phonics/e.mp3"
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/6303ecde94.mp3"
     }
    ],
    "audio": {
@@ -148,20 +162,19 @@
    "img": "../../pics/hand.png",
    "parts": [
     {
-     "t": "to",
-     "ph": "t_u",
-     "audio": "../../phonics/chunks/t_u.mp3"
+     "t": "t",
+     "ph": "rn:t",
+     "audio": "../../phonics/rn/2120222872.mp3"
     },
     {
-     "t": "u",
-     "spell": true,
-     "ph": "u",
-     "audio": "../../phonics/u.mp3"
+     "t": "ou",
+     "ph": "rn:u",
+     "audio": "../../phonics/rn/4da5ba15c8.mp3"
     },
     {
      "t": "ch",
-     "ph": "ch",
-     "audio": "../../phonics/ch.mp3"
+     "ph": "rn:ch",
+     "audio": "../../phonics/rn/936ce62179.mp3"
     }
    ],
    "audio": {

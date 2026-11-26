@@ -7953,6 +7953,14 @@
    "from": "lesson folder en-ol/u3l2/img/net.png",
    "kind": "cut"
   },
+  "newspaper": {
+   "file": "newspaper.png",
+   "tags": [],
+   "w": 356,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
   "newtoy": {
    "file": "newtoy.jpg",
    "tags": [],

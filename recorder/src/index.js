@@ -24,6 +24,7 @@ async function pubMan(kv, name, prefix) { // {id: {path, parts?, alt?, ts, mime}
   const stored = await kv.get(name, 'json');
   if (stored) return stored;
   const out = {};
+  if (!prefix) { await kv.put(name, '{}'); return out; } // new stores start empty
   for (const k of await listAll(kv, prefix)) if (k.metadata) out[k.name.slice(2)] = k.metadata;
   await kv.put(name, JSON.stringify(out));
   return out;
@@ -52,12 +53,112 @@ const cached = async (req, ctx, build) => { // 15 s edge cache so many app loads
   return r;
 };
 
+
+// ================= EDITORS, LIBRARIES, SOURCE (2026-11-26) =================
+// Libraries: ar / en (sounds), pics. Per library two sound stores: rec = «أصوات مسجلة» (starts empty), rdy = «أصوات جاهزة» (the sounds the app uses today + uploads over them).
+// KV: usr:<name> {salt,h,libs,modes,ts} (password only as PBKDF2 hash), idx:u = public list of editors, tok:<sha256 of token> = session,
+//     a:/m: = sound bytes + meta under ids "<rec|rdy>~<lib>~<slot>", idx:<rec|rdy>-<lib> = what is in each store, pub:<rec|rdy>-<lib> = the public manifest of the store,
+//     cfg:src = {ar:'ready'|'recorded', en:...} THE one place the apps read to know which store they play (dashboard + library admin both write it), pub:split-<lib> = applied splits.
+const LIBS = ['ar', 'en', 'pics'], SOUND_LIBS = ['ar', 'en'], STORES = { rec: 'rec', rdy: 'ready' };
+const STUDY = env => (env.STUDY_ORIGIN || 'https://easystudy.marwasleem.workers.dev').replace(/\/$/, '');
+const pbk = async (pw, salt) => { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']); const d = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 20000 }, k, 256); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); };
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const okName = n => /^[A-Za-z0-9_.\-]{2,32}$/.test(n || '');
+async function adminCodeOk(env, code) { // the dashboard admin code is checked by the app Worker itself, so no second copy of it is kept here
+  if (!code) return false;
+  try { const r = await fetch(STUDY(env) + '/api/admin/stats', { headers: { authorization: 'Bearer ' + code } }); return r.ok; } catch (e) { return false; }
+}
+async function login(req, env) {
+  const kv = env.REC; let b; try { b = await req.json(); } catch (e) { return J({ error: 'bad' }, 400); }
+  const name = String(b.user || '').trim().toLowerCase(), pw = String(b.pw || '');
+  if (!name || !pw) return J({ error: 'auth' }, 401);
+  let rec = null;
+  if (name === 'admin') { if (!(await adminCodeOk(env, pw))) return J({ error: 'auth' }, 401); }
+  else { const u = await kv.get('usr:' + name, 'json'); if (!u || (await pbk(pw, u.salt)) !== u.h) return J({ error: 'auth' }, 401); rec = u; }
+  const token = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
+  await kv.put('tok:' + (await sha(token)), JSON.stringify({ u: name }), { expirationTtl: 60 * 60 * 24 * 30 });
+  return J({ ok: true, token, ...view(name, rec) });
+}
+const view = (name, u) => name === 'admin' ? { user: 'admin', admin: true, libs: LIBS, modes: ['rec', 'ready'] } : { user: name, admin: false, libs: u.libs || [], modes: u.modes || [] };
+async function who(req, env) {
+  const t = req.headers.get('x-token'); if (!t) return null;
+  const s = await env.REC.get('tok:' + (await sha(t)), 'json'); if (!s) return null;
+  if (s.u === 'admin') return view('admin');
+  const u = await env.REC.get('usr:' + s.u, 'json'); // deleted editor = signed out at once; changed permissions apply at once
+  return u ? view(s.u, u) : null;
+}
+const slotId = (store, lib, key) => { const k = key.replace(/[\/:]/g, '~'); const id = store + '~' + lib + '~' + k; return /^[\w~.\-]{1,190}$/.test(id) ? id : null; };
+const srcOf = async kv => ({ ar: 'ready', en: 'ready', ...((await kv.get('cfg:src', 'json')) || {}) });
+async function activeManifest(kv) { // what the apps play: per library the store the admin chose; same shape the apps always read ({id:{path,parts,alt,ts,mime}})
+  const src = await srcOf(kv), out = {};
+  for (const lib of SOUND_LIBS) { const st = src[lib] === 'recorded' ? 'rec' : 'rdy'; Object.assign(out, (await kv.get('pub:' + st + '-' + lib, 'json')) || {}); }
+  return out;
+}
+async function handleNew(req, env, url, p, me, ctx) {
+  const kv = env.REC, m = req.method, seg = p.split('/').filter(Boolean); // api, x, ...
+  const can = (lib, store) => me.admin || (me.libs.includes(lib) && me.modes.includes(STORES[store]));
+  if (p === '/api/me') return J(me);
+  if (p === '/api/users' || p.startsWith('/api/users/')) {
+    if (!me.admin) return J({ error: 'forbidden' }, 403);
+    if (p === '/api/users' && m === 'GET') return J({ users: Object.values((await kv.get('idx:u', 'json')) || {}) });
+    const name = decodeURIComponent(seg[2] || (await req.clone().json().catch(() => ({}))).user || '').trim().toLowerCase();
+    if (!okName(name) || name === 'admin') return J({ error: 'bad-name' }, 400);
+    const idx = (await kv.get('idx:u', 'json')) || {}, old = await kv.get('usr:' + name, 'json');
+    if (m === 'DELETE') { await kv.delete('usr:' + name); delete idx[name]; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true }); }
+    if (m === 'POST' || m === 'PUT') {
+      const b = await req.json().catch(() => ({})), libs = (b.libs || []).filter(x => LIBS.includes(x)), modes = (b.modes || []).filter(x => x === 'rec' || x === 'ready');
+      if (m === 'POST' && old) return J({ error: 'exists' }, 409);
+      if (m === 'PUT' && !old) return J({ error: 'none' }, 404);
+      let salt = old && old.salt, h = old && old.h;
+      if (b.pw) { if (String(b.pw).length < 6) return J({ error: 'short-pw' }, 400); salt = crypto.randomUUID(); h = await pbk(String(b.pw), salt); }
+      if (!h) return J({ error: 'pw-needed' }, 400);
+      await kv.put('usr:' + name, JSON.stringify({ salt, h, libs, modes, ts: (old && old.ts) || Date.now() }));
+      idx[name] = { user: name, libs, modes, ts: (old && old.ts) || Date.now() }; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true });
+    }
+  }
+  if (p === '/api/source') { // THE choice «apps play ready or recorded sounds», per library; one key, written from the dashboard and from the library admin page
+    if (m === 'GET') return J(await srcOf(kv));
+    if (m === 'PUT' && me.admin) { const b = await req.json().catch(() => ({})), cur = await srcOf(kv); for (const l of SOUND_LIBS) if (b[l] === 'ready' || b[l] === 'recorded') cur[l] = b[l]; cur.ts = Date.now(); await kv.put('cfg:src', JSON.stringify(cur)); return J({ ok: true, ...cur }); }
+    return J({ error: 'forbidden' }, 403);
+  }
+  if (seg[1] !== 'lib' || !SOUND_LIBS.includes(seg[2])) return null;
+  const lib = seg[2], what = seg[3], id = seg[4];
+  if (what === 'split') { // admin only: splits saved here wait until «طبّق التقسيمة», which puts them on the live app (pub:split-<lib>)
+    if (!me.admin) return J({ error: 'forbidden' }, 403);
+    const pend = (await kv.get('idx:split-' + lib, 'json')) || {}, live = (await kv.get('pub:split-' + lib, 'json')) || {};
+    if (m === 'GET') return J({ pending: pend, live });
+    if (m === 'POST' && id === 'apply') { Object.entries(pend).forEach(([k, v]) => { live[k] = { word: v.word, parts: v.parts, ts: Date.now() }; }); await kv.put('pub:split-' + lib, JSON.stringify(live)); await kv.put('idx:split-' + lib, '{}'); return J({ ok: true, applied: Object.keys(pend).length }); }
+    if (id && !safe(id)) return J({ error: 'bad id' }, 400);
+    if (m === 'PUT') { const b = await req.json().catch(() => ({})); if (!Array.isArray(b.parts) || !b.word) return J({ error: 'bad' }, 400); pend[id] = { id, word: b.word, parts: b.parts.map(String), ts: Date.now() }; await kv.put('idx:split-' + lib, JSON.stringify(pend)); return J({ ok: true }); }
+    if (m === 'DELETE') { delete pend[id]; delete live[id]; await kv.put('idx:split-' + lib, JSON.stringify(pend)); await kv.put('pub:split-' + lib, JSON.stringify(live)); return J({ ok: true }); }
+    return J({ error: 'not found' }, 404);
+  }
+  const store = what; if (!STORES[store]) return null;
+  if (!can(lib, store)) return J({ error: 'forbidden' }, 403);
+  const ixn = 'idx:' + store + '-' + lib;
+  if (!id && m === 'GET') return J({ items: Object.values((await kv.get(ixn, 'json')) || {}) });
+  if (!id || !safe(id) || !id.startsWith(store + '~' + lib + '~')) return J({ error: 'bad id' }, 400);
+  if (m === 'GET') { const buf = await kv.get('a:' + id, 'arrayBuffer'), mt = await kv.get('m:' + id, 'json'); return buf ? new Response(buf, { headers: { 'content-type': (mt && mt.mime) || 'audio/webm', 'cache-control': 'no-store' } }) : J({ error: 'none' }, 404); }
+  if (m === 'PUT') {
+    const meta = JSON.parse(decodeURIComponent(url.searchParams.get('meta') || '{}')); meta.id = id; meta.ts = Date.now();
+    if (url.searchParams.get('mute') === '1') { meta.mute = true; meta.mime = ''; await kv.delete('a:' + id); } // ready sound switched off: the app plays silence for that file
+    else { const buf = await req.arrayBuffer(); if (buf.byteLength < 500 || buf.byteLength > 20e6) return J({ error: 'size' }, 400); meta.size = buf.byteLength; meta.mime = (req.headers.get('content-type') || 'audio/webm').split(';')[0]; await kv.put('a:' + id, buf); }
+    const md = { path: meta.path, parts: meta.parts, alt: meta.alt, ts: meta.ts, mime: meta.mime, mute: meta.mute }; await kv.put('m:' + id, JSON.stringify(meta), { metadata: md });
+    await idxSet(kv, ixn.slice(4), id, meta); await setPub(kv, 'pub:' + store + '-' + lib, '', id, md); return J({ ok: true, ts: meta.ts });
+  }
+  if (m === 'DELETE') { await kv.delete('a:' + id); await kv.delete('m:' + id); await idxSet(kv, ixn.slice(4), id, null); await setPub(kv, 'pub:' + store + '-' + lib, '', id, null); return J({ ok: true }); }
+  return null;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname, kv = env.REC;
     if (p.startsWith('/pub/')) {
       if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
       if (p === '/pub/manifest') return cached(req, ctx, () => manifest(kv)).catch(e => new Response(JSON.stringify({ error: String(e && e.message || e) }), { status: 503, headers: { ...CORS, 'content-type': 'application/json' } }));
+      if (p === '/pub/active') return cached(req, ctx, () => activeManifest(kv)).catch(e => new Response(JSON.stringify({ error: String(e && e.message || e) }), { status: 503, headers: { ...CORS, 'content-type': 'application/json' } }));
+      if (p === '/pub/source') return new Response(JSON.stringify(await srcOf(kv)), { headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
+      if (p === '/pub/splits') return cached(req, ctx, async () => ({ ar: (await kv.get('pub:split-ar', 'json')) || {}, en: (await kv.get('pub:split-en', 'json')) || {} }));
       if (p === '/pub/pics') return cached(req, ctx, () => picManifest(kv)).catch(e => new Response(JSON.stringify({ error: String(e && e.message || e) }), { status: 503, headers: { ...CORS, 'content-type': 'application/json' } }));
       const id = p.split('/')[3];
       if (p.startsWith('/pub/p/') && id && safe(id)) {
@@ -74,20 +175,20 @@ export default {
       return new Response('not found', { status: 404, headers: CORS });
     }
     if (!p.startsWith('/api/')) return env.ASSETS.fetch(req);
-    const cfg = await kv.get('cfg:pw', 'json');
-    if (p === '/api/state') return J({ claimed: !!cfg });
-    if (p === '/api/claim' && req.method === 'POST') {
-      if (cfg) return J({ error: 'claimed' }, 409);
-      const { password } = await req.json();
-      if (!password || password.length < 4) return J({ error: 'short' }, 400);
-      const salt = crypto.randomUUID();
-      await kv.put('cfg:pw', JSON.stringify({ salt, h: await hash(password, salt) }));
-      return J({ ok: true });
-    }
-    if (!cfg || (await hash(req.headers.get('x-pw') || '', cfg.salt)) !== cfg.h) return J({ error: 'auth' }, 401);
+    // ---- sign-in (2026-11-26): editors have a username + password (salted PBKDF2 hash in KV, never plain); the admin signs in as "admin" with the dashboard admin code ----
+    if (req.method === 'OPTIONS') return new Response(null, { headers: { ...CORS, 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-headers': 'content-type, x-token' } });
+    const out = async r => { const x = await r; const h = new Headers(x.headers); h.set('access-control-allow-origin', '*'); return new Response(x.body, { status: x.status, headers: h }); };
+    if (p === '/api/login' && req.method === 'POST') return out(login(req, env));
+    const me = await who(req, env);
+    if (!me) return out(J({ error: 'auth' }, 401));
+    const mine = await handleNew(req, env, url, p, me, ctx);
+    if (mine) return out(mine);
+    // everything below is the older API of the picture library page (pics.html) and the old Arabic page: allowed by library permission
     const parts = p.split('/').filter(Boolean); // api, kind, id
     const kind = parts[1], id = parts[2];
-    if (kind === 'check') return J({ ok: true });
+    if (kind === 'check') return out(J({ ok: true }));
+    const picKinds = ['pic', 'picdel', 'picreq', 'list'];
+    if (!(me.admin || (picKinds.includes(kind) && me.libs.includes('pics')))) return out(J({ error: 'forbidden' }, 403));
     if (kind === 'migrate' && req.method === 'POST') { // one-time copy of old m:/s:/c:/g:/j: keys into idx:<kind>, 60 keys per call: ?pre=c[&cursor=..]; also ?pre=m&ids=a,b,c copies given ids
       const pre = url.searchParams.get('pre'); if (!'mscgj'.includes(pre) || pre.length !== 1) return J({ error: 'pre' }, 400);
       try {

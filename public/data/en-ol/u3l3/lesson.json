@@ -705,19 +705,18 @@
    "parts": [
     {
      "t": "o",
-     "ph": "w_u",
-     "audio": "../../phonics/chunks/w_u.mp3"
+     "ph": "rn:o",
+     "audio": "../../phonics/rn/efe1100be1.mp3"
     },
     {
      "t": "n",
-     "ph": "n",
-     "audio": "../../phonics/n.mp3"
+     "ph": "rn:n",
+     "audio": "../../phonics/rn/b837168bca.mp3"
     },
     {
      "t": "e",
-     "spell": true,
-     "ph": "e",
-     "audio": "../../phonics/e.mp3"
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/6303ecde94.mp3"
     }
    ],
    "audio": {
@@ -732,18 +731,13 @@
    "parts": [
     {
      "t": "t",
-     "ph": "t",
-     "audio": "../../phonics/t.mp3"
+     "ph": "rn:t",
+     "audio": "../../phonics/rn/2120222872.mp3"
     },
     {
-     "t": "w",
-     "ph": "w",
-     "audio": "../../phonics/w.mp3"
-    },
-    {
-     "t": "o",
-     "ph": "oo",
-     "audio": "../../phonics/oo.mp3"
+     "t": "wo",
+     "ph": "rn:oo",
+     "audio": "../../phonics/rn/25ae855039.mp3"
     }
    ],
    "audio": {
@@ -758,13 +752,18 @@
    "parts": [
     {
      "t": "th",
-     "ph": "th",
-     "audio": "../../phonics/th.mp3"
+     "ph": "rn:th",
+     "audio": "../../phonics/rn/53876a2bc4.mp3"
     },
     {
-     "t": "ree",
-     "ph": "r_ee",
-     "audio": "../../phonics/chunks/r_ee.mp3"
+     "t": "r",
+     "ph": "rn:r",
+     "audio": "../../phonics/rn/86cf938d42.mp3"
+    },
+    {
+     "t": "ee",
+     "ph": "rn:ee",
+     "audio": "../../phonics/rn/4ee0a26cfe.mp3"
     }
    ],
    "audio": {
@@ -779,19 +778,18 @@
    "parts": [
     {
      "t": "f",
-     "ph": "f",
-     "audio": "../../phonics/f.mp3"
+     "ph": "rn:f",
+     "audio": "../../phonics/rn/6e750fa4a0.mp3"
     },
     {
      "t": "ou",
-     "ph": "aw",
-     "audio": "../../phonics/aw.mp3"
+     "ph": "rn:aw",
+     "audio": "../../phonics/rn/f71c5d4954.mp3"
     },
     {
      "t": "r",
-     "spell": true,
-     "ph": "r",
-     "audio": "../../phonics/r.mp3"
+     "ph": "rn:r",
+     "audio": "../../phonics/rn/86cf938d42.mp3"
     }
    ],
    "audio": {
@@ -805,20 +803,19 @@
    "img": "../../pics/apple-toon.png#5",
    "parts": [
     {
-     "t": "fi",
-     "ph": "f_igh",
-     "audio": "../../phonics/chunks/f_igh.mp3"
+     "t": "f",
+     "ph": "rn:f",
+     "audio": "../../phonics/rn/6e750fa4a0.mp3"
     },
     {
-     "t": "v",
-     "ph": "v",
-     "audio": "../../phonics/v.mp3"
+     "t": "i",
+     "ph": "rn:igh",
+     "audio": "../../phonics/rn/87eada3291.mp3"
     },
     {
-     "t": "e",
-     "spell": true,
-     "ph": "e",
-     "audio": "../../phonics/e.mp3"
+     "t": "ve",
+     "ph": "rn:v",
+     "audio": "../../phonics/rn/d9e095dcd3.mp3"
     }
    ],
    "audio": {

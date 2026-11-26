@@ -43,20 +43,19 @@
    "img": "../../pics/bird.png",
    "parts": [
     {
-     "t": "bi",
-     "ph": "b_er0",
-     "audio": "../../phonics/chunks/b_er0.mp3"
+     "t": "b",
+     "ph": "rn:b",
+     "audio": "../../phonics/rn/e35ea16b67.mp3"
     },
     {
-     "t": "r",
-     "spell": true,
-     "ph": "r",
-     "audio": "../../phonics/r.mp3"
+     "t": "ir",
+     "ph": "rn:er",
+     "audio": "../../phonics/rn/d5b0739ece.mp3"
     },
     {
      "t": "d",
-     "ph": "d",
-     "audio": "../../phonics/d.mp3"
+     "ph": "rn:d",
+     "audio": "../../phonics/rn/61892fb0cb.mp3"
     }
    ],
    "audio": {
@@ -70,15 +69,19 @@
    "img": "../../pics/boy-waving.png",
    "parts": [
     {
-     "t": "bo",
-     "ph": "b_oi",
-     "audio": "../../phonics/chunks/b_oi.mp3"
+     "t": "b",
+     "ph": "rn:b",
+     "audio": "../../phonics/rn/e35ea16b67.mp3"
+    },
+    {
+     "t": "o",
+     "ph": "rn:aw",
+     "audio": "../../phonics/rn/f71c5d4954.mp3"
     },
     {
      "t": "y",
-     "spell": true,
-     "ph": "y",
-     "audio": "../../phonics/y.mp3"
+     "ph": "rn:y",
+     "audio": "../../phonics/rn/b3daaaaae5.mp3"
     }
    ],
    "audio": {
@@ -93,18 +96,18 @@
    "parts": [
     {
      "t": "b",
-     "ph": "b",
-     "audio": "../../phonics/b.mp3"
+     "ph": "rn:b",
+     "audio": "../../phonics/rn/e35ea16b67.mp3"
     },
     {
      "t": "a",
-     "ph": "aw",
-     "audio": "../../phonics/aw.mp3"
+     "ph": "rn:aw",
+     "audio": "../../phonics/rn/f71c5d4954.mp3"
     },
     {
      "t": "ll",
-     "ph": "l",
-     "audio": "../../phonics/l.mp3"
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
     }
    ],
    "audio": {
@@ -118,19 +121,34 @@
    "img": "../../pics/banana-single.png",
    "parts": [
     {
-     "t": "ba",
-     "ph": "b_a",
-     "audio": "../../phonics/chunks/b_a.mp3"
+     "t": "b",
+     "ph": "rn:b",
+     "audio": "../../phonics/rn/e35ea16b67.mp3"
     },
     {
-     "t": "na",
-     "ph": "n_a",
-     "audio": "../../phonics/chunks/n_a.mp3"
+     "t": "a",
+     "ph": "rn:a",
+     "audio": "../../phonics/rn/5bb2a0a487.mp3"
     },
     {
-     "t": "na",
-     "ph": "n_a",
-     "audio": "../../phonics/chunks/n_a.mp3"
+     "t": "n",
+     "ph": "rn:n",
+     "audio": "../../phonics/rn/1833c5415c.mp3"
+    },
+    {
+     "t": "a",
+     "ph": "rn:a",
+     "audio": "../../phonics/rn/5bb2a0a487.mp3"
+    },
+    {
+     "t": "n",
+     "ph": "rn:n",
+     "audio": "../../phonics/rn/1833c5415c.mp3"
+    },
+    {
+     "t": "a",
+     "ph": "rn:u",
+     "audio": "../../phonics/rn/ba39577a93.mp3"
     }
    ],
    "audio": {
@@ -144,19 +162,19 @@
    "img": "../../pics/bike.png",
    "parts": [
     {
-     "t": "bi",
-     "ph": "b_igh",
-     "audio": "../../phonics/chunks/b_igh.mp3"
+     "t": "b",
+     "ph": "rn:b",
+     "audio": "../../phonics/rn/e35ea16b67.mp3"
     },
     {
-     "t": "k",
-     "ph": "k",
-     "audio": "../../phonics/k.mp3"
+     "t": "i",
+     "ph": "rn:igh",
+     "audio": "../../phonics/rn/87eada3291.mp3"
     },
     {
-     "t": "e",
-     "ph": "e",
-     "audio": "../../phonics/e.mp3"
+     "t": "ke",
+     "ph": "rn:k",
+     "audio": "../../phonics/rn/189e83b7c7.mp3"
     }
    ],
    "audio": {
@@ -170,19 +188,24 @@
    "img": "../../pics/bulb.png",
    "parts": [
     {
-     "t": "la",
-     "ph": "l_a",
-     "audio": "../../phonics/chunks/l_a.mp3"
+     "t": "l",
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
+    },
+    {
+     "t": "a",
+     "ph": "rn:a",
+     "audio": "../../phonics/rn/5bb2a0a487.mp3"
     },
     {
      "t": "m",
-     "ph": "m",
-     "audio": "../../phonics/m.mp3"
+     "ph": "rn:m",
+     "audio": "../../phonics/rn/c5c30a20c9.mp3"
     },
     {
      "t": "p",
-     "ph": "p",
-     "audio": "../../phonics/p.mp3"
+     "ph": "rn:p",
+     "audio": "../../phonics/rn/57654fcd25.mp3"
     }
    ],
    "audio": {
@@ -196,19 +219,24 @@
    "img": "../../pics/lion.png",
    "parts": [
     {
-     "t": "li",
-     "ph": "l_igh",
-     "audio": "../../phonics/chunks/l_igh.mp3"
+     "t": "l",
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/5bbb720c74.mp3"
+    },
+    {
+     "t": "i",
+     "ph": "rn:igh",
+     "audio": "../../phonics/rn/16d3cef99d.mp3"
     },
     {
      "t": "o",
-     "ph": "schwa",
-     "audio": "../../phonics/schwa.mp3"
+     "ph": "rn:u",
+     "audio": "../../phonics/rn/114b963674.mp3"
     },
     {
      "t": "n",
-     "ph": "n",
-     "audio": "../../phonics/n.mp3"
+     "ph": "rn:n",
+     "audio": "../../phonics/rn/1833c5415c.mp3"
     }
    ],
    "audio": {
@@ -222,19 +250,29 @@
    "img": "../../pics/lemon.png",
    "parts": [
     {
-     "t": "le",
-     "ph": "l_e",
-     "audio": "../../phonics/chunks/l_e.mp3"
+     "t": "l",
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
     },
     {
-     "t": "mo",
-     "ph": "m_o",
-     "audio": "../../phonics/chunks/m_o.mp3"
+     "t": "e",
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/336a4cffb5.mp3"
+    },
+    {
+     "t": "m",
+     "ph": "rn:m",
+     "audio": "../../phonics/rn/c5c30a20c9.mp3"
+    },
+    {
+     "t": "o",
+     "ph": "rn:o",
+     "audio": "../../phonics/rn/fa86507e91.mp3"
     },
     {
      "t": "n",
-     "ph": "n",
-     "audio": "../../phonics/n.mp3"
+     "ph": "rn:n",
+     "audio": "../../phonics/rn/1833c5415c.mp3"
     }
    ],
    "audio": {
@@ -249,18 +287,18 @@
    "parts": [
     {
      "t": "l",
-     "ph": "l",
-     "audio": "../../phonics/l.mp3"
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
     },
     {
      "t": "ea",
-     "ph": "ee",
-     "audio": "../../phonics/ee.mp3"
+     "ph": "rn:ee",
+     "audio": "../../phonics/rn/4ee0a26cfe.mp3"
     },
     {
      "t": "f",
-     "ph": "f",
-     "audio": "../../phonics/f.mp3"
+     "ph": "rn:f",
+     "audio": "../../phonics/rn/6e750fa4a0.mp3"
     }
    ],
    "audio": {
@@ -274,19 +312,24 @@
    "img": "../../pics/lunch-u6l2.png",
    "parts": [
     {
-     "t": "lu",
-     "ph": "l_u",
-     "audio": "../../phonics/chunks/l_u.mp3"
+     "t": "l",
+     "ph": "rn:l",
+     "audio": "../../phonics/rn/1ff7d470f9.mp3"
+    },
+    {
+     "t": "u",
+     "ph": "rn:u",
+     "audio": "../../phonics/rn/4da5ba15c8.mp3"
     },
     {
      "t": "n",
-     "ph": "n",
-     "audio": "../../phonics/n.mp3"
+     "ph": "rn:n",
+     "audio": "../../phonics/rn/1833c5415c.mp3"
     },
     {
      "t": "ch",
-     "ph": "ch",
-     "audio": "../../phonics/ch.mp3"
+     "ph": "rn:sh",
+     "audio": "../../phonics/rn/8843f0b2b7.mp3"
     }
    ],
    "audio": {

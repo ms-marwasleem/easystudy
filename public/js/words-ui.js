@@ -22,7 +22,7 @@ const ewT=(t,x,y,fs,sw,rot,ar)=>{ const a=`x="${x}" y="${y}" text-anchor="middle
 const ewStar=(x,y,s)=>`<g filter="url(#ews)" transform="translate(${x},${y}) scale(${s})"><use href="#ewstar"/></g>`;
 // kind: 'app' | a subject id. Same layout as the Easy Study logo: small word on top, big word below, a big sticker where the star is.
 function ewIcon(kind){
-  if(kind==='app') return `<svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(0,-4)">${ewT('EASY',100,112,46,8,-5)}${ewT('WORDS',120,178,66,11,2)}${ewStar(196,88,1.2)}${ewStar(34,82,.5)}</g></svg>`;
+  if(kind==='app') return `<svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(120 120) scale(.92) translate(-120 -120) translate(0,4)">${ewT('EASY',104,106,60,9,-5)}${ewT('WORDS',120,180,66,11,2)}${ewStar(196,78,1.05)}${ewStar(28,72,.5)}</g></svg>`;
   const d=EW_SUBJ[kind]; if(!d) return ''; const sm='<g transform="translate(120 120) scale(.76) translate(-120 -120)">', e='</g></svg>';   // (the writing stays well inside the square)
   if(d.lang==='ar') return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,120,86,60,9,-3,1)}${ewT(d.big,120,188,84,11,2,1)}${e}`;
   if(!d.small) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.big,120,96,92,11,-3)}${ewT(d.sub,120,182,66,11,2)}${e}`;
