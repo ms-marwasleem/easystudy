@@ -17,7 +17,7 @@
  function show(msg){
   document.documentElement.classList.add('lock');
   if(!g){ g=document.createElement('div'); g.id='lgate'; g.innerHTML='<form autocomplete="on"><input id="lu" name="username" placeholder="username" autocomplete="username" autocapitalize="none" spellcheck="false"><input id="lp" name="password" type="password" placeholder="password" autocomplete="current-password"><button>→</button><div class="e"></div></form>'; document.body.appendChild(g);
-   g.querySelector('form').onsubmit=async ev=>{ ev.preventDefault(); const e=g.querySelector('.e'), u=g.querySelector('#lu').value.trim(), p=g.querySelector('#lp').value; if(!u||!p) return; e.textContent='';
+   g.querySelector('form').onsubmit=async ev=>{ ev.preventDefault(); const e=g.querySelector('.e'), u=g.querySelector('#lu').value.trim(), p=g.querySelector('#lp').value; if(!p) return; e.textContent='';
     try{ const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:u,pw:p})}); const d=await r.json();
      if(!r.ok||!d.token){ e.textContent='✗'; return; } LA.token=d.token; try{ localStorage.setItem(KEY,d.token); }catch(x){} LA.me=d; g.remove(); g=null; document.documentElement.classList.remove('lock'); ready&&ready(d); }
     catch(x){ e.textContent='✗'; } }; }

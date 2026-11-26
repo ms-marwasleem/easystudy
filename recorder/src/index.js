@@ -70,8 +70,9 @@ async function adminCodeOk(env, code) { // the dashboard admin code is checked b
 }
 async function login(req, env) {
   const kv = env.REC; let b; try { b = await req.json(); } catch (e) { return J({ error: 'bad' }, 400); }
-  const name = String(b.user || '').trim().toLowerCase(), pw = String(b.pw || '');
-  if (!name || !pw) return J({ error: 'auth' }, 401);
+  let name = String(b.user || '').trim().toLowerCase(); const pw = String(b.pw || '');
+  if (!pw) return J({ error: 'auth' }, 401);
+  if (!name) name = 'admin'; // empty username = the admin: only the dashboard admin code is checked below (an empty name can never reach the editors' branch)
   let rec = null;
   if (name === 'admin') { if (!(await adminCodeOk(env, pw))) return J({ error: 'auth' }, 401); }
   else { const u = await kv.get('usr:' + name, 'json'); if (!u || (await pbk(pw, u.salt)) !== u.h) return J({ error: 'auth' }, 401); rec = u; }
