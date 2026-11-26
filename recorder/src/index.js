@@ -66,11 +66,12 @@ const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', 
 const okName = n => /^[A-Za-z0-9_.\-]{2,32}$/.test(n || '');
 async function adminCodeOk(env, code) { // the dashboard admin code is checked by the app Worker itself, so no second copy of it is kept here
   if (!code) return false;
-  try { const r = await fetch(STUDY(env) + '/api/admin/stats', { headers: { authorization: 'Bearer ' + code } }); return r.ok; } catch (e) { return false; }
+  const u = STUDY(env) + '/api/admin/stats', o = { headers: { authorization: 'Bearer ' + code } };
+  try { const r = env.STUDY_SVC ? await env.STUDY_SVC.fetch(u, o) : await fetch(u, o); return r.ok; } catch (e) { return false; } // service binding: a Worker cannot fetch another workers.dev Worker of the same account by URL
 }
 async function login(req, env) {
   const kv = env.REC; let b; try { b = await req.json(); } catch (e) { return J({ error: 'bad' }, 400); }
-  let name = String(b.user || '').trim().toLowerCase(); const pw = String(b.pw || '');
+  let name = String(b.user || '').trim().toLowerCase(); const pw = String(b.pw || '').trim();
   if (!pw) return J({ error: 'auth' }, 401);
   if (!name) name = 'admin'; // empty username = the admin: only the dashboard admin code is checked below (an empty name can never reach the editors' branch)
   let rec = null;
