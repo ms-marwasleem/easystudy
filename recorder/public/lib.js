@@ -19,18 +19,12 @@ const hex=t=>[...t].map(c=>c.codePointAt(0).toString(16)).join('-');
 const idOf=(st,key)=>{ const k=key.replace(/[\/:]/g,'~'), id=st+'~'+LIBN+'~'+k; if(/^[\w~.\-]{1,190}$/.test(id)) return id; let h=0; for(const c of key) h=(h*31+c.codePointAt(0))>>>0; return st+'~'+LIBN+'~h'+h.toString(36)+k.slice(-60).replace(/[^\w~.\-]/g,'_'); };
 const sylList=t=>t.split(/[-–—،,]/).map(x=>x.trim()).filter(Boolean);
 
-/* ---------- the list of words/syllables (same files the app ships) ---------- */
+/* ---------- the lists (built by tools/lib-data/build_lib_data.py from the app data): subjects, words (+syllables), texts ---------- */
+let DATA={subjects:[],words:[],texts:[]}, subj='', sect='words';
 async function buildUnits(){
- units=[];
- if(LIBN==='ar'){
-  const d=await (await fetch('items.json')).json();
-  units.push({sec:'الكلمات والمقاطع'}); d.words.forEach(w=>units.push({key:w.id,label:w.w,path:w.f,parts:w.parts.map(p=>({t:p.t,path:p.f})),splitId:w.id.replace(':','_')}));
-  units.push({sec:'صوتيات الأسئلة'}); d.prompts.forEach(p=>units.push({key:p.f,label:p.text,path:p.f}));
- }else{
-  const d=await (await fetch('en-items.json')).json();
-  d.lessons.forEach(l=>{ units.push({sec:l.title}); l.items.forEach(i=>units.push({key:i.path,label:i.label,path:i.path,parts:i.parts&&i.parts.length?i.parts.map(p=>({t:p.t,path:p.path})):null,splitId:hex(i.path).slice(-60)})); });
-  units.push({sec:'Shared questions'}); (d.shared.entries||[]).forEach(i=>units.push({key:i.path,label:i.label||i.text,path:i.path}));
- }
+ DATA=await (await fetch('lib-'+LIBN+'.json')).json();
+ const mkU=(w,isText)=>({kind:w.kind,lesson:w.lesson,key:w.key,label:w.label,path:w.path,alt:w.alt||[],subs:w.subs,miss:w.miss,text:isText,parts:w.parts&&w.parts.length?w.parts.map(p=>({t:p.t,path:p.path,miss:p.miss})):null,splitId:LIBN==='ar'?w.key.replace(':','_'):hex(w.path).slice(-60)});
+ DATA.W=DATA.words.map(w=>mkU(w,false)); DATA.T=DATA.texts.map(w=>mkU(w,true)); units=DATA.W.concat(DATA.T);
 }
 /* ---------- data from the Worker ---------- */
 async function load(){
@@ -38,7 +32,7 @@ async function load(){
  if(me.admin){ src=await (await LA.api('GET','/api/source')).json(); const s=await (await LA.api('GET',`/api/lib/${LIBN}/split`)).json(); pend=s.pending||{}; live=s.live||{}; }
 }
 const entry=(st,key)=>recs[st][idOf(st,key)];
-const has=(st,u,grp)=>{ const e=entry(st,grp?'grp:'+u.key:'w:'+u.key); if(st==='rec') return !!(e&&!e.mute); if(e) return !e.mute; return true; }; // ready: the shipped file counts unless muted
+const has=(st,u,grp)=>{ const e=entry(st,grp?'grp:'+u.key:'w:'+u.key); if(st==='rec') return !!(e&&!e.mute); if(e) return !e.mute; return grp?!u.parts.some(p=>p.miss):!u.miss; }; // ready: the shipped file counts unless muted
 const shippedUrl=p=>APP+p;
 function stop(){ if(cur){ cur.pause(); cur=null; } }
 function playUrl(u,btn){ stop(); const a=new Audio(u); cur=a; btn&&btn.classList.add('on'); const done=()=>btn&&btn.classList.remove('on'); a.onended=done; a.onerror=()=>{ done(); say('تعذر تشغيل الصوت'); }; a.play().catch(done); return a; }
@@ -56,7 +50,7 @@ async function listen(st,u,grp,btn){
 async function save(st,u,grp,blob){
  if(blob.size<1500) return say('التسجيل قصير جدا. اضغط على المايك واستمر ثم تكلم');
  say('جاري الحفظ...');
- const key=grp?'grp:'+u.key:'w:'+u.key, meta={path:grp?'grp:'+u.path:u.path,label:u.label}; if(grp) meta.parts=u.parts.map(p=>p.path);
+ const key=grp?'grp:'+u.key:'w:'+u.key, meta={path:grp?'grp:'+u.path:u.path,label:u.label}; if(grp) meta.parts=u.parts.map(p=>p.path); else if(u.alt&&u.alt.length) meta.alt=u.alt;
  try{ const r=await LA.api('PUT',`/api/lib/${LIBN}/${st}/${idOf(st,key)}?meta=${encodeURIComponent(JSON.stringify(meta))}`,blob,(blob.type||'audio/webm').split(';')[0]||'audio/webm');
   if(!r.ok) return say('لم يتم الحفظ'); await load(); render(); say('تم الحفظ ✓','ok'); }catch(e){ if(e.message!=='auth') say('لم يتم الحفظ، تأكد من الإنترنت'); }
 }
@@ -64,7 +58,7 @@ async function remove(st,u,grp){
  const key=grp?'grp:'+u.key:'w:'+u.key, id=idOf(st,key);
  try{
   if(st==='rec') await LA.api('DELETE',`/api/lib/${LIBN}/rec/${id}`);
-  else { const meta={path:grp?'grp:'+u.path:u.path,label:u.label}; if(grp) meta.parts=u.parts.map(p=>p.path); await LA.api('PUT',`/api/lib/${LIBN}/rdy/${id}?mute=1&meta=${encodeURIComponent(JSON.stringify(meta))}`,''); }  // ready: silence this file
+  else { const meta={path:grp?'grp:'+u.path:u.path,label:u.label}; if(grp) meta.parts=u.parts.map(p=>p.path); else if(u.alt&&u.alt.length) meta.alt=u.alt; await LA.api('PUT',`/api/lib/${LIBN}/rdy/${id}?mute=1&meta=${encodeURIComponent(JSON.stringify(meta))}`,''); }  // ready: silence this file
   await load(); render(); say('تم حذف الصوت','ok'); }catch(e){ say('تعذر الحذف'); }
 }
 async function restore(u,grp){ try{ await LA.api('DELETE',`/api/lib/${LIBN}/rdy/${idOf('rdy',grp?'grp:'+u.key:'w:'+u.key)}`); await load(); render(); say('رجع الصوت الأصلي','ok'); }catch(e){ say('تعذر'); } }
@@ -85,49 +79,50 @@ function micBtn(st,u,grp){
   const tm=setTimeout(()=>{ if(rec.state!=='inactive') rec.stop(); },30000); rec.start(); };
  el.onpointerup=end; el.onpointercancel=end; el.onlostpointercapture=end; return el;
 }
-/* the buttons of one row, all on the right side of the page: listen · upload · record (recorded tab only) · delete the sound (never the word itself) */
+/* the buttons of one row, starting at the RIGHT edge of the page (the page is RTL, so the first one in the code is the rightmost): listen · record (recorded tab only) · upload · delete the sound (never the word itself) · restore (ready tab, after a change); all the same size */
 function btns(st,u,grp){
  const b=mk('span','btns'), ex=has(st,u,grp);
  b.append(btn('play','سماع','mine'+(ex?'':' off'),ev=>listen(st,u,grp,ev.currentTarget)));
- b.append(upBtn(st,u,grp));
  if(st==='rec') b.append(micBtn(st,u,grp));
+ b.append(upBtn(st,u,grp));
  b.append(btn('del','حذف الصوت','rec',()=>remove(st,u,grp)));
  if(st==='rdy'&&entry('rdy',grp?'grp:'+u.key:'w:'+u.key)) b.append(btn('back','رجوع للأصلي','',()=>restore(u,grp)));
  return b;
 }
-/* ---------- one unit = word (label, frame, buttons) + syllables (label, frame, buttons), then a separating line ---------- */
+/* ---------- one unit = word (label, frame, buttons) + syllables (label, frame, buttons), then a separating line; a text = one frame with the whole text ---------- */
 function unitEl(u){
  const box=mk('div','unit');
- const r1=mk('div','row'), c1=mk('div','cell'); c1.append(mk('div','lab',LIBN==='ar'?'الكلمة':'Word')); const f1=mk('div','frame '+(has(store,u,false)?'ok':'no'),''); f1.textContent=u.label; c1.append(f1); r1.append(c1,btns(store,u,false)); box.append(r1);
- if(u.parts&&u.parts.length){
+ const r1=mk('div','row'), c1=mk('div','cell'); if(!u.text) c1.append(mk('div','lab',LIBN==='ar'?'الكلمة':'Word')); else if(u.kind&&/^reading-/.test(u.kind)) c1.append(mk('div','lab',(u.kind==='reading-slow'?'قراءة بطيئة':'قراءة عادية')+' — '+u.lesson)); const f1=mk('div','frame'+(u.text?' txt':'')+' '+(has(store,u,false)?'ok':'no'),''); f1.textContent=u.label; if(u.text) f1.dir=LIBN==='ar'?'rtl':'ltr'; c1.append(f1); r1.append(btns(store,u,false),c1); box.append(r1);
+ if(!u.text&&u.parts&&u.parts.length){
   const r2=mk('div','row'), c2=mk('div','cell'); c2.append(mk('div','lab',LIBN==='ar'?'المقاطع':'Syllables'));
-  const grpOk=store==='rec'?has('rec',u,true):true;   // recorded: the one recording of all syllables; ready: the shipped syllable files
   const txt=(pend[u.splitId]?pend[u.splitId].parts:(live[u.splitId]?live[u.splitId].parts:u.parts.map(p=>p.t))).join(' - ');
-  const f2=mk(me.admin&&LIBN==='ar'?'input':'div','frame syl '+((store==='rec'?has('rec',u,true):has('rdy',u,true))?'ok':'no')); if(me.admin&&LIBN==='ar'){ f2.type='text'; f2.value=txt; f2.onchange=async()=>{ const arr=sylList(f2.value); if(!arr.length) return; await LA.api('PUT',`/api/lib/${LIBN}/split/${u.splitId}`,{word:u.label,parts:arr}); await load(); render(); say('تم حفظ التقسيم ✓ اضغط «طبّق التقسيمة» لتطبيقه على التطبيق','ok'); }; } else f2.textContent=txt;
-  c2.append(f2); r2.append(c2,btns(store,u,true)); box.append(r2);
+  const f2=mk(me.admin&&LIBN==='ar'?'input':'div','frame syl '+(has(store,u,true)?'ok':'no')); if(me.admin&&LIBN==='ar'){ f2.type='text'; f2.value=txt; f2.onchange=async()=>{ const arr=sylList(f2.value); if(!arr.length) return; await LA.api('PUT',`/api/lib/${LIBN}/split/${u.splitId}`,{word:u.label,parts:arr}); await load(); render(); say('تم حفظ التقسيم ✓ اضغط «طبّق التقسيمة» لتطبيقه على التطبيق','ok'); }; } else f2.textContent=txt;
+  c2.append(f2); r2.append(btns(store,u,true),c2); box.append(r2);
   if(me.admin&&LIBN==='ar'&&pend[u.splitId]) box.append(mk('div','tag','تقسيم جديد بانتظار «طبّق التقسيمة»'));
  }
  return box;
 }
-const NAMES={rec:'أصوات مسجلة',rdy:'أصوات جاهزة'};
+const NAMES={rec:'أصوات مسجلة',rdy:'أصوات جاهزة'}, SECT={words:'الكلمات',texts:'محتوى الدروس'};
+const sects=()=>['words','texts'].filter(k=>me.admin||!me.tabs||me.tabs.includes(k));
 function render(){
  if(busyRec) return;
  const y=scrollY, q=($('#q')&&$('#q').value||'').trim().toLowerCase(), L=$('#list'); L.innerHTML='';
- let sec=null, n=0;
- for(const u of units){
-  if(u.sec){ sec=mk('details','sec'); sec.open=LIBN==='ar'; const s=mk('summary','',u.sec); sec.append(s); sec._has=false; sec._tit=u.sec; L.append(sec); continue; }
-  if(q&&!(u.label||'').toLowerCase().includes(q)&&!(u.path||'').toLowerCase().includes(q)) continue;
-  if(q&&sec) sec.open=true;
-  sec.append(unitEl(u)); sec._has=true; n++;
- }
- [...L.querySelectorAll('details')].forEach(d=>{ if(!d._has) d.remove(); });
- $('#count').textContent=n+' / '+units.filter(u=>!u.sec).length;
+ const all=(sect==='texts'?DATA.T:DATA.W).filter(u=>u.subs.includes(subj)), list=q?all.filter(u=>(u.label||'').toLowerCase().includes(q)||(u.path||'').toLowerCase().includes(q)):all;
+ // a long list is drawn in pieces so the page stays light
+ const frag=document.createDocumentFragment(); let i=0; const CH=60;
+ const more=()=>{ list.slice(i,i+CH).forEach(u=>frag.append(unitEl(u))); i+=CH; L.insertBefore(frag,L.querySelector('.moreb')); if(i>=list.length){ const m=L.querySelector('.moreb'); m&&m.remove(); } };
+ if(list.length>CH){ const mb=mk('button','btn moreb','عرض المزيد'); mb.onclick=more; L.append(mb); }
+ more();
+ $('#count').textContent=list.length+' / '+all.length;
  scrollTo(0,y);
 }
 function chrome(){
  const modes=me.admin?['rec','rdy']:['rec','rdy'].filter(s=>me.modes.includes(s==='rec'?'rec':'ready'));
  if(!modes.includes(store)) store=modes[0]||'rec';
+ if(!subj) subj=DATA.subjects[0].id; if(!sects().includes(sect)) sect=sects()[0];
  const t=$('#tabs'); t.innerHTML=''; if(modes.length>1||me.admin) modes.forEach(s=>{ const b=mk('button','tab'+(s===store?' on':''),NAMES[s]); b.onclick=()=>{ store=s; chrome(); render(); }; t.append(b); }); else t.append(mk('b','tab on',NAMES[modes[0]]));
+ const st=$('#subtabs'); st.innerHTML=''; DATA.subjects.forEach(s=>{ const b=mk('button','tab'+(s.id===subj?' on':''),s.name); b.onclick=()=>{ subj=s.id; chrome(); render(); }; st.append(b); });
+ const sc=$('#secttabs'); sc.innerHTML=''; sects().forEach(k=>{ const b=mk('button','tab sub'+(k===sect?' on':''),SECT[k]); b.onclick=()=>{ sect=k; chrome(); render(); }; sc.append(b); });
  const nav=$('#nav'); nav.innerHTML=''; if(me.admin){ [['index.html','مكتبة العربي','ar'],['en.html','مكتبة الإنجليزي','en'],['pics.html','مكتبة الصور','']].forEach(([h,tx,l])=>{ if(l===LIBN) nav.append(mk('b','',tx)); else nav.append(Object.assign(mk('a','',tx),{href:h})); }); }
  const adm=$('#admin'); adm.innerHTML=''; adm.hidden=!me.admin;
  if(me.admin){
@@ -139,7 +134,7 @@ function chrome(){
 }
 async function enter(m){
  me=m;
- if(!(me.admin||me.libs.includes(LIBN))||(!me.admin&&!me.modes.length)){ document.body.innerHTML=''; return; }   // no permission = a blank page
+ if(!(me.admin||me.libs.includes(LIBN))||(!me.admin&&(!me.modes.length||(me.tabs&&!me.tabs.length)))){ document.body.innerHTML=''; return; }   // no permission = a blank page
  if(!units.length) await buildUnits();
  try{ await load(); chrome(); render(); }catch(e){ say('تعذر تحميل المحتوى'); }
 }

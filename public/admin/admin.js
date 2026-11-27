@@ -236,7 +236,7 @@ function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, a
         `<td>${blk(s=>`<label class="sw"><input type="checkbox" data-a="tog"${s.st==='on'?' checked':''}${dis}><span></span></label><span class="nm">${TNAME[s.t]}</span><span class="stb ${s.st==='on'?'open':''}">${s.st==='on'?'مشترك':s.st==='wait'?'منتظر':'غير مشترك'}</span>${s.r&&s.r.promo?`<small class="sbpr">${s.r.by==='promo'?'فُعّل بكود':'كود'}: <b dir="ltr">${esc(s.r.promo)}</b>${s.r.by==='promo'?'':' · '+ar(s.r.price||0)+' جنيه'}</small>`:s.r&&s.r.price?`<small class="sbpr">${ar(s.r.price)} جنيه</small>`:''}`)}</td>`+
         `<td class="u-dt">${blk(s=>fmtD(s.r&&s.r.at)||'—')}</td>`+
         `<td>${blk(s=>s.r&&s.r.receipt?`<button type="button" class="ghost" data-a="rc">عرض الإيصال</button>`:'—')}</td>`+(j?'':last)+'</tr>'; }).join('');
-    const addRow=`<tr data-p="${esc(P)}" class="u-addk">`+(K.length?'':first)+`<td colspan="5" class="u-akc"><button type="button" class="ghost" data-a="addk"${dis}>+ إضافة طالب</button></td>`+(K.length?'':last)+'</tr>';
+    const addRow=`<tr data-p="${esc(P)}" class="u-addk">`+(K.length?'':first)+`<td colspan="6" class="u-akc"><button type="button" class="ghost" data-a="addk"${dis}>+ إضافة طالب</button></td>`+(K.length?'':last)+'</tr>';
     return rowsK+addRow; }).join(''); }
 const refreshUsers=async()=>{ const ac=await api('/admin/accounts'); if(ac&&ac.accounts) SRV.accounts=ac.accounts; await loadSubs(); };
 $('#u-q').addEventListener('input',drawUsers);
@@ -443,7 +443,7 @@ boot().catch(e=>{ $('#where').textContent='الصفحة ما اتحمّلتش ك
 
 /* ---- المحررين (2026-11-26): editors of the sound / picture libraries. They live on the library Worker (easystudy-recorder); the dashboard signs in there as "admin" with the same admin code. ---- */
 const ED={url:'https://easystudy-recorder.marwasleem.workers.dev',tok:''};
-const ED_LIBS=[['ar','مكتبة أصوات العربي'],['en','مكتبة أصوات الإنجليزي'],['pics','مكتبة الصور']], ED_MODES=[['ready','الأصوات الجاهزة'],['rec','تسجيل الأصوات']];
+const ED_LIBS=[['ar','مكتبة أصوات العربي'],['en','مكتبة أصوات الإنجليزي'],['pics','مكتبة الصور']], ED_MODES=[['ready','الأصوات الجاهزة'],['rec','تسجيل الأصوات']], ED_TABS=[['words','تاب الكلمات'],['texts','تاب محتوى الدروس']];
 async function edApi(method,path,body){
   if(!ED.tok){ const r=await fetch(ED.url+'/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:'admin',pw:tokGet()})}).catch(()=>null); const d=r&&await r.json().catch(()=>null); if(!d||!d.token) return null; ED.tok=d.token; }
   const r=await fetch(ED.url+path,{method,headers:{'x-token':ED.tok,...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined}).catch(()=>null);
@@ -453,21 +453,21 @@ async function edApi(method,path,body){
 const edChecks=(sel,list,on)=>list.map(([v,t])=>`<label class="sw"><input type="checkbox" data-${sel}="${v}"${on&&on.includes(v)?' checked':''}><span></span> ${t}</label>`).join('');
 const edPick=(root,sel)=>[...root.querySelectorAll(`[data-${sel}]`)].filter(c=>c.checked).map(c=>c.dataset[sel]);
 async function edLoad(){
-  $('#ed-perm-new').innerHTML='<div>'+edChecks('lib',ED_LIBS)+'</div><div>'+edChecks('mode',ED_MODES)+'</div>';
+  $('#ed-perm-new').innerHTML='<div>'+edChecks('lib',ED_LIBS)+'</div><div>'+edChecks('mode',ED_MODES)+'</div><div>'+edChecks('tab',ED_TABS,['words','texts'])+'</div>';
   const r=await edApi('GET','/api/users'), b=$('#ed-body');
-  if(!r||!r.ok){ b.innerHTML='<tr><td colspan="5">تعذر الاتصال بخادم المكتبة (تأكدي من كلمة السر)</td></tr>'; return; }
-  const us=r.data.users||[]; b.innerHTML=us.length?us.map(u=>`<tr data-u="${esc(u.user)}"><td dir="ltr"><b>${esc(u.user)}</b></td><td>${edChecks('lib',ED_LIBS,u.libs)}</td><td>${edChecks('mode',ED_MODES,u.modes)}</td><td><input type="text" dir="ltr" class="ed-pw" placeholder="تغيير الباسورد" autocomplete="off"></td><td><button type="button" data-a="save">حفظ</button> <button type="button" class="u-del" data-a="del">حذف</button></td></tr>`).join(''):'<tr><td colspan="5">لا يوجد محررين بعد</td></tr>';
+  if(!r||!r.ok){ b.innerHTML='<tr><td colspan="6">تعذر الاتصال بخادم المكتبة (تأكدي من كلمة السر)</td></tr>'; return; }
+  const us=r.data.users||[]; b.innerHTML=us.length?us.map(u=>`<tr data-u="${esc(u.user)}"><td dir="ltr"><b>${esc(u.user)}</b></td><td>${edChecks('lib',ED_LIBS,u.libs)}</td><td>${edChecks('mode',ED_MODES,u.modes)}</td><td>${edChecks('tab',ED_TABS,u.tabs||['words','texts'])}</td><td><input type="text" dir="ltr" class="ed-pw" placeholder="تغيير الباسورد" autocomplete="off"></td><td><button type="button" data-a="save">حفظ</button> <button type="button" class="u-del" data-a="del">حذف</button></td></tr>`).join(''):'<tr><td colspan="6">لا يوجد محررين بعد</td></tr>';
   const s=await edApi('GET','/api/source'); edSrc(s&&s.data);
 }
 function edSrc(s){ s=s||{}; $('#ed-src').innerHTML=[['ar','العربي'],['en','الإنجليزي']].map(([l,t])=>`<div class="sw" style="gap:.6rem"><b>${t}:</b> <button type="button" data-src="${l}:ready" class="${(s[l]||'ready')==='ready'?'sel':''}">طبّق الأصوات الجاهزة</button> <button type="button" data-src="${l}:recorded" class="${s[l]==='recorded'?'sel':''}">طبّق الأصوات المسجلة</button></div>`).join(''); }
 $('#ed-add').addEventListener('click',async()=>{ const u=$('#ed-u').value.trim().toLowerCase(), p=$('#ed-p').value.trim(), m=$('#ed-msg');
   if(!/^[a-z0-9_.\-]{2,32}$/.test(u)) return m.textContent='اسم المستخدم: حروف إنجليزي وأرقام (2 إلى 32)';
   if(p.length<6) return m.textContent='الباسورد 6 حروف على الأقل';
-  const r=await edApi('POST','/api/users',{user:u,pw:p,libs:edPick($('#ed-perm-new'),'lib'),modes:edPick($('#ed-perm-new'),'mode')});
+  const r=await edApi('POST','/api/users',{user:u,pw:p,libs:edPick($('#ed-perm-new'),'lib'),modes:edPick($('#ed-perm-new'),'mode'),tabs:edPick($('#ed-perm-new'),'tab')});
   if(r&&r.ok){ m.textContent='اتضاف المحرر ✓'; $('#ed-u').value=''; $('#ed-p').value=''; edLoad(); } else m.textContent=r&&r.status===409?'اليوزر ده موجود':'ما اتضافش، جربي تاني'; });
 $('#ed-body').addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return; const tr=b.closest('tr'), u=tr.dataset.u, m=$('#ed-msg');
   if(b.dataset.a==='del'){ if(!(await ask('حذف المحرر «'+u+'» نهائيًا؟ هيتسجّل خروجه فورًا.','حذف'))) return; const r=await edApi('DELETE','/api/users/'+encodeURIComponent(u)); m.textContent=r&&r.ok?'اتحذف ✓':'ما اتحذفش'; edLoad(); }
   if(b.dataset.a==='save'){ const pw=tr.querySelector('.ed-pw').value.trim(); if(pw&&pw.length<6) return m.textContent='الباسورد 6 حروف على الأقل';
-    const r=await edApi('PUT','/api/users/'+encodeURIComponent(u),{libs:edPick(tr,'lib'),modes:edPick(tr,'mode'),...(pw?{pw}:{})}); m.textContent=r&&r.ok?'اتحفظت الصلاحيات ✓':'ما اتحفظتش'; if(r&&r.ok) edLoad(); } });
+    const r=await edApi('PUT','/api/users/'+encodeURIComponent(u),{libs:edPick(tr,'lib'),modes:edPick(tr,'mode'),tabs:edPick(tr,'tab'),...(pw?{pw}:{})}); m.textContent=r&&r.ok?'اتحفظت الصلاحيات ✓':'ما اتحفظتش'; if(r&&r.ok) edLoad(); } });
 $('#ed-src').addEventListener('click',async e=>{ const b=e.target.closest('[data-src]'); if(!b) return; const [l,v]=b.dataset.src.split(':'); const r=await edApi('PUT','/api/source',{[l]:v}); if(r&&r.ok){ edSrc(r.data); toast('اتطبّق على التطبيقين'); } else toast('ما اتطبقش، جربي تاني'); });
 if(!$('#p-editors').hidden) edLoad();   // opened straight on this tab (refresh / #editors)

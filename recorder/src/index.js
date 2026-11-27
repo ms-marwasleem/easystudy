@@ -59,29 +59,39 @@ const cached = async (req, ctx, build) => { // 15 s edge cache so many app loads
 // KV: usr:<name> {salt,h,libs,modes,ts} (password only as PBKDF2 hash), idx:u = public list of editors, tok:<sha256 of token> = session,
 //     a:/m: = sound bytes + meta under ids "<rec|rdy>~<lib>~<slot>", idx:<rec|rdy>-<lib> = what is in each store, pub:<rec|rdy>-<lib> = the public manifest of the store,
 //     cfg:src = {ar:'ready'|'recorded', en:...} THE one place the apps read to know which store they play (dashboard + library admin both write it), pub:split-<lib> = applied splits.
+const TABS = ['words', 'texts']; // the two tabs under each subject in the sound libraries: «الكلمات» / «محتوى الدروس» (per editor; editors saved before this existed get both)
 const LIBS = ['ar', 'en', 'pics'], SOUND_LIBS = ['ar', 'en'], STORES = { rec: 'rec', rdy: 'ready' };
 const STUDY = env => (env.STUDY_ORIGIN || 'https://easystudy.marwasleem.workers.dev').replace(/\/$/, '');
 const pbk = async (pw, salt) => { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']); const d = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 20000 }, k, 256); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); };
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const okName = n => /^[A-Za-z0-9_.\-]{2,32}$/.test(n || '');
-async function adminCodeOk(env, code) { // the dashboard admin code is checked by the app Worker itself, so no second copy of it is kept here
-  if (!code) return false;
+async function adminCodeOk(env, code) { // returns 'ok' | 'wrong' | 'svc' (the app Worker could not be reached / answered something else). The dashboard admin code is checked by the app Worker itself, so no second copy of it is kept here
+  if (!code) return 'wrong';
   const u = STUDY(env) + '/api/admin/stats', o = { headers: { authorization: 'Bearer ' + code } };
-  try { const r = env.STUDY_SVC ? await env.STUDY_SVC.fetch(u, o) : await fetch(u, o); return r.ok; } catch (e) { return false; } // service binding: a Worker cannot fetch another workers.dev Worker of the same account by URL
+  try {
+    const r = env.STUDY_SVC ? await env.STUDY_SVC.fetch(u, o) : await fetch(u, o); // service binding: a Worker cannot fetch another workers.dev Worker of the same account by URL
+    if (r.ok) return 'ok';
+    if (r.status === 401 || r.status === 403) return 'wrong';
+    return 'svc';
+  } catch (e) { return 'svc'; }
 }
 async function login(req, env) {
   const kv = env.REC; let b; try { b = await req.json(); } catch (e) { return J({ error: 'bad' }, 400); }
-  let name = String(b.user || '').trim().toLowerCase(); const pw = String(b.pw || '').trim();
+  let name = String(b.user || '').trim().toLowerCase(); const pw = String(b.pw || '').trim(), lib = String(b.lib || '');
   if (!pw) return J({ error: 'auth' }, 401);
   if (!name) name = 'admin'; // empty username = the admin: only the dashboard admin code is checked below (an empty name can never reach the editors' branch)
   let rec = null;
-  if (name === 'admin') { if (!(await adminCodeOk(env, pw))) return J({ error: 'auth' }, 401); }
-  else { const u = await kv.get('usr:' + name, 'json'); if (!u || (await pbk(pw, u.salt)) !== u.h) return J({ error: 'auth' }, 401); rec = u; }
+  if (name === 'admin') { const r = await adminCodeOk(env, pw); if (r === 'svc') return J({ error: 'server' }, 503); if (r !== 'ok') return J({ error: 'auth' }, 401); }
+  else {
+    const u = await kv.get('usr:' + name, 'json'); if (!u || (await pbk(pw, u.salt)) !== u.h) return J({ error: 'auth' }, 401);
+    if (LIBS.includes(lib) && (!(u.libs || []).includes(lib) || !(u.modes || []).length)) return J({ error: 'lib' }, 403); // right password, but this library is not allowed for this account
+    rec = u;
+  }
   const token = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
   await kv.put('tok:' + (await sha(token)), JSON.stringify({ u: name }), { expirationTtl: 60 * 60 * 24 * 30 });
   return J({ ok: true, token, ...view(name, rec) });
 }
-const view = (name, u) => name === 'admin' ? { user: 'admin', admin: true, libs: LIBS, modes: ['rec', 'ready'] } : { user: name, admin: false, libs: u.libs || [], modes: u.modes || [] };
+const view = (name, u) => name === 'admin' ? { user: 'admin', admin: true, libs: LIBS, modes: ['rec', 'ready'], tabs: TABS } : { user: name, admin: false, libs: u.libs || [], modes: u.modes || [], tabs: u.tabs || TABS };
 async function who(req, env) {
   const t = req.headers.get('x-token'); if (!t) return null;
   const s = await env.REC.get('tok:' + (await sha(t)), 'json'); if (!s) return null;
@@ -108,14 +118,14 @@ async function handleNew(req, env, url, p, me, ctx) {
     const idx = (await kv.get('idx:u', 'json')) || {}, old = await kv.get('usr:' + name, 'json');
     if (m === 'DELETE') { await kv.delete('usr:' + name); delete idx[name]; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true }); }
     if (m === 'POST' || m === 'PUT') {
-      const b = await req.json().catch(() => ({})), libs = (b.libs || []).filter(x => LIBS.includes(x)), modes = (b.modes || []).filter(x => x === 'rec' || x === 'ready');
+      const b = await req.json().catch(() => ({})), libs = (b.libs || []).filter(x => LIBS.includes(x)), modes = (b.modes || []).filter(x => x === 'rec' || x === 'ready'), tabs = Array.isArray(b.tabs) ? b.tabs.filter(x => TABS.includes(x)) : ((old && old.tabs) || TABS);
       if (m === 'POST' && old) return J({ error: 'exists' }, 409);
       if (m === 'PUT' && !old) return J({ error: 'none' }, 404);
       let salt = old && old.salt, h = old && old.h;
       if (b.pw) { if (String(b.pw).length < 6) return J({ error: 'short-pw' }, 400); salt = crypto.randomUUID(); h = await pbk(String(b.pw), salt); }
       if (!h) return J({ error: 'pw-needed' }, 400);
-      await kv.put('usr:' + name, JSON.stringify({ salt, h, libs, modes, ts: (old && old.ts) || Date.now() }));
-      idx[name] = { user: name, libs, modes, ts: (old && old.ts) || Date.now() }; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true });
+      await kv.put('usr:' + name, JSON.stringify({ salt, h, libs, modes, tabs, ts: (old && old.ts) || Date.now() }));
+      idx[name] = { user: name, libs, modes, tabs, ts: (old && old.ts) || Date.now() }; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true });
     }
   }
   if (p === '/api/source') { // THE choice «apps play ready or recorded sounds», per library; one key, written from the dashboard and from the library admin page

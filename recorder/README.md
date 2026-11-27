@@ -16,3 +16,10 @@ pics.html = picture library (same password). Worker keeps replaced pictures in K
 - Uploads / recordings / deletes save straight in KV: the apps see them within about a minute, no publish.
 - Editors API (admin): `GET /api/users`, `POST /api/users`, `PUT/DELETE /api/users/<name>`.
 - Local test: `wrangler dev --var STUDY_ORIGIN:<fake admin check server>`.
+
+## Library v2 (2026-11-27) — local, not published
+- Page = store tabs (أصوات مسجلة / جاهزة) > subject tabs (ar: العربي، الرياضيات; en: الإنجليزي، الإنجليزي AL، الرياضيات بالإنجليزي) > two tabs «الكلمات» / «محتوى الدروس». Data: `public/lib-ar.json`, `public/lib-en.json`, built by `python3 tools/lib-data/build_lib_data.py` (rerun when lessons change).
+- Words: one alphabetical list, a word never repeats; the same word in several subjects = ONE unit (`subs`), one origin: the other subjects' files are `alt`, which the app already maps to the origin sound. Texts (`محتوى الدروس`): every sentence/reading/chant/story text with its own audio (no question headers/instructions), one field with the full text.
+- Editors have `tabs` (words/texts) next to libs/modes; dashboard «المحررين» has the checkboxes; editors saved before get both. (UI-level limit: the sound endpoints do not know which tab a key belongs to.)
+- Login: body `{user,pw,lib}`; empty user = admin (dashboard admin code, verified through the STUDY_SVC binding). Errors: 401 `auth` (wrong), 403 `lib` (library not allowed for this editor), 503 `server` (the app Worker did not answer / answered an error). The page prints each with ✗.
+- Frame orange = has sound, grey = none. Row buttons from the right edge: سماع، تسجيل (recorded tab only)، رفع، حذف (+ رجوع للأصلي in the ready tab).

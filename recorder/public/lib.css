@@ -1,29 +1,31 @@
-:root{--bg:#FFFFFF;--ink:#1B2530;--soft:#5E6C7B;--line:#E1E7EE;--blue:#1F6FD1;--rec:#D8452F;--ok:#1E8A5E;--okbg:#E9F7EF;--grey:#B5BEC8;--font:'Noto Naskh Arabic','Geeza Pro','Traditional Arabic',serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121920;--ink:#EAF0F6;--soft:#9BAABA;--line:#2C3845;--blue:#6AA8F2;--rec:#FF7A63;--ok:#4CC794;--okbg:#14291F;--grey:#4A5663;color-scheme:dark}}
+/* Library look = the Easy Words style (pill tabs: orange filled when selected, orange outline otherwise, dark text, cream page). Colours are the theme.css tokens of the app (--cream, --orange2, --t-dark). */
+:root{--bg:#FBEFD3;--paper:#FFFBF0;--ink:#2E1B0C;--soft:#7A5B3E;--line:#EAD6AA;--orange:#FF7A12;--orange-soft:#FFC23D;--blue:#FF7A12;--rec:#D8452F;--ok:#1E8A5E;--grey:#B5ABA0;--font:'Baloo Bhaijaan 2','Geeza Pro','Tahoma',sans-serif;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.6;padding-block:16px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.nav{display:flex;gap:14px;font-size:16px}.nav a{color:var(--blue)}
-.tabs{display:flex;gap:8px}.tab{font:inherit;font-size:17px;padding:6px 18px;border-radius:999px;border:2px solid var(--blue);background:none;color:var(--blue);cursor:pointer}.tab.on{background:var(--blue);color:#fff}
-.admin{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.srcbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{font:inherit;font-size:16px;border:2px solid var(--blue);background:none;color:var(--blue);border-radius:8px;padding:3px 14px;cursor:pointer}.btn.sel{background:var(--blue);color:#fff}.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;gap:14px;font-size:16px}.nav a{color:var(--orange);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{font:inherit;font-size:17px;font-weight:700;padding:4px 18px;border-radius:999px;border:2px solid var(--orange);background:none;color:var(--ink);cursor:pointer}.tab.on{background:var(--orange)}
+.tab.sub{font-size:16px;padding:2px 16px}
+.admin{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}.srcbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--orange);background:none;color:var(--ink);border-radius:999px;padding:2px 16px;cursor:pointer}.btn.sel{background:var(--orange)}.btn:disabled{opacity:.4;cursor:default}
 .x{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;margin-inline-start:auto}
-.bar{display:flex;gap:10px;align-items:center}.bar input{flex:1;min-width:0;width:0;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg);color:var(--ink)}
+.bar{display:flex;gap:10px;align-items:center}.bar input{flex:1;min-width:0;width:0;font:inherit;font-size:18px;border:2px solid var(--line);border-radius:999px;padding:4px 14px;background:var(--paper);color:var(--ink)}
 #msg{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;max-width:min(92vw,520px);padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:16px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 #msg:empty{display:none}#msg.ok{background:var(--ok);color:#fff}#msg.rec{background:var(--rec);color:#fff}
-details.sec>summary{font-size:20px;font-weight:700;padding:8px 0;border-bottom:2px solid var(--blue);cursor:pointer}
-/* one unit = word + its syllables; a line closes it, so it is clear which belong together */
-.unit{padding:12px 0;border-bottom:2px solid var(--line)}
-.row{display:flex;align-items:flex-end;gap:10px;margin-bottom:8px}.unit .row:last-of-type{margin-bottom:0}
+/* one unit = word + its syllables; a thin line closes it, so it is clear which belong together */
+.unit{padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-direction:row;align-items:flex-end;gap:10px;margin-bottom:8px}.unit .row:last-of-type{margin-bottom:0}
 .cell{flex:1;min-width:0}.lab{font-size:14px;color:var(--soft)}
-/* all buttons on the right edge of the page (RTL: the end of the row is the left, so the row is forced LTR-reversed) */
-.row{flex-direction:row-reverse}   /* RTL page: row-reverse puts the buttons at the right edge, the frame fills the rest */
-.btns{display:flex;flex-direction:row-reverse;gap:6px;flex:none}
-.frame{box-sizing:border-box;min-height:44px;width:100%;border:2px solid var(--grey);border-radius:10px;padding:4px 12px;font:inherit;font-size:24px;font-weight:700;background:var(--bg);color:var(--ink);display:flex;align-items:center}
-.frame.ok{border-color:#7BD3A6;background:var(--okbg)}.frame.no{border-color:var(--grey)}
+/* RTL page: the first thing in each row is its rightmost: the buttons (listen, record, upload, delete), then the frame */
+.btns{display:flex;flex-direction:row;gap:6px;flex:none}
+.frame{box-sizing:border-box;min-height:44px;width:100%;border:2px solid var(--grey);border-radius:10px;padding:4px 12px;font:inherit;font-size:24px;font-weight:700;background:var(--paper);color:var(--ink);display:flex;align-items:center}
+.frame.txt{font-size:20px;font-weight:500;line-height:1.7;padding:8px 12px;align-items:flex-start}
+.frame.ok{border-color:var(--orange)}.frame.no{border-color:var(--grey)}
 input.frame.syl{font-size:20px;direction:rtl}
 .tag{font-size:13px;color:var(--rec);font-weight:700;margin-top:4px}
-.ib{width:42px;height:42px;border-radius:50%;border:2px solid var(--blue);background:none;color:var(--blue);display:inline-flex;align-items:center;justify-content:center;padding:0;position:relative;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.ib{box-sizing:border-box;width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--orange);background:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;position:relative;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.ib.rec{border-color:var(--rec);color:var(--rec)}.ib.live{background:var(--rec);color:#fff}.ib.mine{border-color:var(--ok);color:var(--ok)}.ib.off{border-color:var(--grey);color:var(--grey)}.ib.on{background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.ib.rec{border-color:var(--rec);color:var(--rec)}.ib.live{background:var(--rec);color:#fff}.ib.off{border-color:var(--grey);color:var(--grey)}.ib.on{background:var(--orange-soft)}
 .ib input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.moreb{align-self:center}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+body[data-lib=en] .frame{direction:ltr;text-align:left}
