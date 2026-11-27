@@ -1,4 +1,4 @@
-/* EASY WORDS — the lesson screen. It IS the curriculum app's lesson screen (js/lesson.js tab bar + js/vocab.js words template: say the word 3 times with its syllables,
+/* EASY WORDS — the lesson screen. It IS the curriculum app's lesson screen (js/lesson.js tab bar + js/vocab.js words template: say the word 2 times with its syllables,
    helper buttons, then the child writes it). Only two tabs: Words (that template, untouched) and Practice (js/words-practice.js). */
 TABS.practice=['Practice','quiz']; PARTS.push(['practice','Practice']);
 // the dots under the question: one per QUESTION of the round, a gap between the groups; the one on screen is solid; tap a dot to go to that question

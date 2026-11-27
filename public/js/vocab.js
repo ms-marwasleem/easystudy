@@ -170,7 +170,7 @@ async function vTeach(){
   try{
     await vSleep(500,run);
     $('.vword').classList.add('lit'); await sayHead(v); if(run!==vs.run) return; $('.vword').classList.remove('lit'); await vSleep(800,run);
-    const reps=LESSON.vocabRepeats||3;   // fixed order: word once, then (parts -> whole word) x3
+    const reps=2;   // fixed order: word once, then (parts -> whole word) x2 (Marwa 2026-11-27; both apps, every lesson - the data's vocabRepeats is not read)
     for(let rep=1;rep<=reps;rep++){
       vStatus(isAr()?`${tr('Read with me!')} ${num(rep)}/${num(reps)}`:`Read with me! ${rep}/${reps}`);
       if(ltAnim()) await new Promise(r=>G.to('.vword .lt',{opacity:0,duration:.2,onComplete:r}));

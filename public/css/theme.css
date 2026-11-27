@@ -800,6 +800,7 @@
   --fs-welcome-wl-tag:clamp(1.25rem,min(5.4vw,4.4vh),1.9rem);
   --fs-welcome-wl-tag-2:clamp(1rem,min(4.2vw,3.2vh),1.3rem);
   --fs-words-epm-b:clamp(1.3rem,3.4vh,2rem);
+  --fs-qlink-cols:clamp(1.7rem,7.4cqw,2.8rem);
   --fs-words-ew-title:clamp(1.5rem,4.2vw,2.5rem);
   --fs-words-ew-title-2:clamp(.95rem,3vw,1.3rem);
   --fs-words-outline:clamp(.9rem,3.1vw,1.25rem);

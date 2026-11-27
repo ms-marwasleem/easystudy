@@ -802,6 +802,7 @@
   --fs-welcome-wl-tag:clamp(1.25rem,min(5.4vw,4.4vh),1.9rem);
   --fs-welcome-wl-tag-2:clamp(1rem,min(4.2vw,3.2vh),1.3rem);
   --fs-words-epm-b:clamp(1.3rem,3.4vh,2rem);
+  --fs-qlink-cols:clamp(1.7rem,7.4cqw,2.8rem);
   --fs-words-ew-title:clamp(1.5rem,4.2vw,2.5rem);
   --fs-words-ew-title-2:clamp(.95rem,3vw,1.3rem);
   --fs-words-outline:clamp(.9rem,3.1vw,1.25rem);
@@ -4519,6 +4520,13 @@ body.ws-typing #lesson .quiz>*{flex:none}
 body.ws-typing #lesson .quiz>.qplay{flex:1 1 0;min-height:0;height:auto!important}
 /* any other text box on a question (e.g. English AL "correct word"): the sheet scrolls inside its room, and js/core.js kbShow brings the box into sight */
 body.kb-open:not(.ws-typing) #lesson .quiz{overflow-y:auto;overscroll-behavior:contain}
+
+/* POINTER ARROW (Marwa, lost in the unified system, restored 2026-11-27): while the keyboard is closed, a bouncing arrow stands above the place to write next, so the child knows to tap there and type.
+   It goes away as soon as the keyboard opens (body.ws-typing / kb-open). Pure CSS on the one word component: every place that writes a word gets it. */
+#lesson .ws .lt.hid.cur{position:relative}
+#lesson .ws .lt.hid.cur::before{content:"";position:absolute;left:50%;top:-.34em;width:.3em;height:.3em;margin-left:-.15em;background:var(--ws-now);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none;animation:wsarrow .9s ease-in-out infinite alternate}
+body:is(.ws-typing,.kb-open) #lesson .ws .lt.hid.cur::before{display:none}
+@keyframes wsarrow{from{transform:translateY(-.08em)}to{transform:translateY(.1em)}}
 /* ===== css/welcome.css ===== */
 /* ---------- WELCOME (first launch: curriculum, parent account, child profile) + the child button on the home page ----------
    Look = the game's settings screen: orange/yellow swirl, big glossy orange buttons (.pill), white words with a dark outline. rem / vh / vw only. */
@@ -4833,6 +4841,10 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 
 /* link board in rows (tags/words above, pictures below): the two rows breathe, never stuck together (Ahmed 2026-11-08) */
 .qlink:not(.cols){gap:clamp(1.25rem,7cqh,7rem)}   /* room between the row of words and the row of pictures (Ahmed 2026-11-09; 7cqh not 26cqh: at 1100x720 the pictures row collapsed to 5px, Ahmed 2026-11-13) */
+/* link board in columns (tall phone): the words tile uses the free room beside it (narrower gap, tile fills its column) and the word is bigger, so it reads clearly (Marwa 2026-11-27) */
+.qlink.cols{gap:clamp(1.2rem,9cqw,4rem)}
+.qlink.cols .qlkw:not(.pw){justify-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center}
+.qlink.cols .qlkw:not(.pw) b{font-size:var(--fs-qlink-cols)}
 
 /* words sit INSIDE their box, centred, with room for the harakat above and below (Ahmed 2026-11-09, whole app): Arabic needs a taller line than the 1.1-1.15 the boxes used, or the kasra / shadda hang out of the bottom */
 .qch.wd{display:flex!important;align-items:center;justify-content:center;text-align:center}
@@ -5415,4 +5427,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"2795cde29d"}
+:root{--app-build:"62f65bb894"}

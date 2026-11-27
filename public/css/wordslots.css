@@ -79,3 +79,10 @@ body.ws-typing #lesson .quiz>*{flex:none}
 body.ws-typing #lesson .quiz>.qplay{flex:1 1 0;min-height:0;height:auto!important}
 /* any other text box on a question (e.g. English AL "correct word"): the sheet scrolls inside its room, and js/core.js kbShow brings the box into sight */
 body.kb-open:not(.ws-typing) #lesson .quiz{overflow-y:auto;overscroll-behavior:contain}
+
+/* POINTER ARROW (Marwa, lost in the unified system, restored 2026-11-27): while the keyboard is closed, a bouncing arrow stands above the place to write next, so the child knows to tap there and type.
+   It goes away as soon as the keyboard opens (body.ws-typing / kb-open). Pure CSS on the one word component: every place that writes a word gets it. */
+#lesson .ws .lt.hid.cur{position:relative}
+#lesson .ws .lt.hid.cur::before{content:"";position:absolute;left:50%;top:-.34em;width:.3em;height:.3em;margin-left:-.15em;background:var(--ws-now);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none;animation:wsarrow .9s ease-in-out infinite alternate}
+body:is(.ws-typing,.kb-open) #lesson .ws .lt.hid.cur::before{display:none}
+@keyframes wsarrow{from{transform:translateY(-.08em)}to{transform:translateY(.1em)}}
