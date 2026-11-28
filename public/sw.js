@@ -180,7 +180,7 @@ self.addEventListener('sync', e => e.waitUntil(sync()));           // the moment
 // install: only the first screens' files (small) are waited for; the rest goes on in the background (sync)
 self.addEventListener('install', e => { self.skipWaiting(); sync().catch(() => {}); e.waitUntil(Promise.race([codeReady, new Promise(r => setTimeout(r, 25000))])); });
 // the old caches of the previous design of this file are dropped (the new ones hold the same files)
-self.addEventListener('activate', e => e.waitUntil(Promise.all(['es-app', 'es-media'].map(n => caches.delete(n).catch(() => {}))).then(() => self.clients.claim()).then(() => sync())));
+self.addEventListener('activate', e => e.waitUntil(Promise.all(['es-app', 'es-media'].map(n => caches.delete(n).catch(() => {}))).then(() => self.clients.claim()).then(() => { sync(); })));   // the download is NOT waited for here: fetch events do not start until activation ends
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
