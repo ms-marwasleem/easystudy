@@ -119,21 +119,36 @@ async function composeFiles(url){ const p=libPath(url); if(!p) return null;
 /* APP UPDATES — index.html carries APP_V (set when the app is published, see sync.sh); version.json says the newest. When the child moves
    to another screen the app quietly checks (a small file), and reloads itself on the home screen, where nothing can be lost
    (never during a question or while sound plays). On a local copy without APP_V nothing happens. */
-const APPV={at:0,newer:false};
+const APPV={at:0,newer:false,ready:false};
 async function appNav(screen){
-  libNav(); try{ navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('nav'); }catch(e){}
+  libNav(); const c=navigator.serviceWorker&&navigator.serviceWorker.controller; try{ c&&c.postMessage('nav'); }catch(e){}   // 'nav' also makes sw.js check for a newer version in the background
   if(!window.APP_V||!/^https?:/.test(location.protocol)) return;
   if(!APPV.newer&&Date.now()-APPV.at>LIB_EVERY){ APPV.at=Date.now();
-    try{ const v=await (await fetch('version.json',{cache:'no-cache'})).json(); if(v&&v.v&&v.v!==window.APP_V) APPV.newer=true; else if(v&&v.v) sessionStorage.removeItem('es.vtry'); }catch(e){} }
-  if(APPV.newer&&screen==='subjects'&&!document.getElementById('subjects').hidden&&!(typeof player!=='undefined'&&player.run)){
-    // at most 2 reloads in a row for an update: if the new page still is not there (a server still giving the old page for a moment),
-    // the app simply goes on with this one instead of reloading again and again (2026-11-07)
-    let n=0; try{ n=+sessionStorage.getItem('es.vtry')||0; sessionStorage.setItem('es.vtry',n+1); }catch(e){ n=9; } if(n>=2) return;
-    await swFresh(); location.reload(); }
+    try{ const v=await (await fetch('version.json',{cache:'no-cache'})).json(); if(v&&v.v&&v.v!==window.APP_V){ APPV.newer=true; try{ c&&c.postMessage('sync'); }catch(e){} } else if(v&&v.v) sessionStorage.removeItem('es.vtry'); }catch(e){} }
+  appSwap();
 }
-// the app is kept on the device (sw.js): before reloading for a new version, it drops the old files there (at most 5 s wait)
-function swFresh(){ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!c) return Promise.resolve();
-  return new Promise(ok=>{ const ch=new MessageChannel(); ch.port1.onmessage=()=>ok(); c.postMessage('update',[ch.port2]); setTimeout(ok,5000); }); }
+// the newer version is shown on the home screen, where nothing can be lost (never during a question or while sound plays). With the app kept on the device
+// (sw.js) the new files are downloaded in the background first: the page waits for the message 'es-updated' (the whole new copy is on the device) and then
+// swaps with no loading wait. Without sw.js (or a local copy) it reloads as soon as a newer version is seen.
+function appSwap(){
+  if(!window.APP_V||!(APPV.newer||APPV.ready)) return;
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller&&!APPV.ready) return;
+  const sb=document.getElementById('subjects'); if(!sb||sb.hidden||(typeof player!=='undefined'&&player.run)) return;
+  // at most 2 reloads in a row for an update: if the new page still is not there, the app simply goes on with this one (2026-11-07)
+  let n=0; try{ n=+sessionStorage.getItem('es.vtry')||0; sessionStorage.setItem('es.vtry',n+1); }catch(e){ n=9; } if(n>=2) return;
+  location.reload();
+}
+// sw.js tells the page when the whole new version is on the device ('es-updated') and how far keeping everything for no-internet use has got ('es-sync')
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data; if(!d) return;
+  if(d.type==='es-sync') window.ES_SYNC=d;
+  if(d.type==='es-updated'&&d.v&&window.APP_V&&d.v!==window.APP_V){ APPV.ready=true; appSwap(); } });
+// after sw.js is registered: asks for a check now, and (where the browser allows) for checks while the app is closed and when the connection comes back
+function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
+  try{ const c=navigator.serviceWorker.controller||reg.active; if(c) c.postMessage('sync'); }catch(e){}
+  // a long download goes on in the background: while it is not finished, the page reminds sw.js every 20 s (a phone may stop it when idle)
+  setInterval(()=>{ try{ const c=navigator.serviceWorker.controller; if(c&&(!window.ES_SYNC||window.ES_SYNC.phase!=='ready')) c.postMessage('sync'); }catch(e){} },20000); }
+// a connection that comes back: check at once
+addEventListener('online',()=>{ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c) c.postMessage('sync'); }catch(e){} });
 
 /* chipDrag: a word piece (order questions, explainer Try) can be TAPPED or DRAGGED onto the sentence line (Marwa 2026-11-03).
    A drag that ends on/near `target` = the same as a tap (b.click()); anywhere else = the piece goes back. The pager ignores these chips (book.js own list). */

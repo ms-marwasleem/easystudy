@@ -1,62 +1,142 @@
-/* THE APP ON THE DEVICE + PICTURES FROM THE LIBRARY — every request of the app passes here.
-   1. Keeping the app on the device: every file the app uses (page, design, code, lesson files, sounds, pictures, fonts) is kept on the
-      device the first time it is downloaded, and later opens take it from there at once, even with a slow or no internet.
-      Kept per published version: version.json (written by sync.sh) names the newest version, media.json lists every sound/picture with a
-      fingerprint. When the page sees a newer version (lib.js appNav) it asks this file to 'update': the kept page/design/code/lesson files are
-      dropped, and only the sounds/pictures whose fingerprint changed; then the page reloads with the new version. Never an old app after a publish.
-      A local copy (no version.json, e.g. a preview) is never served from the device first: it always downloads, the kept copy is only for no internet.
-   2. Pictures from the library: anything under data/ ending .png/.jpg/.webp is first looked up in the picture library (Cloudflare Worker
-      "easystudy-recorder", page pics.html), which keeps the pictures Ahmed replaced, each under the file it replaces (its path under data/),
-      or an alias (use the picture of another path). The list of replaced pictures is kept on the device; nothing ever waits for it:
-      while it is not known yet, or the library is down, the file shipped inside the app is shown. */
+/* THE APP ON THE DEVICE, WORKING WITH NO INTERNET — every request of the app passes here.   (rewritten 2026-11-28)
+   1. The whole app is kept on the device: page, design, code, every lesson file, picture and sound. sync.sh writes files.json (every file with a short
+      fingerprint) and version.json (the newest version). This file compares files.json with what the device already holds and downloads ONLY what is
+      missing or changed, in stages: (a) page + design + code + lesson files (small, kept as one whole new version at once, never half old/half new),
+      (b) pictures, (c) sounds (the big part), (d) the library's replaced pictures/sounds. Progress is saved, so an interrupted download goes on where it stopped.
+   2. Opening: a kept file is answered AT ONCE, nothing waits for the network. The check for a newer version runs quietly in the background on every open,
+      on every screen change (page message 'nav'), when the connection comes back (sync event) and, where the browser allows it, periodically while the app is closed.
+      When the newer version is complete on the device, the page is told and shows it on the home screen (lib.js appNav) without any loading screen.
+      iPhone/iPad Safari cannot run anything while the app is closed: there the update happens the moment the app is opened next, in the background.
+   3. A request never fails with an error from here: kept file, else network, else a plain 504 answer (a page request falls back to the kept app page).
+   A local copy (no version.json, e.g. a preview) is never served from the device first: it always downloads, the kept copy is only for no internet.
+   Pictures from the library (Cloudflare Worker "easystudy-recorder", page pics.html): anything under data/ ending .png/.jpg/.webp is first looked up in the
+   picture library, which keeps the pictures Ahmed replaced, each under the file it replaces or an alias. The list is kept on the device; nothing waits for it. */
 const LIB = 'https://easystudy-recorder.marwasleem.workers.dev';
 const WORDS = /easywords/i.test(self.location.hostname);   // the Easy Words site (its own Worker) shows its own name and icon in notifications
-const APP = 'es-app', MEDIA = 'es-media', EXT = 'es-ext';
+const FILES = 'es-files', STAGE = 'es-stage', EXT = 'es-ext', PICS = 'es-pics', LIBC = 'es-lib';
 const SCOPE = new URL(self.registration.scope).pathname;
 const at_ = p => new URL(p, self.registration.scope).href;
+const MEDIA = /\.(mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg|woff2?|ttf)$/i;
+const HOME = WORDS ? 'words.html' : 'index.html';
+const PAGES = { '': HOME, 'index.html': 'index.html', 'index': 'index.html', 'words.html': 'words.html', 'words': 'words.html' };
 
 // ---------- 1. keeping the app on the device ----------
-let ver = null, verReady = null;   // {v, files} of the app copy kept on the device; null = local copy (no version.json) or not known yet
+let ver = null, verReady = null, st = { phase: 'idle', done: 0, total: 0 };   // ver = {v} of the copy kept on the device; null = local copy / nothing kept yet
 async function meta(key, val) {
   const c = await caches.open('es-meta');
   if (val === undefined) { const r = await c.match(key); return r ? r.json() : null; }
   await c.put(key, new Response(JSON.stringify(val)));
 }
-async function latest() {   // the newest published version and its list of sounds/pictures (null on a local copy or without internet)
+const tell = m => self.clients.matchAll({ includeUncontrolled: true }).then(cs => cs.forEach(c => c.postMessage(m))).catch(() => {});
+function status(phase, done, total) { st = { phase, done, total }; tell({ type: 'es-sync', ...st }); }
+function loadVer() { return verReady || (verReady = meta('app-ver').then(v => { ver = v; }).catch(() => {})); }
+const norm = async r => (r.redirected ? new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers }) : r);   // a page may not be answered with a redirect
+async function latest() {   // the newest published version + its list of files (null on a local copy or without internet)
   const r = await fetch(at_('version.json'), { cache: 'no-store' }); if (!r.ok) return null;
   const v = await r.json(); if (!v || !v.v) return null;
-  let files = null; try { const f = await fetch(at_('media.json'), { cache: 'no-store' }); if (f.ok) files = await f.json(); } catch (e) {}
+  const f = await fetch(at_('files.json'), { cache: 'no-store' }); if (!f.ok) return null;
+  const files = await f.json(); if (!files || typeof files !== 'object') return null;
   return { v: v.v, files };
 }
-function loadVer() {
-  return verReady || (verReady = (async () => {
-    try { ver = await meta('app-ver'); } catch (e) {}
-    if (!ver) { try { ver = await latest(); if (ver) await meta('app-ver', ver); } catch (e) {} }
-  })().finally(() => { if (!ver) setTimeout(() => { verReady = null; }, 60000); }));   // not known (local copy / no internet): asked again a minute later
+// a .json answered with a web page (a missing file on the host) must never be kept: it would make a lesson fail to load for good
+async function getFile(p) {
+  const r = await norm(await fetch(at_(p), { cache: 'reload' }));
+  if (!r.ok) throw new Error(p);
+  if (/\.json$/i.test(p) && /text\/html/i.test(r.headers.get('content-type') || '')) throw new Error(p);
+  return r;
 }
-async function update() {   // the page saw a newer version: drop what changed, keep the rest
-  const nv = await latest(); if (!nv) return;
-  await caches.delete(APP);
-  const mc = await caches.open(MEDIA), same = ver && ver.files && nv.files;
-  for (const k of await mc.keys()) {
-    const p = decodeURIComponent(new URL(k.url).pathname).slice(SCOPE.length);
-    if (!same || nv.files[p] !== ver.files[p]) await mc.delete(k);
+async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const x = list[i++]; try { await fn(x); } catch (e) {} } })); }
+let running = null, again = false, codeResolve = null;
+const codeReady = new Promise(r => { codeResolve = r; });   // resolved when the app files (stage a) are in, or there is nothing to download
+function sync() {   // one run at a time; safe to call as often as wanted
+  if (running) { again = true; return running; }   // asked again during a run: one more run right after it (a newer version may have been published meanwhile)
+  running = (async () => {
+    await loadVer();
+    let nv = null; try { nv = await latest(); } catch (e) {}
+    if (!nv) { status('idle', 0, 0); return; }   // no internet / local copy: nothing to do now
+    const files = nv.files, have = (await meta('have')) || {};
+    const code = Object.keys(files).filter(p => !MEDIA.test(p) && have[p] !== files[p]);
+    const media = Object.keys(files).filter(p => MEDIA.test(p) && have[p] !== files[p]);
+    const total = code.length + media.length; let done = 0;
+    // (a) code + lessons + pages: downloaded into a waiting room, then moved in at once
+    if (code.length) {
+      status('app', 0, total);
+      const sc = await caches.open(STAGE), sh = (await meta('stage')) || {};
+      await pool(code.filter(p => sh[p] !== files[p]), 6, async p => { await sc.put(at_(p), await getFile(p)); sh[p] = files[p]; });
+      await meta('stage', sh);
+      if (code.some(p => sh[p] !== files[p])) { status('idle', 0, total); return; }   // something failed: the next run goes on from here
+      const fc = await caches.open(FILES);
+      for (const p of code) { const r = await sc.match(at_(p)); if (r) { await fc.put(at_(p), r); have[p] = files[p]; await sc.delete(at_(p)); } }
+      for (const p of Object.keys(have)) if (!(p in files)) { await fc.delete(at_(p)); delete have[p]; }   // files that no longer exist
+      await meta('stage', {}); await meta('have', have);
+      ver = { v: nv.v }; await meta('app-ver', ver); done += code.length;
+      tell({ type: 'es-updated', v: nv.v });
+    } else if (!ver || ver.v !== nv.v) { ver = { v: nv.v }; await meta('app-ver', ver); }
+    codeResolve();
+    // (b) pictures, then (c) sounds: a sound/picture that changed is downloaded again, all others stay
+    const fc = await caches.open(FILES);
+    const order = p => (/\.mp3|\.wav|\.ogg|\.m4a/i.test(p) ? 1 : 0);
+    media.sort((a, b) => order(a) - order(b) || (a < b ? -1 : 1));
+    let since = 0;
+    status('media', done, total);
+    await pool(media, 5, async p => {
+      await fc.put(at_(p), await norm(await getFile(p))); have[p] = files[p]; done++;
+      if (++since >= 50) { since = 0; await meta('have', have); status('media', done, total); }
+    });
+    await meta('have', have);
+    for (const p of Object.keys(have)) if (!(p in files)) { await fc.delete(at_(p)); delete have[p]; }
+    await meta('have', have);
+    // (d) what Ahmed replaced in the libraries (pictures + sounds): kept too, so they work with no internet
+    status('library', done, total);
+    try { await libKeep(); } catch (e) {}
+    status('ready', total, total);
+  })().catch(() => status('idle', 0, 0)).finally(() => { running = null; codeResolve(); if (again) { again = false; sync(); } });
+  return running;
+}
+const FONTCSS = ['https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@600;800&family=Chewy&family=Luckiest+Guy&family=Bubblegum+Sans&family=Gochi+Hand&family=Noto+Naskh+Arabic:wght@400;700&display=swap',
+  'https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;600;800&family=Luckiest+Guy&family=Noto+Naskh+Arabic:wght@400;700&display=swap'];
+async function fontsKeep() {   // the Google fonts of both apps (the page asks for them the same way): kept so the first offline open already has them
+  for (const u of FONTCSS) {
+    const c = await caches.open(EXT); let r = await c.match(u); if (!r) { r = await fetch(u); if (r.ok) await c.put(u, r.clone()); }
+    const css = await r.clone().text();
+    await pool([...new Set(css.match(/https:\/\/fonts\.gstatic\.com[^)'"\s]+/g) || [])], 4, async f => { if (!(await c.match(f))) { const x = await fetch(f); if (x.ok) await c.put(f, x); } });
   }
-  ver = nv; await meta('app-ver', ver);
 }
-// a kept file at once; otherwise downloaded and kept. On a local copy: always downloaded, the kept one only when there is no internet
+async function libKeep() {
+  try { await fontsKeep(); } catch (e) {}
+  await refresh(); const m = man || {};
+  const pc = await caches.open(PICS);
+  await pool(Object.entries(m).filter(([, x]) => x && !x.alias && x.ts), 4, async ([id, x]) => {
+    const u = `${LIB}/pub/p/${id}?v=${x.ts}`; if (await pc.match(u)) return; const r = await fetch(u); if (r.ok) await pc.put(u, r);
+  });
+  const ac = await caches.open(LIBC);
+  let act = null; try { const r = await fetch(LIB + '/pub/active', { cache: 'no-cache' }); if (r.ok) act = await r.json(); } catch (e) {}
+  await pool(Object.entries(act || {}).filter(([, x]) => x && x.ts), 4, async ([id, x]) => {
+    const u = `${LIB}/pub/a/${id}?v=${x.ts}`; if (await ac.match(u)) return; const r = await fetch(u); if (r.ok) await ac.put(u, r);
+  });
+}
+// sound/picture lists and Range requests (an audio element asks for pieces): answered from the kept whole file
+async function ranged(req, hit) {
+  const h = req.headers.get('range'); if (!h || !hit || hit.status !== 200) return hit;
+  const m = /bytes=(\d*)-(\d*)/.exec(h); if (!m) return hit;
+  const b = await hit.clone().arrayBuffer(), n = b.byteLength;
+  let s = m[1] === '' ? Math.max(0, n - +m[2]) : +m[1], e = m[1] === '' || m[2] === '' ? n - 1 : Math.min(+m[2], n - 1);
+  if (s > e || s >= n) return new Response('', { status: 416, headers: { 'Content-Range': 'bytes */' + n } });
+  return new Response(b.slice(s, e + 1), { status: 206, headers: { 'Content-Type': hit.headers.get('content-type') || 'application/octet-stream', 'Content-Range': `bytes ${s}-${e}/${n}`, 'Content-Length': String(e - s + 1), 'Accept-Ranges': 'bytes' } });
+}
+const gone = () => new Response('', { status: 504, statusText: 'Offline' });   // never an error thrown out of this file
+// a kept file at once; otherwise downloaded and kept. On a local copy: downloaded first, the kept one only when there is no internet
 async function keep(name, req, key) {
   await loadVer();
-  const c = await caches.open(name), k = key || req;
-  if (ver || name === EXT) { const hit = await c.match(k); if (hit) return hit; }
+  const c = await caches.open(name), k = key || (typeof req === 'string' ? req : req.url.split('#')[0].split('?')[0]);
+  const hit = ver || name === EXT ? await c.match(k) : null;
+  if (hit) return typeof req === 'string' ? hit : ranged(req, hit);
   try {
-    let r = await fetch(req, name === EXT ? undefined : { cache: 'no-cache' });
-    if (r.redirected) r = new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers });   // a page may not be answered with a redirect
-    // a .json answered with a web page (a missing file on the host) must never be kept: it would make a lesson fail to load for good
-    const bad = r.ok && /\.json(\?|$)/i.test(new URL(typeof req === 'string' ? req : req.url, self.location.href).pathname) && /text\/html/i.test(r.headers.get('content-type') || '');
+    const r = await norm(await fetch(req, name === EXT ? undefined : { cache: 'no-cache' }));
+    const bad = r.ok && /\.json(\?|$)/i.test(new URL(k).pathname) && /text\/html/i.test(r.headers.get('content-type') || '');
     if (!bad && (r.ok || r.type === 'opaque')) c.put(k, r.clone()).catch(() => {});
     return r;
-  } catch (e) { const hit = await c.match(k); if (hit) return hit; throw e; }
+  } catch (e) { const h2 = await c.match(k); return h2 ? (typeof req === 'string' ? h2 : ranged(req, h2)) : gone(); }
 }
 
 // ---------- 2. pictures from the library ----------
@@ -70,68 +150,61 @@ function refresh() {   // one small request for the list of replaced pictures, i
     .then(m => { man = m; meta('pics-man', m).catch(() => {}); }).catch(() => { if (!man) man = {}; }).finally(() => { at = Date.now(); pending = null; });
   return pending;
 }
-async function sync() {   // the saved list is used as is; no picture ever waits for the library
+async function sync_() {   // the saved list is used as is; no picture ever waits for the library
   if (!man) { const s = await stored(); if (s) { man = s; at = 0; } }
   if (!man) refresh();
 }
 async function pic(url) {   // picture bytes kept on the device per version; downloaded again only when its number changes
-  try { const c = await caches.open('es-pics'), hit = await c.match(url); if (hit) return hit; const r = await fetch(url); if (r.ok) c.put(url, r.clone()).catch(() => {}); return r; } catch (e) { return fetch(url); }
+  const c = await caches.open(PICS), hit = await c.match(url); if (hit) return hit;
+  const r = await fetch(url); if (r.ok) c.put(url, r.clone()).catch(() => {}); return r;
 }
 async function answer(req, path) {
-  await sync();
+  await sync_();
   let m = man && man[idOf(path)], p = path;
   if (m && m.alias) { p = m.alias; m = man[idOf(p)]; if (m && m.alias) m = null; }   // one step only
   if (m && !m.alias) {
     try { const r = await pic(`${LIB}/pub/p/${idOf(p)}?v=${m.ts}`); if (r.ok) return r; } catch (e) {}
   }
-  if (p !== path) return keep(MEDIA, new Request(at_('data/' + p.split('/').map(encodeURIComponent).join('/'))));   // alias of a shipped picture
-  return keep(MEDIA, req);
+  if (p !== path) return keep(FILES, new Request(at_('data/' + p.split('/').map(encodeURIComponent).join('/'))));   // alias of a shipped picture
+  return keep(FILES, req);
 }
 
 self.addEventListener('message', e => {
-  if (e.data === 'nav' && Date.now() - at > EVERY) refresh();   // child moved to another screen
-  if (e.data === 'update') e.waitUntil(update().catch(() => {}).finally(() => { if (e.ports[0]) e.ports[0].postMessage('ok'); }));
+  if (e.data === 'nav') { if (Date.now() - at > EVERY) refresh(); e.waitUntil(sync()); }   // child moved to another screen
+  else if (e.data === 'sync') e.waitUntil(sync());
+  else if (e.data === 'status') { if (e.source) e.source.postMessage({ type: 'es-sync', ...st }); }
+  else if (e.data === 'update') e.waitUntil(sync().catch(() => {}).finally(() => { if (e.ports[0]) e.ports[0].postMessage('ok'); }));
 });
-// what the first screens need, kept the moment this file is installed (first visit, or a new version of this file): before, these were
-// downloaded on the first visit (before this file worked) and then a second time on the next open
-const FIRST = ['./', 'css/app.css', 'js/app-first.js', 'js/app-rest.js', 'data/course.json', 'data/curriculum.json', 'data/pic-frame.json', 'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png'];
-async function keepFirst() {
-  await loadVer(); if (!ver) return;   // a local copy is never served from the device first, nothing to keep ahead
-  const one = p => (p === './' ? keep(APP, new Request(at_('./')), at_('index.html')) : keep(/\.(png|webp)$/.test(p) ? MEDIA : APP, new Request(at_(p)))).catch(() => {});
-  let subj = [];
-  try { const c = await (await keep(APP, new Request(at_('data/course.json')))).clone().json(); subj = (c.subjects || []).map(x => x.file).filter(Boolean); } catch (e) {}
-  const media = Object.keys(ver.files || {}).filter(p => /^data\/(books\/[^/]+|map-page\.webp)$/.test(p));   // unit books + map paper
-  await Promise.all([...FIRST, ...subj, ...media].map(one));
-}
-// opening the app: first a quick look at version.json (at most 3 s); a newer published version = the kept copy is renewed BEFORE the page
-// is served (at most 8 s more, otherwise the kept copy opens). Before (2026-11-07) only the running page could ask for the update, so a kept
-// copy that got stuck on the loading screen could never renew itself.
-const wait = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('slow')), ms))]);
-async function openApp() {
-  await loadVer();
-  if (ver) { try { const r = await wait(fetch(at_('version.json'), { cache: 'no-store' }), 3000); const v = r.ok ? await r.json() : null;
-    if (v && v.v && v.v !== ver.v) await wait(update(), 8000); } catch (e) {} }
-  return keep(APP, new Request(at_('./')), at_('index.html'));
-}
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.race([keepFirst().catch(() => {}), new Promise(r => setTimeout(r, 20000))])); });
-// a new version of this file starts from clean kept pages/lessons (2026-11-16: a lesson that did not load on a device that had kept an older or broken copy)
-self.addEventListener('activate', e => e.waitUntil(caches.delete(APP).catch(() => {}).then(() => self.clients.claim())));
+self.addEventListener('periodicsync', e => e.waitUntil(sync()));   // browsers that allow it (Chrome/Edge/Android): while the app is closed
+self.addEventListener('sync', e => e.waitUntil(sync()));           // the moment the connection comes back
+// install: only the first screens' files (small) are waited for; the rest goes on in the background (sync)
+self.addEventListener('install', e => { self.skipWaiting(); sync().catch(() => {}); e.waitUntil(Promise.race([codeReady, new Promise(r => setTimeout(r, 25000))])); });
+// the old caches of the previous design of this file are dropped (the new ones hold the same files)
+self.addEventListener('activate', e => e.waitUntil(Promise.all(['es-app', 'es-media'].map(n => caches.delete(n).catch(() => {}))).then(() => self.clients.claim()).then(() => sync())));
 self.addEventListener('fetch', e => {
-  const r = e.request; if (r.method !== 'GET' || r.headers.has('range')) return;
+  const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== location.origin) {   // fonts and the animation library: same address = same file, kept for good
-    if (/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com)$/.test(u.hostname)) e.respondWith(keep(EXT, r).catch(() => fetch(r)));
+    if (/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com)$/.test(u.hostname)) e.respondWith(keep(EXT, r).catch(gone));
     return;
   }
   if (!u.pathname.startsWith(SCOPE)) return;
   const rel = decodeURIComponent(u.pathname.slice(SCOPE.length));
-  if (/^(version\.json|media\.json|sw\.js)$/.test(rel)) return;   // always asked fresh
+  if (/^(version\.json|files\.json|media\.json|sw\.js)$/.test(rel)) return;   // always asked fresh
   if (/^api\//.test(rel)) return;   // server answers (settings, accounts, stats...) are never kept: a kept copy showed OLD dashboard settings after a save + refresh
   const m = /^data\/(.+\.(?:png|jpe?g|webp))$/i.exec(rel);
-  if (m) e.respondWith(answer(r, m[1]).catch(() => fetch(r)));
-  else if (r.mode === 'navigate') e.respondWith((rel === '' || rel === 'index.html' ? openApp() : keep(APP, r)).catch(() => fetch(r)));
-  else if (/\.(mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg|woff2?|ttf)$/i.test(rel)) e.respondWith(keep(MEDIA, r).catch(() => fetch(r)));
-  else e.respondWith(keep(APP, r).catch(() => fetch(r)));
+  if (m) { e.respondWith(answer(r, m[1]).catch(gone)); return; }
+  if (r.mode === 'navigate') {
+    const pg = PAGES[rel];
+    if (pg) e.waitUntil(sync());   // opening the app: the check for a newer version runs in the background, the kept page shows at once
+    e.respondWith((async () => {
+      let a = await keep(FILES, new Request(at_(pg || rel), { headers: r.headers }), at_(pg || rel));
+      if (!a.ok && pg && pg !== HOME) a = await keep(FILES, new Request(at_(HOME)), at_(HOME));   // no internet and this page not kept: the app page
+      return a;
+    })().catch(gone));
+    return;
+  }
+  e.respondWith(keep(FILES, r).catch(gone));
 });
 
 // ---------- 3. notifications (2026-11-09): sent ONLY by hand from the admin page; the push carries no text, so the newest message is read from the server ----------

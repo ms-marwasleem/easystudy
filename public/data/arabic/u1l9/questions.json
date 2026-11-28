@@ -598,7 +598,7 @@
     {
      "word": "خَرُوف",
      "audio": "words/kharuf.mp3",
-     "pic": "../../pics/sheep.png",
+     "pic": "../../pics/ram.png",
      "answer": true
     }
    ]
@@ -831,7 +831,7 @@
     {
      "word": "خَرُوف",
      "audio": "words/kharuf.mp3",
-     "pic": "../../pics/sheep.png",
+     "pic": "../../pics/ram.png",
      "answer": "خَ"
     },
     {

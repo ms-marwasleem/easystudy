@@ -24,8 +24,9 @@ const ewStar=(x,y,s)=>`<g filter="url(#ews)" transform="translate(${x},${y}) sca
 function ewIcon(kind){
   if(kind==='app') return `<svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(120 120) scale(.92) translate(-120 -120) translate(0,4)">${ewT('EASY',104,106,60,9,-5)}${ewT('WORDS',120,180,66,11,2)}${ewStar(196,78,1.05)}${ewStar(28,72,.5)}</g></svg>`;
   const d=EW_SUBJ[kind]; if(!d) return ''; const sm='<g transform="translate(120 120) scale(.76) translate(-120 -120)">', e='</g></svg>';   // (the writing stays well inside the square)
-  if(d.lang==='ar') return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,120,86,60,9,-3,1)}${ewT(d.big,120,188,84,11,2,1)}${e}`;
-  if(!d.small) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.big,120,96,92,11,-3)}${ewT(d.sub,120,182,66,11,2)}${e}`;
+  if(d.lang==='ar') return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,120,90,48,8,-3,1)}${ewT(d.big,120,184,70,10,2,1)}${e}`;
+  if(!d.big) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,104,98,66,9,-5)}${ewT(d.sub,120,178,66,11,2)}${e}`;   // MATH: the size of OL / AL, the tilt and place of ENGLISH (Ahmed 2026-11-28)
+  if(!d.small) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.big,120,100,70,10,-3)}${ewT(d.sub,120,182,66,11,2)}${e}`;
   return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,88,92,35,8,-5)}${ewT(d.sub,120,178,66,11,2)}${ewT(d.big,176,134,66,9,8)}${e}`;
 }
 
@@ -64,7 +65,7 @@ function ewDrawMap(s){
   const F=EW.fold||(EW.fold={}), CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   body.innerHTML=`<div class="ew-mapbar"><button class="ew-learnpick" id="ewLearnPick" type="button">اختر مجموعة كلمات</button><button class="ew-foldall" id="ewFoldAll" type="button"></button></div>`+ewUnits(s).map(u=>`<section class="ew-unit${F['u'+s.id+u.unit]?' closed':''}" data-k="u${s.id}${u.unit}"><div class="ew-utab" role="button" tabindex="0" aria-expanded="${F['u'+s.id+u.unit]?'false':'true'}" dir="${ar?'rtl':'ltr'}"><span>${u.name}</span><i class="ew-chev">${CHEV}</i></div><div class="ew-ubody">`+u.lessons.map(l=>{
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson, fk='l'+l.id;
-    return `<div class="ew-lrow${L?'':' solo'}${F[fk]?' closed':''}" data-k="${fk}"><div class="ew-lwrap"><button class="ew-lsq${l.open?'':l.locked?' soon locked':' soon'}" data-id="${l.id}" ${l.open||l.locked?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${ar?'rtl':'ltr'}">${l.name}</span>${l.open?'':l.locked?`<i class="lk">${EW_LOCK} مقفول</i>`:'<i>قريبًا</i>'}</button>${L?`<button class="ew-lfold" type="button" aria-label="${l.name}" aria-expanded="${F[fk]?'false':'true'}">${CHEV}</button>`:''}</div>`+
+    return `<div class="ew-lrow${L?'':' solo'}${F[fk]?' closed':''}" data-k="${fk}"><div class="ew-lwrap"><button class="ew-lsq${l.open?'':l.locked?' soon locked':' soon'}" data-id="${l.id}" ${l.open||l.locked?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${ar?'rtl':'ltr'}">${lessonTitleHTML(l.name)||l.name}</span>${l.open?'':l.locked?`<i class="lk">${EW_LOCK} مقفول</i>`:'<i>قريبًا</i>'}</button>${L?`<button class="ew-lfold" type="button" aria-label="${l.name}" aria-expanded="${F[fk]?'false':'true'}">${CHEV}</button>`:''}</div>`+
       (L?`<div class="ew-words">${L.vocab.map((v,i)=>`<button class="ew-wsq" data-id="${l.id}" data-i="${i}" aria-label="${v.word}"><span class="ew-wimg">${v.img?`<img src="${v.img}" alt=""${/\.png$/i.test(v.img)?' class="cut"':''}>`:''}</span><b dir="${ar?'rtl':'ltr'}">${v.word}</b>${(VDONE[l.id]||[]).includes(v.word)?`<span class="vst">${STAR(true)}</span>`:''}</button>`).join('')}</div>`:'')+`</div>`; }).join('')+`</div></section>`).join('');
   // expand / collapse: whole map (button, top right), one unit (arrow on its tab), one lesson's words (arrow on the lesson)
   $('#ewLearnPick').addEventListener('click',()=>{ blip(600); ewTestOpen('learn'); });
@@ -78,4 +79,10 @@ function ewDrawMap(s){
   $$('#ewMapBody .ew-lsq:not(.soon)').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,0); }));
   $$('#ewMapBody .ew-lsq.locked').forEach(b=>b.addEventListener('click',()=>{ blip(600); const l=ewUnits(s).flatMap(u=>u.lessons).find(x=>x.id===b.dataset.id); if(l) lockTap('lesson',l,coinAccess(l,true,'l:'+l.id,0,'lesson').coins,`<span class="jlockbig">${EW_LOCK}</span>`,()=>openMap()); }));   // js/coins.js: open with credits or a subscription
   $$('#ewMapBody .ew-wsq').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,+b.dataset.i,true); }));
+  // coming back from a lesson (review item 18): scroll to where the child stopped: the next lesson if this one is finished, else its first undone word
+  if(EW.lastLid){ const id=EW.lastLid; EW.lastLid=null; let t=null;
+    const row=body.querySelector(`.ew-lrow[data-k="l${id}"]`); if(row){
+      const done=VDONE[id]||[], ws=[...row.querySelectorAll('.ew-wsq')], left=ws.find(b=>!done.includes(b.getAttribute('aria-label')));
+      if(!left&&ws.length){ const rows=[...body.querySelectorAll('.ew-lrow')], nx=rows[rows.indexOf(row)+1]; t=nx||row; } else t=left&&!row.classList.contains('closed')?left:row; }
+    if(t) requestAnimationFrame(()=>{ body.scrollTop=Math.max(0,t.offsetTop-body.offsetTop-body.clientHeight*.25); }); }
 }

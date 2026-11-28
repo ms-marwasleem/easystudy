@@ -147,7 +147,7 @@
    "school": "nour-el-ilm"
   },
   {
-   "word": "الْقَلْبُ",
+   "word": "الْقَلْبْ",
    "img": "../../pics/heart.png",
    "audio": {
     "word": "words/qalb.mp3"
@@ -162,8 +162,8 @@
      "audio": "../../syl-ar/642-64e-644-652.mp3"
     },
     {
-     "t": "بُ",
-     "audio": "../../syl-ar/628-64f.mp3"
+     "t": "بْ",
+     "audio": "../../syl-ar/628-652.mp3"
     }
    ],
    "ar": "جَمْعُهُ: الْقُلُوبُ",

@@ -168,7 +168,7 @@
    "word": "نَمْل",
    "img": "../../pics/ants.png",
    "audio": {
-    "word": "../u2l1/words/namla.mp3"
+    "word": "words/naml.mp3"
    },
    "parts": [
     {
@@ -202,7 +202,7 @@
   },
   {
    "word": "نَسْر",
-   "img": "../../pics/sc-arabic-u2l2-scene.jpg",
+   "img": "../../pics/eagle.png",
    "audio": {
     "word": "../u2l2/words/nasr.mp3"
    },

@@ -12,4 +12,4 @@ async function ewStart(){
   if(!kidNow()||!EW.curr||!ewChoices().some(c=>c.id===EW.curr)){ openWelcome(); } else openSubjects();
 }
 ewStart();
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});   // keeps the app on the device (and the bell works): same file as the curriculum app
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(swKick).catch(()=>{});   // keeps the app on the device (and the bell works): same file as the curriculum app

@@ -1871,6 +1871,10 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
 .mview:active{transform:scale(.9)}
 
 .jl.to .jbox,.jl.to .jcard,.jl.to .js{visibility:hidden}.jl.to{pointer-events:none}.mview{width:2.6rem;height:2.6rem}
+
+/* lesson title «حرف X» (js/core.js lessonTitleHTML, used by both apps' maps): small thin word raised, the letter big beside it */
+.lt-w{font-size:var(--fs-p7em);font-weight:400;vertical-align:.45em;margin-inline-end:.25em}
+.lt-l{font-size:var(--fs-1p5em);line-height:1}
 /* ===== css/lesson.css ===== */
 /* ---------- Lesson ---------- */
 #lesson{grid-template-rows:auto minmax(0,1fr) auto;gap:0.625rem}
@@ -5427,4 +5431,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"62f65bb894"}
+:root{--app-build:"6a2ba10c76"}

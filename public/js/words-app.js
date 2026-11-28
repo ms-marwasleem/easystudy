@@ -1,4 +1,4 @@
-const EW_BUILD='1cf1840695';
+const EW_BUILD='34cff2d1be';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -118,6 +118,8 @@ const get = url => fetch(url).then(r=>{ if(!r.ok) throw new Error(url); return r
 /* ---------- Drawings ---------- */
 let gid=0;
 /* the game lettering for big names: letters wrapped one by one so css can tilt / resize them (Arabic stays joined: no wrapping) */
+/* ONE title renderer for both apps' lesson maps: «حرف ن» -> small thin raised word + the letter big beside it (drawing only, data titles unchanged) */
+const lessonTitleHTML=t=>{ const m=/^حرف\s+(\S+)$/.exec(String(t||'').trim()); return m?`<small class="lt-w">حرف</small><b class="lt-l">${m[1]}</b>`:null; };
 const GT=s=>/[\u0600-\u06FF]/.test(s)?s:String(s).split(' ').map(w=>`<span class="w">${[...w].map(ch=>`<i>${ch}</i>`).join('')}</span>`).join(' ');
 const STAR_PATH = (()=>{ const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?21:44; p.push((50+r*Math.cos(a)).toFixed(1)+' '+(54+r*Math.sin(a)).toFixed(1)); } return 'M'+p.join('L')+'Z'; })();
 function STAR(on=true){
@@ -603,21 +605,36 @@ async function composeFiles(url){ const p=libPath(url); if(!p) return null;
 /* APP UPDATES — index.html carries APP_V (set when the app is published, see sync.sh); version.json says the newest. When the child moves
    to another screen the app quietly checks (a small file), and reloads itself on the home screen, where nothing can be lost
    (never during a question or while sound plays). On a local copy without APP_V nothing happens. */
-const APPV={at:0,newer:false};
+const APPV={at:0,newer:false,ready:false};
 async function appNav(screen){
-  libNav(); try{ navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('nav'); }catch(e){}
+  libNav(); const c=navigator.serviceWorker&&navigator.serviceWorker.controller; try{ c&&c.postMessage('nav'); }catch(e){}   // 'nav' also makes sw.js check for a newer version in the background
   if(!window.APP_V||!/^https?:/.test(location.protocol)) return;
   if(!APPV.newer&&Date.now()-APPV.at>LIB_EVERY){ APPV.at=Date.now();
-    try{ const v=await (await fetch('version.json',{cache:'no-cache'})).json(); if(v&&v.v&&v.v!==window.APP_V) APPV.newer=true; else if(v&&v.v) sessionStorage.removeItem('es.vtry'); }catch(e){} }
-  if(APPV.newer&&screen==='subjects'&&!document.getElementById('subjects').hidden&&!(typeof player!=='undefined'&&player.run)){
-    // at most 2 reloads in a row for an update: if the new page still is not there (a server still giving the old page for a moment),
-    // the app simply goes on with this one instead of reloading again and again (2026-11-07)
-    let n=0; try{ n=+sessionStorage.getItem('es.vtry')||0; sessionStorage.setItem('es.vtry',n+1); }catch(e){ n=9; } if(n>=2) return;
-    await swFresh(); location.reload(); }
+    try{ const v=await (await fetch('version.json',{cache:'no-cache'})).json(); if(v&&v.v&&v.v!==window.APP_V){ APPV.newer=true; try{ c&&c.postMessage('sync'); }catch(e){} } else if(v&&v.v) sessionStorage.removeItem('es.vtry'); }catch(e){} }
+  appSwap();
 }
-// the app is kept on the device (sw.js): before reloading for a new version, it drops the old files there (at most 5 s wait)
-function swFresh(){ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!c) return Promise.resolve();
-  return new Promise(ok=>{ const ch=new MessageChannel(); ch.port1.onmessage=()=>ok(); c.postMessage('update',[ch.port2]); setTimeout(ok,5000); }); }
+// the newer version is shown on the home screen, where nothing can be lost (never during a question or while sound plays). With the app kept on the device
+// (sw.js) the new files are downloaded in the background first: the page waits for the message 'es-updated' (the whole new copy is on the device) and then
+// swaps with no loading wait. Without sw.js (or a local copy) it reloads as soon as a newer version is seen.
+function appSwap(){
+  if(!window.APP_V||!(APPV.newer||APPV.ready)) return;
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller&&!APPV.ready) return;
+  const sb=document.getElementById('subjects'); if(!sb||sb.hidden||(typeof player!=='undefined'&&player.run)) return;
+  // at most 2 reloads in a row for an update: if the new page still is not there, the app simply goes on with this one (2026-11-07)
+  let n=0; try{ n=+sessionStorage.getItem('es.vtry')||0; sessionStorage.setItem('es.vtry',n+1); }catch(e){ n=9; } if(n>=2) return;
+  location.reload();
+}
+// sw.js tells the page when the whole new version is on the device ('es-updated') and how far keeping everything for no-internet use has got ('es-sync')
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data; if(!d) return;
+  if(d.type==='es-sync') window.ES_SYNC=d;
+  if(d.type==='es-updated'&&d.v&&window.APP_V&&d.v!==window.APP_V){ APPV.ready=true; appSwap(); } });
+// after sw.js is registered: asks for a check now, and (where the browser allows) for checks while the app is closed and when the connection comes back
+function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
+  try{ const c=navigator.serviceWorker.controller||reg.active; if(c) c.postMessage('sync'); }catch(e){}
+  // a long download goes on in the background: while it is not finished, the page reminds sw.js every 20 s (a phone may stop it when idle)
+  setInterval(()=>{ try{ const c=navigator.serviceWorker.controller; if(c&&(!window.ES_SYNC||window.ES_SYNC.phase!=='ready')) c.postMessage('sync'); }catch(e){} },20000); }
+// a connection that comes back: check at once
+addEventListener('online',()=>{ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c) c.postMessage('sync'); }catch(e){} });
 
 /* chipDrag: a word piece (order questions, explainer Try) can be TAPPED or DRAGGED onto the sentence line (Marwa 2026-11-03).
    A drag that ends on/near `target` = the same as a tap (b.click()); anywhere else = the piece goes back. The pager ignores these chips (book.js own list). */
@@ -3343,11 +3360,11 @@ async function mVocabPics(L){
 const EW={ cfg:null, curr:null, cur:null, les:{}, stats:{}, log:[] };
 // the subjects that have words; order = order on the home page. small/big/sub = the three lines of the icon (see words-ui.js ewIcon)
 const EW_SUBJ={
-  'arabic':{ name:'عربي كلمات', small:'عربي', big:'كلمات', lang:'ar' },
+  'arabic':{ name:'كلمات العربي', small:'العربي', big:'كلمات', lang:'ar' },
   'en-ol': { name:'English OL words', small:'ENGLISH', big:'OL', sub:'WORDS', lang:'en' },
   'en-al': { name:'English AL words', small:'ENGLISH', big:'AL', sub:'WORDS', lang:'en' },
   'math-ar':{ name:'رياضيات كلمات', small:'رياضيات', big:'كلمات', lang:'ar' },   // maths WORDS tabs (Ahmed 2026-11-20): Arabic maths = general, English maths = experimental (data/curriculum.json)
-  'math':  { name:'Math words', small:'', big:'MATH', sub:'WORDS', lang:'en' }
+  'math':  { name:'Math words', small:'MATH', big:'', sub:'WORDS', lang:'en' }
 };
 // the curriculum is the child's (set in the account / student settings, js/welcome.js); nothing here picks it any more
 try{ const k=kidNow(); EW.curr=k&&k.curr?currEff(k.curr):null; }catch(e){}
@@ -3451,8 +3468,9 @@ const ewStar=(x,y,s)=>`<g filter="url(#ews)" transform="translate(${x},${y}) sca
 function ewIcon(kind){
   if(kind==='app') return `<svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(120 120) scale(.92) translate(-120 -120) translate(0,4)">${ewT('EASY',104,106,60,9,-5)}${ewT('WORDS',120,180,66,11,2)}${ewStar(196,78,1.05)}${ewStar(28,72,.5)}</g></svg>`;
   const d=EW_SUBJ[kind]; if(!d) return ''; const sm='<g transform="translate(120 120) scale(.76) translate(-120 -120)">', e='</g></svg>';   // (the writing stays well inside the square)
-  if(d.lang==='ar') return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,120,86,60,9,-3,1)}${ewT(d.big,120,188,84,11,2,1)}${e}`;
-  if(!d.small) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.big,120,96,92,11,-3)}${ewT(d.sub,120,182,66,11,2)}${e}`;
+  if(d.lang==='ar') return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,120,90,48,8,-3,1)}${ewT(d.big,120,184,70,10,2,1)}${e}`;
+  if(!d.big) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,104,98,66,9,-5)}${ewT(d.sub,120,178,66,11,2)}${e}`;   // MATH: the size of OL / AL, the tilt and place of ENGLISH (Ahmed 2026-11-28)
+  if(!d.small) return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.big,120,100,70,10,-3)}${ewT(d.sub,120,182,66,11,2)}${e}`;
   return `<svg viewBox="0 0 240 240" aria-hidden="true">${sm}${ewT(d.small,88,92,35,8,-5)}${ewT(d.sub,120,178,66,11,2)}${ewT(d.big,176,134,66,9,8)}${e}`;
 }
 
@@ -3491,7 +3509,7 @@ function ewDrawMap(s){
   const F=EW.fold||(EW.fold={}), CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   body.innerHTML=`<div class="ew-mapbar"><button class="ew-learnpick" id="ewLearnPick" type="button">اختر مجموعة كلمات</button><button class="ew-foldall" id="ewFoldAll" type="button"></button></div>`+ewUnits(s).map(u=>`<section class="ew-unit${F['u'+s.id+u.unit]?' closed':''}" data-k="u${s.id}${u.unit}"><div class="ew-utab" role="button" tabindex="0" aria-expanded="${F['u'+s.id+u.unit]?'false':'true'}" dir="${ar?'rtl':'ltr'}"><span>${u.name}</span><i class="ew-chev">${CHEV}</i></div><div class="ew-ubody">`+u.lessons.map(l=>{
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson, fk='l'+l.id;
-    return `<div class="ew-lrow${L?'':' solo'}${F[fk]?' closed':''}" data-k="${fk}"><div class="ew-lwrap"><button class="ew-lsq${l.open?'':l.locked?' soon locked':' soon'}" data-id="${l.id}" ${l.open||l.locked?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${ar?'rtl':'ltr'}">${l.name}</span>${l.open?'':l.locked?`<i class="lk">${EW_LOCK} مقفول</i>`:'<i>قريبًا</i>'}</button>${L?`<button class="ew-lfold" type="button" aria-label="${l.name}" aria-expanded="${F[fk]?'false':'true'}">${CHEV}</button>`:''}</div>`+
+    return `<div class="ew-lrow${L?'':' solo'}${F[fk]?' closed':''}" data-k="${fk}"><div class="ew-lwrap"><button class="ew-lsq${l.open?'':l.locked?' soon locked':' soon'}" data-id="${l.id}" ${l.open||l.locked?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${ar?'rtl':'ltr'}">${lessonTitleHTML(l.name)||l.name}</span>${l.open?'':l.locked?`<i class="lk">${EW_LOCK} مقفول</i>`:'<i>قريبًا</i>'}</button>${L?`<button class="ew-lfold" type="button" aria-label="${l.name}" aria-expanded="${F[fk]?'false':'true'}">${CHEV}</button>`:''}</div>`+
       (L?`<div class="ew-words">${L.vocab.map((v,i)=>`<button class="ew-wsq" data-id="${l.id}" data-i="${i}" aria-label="${v.word}"><span class="ew-wimg">${v.img?`<img src="${v.img}" alt=""${/\.png$/i.test(v.img)?' class="cut"':''}>`:''}</span><b dir="${ar?'rtl':'ltr'}">${v.word}</b>${(VDONE[l.id]||[]).includes(v.word)?`<span class="vst">${STAR(true)}</span>`:''}</button>`).join('')}</div>`:'')+`</div>`; }).join('')+`</div></section>`).join('');
   // expand / collapse: whole map (button, top right), one unit (arrow on its tab), one lesson's words (arrow on the lesson)
   $('#ewLearnPick').addEventListener('click',()=>{ blip(600); ewTestOpen('learn'); });
@@ -3505,6 +3523,12 @@ function ewDrawMap(s){
   $$('#ewMapBody .ew-lsq:not(.soon)').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,0); }));
   $$('#ewMapBody .ew-lsq.locked').forEach(b=>b.addEventListener('click',()=>{ blip(600); const l=ewUnits(s).flatMap(u=>u.lessons).find(x=>x.id===b.dataset.id); if(l) lockTap('lesson',l,coinAccess(l,true,'l:'+l.id,0,'lesson').coins,`<span class="jlockbig">${EW_LOCK}</span>`,()=>openMap()); }));   // js/coins.js: open with credits or a subscription
   $$('#ewMapBody .ew-wsq').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,+b.dataset.i,true); }));
+  // coming back from a lesson (review item 18): scroll to where the child stopped: the next lesson if this one is finished, else its first undone word
+  if(EW.lastLid){ const id=EW.lastLid; EW.lastLid=null; let t=null;
+    const row=body.querySelector(`.ew-lrow[data-k="l${id}"]`); if(row){
+      const done=VDONE[id]||[], ws=[...row.querySelectorAll('.ew-wsq')], left=ws.find(b=>!done.includes(b.getAttribute('aria-label')));
+      if(!left&&ws.length){ const rows=[...body.querySelectorAll('.ew-lrow')], nx=rows[rows.indexOf(row)+1]; t=nx||row; } else t=left&&!row.classList.contains('closed')?left:row; }
+    if(t) requestAnimationFrame(()=>{ body.scrollTop=Math.max(0,t.offsetTop-body.offsetTop-body.clientHeight*.25); }); }
 }
 ;
 /* ===== js/words-lesson.js ===== */
@@ -3547,7 +3571,7 @@ async function ewOpenLesson(id,at,_w,_ok){
   if(!_ok){ const sj=ewSubjOf(id), l=sj&&sj.lessons.find(x=>x.id===id); if(l&&lockGuard(l,()=>ewOpenLesson(id,at,_w,1),true)) return; }   // js/coins.js: a word of a locked lesson shows the locked popup
   stopVoice(); busy(true); let L=null; try{ L=await ewLesson(id); }catch(e){} busy(false);
   if(!L) return message('أوبس!','الدرس ما اتفتحش. اتأكد من النت وجرب تاني.');
-  SUBJECT=ewSubjOf(id); EW.cur=SUBJECT; L.virtual=false; ewEnter(L,at);
+  SUBJECT=ewSubjOf(id); EW.cur=SUBJECT; L.virtual=false; EW.lastLid=id; ewEnter(L,at);
 }
 // a lesson made of chosen words (weak words, a test): same lesson screen, same two tabs
 function ewVirtual(id,title,vocab,extra){
@@ -3887,6 +3911,7 @@ function ewPopup(kind,info){
       <button class="ew-pb map" aria-label="${T('الدروس','Lessons')}">${EW_PI.map}</button>
     </div>`;
   const close=()=>{ o.hidden=true; };
+  o.onclick=e=>{ if(e.target===o) close(); };   // tapping outside the card closes the pop-up (review item 1)
   $('.again',pop).onclick=()=>{ close(); if(kind==='words'){ vs.i=0; vTeach(); } else epStart(); };
   $('.map',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); openMap(); };
   // ONE arrow: in the words it goes on to the practice, in the practice it goes back to the words
@@ -3911,5 +3936,5 @@ async function ewStart(){
   if(!kidNow()||!EW.curr||!ewChoices().some(c=>c.id===EW.curr)){ openWelcome(); } else openSubjects();
 }
 ewStart();
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});   // keeps the app on the device (and the bell works): same file as the curriculum app
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(swKick).catch(()=>{});   // keeps the app on the device (and the bell works): same file as the curriculum app
 ;

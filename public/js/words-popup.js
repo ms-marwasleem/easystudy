@@ -28,6 +28,7 @@ function ewPopup(kind,info){
       <button class="ew-pb map" aria-label="${T('الدروس','Lessons')}">${EW_PI.map}</button>
     </div>`;
   const close=()=>{ o.hidden=true; };
+  o.onclick=e=>{ if(e.target===o) close(); };   // tapping outside the card closes the pop-up (review item 1)
   $('.again',pop).onclick=()=>{ close(); if(kind==='words'){ vs.i=0; vTeach(); } else epStart(); };
   $('.map',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); openMap(); };
   // ONE arrow: in the words it goes on to the practice, in the practice it goes back to the words

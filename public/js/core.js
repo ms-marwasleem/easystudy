@@ -110,6 +110,8 @@ const get = url => fetch(url).then(r=>{ if(!r.ok) throw new Error(url); return r
 /* ---------- Drawings ---------- */
 let gid=0;
 /* the game lettering for big names: letters wrapped one by one so css can tilt / resize them (Arabic stays joined: no wrapping) */
+/* ONE title renderer for both apps' lesson maps: «حرف ن» -> small thin raised word + the letter big beside it (drawing only, data titles unchanged) */
+const lessonTitleHTML=t=>{ const m=/^حرف\s+(\S+)$/.exec(String(t||'').trim()); return m?`<small class="lt-w">حرف</small><b class="lt-l">${m[1]}</b>`:null; };
 const GT=s=>/[\u0600-\u06FF]/.test(s)?s:String(s).split(' ').map(w=>`<span class="w">${[...w].map(ch=>`<i>${ch}</i>`).join('')}</span>`).join(' ');
 const STAR_PATH = (()=>{ const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?21:44; p.push((50+r*Math.cos(a)).toFixed(1)+' '+(54+r*Math.sin(a)).toFixed(1)); } return 'M'+p.join('L')+'Z'; })();
 function STAR(on=true){

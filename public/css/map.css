@@ -131,3 +131,7 @@
 .mview:active{transform:scale(.9)}
 
 .jl.to .jbox,.jl.to .jcard,.jl.to .js{visibility:hidden}.jl.to{pointer-events:none}.mview{width:2.6rem;height:2.6rem}
+
+/* lesson title «حرف X» (js/core.js lessonTitleHTML, used by both apps' maps): small thin word raised, the letter big beside it */
+.lt-w{font-size:var(--fs-p7em);font-weight:400;vertical-align:.45em;margin-inline-end:.25em}
+.lt-l{font-size:var(--fs-1p5em);line-height:1}
