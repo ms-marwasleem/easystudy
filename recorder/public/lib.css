@@ -17,10 +17,10 @@ main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .cell{flex:1;min-width:0}.lab{font-size:14px;color:var(--soft)}
 /* RTL page: the first thing in each row is its rightmost: the buttons (listen, record, upload, delete), then the frame */
 .btns{display:flex;flex-direction:row;gap:6px;flex:none}
-.frame{box-sizing:border-box;min-height:44px;width:100%;border:2px solid var(--grey);border-radius:10px;padding:4px 12px;font:inherit;font-size:24px;font-weight:700;background:var(--paper);color:var(--ink);display:flex;align-items:center}
-.frame.txt{font-size:20px;font-weight:500;line-height:1.7;padding:8px 12px;align-items:flex-start}
+.frame{box-sizing:border-box;min-height:44px;width:100%;border:2px solid var(--grey);border-radius:10px;padding:4px 12px;font:inherit;font-size:18px;font-weight:400;background:var(--paper);color:var(--ink);display:flex;align-items:center}
+.frame.txt{font-size:17px;font-weight:400;line-height:1.7;padding:8px 12px;align-items:flex-start}
 .frame.ok{border-color:var(--orange)}.frame.no{border-color:var(--grey)}
-input.frame.syl{font-size:20px;direction:rtl}
+input.frame.syl{font-size:17px;font-weight:400}
 .tag{font-size:13px;color:var(--rec);font-weight:700;margin-top:4px}
 .ib{box-sizing:border-box;width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--orange);background:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;position:relative;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -29,3 +29,33 @@ input.frame.syl{font-size:20px;direction:rtl}
 .moreb{align-self:center}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 body[data-lib=en] .frame{direction:ltr;text-align:left}
+
+/* subject tabs = folder tabs: the chosen one in front, the others behind it, the page below belongs to the front tab */
+.folder{display:flex;align-items:flex-end;padding-inline-start:6px;margin-bottom:-14px;position:relative;z-index:2}
+.folder .tab{border-radius:16px 16px 0 0;border-bottom:0;background:color-mix(in srgb,var(--orange) 30%,var(--bg));padding:6px 22px 4px;margin-inline-start:-12px;position:relative;z-index:1;box-shadow:0 -1px 0 rgba(0,0,0,.04)}
+.folder .tab:first-child{margin-inline-start:0}
+.folder .tab.on{background:var(--paper);z-index:3;padding:9px 26px 12px;margin-bottom:-2px;border-color:var(--orange)}
+.panel{border:2px solid var(--orange);border-radius:16px;border-start-start-radius:0;background:var(--paper);padding:26px 14px 14px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.folder .tab.on{border-bottom:2px solid var(--paper)}
+.frame{background:var(--bg)}
+
+/* ---------- 2026-12-03 look = the review page (cream page, dark slate text, orange pills, white rounded fields) ---------- */
+:root{--bg:#fbf8f2;--paper:#fff;--ink:#22303c;--soft:#6b7681;--line:#e4dccd;--orange:#d98a33;--orange-soft:#f3d9b4;--ok:#2a9d5c;--rec:#c0392b;--grey:#cfc8ba;--font:system-ui,-apple-system,'Segoe UI','Geeza Pro',sans-serif}
+body{font-size:16px}
+.tab,.btn{border-width:2px;font-weight:500;color:var(--ink)}
+.tab.on,.btn.sel{background:var(--orange);color:#fff}
+.folder .tab:not(.on){background:#f6ead9}
+.folder .tab.on{background:var(--paper);color:var(--ink)}
+.panel,.admin{background:var(--bg);border-color:var(--orange)}
+.bar input,input.frame.syl,.frame{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;font-weight:400}
+.bar input{border-radius:12px}
+input.frame.syl{padding:8px 12px;min-height:44px}
+.frame.no{border-color:var(--line)}
+.frame.ok{border-color:var(--ok);border-width:2px;background:#eef8f2}
+.ib{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;width:42px;height:42px}
+.ib.rec{color:var(--rec)}.ib.on{background:var(--orange-soft)}.ib.live{background:var(--rec);color:#fff}.ib.off{color:var(--grey)}
+/* the word never changes: bold text, no frame; green once its sound is recorded */
+.wordtxt{font-size:20px;font-weight:800;color:var(--ink);padding:4px 2px;min-height:44px;display:flex;align-items:center;background:none;border:0}
+.wordtxt.ok{color:var(--ok)}
+body[data-lib=en] .wordtxt{direction:ltr;text-align:left}
+.unit{border-bottom:1px solid var(--line)}

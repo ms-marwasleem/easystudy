@@ -29,7 +29,8 @@ async function buildUnits(){
 /* ---------- data from the Worker ---------- */
 async function load(){
  for(const st of ['rec','rdy']){ recs[st]={}; if(me.admin||(me.libs.includes(LIBN)&&me.modes.includes(st==='rec'?'rec':'ready'))){ const d=await (await LA.api('GET',`/api/lib/${LIBN}/${st}`)).json(); (d.items||[]).forEach(m=>{ recs[st][m.id]=m; }); } }
- if(me.admin){ src=await (await LA.api('GET','/api/source')).json(); const s=await (await LA.api('GET',`/api/lib/${LIBN}/split`)).json(); pend=s.pending||{}; live=s.live||{}; }
+ if(me.admin){ src=await (await LA.api('GET','/api/source')).json(); }
+ if(me.admin||me.split){ const s=await (await LA.api('GET',`/api/lib/${LIBN}/split`)).json(); pend=s.pending||{}; live=s.live||{}; }
 }
 const entry=(st,key)=>recs[st][idOf(st,key)];
 const has=(st,u,grp)=>{ const e=entry(st,grp?'grp:'+u.key:'w:'+u.key); if(st==='rec') return !!(e&&!e.mute); if(e) return !e.mute; return grp?!u.parts.some(p=>p.miss):!u.miss; }; // ready: the shipped file counts unless muted
@@ -92,13 +93,13 @@ function btns(st,u,grp){
 /* ---------- one unit = word (label, frame, buttons) + syllables (label, frame, buttons), then a separating line; a text = one frame with the whole text ---------- */
 function unitEl(u){
  const box=mk('div','unit');
- const r1=mk('div','row'), c1=mk('div','cell'); if(!u.text) c1.append(mk('div','lab',LIBN==='ar'?'الكلمة':'Word')); else if(u.kind&&/^reading-/.test(u.kind)) c1.append(mk('div','lab',(u.kind==='reading-slow'?'قراءة بطيئة':'قراءة عادية')+' — '+u.lesson)); const f1=mk('div','frame'+(u.text?' txt':'')+' '+(has(store,u,false)?'ok':'no'),''); f1.textContent=u.label; if(u.text) f1.dir=LIBN==='ar'?'rtl':'ltr'; c1.append(f1); r1.append(btns(store,u,false),c1); box.append(r1);
+ const r1=mk('div','row'), c1=mk('div','cell'); if(!u.text) c1.append(mk('div','lab',LIBN==='ar'?'الكلمة':'Word')); else if(u.kind&&/^reading-/.test(u.kind)) c1.append(mk('div','lab',(u.kind==='reading-slow'?'قراءة بطيئة':'قراءة عادية')+' — '+u.lesson)); const f1=mk('div',u.text?'frame txt '+(has(store,u,false)?'ok':'no'):'wordtxt '+(has(store,u,false)?'ok':'no'),''); f1.textContent=u.label; if(u.text) f1.dir=LIBN==='ar'?'rtl':'ltr'; c1.append(f1); r1.append(btns(store,u,false),c1); box.append(r1);
  if(!u.text&&u.parts&&u.parts.length){
   const r2=mk('div','row'), c2=mk('div','cell'); c2.append(mk('div','lab',LIBN==='ar'?'المقاطع':'Syllables'));
   const txt=(pend[u.splitId]?pend[u.splitId].parts:(live[u.splitId]?live[u.splitId].parts:u.parts.map(p=>p.t))).join(' - ');
-  const f2=mk(me.admin&&LIBN==='ar'?'input':'div','frame syl '+(has(store,u,true)?'ok':'no')); if(me.admin&&LIBN==='ar'){ f2.type='text'; f2.value=txt; f2.onchange=async()=>{ const arr=sylList(f2.value); if(!arr.length) return; await LA.api('PUT',`/api/lib/${LIBN}/split/${u.splitId}`,{word:u.label,parts:arr}); await load(); render(); say('تم حفظ التقسيم ✓ اضغط «طبّق التقسيمة» لتطبيقه على التطبيق','ok'); }; } else f2.textContent=txt;
+  const f2=mk((me.admin||me.split)?'input':'div','frame syl '+(has(store,u,true)?'ok':'no')); if(me.admin||me.split){ f2.type='text'; f2.value=txt; f2.dir=LIBN==='ar'?'rtl':'ltr'; f2.title='عدّلي التقسيم واكتبي المقاطع بينها -'; f2.onchange=async()=>{ const arr=sylList(f2.value); if(!arr.length) return; await LA.api('PUT',`/api/lib/${LIBN}/split/${u.splitId}`,{word:u.label,parts:arr}); await load(); render(); say(me.admin?'تم حفظ التقسيم ✓ اضغط «طبّق التقسيمة» لتطبيقه على التطبيق':'تم حفظ التقسيم ✓ وصل للأدمن ليطبّقه','ok'); }; } else f2.textContent=txt;
   c2.append(f2); r2.append(btns(store,u,true),c2); box.append(r2);
-  if(me.admin&&LIBN==='ar'&&pend[u.splitId]) box.append(mk('div','tag','تقسيم جديد بانتظار «طبّق التقسيمة»'));
+  if((me.admin||me.split)&&pend[u.splitId]) box.append(mk('div','tag','تقسيم جديد بانتظار «طبّق التقسيمة»'));
  }
  return box;
 }
@@ -128,7 +129,8 @@ function chrome(){
  if(me.admin){
   const cur=src[LIBN]||'ready', w=mk('div','srcbox'); w.append(mk('span','',`التطبيق يستخدم الآن: <b>${cur==='ready'?'الأصوات الجاهزة':'الأصوات المسجلة'}</b>`));
   [['ready','طبّق الأصوات الجاهزة'],['recorded','طبّق الأصوات المسجلة']].forEach(([v,tx])=>{ const b=mk('button','btn'+(cur===v?' sel':''),tx); b.onclick=async()=>{ const r=await LA.api('PUT','/api/source',{[LIBN]:v}); if(r.ok){ src=await r.json(); chrome(); say('تم التطبيق على التطبيق مباشرة ✓','ok'); } else say('تعذر التطبيق'); }; w.append(b); });
-  const np=Object.keys(pend).length, sb=LIBN!=='ar'?null:mk('button','btn',`طبّق التقسيمة${np?' ('+np+')':''}`); if(sb){ sb.disabled=!np; sb.onclick=async()=>{ const r=await LA.api('POST',`/api/lib/${LIBN}/split/apply`); const d=await r.json(); await load(); render(); chrome(); say(d.ok?`تم تطبيق ${d.applied} تقسيم على التطبيق مباشرة ✓`:'تعذر','ok'); }; w.append(sb); }
+  const np=Object.keys(pend).length, sb=mk('button','btn',`طبّق التقسيمة${np?' ('+np+')':''}`); if(sb){ sb.disabled=!np; sb.onclick=async()=>{ const r=await LA.api('POST',`/api/lib/${LIBN}/split/apply`); const d=await r.json(); await load(); render(); chrome(); say(d.ok?`تم تطبيق ${d.applied} تقسيم على التطبيق مباشرة ✓`:'تعذر','ok'); }; w.append(sb); }
+  const nb=mk('div','srcbox'); nb.id='notices'; adm.append(nb); LA.api('GET','/api/notices').then(r=>r.json()).then(d=>{ const L=(d.items||[]).filter(x=>x.lib===LIBN), T={split:'تقسيمة مقاطع',sound:'تسجيل/رفع صوت','sound-mute':'كتم صوت','sound-del':'حذف صوت'}; if(!L.length) return; nb.append(mk('b','',`🔔 ${L.length} تغيير بانتظار التطبيق`)); const ul=mk('div','lab',''); ul.innerHTML=L.slice(0,8).map(x=>`${T[x.type]||x.type}: ${(x.label||'').toString().replace(/</g,'&lt;')}${x.parts?' ('+x.parts.join('-')+')':''} — ${x.by}`).join('<br>'); nb.append(ul); const cb=mk('button','btn','تم'); cb.onclick=async()=>{ for(const x of L) await LA.api('DELETE','/api/notices?id='+x.id); nb.innerHTML=''; }; nb.append(cb); }).catch(()=>{});
   const lo=mk('button','x','تسجيل الخروج'); lo.onclick=()=>LA.out(); w.append(lo); adm.append(w);
  }
 }

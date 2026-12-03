@@ -81,7 +81,10 @@ async function login(req, env) {
   if (!pw) return J({ error: 'auth' }, 401);
   if (!name) name = 'admin'; // empty username = the admin: only the dashboard admin code is checked below (an empty name can never reach the editors' branch)
   let rec = null;
-  if (name === 'admin') { const r = await adminCodeOk(env, pw); if (r === 'svc') return J({ error: 'server' }, 503); if (r !== 'ok') return J({ error: 'auth' }, 401); }
+  if (name === 'admin') {
+    const old = await kv.get('cfg:pw', 'json'); // the library's own password from before the editors system (hashed, still in KV): it still opens the admin account
+    if (old && old.salt && (await hash(pw, old.salt)) === old.h) { const t = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join(''); await kv.put('tok:' + (await sha(t)), JSON.stringify({ u: 'admin' }), { expirationTtl: 60 * 60 * 24 * 30 }); return J({ ok: true, token: t, ...view('admin', null) }); }
+    const r = await adminCodeOk(env, pw); if (r === 'svc') return J({ error: 'server' }, 503); if (r !== 'ok') return J({ error: 'auth' }, 401); }
   else {
     const u = await kv.get('usr:' + name, 'json'); if (!u || (await pbk(pw, u.salt)) !== u.h) return J({ error: 'auth' }, 401);
     if (LIBS.includes(lib) && (!(u.libs || []).includes(lib) || !(u.modes || []).length)) return J({ error: 'lib' }, 403); // right password, but this library is not allowed for this account
@@ -91,7 +94,7 @@ async function login(req, env) {
   await kv.put('tok:' + (await sha(token)), JSON.stringify({ u: name }), { expirationTtl: 60 * 60 * 24 * 30 });
   return J({ ok: true, token, ...view(name, rec) });
 }
-const view = (name, u) => name === 'admin' ? { user: 'admin', admin: true, libs: LIBS, modes: ['rec', 'ready'], tabs: TABS } : { user: name, admin: false, libs: u.libs || [], modes: u.modes || [], tabs: u.tabs || TABS };
+const view = (name, u) => name === 'admin' ? { user: 'admin', admin: true, libs: LIBS, modes: ['rec', 'ready'], tabs: TABS } : { user: name, admin: false, libs: u.libs || [], modes: u.modes || [], tabs: u.tabs || TABS, split: !!u.split };
 async function who(req, env) {
   const t = req.headers.get('x-token'); if (!t) return null;
   const s = await env.REC.get('tok:' + (await sha(t)), 'json'); if (!s) return null;
@@ -106,6 +109,9 @@ async function activeManifest(kv) { // what the apps play: per library the store
   for (const lib of SOUND_LIBS) { const st = src[lib] === 'recorded' ? 'rec' : 'rdy'; Object.assign(out, (await kv.get('pub:' + st + '-' + lib, 'json')) || {}); }
   return out;
 }
+async function notice(kv, me, o) { // a change the live apps still need acted on (new split / new or removed sound): kept for the admin, shown in the library and the dashboard until cleared
+  try { const l = (await kv.get('idx:notice', 'json')) || []; l.unshift({ id: crypto.randomUUID().slice(0, 8), ts: Date.now(), by: me.user, ...o }); await kv.put('idx:notice', JSON.stringify(l.slice(0, 200))); } catch (e) {}
+}
 async function handleNew(req, env, url, p, me, ctx) {
   const kv = env.REC, m = req.method, seg = p.split('/').filter(Boolean); // api, x, ...
   const can = (lib, store) => me.admin || (me.libs.includes(lib) && me.modes.includes(STORES[store]));
@@ -118,14 +124,14 @@ async function handleNew(req, env, url, p, me, ctx) {
     const idx = (await kv.get('idx:u', 'json')) || {}, old = await kv.get('usr:' + name, 'json');
     if (m === 'DELETE') { await kv.delete('usr:' + name); delete idx[name]; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true }); }
     if (m === 'POST' || m === 'PUT') {
-      const b = await req.json().catch(() => ({})), libs = (b.libs || []).filter(x => LIBS.includes(x)), modes = (b.modes || []).filter(x => x === 'rec' || x === 'ready'), tabs = Array.isArray(b.tabs) ? b.tabs.filter(x => TABS.includes(x)) : ((old && old.tabs) || TABS);
+      const b = await req.json().catch(() => ({})), libs = (b.libs || []).filter(x => LIBS.includes(x)), modes = (b.modes || []).filter(x => x === 'rec' || x === 'ready'), tabs = Array.isArray(b.tabs) ? b.tabs.filter(x => TABS.includes(x)) : ((old && old.tabs) || TABS), split = typeof b.split === 'boolean' ? b.split : !!(old && old.split);
       if (m === 'POST' && old) return J({ error: 'exists' }, 409);
       if (m === 'PUT' && !old) return J({ error: 'none' }, 404);
       let salt = old && old.salt, h = old && old.h;
       if (b.pw) { if (String(b.pw).length < 6) return J({ error: 'short-pw' }, 400); salt = crypto.randomUUID(); h = await pbk(String(b.pw), salt); }
       if (!h) return J({ error: 'pw-needed' }, 400);
-      await kv.put('usr:' + name, JSON.stringify({ salt, h, libs, modes, tabs, ts: (old && old.ts) || Date.now() }));
-      idx[name] = { user: name, libs, modes, tabs, ts: (old && old.ts) || Date.now() }; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true });
+      await kv.put('usr:' + name, JSON.stringify({ salt, h, libs, modes, tabs, split, ts: (old && old.ts) || Date.now() }));
+      idx[name] = { user: name, libs, modes, tabs, split, ts: (old && old.ts) || Date.now() }; await kv.put('idx:u', JSON.stringify(idx)); return J({ ok: true });
     }
   }
   if (p === '/api/source') { // THE choice «apps play ready or recorded sounds», per library; one key, written from the dashboard and from the library admin page
@@ -133,15 +139,20 @@ async function handleNew(req, env, url, p, me, ctx) {
     if (m === 'PUT' && me.admin) { const b = await req.json().catch(() => ({})), cur = await srcOf(kv); for (const l of SOUND_LIBS) if (b[l] === 'ready' || b[l] === 'recorded') cur[l] = b[l]; cur.ts = Date.now(); await kv.put('cfg:src', JSON.stringify(cur)); return J({ ok: true, ...cur }); }
     return J({ error: 'forbidden' }, 403);
   }
+  if (p === '/api/notices') { // admin only: pending changes (splits to apply, new/changed/removed sounds)
+    if (!me.admin) return J({ error: 'forbidden' }, 403);
+    if (m === 'GET') return J({ items: (await kv.get('idx:notice', 'json')) || [] });
+    if (m === 'DELETE') { const id = url.searchParams.get('id'); const l = ((await kv.get('idx:notice', 'json')) || []).filter(x => id && id !== 'all' ? x.id !== id : false); await kv.put('idx:notice', JSON.stringify(l)); return J({ ok: true, items: l }); }
+  }
   if (seg[1] !== 'lib' || !SOUND_LIBS.includes(seg[2])) return null;
   const lib = seg[2], what = seg[3], id = seg[4];
   if (what === 'split') { // admin only: splits saved here wait until «طبّق التقسيمة», which puts them on the live app (pub:split-<lib>)
-    if (!me.admin) return J({ error: 'forbidden' }, 403);
+    if (!me.admin && !(me.split && me.libs.includes(lib) && (m === 'GET' || (m === 'PUT' && id !== 'apply')))) return J({ error: 'forbidden' }, 403); // editors with the «تعديل التقسيمة» option can read and save splits, only the admin applies them
     const pend = (await kv.get('idx:split-' + lib, 'json')) || {}, live = (await kv.get('pub:split-' + lib, 'json')) || {};
     if (m === 'GET') return J({ pending: pend, live });
-    if (m === 'POST' && id === 'apply') { Object.entries(pend).forEach(([k, v]) => { live[k] = { word: v.word, parts: v.parts, ts: Date.now() }; }); await kv.put('pub:split-' + lib, JSON.stringify(live)); await kv.put('idx:split-' + lib, '{}'); return J({ ok: true, applied: Object.keys(pend).length }); }
+    if (m === 'POST' && id === 'apply') { Object.entries(pend).forEach(([k, v]) => { live[k] = { word: v.word, parts: v.parts, ts: Date.now() }; }); await kv.put('pub:split-' + lib, JSON.stringify(live)); await kv.put('idx:split-' + lib, '{}'); await kv.put('idx:notice', JSON.stringify(((await kv.get('idx:notice', 'json')) || []).filter(x => !(x.type === 'split' && x.lib === lib)))); return J({ ok: true, applied: Object.keys(pend).length }); }
     if (id && !safe(id)) return J({ error: 'bad id' }, 400);
-    if (m === 'PUT') { const b = await req.json().catch(() => ({})); if (!Array.isArray(b.parts) || !b.word) return J({ error: 'bad' }, 400); pend[id] = { id, word: b.word, parts: b.parts.map(String), ts: Date.now() }; await kv.put('idx:split-' + lib, JSON.stringify(pend)); return J({ ok: true }); }
+    if (m === 'PUT') { const b = await req.json().catch(() => ({})); if (!Array.isArray(b.parts) || !b.word) return J({ error: 'bad' }, 400); pend[id] = { id, word: b.word, parts: b.parts.map(String), ts: Date.now() }; await kv.put('idx:split-' + lib, JSON.stringify(pend)); await notice(kv, me, { type: 'split', lib, label: b.word, parts: b.parts.map(String) }); return J({ ok: true }); }
     if (m === 'DELETE') { delete pend[id]; delete live[id]; await kv.put('idx:split-' + lib, JSON.stringify(pend)); await kv.put('pub:split-' + lib, JSON.stringify(live)); return J({ ok: true }); }
     return J({ error: 'not found' }, 404);
   }
@@ -156,9 +167,9 @@ async function handleNew(req, env, url, p, me, ctx) {
     if (url.searchParams.get('mute') === '1') { meta.mute = true; meta.mime = ''; await kv.delete('a:' + id); } // ready sound switched off: the app plays silence for that file
     else { const buf = await req.arrayBuffer(); if (buf.byteLength < 500 || buf.byteLength > 20e6) return J({ error: 'size' }, 400); meta.size = buf.byteLength; meta.mime = (req.headers.get('content-type') || 'audio/webm').split(';')[0]; await kv.put('a:' + id, buf); }
     const md = { path: meta.path, parts: meta.parts, alt: meta.alt, ts: meta.ts, mime: meta.mime, mute: meta.mute }; await kv.put('m:' + id, JSON.stringify(meta), { metadata: md });
-    await idxSet(kv, ixn.slice(4), id, meta); await setPub(kv, 'pub:' + store + '-' + lib, '', id, md); return J({ ok: true, ts: meta.ts });
+    await idxSet(kv, ixn.slice(4), id, meta); await setPub(kv, 'pub:' + store + '-' + lib, '', id, md); await notice(kv, me, { type: meta.mute ? 'sound-mute' : 'sound', lib, store, label: meta.label || meta.path || id }); return J({ ok: true, ts: meta.ts });
   }
-  if (m === 'DELETE') { await kv.delete('a:' + id); await kv.delete('m:' + id); await idxSet(kv, ixn.slice(4), id, null); await setPub(kv, 'pub:' + store + '-' + lib, '', id, null); return J({ ok: true }); }
+  if (m === 'DELETE') { await kv.delete('a:' + id); await kv.delete('m:' + id); await idxSet(kv, ixn.slice(4), id, null); await setPub(kv, 'pub:' + store + '-' + lib, '', id, null); await notice(kv, me, { type: 'sound-del', lib, store, label: id.split('~').slice(2).join('/') }); return J({ ok: true }); }
   return null;
 }
 
