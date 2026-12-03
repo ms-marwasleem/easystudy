@@ -3,6 +3,7 @@
 levelUp=function(id,isNew){ ewPopup(tab==='practice'?'practice':'words'); };
 async function ewStart(){
   busy(true);
+  if(await freshFirst()) return;   // a newer version was waiting: the page reloads once, already new (one loading screen)
   try{ await ewLoad(); }catch(e){ busy(false); message('أوبس!','التطبيق ما اتحملش. اتأكد من النت وجرب تاني.'); $('#msgOk').onclick=()=>location.reload(); return; }
   try{ await ESET_P; }catch(e){}   // the school permission (dashboard) decides the child's curriculum
   try{ const k=kidNow(); EW.curr=k&&k.curr?currEff(k.curr):EW.curr; }catch(e){}

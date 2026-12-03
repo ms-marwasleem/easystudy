@@ -138,13 +138,22 @@ function appSwap(){
   let n=0; try{ n=+sessionStorage.getItem('es.vtry')||0; sessionStorage.setItem('es.vtry',n+1); }catch(e){ n=9; } if(n>=2) return;
   location.reload();
 }
+// at the start, behind the loading screen: a newer version is fetched first, then the page reloads ONCE (loading screen -> new app), instead of opening the old app and swapping later
+async function freshFirst(){
+  const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!window.APP_V||!c||!/^https?:/.test(location.protocol)) return false;
+  try{ if(sessionStorage.getItem('es.fresh')==='1'){ sessionStorage.removeItem('es.fresh'); return false; } }catch(e){ return false; }
+  const r=await new Promise(ok=>{ const ch=new MessageChannel(); ch.port1.onmessage=m=>ok(m.data); try{ c.postMessage('fresh',[ch.port2]); }catch(e){ ok('same'); } setTimeout(()=>ok('same'),27000); });
+  if(r!=='new') return false;
+  try{ sessionStorage.setItem('es.fresh','1'); }catch(e){ return false; }
+  location.reload(); return true;
+}
 // sw.js tells the page when the whole new version is on the device ('es-updated') and how far keeping everything for no-internet use has got ('es-sync')
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data; if(!d) return;
   if(d.type==='es-sync') window.ES_SYNC=d;
   if(d.type==='es-updated'&&d.v&&window.APP_V&&d.v!==window.APP_V){ APPV.ready=true; appSwap(); } });
 // after sw.js is registered: asks for a check now, and (where the browser allows) for checks while the app is closed and when the connection comes back
 function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
-  try{ const c=navigator.serviceWorker.controller||reg.active; if(c) c.postMessage('sync'); }catch(e){}
+  setTimeout(()=>{ try{ const c=navigator.serviceWorker.controller||reg.active; if(c) c.postMessage('sync'); }catch(e){} },3000);   // not while the app is opening: the page's own files go first
   // a long download goes on in the background: while it is not finished, the page reminds sw.js every 20 s (a phone may stop it when idle)
   setInterval(()=>{ try{ const c=navigator.serviceWorker.controller; if(c&&(!window.ES_SYNC||window.ES_SYNC.phase!=='ready')) c.postMessage('sync'); }catch(e){} },20000); }
 // a connection that comes back: check at once

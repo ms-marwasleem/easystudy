@@ -52,6 +52,7 @@ function sync() {   // one run at a time; safe to call as often as wanted
   if (running) { again = true; return running; }   // asked again during a run: one more run right after it (a newer version may have been published meanwhile)
   running = (async () => {
     await loadVer();
+    if (!ver) await new Promise(r => setTimeout(r, 2500));   // nothing kept yet (first install / new design): the page's own files go first, the big download starts a moment later
     let nv = null; try { nv = await latest(); } catch (e) {}
     if (!nv) { status('idle', 0, 0); return; }   // no internet / local copy: nothing to do now
     const files = nv.files, have = (await meta('have')) || {};
@@ -169,9 +170,22 @@ async function answer(req, path) {
   return keep(FILES, req);
 }
 
+async function fresh(e) {   // answers 'new' (the newer app files are now on the device: the page reloads once) or 'same'
+  const say = x => { try { if (e.ports[0]) e.ports[0].postMessage(x); } catch (_) {} };
+  try {
+    await loadVer(); if (!ver) return say('same');
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 2500);
+    let v = null; try { const r = await fetch(at_('version.json'), { cache: 'no-store', signal: ac.signal }); if (r.ok) v = (await r.json()).v; } catch (_) {} clearTimeout(t);
+    if (!v || v === ver.v) return say('same');
+    sync().catch(() => {});
+    for (let i = 0; i < 160; i++) { if (ver && ver.v === v) return say('new'); await new Promise(r => setTimeout(r, 150)); }   // at most ~24 s
+  } catch (_) {}
+  say('same');
+}
 self.addEventListener('message', e => {
   if (e.data === 'nav') { if (Date.now() - at > EVERY) refresh(); e.waitUntil(sync()); }   // child moved to another screen
   else if (e.data === 'sync') e.waitUntil(sync());
+  else if (e.data === 'fresh') e.waitUntil(fresh(e));   // the page is still behind its loading screen: is there a newer version? then it is fetched NOW so the app opens once, already new
   else if (e.data === 'status') { if (e.source) e.source.postMessage({ type: 'es-sync', ...st }); }
   else if (e.data === 'update') e.waitUntil(sync().catch(() => {}).finally(() => { if (e.ports[0]) e.ports[0].postMessage('ok'); }));
 });
@@ -196,7 +210,7 @@ self.addEventListener('fetch', e => {
   if (m) { e.respondWith(answer(r, m[1]).catch(gone)); return; }
   if (r.mode === 'navigate') {
     const pg = PAGES[rel];
-    if (pg) e.waitUntil(sync());   // opening the app: the check for a newer version runs in the background, the kept page shows at once
+    // opening the app: the kept page shows at once; the newer-version check is asked for by the page (message 'fresh') while its loading screen shows
     e.respondWith((async () => {
       let a = await keep(FILES, new Request(at_(pg || rel), { headers: r.headers }), at_(pg || rel));
       if (!a.ok && pg && pg !== HOME) a = await keep(FILES, new Request(at_(HOME)), at_(HOME));   // no internet and this page not kept: the app page

@@ -107,9 +107,14 @@
    "img": "../../pics/strawberry-u4l3.png#8n",
    "parts": [
     {
-     "t": "eigh",
+     "t": "ei",
      "ph": "rn:ai",
      "audio": "../../phonics/rn/f9e19d5f48.mp3"
+    },
+    {
+     "t": "gh",
+     "ph": "silent",
+     "silent": true
     },
     {
      "t": "t",

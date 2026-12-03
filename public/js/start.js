@@ -22,8 +22,9 @@ async function buildMixed(){
   location.reload(); return true;
 }
 async function start(){
-  migrateStars();
   busy(true);
+  if(await freshFirst()) return;   // a newer version was waiting: the page reloads once, already new (one loading screen)
+  migrateStars();
   try{
     [COURSE,CURR]=await Promise.all([get('data/course.json'),get('data/curriculum.json').catch(()=>null)]);
     COURSE.subjects=COURSE.subjects.filter(s=>!s.hidden);   // hidden:true in data/course.json = subject switched off for now (German, Science); remove the flag to restore
