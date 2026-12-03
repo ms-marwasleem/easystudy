@@ -57,7 +57,7 @@
     {
      "word": "doll",
      "audio": "words/doll.mp3",
-     "pic": "../../pics/al-u1l2-w-doll.jpg",
+     "pic": "../../pics/doll.png",
      "answer": true,
      "pos": [
       10,
@@ -260,7 +260,7 @@
     {
      "word": "doll",
      "audio": "words/doll.mp3",
-     "pic": "../../pics/al-u1l2-w-doll.jpg",
+     "pic": "../../pics/doll.png",
      "gaps": [
       0,
       1,
@@ -476,7 +476,7 @@
      "word": "doll",
      "scr": "lldo",
      "audio": "words/doll.mp3",
-     "pic": "../../pics/al-u1l2-w-doll.jpg"
+     "pic": "../../pics/doll.png"
     },
     {
      "word": "drum",

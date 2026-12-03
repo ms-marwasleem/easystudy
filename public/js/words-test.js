@@ -9,7 +9,7 @@ async function ewTestOpen(mode){
   et.mode=mode==='learn'?'learn':'test'; et.sel=new Set(); et.open=new Set(); show('ewTest'); ewtDraw(s);
 }
 function ewtDraw(s){
-  const ar=EW_SUBJ[s.id].lang==='ar', body=$('#ewTestBody'); body.scrollTop=0; const learn=et.mode==='learn'; $('#ewTestTitle').textContent=learn?'اختر مجموعة كلمات':'اختبار';
+  const ar=EW_SUBJ[s.id].lang==='ar', body=$('#ewTestBody'); body.scrollTop=0; const learn=et.mode==='learn'; $('#ewTestTitle').textContent=learn?'اختر مجموعة كلمات لتحفظها':'اختبار';
   const units=ewUnits(s), dir=ar?'rtl':'ltr';
   // the choices first (how many, which kinds, weak words only, start), then the lessons / words in the map's own look (smaller squares); not chosen = faded, chosen = full colour
   body.innerHTML=`<div class="ew-mapbar"><button class="ew-foldall" id="ewtFold" type="button" data-mode="close" aria-label="إغلاق الكل"><i class="ew-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></button></div>`+(learn?'':`<div class="ewt-opts">

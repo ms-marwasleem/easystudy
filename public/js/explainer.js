@@ -582,7 +582,10 @@ function mount(root, data, opt){
   // show step i as it is when it starts (nothing plays)
   // "Try" / "Warm Up" label sign at the top corner of the stage, taken from the step name (Ahmed 2026-11-18)
   const kindEl=hel('div','xkind'); kindEl.hidden=true; stageEl.append(kindEl);
-  function setKind(i){ const n=String((steps[i]&&steps[i].name)||''); const m=/^(Try|Warm Up|المحاولة|استعدوا|استعد)(?=[:\s]|$)/.exec(n); kindEl.hidden=!m; kindEl.textContent=m?(m[1]==='Try'||m[1]==='المحاولة'?(data.lang==='ar'?'وقت المحاولة':'Try'):(data.lang==='ar'?'استعدوا':'Warm Up')):''; }
+  // math: every explanation step without Try / Warm Up gets the orange Point label ("نشير ونتعلم"), the book's colours (Ahmed 2026-12-03)
+  function setKind(i){ const n=String((steps[i]&&steps[i].name)||''); const m=/^(Try|Warm Up|المحاولة|استعدوا|استعد|تمهيد|جرّب|جرب)(?=[:\s\d]|$)/.exec(n), ar=data.lang==='ar'||/[\u0600-\u06FF]/.test(n)||document.getElementById('lesson').classList.contains('ar');
+    const k=m?(/^(Try|المحاولة|جرّب|جرب)$/.test(m[1])?'try':'warm'):(/^math/.test(document.documentElement.dataset.subj||'')?'learn':'');
+    kindEl.hidden=!k; kindEl.dataset.kind=k; kindEl.textContent=k?({try:ar?'وقت المحاولة':'Try',warm:ar?'استعدوا':'Warm Up',learn:ar?'نشير ونتعلم':'Point'})[k]:''; }
   async function show(i){ halt(); X.step=i; await rebuild(i); setKind(i); const b=(steps[i].beats||[])[0]; capT.textContent=data.caption===false?'':(b&&b.say||''); }
   // play step i from its start; onDone when its last line ended
   async function play1(i){

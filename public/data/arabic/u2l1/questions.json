@@ -66,7 +66,7 @@
     {
      "word": "بُلْبُل",
      "audio": "words/bulbul.mp3",
-     "pic": "../../pics/bird.png"
+     "pic": "../../pics/bulbul.png"
     },
     {
      "word": "غِنَاء",
@@ -144,7 +144,7 @@
     {
      "word": "بُلْبُل",
      "audio": "words/bulbul.mp3",
-     "pic": "../../pics/bird.png",
+     "pic": "../../pics/bulbul.png",
      "answer": true
     }
    ]

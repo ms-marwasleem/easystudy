@@ -55,7 +55,7 @@ function sync() {   // one run at a time; safe to call as often as wanted
     if (!ver) await new Promise(r => setTimeout(r, 2500));   // nothing kept yet (first install / new design): the page's own files go first, the big download starts a moment later
     let nv = null; try { nv = await latest(); } catch (e) {}
     if (!nv) { status('idle', 0, 0); return; }   // no internet / local copy: nothing to do now
-    const files = nv.files, have = (await meta('have')) || {};
+    const files = Object.fromEntries(Object.entries(nv.files).filter(([p]) => !/^splash\//.test(p))), have = (await meta('have')) || {};
     const code = Object.keys(files).filter(p => !MEDIA.test(p) && have[p] !== files[p]);
     const media = Object.keys(files).filter(p => MEDIA.test(p) && have[p] !== files[p]);
     const total = code.length + media.length; let done = 0;

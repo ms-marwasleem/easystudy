@@ -20,7 +20,7 @@
     <button data-p="subs">الاشتراكات</button>
     <button data-p="shares">المشاركات</button>
     <button data-p="push">الإشعارات</button>
-    <button data-p="editors">المحررين</button>
+    <button data-p="editors">المحررين <b id="edBadge" hidden></b></button>
     <button data-p="reports">البلاغات <b id="repBadge" hidden></b></button>
   </nav>
 </header>
@@ -179,6 +179,7 @@
       <p class="note" id="ed-msg" aria-live="polite"></p>
       <div class="utwrap"><table class="utbl"><thead><tr><th>المستخدم</th><th>المكتبات المسموحة</th><th>الأصوات</th><th>التابات داخل المادة</th><th>باسورد جديد</th><th></th></tr></thead><tbody id="ed-body"></tbody></table></div>
     </div>
+    <div class="card" id="ed-notices-card" hidden><h2>🔔 تغييرات بانتظار التطبيق</h2><p class="hint">تقسيمات مقاطع جديدة أو تسجيلات/أصوات اتغيّرت في المكتبة وعايزة تتطبق على التطبيق.</p><div id="ed-notices"></div></div>
     <div class="card"><h2>الأصوات اللي التطبيق بيشغّلها</h2>
       <p class="hint">نفس الاختيار موجود في حسابك على المكتبة والاتنين متزامنين (مخزّن في مكان واحد على الخادم). التغيير بيطبق على التطبيقين مباشرة (التطبيق بيقرأ التحديث خلال دقيقة تقريبًا).</p>
       <div id="ed-src"></div>

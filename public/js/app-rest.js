@@ -376,7 +376,22 @@ function readPager(){}   // swipe itself = the shared pager in book.js
 const tallScreen=()=>innerHeight>innerWidth;
 // where the picture sits behind the story card (the text panel covers its bottom): lesson.json "picturePos" / "picturePosTall" = CSS background-position, e.g. "50% 100%" keeps the faces above the text
 const storyPos=bg=>{ bg.style.backgroundPosition=(tallScreen()&&LESSON.picturePosTall)||LESSON.picturePos||''; };
+/* READING PICTURE = THE WHOLE PICTURE (Ahmed 2026-12-03): the frame takes the picture's own shape, so nothing is cut (people's heads were cut in portrait).
+   Portrait: picture centred above the text card, as big as the room allows. Landscape: the picture column is at most ~45% and only as wide as the
+   picture needs; the text column gets all the rest (more room for the long text). */
+function storyFrame(bg){ const sc=bg&&bg.closest('.scene.story:not(.poem):not(.point)'); if(!sc) return; const u=bg.dataset.u, im=new Image();
+  im.onload=()=>{ if(bg.dataset.u!==u||!bg.isConnected) return; const ar=im.naturalWidth/im.naturalHeight; if(!ar) return;
+    const fit=()=>{ Object.assign(bg.style,{width:'',height:'',flex:'',alignSelf:'',justifySelf:''}); sc.style.gridTemplateColumns=''; sc.style.justifyContent='';
+    const land=matchMedia('(min-aspect-ratio:5/4)').matches, r=bg.getBoundingClientRect(); if(!r.width||!r.height) return;
+    let w=r.width, h=w/ar; if(h>r.height){ h=r.height; w=h*ar; }
+    bg.style.backgroundPosition='center';
+    if(land){ sc.style.gridTemplateColumns=`${Math.floor(w)}px minmax(0,1fr)`; Object.assign(bg.style,{height:h+'px',alignSelf:'center'}); }
+    else { Object.assign(bg.style,{flex:'none',width:w+'px',height:h+'px',alignSelf:'center'}); sc.style.justifyContent='center'; }
+    }; fit(); if(typeof fitStory==='function') fitStory(); fit();   // twice: the text card settles its 3 lines after the first sizing
+    const bd=$('.sbadge',sc); if(bd){ const R=bg.getBoundingClientRect(), S=sc.getBoundingClientRect(); Object.assign(bd.style,{top:(R.top-S.top+8)+'px',left:(R.left-S.left+8)+'px',right:'auto'}); } };   // page number on the picture's corner
+  im.src=u; }
 const storyBg=p=>(tallScreen()&&((LESSON.pagePicturesTall&&LESSON.pagePicturesTall[p-1])||LESSON.pictureTall))||(LESSON.pagePictures&&LESSON.pagePictures[p-1])||LESSON.picture||LESSON.scene;
+const readBg=p=>(LESSON.pagePictures&&LESSON.pagePictures[p-1])||LESSON.picture||LESSON.scene||storyBg(p);   // reading card: the WHOLE wide picture in both directions (Ahmed 2026-12-03), the tall crop cut people
 const cssUrl=u=>`url("${new URL(u,location.href).href}")`;
 function storyText(){
   const np=nPages(), inn=el('div','in'), ul=el('ul','lines');
@@ -418,8 +433,8 @@ function showStory(){
   $('#lesson').classList.add('story');
   const scene=el('div','scene story'), bg=el('div','sbg'), note=el('div','note');
   scene.setAttribute('role','img'); scene.setAttribute('aria-label',LESSON.sceneAlt||'');
-  bg.style.backgroundImage=cssUrl(storyBg(rd.page)); bg.dataset.u=storyBg(rd.page); storyPos(bg);
-  note.append(storyText()); scene.append(bg,note); if(nPages()>1) scene.append(el('span','sbadge',num(rd.page))); stage.append(scene);   // the page number badge of the story card
+  bg.style.backgroundImage=cssUrl(readBg(rd.page)); bg.dataset.u=readBg(rd.page); storyPos(bg);
+  note.append(storyText()); scene.append(bg,note); if(nPages()>1) scene.append(el('span','sbadge',num(rd.page))); stage.append(scene); storyFrame(bg);   // the page number badge of the story card
   const pre=new Set([LESSON.pictureTall,...(LESSON.pagePicturesTall||[])].filter(Boolean)); for(let p=1;p<=nPages();p++) pre.add(storyBg(p)); preloadImgs([...pre]);
   fitStory(); fitTitle();
   readRail(); if(typeof bookTag==='function') bookTag(); showHint($('#rail .dash.go .rb'),LESSON.hints&&LESSON.hints.read,1400,'read');
@@ -492,7 +507,7 @@ function storyGo(d,auto){
   { const k=LESSON.id+':'+rd.page; rd.slow=k in rd.pick?rd.pick[k]:pageDefaultSlow(); }
   lnavPaint(); carAt(pageSpan()[0]); if(typeof bookTag==='function') bookTag();
   { const bd=$('.sbadge',scene); if(bd) bd.textContent=num(rd.page); }
-  const note=$('.note',scene), old=$('.in',note), nin=storyText(), bg=$('.sbg',scene), u=storyBg(rd.page);
+  const note=$('.note',scene), old=$('.in',note), nin=storyText(), bg=$('.sbg',scene), u=readBg(rd.page);
   note.append(nin); fitStory();
   if(anim){
     G.killTweensOf([old,nin]);
@@ -501,8 +516,8 @@ function storyGo(d,auto){
   } else if(old) old.remove();
   if(bg.dataset.u!==u){   // another picture: fade the old one out, the new one in
     bg.dataset.u=u;
-    if(anim){ G.killTweensOf(bg); G.timeline().to(bg,{opacity:0,duration:.22,ease:'power1.in'}).call(()=>{ bg.style.backgroundImage=cssUrl(u); }).to(bg,{opacity:1,duration:.3,ease:'power1.out',clearProps:'opacity'}); }
-    else bg.style.backgroundImage=cssUrl(u);
+    if(anim){ G.killTweensOf(bg); G.timeline().to(bg,{opacity:0,duration:.22,ease:'power1.in'}).call(()=>{ bg.style.backgroundImage=cssUrl(u); storyFrame(bg); }).to(bg,{opacity:1,duration:.3,ease:'power1.out',clearProps:'opacity'}); }
+    else { bg.style.backgroundImage=cssUrl(u); storyFrame(bg); }
   }
   readRail();
   if(LESSON.lines.some(l=>l.page===rd.page)){ const [ps,pe]=pageSpan(); playFrom(ps,pe,true,!!auto); }   // same rule: every new page reads by itself
@@ -511,7 +526,7 @@ function storyGo(d,auto){
 // the unit / lesson / name line is ONE line always: the letters shrink until it fits
 function fitTitle(){ const h=$('#lessonTitle'), box=h&&h.parentElement; if(!h||!box||!box.offsetWidth) return; h.style.fontSize=''; let fs=parseFloat(getComputedStyle(h).fontSize);
   for(let i=0;i<40&&h.scrollWidth>box.clientWidth+1&&fs>7;i++){ fs-=.5; h.style.fontSize=fs+'px'; } }
-addEventListener('resize',()=>{ clearTimeout(fitTitle.t); fitTitle.t=setTimeout(()=>{ fitTitle(); if($('.scene.story')) fitStory(); const bg=$('.scene.story .sbg'); if(bg&&LESSON&&bg.dataset.u!==storyBg(rd.page)){ bg.dataset.u=storyBg(rd.page); bg.style.backgroundImage=cssUrl(bg.dataset.u); } if(bg&&LESSON) storyPos(bg); },150); });   // turned the tablet: the tall / wide drawing
+addEventListener('resize',()=>{ clearTimeout(fitTitle.t); fitTitle.t=setTimeout(()=>{ fitTitle(); if($('.scene.story')) fitStory(); const bg=$('.scene.story .sbg'); if(bg&&LESSON&&bg.dataset.u!==readBg(rd.page)){ bg.dataset.u=readBg(rd.page); bg.style.backgroundImage=cssUrl(bg.dataset.u); } if(bg&&LESSON){ storyPos(bg); storyFrame(bg); } },150); });   // turned the tablet: the tall / wide drawing
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fitTitle(); fitStory(); if(typeof fitPoem==='function') fitPoem(); });
 // "layout": "pictures" (Lesson 2): no text card; each line is a picture ("pic") spread over the stage at "pos" [x, y] % (its centre),
 // its word written under it. The word being read is marked as usual and its picture pops up a little; tapping the word (or the picture) reads it.
@@ -846,7 +861,7 @@ function showWords(){
   $('.vsay').addEventListener('click',e=>{ e.stopPropagation(); if(vMode()) return vMeanSay('all'); vStop(); if(vs.mode==='learn'){ vs.mode='idle'; vRail(); } sayHead(LESSON.vocab[vs.i]); });   // the small speaker beside the word (replaces the Listen / Stop buttons)
   vTools(); vRender(true); vRail(); vCar(false);
   if(vMode()){ $('.vword').addEventListener('click',()=>vMeanSay('word')); $('.vmeaning').addEventListener('click',()=>vMeanSay('rel')); }
-  showHint(pick,LESSON.hints.vocabPick,900,'vocabPick');
+  showHint(pick,LESSON.hints&&LESSON.hints.vocabPick,900,'vocabPick');
   setTimeout(()=>{ if(tab==='words') vTeach(); },350);
 }
 function vRender(fill){
@@ -939,7 +954,7 @@ function vWrite(){
   inp.addEventListener('blur',()=>{ const w=$('.vword'); if(w) w.classList.remove('focus'); });
   const cur=()=>boxes.forEach((b,i)=>b.classList.toggle('cur',i===vs.pos));
   cur(); fitWord(); inp.focus({preventScroll:true});   // open the keyboard straight away (an iPhone/iPad only allows it right after a tap, e.g. on Write)
-  showHint($('.vword'),LESSON.hints.vocabWrite,600,'vocabWrite');
+  showHint($('.vword .lt.hid.cur')||$('.vword .lt.hid')||$('.vword'),LESSON.hints&&LESSON.hints.vocabWrite,600,'vocabWrite');
   inp.addEventListener('input',()=>{
     hideHint(); const val=inp.value.replace(/\s/g,'');
     if(val.startsWith(typed)){
@@ -1363,7 +1378,7 @@ const qAuto=q=>q.autoSay!==false&&!q.solved&&!qWriteQ(q);
 // Ahmed 2026-11-16: writing questions ("read then write" / اقرأ ثم اكتب, writing on dots, typing the word) stay manual: the child reads the word herself and writes it; only the speaker reads it on a tap
 const qWriteQ=q=>{ const k=String(q.set.task||''); return /^(write|type|mwrite)$/.test(q.set.type)||(/write|اكتب|أكتب|نكتب|نكتب/i.test(k)&&!/^\s*listen/i.test(k)); };   // "Listen and write" keeps its autoplay: the sound is the question
 const qHdrOnly=q=>q.askTask||(q.set.type==='choice'&&!q.askAudio&&!q.ask);   // that speaker only re-reads the header, which a new exercise just read
-function qSay(){ const q=qz.list[qz.i]; if(!q) return; vStop(); const w=$('.qword'); w.classList.add('lit');
+function qSay(){ const q=qz.list[qz.i]; if(!q) return; vStop(); const w=$('.qword'); if(!w) return; w.classList.add('lit');
   if(q.sayFn&&!q.solved) return q.sayFn();   // English AL: the question read with a pause where the blank is
   const done=()=>{ const x=$('.qword'); if(x) x.classList.remove('lit'); };
   if((q.askTask||(q.set.type==='choice'&&!q.askAudio&&!q.ask))&&!q.solved) return qTask().then(done,done);   // a choice with no question text of its own ("choose the title of the nasheed"): the speaker reads the exercise header only, never the item's sound (the answer / the whole nasheed) (Marwa 2026-11-05)
@@ -1521,7 +1536,21 @@ function qHelpEls(){ const q=qz.list[qz.i], w=$('.quiz'); if(!q||!w||qz.busy) re
   return m&&m.help&&m.bulb!==0?m.help(q,w).filter(Boolean):[]; }
 // a type with its own Help bulb (write, math) puts it at the right of the row above the tabs, where the generic bulb stands
 // the question text takes the whole line: one line, the font shrinks a little when it must (wraps only below 13px)
-function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); }
+function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c,null,1200,'choose'); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write'); } },30); }
+// the question line under the header (Ahmed 2026-12-03): ONE line with its speaker right after it; a long question shrinks a little (down to 75%) and
+// only wraps when it still cannot fit. One rule for every question type.
+// the speaker never stands alone on a line: it is glued to the last word before it (and that word's pen)
+function qGlueSay(a){ const sp=a.querySelector(':scope > :is(.alsp,.qsay)'); if(!sp||sp.parentElement.classList.contains('qglue')) return;
+  const keep=[]; let n=sp.previousSibling;
+  while(n){ const prev=n.previousSibling; if(n.nodeType===3&&!n.textContent.trim()){ n=prev; continue; }
+    if(n.nodeType===3){ const t=n.textContent, i=t.search(/\S+\s*$/); if(i>0){ n.splitText(i); keep.unshift(n.nextSibling); } else keep.unshift(n); break; }
+    keep.unshift(n); if(n.nodeType===1&&!n.matches('.wpn,.alsp,.qsay')) break; n=prev; }
+  if(!keep.length) return; const g=document.createElement('span'); g.className='qglue'; g.style.whiteSpace='nowrap'; keep[0].before(g); keep.forEach(x=>g.append(x)); g.append(' ',sp); }
+function qFitAsk(){ $$('.quiz :is(.alask,.altx,.qask)').forEach(qGlueSay); $$('.quiz :is(.alask,.qask)').forEach(a=>{ if(!a.isConnected||!a.getClientRects().length) return; a.style.fontSize=''; a.style.whiteSpace='nowrap';
+  a.style.maxWidth='100%'; a.style.minWidth='0'; a.style.overflow='hidden'; const over=()=>a.scrollWidth>a.clientWidth+1;
+  const f0=parseFloat(getComputedStyle(a).fontSize); let fs=f0; for(let k=0;k<30&&over()&&fs>f0*.75;k++){ fs-=.5; a.style.fontSize=fs+'px'; } if(fs<f0&&!over()){ fs-=1; a.style.fontSize=fs+'px'; }   // a small safety step: the last letters were cut by a few px
+  a.style.overflow=''; if(over()){ a.style.whiteSpace=''; a.style.fontSize=''; } }); }
+addEventListener('resize',()=>{ clearTimeout(qFitAsk.t); qFitAsk.t=setTimeout(qFitAsk,200); });
 function qHelpHost(b){ const r=$('#lmeta .lm-r'); if(r) r.append(b); const g=$('#lmeta .qhelpb'); if(g) g.hidden=true; }
 function qHelpShow(){ const b=$('#lmeta .qhelpb'); if(!b) return; b.hidden=!qHelpEls().length; lnavFit(); }
 function qHelp(){ if(qz.busy) return; const L=qHelpEls(); if(!L.length) return; hideHint(); blip(660,.05);
@@ -4034,7 +4063,10 @@ function mount(root, data, opt){
   // show step i as it is when it starts (nothing plays)
   // "Try" / "Warm Up" label sign at the top corner of the stage, taken from the step name (Ahmed 2026-11-18)
   const kindEl=hel('div','xkind'); kindEl.hidden=true; stageEl.append(kindEl);
-  function setKind(i){ const n=String((steps[i]&&steps[i].name)||''); const m=/^(Try|Warm Up|المحاولة|استعدوا|استعد)(?=[:\s]|$)/.exec(n); kindEl.hidden=!m; kindEl.textContent=m?(m[1]==='Try'||m[1]==='المحاولة'?(data.lang==='ar'?'وقت المحاولة':'Try'):(data.lang==='ar'?'استعدوا':'Warm Up')):''; }
+  // math: every explanation step without Try / Warm Up gets the orange Point label ("نشير ونتعلم"), the book's colours (Ahmed 2026-12-03)
+  function setKind(i){ const n=String((steps[i]&&steps[i].name)||''); const m=/^(Try|Warm Up|المحاولة|استعدوا|استعد|تمهيد|جرّب|جرب)(?=[:\s\d]|$)/.exec(n), ar=data.lang==='ar'||/[\u0600-\u06FF]/.test(n)||document.getElementById('lesson').classList.contains('ar');
+    const k=m?(/^(Try|المحاولة|جرّب|جرب)$/.test(m[1])?'try':'warm'):(/^math/.test(document.documentElement.dataset.subj||'')?'learn':'');
+    kindEl.hidden=!k; kindEl.dataset.kind=k; kindEl.textContent=k?({try:ar?'وقت المحاولة':'Try',warm:ar?'استعدوا':'Warm Up',learn:ar?'نشير ونتعلم':'Point'})[k]:''; }
   async function show(i){ halt(); X.step=i; await rebuild(i); setKind(i); const b=(steps[i].beats||[])[0]; capT.textContent=data.caption===false?'':(b&&b.say||''); }
   // play step i from its start; onDone when its last line ended
   async function play1(i){

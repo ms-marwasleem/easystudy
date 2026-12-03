@@ -1,0 +1,42 @@
+{
+ "title": "German",
+ "units": [
+  {
+   "unit": 1,
+   "title": "Hallo, Jana. Hallo, Dino."
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "folder": "u1l1",
+   "title": "Hallo, Jana. Hallo, Dino.",
+   "pages": {
+    "booklet": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "words": [
+     3
+    ],
+    "read": [
+     10
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "booklet"
+   ]
+  }
+ ]
+}

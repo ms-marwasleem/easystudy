@@ -44,7 +44,7 @@
      1.41
     ]
    ],
-   "pic": "../../pics/grass.png",
+   "pic": "../../pics/paint-green.png",
    "pos": [
     27,
     30
@@ -75,7 +75,7 @@
      3.91
     ]
    ],
-   "pic": "../../pics/sky-toon.png",
+   "pic": "../../pics/blue.png",
    "pos": [
     73,
     30
@@ -106,7 +106,7 @@
      6.42
     ]
    ],
-   "pic": "../../pics/sun.png",
+   "pic": "../../pics/yellow.png",
    "pos": [
     27,
     72
@@ -137,7 +137,7 @@
      8.95
     ]
    ],
-   "pic": "../../pics/flower-red.png",
+   "pic": "../../pics/splash-red.png",
    "pos": [
     73,
     72
@@ -574,7 +574,7 @@
   {
    "word": "green",
    "ar": "أخضر",
-   "img": "../../pics/grass.png",
+   "img": "../../pics/paint-green.png",
    "parts": [
     {
      "t": "g",
@@ -605,7 +605,7 @@
   {
    "word": "blue",
    "ar": "أزرق",
-   "img": "../../pics/sky-toon.png",
+   "img": "../../pics/blue.png",
    "parts": [
     {
      "t": "b",
@@ -631,7 +631,7 @@
   {
    "word": "red",
    "ar": "أحمر",
-   "img": "../../pics/flower-red.png",
+   "img": "../../pics/splash-red.png",
    "parts": [
     {
      "t": "r",
@@ -657,7 +657,7 @@
   {
    "word": "yellow",
    "ar": "أصفر",
-   "img": "../../pics/sun.png",
+   "img": "../../pics/yellow.png",
    "parts": [
     {
      "t": "y",

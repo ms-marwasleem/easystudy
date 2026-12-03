@@ -117,3 +117,7 @@
 .vwrow:has(>.vboy)>.vword{max-width:calc(100% - 2.3rem - 4rem)}
 .scene .txt:has(.haspen){padding-top:.7rem;padding-inline-end:.8rem}   /* room for the word pen at a line edge (never cut) */
 #lesson.vmode .vinfo{margin-bottom:.75rem}#lesson.ar.vmode .vm-t span{line-height:1.6;padding-bottom:.1em}
+
+/* keyboard open: the picture shrinks INTO its own place (it spilled over the buttons and thumbnails: Ahmed 2026-12-03) */
+body.kb-open #lesson .vimgwrap{container-type:size;overflow:hidden}
+body.kb-open #lesson .vimg{max-height:calc(100cqh - .625rem);max-width:calc(100cqw - .75rem)}

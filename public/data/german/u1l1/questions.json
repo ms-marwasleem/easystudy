@@ -1,0 +1,458 @@
+{
+ "sets": [
+  {
+   "type": "link",
+   "task": "Was passt zusammen?",
+   "taskAudio": "../../de-shared/q/was-passt-zusammen.mp3",
+   "book": "booklet",
+   "page": 4,
+   "ex": 1,
+   "items": [
+    {
+     "word": "Tschüss",
+     "pic": "../../pics/de-tschuess.jpg",
+     "audio": "../../de-shared/q/tschuess.mp3"
+    },
+    {
+     "word": "Hallo",
+     "pic": "../../pics/de-hallo.jpg",
+     "audio": "../../de-shared/q/hallo.mp3"
+    },
+    {
+     "word": "Guten Abend",
+     "pic": "../../pics/de-guten-abend.jpg",
+     "audio": "../../de-shared/q/guten-abend.mp3"
+    },
+    {
+     "word": "Gute Nacht",
+     "pic": "../../pics/de-gute-nacht.jpg",
+     "audio": "../../de-shared/q/gute-nacht.mp3"
+    },
+    {
+     "word": "Guten Tag",
+     "pic": "../../pics/de-guten-tag.jpg",
+     "audio": "../../de-shared/q/guten-tag.mp3"
+    },
+    {
+     "word": "Guten Morgen",
+     "pic": "../../pics/de-guten-morgen.jpg",
+     "audio": "../../de-shared/q/guten-morgen.mp3"
+    }
+   ]
+  },
+  {
+   "type": "yesno",
+   "task": "Ist das Richtig (R) oder Falsch (F)?",
+   "taskAudio": "../../de-shared/q/ist-das-richtig-r-oder-falsch-f.mp3",
+   "book": "booklet",
+   "page": 5,
+   "ex": 2,
+   "hint": "Richtig? Tap the tick. Falsch? Tap the cross.",
+   "items": [
+    {
+     "word": "Guten Morgen",
+     "audio": "../../de-shared/q/guten-morgen.mp3",
+     "pic": "../../pics/de-guten-tag.jpg",
+     "answer": false
+    },
+    {
+     "word": "Gute Nacht",
+     "audio": "../../de-shared/q/gute-nacht.mp3",
+     "pic": "../../pics/de-gute-nacht.jpg",
+     "answer": true
+    },
+    {
+     "word": "Hallo",
+     "audio": "../../de-shared/q/hallo.mp3",
+     "pic": "../../pics/de-hallo.jpg",
+     "answer": true
+    },
+    {
+     "word": "Guten Tag",
+     "audio": "../../de-shared/q/guten-tag.mp3",
+     "pic": "../../pics/de-guten-abend.jpg",
+     "answer": false
+    },
+    {
+     "word": "Tschüss",
+     "audio": "../../de-shared/q/tschuess.mp3",
+     "pic": "../../pics/de-tschuess.jpg",
+     "answer": true
+    },
+    {
+     "word": "Guten Morgen",
+     "audio": "../../de-shared/q/guten-morgen.mp3",
+     "pic": "../../pics/de-guten-morgen.jpg",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Wähle das richtige Wort aus!",
+   "taskAudio": "../../de-shared/q/waehle-das-richtige-wort-aus.mp3",
+   "book": "booklet",
+   "page": 6,
+   "ex": 3,
+   "items": [
+    {
+     "word": "Gute Nacht",
+     "pic": "../../pics/de-gute-nacht.jpg",
+     "options": [
+      "Guten Morgen",
+      "Gute Nacht"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/gute-nacht.mp3"
+    },
+    {
+     "word": "Guten Abend",
+     "pic": "../../pics/de-guten-abend.jpg",
+     "options": [
+      "Gute Nacht",
+      "Guten Abend"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/guten-abend.mp3"
+    },
+    {
+     "word": "Tschüss",
+     "pic": "../../pics/de-tschuess.jpg",
+     "options": [
+      "Tschüss",
+      "Hallo"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/tschuess.mp3"
+    },
+    {
+     "word": "Guten Morgen",
+     "pic": "../../pics/de-guten-morgen.jpg",
+     "options": [
+      "Guten Morgen",
+      "Hallo"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/guten-morgen.mp3"
+    },
+    {
+     "word": "Hallo",
+     "pic": "../../pics/de-hallo.jpg",
+     "options": [
+      "Guten Morgen",
+      "Hallo"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/hallo.mp3"
+    }
+   ]
+  },
+  {
+   "type": "type",
+   "task": "Welche Buchstabe fehlt:",
+   "taskAudio": "../../de-shared/q/welche-buchstabe-fehlt.mp3",
+   "book": "booklet",
+   "page": 7,
+   "ex": 4,
+   "items": [
+    {
+     "word": "Guten Morgen",
+     "gaps": [
+      2,
+      8
+     ],
+     "answer": "t",
+     "pic": "../../pics/de-guten-morgen.jpg",
+     "audio": "../../de-shared/q/guten-morgen.mp3"
+    },
+    {
+     "word": "Guten Tag",
+     "gaps": [
+      6
+     ],
+     "answer": "T",
+     "pic": "../../pics/de-guten-tag.jpg",
+     "audio": "../../de-shared/q/guten-tag.mp3"
+    },
+    {
+     "word": "Tschüss",
+     "gaps": [
+      5
+     ],
+     "answer": "s",
+     "pic": "../../pics/de-tschuess.jpg",
+     "audio": "../../de-shared/q/tschuess.mp3"
+    },
+    {
+     "word": "Hallo",
+     "gaps": [
+      2
+     ],
+     "answer": "l",
+     "pic": "../../pics/de-hallo.jpg",
+     "audio": "../../de-shared/q/hallo.mp3"
+    },
+    {
+     "word": "Gute Nacht",
+     "gaps": [
+      5
+     ],
+     "answer": "N",
+     "pic": "../../pics/de-gute-nacht.jpg",
+     "audio": "../../de-shared/q/gute-nacht.mp3"
+    },
+    {
+     "word": "Guten Abend",
+     "gaps": [
+      0,
+      7
+     ],
+     "answer": "G",
+     "pic": "../../pics/de-guten-abend.jpg",
+     "audio": "../../de-shared/q/guten-abend.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 8,
+   "ex": 5,
+   "items": [
+    {
+     "word": "Guten Morgen",
+     "pic": "../../pics/de-guten-morgen.jpg",
+     "audio": "../../de-shared/q/guten-morgen.mp3"
+    },
+    {
+     "word": "Gute Nacht",
+     "pic": "../../pics/de-gute-nacht.jpg",
+     "audio": "../../de-shared/q/gute-nacht.mp3"
+    },
+    {
+     "word": "Hallo",
+     "pic": "../../pics/de-hallo.jpg",
+     "audio": "../../de-shared/q/hallo.mp3"
+    },
+    {
+     "word": "Guten Tag",
+     "pic": "../../pics/de-guten-tag.jpg",
+     "audio": "../../de-shared/q/guten-tag.mp3"
+    },
+    {
+     "word": "Tschüss",
+     "pic": "../../pics/de-tschuess.jpg",
+     "audio": "../../de-shared/q/tschuess.mp3"
+    },
+    {
+     "word": "Guten Abend",
+     "pic": "../../pics/de-guten-abend.jpg",
+     "audio": "../../de-shared/q/guten-abend.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Schreib die Personalpronomen!",
+   "taskAudio": "../../de-shared/q/schreib-die-personalpronomen.mp3",
+   "book": "booklet",
+   "page": 9,
+   "ex": 6,
+   "items": [
+    {
+     "word": "I",
+     "pic": "../../pics/de-ich.jpg",
+     "options": [
+      "Ich",
+      "Du"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/i.mp3"
+    },
+    {
+     "word": "YOU",
+     "pic": "../../pics/de-du.jpg",
+     "options": [
+      "Ich",
+      "Du"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/you.mp3"
+    }
+   ]
+  },
+  {
+   "type": "cloze",
+   "task": "Ergänze den Dialog!",
+   "taskAudio": "../../de-shared/q/ergaenze-den-dialog.mp3",
+   "book": "booklet",
+   "page": 11,
+   "ex": 7,
+   "items": [
+    {
+     "text": "A: Guten Morgen!\nB: Guten [[Morgen]]!\nA: [[Wer]] bist du?\nB: [[Ich]] bin Sara.\nA: Tschüss.\nB: [[Tschüss]].",
+     "bank": [
+      "Tschüss",
+      "Wer",
+      "Ich",
+      "Morgen"
+     ],
+     "audio": "../../de-shared/q/guten-morgen-guten-morgen-wer-bist-du-ich-bin-sara-tschuess-tschuess.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Wähle die richtige Antwort aus!",
+   "taskAudio": "../../de-shared/q/waehle-die-richtige-antwort-aus.mp3",
+   "book": "booklet",
+   "page": 12,
+   "ex": "W1",
+   "items": [
+    {
+     "word": "ich",
+     "pic": "../../pics/de-ich.jpg",
+     "options": [
+      "ich",
+      "du"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/ich.mp3"
+    },
+    {
+     "word": "du",
+     "pic": "../../pics/de-du.jpg",
+     "options": [
+      "ich",
+      "du"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/du.mp3"
+    },
+    {
+     "word": "Hallo",
+     "pic": "../../pics/de-hallo.jpg",
+     "options": [
+      "Hallo",
+      "Gute Nacht"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/hallo.mp3"
+    },
+    {
+     "word": "Guten Tag",
+     "pic": "../../pics/de-guten-tag.jpg",
+     "options": [
+      "Tschüss",
+      "Guten Tag"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/guten-tag.mp3"
+    },
+    {
+     "word": "Guten Morgen",
+     "pic": "../../pics/de-guten-morgen.jpg",
+     "options": [
+      "Ich",
+      "Guten Morgen"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/guten-morgen.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Was passt hier nicht?",
+   "taskAudio": "../../de-shared/q/was-passt-hier-nicht.mp3",
+   "book": "booklet",
+   "page": 12,
+   "ex": "W2",
+   "items": [
+    {
+     "word": "Ich – du – Guten Tag",
+     "options": [
+      "Ich",
+      "du",
+      "Guten Tag"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/ich-du-guten-tag.mp3"
+    },
+    {
+     "word": "Guten Morgen – Guten Tag – du",
+     "options": [
+      "Guten Morgen",
+      "Guten Tag",
+      "du"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/guten-morgen-guten-tag-du.mp3"
+    },
+    {
+     "word": "Guten Morgen – Guten Tag – Tschüss",
+     "options": [
+      "Guten Morgen",
+      "Guten Tag",
+      "Tschüss"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/guten-morgen-guten-tag-tschuess.mp3"
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "task": "Dialog 1",
+   "taskAudio": "../../de-shared/q/dialog-1.mp3",
+   "book": "lesson",
+   "page": 10,
+   "grp": "dialog1",
+   "items": [
+    {
+     "pics": [
+      "../../pics/de-dialog1-a.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Hallo.",
+       "a": "../../de-shared/q/hallo.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-dialog1-b.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Wer bist du?",
+       "a": "../../de-shared/q/wer-bist-du.mp3"
+      },
+      {
+       "t": "Ich bin Dino.",
+       "a": "../../de-shared/q/ich-bin-dino.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-dialog1-c.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Und du?",
+       "a": "../../de-shared/q/und-du.mp3"
+      },
+      {
+       "t": "Ich bin Jana.",
+       "a": "../../de-shared/q/ich-bin-jana.mp3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

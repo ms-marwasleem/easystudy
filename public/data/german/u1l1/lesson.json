@@ -1,0 +1,200 @@
+{
+ "unit": 1,
+ "lesson": 1,
+ "title": "Hallo, Jana. Hallo, Dino.",
+ "sceneAlt": "Hallo",
+ "tabs": [
+  "read",
+  "words",
+  "booklet"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-hallo.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "vocab": [
+  {
+   "word": "Hallo",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-hallo.jpg",
+   "parts": [
+    {
+     "t": "Hal",
+     "ph": "Hal",
+     "audio": "../../de-shared/syl/hal.mp3"
+    },
+    {
+     "t": "lo",
+     "ph": "lo",
+     "audio": "../../de-shared/syl/lo.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/hallo.mp3"
+   }
+  },
+  {
+   "word": "Guten Tag",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-guten-tag.jpg",
+   "parts": [
+    {
+     "t": "Gu",
+     "ph": "Gu",
+     "audio": "../../de-shared/syl/gu.mp3"
+    },
+    {
+     "t": "ten",
+     "ph": "ten",
+     "audio": "../../de-shared/syl/ten.mp3"
+    },
+    {
+     "t": "Tag",
+     "ph": "Tag",
+     "audio": "../../de-shared/syl/tag.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/guten-tag.mp3"
+   }
+  },
+  {
+   "word": "Guten Morgen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-guten-morgen.jpg",
+   "parts": [
+    {
+     "t": "Gu",
+     "ph": "Gu",
+     "audio": "../../de-shared/syl/gu.mp3"
+    },
+    {
+     "t": "ten",
+     "ph": "ten",
+     "audio": "../../de-shared/syl/ten.mp3"
+    },
+    {
+     "t": "Mor",
+     "ph": "Mor",
+     "audio": "../../de-shared/syl/mor.mp3"
+    },
+    {
+     "t": "gen",
+     "ph": "gen",
+     "audio": "../../de-shared/syl/gen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/guten-morgen.mp3"
+   }
+  },
+  {
+   "word": "Guten Abend",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-guten-abend.jpg",
+   "parts": [
+    {
+     "t": "Gu",
+     "ph": "Gu",
+     "audio": "../../de-shared/syl/gu.mp3"
+    },
+    {
+     "t": "ten",
+     "ph": "ten",
+     "audio": "../../de-shared/syl/ten.mp3"
+    },
+    {
+     "t": "A",
+     "ph": "A",
+     "audio": "../../de-shared/syl/a.mp3"
+    },
+    {
+     "t": "bend",
+     "ph": "bend",
+     "audio": "../../de-shared/syl/bend.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/guten-abend.mp3"
+   }
+  },
+  {
+   "word": "Tschüss",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-tschuess.jpg",
+   "parts": [
+    {
+     "t": "Tschüss",
+     "ph": "Tschüss",
+     "audio": "../../de-shared/syl/tschuess.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/tschuess.mp3"
+   }
+  },
+  {
+   "word": "Gute Nacht",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-gute-nacht.jpg",
+   "parts": [
+    {
+     "t": "Gu",
+     "ph": "Gu",
+     "audio": "../../de-shared/syl/gu.mp3"
+    },
+    {
+     "t": "te",
+     "ph": "te",
+     "audio": "../../de-shared/syl/te.mp3"
+    },
+    {
+     "t": "Nacht",
+     "ph": "Nacht",
+     "audio": "../../de-shared/syl/nacht.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/gute-nacht.mp3"
+   }
+  },
+  {
+   "word": "Ich",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-ich.jpg",
+   "parts": [
+    {
+     "t": "Ich",
+     "ph": "Ich",
+     "audio": "../../de-shared/syl/ich.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/ich.mp3"
+   }
+  },
+  {
+   "word": "Du",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-du.jpg",
+   "parts": [
+    {
+     "t": "Du",
+     "ph": "Du",
+     "audio": "../../de-shared/syl/du.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/du.mp3"
+   }
+  }
+ ],
+ "lines": [],
+ "end": 1
+}

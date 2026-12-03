@@ -155,7 +155,7 @@
   --q-star:0.65rem;          /* RULE: every progress star in every question is this one size (one third of the old 1.9rem, 2026-11-02); more stars than fit = next line */
   /* FIXED ZONES of the shade question page (Ahmed 2026-11-22): fixed rem sizes, never tied to the container. picture box / its circles / the scene / the table icon */
   --z-pic:9rem; --z-circ:1.7rem; --z-scene:11rem; --z-icon:2.4rem; --z-box:3.2rem; --z-gap:2.5rem; --z-key:3.4rem;
-  --q-choice:clamp(3.25rem,9vh,4rem);  /* RULE: every round choice button (letters, numbers) is this one size */
+  --q-choice:clamp(2.75rem,min(6.5vh,12vw),3.4rem);  /* RULE: every round choice button (letters, numbers) is this one size */
   --icon-speaker:var(--spk-icon);    /* RULE (Marwa 2026-11-04): EVERY speaker icon in the app is this one size (end of hug.css applies it) */
   --icon-sm:1.35rem;        /* small line icons (speaker, pencil) */
   --road-dash:var(--ol);    /* car road: dark dashes only */
@@ -1588,6 +1588,14 @@
   --words-yellow2-val:#f5b61c;
   --wordslots-bad-text:#ffb3b3;
 }
+/* lesson part labels = the book's colours, ONE set for question pages (.qkind) and explanation pages (.xkind) (Ahmed 2026-12-03) */
+:root{--kind-learn:#f57c00;--kind-warm:#c2185b;--kind-try:#2e9e4f;--kind-text:#fff}
+/* lesson tabs (Easy Words look): one colour pair per book; Words + Questions reuse the Easy Words purple / yellow (Ahmed 2026-12-03) */
+:root{--tab-read-1:#ff8a5c;--tab-read-2:#e2541f;--tab-wb-1:#5fd08a;--tab-wb-2:#239152;--tab-bk-1:#5cb8ff;--tab-bk-2:#1f74d1;--tab-gr-1:#4fd6c8;--tab-gr-2:#14958a;--tab-shadow:rgba(60,30,0,.28);--tab-text-shadow:rgba(0,0,0,.35);--fs-tab:max(1.15rem,16px);--fs-kind:.85rem}
+/* ONE ink on the lesson page (Ahmed 2026-12-03): title, page number, flag, pencils, speakers and words on the coloured page are all dark like the
+   question text. Easy Words (data-theme="words") keeps its own look. */
+:root:not([data-theme="words"]) #lesson{--c-on-bg:var(--c-text);--icon-on-color:var(--c-text);--ws-ink:var(--c-text);--ws-now:var(--c-text);--ws-line:var(--q-line-color);--vocab-wpn-text:var(--c-text)}
+:root{--q-obj-h:clamp(7rem,32vh,17rem)}   /* ONE max height for a single object picture in any question (Ahmed 2026-12-03: the cat was big in one place, small in another) */
 /* ==== END PART TOKENS ==== */
 
 @media (min-width:700px){:root{--z-pic:12rem;--z-circ:2.2rem;--z-scene:14rem;--z-icon:3rem;--z-box:4rem;--z-gap:3rem;--z-key:4rem}}

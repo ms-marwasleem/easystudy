@@ -2904,8 +2904,8 @@
   "blue": {
    "file": "blue.png",
    "tags": [],
-   "w": 480,
-   "h": 375,
+   "w": 439,
+   "h": 480,
    "kind": "cut",
    "cut": true
   },
@@ -3610,7 +3610,7 @@
   },
   "bucket": {
    "file": "bucket.png",
-   "w": 473,
+   "w": 432,
    "h": 480,
    "cut": true,
    "tags": [
@@ -3639,6 +3639,14 @@
    ],
    "from": "Ahmed Arabic picture sheets 2026-10-17 (deleted after cutting)",
    "kind": "cut"
+  },
+  "bulbul": {
+   "file": "bulbul.png",
+   "tags": [],
+   "w": 424,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
   },
   "bull": {
    "file": "bull.png",
@@ -4100,7 +4108,7 @@
   },
   "chick": {
    "file": "chick.png",
-   "w": 373,
+   "w": 267,
    "h": 480,
    "cut": true,
    "tags": [
@@ -4604,8 +4612,8 @@
   },
   "dagger": {
    "file": "dagger.png",
-   "w": 480,
-   "h": 397,
+   "w": 309,
+   "h": 480,
    "cut": true,
    "tags": [
     "u1l9",
@@ -4658,6 +4666,94 @@
    ],
    "from": "Ahmed Arabic picture sheets 2026-10-17 (deleted after cutting)",
    "kind": "cut"
+  },
+  "de-dialog1-a": {
+   "file": "de-dialog1-a.jpg",
+   "tags": [],
+   "w": 399,
+   "h": 246,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-dialog1-b": {
+   "file": "de-dialog1-b.jpg",
+   "tags": [],
+   "w": 427,
+   "h": 315,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-dialog1-c": {
+   "file": "de-dialog1-c.jpg",
+   "tags": [],
+   "w": 394,
+   "h": 297,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-du": {
+   "file": "de-du.jpg",
+   "tags": [],
+   "w": 97,
+   "h": 84,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-gute-nacht": {
+   "file": "de-gute-nacht.jpg",
+   "tags": [],
+   "w": 180,
+   "h": 136,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-guten-abend": {
+   "file": "de-guten-abend.jpg",
+   "tags": [],
+   "w": 194,
+   "h": 169,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-guten-morgen": {
+   "file": "de-guten-morgen.jpg",
+   "tags": [],
+   "w": 206,
+   "h": 174,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-guten-tag": {
+   "file": "de-guten-tag.jpg",
+   "tags": [],
+   "w": 182,
+   "h": 168,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-hallo": {
+   "file": "de-hallo.jpg",
+   "tags": [],
+   "w": 192,
+   "h": 164,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-ich": {
+   "file": "de-ich.jpg",
+   "tags": [],
+   "w": 137,
+   "h": 99,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-tschuess": {
+   "file": "de-tschuess.jpg",
+   "tags": [],
+   "w": 161,
+   "h": 140,
+   "kind": "photo",
+   "cut": false
   },
   "decor": {
    "file": "decor.png",
@@ -4773,6 +4869,14 @@
    ],
    "from": "../../../../tmp/claude-0/-home-user/d03839ad-2d5f-5ebd-b1d3-2ceb3b9fa1f4/scratchpad/pf/k-21.png",
    "kind": "cut"
+  },
+  "doll": {
+   "file": "doll.png",
+   "tags": [],
+   "w": 274,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
   },
   "dolphin": {
    "file": "dolphin.png",
@@ -5861,14 +5965,14 @@
   "gazelle-f": {
    "file": "gazelle-f.png",
    "tags": [],
-   "w": 358,
+   "w": 349,
    "h": 480,
    "kind": "cut",
    "cut": true
   },
   "gazelles": {
    "file": "gazelles.png",
-   "w": 475,
+   "w": 349,
    "h": 480,
    "cut": true,
    "tags": [
@@ -7660,6 +7764,14 @@
    "kind": "cut",
    "cut": true
   },
+  "molar": {
+   "file": "molar.png",
+   "tags": [],
+   "w": 342,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
   "molars": {
    "file": "molars.png",
    "tags": [],
@@ -8250,8 +8362,8 @@
   "paint-green": {
    "file": "paint-green.png",
    "tags": [],
-   "w": 480,
-   "h": 455,
+   "w": 425,
+   "h": 480,
    "kind": "cut",
    "cut": true
   },
@@ -8478,8 +8590,8 @@
   },
   "perfume": {
    "file": "perfume.png",
-   "w": 480,
-   "h": 438,
+   "w": 460,
+   "h": 480,
    "cut": true,
    "tags": [
     "u3l4",
@@ -12025,6 +12137,14 @@
    "from": "../../../../tmp/claude-0/s/b-1.png",
    "kind": "cut"
   },
+  "splash-red": {
+   "file": "splash-red.png",
+   "tags": [],
+   "w": 480,
+   "h": 441,
+   "kind": "cut",
+   "cut": true
+  },
   "spoon": {
    "file": "spoon.png",
    "w": 480,
@@ -13588,7 +13708,7 @@
    "file": "yellow.png",
    "tags": [],
    "w": 480,
-   "h": 450,
+   "h": 480,
    "kind": "cut",
    "cut": true
   },
@@ -13615,6 +13735,14 @@
    ],
    "from": "drawn by Claude (svg)",
    "kind": "cut"
+  },
+  "zeer": {
+   "file": "zeer.png",
+   "tags": [],
+   "w": 441,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
   },
   "zero": {
    "file": "zero.png",

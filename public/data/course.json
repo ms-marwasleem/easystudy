@@ -63,7 +63,8 @@
    "name": "German",
    "color": "#E5484D",
    "badge": "Ä",
-   "book": "red"
+   "book": "red",
+   "file": "data/german/subject.json"
   },
   {
    "id": "science",

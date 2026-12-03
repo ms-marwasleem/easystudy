@@ -174,7 +174,22 @@ function readPager(){}   // swipe itself = the shared pager in book.js
 const tallScreen=()=>innerHeight>innerWidth;
 // where the picture sits behind the story card (the text panel covers its bottom): lesson.json "picturePos" / "picturePosTall" = CSS background-position, e.g. "50% 100%" keeps the faces above the text
 const storyPos=bg=>{ bg.style.backgroundPosition=(tallScreen()&&LESSON.picturePosTall)||LESSON.picturePos||''; };
+/* READING PICTURE = THE WHOLE PICTURE (Ahmed 2026-12-03): the frame takes the picture's own shape, so nothing is cut (people's heads were cut in portrait).
+   Portrait: picture centred above the text card, as big as the room allows. Landscape: the picture column is at most ~45% and only as wide as the
+   picture needs; the text column gets all the rest (more room for the long text). */
+function storyFrame(bg){ const sc=bg&&bg.closest('.scene.story:not(.poem):not(.point)'); if(!sc) return; const u=bg.dataset.u, im=new Image();
+  im.onload=()=>{ if(bg.dataset.u!==u||!bg.isConnected) return; const ar=im.naturalWidth/im.naturalHeight; if(!ar) return;
+    const fit=()=>{ Object.assign(bg.style,{width:'',height:'',flex:'',alignSelf:'',justifySelf:''}); sc.style.gridTemplateColumns=''; sc.style.justifyContent='';
+    const land=matchMedia('(min-aspect-ratio:5/4)').matches, r=bg.getBoundingClientRect(); if(!r.width||!r.height) return;
+    let w=r.width, h=w/ar; if(h>r.height){ h=r.height; w=h*ar; }
+    bg.style.backgroundPosition='center';
+    if(land){ sc.style.gridTemplateColumns=`${Math.floor(w)}px minmax(0,1fr)`; Object.assign(bg.style,{height:h+'px',alignSelf:'center'}); }
+    else { Object.assign(bg.style,{flex:'none',width:w+'px',height:h+'px',alignSelf:'center'}); sc.style.justifyContent='center'; }
+    }; fit(); if(typeof fitStory==='function') fitStory(); fit();   // twice: the text card settles its 3 lines after the first sizing
+    const bd=$('.sbadge',sc); if(bd){ const R=bg.getBoundingClientRect(), S=sc.getBoundingClientRect(); Object.assign(bd.style,{top:(R.top-S.top+8)+'px',left:(R.left-S.left+8)+'px',right:'auto'}); } };   // page number on the picture's corner
+  im.src=u; }
 const storyBg=p=>(tallScreen()&&((LESSON.pagePicturesTall&&LESSON.pagePicturesTall[p-1])||LESSON.pictureTall))||(LESSON.pagePictures&&LESSON.pagePictures[p-1])||LESSON.picture||LESSON.scene;
+const readBg=p=>(LESSON.pagePictures&&LESSON.pagePictures[p-1])||LESSON.picture||LESSON.scene||storyBg(p);   // reading card: the WHOLE wide picture in both directions (Ahmed 2026-12-03), the tall crop cut people
 const cssUrl=u=>`url("${new URL(u,location.href).href}")`;
 function storyText(){
   const np=nPages(), inn=el('div','in'), ul=el('ul','lines');
@@ -216,8 +231,8 @@ function showStory(){
   $('#lesson').classList.add('story');
   const scene=el('div','scene story'), bg=el('div','sbg'), note=el('div','note');
   scene.setAttribute('role','img'); scene.setAttribute('aria-label',LESSON.sceneAlt||'');
-  bg.style.backgroundImage=cssUrl(storyBg(rd.page)); bg.dataset.u=storyBg(rd.page); storyPos(bg);
-  note.append(storyText()); scene.append(bg,note); if(nPages()>1) scene.append(el('span','sbadge',num(rd.page))); stage.append(scene);   // the page number badge of the story card
+  bg.style.backgroundImage=cssUrl(readBg(rd.page)); bg.dataset.u=readBg(rd.page); storyPos(bg);
+  note.append(storyText()); scene.append(bg,note); if(nPages()>1) scene.append(el('span','sbadge',num(rd.page))); stage.append(scene); storyFrame(bg);   // the page number badge of the story card
   const pre=new Set([LESSON.pictureTall,...(LESSON.pagePicturesTall||[])].filter(Boolean)); for(let p=1;p<=nPages();p++) pre.add(storyBg(p)); preloadImgs([...pre]);
   fitStory(); fitTitle();
   readRail(); if(typeof bookTag==='function') bookTag(); showHint($('#rail .dash.go .rb'),LESSON.hints&&LESSON.hints.read,1400,'read');
@@ -290,7 +305,7 @@ function storyGo(d,auto){
   { const k=LESSON.id+':'+rd.page; rd.slow=k in rd.pick?rd.pick[k]:pageDefaultSlow(); }
   lnavPaint(); carAt(pageSpan()[0]); if(typeof bookTag==='function') bookTag();
   { const bd=$('.sbadge',scene); if(bd) bd.textContent=num(rd.page); }
-  const note=$('.note',scene), old=$('.in',note), nin=storyText(), bg=$('.sbg',scene), u=storyBg(rd.page);
+  const note=$('.note',scene), old=$('.in',note), nin=storyText(), bg=$('.sbg',scene), u=readBg(rd.page);
   note.append(nin); fitStory();
   if(anim){
     G.killTweensOf([old,nin]);
@@ -299,8 +314,8 @@ function storyGo(d,auto){
   } else if(old) old.remove();
   if(bg.dataset.u!==u){   // another picture: fade the old one out, the new one in
     bg.dataset.u=u;
-    if(anim){ G.killTweensOf(bg); G.timeline().to(bg,{opacity:0,duration:.22,ease:'power1.in'}).call(()=>{ bg.style.backgroundImage=cssUrl(u); }).to(bg,{opacity:1,duration:.3,ease:'power1.out',clearProps:'opacity'}); }
-    else bg.style.backgroundImage=cssUrl(u);
+    if(anim){ G.killTweensOf(bg); G.timeline().to(bg,{opacity:0,duration:.22,ease:'power1.in'}).call(()=>{ bg.style.backgroundImage=cssUrl(u); storyFrame(bg); }).to(bg,{opacity:1,duration:.3,ease:'power1.out',clearProps:'opacity'}); }
+    else { bg.style.backgroundImage=cssUrl(u); storyFrame(bg); }
   }
   readRail();
   if(LESSON.lines.some(l=>l.page===rd.page)){ const [ps,pe]=pageSpan(); playFrom(ps,pe,true,!!auto); }   // same rule: every new page reads by itself
@@ -309,7 +324,7 @@ function storyGo(d,auto){
 // the unit / lesson / name line is ONE line always: the letters shrink until it fits
 function fitTitle(){ const h=$('#lessonTitle'), box=h&&h.parentElement; if(!h||!box||!box.offsetWidth) return; h.style.fontSize=''; let fs=parseFloat(getComputedStyle(h).fontSize);
   for(let i=0;i<40&&h.scrollWidth>box.clientWidth+1&&fs>7;i++){ fs-=.5; h.style.fontSize=fs+'px'; } }
-addEventListener('resize',()=>{ clearTimeout(fitTitle.t); fitTitle.t=setTimeout(()=>{ fitTitle(); if($('.scene.story')) fitStory(); const bg=$('.scene.story .sbg'); if(bg&&LESSON&&bg.dataset.u!==storyBg(rd.page)){ bg.dataset.u=storyBg(rd.page); bg.style.backgroundImage=cssUrl(bg.dataset.u); } if(bg&&LESSON) storyPos(bg); },150); });   // turned the tablet: the tall / wide drawing
+addEventListener('resize',()=>{ clearTimeout(fitTitle.t); fitTitle.t=setTimeout(()=>{ fitTitle(); if($('.scene.story')) fitStory(); const bg=$('.scene.story .sbg'); if(bg&&LESSON&&bg.dataset.u!==readBg(rd.page)){ bg.dataset.u=readBg(rd.page); bg.style.backgroundImage=cssUrl(bg.dataset.u); } if(bg&&LESSON){ storyPos(bg); storyFrame(bg); } },150); });   // turned the tablet: the tall / wide drawing
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fitTitle(); fitStory(); if(typeof fitPoem==='function') fitPoem(); });
 // "layout": "pictures" (Lesson 2): no text card; each line is a picture ("pic") spread over the stage at "pos" [x, y] % (its centre),
 // its word written under it. The word being read is marked as usual and its picture pops up a little; tapping the word (or the picture) reads it.

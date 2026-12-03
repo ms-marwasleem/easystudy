@@ -133,7 +133,9 @@ async function appNav(screen){
 function appSwap(){
   if(!window.APP_V||!(APPV.newer||APPV.ready)) return;
   if(navigator.serviceWorker&&navigator.serviceWorker.controller&&!APPV.ready) return;
-  const sb=document.getElementById('subjects'); if(!sb||sb.hidden||(typeof player!=='undefined'&&player.run)) return;
+  // 2026-12-03 (Ahmed: after the home page showed, the loading screen came back again and again): the newer version is NEVER swapped in
+  // in front of the child. It is swapped while the app is in the background (hidden), so the next look at the app is already new.
+  if(document.visibilityState!=='hidden'){ APPV.wait=true; return; }
   // at most 2 reloads in a row for an update: if the new page still is not there, the app simply goes on with this one (2026-11-07)
   let n=0; try{ n=+sessionStorage.getItem('es.vtry')||0; sessionStorage.setItem('es.vtry',n+1); }catch(e){ n=9; } if(n>=2) return;
   location.reload();
@@ -142,7 +144,7 @@ function appSwap(){
 async function freshFirst(){
   const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!window.APP_V||!c||!/^https?:/.test(location.protocol)) return false;
   try{ if(sessionStorage.getItem('es.fresh')==='1'){ sessionStorage.removeItem('es.fresh'); return false; } }catch(e){ return false; }
-  const r=await new Promise(ok=>{ const ch=new MessageChannel(); ch.port1.onmessage=m=>ok(m.data); try{ c.postMessage('fresh',[ch.port2]); }catch(e){ ok('same'); } setTimeout(()=>ok('same'),27000); });
+  const r=await new Promise(ok=>{ const ch=new MessageChannel(); ch.port1.onmessage=m=>ok(m.data); try{ c.postMessage('fresh',[ch.port2]); }catch(e){ ok('same'); } setTimeout(()=>ok('same'),4000); });   // 2026-12-03: at most 4 s behind the loading screen (was 27 s); a slower update shows next time
   if(r!=='new') return false;
   try{ sessionStorage.setItem('es.fresh','1'); }catch(e){ return false; }
   location.reload(); return true;
@@ -151,6 +153,7 @@ async function freshFirst(){
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data; if(!d) return;
   if(d.type==='es-sync') window.ES_SYNC=d;
   if(d.type==='es-updated'&&d.v&&window.APP_V&&d.v!==window.APP_V){ APPV.ready=true; appSwap(); } });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&APPV.wait) appSwap(); });
 // after sw.js is registered: asks for a check now, and (where the browser allows) for checks while the app is closed and when the connection comes back
 function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
   setTimeout(()=>{ try{ const c=navigator.serviceWorker.controller||reg.active; if(c) c.postMessage('sync'); }catch(e){} },3000);   // not while the app is opening: the page's own files go first

@@ -28,15 +28,17 @@
 .qch>span{position:relative;z-index:1}
 .qch>span{display:block!important;margin:0!important;padding:0!important;transform:none!important;font:inherit!important;line-height:1!important;color:inherit!important;text-align:center;white-space:nowrap}
 .qch.two{font-size:calc(var(--q-choice)*.42)}
+/* ONE word-pill size for every question, every subject (Ahmed 2026-12-03: choices were small in one question, huge in the next) */
+:root{--q-word-one:clamp(2.3rem,min(5vh,10vw),2.9rem)}
 /* THE word pill (Marwa 2026-11-06: the look of the "This is my ___ / father" choices, the same everywhere: cloze, choose, reorder pieces, explainer pieces).
    Its size is its OWN --q-word (set on the pill itself), so no row / screen that changes --q-choice can make words bigger or smaller in one question. */
-.qch.wd,.qans .qch.wd,.alopts .qch.wd,.albank .qch.wd,.alpool .qch.wd,.xpl-ask .qch.wd{--q-word:clamp(3rem,min(7.5vh,13vw),4rem);width:auto!important;min-width:calc(var(--q-word)*1.4)!important;max-width:100%;height:auto!important;min-height:calc(var(--q-word)*.86)!important;
+.qch.wd,.qans .qch.wd,.alopts .qch.wd,.albank .qch.wd,.alpool .qch.wd,.xpl-ask .qch.wd{--q-word:var(--q-word-one);width:auto!important;min-width:calc(var(--q-word)*1.4)!important;max-width:100%;height:auto!important;min-height:calc(var(--q-word)*.86)!important;
   padding:.12em .68em!important;border-radius:var(--r-62rem) !important;font-size:calc(var(--q-word)*.5)!important}
 :is(.qans,.qxchoices,.qmpad,.alopts,.albank,.alpool,.xpl-ask) .qch.wd>span,.qch.wd>span{font-size:inherit!important}
 .alorder.many .alpool .qch.wd{--q-word:clamp(2.5rem,min(5.6vh,11vw),3.2rem)}   /* a sentence built from many pieces (>7): the same pill, a little smaller, so the picture keeps its room */   /* the word = half the pill's height (old row rules set their own span sizes) */
 #lesson.q-land .alorder.many .alpool .qch.wd{--q-word:clamp(2rem,min(4.4vh,9vw),2.5rem)}   /* wide screen, 12+ pieces beside the picture: smaller pills so every piece stays inside the page (math u3l4) */
 .qch.wd>span{white-space:normal;line-height:1.15!important}
-.alopts.long .qch.wd{font-size:calc(var(--q-word)*.4)!important;border-radius:var(--r-1p4rem) !important}
+.alopts.long .qch.wd{border-radius:var(--r-1p4rem) !important}
 #lesson.ar .qch{font-family:var(--f-ar)}
 #lesson.ar .qch>span,#lesson.ar .qch{line-height:1.5!important}
 #lesson.ar .qch:not(.wd){font-size:calc(var(--q-choice)*.48)}
@@ -145,7 +147,6 @@
 
 /* clock questions (math u8, English + Arabic): the picture is the thing to see, so the time choices are smaller and sit in a wrapping row; the clock gets the room (Ahmed 2026-11-14) */
 .almcq.clockq .alopts{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.35rem .45rem}
-.almcq.clockq .alopts .qch.wd{--q-word:clamp(2.1rem,min(4.6vh,10vw),2.7rem)}
 .almcq.clockq .alpics{display:flex;align-items:center;justify-content:center}
 .almcq.clockq .alpics img{max-height:100%;max-width:100%;width:auto;height:100%;object-fit:contain}
 .alfig:has(.clkdraw){position:relative}
@@ -155,7 +156,6 @@
 
 /* chart / table questions (math 6-2, 6-3, English + Arabic): the chart is tall, so it takes ALL the free room and the choices are smaller (Ahmed 2026-11-14) */
 .almcq.chartq .alopts{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.3rem .4rem}
-.almcq.chartq .alopts .qch.wd{--q-word:clamp(1.8rem,min(3.8vh,9vw),2.3rem)}
 .almcq.chartq .alpics{display:flex;align-items:center;justify-content:center}
 .almcq.chartq .alfig{height:100%;max-height:100%}
 .almcq.chartq .alpics img{max-height:100%;max-width:100%;width:auto;height:100%;object-fit:contain}
@@ -165,7 +165,8 @@
 .quiz:not(.ep) .qdots{display:none}
 .quiz:not(.ep){grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"head" "word" "play" "ans"}
 .quiz[data-type="pick"]:not(.ep){grid-template-rows:auto auto minmax(0,1fr) 0}
-#lesson.q-land .quiz:is([data-type="yesno"],[data-type="letter"],[data-type="type"]):not(.ep){grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head" "word" "play"}
+#lesson.q-land .quiz:is([data-type="type"]):not(.ep){grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head" "word" "play"}
+#lesson.q-land .quiz:is([data-type="yesno"],[data-type="letter"]):not(.ep){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"head" "word" "play" "ans"}   /* choices UNDER the picture, centred, as in every question (Ahmed 2026-12-03: they stood far right) */
 #lesson.q-port .quiz:is([data-type="write"],[data-type="type"]):not(.ep){grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:"head" "word" "play" "ans" "."}
 #lesson.ar.q-short .quiz:not(.ep){grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head" "word" "play"}
 .quiz:is([data-type="explain"],[data-type="mcq"],[data-type="cloze"],[data-type="order"],[data-type="mwrite"]):not(.ep){grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head" "play"}
@@ -194,20 +195,19 @@
 .xpl-ask .xkeys{--q-choice:clamp(2.4rem,min(11cqw,13cqh),3.8rem)}
 .qmn.on{background:var(--qlayout-on-bg)!important;border-color:var(--c-good)!important;box-shadow:0 .22rem 0 var(--c-good)!important}
 /* many choices (7 or more in a row) = smaller buttons, so the question on top can be bigger */
-:is(.qans,.alopts,.albank,.qxchoices,.qmpad):has(>:nth-child(7)){--q-choice:clamp(2.4rem,6.2vh,3rem);gap:clamp(.4rem,1.6vw,.9rem)}
+.qmpad:has(>:nth-child(7)){--q-choice:clamp(2.4rem,6.2vh,3rem)}:is(.qans,.alopts,.albank,.qxchoices,.qmpad):has(>:nth-child(7)){gap:clamp(.4rem,1.6vw,.9rem)}
 .mwkeys:has(>:nth-child(9)),.xpl-ask .xkeys:has(>:nth-child(9)){--q-choice:clamp(2.2rem,min(8.5cqw,6.5cqh),2.9rem)}
-.alopts:has(.qch:nth-child(7)),.albank:has(.qch:nth-child(7)){--q-choice:clamp(2.4rem,6.2vh,3rem)}
+
 
 /* a chart / table question (Math 6-2): no second sentence line, small choices, so the table gets the room (Ahmed 2026-11-18) */
-.almcq.chartq .alopts .qch:not(.wd){--q-choice:clamp(2.3rem,min(5.4vh,11vw),3rem);font-size:var(--fs-qlayout-wd)}
-.almcq.chartq .alopts .qch.wd{--q-word:clamp(1.6rem,min(3.2vh,8vw),2rem)}
 .almcq.chartq .alask{margin-block:.15rem}
 .almcq.chartq .alstem{gap:.2rem}
 .almcq.chartq{flex:1 1 0;min-height:0;height:100%}
 .almcq.chartq .alpics{flex:1 1 0;min-height:0}
 .almcq.chartq .alopts{margin-top:.3rem}
-.almcq.chartq .alask{display:block;text-align:center}
-.almcq.chartq .alask .alsp{display:inline-block;vertical-align:middle;margin-inline-start:.4rem;position:static}
+/* the question line: its speaker sits RIGHT AFTER the text on the same line, in every question type (Ahmed 2026-12-03) */
+.quiz .alask{display:block;text-align:center}
+.quiz .alask .alsp,.quiz .qask .qsay{display:inline-grid!important;vertical-align:middle;margin-inline-start:.4rem!important;position:static!important}
 
 /* ---------- ONE connect ("link" / توصيل) template, every subject, both apps (Ahmed 2026-11-21) ----------
    Both sides are the SAME card: white background, thin border, rounded. Pictures sit centred inside their card, never touching the border and never
@@ -234,3 +234,27 @@
 .qlink:not(.cols):has(.qlkw.pw){grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .qlink:not(.cols) .qlw:has(.pw){align-items:stretch;grid-template-rows:minmax(0,1fr)}
 .qlink:not(.cols) .qlkw.pw{align-self:start}
+
+/* PHONE HELD SIDEWAYS (short screen, Ahmed 2026-12-03: charts were tiny or cut): the picture takes the whole height on one side, the question
+   line and the choices sit beside it, centred. Tablets and portrait keep the picture-above-choices layout. */
+@media (orientation:landscape) and (max-height:560px){
+  #lesson.q-land .almcq.haspic:not(.mwrite){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:1.2rem;row-gap:.6rem}
+  #lesson.q-land .almcq.haspic:not(.mwrite) .alpics{grid-column:1;grid-row:1 / -1}
+  #lesson.q-land .almcq.haspic:not(.mwrite) .alstem{grid-column:2;grid-row:2}
+  #lesson.q-land .almcq.haspic:not(.mwrite) .alopts{grid-column:2;grid-row:3}
+  #lesson.q-land .almcq.haspic:not(.mwrite) .alpics{display:flex;align-items:center;justify-content:center}
+  #lesson.q-land .almcq.haspic:not(.mwrite) .alfig{height:100%;max-height:100%}
+  #lesson.q-land .almcq.haspic:not(.mwrite) .alpics img{max-height:100%;max-width:100%;width:auto;height:100%;object-fit:contain}
+}
+
+/* THE QUESTION AREA: small margins on all four sides (Ahmed 2026-12-03: a big empty band above the page dots made the pictures, text and choices
+   smaller). The page uses the room nearer the screen sides; the question's own inner gaps are tight and the same for every type. */
+#lesson.qtab .mid{margin-inline:-.5rem}
+#lesson.qtab .quiz,#lesson.ar.q-short.qtab .quiz{padding:.25rem .45rem .25rem;gap:.45rem}
+.almcq,.alcloze,.alorder{padding-bottom:.25rem}
+#lesson.qtab{gap:.4rem}
+#lesson.ar .quiz :is(.altx,.alask){direction:rtl}   /* Arabic question lines read right-to-left, so the speaker ends up after the last word (left) (2026-12-03) */
+
+/* ONE object size: a single transparent object picture never grows past --q-obj-h, in every question type (scenes and framed photos still fill) */
+.quiz[data-type="choice"] .qpic.one img[src$=".png" i]:not(.pf){width:min(100cqw,calc(min(100cqh,var(--q-obj-h)) * var(--ar,1)))}
+.quiz .qpic img[src$=".png" i]:not(.pf),.quiz .alpage:not(.multi):not(.many):not(.chartq):not(.clockq) .alfig img[src$=".png" i]:not(.pf){max-height:min(100%,var(--q-obj-h))}

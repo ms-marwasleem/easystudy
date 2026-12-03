@@ -268,30 +268,42 @@ function tick(){ ctx.clearRect(0,0,fx.width,fx.height); bits=bits.filter(b=>b.y<
 const HINT_MAX=2;
 let hintT=0, hintTarget=null, hintTw=null, HC={};
 try{ HC=JSON.parse(localStorage.getItem('zoom-hints')||'{}')||{}; }catch(e){}
-const OBST='.gamelogo,.hello .car,.note .in,.box .cube,.box .name,.stop .pop,.tab,.dash,.rb,.hud,.sign,.track,.vthumb,.vimg,.vword,.vmeaning,.pill';
+const OBST='.gamelogo,.hello .car,.note .in,.box .cube,.box .name,.stop .pop,.tab,.dash,.rb,.hud,.sign,.track,.vthumb,.vimg,.vword,.vmeaning,.pill,#lesson button,#lesson img,#lesson .qask,#lesson .alask,#lesson .altx,#lesson .qhead,#lesson .qword,#lesson .ws,#lesson .lhead,#lesson .qdots,#lesson .ws .lt,#lmeta,#lessonTitle,#lessonMeta,.l-head .track';   // the note and its arrow stand in EMPTY space: never over a word, picture or button (Ahmed 2026-12-03)
+// the usual guide notes when a lesson gives none (Ahmed 2026-12-03: the small arrows + notes had disappeared from lessons and questions)
+const HINT_DEF={read:['Tap here and listen!','اضغط هنا واسمع!'],choose:['Tap the right answer!','اضغط على الإجابة الصح!'],vocabPick:['Pick a picture!','اختار صورة'],vocabWrite:['Now you write it!','اكتب الكلمة حرف حرف'],write:['Tap here and write!','اضغط هنا واكتب!']};
 function showHint(target, text, delay=900, key=text){
+  if(!text&&HINT_DEF[key]) text=HINT_DEF[key][typeof isAr==='function'&&isAr()?1:0];
+  // counted PER LESSON (it was per device: after 2 times a note never showed again in any lesson)
+  if(typeof LESSON!=='undefined'&&LESSON&&LESSON.id&&key) key=key+'@'+LESSON.id;
   clearTimeout(hintT); if(!target||!text||(HC[key]||0)>=HINT_MAX) return;
   hintT=setTimeout(()=>{
     if(!target.isConnected || target.closest('[hidden]') || $('.overlay:not([hidden])')) return;
     HC[key]=(HC[key]||0)+1; try{ localStorage.setItem('zoom-hints',JSON.stringify(HC)); }catch(e){}
     const box=$('#hint'), note=$('#hintText'), svg=$('#hintArrow'), r=target.getBoundingClientRect(), W=innerWidth, H=innerHeight;
-    note.textContent=text; box.hidden=false; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
-    const nw=note.offsetWidth, nh=note.offsetHeight, g=56, cx=r.left+r.width/2, cy=r.top+r.height/2;
-    const obs=$$(OBST).filter(o=>!o.closest('[hidden]')&&o!==target&&!target.contains(o)).map(o=>o.getBoundingClientRect());
+    note.textContent=text; note.dir=/[\u0600-\u06FF]/.test(text)?'rtl':'ltr'; box.hidden=false; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
+    note.classList.remove('tight'); let nw=note.offsetWidth, nh=note.offsetHeight; const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const obs=$$(OBST).filter(o=>!o.closest('[hidden]')&&o.getClientRects().length&&o!==target&&!target.contains(o)&&!o.contains(target)).map(o=>{ const b=o.getBoundingClientRect(); return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height,wt:o.matches('.tab,.tabs *,.hud,#lmeta,#lmeta *,.qdots,.rb,.dash,#lessonTitle,#lessonMeta,.track')?80:o.tagName==='IMG'?8:40,img:o.tagName==='IMG'}; }).filter(R=>R.width*R.height<W*H*.5);   // the tabs and the page row weigh most: a note over them hides the way on
     const ov=(x,y,R)=>Math.max(0,Math.min(x+nw,R.right)-Math.max(x,R.left))*Math.max(0,Math.min(y+nh,R.bottom)-Math.max(y,R.top));
-    const cands=[[r.left-g-nw,cy-nh/2],[r.right+g,cy-nh/2],[cx-nw/2,r.top-g-nh],[cx-nw/2,r.bottom+g],
-      [r.left-g-nw,r.top-g-nh],[r.right+g,r.top-g-nh],[r.left-g-nw,r.bottom+g],[r.right+g,r.bottom+g]];
-    let best=null;
-    cands.forEach(([x,y],i)=>{ const ox=x, oy=y; x=Math.max(8,Math.min(W-nw-8,x)); y=Math.max(8,Math.min(H-nh-8,y));
-      let s=ov(x,y,r)*50+Math.abs(ox-x)+Math.abs(oy-y); obs.forEach(R=>s+=ov(x,y,R)); s+=i*2;
-      if(!best||s<best.s) best={x,y,s}; });
+    const inR=(px,py,R)=>px>R.left&&px<R.right&&py>R.top&&py<R.bottom;
+    // the arrow ends at the EDGE of the target (it used to end inside it, over the word)
+    const edge=(sx,sy)=>{ const dx=sx-cx, dy=sy-cy, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, t=Math.min(Math.abs(ux)>1e-3?(r.width/2+8)/Math.abs(ux):1e9, Math.abs(uy)>1e-3?(r.height/2+8)/Math.abs(uy):1e9); return [cx+ux*t, cy+uy*t]; };
+    const search=()=>{ let best=null; const cands=[]; [40,80,130,220,320].forEach(g=>cands.push([r.left-g-nw,cy-nh/2],[r.right+g,cy-nh/2],[cx-nw/2,r.top-g-nh],[cx-nw/2,r.bottom+g],
+      [r.left-g-nw,r.top-g-nh],[r.right+g,r.top-g-nh],[r.left-g-nw,r.bottom+g],[r.right+g,r.bottom+g]));
+        cands.forEach(([x,y],i)=>{ const ox=x, oy=y; x=Math.max(8,Math.min(W-nw-8,x)); y=Math.max(8,Math.min(H-nh-8,y));
+      const sx=Math.max(x,Math.min(x+nw,cx)), sy=Math.max(y,Math.min(y+nh,cy)), [ex,ey]=edge(sx,sy), L=Math.hypot(ex-sx,ey-sy);
+      let hit=ov(x,y,r); obs.forEach(R=>hit+=ov(x,y,R)); let s=ov(x,y,r)*80+Math.abs(ox-x)+Math.abs(oy-y); obs.forEach(R=>s+=ov(x,y,R)*R.wt);
+      for(let k=1;k<12;k++){ const px=sx+(ex-sx)*k/12, py=sy+(ey-sy)*k/12; obs.forEach(R=>{ if(inR(px,py,R)) s+=R.img?250:900; });   /* an arrow may pass over a picture, never over words or buttons */ if(inR(px,py,r)) s+=900; }
+      if(L<30) s+=3000; s+=L*2+i;   // a short clear arrow
+      if(!best||s<best.s) best={x,y,s,hit}; }); return best; };
+    let best=search();
+    if(best.hit>0){ note.classList.add('tight'); nw=note.offsetWidth; nh=note.offsetHeight; const b2=search(); if(b2.s<best.s) best=b2; else { note.classList.remove('tight'); nw=note.offsetWidth; nh=note.offsetHeight; } }   // no empty place for the note: a narrow two-line note fits the gaps (Ahmed 2026-12-03: notes never cover anything)
+
     const {x,y}=best;
     note.style.left=x+'px'; note.style.top=y+'px';
     const sx=Math.max(x,Math.min(x+nw,cx)), sy=Math.max(y,Math.min(y+nh,cy));
-    let ex=cx, ey=cy; const dx=ex-sx, dy=ey-sy, L=Math.hypot(dx,dy)||1, pad=Math.min(r.width,r.height)/2+6;
-    ex-=dx/L*pad; ey-=dy/L*pad;
-    const mx=(sx+ex)/2-dy/L*24, my=(sy+ey)/2+dx/L*24, ang=Math.atan2(ey-my,ex-mx), h=13;
-    if(L>pad+14) svg.innerHTML=`<path d="M${sx} ${sy}Q${mx} ${my} ${ex} ${ey}"/><path d="M${ex-h*Math.cos(ang-.5)} ${ey-h*Math.sin(ang-.5)}L${ex} ${ey}L${ex-h*Math.cos(ang+.5)} ${ey-h*Math.sin(ang+.5)}"/>`;
+    const [ex,ey]=edge(sx,sy), dx=ex-sx, dy=ey-sy, L=Math.hypot(dx,dy)||1;
+    const bend=Math.min(24,L/5), mx=(sx+ex)/2-dy/L*bend, my=(sy+ey)/2+dx/L*bend, ang=Math.atan2(ey-my,ex-mx), h=13;
+    if(L>14) svg.innerHTML=`<path d="M${sx} ${sy}Q${mx} ${my} ${ex} ${ey}"/><path d="M${ex-h*Math.cos(ang-.5)} ${ey-h*Math.sin(ang-.5)}L${ex} ${ey}L${ex-h*Math.cos(ang+.5)} ${ey-h*Math.sin(ang+.5)}"/>`;
     hintTarget=target;
     if(anim){
       G.fromTo(note,{scale:.5,opacity:0,rotation:-2},{scale:1,opacity:1,rotation:-2,duration:.45,ease:'back.out(2)'});
@@ -414,7 +426,12 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>b.dataset.go==='map'?o
 let busyN=0;
 function busy(on,text){ busyN=Math.max(0,busyN+(on?1:-1)); const b=$('#loading'); if(!b) return;
   if(text) $('#loadingText').textContent=text;
-  if(busyN>0){ b.hidden=false; b.style.display='grid'; b.style.opacity=1; } else { b.style.opacity=0; setTimeout(()=>{ if(!busyN){ b.hidden=true; b.style.display='none'; } },300); } }
+  // 2026-12-03 (Ahmed: the loading screen kept flashing): a short wait (< 0.45 s) never shows it. The screen is put up at once but see-through
+  // (it still stops double taps) and only shows if the wait goes on. The first splash (already showing) stays as it is.
+  clearTimeout(busy.t);
+  if(busyN>0){ const up=!b.hidden&&b.style.display!=='none'&&+getComputedStyle(b).opacity>.5; b.hidden=false; b.style.display='grid';
+    if(!up){ b.style.opacity=0; busy.t=setTimeout(()=>{ if(busyN) b.style.opacity=1; },450); } }
+  else { b.style.opacity=0; busy.t=setTimeout(()=>{ if(!busyN){ b.hidden=true; b.style.display='none'; } },300); } }
 
 /* ---------- Sound unlock: Safari (iPad/iPhone) only lets sound start from a tap,
    so on the first taps we wake up both the speaker (Web Audio) and the talking voice. ---------- */

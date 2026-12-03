@@ -111,7 +111,7 @@ function showWords(){
   $('.vsay').addEventListener('click',e=>{ e.stopPropagation(); if(vMode()) return vMeanSay('all'); vStop(); if(vs.mode==='learn'){ vs.mode='idle'; vRail(); } sayHead(LESSON.vocab[vs.i]); });   // the small speaker beside the word (replaces the Listen / Stop buttons)
   vTools(); vRender(true); vRail(); vCar(false);
   if(vMode()){ $('.vword').addEventListener('click',()=>vMeanSay('word')); $('.vmeaning').addEventListener('click',()=>vMeanSay('rel')); }
-  showHint(pick,LESSON.hints.vocabPick,900,'vocabPick');
+  showHint(pick,LESSON.hints&&LESSON.hints.vocabPick,900,'vocabPick');
   setTimeout(()=>{ if(tab==='words') vTeach(); },350);
 }
 function vRender(fill){
@@ -204,7 +204,7 @@ function vWrite(){
   inp.addEventListener('blur',()=>{ const w=$('.vword'); if(w) w.classList.remove('focus'); });
   const cur=()=>boxes.forEach((b,i)=>b.classList.toggle('cur',i===vs.pos));
   cur(); fitWord(); inp.focus({preventScroll:true});   // open the keyboard straight away (an iPhone/iPad only allows it right after a tap, e.g. on Write)
-  showHint($('.vword'),LESSON.hints.vocabWrite,600,'vocabWrite');
+  showHint($('.vword .lt.hid.cur')||$('.vword .lt.hid')||$('.vword'),LESSON.hints&&LESSON.hints.vocabWrite,600,'vocabWrite');
   inp.addEventListener('input',()=>{
     hideHint(); const val=inp.value.replace(/\s/g,'');
     if(val.startsWith(typed)){

@@ -84,7 +84,7 @@ button.qpic{cursor:pointer}
 /* tick and cross */
 .qans{display:flex;justify-content:center;align-items:center;gap:clamp(1.75rem,10vw,5rem)}
 #lesson.q-land .qans{flex-direction:column;gap:clamp(0.5rem,2.4vh,2rem);padding-inline:clamp(0.25rem,2vw,1.5rem)}
-#lesson.q-land .qans{--q-choice:clamp(2.75rem,7.5vh,4rem)}
+
 .qplay > .qans{flex:none;align-self:center}
 #lesson.q-short .qans{gap:0.625rem}
 #lesson.q-short .qans .qbtn{width:clamp(3.125rem,15vh,5rem);height:clamp(3.125rem,15vh,5rem)}
