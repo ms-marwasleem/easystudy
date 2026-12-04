@@ -336,10 +336,10 @@
 /* ===== THE LESSON TABS = the Easy Words tabs (Ahmed 2026-12-03): glossy colourful tabs with rounded tops, white bold label, each book its own colour;
    the open tab stands a little taller and brighter. The row still slides sideways when the tabs do not fit (5 books on a phone). ===== */
 #lesson .foot .tabs{align-items:flex-end;gap:.35rem}
-#lesson .foot .tabs .tab{--tt:var(--tab-read-1);--tb:var(--tab-read-2);flex:1 0 auto;min-height:0;height:max(2.55rem,38px);padding:0 .9rem;font-size:var(--fs-tab);margin:0;border:0;border-radius:var(--r-words-tab-2);
+#lesson .foot .tabs .tab{--tt:var(--tab-read-1);--tb:var(--tab-read-2);flex:1 0 auto;align-self:flex-end;box-sizing:border-box;min-height:0;max-height:none;height:max(2.55rem,38px);padding:0 .9rem;font-size:var(--fs-tab);margin:0;border:0;border-radius:var(--r-words-tab-2);
   background:linear-gradient(var(--tt),var(--tb));color:var(--words-tab-text);-webkit-text-stroke:0;text-shadow:0 1.5px 0 var(--tab-text-shadow);
   box-shadow:0 .2rem .5rem var(--tab-shadow);font-family:"Baloo Bhaijaan 2","Tahoma",sans-serif;font-weight:800;transform:none;
-  filter:saturate(.85) brightness(.97);transition:height .15s,filter .15s;overflow:hidden}
+  filter:saturate(.85) brightness(.97);transition:none;overflow:hidden}
 #lesson .foot .tabs .tab::before{content:"";position:absolute;inset-inline:10%;top:6%;height:30%;bottom:auto;border-radius:var(--r-62rem);background:linear-gradient(var(--words-tab-bg),var(--words-tab-bg-2));pointer-events:none;display:block}
 #lesson .foot .tabs .tab::after{display:none}
 #lesson .foot .tabs .tab[aria-selected="true"]{height:max(2.95rem,44px);filter:none}

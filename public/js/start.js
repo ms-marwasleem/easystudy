@@ -23,7 +23,6 @@ async function buildMixed(){
 }
 async function start(){
   busy(true);
-  if(await freshFirst()) return;   // a newer version was waiting: the page reloads once, already new (one loading screen)
   migrateStars();
   try{
     [COURSE,CURR]=await Promise.all([get('data/course.json'),get('data/curriculum.json').catch(()=>null)]);

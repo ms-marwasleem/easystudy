@@ -152,7 +152,7 @@ function alMcq(box,q,s,run){
     if(q.solved) return qSound(q.audio,q.word);   // solved: the whole sentence with its answer (Ahmed 2026-11-20: the speaker also replays after the answer)
     if(!ps.length){ const qt=q.ask||(/_/.test(String(q.stem))?'':q.stem); if(qt) return tts(qt,isAr()?'ar':'en',.75).catch(()=>{}); return; }   // unsolved and no question clip: NEVER the item's audio (it is the answer); the question text is read, a missing clip is listed in audio-requests (Ahmed 2026-11-20)
     for(let i=0;i<ps.length;i++){ if(qz.list[qz.i]!==q||q.solved) return; await qSound(ps[i],''); if(i<ps.length-1) await new Promise(z=>setTimeout(z,350)); } };
-  box._after=()=>{ if(q._passPlay) return q._passPlay(); if(qAuto(q)) return q.sayFn(); };   // the first question of a passage: the passage plays (never two sounds); later ones: the question itself plays   // the question is read only when the child taps the speaker; a fixed passage plays by itself when its first question opens
+  box._after=()=>{ if(!qAuto(q)) return; if(q._passPlay) return qListenQ(q)?q._passPlay():undefined; return q.sayFn(); };   // the passage is CONTENT: it plays by itself only under a "Listen..." head, else on its speaker; the question after it is read   // the first question of a passage: the passage plays (never two sounds); later ones: the question itself plays   // the question is read only when the child taps the speaker; a fixed passage plays by itself when its first question opens
 }
 
 /* the passage is NOT read by itself (the child reads it, Marwa 2026-11-04); the small speaker AFTER the text reads it (tap while playing = stop).
@@ -169,7 +169,7 @@ function alReplay(box,txt,q){
   const playP=async()=>{ stopP(); const my=pt; rp.classList.add('on'); await qSound(!q.solved&&q.askAudio?R_Q(q.askAudio):q.audio,''); if(my===pt) rp.classList.remove('on'); };   // unsolved cloze: askAudio = the passage with a pause at each blank (never the answers; tools/lessons/cloze_ask_audio.py)
   rp.addEventListener('click',e=>{ e.stopPropagation(); hideHint(); rp.classList.contains('on')?stopP():playP(); });
   box.addEventListener('pointerdown',e=>{ if(rp.classList.contains('on')&&!e.target.closest('.alreplay')) stopP(); },true);
-  box._after=()=>{ if(qAuto(q)) playP(); };   // the passage is the question: the child reads it; the small speaker after it helps
+  box._after=()=>{ if(qAuto(q)&&qListenQ(q)) playP(); };   // the passage is the question: the child reads it; the small speaker after it helps
 }
 
 /* ---------- cloze ---------- */

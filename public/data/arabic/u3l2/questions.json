@@ -166,8 +166,8 @@
    "ex": 1,
    "page": 45,
    "sentence": true,
-   "task": "أَسْتَمِعُ ثُمَّ أُكْمِلُ مِنَ النَّشِيدِ",
-   "taskAudio": "q/task-w1.mp3",
+   "task": "اسْتَمِعْ ثُمَّ أَكْمِلْ مِنَ النَّشِيدِ",
+   "taskAudio": "../q-heads/h-8e1552a2.mp3",
    "hint": "اسمع واكتب الكلمات الناقصة",
    "book": "workbook",
    "items": [
@@ -248,8 +248,8 @@
    "type": "split",
    "ex": 3,
    "page": 45,
-   "task": "أُحَلِّلُ الْكَلِمَاتِ الْآتِيَةَ إِلَى حُرُوفٍ",
-   "taskAudio": "q/task-w3.mp3",
+   "task": "حَلِّلِ الْكَلِمَاتِ الْآتِيَةَ إِلَى حُرُوفٍ",
+   "taskAudio": "../q-heads/h-7f178d8f.mp3",
    "hint": "رتب الحروف في أماكنها",
    "book": "workbook",
    "items": [
@@ -303,8 +303,8 @@
    "type": "write",
    "ex": "h2",
    "page": 45,
-   "task": "أَدْمِجُ الْحُرُوفَ الْآتِيَةَ",
-   "taskAudio": "q/task-h2.mp3",
+   "task": "ادْمِجِ الْحُرُوفَ الْآتِيَةَ",
+   "taskAudio": "../q-heads/h-08041eea.mp3",
    "hint": "اكتب الكلمة بعد ما تدمج الحروف",
    "book": "workbook",
    "items": [

@@ -87,3 +87,9 @@ body.kb-open:not(.ws-typing) #lesson .quiz{overflow-y:auto;overscroll-behavior:c
 #lesson .ws .lt.hid.cur::before{display:none;content:"";position:absolute;left:50%;top:-.34em;width:.3em;height:.3em;margin-left:-.15em;background:var(--ws-now);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none;animation:wsarrow .9s ease-in-out infinite alternate}
 body:is(.ws-typing,.kb-open) #lesson .ws .lt.hid.cur::before{display:none}
 @keyframes wsarrow{from{transform:translateY(-.08em)}to{transform:translateY(.1em)}}
+
+/* Ahmed 2026-12-04 (Fix 20): phone/tablet LANDSCAPE (short screen, also with the on-screen keyboard): the word the child studies/writes took its size from the screen HEIGHT only (9.5vh = tiny).
+   Here it scales with the width too and has a bigger floor, so it is large and readable; the one token, both apps. */
+@media (orientation:landscape) and (max-height:620px){
+  :root,:root[data-theme="words"]{--ws-size:clamp(3.4rem,min(10vw,19vh),5.4rem)}
+}

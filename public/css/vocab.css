@@ -121,3 +121,8 @@
 /* keyboard open: the picture shrinks INTO its own place (it spilled over the buttons and thumbnails: Ahmed 2026-12-03) */
 body.kb-open #lesson .vimgwrap{container-type:size;overflow:hidden}
 body.kb-open #lesson .vimg{max-height:calc(100cqh - .625rem);max-width:calc(100cqw - .75rem)}
+
+/* Arabic words in the Words tab: the diacritics above tall letters (the fatha over the alef of أَسَد) reach above the word's own box on a phone font and were cut by the page's overflow:hidden (Ahmed 2026-12-04).
+   The page no longer clips; the picture strip keeps its own scrolling, and the word keeps room above for its marks. */
+.vocab{overflow:visible}
+#lesson.ar .vword{padding-top:.2em}

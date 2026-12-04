@@ -1597,11 +1597,14 @@
 /* ONE ink on the lesson page (Ahmed 2026-12-03): title, page number, flag, pencils, speakers and words on the coloured page are all dark like the
    question text. Easy Words (data-theme="words") keeps its own look. */
 :root:not([data-theme="words"]) #lesson{--c-on-bg:var(--c-text);--icon-on-color:var(--c-text);--ws-ink:var(--c-text);--ws-now:var(--c-text);--ws-line:var(--q-line-color);--vocab-wpn-text:var(--c-text)}
+/* ONE dark ink for everything written / drawn straight on the coloured page (Ahmed 2026-12-04: the dots, the rail labels, the word choices and some speaker icons were still white) */
+:root:not([data-theme="words"]) #lesson{--pk-word-color:var(--c-text);--dot-off:rgba(46,27,12,.28);--dot-on:var(--c-text);--game-dash-last-child-text:var(--c-text);--quiz-tx-shadow:transparent}
 :root{--q-obj-h:clamp(7rem,32vh,17rem)}   /* ONE max height for a single object picture in any question (Ahmed 2026-12-03: the cat was big in one place, small in another) */
 /* ==== END PART TOKENS ==== */
 
 @media (min-width:700px){:root{--z-pic:12rem;--z-circ:2.2rem;--z-scene:14rem;--z-icon:3rem;--z-box:4rem;--z-gap:3rem;--z-key:4rem}}
 @media (min-width:700px) and (max-height:760px){:root{--z-pic:10rem;--z-circ:2rem;--z-scene:11rem;--z-gap:2.2rem}}
+:root:not([data-theme="words"]) #lesson{--nahw-nh-title-text:var(--c-text);--nahw-nh-title-shadow:transparent;--nahw-word-text:var(--c-text);--nahw-word-shadow:transparent;--nahw-nh-line-text:var(--c-text);--nahw-nh-line-shadow:transparent;--nahw-nh-capt-shadow:transparent}   /* grammar-scene words, titles and lines on the green: dark ink (Ahmed 2026-12-04) */
 /* ===== css/base.css ===== */
 /* =====================================================================
    BASE — element resets, text effects, buttons, pills (colours/fonts: css/theme.css).
@@ -1729,6 +1732,15 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
    inside the card (the card must be position:relative and overflow:visible). Never a red / different X. */
 .popx{position:absolute;top:calc(var(--pop-x-size) * -.38);right:calc(var(--pop-x-size) * -.38);z-index:5;width:var(--pop-x-size);height:var(--pop-x-size);padding:0;cursor:pointer}
 .popx svg{width:48%;height:48%;stroke-width:4.2}
+
+/* STARS POPUP (Ahmed 2026-12-04): a small picture on every button and on every star, and a Next button to the tab after the one just finished */
+.btns{flex-wrap:wrap}
+.btns .pill .bic{display:inline-grid;width:1.15em;height:1.15em;flex:none}
+.btns .pill .bic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btns .pill[hidden]{display:none}
+body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
+.slot .sic{position:absolute;left:50%;top:54%;width:34%;height:34%;transform:translate(-50%,-50%);pointer-events:none;color:var(--ol)}
+.slot .sic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* ===== css/subjects.css ===== */
 /* ---------- Subject boxes (3D cardboard) ---------- */
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(0.375rem,1.5vw,1.125rem);min-height:0}
@@ -2047,6 +2059,10 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
   .scene.pics .pkarea.sents .pk .txt{grid-column:2;text-align:left;max-width:100%;font-size:calc(var(--focus-word-size) * .6);line-height:1.12;padding-top:.3rem}
   .scene.pics .pkarea.sents .pk .w{padding:0 .08em}
 }
+
+/* dark ink on the coloured page: the task line + its speaker, the "heard" speaker marks, the label under each round rail button, the number of a question */
+:root:not([data-theme="words"]) #lesson :is(.task,.lst){color:var(--c-text)}
+:root:not([data-theme="words"]) #lesson.story .rail .dash>span:last-child{color:var(--c-text);text-shadow:none;-webkit-text-stroke:0;paint-order:normal}
 /* ===== css/vocab.css ===== */
 /* ---------- Vocabulary ----------
    ONE fixed layout, the same while learning and while writing: nothing moves, nothing appears or disappears.
@@ -2171,6 +2187,11 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
 /* keyboard open: the picture shrinks INTO its own place (it spilled over the buttons and thumbnails: Ahmed 2026-12-03) */
 body.kb-open #lesson .vimgwrap{container-type:size;overflow:hidden}
 body.kb-open #lesson .vimg{max-height:calc(100cqh - .625rem);max-width:calc(100cqw - .75rem)}
+
+/* Arabic words in the Words tab: the diacritics above tall letters (the fatha over the alef of أَسَد) reach above the word's own box on a phone font and were cut by the page's overflow:hidden (Ahmed 2026-12-04).
+   The page no longer clips; the picture strip keeps its own scrolling, and the word keeps room above for its marks. */
+.vocab{overflow:visible}
+#lesson.ar .vword{padding-top:.2em}
 /* ===== css/quiz.css ===== */
 /* ---------- Questions ----------
    One paper sheet, the same places for every question: task line (exercise number + book page) / progress stars / the word / picture(s).
@@ -2412,7 +2433,7 @@ button.qpic{cursor:pointer}
 .qcenter.pic{cursor:default;width:min(26cqw,34cqh);aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
 .qcenter.pic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0.1875rem 0.1875rem var(--quiz-pic-shadow))}
 .qmp.tx{width:auto;aspect-ratio:auto;min-width:min(24cqw,20cqh);padding:.25em .6em .35em;background:none;border-radius:var(--r-1rem);box-shadow:none}   /* a word to choose = plain white text on the coloured background (Marwa 2026-11-02) */
-.qmp.tx b{font-family:var(--f-read);font-weight:700;font-size:var(--fs-quiz-tx);line-height:1.5;color:var(--c-white);text-shadow:0 .1rem 0 var(--quiz-tx-shadow);white-space:nowrap}
+.qmp.tx b{font-family:var(--f-read);font-weight:700;font-size:var(--fs-quiz-tx);line-height:1.5;color:var(--c-text);text-shadow:none;white-space:nowrap}   /* a word to choose = plain DARK text on the coloured background (dark ink everywhere, Ahmed 2026-12-04) */
 .qlkp.tx{justify-self:center;max-width:100%;padding:.22em .5em .3em;border-radius:var(--r-0p625rem);background:var(--quiz-tx-bg);border:0.1562rem solid var(--c-edge)}
 .qlkp.tx b{font-family:var(--f-read);font-weight:700;font-size:var(--fs);line-height:1.5;color:var(--c-text);white-space:nowrap}
 .qlkp.tx.done{border-color:var(--c-accent)}.qlkp.tx.done b{color:var(--c-accent)}
@@ -2498,7 +2519,7 @@ button.qpic{cursor:pointer}
 .qxpslot{position:absolute;display:grid;place-items:center}   /* NO frame round the word: only the empty piece places, then the word itself */
 .qxpg{position:absolute}.qxpg svg,.qxpp svg{position:absolute;inset:0;width:100%;height:100%}
 .qxpslot.got .qxpg{display:none}
-.qxpword{display:none;direction:rtl;unicode-bidi:isolate;font-family:var(--f-ar);font-weight:700;letter-spacing:0;word-spacing:0;font-kerning:normal;font-feature-settings:'liga','calt','mark','mkmk';text-rendering:optimizeLegibility;font-size:var(--fs-quiz-qxpword);line-height:2;padding:.15em .1em;color:var(--c-white);white-space:nowrap}
+.qxpword{display:none;direction:rtl;unicode-bidi:isolate;font-family:var(--f-ar);font-weight:700;letter-spacing:0;word-spacing:0;font-kerning:normal;font-feature-settings:'liga','calt','mark','mkmk';text-rendering:optimizeLegibility;font-size:var(--fs-quiz-qxpword);line-height:2;padding:.15em .1em;color:var(--c-text);white-space:nowrap}
 .qxpslot.got .qxpword{display:block}
 .qxpp{position:absolute;left:0;top:0;width:var(--pw,5rem);height:var(--pw,5rem);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .4s}
 .qxpp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-ar);font-size:calc(var(--pw,5rem)*.5);line-height:2;overflow:visible;color:var(--quiz-qxpp-text);pointer-events:none}
@@ -2556,8 +2577,8 @@ button.qpic{cursor:pointer}
 
 /* the bracket words of a writing question: a fixed block above the question line */
 .qhead.hasbank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;row-gap:.4rem;align-items:center}
-.qhead .qbank{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .75rem;direction:rtl}
-.qhead .qbw{font-family:var(--f-ar);font-size:var(--fs-quiz-qbw);font-weight:700;color:var(--c-white);padding:.1rem .8rem;border-radius:var(--r-62rem);background:var(--quiz-qbw-bg);border:.12rem solid var(--quiz-qbw-line)}
+.qhead .qbank{order:9;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .75rem;direction:rtl}
+.qhead .qbw{font-family:var(--f-ar);font-size:var(--fs-quiz-qbw);font-weight:700;color:var(--c-text)}   /* plain text under the question line, no frame: the child does not pick from it (Ahmed 2026-12-04) */
 
 /* colour table of the data lesson (Math 6-1): the picture and the table are bigger, the table is white with dark lines like in the explanation; things of the picture can be ringed (Ahmed 2026-11-18) */
 .qxct{--cs:clamp(1.7rem,min(8.8vw,5.2vh),3.7rem);gap:1.2vw}
@@ -3071,7 +3092,7 @@ button.qpic{cursor:pointer}
 .mwline .mwcard{font-family:var(--f-read);font-weight:700;font-size:var(--fs-math-mwcard);color:var(--c-text);background:var(--c-paper2,var(--math-mwcard-bg));border-radius:var(--r-p8rem);padding:.15em .7em;box-shadow:0 .2rem 0 var(--c-paper3,var(--math-mwcard-shadow))}
 .mwkeys{gap:clamp(.35rem,1.4cqw,.7rem);max-width:min(100%,34rem);margin:0 auto}
 .mwkeys .qmn{--q-choice:clamp(2.6rem,min(10.5cqw,9cqh),4.2rem)}
-.almcq.mwrite.haspic{grid-template-rows:minmax(30%,1fr) auto auto;row-gap:min(1.6cqh,.8rem)}
+.almcq.mwrite.haspic{grid-template-rows:minmax(0,1fr) auto auto;row-gap:min(1.6cqh,.8rem)}
 .mwline{margin-bottom:.5rem}
 .mwrite .alask .alsp{display:inline-grid;vertical-align:middle;width:1.9rem;height:1.9rem}
 .mwrite .alfig,.mwrite .alfig img{height:100%;max-height:100%}
@@ -4199,10 +4220,10 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 /* ===== THE LESSON TABS = the Easy Words tabs (Ahmed 2026-12-03): glossy colourful tabs with rounded tops, white bold label, each book its own colour;
    the open tab stands a little taller and brighter. The row still slides sideways when the tabs do not fit (5 books on a phone). ===== */
 #lesson .foot .tabs{align-items:flex-end;gap:.35rem}
-#lesson .foot .tabs .tab{--tt:var(--tab-read-1);--tb:var(--tab-read-2);flex:1 0 auto;min-height:0;height:max(2.55rem,38px);padding:0 .9rem;font-size:var(--fs-tab);margin:0;border:0;border-radius:var(--r-words-tab-2);
+#lesson .foot .tabs .tab{--tt:var(--tab-read-1);--tb:var(--tab-read-2);flex:1 0 auto;align-self:flex-end;box-sizing:border-box;min-height:0;max-height:none;height:max(2.55rem,38px);padding:0 .9rem;font-size:var(--fs-tab);margin:0;border:0;border-radius:var(--r-words-tab-2);
   background:linear-gradient(var(--tt),var(--tb));color:var(--words-tab-text);-webkit-text-stroke:0;text-shadow:0 1.5px 0 var(--tab-text-shadow);
   box-shadow:0 .2rem .5rem var(--tab-shadow);font-family:"Baloo Bhaijaan 2","Tahoma",sans-serif;font-weight:800;transform:none;
-  filter:saturate(.85) brightness(.97);transition:height .15s,filter .15s;overflow:hidden}
+  filter:saturate(.85) brightness(.97);transition:none;overflow:hidden}
 #lesson .foot .tabs .tab::before{content:"";position:absolute;inset-inline:10%;top:6%;height:30%;bottom:auto;border-radius:var(--r-62rem);background:linear-gradient(var(--words-tab-bg),var(--words-tab-bg-2));pointer-events:none;display:block}
 #lesson .foot .tabs .tab::after{display:none}
 #lesson .foot .tabs .tab[aria-selected="true"]{height:max(2.95rem,44px);filter:none}
@@ -4395,6 +4416,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .nh-grp .nh-kid{width:min(calc(100cqw / var(--n,1) - 1cqw),calc(100cqh * 100 / 170));aspect-ratio:100/170;flex:0 0 auto}.nh-kid svg{display:block;width:100%;height:100%}
 .nh-line{min-height:9cqh;font:400 min(8cqh,6cqw)/1.4 var(--f-ar);color:var(--nahw-nh-line-text);text-shadow:0 .15rem 0 var(--nahw-nh-line-shadow);text-align:center;direction:rtl}
 @media (orientation:landscape){.nh-board.scene .nh-stage{height:50cqh;width:60cqw}.nh-board.scene .nh-line{position:absolute;bottom:4cqh;left:2cqw;width:60cqw}}
+:root:not([data-theme="words"]) #lesson .nh-capt{color:var(--c-text)}
 /* ===== css/gramanim.css ===== */
 /* GRAMMAR ANIMATION template (js/gramanim.js): one animated page per grammar card. Relative units only; white text on colour. */
 .gan{display:grid;grid-template-areas:none;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:.5rem 1rem 4.2rem;gap:.4rem;container-type:size;overflow:hidden}
@@ -4568,6 +4590,12 @@ body.kb-open:not(.ws-typing) #lesson .quiz{overflow-y:auto;overscroll-behavior:c
 #lesson .ws .lt.hid.cur::before{display:none;content:"";position:absolute;left:50%;top:-.34em;width:.3em;height:.3em;margin-left:-.15em;background:var(--ws-now);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none;animation:wsarrow .9s ease-in-out infinite alternate}
 body:is(.ws-typing,.kb-open) #lesson .ws .lt.hid.cur::before{display:none}
 @keyframes wsarrow{from{transform:translateY(-.08em)}to{transform:translateY(.1em)}}
+
+/* Ahmed 2026-12-04 (Fix 20): phone/tablet LANDSCAPE (short screen, also with the on-screen keyboard): the word the child studies/writes took its size from the screen HEIGHT only (9.5vh = tiny).
+   Here it scales with the width too and has a bigger floor, so it is large and readable; the one token, both apps. */
+@media (orientation:landscape) and (max-height:620px){
+  :root,:root[data-theme="words"]{--ws-size:clamp(3.4rem,min(10vw,19vh),5.4rem)}
+}
 /* ===== css/welcome.css ===== */
 /* ---------- WELCOME (first launch: curriculum, parent account, child profile) + the child button on the home page ----------
    Look = the game's settings screen: orange/yellow swirl, big glossy orange buttons (.pill), white words with a dark outline. rem / vh / vw only. */
@@ -4887,7 +4915,7 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 /* link board in columns (tall phone): the words tile uses the free room beside it (narrower gap, tile fills its column) and the word is bigger, so it reads clearly (Marwa 2026-11-27) */
 .qlink.cols{gap:clamp(1.2rem,9cqw,4rem)}
 .qlink.cols .qlkw:not(.pw){justify-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center}
-.qlink.cols .qlkw:not(.pw) b{font-size:var(--fs-qlink-cols)}
+.qlink.cols .qlkw:not(.pw) b{font-size:calc(var(--fs,var(--fs-qlink-cols)) * 1.12)}   /* Fix 25: the JS fit (--fs) decides the size; the token is only the fallback. It used to override the fit, so long sentences burst out of their boxes */
 
 /* words sit INSIDE their box, centred, with room for the harakat above and below (Ahmed 2026-11-09, whole app): Arabic needs a taller line than the 1.1-1.15 the boxes used, or the kasra / shadda hang out of the bottom */
 .qch.wd{display:flex!important;align-items:center;justify-content:center;text-align:center}
@@ -5026,6 +5054,14 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 /* ONE object size: a single transparent object picture never grows past --q-obj-h, in every question type (scenes and framed photos still fill) */
 .quiz[data-type="choice"] .qpic.one img[src$=".png" i]:not(.pf){width:min(100cqw,calc(min(100cqh,var(--q-obj-h)) * var(--ar,1)))}
 .quiz .qpic img[src$=".png" i]:not(.pf),.quiz .alpage:not(.multi):not(.many):not(.chartq):not(.clockq) .alfig img[src$=".png" i]:not(.pf){max-height:min(100%,var(--q-obj-h))}
+
+/* NEVER CUT THE CHOICES (Ahmed 2026-12-04, real phone: "14 people" sliced under the zone): every question page is a scroll box of last resort,
+   so a choice that does not fit on a small / tall-bar phone can still be reached; the zones above it give way first (picture rows may shrink to 0, see math.css mwrite). */
+.quiz{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.quiz::-webkit-scrollbar{display:none}
+
+/* Fix 25 (Ahmed 2026-12-04): link board in a ROW (landscape / tablet): the word boxes have a real height so a sentence wraps inside and the fit can grow it (it was a 40px strip with tiny text) */
+.qlink:not(.cols) .qlkw:not(.pw){min-height:clamp(3rem,15cqh,6.5rem);display:flex;align-items:center;justify-content:center;text-align:center}
 /* ===== css/coins.css ===== */
 /* COINS — the coin chip beside the star counter, the share sheet and the unlock popup (js/coins.js). Same popup look as the app's messages. */
 .coinhud{position:relative;display:flex;align-items:center;height:2.2rem;padding:0 .9rem 0 2.3rem;margin-left:1.6rem;border-radius:var(--r-62p4375rem);border:0;cursor:pointer;
@@ -5492,4 +5528,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"1a228721f0"}
+:root{--app-build:"461a423f62"}

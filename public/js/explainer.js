@@ -577,8 +577,12 @@ function mount(root, data, opt){
   const steps=data.steps||[];
   function halt(){ X.gen++; X.jobs=[]; if(X.playing){ X.playing=false; if(opt.stop) opt.stop(); if(opt.onState) opt.onState(false); }
     if(X.rejAsk){ const r=X.rejAsk; X.rejAsk=null; r(STOP); } askRow.innerHTML=''; cap.classList.remove('asking'); Lfx.innerHTML=''; }
+  // a Try / Warm Up step is ONE new exercise: it starts on a clean board (no picture and no sentence left from the step before) unless it brings its own scene.
+  // (Ahmed 2026-12-04: "Try 1 + 2 + 3" was written under the 5,3,2 dogs and under the earlier equations: a pile nobody could follow.)
+  const FRESH=/^(Try|Warm Up|المحاولة|استعدوا|استعد|تمهيد|جرّب|جرب)(?=[:\s\d]|$)/;
+  function fresh(k){ const st=steps[k]; if(k>0&&st&&FRESH.test(String(st.name||''))&&!JSON.stringify(st.beats||[]).includes('"scene"')){ scene('tree',{}); Leq.innerHTML=''; eqT=[]; line.innerHTML=''; cap.classList.remove('built'); } }
   async function rebuild(i){ X.fast=true; scene('tree',{}); Leq.innerHTML=''; eqT=[];   // a step opened directly: earlier steps are laid out at once, silently
-    try{ for(let k=0;k<i;k++) for(const b of steps[k].beats||[]) await beat(b); } finally{ X.fast=false; } }
+    try{ for(let k=0;k<i;k++){ fresh(k); for(const b of steps[k].beats||[]) await beat(b); } fresh(i); } finally{ X.fast=false; } }
   // show step i as it is when it starts (nothing plays)
   // "Try" / "Warm Up" label sign at the top corner of the stage, taken from the step name (Ahmed 2026-11-18)
   const kindEl=hel('div','xkind'); kindEl.hidden=true; stageEl.append(kindEl);

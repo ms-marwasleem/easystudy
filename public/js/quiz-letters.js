@@ -262,28 +262,11 @@ const QXP_COL=[['#8CCB3C','#5E9A1E'],['#F27CA8','#C4467A']];
 function qxPieceSvg(i,n,ghost){ const c=QXP_COL[i%2], knob=i<n-1, sock=i>0;   // knob to the left (into the next piece), socket on the right (takes the previous piece's knob)
   const d='M0,0 H100 V'+(sock?'35 a15,15 0 0,0 0,30 V':'')+'100 H0 V'+(knob?'65 a15,15 0 1,1 0,-30 V':'')+'0 Z';
   return `<svg viewBox="0 0 100 100" style="overflow:visible" aria-hidden="true"><path d="${d}" fill="${ghost?'rgba(255,255,255,.16)':c[0]}" stroke="${ghost?'rgba(255,255,255,.7)':c[1]}" stroke-width="${ghost?3:4}" ${ghost?'stroke-dasharray="7 6"':''} stroke-linejoin="round"/></svg>`; }
-function qxPuzzle(box,q,s,run){
-  const n=q.pieces.length, bd=el('div','qxpb'), slot=el('div','qxpslot'); bd.dataset.noswipe=1; box.append(bd); bd.append(slot);
-  const ghosts=q.pieces.map((t,i)=>{ const g=el('div','qxpg',qxPieceSvg(i,n,1)); slot.append(g); return g; });
-  const wordEl=el('b','qxpword',q.word); slot.append(wordEl);
-  const P=q.pieces.map((t,i)=>{ const e=el('div','qxpp',qxPieceSvg(i,n,0)+`<b>${t}</b>`); bd.append(e); return {e,i,x:0,y:0,tx:0,ty:0,in:false}; });
-  let pw=0,done=false; const put=p=>{ p.e.style.transform=`translate(${p.x}px,${p.y}px)`; };
-  const layout=()=>{ const W=bd.clientWidth,H=bd.clientHeight; if(!W||!H||done) return; pw=Math.max(40,Math.min(W/(n+.5),H*.38,170)); bd.style.setProperty('--pw',pw+'px');
-    const sw=n*pw, sh=pw, sl=(W-sw)/2, st=H*.03; Object.assign(slot.style,{left:sl+'px',top:st+'px',width:sw+'px',height:sh+'px'});
-    const left0=sl, cy=st; P.forEach(p=>{ p.tx=left0+(n-1-p.i)*pw; p.ty=cy; const g=ghosts[p.i]; g.style.cssText=`left:${p.tx-sl}px;top:${p.ty-st}px;width:${pw}px;height:${pw}px`; });
-    const order=P.map((_,i)=>i).sort((a,b)=>((a*7+3)%5)-((b*7+3)%5)); if(n>1&&order.every((v,i)=>v===i)) order.reverse();
-    const y0=st+sh+pw*.35, y1=Math.max(y0,H-pw*1.1);
-    P.forEach(p=>{ const k=order.indexOf(p.i); if(p.in){ p.x=p.tx; p.y=p.ty; } else { p.x=(W-pw*1.2)*(n>1?k/(n-1):.5)+pw*.1; p.y=y0+(y1-y0)*(k%2?.9:.15); } put(p); }); };
-  const say=i=>qSound(q.pieceAudio&&q.pieceAudio[i]?R_Q(q.pieceAudio[i]):null,'');
-  async function finish(){ if(done) return; done=true;   // when the last piece lands, only the WHOLE word is said, as one clip (no piece sounds after each other); it is written joined
-    vStop(); if(run!==qz.run||!inQ()) return; q.solved=true; P.forEach(p=>p.e.classList.add('gone')); slot.classList.add('got'); await new Promise(r=>setTimeout(r,400)); if(run!==qz.run||!inQ()) return; await qSound(R_Q(q.audio),q.word); if(run!==qz.run||!inQ()) return; qStar(); }
-  P.forEach(p=>{ let sx,sy,x0,y0,moved=false,on=false;
-    p.e.addEventListener('pointerdown',ev=>{ if(done) return; ev.preventDefault(); ev.stopPropagation(); p.e.setPointerCapture(ev.pointerId); sx=ev.clientX; sy=ev.clientY; x0=p.x; y0=p.y; moved=false; on=!p.in; if(on) p.e.classList.add('drag'); });
-    p.e.addEventListener('pointermove',ev=>{ if(!on) return; const dx=ev.clientX-sx,dy=ev.clientY-sy; if(!moved&&Math.hypot(dx,dy)<6) return; moved=true; p.x=Math.min(Math.max(0,x0+dx),bd.clientWidth-pw); p.y=Math.min(Math.max(0,y0+dy),bd.clientHeight-pw); put(p); });
-    const up=ev=>{ ev.stopPropagation(); p.e.classList.remove('drag'); if(!moved){ if(!done) say(p.i); on=false; return; } if(!on) return; on=false;
-      if(Math.hypot(p.x-p.tx,p.y-p.ty)<pw*.85){ p.in=true; p.x=p.tx; p.y=p.ty; p.e.classList.add('in'); put(p); if(P.every(z=>z.in)) finish(); else say(p.i); } };
-    p.e.addEventListener('pointerup',up); p.e.addEventListener('pointercancel',up); });
-  box._after=()=>layout(); requestAnimationFrame(layout); new ResizeObserver(layout).observe(bd);
+function qxPuzzle(box,q,s,run){   // Ahmed 2026-12-04: the ONE shared engine (js/puzzle.js): every piece incl. the LAST says its sound, then the whole word is said once it is written joined
+  puzzleBoard(box,{pieces:q.pieces,word:q.word,rtl:true,
+    say:i=>{ vStop(); return qSound(q.pieceAudio&&q.pieceAudio[i]?R_Q(q.pieceAudio[i]):null,''); },
+    whole:()=>{ vStop(); q.solved=true; return qSound(q.audio?R_Q(q.audio):null,q.word); },
+    alive:()=>run===qz.run&&inQ(), done:()=>qStar() });
 }
 QM.puzzle={sheet:'box', noword:1, bulb:0, draw:qxPuzzle};
 // face = the book's "draw the missing parts of the face" (Marwa 2026-11-02: drag-and-drop with the book's own pictures): the face (its dotted places show where parts go) stands on one side, the loose parts lie on the other.
@@ -418,7 +401,10 @@ function qxBuild(box,q,s,run){
   box.append(bank,places);
   const MAXL=PW?6:6, need=P.length, pwN=p=>PW?(q.picWords[p.i][0].match(/[^ً-ْٰـ][ً-ْٰـ]*/g)||[]).length:0, act=()=>P.find(p=>!p.done&&p.l.length<MAXL), show=p=>{ p.w.textContent=p.l.join(''); };   // 2026-11-16 (Ahmed): ONE writing line per place, the chosen letters stand on it (never fixed boxes: the number of letters changes with the child's word)
   const put=(g,p)=>{ if(!p||p.done||p.l.length>=(PW?pwN(p):MAXL)||qz.busy) return false; p.l.push(g); show(p); blip(520+p.l.length*60,.05);
-    const lock=m=>{ p.done=true; p.k=m.k; p.wk=m.w; p.w.textContent=m.w; p.d.classList.add('got'); celebrate(p.d); if(P.filter(x=>x.done).length>=need) qxWin(places,q,1700); };
+    const lock=m=>{ p.done=true; p.k=m.k; p.wk=m.w; p.w.textContent=m.w; p.d.classList.add('got'); celebrate(p.d);
+      /* Ahmed 2026-12-04 (Fix 17): the word the child formed is SAID once it is written (never before); the last one, then on to the next question */
+      if(P.filter(x=>x.done).length>=need){ qz.busy=true; q.solved=true; const rn=qz.run; Promise.race([qSound(null,m.w),new Promise(r=>setTimeout(r,6000))]).catch(()=>{}).then(()=>{ if(rn!==qz.run||!inQ()) return; return qAdvance(rn,900); }); }
+      else qSound(null,m.w); };
     if(PW){ const k=key(p.l.join('')), w=q.picWords[p.i].find(x=>key(x)===k); if(w) lock({k,w}); else if(p.l.length>=pwN(p)){ qxBad(p.d); setTimeout(()=>{ p.l=[]; show(p); },420); } return true; }
     const k=key(p.l.join('')), m=ok.find(o=>o.k===k&&!P.some(x=>x.done&&x.k===o.k));
     if(m) lock(m);
@@ -446,7 +432,11 @@ QM.build={sheet:'box', noword:1, bulb:0, draw:qxBuild};
    item: {word:"تُوت", letter:"ت" (marks ignored), audio} */
 /* the pink circle round a tapped letter: measured from the letter's real glyph box (diacritics included), drawn on top and centred on it */
 function qxRingMark(wd,l){ const tn=l.firstChild; if(!tn) return; const r=document.createRange(); r.selectNodeContents(l); const rs=[...r.getClientRects()].filter(x=>x.width>0); if(!rs.length) return;
-  const b=wd.getBoundingClientRect(), x=rs[0], fs=parseFloat(getComputedStyle(l).fontSize)||40, d=Math.max(x.width,fs*.9)+fs*.35, cx=x.left+x.width/2-b.left, cy=x.top+x.height/2-b.top;
+  /* Ahmed 2026-12-04: the ring is TIGHT round this one letter with its haraka: the box comes from the letter's real ink (canvas text metrics: base + mark above/below) and its own width, never a fixed size */
+  const b=wd.getBoundingClientRect(), x=rs[0], cs=getComputedStyle(l), fs=parseFloat(cs.fontSize)||40;
+  let top=x.top, bot=x.bottom; try{ const cv=qxRingMark.cv||(qxRingMark.cv=document.createElement('canvas').getContext('2d')); cv.font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`; cv.direction='rtl';
+    const m=cv.measureText(l.textContent), fa=m.fontBoundingBoxAscent||fs*.9, fd=m.fontBoundingBoxDescent||fs*.4, base=x.top+(x.height-(fa+fd))/2+fa; top=base-m.actualBoundingBoxAscent; bot=base+m.actualBoundingBoxDescent; }catch(e){}
+  const inkH=Math.max(bot-top,fs*.5), w=Math.min(x.width,fs*1.1), d=Math.max(w,inkH)*1.08+fs*.12, cx=x.left+x.width/2-b.left, cy=(top+bot)/2-b.top;
   const c=el('i','qxring'); c.style.cssText=`left:${cx-d/2}px;top:${cy-d/2}px;width:${d}px;height:${d}px;font-size:${fs}px`; wd.append(c); }
 function qxRing(box,q,s,run){
   const wd=wsFill(el('b','qxw'),q.word,{letters:true}), L=$$('.lt',wd), want=l=>sameLetter(arBase(l.textContent),q.letter); wd.classList.add('ring'); box.append(wd);

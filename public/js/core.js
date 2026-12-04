@@ -201,6 +201,7 @@ const ICON = {
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   kid:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7"/></svg>',
   back:'<svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>',
+  next:'<svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg>',
   plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   pencil:'<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.8L16 4.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8z"/><path d="M4 20l4.8-1.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="#fff"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>'
@@ -265,20 +266,25 @@ function tick(){ ctx.clearRect(0,0,fx.width,fx.height); bits=bits.filter(b=>b.y<
 
 /* ---------- Hints: small handwritten note + drawn arrow, placed in the emptiest spot.
    Each hint shows at most HINT_MAX times on this device, then never again. ---------- */
-const HINT_MAX=2;
+/* HOW OFTEN (Ahmed 2026-12-04): a note is shown ONCE per question type / template for the whole app (the child only has to learn what to do in that type), and comes back only after a pause
+   (default 3 days). The map note ("Tap here to start!") shows once, the first time the app is ever opened, and never again. Per child, stored on the device as {key: last-shown time}.
+   Dashboard settings win over these defaults: ESET.hints = { on:true, repeatDays:3, mapOnce:true } (js/coins.js loads ESET from api/settings). */
+const hintCfg=()=>{ const h=(typeof ESET!=='undefined'&&ESET&&ESET.hints)||{}; return { on:h.on!==false, days:(typeof h.repeatDays==='number'&&h.repeatDays>=0)?h.repeatDays:3, mapOnce:h.mapOnce!==false }; };
 let hintT=0, hintTarget=null, hintTw=null, HC={};
 try{ HC=JSON.parse(localStorage.getItem('zoom-hints')||'{}')||{}; }catch(e){}
+{ let mig=0; Object.keys(HC).forEach(k=>{ if(typeof HC[k]==='number'){ HC[k]=Date.now(); mig=1; } }); if(mig){ try{ localStorage.setItem('zoom-hints',JSON.stringify(HC)); }catch(e){} } }   // older counts: they have seen it already
+const hintKid=()=>{ try{ return (typeof wlGet==='function'&&wlGet('es.kid',null))||''; }catch(e){ return ''; } };
+const hintSlot=key=>/^map$/.test(key)?key:hintKid()+'|'+key;   // the map note is for the device (the first time the app is ever opened), the others per child
+function hintDue(key){ const c=hintCfg(); if(!c.on) return false; const t=HC[hintSlot(key)]; if(!t) return true; if(key==='map'&&c.mapOnce) return false; return Date.now()-t>=c.days*86400000; }
 const OBST='.gamelogo,.hello .car,.note .in,.box .cube,.box .name,.stop .pop,.tab,.dash,.rb,.hud,.sign,.track,.vthumb,.vimg,.vword,.vmeaning,.pill,#lesson button,#lesson img,#lesson .qask,#lesson .alask,#lesson .altx,#lesson .qhead,#lesson .qword,#lesson .ws,#lesson .lhead,#lesson .qdots,#lesson .ws .lt,#lmeta,#lessonTitle,#lessonMeta,.l-head .track';   // the note and its arrow stand in EMPTY space: never over a word, picture or button (Ahmed 2026-12-03)
 // the usual guide notes when a lesson gives none (Ahmed 2026-12-03: the small arrows + notes had disappeared from lessons and questions)
 const HINT_DEF={read:['Tap here and listen!','اضغط هنا واسمع!'],choose:['Tap the right answer!','اضغط على الإجابة الصح!'],vocabPick:['Pick a picture!','اختار صورة'],vocabWrite:['Now you write it!','اكتب الكلمة حرف حرف'],write:['Tap here and write!','اضغط هنا واكتب!']};
-function showHint(target, text, delay=900, key=text){
-  if(!text&&HINT_DEF[key]) text=HINT_DEF[key][typeof isAr==='function'&&isAr()?1:0];
-  // counted PER LESSON (it was per device: after 2 times a note never showed again in any lesson)
-  if(typeof LESSON!=='undefined'&&LESSON&&LESSON.id&&key) key=key+'@'+LESSON.id;
-  clearTimeout(hintT); if(!target||!text||(HC[key]||0)>=HINT_MAX) return;
+function showHint(target, text, delay=900, key=text, group=false){   // group: the note points at a WHOLE set of choices from a little further away, no pop on one of them (Ahmed 2026-12-04: it always pointed at choice 1, which is usually wrong)
+  if(!text&&HINT_DEF[String(key).split(':')[0]]) text=HINT_DEF[String(key).split(':')[0]][typeof isAr==='function'&&isAr()?1:0];
+  clearTimeout(hintT); if(!target||!text||!hintDue(key)) return;
   hintT=setTimeout(()=>{
     if(!target.isConnected || target.closest('[hidden]') || $('.overlay:not([hidden])')) return;
-    HC[key]=(HC[key]||0)+1; try{ localStorage.setItem('zoom-hints',JSON.stringify(HC)); }catch(e){}
+    if(!hintDue(key)) return; HC[hintSlot(key)]=Date.now(); try{ localStorage.setItem('zoom-hints',JSON.stringify(HC)); }catch(e){}
     const box=$('#hint'), note=$('#hintText'), svg=$('#hintArrow'), r=target.getBoundingClientRect(), W=innerWidth, H=innerHeight;
     note.textContent=text; note.dir=/[\u0600-\u06FF]/.test(text)?'rtl':'ltr'; box.hidden=false; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
     note.classList.remove('tight'); let nw=note.offsetWidth, nh=note.offsetHeight; const cx=r.left+r.width/2, cy=r.top+r.height/2;
@@ -286,14 +292,15 @@ function showHint(target, text, delay=900, key=text){
     const ov=(x,y,R)=>Math.max(0,Math.min(x+nw,R.right)-Math.max(x,R.left))*Math.max(0,Math.min(y+nh,R.bottom)-Math.max(y,R.top));
     const inR=(px,py,R)=>px>R.left&&px<R.right&&py>R.top&&py<R.bottom;
     // the arrow ends at the EDGE of the target (it used to end inside it, over the word)
-    const edge=(sx,sy)=>{ const dx=sx-cx, dy=sy-cy, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, t=Math.min(Math.abs(ux)>1e-3?(r.width/2+8)/Math.abs(ux):1e9, Math.abs(uy)>1e-3?(r.height/2+8)/Math.abs(uy):1e9); return [cx+ux*t, cy+uy*t]; };
-    const search=()=>{ let best=null; const cands=[]; [40,80,130,220,320].forEach(g=>cands.push([r.left-g-nw,cy-nh/2],[r.right+g,cy-nh/2],[cx-nw/2,r.top-g-nh],[cx-nw/2,r.bottom+g],
+    const gap=group?34:8;
+    const edge=(sx,sy)=>{ const dx=sx-cx, dy=sy-cy, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, t=Math.min(Math.abs(ux)>1e-3?(r.width/2+gap)/Math.abs(ux):1e9, Math.abs(uy)>1e-3?(r.height/2+gap)/Math.abs(uy):1e9); return [cx+ux*t, cy+uy*t]; };
+    const search=()=>{ let best=null; const cands=[]; [30,55,90,140].forEach(g=>cands.push([r.left-g-nw,cy-nh/2],[r.right+g,cy-nh/2],[cx-nw/2,r.top-g-nh],[cx-nw/2,r.bottom+g],
       [r.left-g-nw,r.top-g-nh],[r.right+g,r.top-g-nh],[r.left-g-nw,r.bottom+g],[r.right+g,r.bottom+g]));
-        cands.forEach(([x,y],i)=>{ const ox=x, oy=y; x=Math.max(8,Math.min(W-nw-8,x)); y=Math.max(8,Math.min(H-nh-8,y));
+        cands.forEach(([x,y],i)=>{ const ox=x, oy=y; x=Math.max(8,Math.min(W-nw-8,x)); y=Math.max(72,Math.min(H-nh-8,y));
       const sx=Math.max(x,Math.min(x+nw,cx)), sy=Math.max(y,Math.min(y+nh,cy)), [ex,ey]=edge(sx,sy), L=Math.hypot(ex-sx,ey-sy);
       let hit=ov(x,y,r); obs.forEach(R=>hit+=ov(x,y,R)); let s=ov(x,y,r)*80+Math.abs(ox-x)+Math.abs(oy-y); obs.forEach(R=>s+=ov(x,y,R)*R.wt);
       for(let k=1;k<12;k++){ const px=sx+(ex-sx)*k/12, py=sy+(ey-sy)*k/12; obs.forEach(R=>{ if(inR(px,py,R)) s+=R.img?250:900; });   /* an arrow may pass over a picture, never over words or buttons */ if(inR(px,py,r)) s+=900; }
-      if(L<30) s+=3000; s+=L*2+i;   // a short clear arrow
+      if(L<24) s+=3000; s+=L*7+i;   // a short clear arrow
       if(!best||s<best.s) best={x,y,s,hit}; }); return best; };
     let best=search();
     if(best.hit>0){ note.classList.add('tight'); nw=note.offsetWidth; nh=note.offsetHeight; const b2=search(); if(b2.s<best.s) best=b2; else { note.classList.remove('tight'); nw=note.offsetWidth; nh=note.offsetHeight; } }   // no empty place for the note: a narrow two-line note fits the gaps (Ahmed 2026-12-03: notes never cover anything)
@@ -310,7 +317,7 @@ function showHint(target, text, delay=900, key=text){
       const p=svg.querySelector('path'); if(p){ const len=p.getTotalLength();
         G.fromTo(p,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.5,delay:.15,ease:'power2.out'});
         G.fromTo(svg.lastChild,{opacity:0},{opacity:1,duration:.2,delay:.6}); }
-      hintTw=G.to(target,{scale:1.07,duration:.55,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.7});
+      if(!group) hintTw=G.to(target,{scale:1.07,duration:.55,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.7});
     }
     setTimeout(()=>{ if(hintTarget===target) hideHint(); },7000);
   },delay);
@@ -381,8 +388,10 @@ function awardNow(id,part){
     .to(s,{x:dx,y:dy,scale:sc,rotation:360,duration:.75,ease:'power2.in'});
 }
 function levelUp(id,isNew){
-  const o=$('#levelUp'), t=$('#lvlTitle'); const word=tr(isNew?'Great!':'Super!'); t.textContent=word; t.dataset.t=word; $('#lvlAgain').textContent=tr('Again'); $('#lvlMap').textContent=tr('Map');
-  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
+  const o=$('#levelUp'), t=$('#lvlTitle'); const word=tr(isNew?'Great!':'Super!'); t.textContent=word; t.dataset.t=word; const lvlBtn=(id,ic,w)=>{ const b=$('#'+id); b.innerHTML=`<i class="bic">${ICON[ic]}</i><span>${tr(w)}</span>`; };   // a small picture beside each word: the child understands by the shape (Ahmed 2026-12-04)
+  lvlBtn('lvlAgain','restart','Again'); lvlBtn('lvlMap','map','Map'); lvlBtn('lvlNext','next','Next');
+  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="sic">${ICON[(TABDEF[p]||{}).icon]||''}</span><span class="lbl">${l}</span></button>`; }).join('');
+  { const order=$$('#slots .slot').map(x=>x.dataset.p), at=order.indexOf(tab), nx=at>=0?order[at+1]:null; const nb=$('#lvlNext'); nb.hidden=!nx; nb.dataset.p=nx||''; nb.classList.toggle('rtl',typeof isAr==='function'&&isAr()); }   // Next = the tab after the one just finished (none after the last)
   { const sl=$('#slots'), n=sl.children.length; sl.style.setProperty('--n',n); sl.classList.toggle('n3',n<=3); sl.classList.toggle('many',n>3); }
   putCar($('#lvlCar'),'wow'); o.hidden=false; spinRays(o);
   if(!anim) return;
@@ -395,6 +404,7 @@ function levelUp(id,isNew){
 }
 $('#lvlAgain').addEventListener('click',()=>{ $('#levelUp').hidden=true; if(tab==='words'){ vs.i=0; vTeach(); } else if(tab==='read'&&LESSON&&LESSON.layout==='nahw'&&typeof nahwRestart==='function') nahwRestart(); else if(inQ()) showQuiz(0); else playFrom(0); });
 $('#lvlMap').addEventListener('click',()=>{ $('#levelUp').hidden=true; openMap(); });
+$('#lvlNext').addEventListener('click',()=>{ const p=$('#lvlNext').dataset.p; $('#levelUp').hidden=true; if(p) switchTab(p); });
 // each star (and its name) opens that part of the lesson: Lesson, Vocabulary or Questions
 $('#slots').addEventListener('click',e=>{ const s=e.target.closest('.slot'); if(!s) return; $('#levelUp').hidden=true; switchTab(s.dataset.p); });
 $('#levelUp').addEventListener('click',e=>{ if(!e.target.closest('button')){ $('#levelUp').hidden=true; if(tab==='read') showHint(rd.words[0]&&rd.words[0].el, LESSON.hints&&LESSON.hints.word, 400,'word'); } });
@@ -404,7 +414,7 @@ let COURSE=null, SUBJECT=null, LESSON=null;
 /* ---------- Arabic subject: SUBJECT.rtl (course.json) makes the TEXT Arabic (class .ar on the screen; text blocks run right to left, css/arabic.css); the layout and button places stay the same as every subject; numbers are ١٢٣ ---------- */
 const AR_UI={'Models':'تقييمات','Tests':'اختبارات','Test':'اختبار','Tool':'أداة','Tools':'أدوات','Booklet':'كُتيب','Map key':'مفتاح الخريطة','Revision':'مراجعة','Previous':'السابق','Next':'التالي','Lesson':'الدرس','Vocabulary':'الكلمات','Questions':'الأسئلة','Read':'اسمع','Continue':'كمّل','Pause':'وقّف','Restart':'من الأول','Slow':'بطيء','Normal':'عادي',
   'Help':'ساعدني','Listen':'اسمع','Teach':'علّمني','Write':'اكتب','Stop':'وقّف','Listen!':'اسمع!','Read with me!':'اقرأ معي!','Your turn! Write it.':'دورك! اكتب الكلمة','Tap and write!':'اضغط واكتب!',
-  'Great!':'ممتاز!','Super!':'رائع!','Again':'تاني','Map':'الخريطة','Nice!':'تمام!','Unit':'الوحدة','Soon':'قريبًا','Book':'الكتاب','Loading...':'لحظة...','Coming soon!':'قريبًا!','Soon!':'قريبًا!','Oops!':'أوبس!','Primary 1':'الصف الأول','Term 1':'الترم الأول'};
+  'Great!':'ممتاز!','Super!':'رائع!','Again':'تاني','Next':'التالي','Map':'الخريطة','Nice!':'تمام!','Unit':'الوحدة','Soon':'قريبًا','Book':'الكتاب','Loading...':'لحظة...','Coming soon!':'قريبًا!','Soon!':'قريبًا!','Oops!':'أوبس!','Primary 1':'الصف الأول','Term 1':'الترم الأول'};
 const isAr=()=>!!(SUBJECT&&SUBJECT.rtl);
 const ptsName=()=>isAr()?'كتاب التقييمات':(SUBJECT&&/^math/.test(SUBJECT.id)?'PTS':'Assessments');   // the Workbook: languages call it Assessments
 const tr=s=>(s==='PTS'?tabName('workbook'):s==='Booklet'?tabName('booklet'):null)||(SUBJECT&&SUBJECT.labels&&SUBJECT.labels[s])||(s==='PTS'?ptsName():isAr()&&AR_UI[s]||s);   // a subject can rename tabs / signs with "labels" in its subject.json (English OL: Book's questions, Performance book)

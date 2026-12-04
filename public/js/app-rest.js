@@ -835,7 +835,7 @@ const sayWord=v=>v.audio&&v.audio.word?playFile(v.audio.word):v.clip?playClip(v.
 // LETTER-WORDS component (letter lessons): each word has v.har (fatha|damma|kasra|sukoon). Beside the word sits the haraka boy (library ar-boy-<har>);
 // saying the word first says the letter's name and the haraka's name ("ألف، فتحة"), then the word. Recordings: letter.nameAudio + data/arabic/shared/h-<har>.mp3.
 const letterWords=()=>LESSON.type==='letter'&&LESSON.vocab.some(v=>v.har);
-const sayHead=async v=>{ if(letterWords()&&v.har){ const vr=vs.run; if(LESSON.letter&&LESSON.letter.nameAudio) await playFile(LESSON.base+LESSON.letter.nameAudio); if(vr!==vs.run) return; await playFile(LESSON.base+'../shared/k-h-'+v.har+'.mp3'); if(vr!==vs.run) return; await nap(250); if(vr!==vs.run) return; } return sayWord(v); };
+const sayHead=async v=>{ if(letterWords()&&v.har){ const vr=vs.run; if(LESSON.letter&&LESSON.letter.nameAudio) await playFile(/^(data\/|https?:|\/)/.test(LESSON.letter.nameAudio)?LESSON.letter.nameAudio:LESSON.base+LESSON.letter.nameAudio);   /* Easy Study resolves nameAudio already (letter.js): never add the lesson folder twice, that made the letter name silent (Ahmed 2026-12-04) */ if(vr!==vs.run) return; await playFile(LESSON.base+'../shared/k-h-'+v.har+'.mp3'); if(vr!==vs.run) return; await nap(250); if(vr!==vs.run) return; } return sayWord(v); };
 // the whole word said after its parts (her second take sounds natural there); falls back to the first take
 const sayWordAgain=v=>v.audio&&v.audio.again?playFile(v.audio.again):sayWord(v);
 const sayAr=v=>v.audio&&v.audio.ar?playFile(v.audio.ar):tts(v.ar,'ar',.85);
@@ -1125,7 +1125,7 @@ const qz={sets:null,all:[],list:[],src:'book',i:0,run:0,busy:false,file:null,sho
    A design change is made in the model, so every question of that type changes together. */
 const QM={};
 const Q_SRC={book:['Book',ICON.book],workbook:['PTS','<svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/><path d="M5 19h14"/></svg>']};
-const R_Q=p=>{ if(Array.isArray(p)) return p.map(R_Q); const f=qz.file||''; return p&&!/^(https?:|\/|data:)/.test(p)?f.slice(0,f.lastIndexOf('/')+1)+p:p; };
+const R_Q=p=>{ if(Array.isArray(p)) return p.map(R_Q); const f=qz.file||'', d=f.slice(0,f.lastIndexOf('/')+1); return p&&!/^(https?:|\/|data:)/.test(p)&&!(d&&p.startsWith(d))?d+p:p; };   // a path the loader already made absolute (data/<subject>/<lesson>/...) is not prefixed a second time (story audio 404, 2026-12-04)
 const qSrcOf=s=>s.book||'book';
 const tabSrc=()=>({workbook:'workbook',booklet:'booklet'}[tab]||'book');   // the book a Questions-style tab shows: Q = Book, PTS = Workbook, Booklet
 // the books that really have questions in this lesson (a book with none yet shows no button); other books (booklet ...) can be added by a set's "book":"booklet"
@@ -1209,7 +1209,7 @@ function qGo(i){
   w.dataset.type=s.type;
   { const old=$('.qmodel',w); if(old) old.remove(); }   // the paper's heading (Classroom / Homework / Weekly C) is no longer shown on any question
   $('.qex',w).textContent=s.ex?num(s.ex):'?'; $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
-    if(bk.words.length){ const bx=el('div','qbank'); bk.words.forEach(t=>bx.append(el('b','qbw',t))); hd.prepend(bx); } } qFitTask();   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
+    if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask();   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
   footPage(s.page); lnavPaint();
   qCur(i);
   if($('#lesson').classList.contains('qrail')){ $('#lesson').classList.remove('qrail'); setRail([]); }   // the side Listen / Stop button belongs to the 'together' page only
@@ -1264,7 +1264,7 @@ QM.letter={sheet:'word', word:qGapWord, draw(play,ans,q){ play.append(qOnePic(q)
 /* choice ("Look, read, and circle"): the sentence big on top with a blank where the answer goes, the picture, the word choices under it (THE choice buttons) */
 QM.choice={sheet:'word', fit:0, word:()=>'', draw(play,ans,q){ const b=$('.qword b'); b.classList.add('qsent'); b.textContent=''; b.dir=isAr()?'rtl':'ltr';   // an Arabic sentence reads right to left (the word line itself is ltr for letter gaps)
     if(q.ask){ const a=el('span','qask'); qToks(a,q.ask); b.append(a); }
-    const sen=el('span','qsen'), sp=q.forms?'':' '; if(q.lead){ qToks(sen,q.lead); sen.append(sp); } sen.append(el('span','qblank','')); if(q.tail){ sen.append(sp); const t=el('span'); qToks(t,q.tail); sen.append(t); } b.append(sen);   // forms = a letter choice inside a word: letters touch (the script joins them), each choice shown in its position form (ـز, ز) as in the book
+    const sen=el('span','qsen'), sp=q.forms?'':' '; if(q.lead&&!/^الْحَرْفُ(\s|$)/.test(q.lead)){ qToks(sen,q.lead); sen.append(sp); }   /* "the first letter in <word>": never written or read, only the header above (Ahmed 2026-12-04) */ sen.append(el('span','qblank','')); if(q.tail){ sen.append(sp); const t=el('span'); qToks(t,q.tail); sen.append(t); } b.append(sen);   // forms = a letter choice inside a word: letters touch (the script joins them), each choice shown in its position form (ـز, ز) as in the book
     if(q.pic) play.append(el('div','qpic one',`<img src="${q.pic}" alt="">`));   // a choice without a picture (Arabic appendix pronoun sentences, no picture in the book)
     q.options.forEach((o,k)=>{ const c=qChBtn(q.forms?q.forms[k]:o,q.forms?0:qWords(q.options)); c.dataset.k=k; c.addEventListener('click',()=>qChoose(c,k,q)); ans.append(c); }); },
   help:(q,w)=>$$('.qans .qch',w).filter(b=>+b.dataset.k===q.answer)};
@@ -1273,10 +1273,10 @@ QM.type={sheet:'word', word:qGapWord, draw(play,ans,q){ play.append(qOnePic(q));
   help:(q,w)=>[$('.qword .qgap:not(.got)',w)].filter(Boolean),
   peek(q,w){ const g=$('.qword .qgap:not(.got)',w); if(!g) return; const gi=g.dataset.i!=null&&q.gaps?+g.dataset.i:null, ch=gi!=null?q.word[gi]:q.answer; if(!ch) return;
     wsPeek(g); qFocus(); }};
-QM.yesno={sheet:'word', draw(play,ans,q){ play.append(qOnePic(q));
-    const fc=q.faces?'<img src="data/pics/smiley.png" alt="">':'', sd=q.faces?'<img src="data/pics/sad-face.png" alt="">':'';   // faces:true = a happy and a sad face in place of the tick and the cross (Arabic u2l1 ex 2, Marwa 2026-11-06)
-    [[true,'yes',q.faces?fc:Q_TICK,'It matches'],[false,'no',q.faces?sd:Q_CROSS,'It does not match']].forEach(([v,c,ic,l])=>{
-      const b=el('button','rb qbtn '+c+(q.faces?' qface':''),ic); b.setAttribute('aria-label',l); b.addEventListener('click',()=>qAnswer(b,v===q.answer,v)); ans.append(b); }); },
+QM.yesno={sheet:'word', draw(play,ans,q){ play.append(qOnePic(q)); const faces=q.faces||(q.set&&q.set.faces);   // Fix 22: "faces" is set on the exercise (set), so look there too: happy + sad face instead of tick + cross
+    const fc=faces?'<img src="data/pics/smiley.png" alt="">':'', sd=faces?'<img src="data/pics/sad-face.png" alt="">':'';   // faces:true = a happy and a sad face in place of the tick and the cross (Arabic u2l1 ex 2, Marwa 2026-11-06)
+    [[true,'yes',faces?fc:Q_TICK,'It matches'],[false,'no',faces?sd:Q_CROSS,'It does not match']].forEach(([v,c,ic,l])=>{
+      const b=el('button','rb qbtn '+c+(faces?' qface':''),ic); b.setAttribute('aria-label',l); b.addEventListener('click',()=>qAnswer(b,v===q.answer,v)); ans.append(b); }); },
   help:(q,w)=>[$(q.answer?'.qans .qbtn.yes':'.qans .qbtn.no',w)].filter(Boolean)};
 // the match board: built once per set; each right picture joined moves on to the next star without rebuilding it
 function qBoard(w,q,i,run){
@@ -1374,7 +1374,17 @@ addEventListener('keydown',e=>{ if(!inQ()||e.ctrlKey||e.metaKey||e.altKey||e.key
   if(!q||q.set.type!=='type'||document.activeElement&&document.activeElement.id==='qin') return; e.preventDefault(); qTyped(normDigits(e.key)); });
 // Ahmed 2026-11-16 (all subjects): a question with a Listen speaker plays it by itself (after a tap anywhere iOS allows it); the speaker stays for replay; "autoSay":false in data opts one out.
 // Never two sounds: qGo/stopVoice stop everything first, every play starts with vStop(), and each auto start checks run===qz.run&&inQ() so nothing starts after the child left.
-const qAuto=q=>q.autoSay!==false&&!q.solved&&!qWriteQ(q);
+/* Ahmed 2026-12-04: a question where the child BUILDS the answer (arrange the words, build the word) never reads that answer by itself after the header:
+   the answer is spoken only by the speaker beside the answer line, or when the child builds it right. "autoSay":true in the data opts a question back in. */
+const qAnswerBuild=q=>/^(arrange|build)$/.test(q.set.type);
+/* Ahmed 2026-12-04 (Fix 15, ALL types): the app never reads by itself something the child must answer. It plays by itself only what is the QUESTION
+   (askAudio / ask / header-only / a listening task "Listen and ..." / data "autoSay":true). A speaker that would read the item's own word/sound (the answer) plays only on a tap or after a right answer. */
+const qListenQ=q=>/^\s*(listen|استمع|اسمع|أستمع|أسمع|نستمع|نسمع)/i.test(String(q.set.task||''));
+/* Fix 23 (Ahmed 2026-12-04): after the HEAD, the QUESTION / INSTRUCTION text (q.ask, q.askAudio: "هات من العبارة كلمة بها حرف (د)") is read by itself, in order head -> question;
+   the ANSWER (the item's own word/sound the child must give, pick, build or write) and the CONTENT to read/listen to (passage, sentence) play only on their speaker tap (or as feedback after a right answer).
+   A "Listen and ..." head means the sound itself is the question, so it plays. */
+const qSpeaksQuestion=q=>q.autoSay===true||qListenQ(q)||!!(q.askAudio||q.ask);
+const qAuto=q=>q.autoSay!==false&&!q.solved&&!qWriteQ(q)&&(q.autoSay===true||!qAnswerBuild(q))&&qSpeaksQuestion(q);
 // Ahmed 2026-11-16: writing questions ("read then write" / اقرأ ثم اكتب, writing on dots, typing the word) stay manual: the child reads the word herself and writes it; only the speaker reads it on a tap
 const qWriteQ=q=>{ const k=String(q.set.task||''); return /^(write|type|mwrite)$/.test(q.set.type)||(/write|اكتب|أكتب|نكتب|نكتب/i.test(k)&&!/^\s*listen/i.test(k)); };   // "Listen and write" keeps its autoplay: the sound is the question
 const qHdrOnly=q=>q.askTask||(q.set.type==='choice'&&!q.askAudio&&!q.ask);   // that speaker only re-reads the header, which a new exercise just read
@@ -1392,7 +1402,7 @@ function qBank(s){ const t=String(s.task||''), m=['write','type'].includes(s.typ
   if(!m) return {task:t,words:[]}; const words=m[1].split(/\s+[-–—]\s+/).map(x=>x.trim()).filter(Boolean); return words.length>1?{task:t.slice(0,m.index).trim(),words}:{task:t,words:[]}; }
 function qTask(){ const q=qz.list[qz.i]; if(!q) return Promise.resolve(); vStop(); const t=$('.qtask'); if(t) t.classList.add('lit');
   const done=()=>{ const x=$('.qtask'); if(x) x.classList.remove('lit'); };
-  const ts=q.set.taskSrc, fb=()=>tts(q.set.task,isAr()?'ar':'en',.85);
+  const ts=q.set.taskSrc, fb=()=>tts(q.set.taskSay||q.set.task,isAr()?'ar':'en',.85);   // Fix 24: taskSay = the spoken head where a symbol is named ("(✓)" -> "صَحّ"); the screen text stays
   if(!ts) return fb().then(done,done);   // no task recording: never ask for a file called "undefined"
   const vr=vs.run, play=Array.isArray(ts)?ts.reduce((p,u,k)=>p.then(()=>{ if(qz.list[qz.i]!==q||vr!==vs.run) return; return (k?new Promise(r=>setTimeout(r,120)):Promise.resolve()).then(()=>playFile(u)); }),Promise.resolve()):playFile(ts);
   return play.catch(fb).then(done,done); }
@@ -1491,7 +1501,10 @@ function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._s
   if(cols&&wordsOnly) fs=Math.max(fs,Math.min(38,colW/3.2,rh*1.1));   // big words: the fit loop below shrinks it if a word does not fit
   bd.style.setProperty('--fs',fs+'px');
   // the WHOLE word must sit inside its rectangle: shrink until the widest text fits its box (never cut, never over the connector dot)
-  for(let k=0;k<30&&fs>10;k++){ const bad=$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(getComputedStyle(bx).paddingLeft)-parseFloat(getComputedStyle(bx).paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||(sent&&bx.offsetHeight>B.height/n*.96)); }); if(!bad) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
+  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*.38))); });
+  /* FIT RULE (Ahmed 2026-12-04, both orientations): the text is as BIG as its box allows and never outside it: grow while it still fits, then shrink until it does */
+  if(!badFit()){ const cap=sent?(isAr()?34:30):(isAr()?52:40);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
+  for(let k=0;k<40&&fs>10;k++){ if(!badFit()) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
   qLinkUnify(bd); qLinkLines(); }
 /* picture cards: repeated units (counts, e.g. the ants of a count picture) AND a plain single picture of the same exercise show the unit at ONE size = the one that fits the fullest card; never one big and one small.
    An exercise with no count picture: each picture just fits its own card (CSS). */
@@ -1536,7 +1549,7 @@ function qHelpEls(){ const q=qz.list[qz.i], w=$('.quiz'); if(!q||!w||qz.busy) re
   return m&&m.help&&m.bulb!==0?m.help(q,w).filter(Boolean):[]; }
 // a type with its own Help bulb (write, math) puts it at the right of the row above the tabs, where the generic bulb stands
 // the question text takes the whole line: one line, the font shrinks a little when it must (wraps only below 13px)
-function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c,null,1200,'choose'); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write'); } },30); }
+function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c.parentElement&&$$('.qch',c.parentElement).length>1?c.parentElement:c,null,1200,'choose:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||''),true); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||'')); } },30); }
 // the question line under the header (Ahmed 2026-12-03): ONE line with its speaker right after it; a long question shrinks a little (down to 75%) and
 // only wraps when it still cannot fit. One rule for every question type.
 // the speaker never stands alone on a line: it is glued to the last word before it (and that word's pen)
@@ -1960,28 +1973,11 @@ const QXP_COL=[['#8CCB3C','#5E9A1E'],['#F27CA8','#C4467A']];
 function qxPieceSvg(i,n,ghost){ const c=QXP_COL[i%2], knob=i<n-1, sock=i>0;   // knob to the left (into the next piece), socket on the right (takes the previous piece's knob)
   const d='M0,0 H100 V'+(sock?'35 a15,15 0 0,0 0,30 V':'')+'100 H0 V'+(knob?'65 a15,15 0 1,1 0,-30 V':'')+'0 Z';
   return `<svg viewBox="0 0 100 100" style="overflow:visible" aria-hidden="true"><path d="${d}" fill="${ghost?'rgba(255,255,255,.16)':c[0]}" stroke="${ghost?'rgba(255,255,255,.7)':c[1]}" stroke-width="${ghost?3:4}" ${ghost?'stroke-dasharray="7 6"':''} stroke-linejoin="round"/></svg>`; }
-function qxPuzzle(box,q,s,run){
-  const n=q.pieces.length, bd=el('div','qxpb'), slot=el('div','qxpslot'); bd.dataset.noswipe=1; box.append(bd); bd.append(slot);
-  const ghosts=q.pieces.map((t,i)=>{ const g=el('div','qxpg',qxPieceSvg(i,n,1)); slot.append(g); return g; });
-  const wordEl=el('b','qxpword',q.word); slot.append(wordEl);
-  const P=q.pieces.map((t,i)=>{ const e=el('div','qxpp',qxPieceSvg(i,n,0)+`<b>${t}</b>`); bd.append(e); return {e,i,x:0,y:0,tx:0,ty:0,in:false}; });
-  let pw=0,done=false; const put=p=>{ p.e.style.transform=`translate(${p.x}px,${p.y}px)`; };
-  const layout=()=>{ const W=bd.clientWidth,H=bd.clientHeight; if(!W||!H||done) return; pw=Math.max(40,Math.min(W/(n+.5),H*.38,170)); bd.style.setProperty('--pw',pw+'px');
-    const sw=n*pw, sh=pw, sl=(W-sw)/2, st=H*.03; Object.assign(slot.style,{left:sl+'px',top:st+'px',width:sw+'px',height:sh+'px'});
-    const left0=sl, cy=st; P.forEach(p=>{ p.tx=left0+(n-1-p.i)*pw; p.ty=cy; const g=ghosts[p.i]; g.style.cssText=`left:${p.tx-sl}px;top:${p.ty-st}px;width:${pw}px;height:${pw}px`; });
-    const order=P.map((_,i)=>i).sort((a,b)=>((a*7+3)%5)-((b*7+3)%5)); if(n>1&&order.every((v,i)=>v===i)) order.reverse();
-    const y0=st+sh+pw*.35, y1=Math.max(y0,H-pw*1.1);
-    P.forEach(p=>{ const k=order.indexOf(p.i); if(p.in){ p.x=p.tx; p.y=p.ty; } else { p.x=(W-pw*1.2)*(n>1?k/(n-1):.5)+pw*.1; p.y=y0+(y1-y0)*(k%2?.9:.15); } put(p); }); };
-  const say=i=>qSound(q.pieceAudio&&q.pieceAudio[i]?R_Q(q.pieceAudio[i]):null,'');
-  async function finish(){ if(done) return; done=true;   // when the last piece lands, only the WHOLE word is said, as one clip (no piece sounds after each other); it is written joined
-    vStop(); if(run!==qz.run||!inQ()) return; q.solved=true; P.forEach(p=>p.e.classList.add('gone')); slot.classList.add('got'); await new Promise(r=>setTimeout(r,400)); if(run!==qz.run||!inQ()) return; await qSound(R_Q(q.audio),q.word); if(run!==qz.run||!inQ()) return; qStar(); }
-  P.forEach(p=>{ let sx,sy,x0,y0,moved=false,on=false;
-    p.e.addEventListener('pointerdown',ev=>{ if(done) return; ev.preventDefault(); ev.stopPropagation(); p.e.setPointerCapture(ev.pointerId); sx=ev.clientX; sy=ev.clientY; x0=p.x; y0=p.y; moved=false; on=!p.in; if(on) p.e.classList.add('drag'); });
-    p.e.addEventListener('pointermove',ev=>{ if(!on) return; const dx=ev.clientX-sx,dy=ev.clientY-sy; if(!moved&&Math.hypot(dx,dy)<6) return; moved=true; p.x=Math.min(Math.max(0,x0+dx),bd.clientWidth-pw); p.y=Math.min(Math.max(0,y0+dy),bd.clientHeight-pw); put(p); });
-    const up=ev=>{ ev.stopPropagation(); p.e.classList.remove('drag'); if(!moved){ if(!done) say(p.i); on=false; return; } if(!on) return; on=false;
-      if(Math.hypot(p.x-p.tx,p.y-p.ty)<pw*.85){ p.in=true; p.x=p.tx; p.y=p.ty; p.e.classList.add('in'); put(p); if(P.every(z=>z.in)) finish(); else say(p.i); } };
-    p.e.addEventListener('pointerup',up); p.e.addEventListener('pointercancel',up); });
-  box._after=()=>layout(); requestAnimationFrame(layout); new ResizeObserver(layout).observe(bd);
+function qxPuzzle(box,q,s,run){   // Ahmed 2026-12-04: the ONE shared engine (js/puzzle.js): every piece incl. the LAST says its sound, then the whole word is said once it is written joined
+  puzzleBoard(box,{pieces:q.pieces,word:q.word,rtl:true,
+    say:i=>{ vStop(); return qSound(q.pieceAudio&&q.pieceAudio[i]?R_Q(q.pieceAudio[i]):null,''); },
+    whole:()=>{ vStop(); q.solved=true; return qSound(q.audio?R_Q(q.audio):null,q.word); },
+    alive:()=>run===qz.run&&inQ(), done:()=>qStar() });
 }
 QM.puzzle={sheet:'box', noword:1, bulb:0, draw:qxPuzzle};
 // face = the book's "draw the missing parts of the face" (Marwa 2026-11-02: drag-and-drop with the book's own pictures): the face (its dotted places show where parts go) stands on one side, the loose parts lie on the other.
@@ -2116,7 +2112,10 @@ function qxBuild(box,q,s,run){
   box.append(bank,places);
   const MAXL=PW?6:6, need=P.length, pwN=p=>PW?(q.picWords[p.i][0].match(/[^ً-ْٰـ][ً-ْٰـ]*/g)||[]).length:0, act=()=>P.find(p=>!p.done&&p.l.length<MAXL), show=p=>{ p.w.textContent=p.l.join(''); };   // 2026-11-16 (Ahmed): ONE writing line per place, the chosen letters stand on it (never fixed boxes: the number of letters changes with the child's word)
   const put=(g,p)=>{ if(!p||p.done||p.l.length>=(PW?pwN(p):MAXL)||qz.busy) return false; p.l.push(g); show(p); blip(520+p.l.length*60,.05);
-    const lock=m=>{ p.done=true; p.k=m.k; p.wk=m.w; p.w.textContent=m.w; p.d.classList.add('got'); celebrate(p.d); if(P.filter(x=>x.done).length>=need) qxWin(places,q,1700); };
+    const lock=m=>{ p.done=true; p.k=m.k; p.wk=m.w; p.w.textContent=m.w; p.d.classList.add('got'); celebrate(p.d);
+      /* Ahmed 2026-12-04 (Fix 17): the word the child formed is SAID once it is written (never before); the last one, then on to the next question */
+      if(P.filter(x=>x.done).length>=need){ qz.busy=true; q.solved=true; const rn=qz.run; Promise.race([qSound(null,m.w),new Promise(r=>setTimeout(r,6000))]).catch(()=>{}).then(()=>{ if(rn!==qz.run||!inQ()) return; return qAdvance(rn,900); }); }
+      else qSound(null,m.w); };
     if(PW){ const k=key(p.l.join('')), w=q.picWords[p.i].find(x=>key(x)===k); if(w) lock({k,w}); else if(p.l.length>=pwN(p)){ qxBad(p.d); setTimeout(()=>{ p.l=[]; show(p); },420); } return true; }
     const k=key(p.l.join('')), m=ok.find(o=>o.k===k&&!P.some(x=>x.done&&x.k===o.k));
     if(m) lock(m);
@@ -2144,7 +2143,11 @@ QM.build={sheet:'box', noword:1, bulb:0, draw:qxBuild};
    item: {word:"تُوت", letter:"ت" (marks ignored), audio} */
 /* the pink circle round a tapped letter: measured from the letter's real glyph box (diacritics included), drawn on top and centred on it */
 function qxRingMark(wd,l){ const tn=l.firstChild; if(!tn) return; const r=document.createRange(); r.selectNodeContents(l); const rs=[...r.getClientRects()].filter(x=>x.width>0); if(!rs.length) return;
-  const b=wd.getBoundingClientRect(), x=rs[0], fs=parseFloat(getComputedStyle(l).fontSize)||40, d=Math.max(x.width,fs*.9)+fs*.35, cx=x.left+x.width/2-b.left, cy=x.top+x.height/2-b.top;
+  /* Ahmed 2026-12-04: the ring is TIGHT round this one letter with its haraka: the box comes from the letter's real ink (canvas text metrics: base + mark above/below) and its own width, never a fixed size */
+  const b=wd.getBoundingClientRect(), x=rs[0], cs=getComputedStyle(l), fs=parseFloat(cs.fontSize)||40;
+  let top=x.top, bot=x.bottom; try{ const cv=qxRingMark.cv||(qxRingMark.cv=document.createElement('canvas').getContext('2d')); cv.font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`; cv.direction='rtl';
+    const m=cv.measureText(l.textContent), fa=m.fontBoundingBoxAscent||fs*.9, fd=m.fontBoundingBoxDescent||fs*.4, base=x.top+(x.height-(fa+fd))/2+fa; top=base-m.actualBoundingBoxAscent; bot=base+m.actualBoundingBoxDescent; }catch(e){}
+  const inkH=Math.max(bot-top,fs*.5), w=Math.min(x.width,fs*1.1), d=Math.max(w,inkH)*1.08+fs*.12, cx=x.left+x.width/2-b.left, cy=(top+bot)/2-b.top;
   const c=el('i','qxring'); c.style.cssText=`left:${cx-d/2}px;top:${cy-d/2}px;width:${d}px;height:${d}px;font-size:${fs}px`; wd.append(c); }
 function qxRing(box,q,s,run){
   const wd=wsFill(el('b','qxw'),q.word,{letters:true}), L=$$('.lt',wd), want=l=>sameLetter(arBase(l.textContent),q.letter); wd.classList.add('ring'); box.append(wd);
@@ -2352,7 +2355,7 @@ function alMcq(box,q,s,run){
     if(q.solved) return qSound(q.audio,q.word);   // solved: the whole sentence with its answer (Ahmed 2026-11-20: the speaker also replays after the answer)
     if(!ps.length){ const qt=q.ask||(/_/.test(String(q.stem))?'':q.stem); if(qt) return tts(qt,isAr()?'ar':'en',.75).catch(()=>{}); return; }   // unsolved and no question clip: NEVER the item's audio (it is the answer); the question text is read, a missing clip is listed in audio-requests (Ahmed 2026-11-20)
     for(let i=0;i<ps.length;i++){ if(qz.list[qz.i]!==q||q.solved) return; await qSound(ps[i],''); if(i<ps.length-1) await new Promise(z=>setTimeout(z,350)); } };
-  box._after=()=>{ if(q._passPlay) return q._passPlay(); if(qAuto(q)) return q.sayFn(); };   // the first question of a passage: the passage plays (never two sounds); later ones: the question itself plays   // the question is read only when the child taps the speaker; a fixed passage plays by itself when its first question opens
+  box._after=()=>{ if(!qAuto(q)) return; if(q._passPlay) return qListenQ(q)?q._passPlay():undefined; return q.sayFn(); };   // the passage is CONTENT: it plays by itself only under a "Listen..." head, else on its speaker; the question after it is read   // the first question of a passage: the passage plays (never two sounds); later ones: the question itself plays   // the question is read only when the child taps the speaker; a fixed passage plays by itself when its first question opens
 }
 
 /* the passage is NOT read by itself (the child reads it, Marwa 2026-11-04); the small speaker AFTER the text reads it (tap while playing = stop).
@@ -2369,7 +2372,7 @@ function alReplay(box,txt,q){
   const playP=async()=>{ stopP(); const my=pt; rp.classList.add('on'); await qSound(!q.solved&&q.askAudio?R_Q(q.askAudio):q.audio,''); if(my===pt) rp.classList.remove('on'); };   // unsolved cloze: askAudio = the passage with a pause at each blank (never the answers; tools/lessons/cloze_ask_audio.py)
   rp.addEventListener('click',e=>{ e.stopPropagation(); hideHint(); rp.classList.contains('on')?stopP():playP(); });
   box.addEventListener('pointerdown',e=>{ if(rp.classList.contains('on')&&!e.target.closest('.alreplay')) stopP(); },true);
-  box._after=()=>{ if(qAuto(q)) playP(); };   // the passage is the question: the child reads it; the small speaker after it helps
+  box._after=()=>{ if(qAuto(q)&&qListenQ(q)) playP(); };   // the passage is the question: the child reads it; the small speaker after it helps
 }
 
 /* ---------- cloze ---------- */
@@ -2567,7 +2570,7 @@ function mWrite(box,q,s,run){
       if(k!==arDb(n.textContent)&&!$$('.lt.got',wd).length){ const sw=mSwapSum(q.word,k); if(sw){ q.word=sw; const nw=qxWordEl(sw,null,false,true); wd.replaceWith(nw); wd=nw; n=qxNext(wd); } }   // addition in either order is right: 4 + 3 = 7 as well as 3 + 4 = 7 (Marwa 2026-11-05)
       if(k===arDb(n.textContent)){ qxReveal(wd); blip(560+$$('.lt.got',wd).length*40,.05); cur(); if(qxDone(wd)){ if(q.then) mThen(w,st,pad,q,line); else qxWin(wd,q,1700); } }
       else { wsBad(n); qxBad(line); } }); pad.append(b); });
-  q.sayFn=async()=>{ vStop(); if(q.askAudio&&!q.solved) return qSound(R_Q(q.askAudio),q.ask||''); return qSound(q.audio,q.word); };
+  q.sayFn=async()=>{ vStop(); if(q.askAudio&&!q.solved) return qSound(R_Q(q.askAudio),q.ask||''); if(q.ask&&!q.solved) return qSound(null,q.ask); return qSound(q.audio,q.word); };   // the auto-played part is the QUESTION only; the answer line plays on the speaker tap or after a right answer
   box._after=()=>{ if(qAuto(q)) return q.sayFn(); };
 }
 /* line = "Circle the answer" on a LINE of things (book 2-1 What's the Position?): item {unit | img, n (things, or equal slots of the strip), from:"front"|"back", at:k (the k-th thing from that end), group:true ("4 cats from the front") }.
@@ -4058,8 +4061,12 @@ function mount(root, data, opt){
   const steps=data.steps||[];
   function halt(){ X.gen++; X.jobs=[]; if(X.playing){ X.playing=false; if(opt.stop) opt.stop(); if(opt.onState) opt.onState(false); }
     if(X.rejAsk){ const r=X.rejAsk; X.rejAsk=null; r(STOP); } askRow.innerHTML=''; cap.classList.remove('asking'); Lfx.innerHTML=''; }
+  // a Try / Warm Up step is ONE new exercise: it starts on a clean board (no picture and no sentence left from the step before) unless it brings its own scene.
+  // (Ahmed 2026-12-04: "Try 1 + 2 + 3" was written under the 5,3,2 dogs and under the earlier equations: a pile nobody could follow.)
+  const FRESH=/^(Try|Warm Up|المحاولة|استعدوا|استعد|تمهيد|جرّب|جرب)(?=[:\s\d]|$)/;
+  function fresh(k){ const st=steps[k]; if(k>0&&st&&FRESH.test(String(st.name||''))&&!JSON.stringify(st.beats||[]).includes('"scene"')){ scene('tree',{}); Leq.innerHTML=''; eqT=[]; line.innerHTML=''; cap.classList.remove('built'); } }
   async function rebuild(i){ X.fast=true; scene('tree',{}); Leq.innerHTML=''; eqT=[];   // a step opened directly: earlier steps are laid out at once, silently
-    try{ for(let k=0;k<i;k++) for(const b of steps[k].beats||[]) await beat(b); } finally{ X.fast=false; } }
+    try{ for(let k=0;k<i;k++){ fresh(k); for(const b of steps[k].beats||[]) await beat(b); } fresh(i); } finally{ X.fast=false; } }
   // show step i as it is when it starts (nothing plays)
   // "Try" / "Warm Up" label sign at the top corner of the stage, taken from the step name (Ahmed 2026-11-18)
   const kindEl=hel('div','xkind'); kindEl.hidden=true; stageEl.append(kindEl);

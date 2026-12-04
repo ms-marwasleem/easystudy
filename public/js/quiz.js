@@ -25,7 +25,7 @@ const qz={sets:null,all:[],list:[],src:'book',i:0,run:0,busy:false,file:null,sho
    A design change is made in the model, so every question of that type changes together. */
 const QM={};
 const Q_SRC={book:['Book',ICON.book],workbook:['PTS','<svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/><path d="M5 19h14"/></svg>']};
-const R_Q=p=>{ if(Array.isArray(p)) return p.map(R_Q); const f=qz.file||''; return p&&!/^(https?:|\/|data:)/.test(p)?f.slice(0,f.lastIndexOf('/')+1)+p:p; };
+const R_Q=p=>{ if(Array.isArray(p)) return p.map(R_Q); const f=qz.file||'', d=f.slice(0,f.lastIndexOf('/')+1); return p&&!/^(https?:|\/|data:)/.test(p)&&!(d&&p.startsWith(d))?d+p:p; };   // a path the loader already made absolute (data/<subject>/<lesson>/...) is not prefixed a second time (story audio 404, 2026-12-04)
 const qSrcOf=s=>s.book||'book';
 const tabSrc=()=>({workbook:'workbook',booklet:'booklet'}[tab]||'book');   // the book a Questions-style tab shows: Q = Book, PTS = Workbook, Booklet
 // the books that really have questions in this lesson (a book with none yet shows no button); other books (booklet ...) can be added by a set's "book":"booklet"
@@ -109,7 +109,7 @@ function qGo(i){
   w.dataset.type=s.type;
   { const old=$('.qmodel',w); if(old) old.remove(); }   // the paper's heading (Classroom / Homework / Weekly C) is no longer shown on any question
   $('.qex',w).textContent=s.ex?num(s.ex):'?'; $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
-    if(bk.words.length){ const bx=el('div','qbank'); bk.words.forEach(t=>bx.append(el('b','qbw',t))); hd.prepend(bx); } } qFitTask();   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
+    if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask();   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
   footPage(s.page); lnavPaint();
   qCur(i);
   if($('#lesson').classList.contains('qrail')){ $('#lesson').classList.remove('qrail'); setRail([]); }   // the side Listen / Stop button belongs to the 'together' page only
@@ -164,7 +164,7 @@ QM.letter={sheet:'word', word:qGapWord, draw(play,ans,q){ play.append(qOnePic(q)
 /* choice ("Look, read, and circle"): the sentence big on top with a blank where the answer goes, the picture, the word choices under it (THE choice buttons) */
 QM.choice={sheet:'word', fit:0, word:()=>'', draw(play,ans,q){ const b=$('.qword b'); b.classList.add('qsent'); b.textContent=''; b.dir=isAr()?'rtl':'ltr';   // an Arabic sentence reads right to left (the word line itself is ltr for letter gaps)
     if(q.ask){ const a=el('span','qask'); qToks(a,q.ask); b.append(a); }
-    const sen=el('span','qsen'), sp=q.forms?'':' '; if(q.lead){ qToks(sen,q.lead); sen.append(sp); } sen.append(el('span','qblank','')); if(q.tail){ sen.append(sp); const t=el('span'); qToks(t,q.tail); sen.append(t); } b.append(sen);   // forms = a letter choice inside a word: letters touch (the script joins them), each choice shown in its position form (ـز, ز) as in the book
+    const sen=el('span','qsen'), sp=q.forms?'':' '; if(q.lead&&!/^الْحَرْفُ(\s|$)/.test(q.lead)){ qToks(sen,q.lead); sen.append(sp); }   /* "the first letter in <word>": never written or read, only the header above (Ahmed 2026-12-04) */ sen.append(el('span','qblank','')); if(q.tail){ sen.append(sp); const t=el('span'); qToks(t,q.tail); sen.append(t); } b.append(sen);   // forms = a letter choice inside a word: letters touch (the script joins them), each choice shown in its position form (ـز, ز) as in the book
     if(q.pic) play.append(el('div','qpic one',`<img src="${q.pic}" alt="">`));   // a choice without a picture (Arabic appendix pronoun sentences, no picture in the book)
     q.options.forEach((o,k)=>{ const c=qChBtn(q.forms?q.forms[k]:o,q.forms?0:qWords(q.options)); c.dataset.k=k; c.addEventListener('click',()=>qChoose(c,k,q)); ans.append(c); }); },
   help:(q,w)=>$$('.qans .qch',w).filter(b=>+b.dataset.k===q.answer)};
@@ -173,10 +173,10 @@ QM.type={sheet:'word', word:qGapWord, draw(play,ans,q){ play.append(qOnePic(q));
   help:(q,w)=>[$('.qword .qgap:not(.got)',w)].filter(Boolean),
   peek(q,w){ const g=$('.qword .qgap:not(.got)',w); if(!g) return; const gi=g.dataset.i!=null&&q.gaps?+g.dataset.i:null, ch=gi!=null?q.word[gi]:q.answer; if(!ch) return;
     wsPeek(g); qFocus(); }};
-QM.yesno={sheet:'word', draw(play,ans,q){ play.append(qOnePic(q));
-    const fc=q.faces?'<img src="data/pics/smiley.png" alt="">':'', sd=q.faces?'<img src="data/pics/sad-face.png" alt="">':'';   // faces:true = a happy and a sad face in place of the tick and the cross (Arabic u2l1 ex 2, Marwa 2026-11-06)
-    [[true,'yes',q.faces?fc:Q_TICK,'It matches'],[false,'no',q.faces?sd:Q_CROSS,'It does not match']].forEach(([v,c,ic,l])=>{
-      const b=el('button','rb qbtn '+c+(q.faces?' qface':''),ic); b.setAttribute('aria-label',l); b.addEventListener('click',()=>qAnswer(b,v===q.answer,v)); ans.append(b); }); },
+QM.yesno={sheet:'word', draw(play,ans,q){ play.append(qOnePic(q)); const faces=q.faces||(q.set&&q.set.faces);   // Fix 22: "faces" is set on the exercise (set), so look there too: happy + sad face instead of tick + cross
+    const fc=faces?'<img src="data/pics/smiley.png" alt="">':'', sd=faces?'<img src="data/pics/sad-face.png" alt="">':'';   // faces:true = a happy and a sad face in place of the tick and the cross (Arabic u2l1 ex 2, Marwa 2026-11-06)
+    [[true,'yes',faces?fc:Q_TICK,'It matches'],[false,'no',faces?sd:Q_CROSS,'It does not match']].forEach(([v,c,ic,l])=>{
+      const b=el('button','rb qbtn '+c+(faces?' qface':''),ic); b.setAttribute('aria-label',l); b.addEventListener('click',()=>qAnswer(b,v===q.answer,v)); ans.append(b); }); },
   help:(q,w)=>[$(q.answer?'.qans .qbtn.yes':'.qans .qbtn.no',w)].filter(Boolean)};
 // the match board: built once per set; each right picture joined moves on to the next star without rebuilding it
 function qBoard(w,q,i,run){
@@ -274,7 +274,17 @@ addEventListener('keydown',e=>{ if(!inQ()||e.ctrlKey||e.metaKey||e.altKey||e.key
   if(!q||q.set.type!=='type'||document.activeElement&&document.activeElement.id==='qin') return; e.preventDefault(); qTyped(normDigits(e.key)); });
 // Ahmed 2026-11-16 (all subjects): a question with a Listen speaker plays it by itself (after a tap anywhere iOS allows it); the speaker stays for replay; "autoSay":false in data opts one out.
 // Never two sounds: qGo/stopVoice stop everything first, every play starts with vStop(), and each auto start checks run===qz.run&&inQ() so nothing starts after the child left.
-const qAuto=q=>q.autoSay!==false&&!q.solved&&!qWriteQ(q);
+/* Ahmed 2026-12-04: a question where the child BUILDS the answer (arrange the words, build the word) never reads that answer by itself after the header:
+   the answer is spoken only by the speaker beside the answer line, or when the child builds it right. "autoSay":true in the data opts a question back in. */
+const qAnswerBuild=q=>/^(arrange|build)$/.test(q.set.type);
+/* Ahmed 2026-12-04 (Fix 15, ALL types): the app never reads by itself something the child must answer. It plays by itself only what is the QUESTION
+   (askAudio / ask / header-only / a listening task "Listen and ..." / data "autoSay":true). A speaker that would read the item's own word/sound (the answer) plays only on a tap or after a right answer. */
+const qListenQ=q=>/^\s*(listen|استمع|اسمع|أستمع|أسمع|نستمع|نسمع)/i.test(String(q.set.task||''));
+/* Fix 23 (Ahmed 2026-12-04): after the HEAD, the QUESTION / INSTRUCTION text (q.ask, q.askAudio: "هات من العبارة كلمة بها حرف (د)") is read by itself, in order head -> question;
+   the ANSWER (the item's own word/sound the child must give, pick, build or write) and the CONTENT to read/listen to (passage, sentence) play only on their speaker tap (or as feedback after a right answer).
+   A "Listen and ..." head means the sound itself is the question, so it plays. */
+const qSpeaksQuestion=q=>q.autoSay===true||qListenQ(q)||!!(q.askAudio||q.ask);
+const qAuto=q=>q.autoSay!==false&&!q.solved&&!qWriteQ(q)&&(q.autoSay===true||!qAnswerBuild(q))&&qSpeaksQuestion(q);
 // Ahmed 2026-11-16: writing questions ("read then write" / اقرأ ثم اكتب, writing on dots, typing the word) stay manual: the child reads the word herself and writes it; only the speaker reads it on a tap
 const qWriteQ=q=>{ const k=String(q.set.task||''); return /^(write|type|mwrite)$/.test(q.set.type)||(/write|اكتب|أكتب|نكتب|نكتب/i.test(k)&&!/^\s*listen/i.test(k)); };   // "Listen and write" keeps its autoplay: the sound is the question
 const qHdrOnly=q=>q.askTask||(q.set.type==='choice'&&!q.askAudio&&!q.ask);   // that speaker only re-reads the header, which a new exercise just read
@@ -292,7 +302,7 @@ function qBank(s){ const t=String(s.task||''), m=['write','type'].includes(s.typ
   if(!m) return {task:t,words:[]}; const words=m[1].split(/\s+[-–—]\s+/).map(x=>x.trim()).filter(Boolean); return words.length>1?{task:t.slice(0,m.index).trim(),words}:{task:t,words:[]}; }
 function qTask(){ const q=qz.list[qz.i]; if(!q) return Promise.resolve(); vStop(); const t=$('.qtask'); if(t) t.classList.add('lit');
   const done=()=>{ const x=$('.qtask'); if(x) x.classList.remove('lit'); };
-  const ts=q.set.taskSrc, fb=()=>tts(q.set.task,isAr()?'ar':'en',.85);
+  const ts=q.set.taskSrc, fb=()=>tts(q.set.taskSay||q.set.task,isAr()?'ar':'en',.85);   // Fix 24: taskSay = the spoken head where a symbol is named ("(✓)" -> "صَحّ"); the screen text stays
   if(!ts) return fb().then(done,done);   // no task recording: never ask for a file called "undefined"
   const vr=vs.run, play=Array.isArray(ts)?ts.reduce((p,u,k)=>p.then(()=>{ if(qz.list[qz.i]!==q||vr!==vs.run) return; return (k?new Promise(r=>setTimeout(r,120)):Promise.resolve()).then(()=>playFile(u)); }),Promise.resolve()):playFile(ts);
   return play.catch(fb).then(done,done); }
@@ -391,7 +401,10 @@ function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._s
   if(cols&&wordsOnly) fs=Math.max(fs,Math.min(38,colW/3.2,rh*1.1));   // big words: the fit loop below shrinks it if a word does not fit
   bd.style.setProperty('--fs',fs+'px');
   // the WHOLE word must sit inside its rectangle: shrink until the widest text fits its box (never cut, never over the connector dot)
-  for(let k=0;k<30&&fs>10;k++){ const bad=$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(getComputedStyle(bx).paddingLeft)-parseFloat(getComputedStyle(bx).paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||(sent&&bx.offsetHeight>B.height/n*.96)); }); if(!bad) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
+  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*.38))); });
+  /* FIT RULE (Ahmed 2026-12-04, both orientations): the text is as BIG as its box allows and never outside it: grow while it still fits, then shrink until it does */
+  if(!badFit()){ const cap=sent?(isAr()?34:30):(isAr()?52:40);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
+  for(let k=0;k<40&&fs>10;k++){ if(!badFit()) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
   qLinkUnify(bd); qLinkLines(); }
 /* picture cards: repeated units (counts, e.g. the ants of a count picture) AND a plain single picture of the same exercise show the unit at ONE size = the one that fits the fullest card; never one big and one small.
    An exercise with no count picture: each picture just fits its own card (CSS). */
@@ -436,7 +449,7 @@ function qHelpEls(){ const q=qz.list[qz.i], w=$('.quiz'); if(!q||!w||qz.busy) re
   return m&&m.help&&m.bulb!==0?m.help(q,w).filter(Boolean):[]; }
 // a type with its own Help bulb (write, math) puts it at the right of the row above the tabs, where the generic bulb stands
 // the question text takes the whole line: one line, the font shrinks a little when it must (wraps only below 13px)
-function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c,null,1200,'choose'); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write'); } },30); }
+function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c.parentElement&&$$('.qch',c.parentElement).length>1?c.parentElement:c,null,1200,'choose:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||''),true); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||'')); } },30); }
 // the question line under the header (Ahmed 2026-12-03): ONE line with its speaker right after it; a long question shrinks a little (down to 75%) and
 // only wraps when it still cannot fit. One rule for every question type.
 // the speaker never stands alone on a line: it is glued to the last word before it (and that word's pen)

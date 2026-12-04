@@ -13,6 +13,7 @@
    picture library, which keeps the pictures Ahmed replaced, each under the file it replaces or an alias. The list is kept on the device; nothing waits for it. */
 const LIB = 'https://easystudy-recorder.marwasleem.workers.dev';
 const WORDS = /easywords/i.test(self.location.hostname);   // the Easy Words site (its own Worker) shows its own name and icon in notifications
+const SHELL = 'es-shell';   // the two start pages alone in a tiny cache: opening the app never searches the big file cache
 const FILES = 'es-files', STAGE = 'es-stage', EXT = 'es-ext', PICS = 'es-pics', LIBC = 'es-lib';
 const SCOPE = new URL(self.registration.scope).pathname;
 const at_ = p => new URL(p, self.registration.scope).href;
@@ -69,6 +70,7 @@ function sync() {   // one run at a time; safe to call as often as wanted
       const fc = await caches.open(FILES);
       for (const p of code) { const r = await sc.match(at_(p)); if (r) { await fc.put(at_(p), r); have[p] = files[p]; await sc.delete(at_(p)); } }
       for (const p of Object.keys(have)) if (!(p in files)) { await fc.delete(at_(p)); delete have[p]; }   // files that no longer exist
+      try { const sh2 = await caches.open(SHELL); for (const pg of ['index.html', 'words.html']) { const r = await fc.match(at_(pg)); if (r) await sh2.put(at_(pg), r); } } catch (e) {}
       await meta('stage', {}); await meta('have', have);
       ver = { v: nv.v }; await meta('app-ver', ver); done += code.length;
       tell({ type: 'es-updated', v: nv.v });
@@ -212,7 +214,9 @@ self.addEventListener('fetch', e => {
     const pg = PAGES[rel];
     // opening the app: the kept page shows at once; the newer-version check is asked for by the page (message 'fresh') while its loading screen shows
     e.respondWith((async () => {
+      if (pg) { try { const sh3 = await caches.open(SHELL), h = await sh3.match(at_(pg)); if (h) return h; } catch (e) {} }   // the kept start page at once (no version check, no search in the big cache)
       let a = await keep(FILES, new Request(at_(pg || rel), { headers: r.headers }), at_(pg || rel));
+      if (pg && ver && a.ok) caches.open(SHELL).then(c => c.put(at_(pg), a.clone())).catch(() => {});   // first open after the update: kept for the next one
       if (!a.ok && pg && pg !== HOME) a = await keep(FILES, new Request(at_(HOME)), at_(HOME));   // no internet and this page not kept: the app page
       return a;
     })().catch(gone));

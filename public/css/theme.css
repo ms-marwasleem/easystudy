@@ -1595,8 +1595,11 @@
 /* ONE ink on the lesson page (Ahmed 2026-12-03): title, page number, flag, pencils, speakers and words on the coloured page are all dark like the
    question text. Easy Words (data-theme="words") keeps its own look. */
 :root:not([data-theme="words"]) #lesson{--c-on-bg:var(--c-text);--icon-on-color:var(--c-text);--ws-ink:var(--c-text);--ws-now:var(--c-text);--ws-line:var(--q-line-color);--vocab-wpn-text:var(--c-text)}
+/* ONE dark ink for everything written / drawn straight on the coloured page (Ahmed 2026-12-04: the dots, the rail labels, the word choices and some speaker icons were still white) */
+:root:not([data-theme="words"]) #lesson{--pk-word-color:var(--c-text);--dot-off:rgba(46,27,12,.28);--dot-on:var(--c-text);--game-dash-last-child-text:var(--c-text);--quiz-tx-shadow:transparent}
 :root{--q-obj-h:clamp(7rem,32vh,17rem)}   /* ONE max height for a single object picture in any question (Ahmed 2026-12-03: the cat was big in one place, small in another) */
 /* ==== END PART TOKENS ==== */
 
 @media (min-width:700px){:root{--z-pic:12rem;--z-circ:2.2rem;--z-scene:14rem;--z-icon:3rem;--z-box:4rem;--z-gap:3rem;--z-key:4rem}}
 @media (min-width:700px) and (max-height:760px){:root{--z-pic:10rem;--z-circ:2rem;--z-scene:11rem;--z-gap:2.2rem}}
+:root:not([data-theme="words"]) #lesson{--nahw-nh-title-text:var(--c-text);--nahw-nh-title-shadow:transparent;--nahw-word-text:var(--c-text);--nahw-word-shadow:transparent;--nahw-nh-line-text:var(--c-text);--nahw-nh-line-shadow:transparent;--nahw-nh-capt-shadow:transparent}   /* grammar-scene words, titles and lines on the green: dark ink (Ahmed 2026-12-04) */

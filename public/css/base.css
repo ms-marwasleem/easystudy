@@ -124,3 +124,12 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
    inside the card (the card must be position:relative and overflow:visible). Never a red / different X. */
 .popx{position:absolute;top:calc(var(--pop-x-size) * -.38);right:calc(var(--pop-x-size) * -.38);z-index:5;width:var(--pop-x-size);height:var(--pop-x-size);padding:0;cursor:pointer}
 .popx svg{width:48%;height:48%;stroke-width:4.2}
+
+/* STARS POPUP (Ahmed 2026-12-04): a small picture on every button and on every star, and a Next button to the tab after the one just finished */
+.btns{flex-wrap:wrap}
+.btns .pill .bic{display:inline-grid;width:1.15em;height:1.15em;flex:none}
+.btns .pill .bic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btns .pill[hidden]{display:none}
+body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
+.slot .sic{position:absolute;left:50%;top:54%;width:34%;height:34%;transform:translate(-50%,-50%);pointer-events:none;color:var(--ol)}
+.slot .sic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}

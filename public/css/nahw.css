@@ -48,3 +48,4 @@
 .nh-grp .nh-kid{width:min(calc(100cqw / var(--n,1) - 1cqw),calc(100cqh * 100 / 170));aspect-ratio:100/170;flex:0 0 auto}.nh-kid svg{display:block;width:100%;height:100%}
 .nh-line{min-height:9cqh;font:400 min(8cqh,6cqw)/1.4 var(--f-ar);color:var(--nahw-nh-line-text);text-shadow:0 .15rem 0 var(--nahw-nh-line-shadow);text-align:center;direction:rtl}
 @media (orientation:landscape){.nh-board.scene .nh-stage{height:50cqh;width:60cqw}.nh-board.scene .nh-line{position:absolute;bottom:4cqh;left:2cqw;width:60cqw}}
+:root:not([data-theme="words"]) #lesson .nh-capt{color:var(--c-text)}

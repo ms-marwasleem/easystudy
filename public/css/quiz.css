@@ -238,7 +238,7 @@ button.qpic{cursor:pointer}
 .qcenter.pic{cursor:default;width:min(26cqw,34cqh);aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
 .qcenter.pic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0.1875rem 0.1875rem var(--quiz-pic-shadow))}
 .qmp.tx{width:auto;aspect-ratio:auto;min-width:min(24cqw,20cqh);padding:.25em .6em .35em;background:none;border-radius:var(--r-1rem);box-shadow:none}   /* a word to choose = plain white text on the coloured background (Marwa 2026-11-02) */
-.qmp.tx b{font-family:var(--f-read);font-weight:700;font-size:var(--fs-quiz-tx);line-height:1.5;color:var(--c-white);text-shadow:0 .1rem 0 var(--quiz-tx-shadow);white-space:nowrap}
+.qmp.tx b{font-family:var(--f-read);font-weight:700;font-size:var(--fs-quiz-tx);line-height:1.5;color:var(--c-text);text-shadow:none;white-space:nowrap}   /* a word to choose = plain DARK text on the coloured background (dark ink everywhere, Ahmed 2026-12-04) */
 .qlkp.tx{justify-self:center;max-width:100%;padding:.22em .5em .3em;border-radius:var(--r-0p625rem);background:var(--quiz-tx-bg);border:0.1562rem solid var(--c-edge)}
 .qlkp.tx b{font-family:var(--f-read);font-weight:700;font-size:var(--fs);line-height:1.5;color:var(--c-text);white-space:nowrap}
 .qlkp.tx.done{border-color:var(--c-accent)}.qlkp.tx.done b{color:var(--c-accent)}
@@ -324,7 +324,7 @@ button.qpic{cursor:pointer}
 .qxpslot{position:absolute;display:grid;place-items:center}   /* NO frame round the word: only the empty piece places, then the word itself */
 .qxpg{position:absolute}.qxpg svg,.qxpp svg{position:absolute;inset:0;width:100%;height:100%}
 .qxpslot.got .qxpg{display:none}
-.qxpword{display:none;direction:rtl;unicode-bidi:isolate;font-family:var(--f-ar);font-weight:700;letter-spacing:0;word-spacing:0;font-kerning:normal;font-feature-settings:'liga','calt','mark','mkmk';text-rendering:optimizeLegibility;font-size:var(--fs-quiz-qxpword);line-height:2;padding:.15em .1em;color:var(--c-white);white-space:nowrap}
+.qxpword{display:none;direction:rtl;unicode-bidi:isolate;font-family:var(--f-ar);font-weight:700;letter-spacing:0;word-spacing:0;font-kerning:normal;font-feature-settings:'liga','calt','mark','mkmk';text-rendering:optimizeLegibility;font-size:var(--fs-quiz-qxpword);line-height:2;padding:.15em .1em;color:var(--c-text);white-space:nowrap}
 .qxpslot.got .qxpword{display:block}
 .qxpp{position:absolute;left:0;top:0;width:var(--pw,5rem);height:var(--pw,5rem);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .4s}
 .qxpp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-ar);font-size:calc(var(--pw,5rem)*.5);line-height:2;overflow:visible;color:var(--quiz-qxpp-text);pointer-events:none}
@@ -382,8 +382,8 @@ button.qpic{cursor:pointer}
 
 /* the bracket words of a writing question: a fixed block above the question line */
 .qhead.hasbank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;row-gap:.4rem;align-items:center}
-.qhead .qbank{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .75rem;direction:rtl}
-.qhead .qbw{font-family:var(--f-ar);font-size:var(--fs-quiz-qbw);font-weight:700;color:var(--c-white);padding:.1rem .8rem;border-radius:var(--r-62rem);background:var(--quiz-qbw-bg);border:.12rem solid var(--quiz-qbw-line)}
+.qhead .qbank{order:9;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .75rem;direction:rtl}
+.qhead .qbw{font-family:var(--f-ar);font-size:var(--fs-quiz-qbw);font-weight:700;color:var(--c-text)}   /* plain text under the question line, no frame: the child does not pick from it (Ahmed 2026-12-04) */
 
 /* colour table of the data lesson (Math 6-1): the picture and the table are bigger, the table is white with dark lines like in the explanation; things of the picture can be ringed (Ahmed 2026-11-18) */
 .qxct{--cs:clamp(1.7rem,min(8.8vw,5.2vh),3.7rem);gap:1.2vw}

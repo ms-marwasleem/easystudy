@@ -119,7 +119,7 @@
 /* link board in columns (tall phone): the words tile uses the free room beside it (narrower gap, tile fills its column) and the word is bigger, so it reads clearly (Marwa 2026-11-27) */
 .qlink.cols{gap:clamp(1.2rem,9cqw,4rem)}
 .qlink.cols .qlkw:not(.pw){justify-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center}
-.qlink.cols .qlkw:not(.pw) b{font-size:var(--fs-qlink-cols)}
+.qlink.cols .qlkw:not(.pw) b{font-size:calc(var(--fs,var(--fs-qlink-cols)) * 1.12)}   /* Fix 25: the JS fit (--fs) decides the size; the token is only the fallback. It used to override the fit, so long sentences burst out of their boxes */
 
 /* words sit INSIDE their box, centred, with room for the harakat above and below (Ahmed 2026-11-09, whole app): Arabic needs a taller line than the 1.1-1.15 the boxes used, or the kasra / shadda hang out of the bottom */
 .qch.wd{display:flex!important;align-items:center;justify-content:center;text-align:center}
@@ -258,3 +258,11 @@
 /* ONE object size: a single transparent object picture never grows past --q-obj-h, in every question type (scenes and framed photos still fill) */
 .quiz[data-type="choice"] .qpic.one img[src$=".png" i]:not(.pf){width:min(100cqw,calc(min(100cqh,var(--q-obj-h)) * var(--ar,1)))}
 .quiz .qpic img[src$=".png" i]:not(.pf),.quiz .alpage:not(.multi):not(.many):not(.chartq):not(.clockq) .alfig img[src$=".png" i]:not(.pf){max-height:min(100%,var(--q-obj-h))}
+
+/* NEVER CUT THE CHOICES (Ahmed 2026-12-04, real phone: "14 people" sliced under the zone): every question page is a scroll box of last resort,
+   so a choice that does not fit on a small / tall-bar phone can still be reached; the zones above it give way first (picture rows may shrink to 0, see math.css mwrite). */
+.quiz{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.quiz::-webkit-scrollbar{display:none}
+
+/* Fix 25 (Ahmed 2026-12-04): link board in a ROW (landscape / tablet): the word boxes have a real height so a sentence wraps inside and the fit can grow it (it was a 40px strip with tiny text) */
+.qlink:not(.cols) .qlkw:not(.pw){min-height:clamp(3rem,15cqh,6.5rem);display:flex;align-items:center;justify-content:center;text-align:center}

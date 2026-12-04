@@ -22,7 +22,12 @@ async function migrate(env) {
     // merge of the two dashboards / databases (2026-11-21): columns that only add (the tables whose primary key changes are rebuilt by docs/d1-merge-2026-11-21.sql)
     "ALTER TABLE parents ADD COLUMN bal_w INTEGER NOT NULL DEFAULT 0", "ALTER TABLE children ADD COLUMN progress_w TEXT NOT NULL DEFAULT '{}'", "ALTER TABLE children ADD COLUMN progress_at_w INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE coin_events ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE reports ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE push_subs ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE push_msgs ADD COLUMN app TEXT NOT NULL DEFAULT 'study'",
-    "CREATE TABLE IF NOT EXISTS kid_alias (old_id TEXT PRIMARY KEY, child_id TEXT NOT NULL)"]) { try { await env.DB.prepare(q).run(); } catch (e) { /* already there */ } }
+    "CREATE TABLE IF NOT EXISTS kid_alias (old_id TEXT PRIMARY KEY, child_id TEXT NOT NULL)",
+    // which app each account signed in from (2026-12-03): one row per account and app; src 'tracked' = seen by that app's Worker, 'inferred' = guessed once from older data (credits events / progress)
+    "CREATE TABLE IF NOT EXISTS app_use (parent_id TEXT NOT NULL, app TEXT NOT NULL, first_at INTEGER NOT NULL, last_at INTEGER NOT NULL, src TEXT NOT NULL DEFAULT 'tracked', PRIMARY KEY(parent_id, app))",
+    "INSERT OR IGNORE INTO app_use(parent_id,app,first_at,last_at,src) SELECT parent_id, app, MIN(at), MAX(at), 'inferred' FROM coin_events WHERE app IN ('study','words') GROUP BY parent_id, app",
+    "INSERT OR IGNORE INTO app_use(parent_id,app,first_at,last_at,src) SELECT parent_id, 'words', MIN(progress_at_w), MAX(progress_at_w), 'inferred' FROM children WHERE progress_at_w>0 GROUP BY parent_id",
+    "INSERT OR IGNORE INTO app_use(parent_id,app,first_at,last_at,src) SELECT parent_id, 'study', MIN(progress_at), MAX(progress_at), 'inferred' FROM children WHERE progress_at>0 GROUP BY parent_id"]) { try { await env.DB.prepare(q).run(); } catch (e) { /* already there */ } }
 }
 // ONE shared database for Easy Study (APP_ID 'study') and Easy Words (APP_ID 'words'): parents, children, sessions are shared;
 // credits balance, progress, subscriptions, unlocks, promo uses, credit history, reports, push and settings are kept per app.
@@ -48,6 +53,8 @@ async function settings(env) {
 }
 
 /* ---------- auth ---------- */
+// remember that this account used THIS app (first / last time); writes at most once an hour per account and app
+const markApp = (env, pid, t) => env.DB.prepare("INSERT INTO app_use(parent_id,app,first_at,last_at,src) VALUES(?,?,?,?,'tracked') ON CONFLICT(parent_id,app) DO UPDATE SET last_at=excluded.last_at, src='tracked' WHERE app_use.last_at < excluded.last_at - 3600000 OR app_use.src='inferred'").bind(pid, appOf(env), t, t);
 async function who(req, env) {
   const h = req.headers.get('authorization') || ''; const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
   if (!tok || tok.length > 100) return null;
@@ -55,6 +62,7 @@ async function who(req, env) {
   const p = await env.DB.prepare('SELECT p.* FROM sessions s JOIN parents p ON p.id=s.parent_id WHERE s.hash=?').bind(hs).first();
   if (!p) return null;
   const t = now();
+  try { await markApp(env, p.id, t).run(); } catch (e) { /* tracking must never break a request */ }
   if (t - p.last_seen > 3600e3) await env.DB.batch([env.DB.prepare('UPDATE sessions SET last_seen=? WHERE hash=?').bind(t, hs), env.DB.prepare('UPDATE parents SET last_seen=? WHERE id=?').bind(t, p.id)]);
   p.session = hs; return p;
 }
@@ -186,6 +194,7 @@ async function enterParent(env, b, ip, email, device, kid) {
   if (device) stmts.push(env.DB.prepare('INSERT OR IGNORE INTO devices(id,first_parent,created) VALUES(?,?,?)').bind(device, p.id, t));
   const tok = rnd(40, 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789');
   stmts.push(env.DB.prepare('INSERT INTO sessions(hash,parent_id,device,created,last_seen) VALUES(?,?,?,?,?)').bind(await sha('s:' + tok), p.id, device, t, t));
+  stmts.push(markApp(env, p.id, t));
   await env.DB.batch(stmts);
   return J({ ok: true, token: tok, isNew, me: await me(env, p.id) });
 }
@@ -633,6 +642,8 @@ const isAdmin = async (req, env) => env.DEV_ADMIN === '1' || (!!env.ADMIN_TOKEN 
 async function adminAccounts(env, url) {
   const since = +url.searchParams.get('since') || 0, q = clip(url.searchParams.get('q'), 80).toLowerCase(), lim = Math.min(1000, +url.searchParams.get('limit') || 300);
   const rows = (await env.DB.prepare(`SELECT p.id,p.email,p.name,p.phone,p.curr,p.ref_by,p.${BAL(env)} AS bal,p.bal AS bal_study,p.bal_w AS bal_words,p.blocked,p.created,p.last_seen,p.notify,
+      (SELECT first_at FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_first, (SELECT last_at FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_last, (SELECT src FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_src,
+      (SELECT first_at FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_first, (SELECT last_at FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_last, (SELECT src FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_src,
       (SELECT COUNT(*) FROM parents r WHERE r.ref_by=p.id) referred,
       (SELECT COUNT(*) FROM coin_events e WHERE e.parent_id=p.id AND e.kind='referral' AND e.app='${appOf(env)}') referred_paid
     FROM parents p WHERE p.created>=? AND (?='' OR p.email LIKE ? OR p.name LIKE ? OR p.phone LIKE ?) ORDER BY p.created DESC LIMIT ?`)
@@ -651,7 +662,9 @@ async function adminStats(env) {
     env.DB.prepare(`SELECT e.kind,e.ref,e.amount,e.at,e.child_id,e.parent_id,p.name,p.email,p.phone,p.${BAL(env)} AS bal,c.name AS kid FROM coin_events e JOIN parents p ON p.id=e.parent_id LEFT JOIN children c ON c.id=e.child_id WHERE e.app=? ORDER BY e.at DESC LIMIT 3000`).bind(appOf(env)).all(),
     env.DB.prepare("SELECT day, SUM(kind='share') shares, SUM(kind='referral') referrals, SUM(kind='gift') signups, SUM(CASE WHEN amount<0 THEN -amount ELSE 0 END) spent FROM coin_events WHERE day>=? AND app=? GROUP BY day ORDER BY day").bind(day(now() - 13 * 864e5), appOf(env)).all()]);
   const promoUses = (await env.DB.prepare('SELECT code, COUNT(*) n FROM promo_uses WHERE app=? GROUP BY code').bind(appOf(env)).all()).results;
-  return J({ ok: true, totals: { parents: parents.n, week: week.n, kids: kids.n, active7: active.n }, byDay: byDay.results, promoUses,
+  const au = (await env.DB.prepare("SELECT SUM(s) study, SUM(w) words, SUM(s AND w) both_, SUM(s AND NOT w) only_study, SUM(w AND NOT s) only_words, SUM((s AND a7s) OR (w AND a7w)) active7 FROM (SELECT parent_id, MAX(app='study') s, MAX(app='words') w, MAX(app='study' AND last_at>=?) a7s, MAX(app='words' AND last_at>=?) a7w FROM app_use GROUP BY parent_id)").bind(now() - 7 * 864e5, now() - 7 * 864e5).first()) || {};
+  const tracked = (await one("SELECT COUNT(DISTINCT parent_id) n FROM app_use WHERE src='tracked'")).n;
+  return J({ ok: true, totals: { parents: parents.n, week: week.n, kids: kids.n, active7: active.n }, appUse: { ...au, tracked }, byDay: byDay.results, promoUses,
     hist: hist.results.map(h => ({ k: h.kind, n: h.amount, at: h.at, parent: h.name, pid: h.parent_id, email: h.email, phone: h.phone, bal: h.bal, ...(h.kid ? { kid: h.kid } : {}), ...(h.kind === 'share' ? { t: h.ref } : h.ref ? { id: h.ref } : {}) })) });
 }
 // POST /api/admin/parent/<id> {blocked?, coins?(+/-), note?}

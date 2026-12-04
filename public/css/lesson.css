@@ -160,3 +160,7 @@
   .scene.pics .pkarea.sents .pk .txt{grid-column:2;text-align:left;max-width:100%;font-size:calc(var(--focus-word-size) * .6);line-height:1.12;padding-top:.3rem}
   .scene.pics .pkarea.sents .pk .w{padding:0 .08em}
 }
+
+/* dark ink on the coloured page: the task line + its speaker, the "heard" speaker marks, the label under each round rail button, the number of a question */
+:root:not([data-theme="words"]) #lesson :is(.task,.lst){color:var(--c-text)}
+:root:not([data-theme="words"]) #lesson.story .rail .dash>span:last-child{color:var(--c-text);text-shadow:none;-webkit-text-stroke:0;paint-order:normal}

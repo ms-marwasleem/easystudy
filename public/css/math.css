@@ -99,7 +99,7 @@
 .mwline .mwcard{font-family:var(--f-read);font-weight:700;font-size:var(--fs-math-mwcard);color:var(--c-text);background:var(--c-paper2,var(--math-mwcard-bg));border-radius:var(--r-p8rem);padding:.15em .7em;box-shadow:0 .2rem 0 var(--c-paper3,var(--math-mwcard-shadow))}
 .mwkeys{gap:clamp(.35rem,1.4cqw,.7rem);max-width:min(100%,34rem);margin:0 auto}
 .mwkeys .qmn{--q-choice:clamp(2.6rem,min(10.5cqw,9cqh),4.2rem)}
-.almcq.mwrite.haspic{grid-template-rows:minmax(30%,1fr) auto auto;row-gap:min(1.6cqh,.8rem)}
+.almcq.mwrite.haspic{grid-template-rows:minmax(0,1fr) auto auto;row-gap:min(1.6cqh,.8rem)}
 .mwline{margin-bottom:.5rem}
 .mwrite .alask .alsp{display:inline-grid;vertical-align:middle;width:1.9rem;height:1.9rem}
 .mwrite .alfig,.mwrite .alfig img{height:100%;max-height:100%}

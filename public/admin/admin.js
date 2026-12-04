@@ -207,6 +207,7 @@ const nrm=t=>String(t==null?'':t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.i
 const fmtD=t=>{ if(!t) return ''; const d=new Date(t); if(isNaN(d)) return ''; const p=n=>String(n).padStart(2,'0'); return ar(p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()); };
 const gradeName=id=>{ const g=GRADES.find(x=>x.id===id); return g?g.ar:(id||''); };
 const gradeOpts=sel=>GRADES.map(g=>`<option value="${esc(g.id)}"${g.id===sel?' selected':''}>${esc(g.ar)}</option>`).join('');
+const appCell=a=>{ const f=(n,t,src)=>t?`<span class="stb open" title="${src==='inferred'?'مستنتج من نشاط قديم':'آخر دخول '}${fmtD(t)}">${n}</span>`:''; return (f('إيزي ستادي',a.s_last,a.s_src)+f('إيزي ووردز',a.w_last,a.w_src))||'—'; };
 const mailOf=a=>a.email&&!/@phone\.local$/.test(a.email)?a.email:'';
 const UF={}, UD={date:{},kdate:{},sdate:{}};   // UF = text typed under a column; UD = from / to days picked under a date column
 function subState(r){ const t=Date.now(); if(r&&r.st==='active'&&r.until>t) return 'on'; if(r&&r.st==='pending'&&r.until>t) return 'wait'; return 'off'; }
@@ -217,19 +218,19 @@ function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, a
   $('#u-where').textContent=srv?'اكتبي في أي خانة وهتتحفظ على طول.':'قائمة المستخدمين مش ظاهرة دلوقتي. اتأكدي من الإنترنت وكلمة السر وافتحي الصفحة تاني.';
   const rows=A.map((a,i)=>({a,idx:i+1,kids:(a.kids||[]).map(k=>({k,sub:TERMS.map(x=>x[0]).map(t=>{ const r=subRow(k.id,t); return {t,r,st:subState(r)}; })}))}));
   const L=rows.filter(o=>{ const a=o.a;
-    if(UF.num&&!nrm(o.idx).includes(UF.num)) return false; if(UF.email&&!nrm(mailOf(a)).includes(UF.email)) return false; if(UF.phone&&!nrm(a.phone).includes(UF.phone)) return false; if(!inRange(a.created,'date')) return false;
+    if(UF.num&&!nrm(o.idx).includes(UF.num)) return false; if(UF.email&&!nrm(mailOf(a)).includes(UF.email)) return false; if(UF.phone&&!nrm(a.phone).includes(UF.phone)) return false; if(!inRange(a.created,'date')) return false; if(UF.app){ const s=!!a.s_last, w=!!a.w_last; if(UF.app==='study'&&!(s&&!w)) return false; if(UF.app==='words'&&!(w&&!s)) return false; if(UF.app==='both'&&!(s&&w)) return false; if(UF.app==='none'&&(s||w)) return false; }
     o.show=o.kids.filter(x=>(!UF.kid||nrm(x.k.name+' '+gradeName(x.k.grade)).includes(UF.kid))&&inRange(x.k.created,'kdate')
       &&(!UF.sub||(UF.sub==='on'?x.sub.some(s=>s.st==='on'):!x.sub.some(s=>s.st==='on')))&&((!UD.sdate.from&&!UD.sdate.to)||x.sub.some(s=>inRange(s.r&&s.r.at,'sdate'))));
     if(all){ const hay=nrm(o.idx+' '+fmtD(a.created)+' '+mailOf(a)+' '+a.phone+' '+o.kids.map(x=>x.k.name+' '+gradeName(x.k.grade)).join(' ')); if(!hay.includes(all)) return false; }
     return hasKF()?o.show.length>0:true; });
   $('#u-count').textContent=ar(L.length)+' مستخدم';
   $('#u-add-go').disabled=!srv;
-  if(!L.length){ box.innerHTML='<tr><td colspan="10"><p class="empty">'+(A.length?'مفيش نتيجة.':'مفيش حسابات مسجلة لسه.')+'</p></td></tr>'; return; }
+  if(!L.length){ box.innerHTML='<tr><td colspan="11"><p class="empty">'+(A.length?'مفيش نتيجة.':'مفيش حسابات مسجلة لسه.')+'</p></td></tr>'; return; }
   const dis=srv?'':' disabled';
   box.innerHTML=L.map(o=>{ const a=o.a, K=hasKF()?o.show:o.kids, n=K.length+1, P=a.id||'';
     const first=`<td rowspan="${n}" class="u-n"><b>${ar(o.idx)}</b></td><td rowspan="${n}" class="u-dt">${fmtD(a.created)||'—'}</td>
       <td rowspan="${n}"><input class="u-in" data-f="email" dir="ltr" type="email" value="${esc(mailOf(a))}" placeholder="—"${dis}></td>
-      <td rowspan="${n}"><input class="u-in" data-f="phone" dir="ltr" type="tel" value="${esc(a.phone||'')}" placeholder="—"${dis}></td>`;
+      <td rowspan="${n}"><input class="u-in" data-f="phone" dir="ltr" type="tel" value="${esc(a.phone||'')}" placeholder="—"${dis}></td><td rowspan="${n}" class="u-dt">${appCell(a)}</td>`;
     const last=`<td rowspan="${n}" class="u-act"><button type="button" class="u-del" data-a="del"${dis}>حذف</button></td>`;
     const rowsK=K.map((x,j)=>{ const k=x.k, g=k.grade||'p1', blk=f=>x.sub.map(s=>`<div class="trm" data-k="${esc(k.id)}" data-g="${esc(g)}" data-t="${s.t}">${f(s)}</div>`).join('');
       return `<tr data-p="${esc(P)}" data-k="${esc(k.id)}">`+(j?'':first)+`<td class="u-kc"><input class="u-in" data-f="kid" value="${esc(k.name)}"${dis}><select class="u-in" data-f="grade"${dis}>${gradeOpts(g)}</select><button type="button" class="u-del u-kdel" data-a="delk"${dis}>حذف الطالب</button>${k.school?`<small class="u-sch">${esc(schoolName(k.school))}</small>${schoolPerm(k.school)?`<label class="sw u-grant"><input type="checkbox" data-a="grant"${k.grant?' checked':''}${dis}><span></span> مسموح له بمنهج المدرسة</label>`:''}`:''}</td><td class="u-dt">${fmtD(k.created)||'—'}</td>`+
@@ -315,6 +316,7 @@ function drawStats(){
   const today=new Date().toDateString(), newToday=A.filter(a=>a.created&&new Date(a.created).toDateString()===today).length;
   const K=[['حسابات أولياء الأمور',A.length,'users'],['حسابات اليوم',newToday,'users'],['الطلاب',A.reduce((a,x)=>a+x.kids.length,0),'users'],['المشاركات',shares.length,'shares','shares'],
     ['كريدتس اتكسبت',earned,'shares','acc'],['كريدتس اتصرفت',spent,'shares','spend'],['دروس اتفتحت',H.filter(h=>h.k==='unlock-lesson').length,'shares','spend']];
+  const U=(SRV.stats&&SRV.stats.appUse)||null; if(U){ K.push(['يستخدمون إيزي ستادي',U.study||0,'users'],['يستخدمون إيزي ووردز',U.words||0,'users'],['يستخدمون الاثنين',U.both_||0,'users'],['إيزي ستادي فقط',U.only_study||0,'users'],['إيزي ووردز فقط',U.only_words||0,'users'],['نشطون آخر ٧ أيام',U.active7||0,'users']); }
   $('#kpis').innerHTML=K.map(([l,v,p,h])=>`<button type="button" class="kpi" data-go="${p}" data-h="${h||''}"><b>${ar(v)}</b><span>${l}</span></button>`).join('');
   $$('#kpis .kpi').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.h) SH.t=b.dataset.h; showTab(b.dataset.go); if(b.dataset.go==='shares') drawShares(); }));
   drawShares();
