@@ -42,15 +42,21 @@ function mBond(box,q,s,run){   // ONE look for every language/subject: numbers a
   const parts=q.parts, miss=q.whole==null?-1:parts.findIndex(v=>v==null), ans=miss<0?parts[0]+parts[1]:q.whole-parts[1-miss];
   q.word=q.word||`${mW(miss===0?ans:parts[0])} and ${mW(miss===1?ans:parts[1])} make ${mW(q.whole==null?ans:q.whole)}`;
   if(!q.ask) q.ask=`${miss===0?'what':mW(parts[0])} and ${miss===1?'what':mW(parts[1])} make ${q.whole==null?'what':mW(q.whole)}`;   // the question never says its own answer
-  const t=el('div','qmbond box'); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
+  const sent=!!(s.sentence||q.sentence);   // the Assessments book prints "7 and ....... make 10": the question is that SENTENCE and the child types the missing number in its blank (no tree, no squares) - Ahmed 2026-12-04
+  let t=el('div','qmbond box'); t.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 20 L22 44 M50 20 L78 44"/></svg>`;
   const mk=(cls,v)=>{ const c=el('div','qmb '+cls+(v==null?' gap cur':''),`<b>${v==null?'':v}</b>`); t.append(c); return c; };
-  const top=mk('top',q.whole), a=mk(isAr()?'r':'l',parts[0]), b=mk(isAr()?'l':'r',parts[1]), target=q.whole==null?top:miss===0?a:b;
-  box.append(t);
+  const top=mk('top',q.whole), a=mk(isAr()?'r':'l',parts[0]), b=mk(isAr()?'l':'r',parts[1]); let target=q.whole==null?top:miss===0?a:b;
+  if(!sent) box.append(t);
   if(/^write /i.test(s.task||'')||s.typed){
     // typed: the number is written straight into its own square (no writing line below, no word-line speaker); the speaker sits beside the question line and says the question (Ahmed 2026-11-16, both subjects)
     const [x,y,w]=[parts[0],parts[1],q.whole].map(v=>v==null?'?':v), qa=isAr()?(miss===0?`كم و${y} يُكوّنان ${w}؟`:miss===1?`${x} و كم يُكوّنان ${w}؟`:`${x} و ${y} يُكوّنان كم؟`):(miss===0?`? and ${y} make ${w}`:miss===1?`${x} and ? make ${w}`:`${x} and ${y} make ?`);
     const row=el('div','qmask'); row.dir=isAr()?'rtl':'ltr'; const sp=el('button','qsay qmaskb',typeof SAY_LN==='string'?SAY_LN:ICON.sound); sp.setAttribute('aria-label','Hear the question'); sp.onclick=()=>{ if(!qz.busy) qSay(); };
-    row.append(sp,el('span','qmaskt',qa)); box.insertBefore(row,t); const qw=$('.qword'); if(qw) qw.hidden=true;
+    if(sent){ const L=isAr()?['و','يُكوّنان']:['and','make'], num=v=>v==null?'':String(v); const gap=()=>{ const g=el('span','qmgap gap cur','<b></b>'); return g; };
+      const sp1=el('span','qmaskt qmsent'); const seq=[[parts[0]],[L[0]],[parts[1]],[L[1]],[q.whole]]; let gp=null;
+      seq.forEach(([v],k)=>{ if(k%2===1){ sp1.append(document.createTextNode(' '+v+' ')); return; } if(v==null){ gp=gap(); sp1.append(gp); } else sp1.append(document.createTextNode(num(v))); });
+      row.append(sp,sp1); box.append(row); target=gp||target; t=row; }
+    else { row.append(sp,el('span','qmaskt',qa)); box.insertBefore(row,t); }
+    const qw=$('.qword'); if(qw) qw.hidden=true;
     qxWrite(box,q,s,run,String(ans),()=>{ $('b',target).textContent=ans; target.classList.remove('cur','gap'); target.classList.add('got'); qxWin(t,q,1600); });
     hideHint(); $$('.qxsay',box).forEach(x=>{ x.hidden=true; x.style.display='none'; });   // no "write here" bubble and no second speaker: the number goes straight into the square
     const line=$('.qxline',box); if(line){ line.classList.add('qmhide'); const wd=$('.qxw',line), tp=qxWrite.type;
@@ -136,10 +142,11 @@ function mLine(box,q,s,run){
   btns.forEach((b,i)=>b.addEventListener('click',()=>{ if(qz.busy||q.solved) return;
     if(i!==target){ if(fr?i<target:i>target){ b.classList.add('cnt'); b.dataset.n=fr?i+1:n-i; return; } return qxBad(b); }   // counting on the way to the answer (1st, 2nd, 3rd...) is not a mistake; only a thing after it is
    
+    b.classList.add('cnt'); b.dataset.n=fr?i+1:n-i;   // the k-th thing gets its number like the ones before it (Ahmed 2026-12-04)
     const sl=q.group?(fr?[0,target]:[target,n-1]):[target,target]; const fb=el('div','mlframe'); fb.style.setProperty('--a',sl[0]); fb.style.setProperty('--b',sl[1]+1); things.append(fb);
     (fr?lf:lb).classList.add('on'); qxWin(w,q,1600); }));
 }
-QM.line={sheet:'box', draw:mLine, help:(q,w)=>q.items?$$('.mlchips .qch',w).filter(b=>+b.dataset.v===(q.from!=='back'?q.target+1:q.items.length-q.target)):$$('.mlt',w).filter((b,i)=>i===(q.from!=='back'?q.at-1:q.n-q.at))};
+QM.line={sheet:'box', noword:1, draw:mLine, help:(q,w)=>q.items?$$('.mlchips .qch',w).filter(b=>+b.dataset.v===(q.from!=='back'?q.target+1:q.items.length-q.target)):$$('.mlt',w).filter((b,i)=>i===(q.from!=='back'?q.at-1:q.n-q.at))};
 
 /* nline = the book's NUMBER LINE 0-20 drawn by the template (Math 7-3). item {ask, options:[..], answer} = the line + a question ("4 more than 11"); item {pet:10, img?, ask, options, answer} = "How far did the cat go?":
    the numbered line on top and a bare line below with the pet standing at its number; the child taps the number. The question sits on a line with the speaker (like the typed bond). The line always runs left to right. */
@@ -288,6 +295,11 @@ QM.clock={sheet:'box', noword:1, bulb:0, draw:mClock};
 function mxLearn(box,q,s,run){
   q.hush=1; q.word=' '; const M=LESSON.math||{}, B=M.bonds, LN=M.line, ROWS=LN?LN.rows:(B?B.rows:(M.rows||[])), heard=new Set(); mx.all++; mx.hook=i=>{ heard.add(i); };
   const scene=el('div','scene pics mx mxin'); let rows=[];
+  /* the side rail of this page: Listen (play) / Stop + Restart, like the other animated lessons (Ahmed 2026-12-04: Numbers 6 to 10, Compare numbers and the other explanation pages had none) */
+  let startFn=null; const rail=on=>{ if(!scene.isConnected||run!==qz.run) return; setRail(on?[{kind:'stop',icon:'stop',label:tr('Stop'),click:stopAll},{kind:'again',icon:'restart',label:tr('Restart'),click:again}]:[{kind:'go',icon:'play',label:tr('Listen'),click:again},{kind:'again',icon:'restart',label:tr('Restart'),click:again}]); };
+  const stopAll=()=>{ mx.all++; mx.run++; vStop(); $$('.mxin .on').forEach(x=>x.classList.remove('on')); $$('.mxin .mxline').forEach(x=>{ x.classList.remove('mxplay'); $$('.mxarrow',x).forEach(a=>a.parentNode.removeChild(a)); }); rail(false); };
+  const again=()=>{ stopAll(); setTimeout(()=>{ if(startFn&&scene.isConnected&&run===qz.run) startFn(); },60); };
+  window.mxQrail=rail; $('#lesson').classList.add('qrail'); setTimeout(()=>rail(false),0);
   const fin=()=>{ if(!q.solved&&heard.size>=ROWS.length){ q.solved=true; setTimeout(()=>{ if(run===qz.run) qxWin(scene,q,900); },900); } };
   const tap=(b,r,i)=>b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; heard.add(i); b.classList.add('heard'); mxSay(r,b).then(()=>{ if(run===qz.run) fin(); }); });
   if(LN){
@@ -296,13 +308,16 @@ function mxLearn(box,q,s,run){
     const cap=el('button','mxcap',`<span>${LN.text}</span><i class="mxsay">${SAY_LN}</i>`); cap.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; mxSay({audio:LN.textAudio},cap); });
     line.append(end('sm',LN.small),stones,end('bg',LN.big),cap); scene.append(line);
     box.append(scene);
-    whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; mxAnim().then(()=>{ if(run===qz.run) fin(); }); },450));
+    if(unlocked){ line.classList.add('mxplay'); $$('.mxend,.mxstone,.mxcap',line).forEach(x=>x.classList.remove('show')); }   // sound already allowed: hide now, the animation fills it in; sound still blocked: the whole picture stays shown until the first tap / Listen   // nothing of the picture is visible before the animation starts (it used to flash the whole picture first)
+    startFn=()=>mxAnim().then(()=>{ if(run===qz.run) fin(); });
+    whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; startFn(); },450));
     return;
   }
   const grid=el('div','mxgrid'); grid.style.setProperty('--n',ROWS.length); scene.append(grid);
   ROWS.forEach((r,i)=>{ const b=B?mxBondRow(r,B.whole):el('button','mxrow',`<span class="mxdots"><img src="${mDots(r.n)}" alt=""></span><b class="mxnum">${r.n}</b><span class="mxword">${r.word}</span><i class="mxsay">${SAY_LN}</i>`);
     tap(b,r,i); grid.append(b); rows.push(b); });
   box.append(scene);
-  whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; mxSeq(rows); },450));
+  startFn=async()=>{ rail(true); await mxSeq(rows); rail(false); };
+  whenSound(()=>setTimeout(()=>{ if(run!==qz.run||!scene.isConnected) return; startFn(); },450));
 }
 QM.mxlearn={sheet:'box', own:1, noword:1, bulb:0, draw:mxLearn};

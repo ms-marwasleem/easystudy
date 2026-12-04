@@ -1,4 +1,4 @@
-const EW_BUILD='6afd99fb80';
+const EW_BUILD='d8c0790343';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -293,14 +293,14 @@ function showHint(target, text, delay=900, key=text, group=false){   // group: t
   hintT=setTimeout(()=>{
     if(!target.isConnected || target.closest('[hidden]') || $('.overlay:not([hidden])')) return;
     if(!hintDue(key)) return; HC[hintSlot(key)]=Date.now(); try{ localStorage.setItem('zoom-hints',JSON.stringify(HC)); }catch(e){}
-    const box=$('#hint'), note=$('#hintText'), svg=$('#hintArrow'), r=target.getBoundingClientRect(), W=innerWidth, H=innerHeight;
+    const box=$('#hint'), note=$('#hintText'), svg=$('#hintArrow'), r=(()=>{ const b=target.getBoundingClientRect(); if(!group) return b; const ks=[...target.querySelectorAll('.qch,.qmn')].filter(e=>e.getClientRects().length); if(!ks.length) return b; const u=ks.map(e=>e.getBoundingClientRect()); const L=Math.min(...u.map(x=>x.left)),T=Math.min(...u.map(x=>x.top)),R=Math.max(...u.map(x=>x.right)),B=Math.max(...u.map(x=>x.bottom)); return {left:L,top:T,right:R,bottom:B,width:R-L,height:B-T}; })(), W=innerWidth, H=innerHeight;
     note.textContent=text; note.dir=/[\u0600-\u06FF]/.test(text)?'rtl':'ltr'; box.hidden=false; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
     note.classList.remove('tight'); let nw=note.offsetWidth, nh=note.offsetHeight; const cx=r.left+r.width/2, cy=r.top+r.height/2;
     const obs=$$(OBST).filter(o=>!o.closest('[hidden]')&&o.getClientRects().length&&o!==target&&!target.contains(o)&&!o.contains(target)).map(o=>{ const b=o.getBoundingClientRect(); return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height,wt:o.matches('.tab,.tabs *,.hud,#lmeta,#lmeta *,.qdots,.rb,.dash,#lessonTitle,#lessonMeta,.track')?80:o.tagName==='IMG'?8:40,img:o.tagName==='IMG'}; }).filter(R=>R.width*R.height<W*H*.5);   // the tabs and the page row weigh most: a note over them hides the way on
     const ov=(x,y,R)=>Math.max(0,Math.min(x+nw,R.right)-Math.max(x,R.left))*Math.max(0,Math.min(y+nh,R.bottom)-Math.max(y,R.top));
     const inR=(px,py,R)=>px>R.left&&px<R.right&&py>R.top&&py<R.bottom;
     // the arrow ends at the EDGE of the target (it used to end inside it, over the word)
-    const gap=group?34:8;
+    const gap=group?16:8;
     const edge=(sx,sy)=>{ const dx=sx-cx, dy=sy-cy, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, t=Math.min(Math.abs(ux)>1e-3?(r.width/2+gap)/Math.abs(ux):1e9, Math.abs(uy)>1e-3?(r.height/2+gap)/Math.abs(uy):1e9); return [cx+ux*t, cy+uy*t]; };
     const search=()=>{ let best=null; const cands=[]; [30,55,90,140].forEach(g=>cands.push([r.left-g-nw,cy-nh/2],[r.right+g,cy-nh/2],[cx-nw/2,r.top-g-nh],[cx-nw/2,r.bottom+g],
       [r.left-g-nw,r.top-g-nh],[r.right+g,r.top-g-nh],[r.left-g-nw,r.bottom+g],[r.right+g,r.bottom+g]));
@@ -398,7 +398,7 @@ function awardNow(id,part){
 function levelUp(id,isNew){
   const o=$('#levelUp'), t=$('#lvlTitle'); const word=tr(isNew?'Great!':'Super!'); t.textContent=word; t.dataset.t=word; const lvlBtn=(id,ic,w)=>{ const b=$('#'+id); b.innerHTML=`<i class="bic">${ICON[ic]}</i><span>${tr(w)}</span>`; };   // a small picture beside each word: the child understands by the shape (Ahmed 2026-12-04)
   lvlBtn('lvlAgain','restart','Again'); lvlBtn('lvlMap','map','Map'); lvlBtn('lvlNext','next','Next');
-  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="sic">${ICON[(TABDEF[p]||{}).icon]||''}</span><span class="lbl">${l}</span></button>`; }).join('');
+  $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
   { const order=$$('#slots .slot').map(x=>x.dataset.p), at=order.indexOf(tab), nx=at>=0?order[at+1]:null; const nb=$('#lvlNext'); nb.hidden=!nx; nb.dataset.p=nx||''; nb.classList.toggle('rtl',typeof isAr==='function'&&isAr()); }   // Next = the tab after the one just finished (none after the last)
   { const sl=$('#slots'), n=sl.children.length; sl.style.setProperty('--n',n); sl.classList.toggle('n3',n<=3); sl.classList.toggle('many',n>3); }
   putCar($('#lvlCar'),'wow'); o.hidden=false; spinRays(o);
@@ -2573,7 +2573,14 @@ async function vpLoad(base){
     const buf=await decodeSnd(player.ctx,ab); VP.packs.push({idx,buf}); }catch(e){}
 }
 function vpClip(text){ const k=VP.key(text); for(const p of VP.packs){ const c=p.idx[k]; if(c) return [p.buf,c]; } return null; }
+/* TEXT -> CLIP index (Ahmed 2026-12-04): a line the app has to say but has no clip of its own (a bond question "3 and what make 7", an ordinal "The cat is the ___ from the top") used to go to the phone's
+   woman voice (English) or to silence (Arabic). data/tts-clips.json maps "lang|text" to a clip made in the approved man voice (tools: audio-plan/gen_tts_clips.py); the phone voice is only the last resort. */
+const TTSC={m:null,p:null,load(){ if(!TTSC.p) TTSC.p=fetch('data/tts-clips.json').then(r=>r.ok?r.json():{map:{}}).catch(()=>({map:{}})).then(j=>TTSC.m=j.map||{}); return TTSC.p; },
+  key:(l,t)=>l+'|'+String(t||'').replace(/\s+/g,' ').trim().toLowerCase()};
 function tts(text,lang='en',rate=.8){
+  return TTSC.load().then(m=>{ const f=m[TTSC.key(lang,text)]; if(f) return playFile('data/'+f).catch(()=>ttsRaw(text,lang,rate)); return ttsRaw(text,lang,rate); });
+}
+function ttsRaw(text,lang='en',rate=.8){
   if(lang!=='ar'){ const c=vpClip(text); if(c) return playBuf(c[0],Math.max(0,c[1][0]-.02),c[1][1]-c[1][0]+.06); }
   return new Promise(res=>{
     if(lang==='ar'||!('speechSynthesis' in window)||!text){ setTimeout(res,350); return; }
@@ -3005,7 +3012,7 @@ function qGo(i){
     if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask();   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
   footPage(s.page); lnavPaint();
   qCur(i);
-  if($('#lesson').classList.contains('qrail')){ $('#lesson').classList.remove('qrail'); setRail([]); }   // the side Listen / Stop button belongs to the 'together' page only
+  if($('#lesson').classList.contains('qrail')){ $('#lesson').classList.remove('qrail'); window.mxQrail=null; setRail([]); }   // the side Listen / Stop button belongs to the 'together' page only
   const a0=$('.qans',w); if(a0.parentElement!==w) w.append(a0);   // back in its own place before the pictures are cleared (qLayout moves it beside the picture)
   const qi=$('#qin'); if(qi&&s.type!=='type'){ qi.blur(); qi.remove(); }
   const qxi=$('#qxin'); if(qxi&&s.type!=='write'){ qxi.blur(); qxi.remove(); }
@@ -3445,7 +3452,8 @@ const EW_SUBJ={
   'en-ol': { name:'English OL words', small:'ENGLISH', big:'OL', sub:'WORDS', lang:'en' },
   'en-al': { name:'English AL words', small:'ENGLISH', big:'AL', sub:'WORDS', lang:'en' },
   'math-ar':{ name:'رياضيات كلمات', small:'رياضيات', big:'كلمات', lang:'ar' },   // maths WORDS tabs (Ahmed 2026-11-20): Arabic maths = general, English maths = experimental (data/curriculum.json)
-  'math':  { name:'Math words', small:'MATH', big:'', sub:'WORDS', lang:'en' }
+  'math':  { name:'Math words', small:'MATH', big:'', sub:'WORDS', lang:'en' },
+  'german':{ name:'German words', small:'GERMAN', big:'', sub:'WORDS', lang:'en' }
 };
 // the curriculum is the child's (set in the account / student settings, js/welcome.js); nothing here picks it any more
 try{ const k=kidNow(); EW.curr=k&&k.curr?currEff(k.curr):null; }catch(e){}

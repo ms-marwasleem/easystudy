@@ -968,7 +968,7 @@
   --math-got-text:var(--t-orange);
   --math-mark-line:#2E8FEA;
   --math-mlend-shadow:rgba(0,0,0,.2);
-  --math-mlend-text:var(--t-light);
+  --math-mlend-text:var(--t-dark);
   --math-mlframe-line:#FF8A1F;
   --math-mlthings-bg:#fff;
   --math-mwcard-bg:#FFF7E8;

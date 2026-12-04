@@ -59,6 +59,7 @@
   },
   {
    "id": "german",
+   "open": true,
    "name": "German",
    "color": "#E5484D",
    "badge": "Ä",

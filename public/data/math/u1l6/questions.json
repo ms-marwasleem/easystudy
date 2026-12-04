@@ -302,7 +302,8 @@
      "audio": "words/two-and-six-make-eight.mp3"
     }
    ],
-   "book": "workbook"
+   "book": "workbook",
+   "sentence": true
   }
  ]
 }

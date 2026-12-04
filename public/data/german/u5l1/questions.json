@@ -1,6 +1,25 @@
 {
  "sets": [
   {
+   "type": "draw",
+   "task": "Finde den Weg!",
+   "taskAudio": "../../de-shared/q/finde-den-weg.mp3",
+   "book": "booklet",
+   "page": 37,
+   "ex": "Labyrinth",
+   "items": [
+    {
+     "scene": "../../pics/de-maze-a.jpg",
+     "goal": [
+      77.2,
+      3.8,
+      22.8,
+      8.4
+     ]
+    }
+   ]
+  },
+  {
    "type": "link",
    "task": "Verbinde!",
    "taskAudio": "../../de-shared/q/verbinde.mp3",
@@ -107,6 +126,11 @@
      "word": "Sonne",
      "pic": "../../pics/sun.png",
      "audio": "../../de-shared/q/sonne.mp3"
+    },
+    {
+     "word": "Telefon",
+     "pic": "../../pics/phone.png",
+     "audio": "../../de-shared/q/telefon.mp3"
     },
     {
      "word": "Quark",
@@ -223,6 +247,11 @@
      "word": "Nase",
      "pic": "../../pics/nose-6.png",
      "audio": "../../de-shared/q/nase.mp3"
+    },
+    {
+     "word": "Vater",
+     "pic": "../../pics/father.png",
+     "audio": "../../de-shared/q/vater.mp3"
     }
    ]
   },
@@ -277,6 +306,90 @@
      ],
      "answer": 3,
      "audio": "../../de-shared/q/apfel-orange-joghurt-vater.mp3"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "task": "Höre und schreibe!",
+   "taskAudio": "../../de-shared/q/hoere-und-schreibe.mp3",
+   "book": "booklet",
+   "page": 50,
+   "ex": "Diktat 1",
+   "items": [
+    {
+     "word": "Brot",
+     "audio": "../../de-shared/q/brot.mp3"
+    },
+    {
+     "word": "Eis",
+     "audio": "../../de-shared/q/eis.mp3"
+    },
+    {
+     "word": "Kuchen",
+     "audio": "../../de-shared/q/kuchen.mp3"
+    },
+    {
+     "word": "Pizza",
+     "audio": "../../de-shared/q/pizza.mp3"
+    },
+    {
+     "word": "Orange",
+     "audio": "../../de-shared/q/orange.mp3"
+    },
+    {
+     "word": "Joghurt",
+     "audio": "../../de-shared/q/joghurt.mp3"
+    },
+    {
+     "word": "Salat",
+     "audio": "../../de-shared/q/salat.mp3"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "task": "Höre und schreibe!",
+   "taskAudio": "../../de-shared/q/hoere-und-schreibe.mp3",
+   "book": "booklet",
+   "page": 50,
+   "ex": "Diktat 2",
+   "items": [
+    {
+     "word": "eins",
+     "audio": "../../de-shared/q/eins.mp3"
+    },
+    {
+     "word": "zwei",
+     "audio": "../../de-shared/q/zwei.mp3"
+    },
+    {
+     "word": "drei",
+     "audio": "../../de-shared/q/drei.mp3"
+    },
+    {
+     "word": "vier",
+     "audio": "../../de-shared/q/vier.mp3"
+    },
+    {
+     "word": "fünf",
+     "audio": "../../de-shared/q/fuenf.mp3"
+    },
+    {
+     "word": "sechs",
+     "audio": "../../de-shared/q/sechs.mp3"
+    },
+    {
+     "word": "sieben",
+     "audio": "../../de-shared/q/sieben.mp3"
+    },
+    {
+     "word": "acht",
+     "audio": "../../de-shared/q/acht.mp3"
+    },
+    {
+     "word": "neun",
+     "audio": "../../de-shared/q/neun.mp3"
     }
    ]
   }

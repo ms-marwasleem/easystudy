@@ -302,7 +302,8 @@
      "audio": "words/four-and-five-make-nine.mp3"
     }
    ],
-   "book": "workbook"
+   "book": "workbook",
+   "sentence": true
   }
  ]
 }

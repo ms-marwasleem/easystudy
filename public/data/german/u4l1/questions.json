@@ -145,6 +145,80 @@
    ]
   },
   {
+   "type": "paint",
+   "task": "Male die Zahlen!",
+   "taskAudio": "../../de-shared/q/male-die-zahlen.mp3",
+   "book": "booklet",
+   "page": 30,
+   "ex": "3b",
+   "items": [
+    {
+     "parts": [
+      {
+       "n": 1,
+       "col": "#e5484d",
+       "say": "Die Zahl eins ist rot.",
+       "audio": "../../de-shared/q/die-zahl-eins-ist-rot.mp3"
+      },
+      {
+       "n": 2,
+       "col": "#f5c518",
+       "say": "Die Zahl zwei ist gelb.",
+       "audio": "../../de-shared/q/die-zahl-zwei-ist-gelb.mp3"
+      },
+      {
+       "n": 3,
+       "col": "#2d6fd8",
+       "say": "Die Zahl drei ist blau.",
+       "audio": "../../de-shared/q/die-zahl-drei-ist-blau.mp3"
+      },
+      {
+       "n": 4,
+       "col": "#f4a6c0",
+       "say": "Die Zahl vier ist rosa.",
+       "audio": "../../de-shared/q/die-zahl-vier-ist-rosa.mp3"
+      },
+      {
+       "n": 5,
+       "col": "#9aa0a6",
+       "say": "Die Zahl fünf ist grau.",
+       "audio": "../../de-shared/q/die-zahl-fuenf-ist-grau.mp3"
+      },
+      {
+       "n": 6,
+       "col": "#9b6fd0",
+       "say": "Die Zahl sechs ist lila.",
+       "audio": "../../de-shared/q/die-zahl-sechs-ist-lila.mp3"
+      },
+      {
+       "n": 7,
+       "col": "#2f9e57",
+       "say": "Die Zahl sieben ist grün.",
+       "audio": "../../de-shared/q/die-zahl-sieben-ist-gruen.mp3"
+      },
+      {
+       "n": 8,
+       "col": "#f28c28",
+       "say": "Die Zahl acht ist orange.",
+       "audio": "../../de-shared/q/die-zahl-acht-ist-orange.mp3"
+      },
+      {
+       "n": 9,
+       "col": "#8b5a2b",
+       "say": "Die Zahl neun ist braun.",
+       "audio": "../../de-shared/q/die-zahl-neun-ist-braun.mp3"
+      },
+      {
+       "n": 10,
+       "col": "#ffffff",
+       "say": "Die Zahl zehn ist Weiß.",
+       "audio": "../../de-shared/q/die-zahl-zehn-ist-weiss.mp3"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "type": "choice",
    "task": "Wie heißt das?",
    "taskAudio": "../../de-shared/q/wie-heisst-das.mp3",

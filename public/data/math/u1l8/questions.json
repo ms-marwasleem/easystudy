@@ -275,7 +275,8 @@
      "audio": "words/one-and-nine-make-ten.mp3"
     }
    ],
-   "book": "workbook"
+   "book": "workbook",
+   "sentence": true
   }
  ]
 }

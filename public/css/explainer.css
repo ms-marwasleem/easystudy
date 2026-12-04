@@ -121,3 +121,10 @@
 /* the direction arrow (front / back) and its start dot are DARK so they show on the page (Ahmed 2026-11-22) */
 .xpl .xdir{stroke:var(--t-dark)}
 .xpl .xdirdot{fill:var(--t-dark);stroke:var(--t-light)}
+
+/* Ahmed 2026-12-04: the answer choices of a Try page never stick to the top of the side column: centred in it (landscape) / in the lower zone (portrait) */
+.xpl-cap.asking .xpl-ask{margin-block:auto}
+.xpl-cap.asking:not(.built) .xpl-ask{flex-wrap:wrap;justify-content:center;align-content:center}
+
+/* Ahmed 2026-12-04 (Unit 1 Lesson 6): a Try page with a keypad (0-10) on a tall screen gets more of the height, so the keys are never cut by the Stop / Restart buttons */
+@media (orientation:portrait){.xpl:has(.xkeys){grid-template-rows:minmax(0,40fr) minmax(0,60fr)}}

@@ -405,7 +405,8 @@
     }
    ],
    "book": "workbook",
-   "taskAudio": "../../math-ar-audio/c3b691a754.mp3"
+   "taskAudio": "../../math-ar-audio/c3b691a754.mp3",
+   "sentence": true
   }
  ]
 }

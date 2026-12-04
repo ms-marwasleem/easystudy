@@ -355,7 +355,8 @@
      ]
     }
    ],
-   "book": "workbook"
+   "book": "workbook",
+   "sentence": true
   }
  ]
 }

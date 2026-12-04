@@ -4,8 +4,8 @@
    "type": "pick",
    "ex": 1,
    "page": 45,
-   "task": "Which picture shows 6 - 4?",
-   "taskAudio": "q/task-1.mp3",
+   "task": "Which picture shows",
+   "taskAudio": "q/task-pick.mp3",
    "hint": "Count all the cookies, then the cookies that go away.",
    "items": [
     {
@@ -174,8 +174,8 @@
   {
    "type": "pick",
    "page": 46,
-   "task": "Which picture shows 3 - 1?",
-   "taskAudio": "q/task-bk-which-picture-shows.mp3",
+   "task": "Which picture shows",
+   "taskAudio": "q/task-pick.mp3",
    "items": [
     {
      "word": "3 - 1",
@@ -196,8 +196,8 @@
   {
    "type": "pick",
    "page": 46,
-   "task": "Which picture shows 5 - 3?",
-   "taskAudio": "q/task-bk-which-picture-shows.mp3",
+   "task": "Which picture shows",
+   "taskAudio": "q/task-pick.mp3",
    "items": [
     {
      "word": "5 - 3",

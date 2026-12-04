@@ -970,7 +970,7 @@
   --math-got-text:var(--t-orange);
   --math-mark-line:#2E8FEA;
   --math-mlend-shadow:rgba(0,0,0,.2);
-  --math-mlend-text:var(--t-light);
+  --math-mlend-text:var(--t-dark);
   --math-mlframe-line:#FF8A1F;
   --math-mlthings-bg:#fff;
   --math-mwcard-bg:#FFF7E8;
@@ -1739,8 +1739,6 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
 .btns .pill .bic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .btns .pill[hidden]{display:none}
 body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
-.slot .sic{position:absolute;left:50%;top:54%;width:34%;height:34%;transform:translate(-50%,-50%);pointer-events:none;color:var(--ol)}
-.slot .sic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* ===== css/subjects.css ===== */
 /* ---------- Subject boxes (3D cardboard) ---------- */
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(0.375rem,1.5vw,1.125rem);min-height:0}
@@ -2591,6 +2589,25 @@ button.qpic{cursor:pointer}
 .qxct .qxtc{border-inline-start:2px solid var(--quiz-qxtc-line-2)}
 .qxct .qxtc .qxcs.qxtcell{border-bottom:2px solid var(--quiz-qxtcell-line-2)}
 .qxct .qxtl{color:var(--quiz-qxtl-text-2);font-weight:800}
+
+/* booklet types with no earlier template: tap in a scene / draw / colour the caterpillar (quiz-letters.js qxTap qxDraw qxPaint) */
+.qxtap,.qxdraw{position:relative;display:inline-block;max-width:100%;max-height:100%;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.qxtapi{display:block;max-width:100%;max-height:min(48vh,100%);width:auto;height:auto;object-fit:contain;border:2px solid var(--quiz-qxcp-line);background:var(--quiz-qxcp-bg);border-radius:var(--r-1rem);-webkit-user-drag:none}
+.qxtap.no,.qxdraw.no{animation:qxcno .3s}
+.qxtaph{position:absolute;border:3px solid currentColor;border-radius:50%;pointer-events:none;box-sizing:border-box;animation:qxtaphin .35s ease-out}
+@keyframes qxtaphin{from{transform:scale(1.4);opacity:0}to{transform:none;opacity:1}}
+.qxdraw.blank{width:min(94%,60vh*1.5);border:3px dashed var(--quiz-qxcp-line);background:var(--quiz-qxcp-bg);border-radius:var(--r-1rem)}
+.qxdcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.qxdpal,.qxdbar{display:flex;gap:.8rem;justify-content:center;align-items:center;margin-top:1vh}
+.qxdc{width:2.2rem;height:2.2rem;border-radius:50%;border:3px solid var(--quiz-qxcp-bg);box-shadow:0 0 0 2px var(--quiz-qxcp-line)}.qxdc.on{transform:scale(1.2);box-shadow:0 0 0 4px currentColor}
+.qxdbtn{width:var(--q-choice,3rem);height:var(--q-choice,3rem);border-radius:50%;border:0;font-size:1.5rem;line-height:1;background:var(--quiz-qxcp-bg);color:inherit;box-shadow:0 2px 0 var(--quiz-qxcp-line)}
+.qxpt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;width:100%;direction:ltr}
+.qxpl{font-size:var(--q-ask,1.15rem);text-align:center;min-height:1.6em}
+.qxps{width:min(96%,70vh*1.4);max-height:46vh;touch-action:none}
+.qxpc{fill:var(--quiz-qxcp-bg);stroke:currentColor;transition:fill .25s}
+.qxpn{font:700 28px system-ui,sans-serif;fill:currentColor;pointer-events:none}
+.qxpg{cursor:pointer;-webkit-tap-highlight-color:transparent}.qxpg.no{animation:qxcno .3s}
+.qxask{display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:var(--q-ask,1.2rem);margin-bottom:1vh;direction:ltr}
 /* ===== css/arabic.css ===== */
 /* ---------- Arabic subject (#lesson.ar, set in lesson.js) ----------
    Text runs right to left in a naskh font (shows the vowel marks well). Letters of a word are plain inline text,
@@ -3206,13 +3223,14 @@ button.qpic{cursor:pointer}
 @media (max-width:700px){.mline:not(.mlord) .mlrow,.mline.mlord:not(.mlv) .mlrow{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .6rem}.mline:not(.mlv) .mlthings{grid-column:1/-1;grid-row:1;max-width:none}.mline:not(.mlv) .mlend:first-child{grid-row:2;grid-column:1;text-align:left}.mline:not(.mlv) .mlend:last-child{grid-row:2;grid-column:2;text-align:right}.mline.mlrtl .mlrow{direction:rtl}.mline.mlrtl .mlend:first-child{text-align:right}.mline.mlrtl .mlend:last-child{text-align:left}}
 /* column questions (top/bottom): the pictures use the free height above and below, big enough to see (Ahmed 2026-11-18) */
 .mlv .mlc img{max-height:min(5.4rem,calc(46vh/var(--n)))}.mlv .mlthings{grid-template-columns:minmax(0,11rem);padding:.7rem .8rem}.mlv .mlend{font-size:var(--fs-1p5rem)}.mlv .mlc{padding:.15rem}
-@media (min-aspect-ratio:1/1){.mlv .mlc img{max-height:min(5.4rem,calc(30vh/var(--n)))}.mlv .mlend{font-size:var(--fs-1p2rem)}}
+@media (min-aspect-ratio:1/1){.mlv .mlc img{max-height:min(5.4rem,calc(34vh/var(--n)))}.mlv .mlend{font-size:var(--fs-1p2rem)}}
 
 /* (a picture whose file name has "-line" = the children in line: it brings its OWN white card, Front / Back are written in white outside it) */
-/* math questions: a transparent (png) picture sits on a white rounded card so the child sees where the picture is (Ahmed 2026-11-18); dots / numbers drawn by the app keep their look */
-:root[data-subj="math"] :is(.qmcount,.alpics,.mlthings,.qmp) img[src$=".png" i]:not(.pf):not([src*="-line"]):not([src^="data:image/svg"]),
-:root[data-subj="math-ar"] :is(.qmcount,.alpics,.mlthings,.qmp) img[src$=".png" i]:not(.pf):not([src*="-line"]):not([src^="data:image/svg"]),
-:root[data-subj="math"] :is(.qmcount,.qpic) img[src^="data:image/png;cpic"],:root[data-subj="math-ar"] :is(.qmcount,.qpic) img[src^="data:image/png;cpic"]{background:var(--c-white);border:var(--pf-border) solid var(--c-white);border-radius:var(--pf-radius);box-shadow:var(--pf-shadow);filter:none;box-sizing:border-box}
+/* Ahmed 2026-12-04: a white card ONLY for a picture that is a whole GROUP the child counts on or chooses among (separate cards .qpic, link cards .qmp, the strip of a line question .mlthings); counting pictures (.qmcount: write the number / circle the number) and the pictures of word problems (.alpics) are transparent cut-outs like everywhere else.
+   (old text:) math questions: a transparent (png) picture sits on a white rounded card so the child sees where the picture is (Ahmed 2026-11-18); dots / numbers drawn by the app keep their look */
+:root[data-subj="math"] :is(.mlthings,.qmp) img[src$=".png" i]:not(.pf):not([src*="-line"]):not([src^="data:image/svg"]),
+:root[data-subj="math-ar"] :is(.mlthings,.qmp) img[src$=".png" i]:not(.pf):not([src*="-line"]):not([src^="data:image/svg"]),
+:root[data-subj="math"] .qpic img[src^="data:image/png;cpic"],:root[data-subj="math-ar"] .qpic img[src^="data:image/png;cpic"]{background:var(--c-white);border:var(--pf-border) solid var(--c-white);border-radius:var(--pf-radius);box-shadow:var(--pf-shadow);filter:none;box-sizing:border-box}
 
 /* one-slide word problem: the answer line + choices under the sentence (Ahmed 2026-11-18) */
 .mwans .mwblank{min-width:3.2em;text-align:center}
@@ -3263,11 +3281,11 @@ button.qpic{cursor:pointer}
 /* FIXED ZONES for the match (link) question of the math subjects (Ahmed 2026-11-22): every number box and every picture box are the SAME fixed size (--z-pic wide, --z-box / --z-pic high), the gap between the two rows is --z-gap: fixed rem tokens, never container-relative. */
 :root[data-subj^="math"] .qlink:not(.cols){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--z-gap);padding:0}
 :root[data-subj^="math"] .qlink:not(.cols) :is(.qlw,.qlp){display:flex;justify-content:center;gap:.5rem;width:auto;height:auto}
-:root[data-subj^="math"] .qlink:not(.cols) .qlkw{box-sizing:border-box;flex:none;width:var(--z-pic);height:calc(var(--z-box)*1.6);min-width:0;max-width:none;max-height:none}
-:root[data-subj^="math"] .qlink:not(.cols) .qlkp:not(.tx){box-sizing:border-box;flex:none;width:var(--z-pic);height:var(--z-pic);min-width:0;max-width:none;max-height:none;align-self:center}
+:root[data-subj^="math"] .qlink:not(.cols) .qlkw{box-sizing:border-box;flex:0 1 var(--z-pic);width:var(--z-pic);height:calc(var(--z-box)*1.6);min-width:0;max-width:none;max-height:none}
+:root[data-subj^="math"] .qlink:not(.cols) .qlkp:not(.tx){box-sizing:border-box;flex:0 1 var(--z-pic);width:var(--z-pic);height:var(--z-pic);min-width:0;max-width:none;max-height:none;align-self:center}
 :root[data-subj^="math"] .qlink:not(.cols) .qlkp:not(.tx) img{position:absolute;inset:0;margin:auto;width:calc(100% - 1rem)!important;height:calc(100% - 1rem)!important;object-fit:contain}
 /* FIXED ZONES for the count question and the number keypad of the math subjects: the picture zone = one fixed height (--z-scene), every keypad button = --z-key */
-:root[data-subj^="math"] .qmcount.grp>img,:root[data-subj^="math"] .qmcount>img:only-child{width:auto;height:var(--z-scene);max-width:92%;max-height:none;object-fit:contain}
+:root[data-subj^="math"] .qmcount.grp>img,:root[data-subj^="math"] .qmcount>img:only-child{width:auto;height:min(var(--z-scene),42cqh);max-width:92%;max-height:none;object-fit:contain}
 :root[data-subj^="math"] .qmpad .qmn{width:var(--z-key);height:var(--z-key)}
 /* math lessons, landscape: the content is centred on the PAGE, the stop/restart rail sits in its own lane at the right (a mirror lane at the left keeps the centre) */
 @media (orientation:landscape){:root[data-subj^="math"] #lesson:not(.qtab):not(.vtab) .mid{grid-template-columns:5.375rem minmax(0,1fr) 5.375rem}:root[data-subj^="math"] #lesson:not(.qtab):not(.vtab) .mid>.stage{grid-column:2;grid-row:1}:root[data-subj^="math"] #lesson:not(.qtab):not(.vtab) .mid>.rail{grid-column:3;grid-row:1}}
@@ -3332,6 +3350,22 @@ body.kb-open:not(.ws-typing) #lesson .quiz:has(.qmbond) .qmbond{width:min(86cqw,
 .qx-clock:has(>.qxline){display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:stretch}
 .qx-clock:has(>.qxline)>.mclock{height:100%;min-height:0}
 .qx-clock>.qxline{align-self:center}
+
+/* Ahmed 2026-12-04: the picture strip of a line question ("The 5th person from the back") never collapses (the rule above made it 0 high = blank bar); End labels (Front/Back, Top/Bottom) are dark on the page */
+.mlthings.strip{min-height:clamp(5.5rem,17vh,8rem)}
+.mlt.cnt.hit::after{content:attr(data-n)}
+.mlend.on{color:var(--t-dark);text-decoration:underline .12em;text-underline-offset:.15em}
+
+/* the Assessments-book sentence "7 and ....... make 10": the blank is a real place in the sentence where the typed number lands (Ahmed 2026-12-04) */
+.qmsent{font-size:1.7rem}
+.qmgap{display:inline-block;min-width:2.2em;margin-inline:.15em;border-bottom:.14em dashed var(--t-dark);text-align:center;line-height:1.1}
+.qmgap b{font:inherit;color:var(--t-dark)}
+.qmgap.cur{background:rgba(255,255,255,.55);border-radius:.25em .25em 0 0}
+
+/* Ahmed 2026-12-04: link cards are never cut at the sides: the row never grows wider than its box and the cards shrink together (they were a fixed --z-pic wide each, 3 big cards = wider than the phone) */
+:root[data-subj^="math"] .qlink:not(.cols) :is(.qlw,.qlp){max-width:100%;min-width:0;box-sizing:border-box}
+:root[data-subj^="math"] .qlink:not(.cols) .qlkw{flex:0 1 var(--z-pic);min-width:0}
+:root[data-subj^="math"] .qlink:not(.cols) .qlkp{flex:0 1 var(--z-pic);min-width:0;width:auto}
 /* ===== css/frame.css ===== */
 /* ONE picture frame for the whole app: white border, soft shadow, rounded corners (same look on every screen and subject).
    Only pictures; the dots / numbers drawn by the app (data: images) and the lesson's book scene keep their own look. */
@@ -4365,6 +4399,13 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 /* the direction arrow (front / back) and its start dot are DARK so they show on the page (Ahmed 2026-11-22) */
 .xpl .xdir{stroke:var(--t-dark)}
 .xpl .xdirdot{fill:var(--t-dark);stroke:var(--t-light)}
+
+/* Ahmed 2026-12-04: the answer choices of a Try page never stick to the top of the side column: centred in it (landscape) / in the lower zone (portrait) */
+.xpl-cap.asking .xpl-ask{margin-block:auto}
+.xpl-cap.asking:not(.built) .xpl-ask{flex-wrap:wrap;justify-content:center;align-content:center}
+
+/* Ahmed 2026-12-04 (Unit 1 Lesson 6): a Try page with a keypad (0-10) on a tall screen gets more of the height, so the keys are never cut by the Stop / Restart buttons */
+@media (orientation:portrait){.xpl:has(.xkeys){grid-template-rows:minmax(0,40fr) minmax(0,60fr)}}
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -5998,4 +6039,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
   .ew-home[data-n="4"],.ew-home[data-n="5"],.ew-home[data-n="6"],.ew-home[data-n="7"],.ew-home[data-n="8"]{flex-direction:row;flex-wrap:wrap;align-content:center;gap:clamp(.5rem,2vw,1.2rem)}
   .ew-home[data-n="4"] .ew-subj,.ew-home[data-n="5"] .ew-subj,.ew-home[data-n="6"] .ew-subj,.ew-home[data-n="7"] .ew-subj,.ew-home[data-n="8"] .ew-subj{width:min(44cqw,calc((100cqh - 4cqh - 2.2rem)/2.4));min-width:0}
 }
-:root{--app-build:"6afd99fb80"}
+:root{--app-build:"d8c0790343"}

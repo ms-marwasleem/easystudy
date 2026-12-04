@@ -4,8 +4,8 @@
    "type": "pick",
    "ex": 1,
    "page": 37,
-   "task": "Which picture shows 3 + 6?",
-   "taskAudio": "q/task-1.mp3",
+   "task": "Which picture shows",
+   "taskAudio": "q/task-pick.mp3",
    "hint": "Count the purple and the blue butterflies.",
    "items": [
     {
@@ -174,8 +174,8 @@
   {
    "type": "pick",
    "page": 34,
-   "task": "Which picture shows 2 + 4?",
-   "taskAudio": "q/task-bk-which-picture-shows.mp3",
+   "task": "Which picture shows",
+   "taskAudio": "q/task-pick.mp3",
    "items": [
     {
      "word": "2 + 4",
@@ -196,8 +196,8 @@
   {
    "type": "pick",
    "page": 34,
-   "task": "Which picture shows 5 + 3?",
-   "taskAudio": "q/task-bk-which-picture-shows.mp3",
+   "task": "Which picture shows",
+   "taskAudio": "q/task-pick.mp3",
    "items": [
     {
      "word": "5 + 3",

@@ -30,7 +30,14 @@ async function vpLoad(base){
     const buf=await decodeSnd(player.ctx,ab); VP.packs.push({idx,buf}); }catch(e){}
 }
 function vpClip(text){ const k=VP.key(text); for(const p of VP.packs){ const c=p.idx[k]; if(c) return [p.buf,c]; } return null; }
+/* TEXT -> CLIP index (Ahmed 2026-12-04): a line the app has to say but has no clip of its own (a bond question "3 and what make 7", an ordinal "The cat is the ___ from the top") used to go to the phone's
+   woman voice (English) or to silence (Arabic). data/tts-clips.json maps "lang|text" to a clip made in the approved man voice (tools: audio-plan/gen_tts_clips.py); the phone voice is only the last resort. */
+const TTSC={m:null,p:null,load(){ if(!TTSC.p) TTSC.p=fetch('data/tts-clips.json').then(r=>r.ok?r.json():{map:{}}).catch(()=>({map:{}})).then(j=>TTSC.m=j.map||{}); return TTSC.p; },
+  key:(l,t)=>l+'|'+String(t||'').replace(/\s+/g,' ').trim().toLowerCase()};
 function tts(text,lang='en',rate=.8){
+  return TTSC.load().then(m=>{ const f=m[TTSC.key(lang,text)]; if(f) return playFile('data/'+f).catch(()=>ttsRaw(text,lang,rate)); return ttsRaw(text,lang,rate); });
+}
+function ttsRaw(text,lang='en',rate=.8){
   if(lang!=='ar'){ const c=vpClip(text); if(c) return playBuf(c[0],Math.max(0,c[1][0]-.02),c[1][1]-c[1][0]+.06); }
   return new Promise(res=>{
     if(lang==='ar'||!('speechSynthesis' in window)||!text){ setTimeout(res,350); return; }

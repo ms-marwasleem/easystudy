@@ -4939,6 +4939,30 @@
    "kind": "photo",
    "cut": false
   },
+  "de-maze-a": {
+   "file": "de-maze-a.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 413,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-o-bird-red": {
+   "file": "de-o-bird-red.png",
+   "tags": [],
+   "w": 480,
+   "h": 339,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-o-nest-birds": {
+   "file": "de-o-nest-birds.png",
+   "tags": [],
+   "w": 480,
+   "h": 331,
+   "kind": "cut",
+   "cut": true
+  },
   "de-scene-u2": {
    "file": "de-scene-u2.jpg",
    "tags": [],
@@ -4976,6 +5000,30 @@
    "tags": [],
    "w": 161,
    "h": 140,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-wo-a": {
+   "file": "de-wo-a.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 296,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-wo-b": {
+   "file": "de-wo-b.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 308,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-wo-c": {
+   "file": "de-wo-c.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 321,
    "kind": "photo",
    "cut": false
   },

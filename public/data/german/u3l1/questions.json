@@ -442,6 +442,113 @@
    ]
   },
   {
+   "type": "tap",
+   "task": "Wo ist das?",
+   "taskAudio": "../../de-shared/q/wo-ist-das.mp3",
+   "book": "booklet",
+   "page": 22,
+   "ex": "7a",
+   "items": [
+    {
+     "word": "Kuchen",
+     "ask": "Wo ist Kuchen hier?",
+     "askAudio": "../../de-shared/q/wo-ist-kuchen-hier.mp3",
+     "scene": "../../pics/de-wo-a.jpg",
+     "hot": [
+      [
+       1,
+       53,
+       28,
+       31
+      ],
+      [
+       27,
+       5,
+       22,
+       19
+      ],
+      [
+       42,
+       19,
+       24,
+       19
+      ],
+      [
+       70,
+       14,
+       26,
+       25
+      ],
+      [
+       25,
+       37,
+       37,
+       25
+      ]
+     ]
+    },
+    {
+     "word": "Brot",
+     "ask": "Wo ist Brot hier?",
+     "askAudio": "../../de-shared/q/wo-ist-brot-hier.mp3",
+     "scene": "../../pics/de-wo-b.jpg",
+     "hot": [
+      [
+       67,
+       9,
+       24,
+       29
+      ],
+      [
+       46,
+       59,
+       40,
+       28
+      ]
+     ]
+    },
+    {
+     "word": "Eis",
+     "ask": "Wo ist Eis hier?",
+     "askAudio": "../../de-shared/q/wo-ist-eis-hier.mp3",
+     "scene": "../../pics/de-wo-c.jpg",
+     "hot": [
+      [
+       28,
+       26,
+       15,
+       21
+      ],
+      [
+       76,
+       31,
+       11,
+       21
+      ],
+      [
+       14,
+       50,
+       18,
+       21
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "draw",
+   "task": "Was isst du gern? Zeichne hier!",
+   "taskAudio": "../../de-shared/q/was-isst-du-gern-zeichne-hier.mp3",
+   "book": "booklet",
+   "page": 23,
+   "ex": "2",
+   "items": [
+    {
+     "ratio": "3 / 2"
+    }
+   ]
+  },
+  {
    "type": "explain",
    "task": "Dialog 3",
    "taskAudio": "../../de-shared/q/dialog-3.mp3",
