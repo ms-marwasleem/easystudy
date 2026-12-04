@@ -1,0 +1,520 @@
+{
+ "unit": 5,
+ "lesson": 1,
+ "title": "Das Alphabet",
+ "sceneAlt": "Das Alphabet",
+ "tabs": [
+  "read",
+  "words",
+  "booklet"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-scene-u5.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "Apfel",
+   "school": "nour-el-ilm",
+   "img": "../../pics/apple-toon.png",
+   "parts": [
+    {
+     "t": "Ap",
+     "ph": "Ap",
+     "audio": "../../de-shared/syl/ap.mp3"
+    },
+    {
+     "t": "fel",
+     "ph": "fel",
+     "audio": "../../de-shared/syl/fel.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/apfel.mp3"
+   }
+  },
+  {
+   "word": "Banane",
+   "school": "nour-el-ilm",
+   "img": "../../pics/banana-single.png",
+   "parts": [
+    {
+     "t": "Ba",
+     "ph": "Ba",
+     "audio": "../../de-shared/syl/ba.mp3"
+    },
+    {
+     "t": "na",
+     "ph": "na",
+     "audio": "../../de-shared/syl/na.mp3"
+    },
+    {
+     "t": "ne",
+     "ph": "ne",
+     "audio": "../../de-shared/syl/ne.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/banane.mp3"
+   }
+  },
+  {
+   "word": "Clown",
+   "school": "nour-el-ilm",
+   "img": "../../pics/clown.png",
+   "parts": [
+    {
+     "t": "Clown",
+     "ph": "Clown",
+     "audio": "../../de-shared/syl/clown.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/clown.mp3"
+   }
+  },
+  {
+   "word": "Delfin",
+   "school": "nour-el-ilm",
+   "img": "../../pics/dolphin.png",
+   "parts": [
+    {
+     "t": "Del",
+     "ph": "Del",
+     "audio": "../../de-shared/syl/del.mp3"
+    },
+    {
+     "t": "fin",
+     "ph": "fin",
+     "audio": "../../de-shared/syl/fin.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/delfin.mp3"
+   }
+  },
+  {
+   "word": "Elefant",
+   "school": "nour-el-ilm",
+   "img": "../../pics/elephant.png",
+   "parts": [
+    {
+     "t": "E",
+     "ph": "E",
+     "audio": "../../de-shared/syl/e.mp3"
+    },
+    {
+     "t": "le",
+     "ph": "le",
+     "audio": "../../de-shared/syl/le.mp3"
+    },
+    {
+     "t": "fant",
+     "ph": "fant",
+     "audio": "../../de-shared/syl/fant.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/elefant.mp3"
+   }
+  },
+  {
+   "word": "Fisch",
+   "school": "nour-el-ilm",
+   "img": "../../pics/fish.png",
+   "parts": [
+    {
+     "t": "Fisch",
+     "ph": "Fisch",
+     "audio": "../../de-shared/syl/fisch.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/fisch.mp3"
+   }
+  },
+  {
+   "word": "Gans",
+   "school": "nour-el-ilm",
+   "img": "../../pics/goose.png",
+   "parts": [
+    {
+     "t": "Gans",
+     "ph": "Gans",
+     "audio": "../../de-shared/syl/gans.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/gans.mp3"
+   }
+  },
+  {
+   "word": "Hund",
+   "school": "nour-el-ilm",
+   "img": "../../pics/dog.png",
+   "parts": [
+    {
+     "t": "Hund",
+     "ph": "Hund",
+     "audio": "../../de-shared/syl/hund.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/hund.mp3"
+   }
+  },
+  {
+   "word": "Igel",
+   "school": "nour-el-ilm",
+   "img": "../../pics/hedgehog.png",
+   "parts": [
+    {
+     "t": "I",
+     "ph": "I",
+     "audio": "../../de-shared/syl/i.mp3"
+    },
+    {
+     "t": "gel",
+     "ph": "gel",
+     "audio": "../../de-shared/syl/gel.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/igel.mp3"
+   }
+  },
+  {
+   "word": "Junge",
+   "school": "nour-el-ilm",
+   "img": "../../pics/boy-waving.png",
+   "parts": [
+    {
+     "t": "Jun",
+     "ph": "Jun",
+     "audio": "../../de-shared/syl/jun.mp3"
+    },
+    {
+     "t": "ge",
+     "ph": "ge",
+     "audio": "../../de-shared/syl/ge.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/junge.mp3"
+   }
+  },
+  {
+   "word": "Katze",
+   "school": "nour-el-ilm",
+   "img": "../../pics/cat.png",
+   "parts": [
+    {
+     "t": "Kat",
+     "ph": "Kat",
+     "audio": "../../de-shared/syl/kat.mp3"
+    },
+    {
+     "t": "ze",
+     "ph": "ze",
+     "audio": "../../de-shared/syl/ze.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/katze.mp3"
+   }
+  },
+  {
+   "word": "Löwe",
+   "school": "nour-el-ilm",
+   "img": "../../pics/lion.png",
+   "parts": [
+    {
+     "t": "Lö",
+     "ph": "Lö",
+     "audio": "../../de-shared/syl/loe.mp3"
+    },
+    {
+     "t": "we",
+     "ph": "we",
+     "audio": "../../de-shared/syl/we.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/loewe.mp3"
+   }
+  },
+  {
+   "word": "Maus",
+   "school": "nour-el-ilm",
+   "img": "../../pics/mouse.png",
+   "parts": [
+    {
+     "t": "Maus",
+     "ph": "Maus",
+     "audio": "../../de-shared/syl/maus.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/maus.mp3"
+   }
+  },
+  {
+   "word": "Nase",
+   "school": "nour-el-ilm",
+   "img": "../../pics/nose-6.png",
+   "parts": [
+    {
+     "t": "Na",
+     "ph": "Na",
+     "audio": "../../de-shared/syl/na.mp3"
+    },
+    {
+     "t": "se",
+     "ph": "se",
+     "audio": "../../de-shared/syl/se.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/nase.mp3"
+   }
+  },
+  {
+   "word": "Orange",
+   "school": "nour-el-ilm",
+   "img": "../../pics/orange.png",
+   "parts": [
+    {
+     "t": "O",
+     "ph": "O",
+     "audio": "../../de-shared/syl/o.mp3"
+    },
+    {
+     "t": "ran",
+     "ph": "ran",
+     "audio": "../../de-shared/syl/ran.mp3"
+    },
+    {
+     "t": "ge",
+     "ph": "ge",
+     "audio": "../../de-shared/syl/ge.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/orange.mp3"
+   }
+  },
+  {
+   "word": "Pizza",
+   "school": "nour-el-ilm",
+   "img": "../../pics/pizza.png",
+   "parts": [
+    {
+     "t": "Piz",
+     "ph": "Piz",
+     "audio": "../../de-shared/syl/piz.mp3"
+    },
+    {
+     "t": "za",
+     "ph": "za",
+     "audio": "../../de-shared/syl/za.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/pizza.mp3"
+   }
+  },
+  {
+   "word": "Quark",
+   "school": "nour-el-ilm",
+   "img": "../../pics/quark.jpg",
+   "parts": [
+    {
+     "t": "Quark",
+     "ph": "Quark",
+     "audio": "../../de-shared/syl/quark.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/quark.mp3"
+   }
+  },
+  {
+   "word": "Rot",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-red.png",
+   "parts": [
+    {
+     "t": "Rot",
+     "ph": "Rot",
+     "audio": "../../de-shared/syl/rot.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/rot.mp3"
+   }
+  },
+  {
+   "word": "Sonne",
+   "school": "nour-el-ilm",
+   "img": "../../pics/sun.png",
+   "parts": [
+    {
+     "t": "Son",
+     "ph": "Son",
+     "audio": "../../de-shared/syl/son.mp3"
+    },
+    {
+     "t": "ne",
+     "ph": "ne",
+     "audio": "../../de-shared/syl/ne.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/sonne.mp3"
+   }
+  },
+  {
+   "word": "Telefon",
+   "school": "nour-el-ilm",
+   "img": "../../pics/phone.png",
+   "parts": [
+    {
+     "t": "Te",
+     "ph": "Te",
+     "audio": "../../de-shared/syl/te.mp3"
+    },
+    {
+     "t": "le",
+     "ph": "le",
+     "audio": "../../de-shared/syl/le.mp3"
+    },
+    {
+     "t": "fon",
+     "ph": "fon",
+     "audio": "../../de-shared/syl/fon.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/telefon.mp3"
+   }
+  },
+  {
+   "word": "Uhr",
+   "school": "nour-el-ilm",
+   "img": "../../pics/clock.png",
+   "parts": [
+    {
+     "t": "Uhr",
+     "ph": "Uhr",
+     "audio": "../../de-shared/syl/uhr.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/uhr.mp3"
+   }
+  },
+  {
+   "word": "Vater",
+   "school": "nour-el-ilm",
+   "img": "../../pics/father.png",
+   "parts": [
+    {
+     "t": "Va",
+     "ph": "Va",
+     "audio": "../../de-shared/syl/va.mp3"
+    },
+    {
+     "t": "ter",
+     "ph": "ter",
+     "audio": "../../de-shared/syl/ter.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/vater.mp3"
+   }
+  },
+  {
+   "word": "Wasser",
+   "school": "nour-el-ilm",
+   "img": "../../pics/water.jpg",
+   "parts": [
+    {
+     "t": "Was",
+     "ph": "Was",
+     "audio": "../../de-shared/syl/was.mp3"
+    },
+    {
+     "t": "ser",
+     "ph": "ser",
+     "audio": "../../de-shared/syl/ser.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/wasser.mp3"
+   }
+  },
+  {
+   "word": "Xylophon",
+   "school": "nour-el-ilm",
+   "img": "../../pics/xylophone.png",
+   "parts": [
+    {
+     "t": "Xy",
+     "ph": "Xy",
+     "audio": "../../de-shared/syl/xy.mp3"
+    },
+    {
+     "t": "lo",
+     "ph": "lo",
+     "audio": "../../de-shared/syl/lo.mp3"
+    },
+    {
+     "t": "phon",
+     "ph": "phon",
+     "audio": "../../de-shared/syl/phon.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/xylophon.mp3"
+   }
+  },
+  {
+   "word": "Yacht",
+   "school": "nour-el-ilm",
+   "img": "../../pics/yacht.png",
+   "parts": [
+    {
+     "t": "Yacht",
+     "ph": "Yacht",
+     "audio": "../../de-shared/syl/yacht.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/yacht.mp3"
+   }
+  },
+  {
+   "word": "Zoo",
+   "school": "nour-el-ilm",
+   "img": "../../pics/zoo-animals.png",
+   "parts": [
+    {
+     "t": "Zoo",
+     "ph": "Zoo",
+     "audio": "../../de-shared/syl/zoo.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/zoo.mp3"
+   }
+  }
+ ]
+}

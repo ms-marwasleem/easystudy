@@ -2601,6 +2601,14 @@
    "from": "../../../../tmp/s/p5.jpg",
    "kind": "cut"
   },
+  "backpack-pink": {
+   "file": "backpack-pink.png",
+   "tags": [],
+   "w": 344,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
   "bag": {
    "file": "bag.png",
    "w": 410,
@@ -2632,6 +2640,14 @@
    "file": "ball-blue.png",
    "tags": [],
    "w": 480,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "ball-red": {
+   "file": "ball-red.png",
+   "tags": [],
+   "w": 378,
    "h": 480,
    "kind": "cut",
    "cut": true
@@ -3862,6 +3878,14 @@
    "need": "unit",
    "from": "placeholder cut from cars-7-u5l3 (2026-11-06); Marwa makes the real unit picture"
   },
+  "car-black": {
+   "file": "car-black.png",
+   "tags": [],
+   "w": 480,
+   "h": 389,
+   "kind": "cut",
+   "cut": true
+  },
   "cards-animals": {
    "file": "cards-animals.jpg",
    "tags": [],
@@ -4143,6 +4167,14 @@
    "from": "../../../../tmp/claude-0/-home-user/22cf5985-7f38-5f63-a7f8-ae3f8986de19/scratchpad/nat/p-000.jpg",
    "kind": "cut"
   },
+  "chocolate": {
+   "file": "chocolate.png",
+   "tags": [],
+   "w": 480,
+   "h": 298,
+   "kind": "cut",
+   "cut": true
+  },
   "circle-blue": {
    "file": "circle-blue.png",
    "w": 340,
@@ -4355,6 +4387,70 @@
    "tags": [],
    "w": 480,
    "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-blue": {
+   "file": "colour-cloud-blue.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-green": {
+   "file": "colour-cloud-green.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-grey": {
+   "file": "colour-cloud-grey.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-orange": {
+   "file": "colour-cloud-orange.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-purple": {
+   "file": "colour-cloud-purple.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-red": {
+   "file": "colour-cloud-red.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-white": {
+   "file": "colour-cloud-white.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-yellow": {
+   "file": "colour-cloud-yellow.png",
+   "tags": [],
+   "w": 480,
+   "h": 332,
    "kind": "cut",
    "cut": true
   },
@@ -4667,6 +4763,102 @@
    "from": "Ahmed Arabic picture sheets 2026-10-17 (deleted after cutting)",
    "kind": "cut"
   },
+  "de-comic-a": {
+   "file": "de-comic-a.jpg",
+   "tags": [],
+   "w": 419,
+   "h": 222,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-comic-b": {
+   "file": "de-comic-b.jpg",
+   "tags": [],
+   "w": 412,
+   "h": 215,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-comic-c": {
+   "file": "de-comic-c.jpg",
+   "tags": [],
+   "w": 439,
+   "h": 216,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-comic-d": {
+   "file": "de-comic-d.jpg",
+   "tags": [],
+   "w": 417,
+   "h": 207,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-comic-e": {
+   "file": "de-comic-e.jpg",
+   "tags": [],
+   "w": 443,
+   "h": 224,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-comic-f": {
+   "file": "de-comic-f.jpg",
+   "tags": [],
+   "w": 431,
+   "h": 226,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-d2-a": {
+   "file": "de-d2-a.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 246,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-d2-b": {
+   "file": "de-d2-b.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 260,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-d3-a": {
+   "file": "de-d3-a.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 360,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-d3-b": {
+   "file": "de-d3-b.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 344,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-d3-c": {
+   "file": "de-d3-c.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 339,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-d3-d": {
+   "file": "de-d3-d.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 347,
+   "kind": "photo",
+   "cut": false
+  },
   "de-dialog1-a": {
    "file": "de-dialog1-a.jpg",
    "tags": [],
@@ -4744,6 +4936,38 @@
    "tags": [],
    "w": 137,
    "h": 99,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-scene-u2": {
+   "file": "de-scene-u2.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 141,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-scene-u3": {
+   "file": "de-scene-u3.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 570,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-scene-u4": {
+   "file": "de-scene-u4.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 522,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-scene-u5": {
+   "file": "de-scene-u5.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 113,
    "kind": "photo",
    "cut": false
   },
@@ -4858,6 +5082,14 @@
    "kind": "cut",
    "cut": true
   },
+  "dog-white": {
+   "file": "dog-white.png",
+   "tags": [],
+   "w": 480,
+   "h": 407,
+   "kind": "cut",
+   "cut": true
+  },
   "dogchair-u6l3": {
    "file": "dogchair-u6l3.png",
    "w": 480,
@@ -4901,6 +5133,14 @@
    ],
    "from": "../../../tmp/claude-0/s/nat/b-016.jpg",
    "kind": "cut"
+  },
+  "door-brown": {
+   "file": "door-brown.png",
+   "tags": [],
+   "w": 242,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
   },
   "door-u3l4": {
    "file": "door-u3l4.png",
@@ -5981,6 +6221,14 @@
    ],
    "from": "../../../../tmp/s/p5.jpg",
    "kind": "cut"
+  },
+  "germ-green": {
+   "file": "germ-green.png",
+   "tags": [],
+   "w": 480,
+   "h": 277,
+   "kind": "cut",
+   "cut": true
   },
   "gift": {
    "file": "gift.png",
@@ -8903,6 +9151,14 @@
    "kind": "photo",
    "cut": false
   },
+  "quark": {
+   "file": "quark.jpg",
+   "tags": [],
+   "w": 148,
+   "h": 155,
+   "kind": "photo",
+   "cut": false
+  },
   "quiet": {
    "file": "quiet.png",
    "tags": [],
@@ -8972,6 +9228,14 @@
    "tags": [],
    "w": 480,
    "h": 407,
+   "kind": "cut",
+   "cut": true
+  },
+  "rainbow": {
+   "file": "rainbow.png",
+   "tags": [],
+   "w": 480,
+   "h": 293,
    "kind": "cut",
    "cut": true
   },
@@ -9272,6 +9536,14 @@
    ],
    "from": "../../../tmp/claude-0/s/big-13.png",
    "kind": "cut"
+  },
+  "salad": {
+   "file": "salad.png",
+   "tags": [],
+   "w": 480,
+   "h": 353,
+   "kind": "cut",
+   "cut": true
   },
   "salt": {
    "file": "salt.png",
@@ -11894,6 +12166,22 @@
    "from": "../../../../tmp/w/nat-05.jpg",
    "kind": "cut"
   },
+  "shirt-grey": {
+   "file": "shirt-grey.png",
+   "tags": [],
+   "w": 368,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "shirt-orange": {
+   "file": "shirt-orange.png",
+   "tags": [],
+   "w": 463,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
   "shoes": {
    "file": "shoes.png",
    "w": 480,
@@ -12021,6 +12309,14 @@
    "tags": [],
    "w": 394,
    "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "skateboard-purple": {
+   "file": "skateboard-purple.png",
+   "tags": [],
+   "w": 480,
+   "h": 292,
    "kind": "cut",
    "cut": true
   },
@@ -12830,6 +13126,14 @@
    "kind": "cut",
    "cut": true
   },
+  "ten": {
+   "file": "ten.png",
+   "tags": [],
+   "w": 480,
+   "h": 367,
+   "kind": "cut",
+   "cut": true
+  },
   "tent": {
    "file": "tent.png",
    "tags": [],
@@ -13571,6 +13875,14 @@
    "from": "../../../../tmp/claude-0/s/b-1.png",
    "kind": "cut"
   },
+  "water": {
+   "file": "water.jpg",
+   "tags": [],
+   "w": 178,
+   "h": 97,
+   "kind": "photo",
+   "cut": false
+  },
   "watermelon": {
    "file": "watermelon.png",
    "tags": [],
@@ -13704,6 +14016,22 @@
    "kind": "cut",
    "cut": true
   },
+  "xylophone": {
+   "file": "xylophone.png",
+   "tags": [],
+   "w": 480,
+   "h": 366,
+   "kind": "cut",
+   "cut": true
+  },
+  "yacht": {
+   "file": "yacht.png",
+   "tags": [],
+   "w": 480,
+   "h": 326,
+   "kind": "cut",
+   "cut": true
+  },
   "yellow": {
    "file": "yellow.png",
    "tags": [],
@@ -13757,6 +14085,14 @@
    "tags": [],
    "w": 365,
    "h": 361,
+   "kind": "cut",
+   "cut": true
+  },
+  "zoo-animals": {
+   "file": "zoo-animals.png",
+   "tags": [],
+   "w": 480,
+   "h": 403,
    "kind": "cut",
    "cut": true
   },

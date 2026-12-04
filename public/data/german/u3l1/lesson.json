@@ -1,0 +1,185 @@
+{
+ "unit": 3,
+ "lesson": 1,
+ "title": "Ich mag Eis.",
+ "sceneAlt": "Ich mag Eis.",
+ "tabs": [
+  "read",
+  "words",
+  "booklet"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-scene-u3.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "Salat",
+   "school": "nour-el-ilm",
+   "img": "../../pics/salad.png",
+   "parts": [
+    {
+     "t": "Sa",
+     "ph": "Sa",
+     "audio": "../../de-shared/syl/sa.mp3"
+    },
+    {
+     "t": "lat",
+     "ph": "lat",
+     "audio": "../../de-shared/syl/lat.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/salat.mp3"
+   }
+  },
+  {
+   "word": "Eis",
+   "school": "nour-el-ilm",
+   "img": "../../pics/ice-cream.png",
+   "parts": [
+    {
+     "t": "Eis",
+     "ph": "Eis",
+     "audio": "../../de-shared/syl/eis.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/eis.mp3"
+   }
+  },
+  {
+   "word": "Schokolade",
+   "school": "nour-el-ilm",
+   "img": "../../pics/chocolate.png",
+   "parts": [
+    {
+     "t": "Scho",
+     "ph": "Scho",
+     "audio": "../../de-shared/syl/scho.mp3"
+    },
+    {
+     "t": "ko",
+     "ph": "ko",
+     "audio": "../../de-shared/syl/ko.mp3"
+    },
+    {
+     "t": "la",
+     "ph": "la",
+     "audio": "../../de-shared/syl/la.mp3"
+    },
+    {
+     "t": "de",
+     "ph": "de",
+     "audio": "../../de-shared/syl/de.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/schokolade.mp3"
+   }
+  },
+  {
+   "word": "Käse",
+   "school": "nour-el-ilm",
+   "img": "../../pics/cheese.png",
+   "parts": [
+    {
+     "t": "Kä",
+     "ph": "Kä",
+     "audio": "../../de-shared/syl/kae.mp3"
+    },
+    {
+     "t": "se",
+     "ph": "se",
+     "audio": "../../de-shared/syl/se.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/kaese.mp3"
+   }
+  },
+  {
+   "word": "Pizza",
+   "school": "nour-el-ilm",
+   "img": "../../pics/pizza.png",
+   "parts": [
+    {
+     "t": "Piz",
+     "ph": "Piz",
+     "audio": "../../de-shared/syl/piz.mp3"
+    },
+    {
+     "t": "za",
+     "ph": "za",
+     "audio": "../../de-shared/syl/za.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/pizza.mp3"
+   }
+  },
+  {
+   "word": "Brot",
+   "school": "nour-el-ilm",
+   "img": "../../pics/bread.png",
+   "parts": [
+    {
+     "t": "Brot",
+     "ph": "Brot",
+     "audio": "../../de-shared/syl/brot.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/brot.mp3"
+   }
+  },
+  {
+   "word": "Joghurt",
+   "school": "nour-el-ilm",
+   "img": "../../pics/yogurt.png",
+   "parts": [
+    {
+     "t": "Jog",
+     "ph": "Jog",
+     "audio": "../../de-shared/syl/jog.mp3"
+    },
+    {
+     "t": "hurt",
+     "ph": "hurt",
+     "audio": "../../de-shared/syl/hurt.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/joghurt.mp3"
+   }
+  },
+  {
+   "word": "Kuchen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/cake-u4l4.png",
+   "parts": [
+    {
+     "t": "Ku",
+     "ph": "Ku",
+     "audio": "../../de-shared/syl/ku.mp3"
+    },
+    {
+     "t": "chen",
+     "ph": "chen",
+     "audio": "../../de-shared/syl/chen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/kuchen.mp3"
+   }
+  }
+ ]
+}

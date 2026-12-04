@@ -1,0 +1,657 @@
+{
+ "sets": [
+  {
+   "type": "explain",
+   "task": "Ich mag Eis",
+   "taskAudio": "../../de-shared/q/ich-mag-eis.mp3",
+   "book": "lesson",
+   "page": 16,
+   "grp": "comic",
+   "items": [
+    {
+     "pics": [
+      "../../pics/de-comic-a.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Das ist Salat.",
+       "a": "../../de-shared/q/das-ist-salat.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-comic-b.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Und? Magst du Salat?",
+       "a": "../../de-shared/q/und-magst-du-salat.mp3"
+      },
+      {
+       "t": "Ich nicht.",
+       "a": "../../de-shared/q/ich-nicht.mp3"
+      },
+      {
+       "t": "Mmmmm! Ja. Ich mag Salat. Und du?",
+       "a": "../../de-shared/q/mmmmm-ja-ich-mag-salat-und-du.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-comic-c.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Magst du Eis?",
+       "a": "../../de-shared/q/magst-du-eis.mp3"
+      },
+      {
+       "t": "Und das ist Eis. Ich mag Eis.",
+       "a": "../../de-shared/q/und-das-ist-eis-ich-mag-eis.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-comic-d.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Ieee! Nein.",
+       "a": "../../de-shared/q/ieee-nein.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-comic-e.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Ich mag Schokolade. Und du?",
+       "a": "../../de-shared/q/ich-mag-schokolade-und-du.mp3"
+      },
+      {
+       "t": "Schokolade! Ieee.",
+       "a": "../../de-shared/q/schokolade-ieee.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-comic-f.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Das ist Pizza. Ich mag Pizza. Und du?",
+       "a": "../../de-shared/q/das-ist-pizza-ich-mag-pizza-und-du.mp3"
+      },
+      {
+       "t": "Ich auch.",
+       "a": "../../de-shared/q/ich-auch.mp3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 18,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Salat",
+     "pic": "../../pics/salad.png",
+     "audio": "../../de-shared/q/salat.mp3"
+    },
+    {
+     "word": "Eis",
+     "pic": "../../pics/ice-cream.png",
+     "audio": "../../de-shared/q/eis.mp3"
+    },
+    {
+     "word": "Schokolade",
+     "pic": "../../pics/chocolate.png",
+     "audio": "../../de-shared/q/schokolade.mp3"
+    },
+    {
+     "word": "Käse",
+     "pic": "../../pics/cheese.png",
+     "audio": "../../de-shared/q/kaese.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 18,
+   "ex": "2",
+   "items": [
+    {
+     "word": "Pizza",
+     "pic": "../../pics/pizza.png",
+     "audio": "../../de-shared/q/pizza.mp3"
+    },
+    {
+     "word": "Brot",
+     "pic": "../../pics/bread.png",
+     "audio": "../../de-shared/q/brot.mp3"
+    },
+    {
+     "word": "Joghurt",
+     "pic": "../../pics/yogurt.png",
+     "audio": "../../de-shared/q/joghurt.mp3"
+    },
+    {
+     "word": "Kuchen",
+     "pic": "../../pics/cake-u4l4.png",
+     "audio": "../../de-shared/q/kuchen.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Welches Wort ist richtig!",
+   "taskAudio": "../../de-shared/q/welches-wort-ist-richtig.mp3",
+   "book": "booklet",
+   "page": 19,
+   "ex": "3",
+   "items": [
+    {
+     "word": "Salat",
+     "options": [
+      "Salat",
+      "Pizza"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/salat.mp3",
+     "pic": "../../pics/salad.png",
+     "askAudio": "../../de-shared/q/ask-b47f2a112c.mp3"
+    },
+    {
+     "word": "Eis",
+     "options": [
+      "Brot",
+      "Eis"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/eis.mp3",
+     "pic": "../../pics/ice-cream.png",
+     "askAudio": "../../de-shared/q/ask-af776477d1.mp3"
+    },
+    {
+     "word": "Schokolade",
+     "options": [
+      "Schokolade",
+      "Käse"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/schokolade.mp3",
+     "pic": "../../pics/chocolate.png",
+     "askAudio": "../../de-shared/q/ask-2e834aa5af.mp3"
+    },
+    {
+     "word": "Käse",
+     "options": [
+      "Kuchen",
+      "Käse"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/kaese.mp3",
+     "pic": "../../pics/cheese.png",
+     "askAudio": "../../de-shared/q/ask-b2c386ff80.mp3"
+    },
+    {
+     "word": "Pizza",
+     "options": [
+      "Eis",
+      "Pizza"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/pizza.mp3",
+     "pic": "../../pics/pizza.png",
+     "askAudio": "../../de-shared/q/ask-e8c6f109a5.mp3"
+    },
+    {
+     "word": "Kuchen",
+     "options": [
+      "Brot",
+      "Kuchen"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/kuchen.mp3",
+     "pic": "../../pics/cake-u4l4.png",
+     "askAudio": "../../de-shared/q/ask-ee7898c1b0.mp3"
+    },
+    {
+     "word": "Joghurt",
+     "options": [
+      "Eis",
+      "Joghurt"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/joghurt.mp3",
+     "pic": "../../pics/yogurt.png",
+     "askAudio": "../../de-shared/q/ask-c8cc2582d2.mp3"
+    }
+   ]
+  },
+  {
+   "type": "yesno",
+   "task": "Ist das richtig oder Falsch!",
+   "taskAudio": "../../de-shared/q/ist-das-richtig-oder-falsch.mp3",
+   "book": "booklet",
+   "page": 20,
+   "ex": "4",
+   "items": [
+    {
+     "word": "Ist das Pizza?",
+     "audio": "../../de-shared/q/ist-das-pizza.mp3",
+     "pic": "../../pics/pizza.png",
+     "answer": true
+    },
+    {
+     "word": "Ist das Eis?",
+     "audio": "../../de-shared/q/ist-das-eis.mp3",
+     "pic": "../../pics/cheese.png",
+     "answer": false
+    },
+    {
+     "word": "Ist das Brot?",
+     "audio": "../../de-shared/q/ist-das-brot.mp3",
+     "pic": "../../pics/bread.png",
+     "answer": true
+    },
+    {
+     "word": "Ist das Salat?",
+     "audio": "../../de-shared/q/ist-das-salat.mp3",
+     "pic": "../../pics/yogurt.png",
+     "answer": false
+    },
+    {
+     "word": "Ist das Kuchen?",
+     "audio": "../../de-shared/q/ist-das-kuchen.mp3",
+     "pic": "../../pics/cake-u4l4.png",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "type",
+   "task": "Welche Buchstabe fehlt!",
+   "taskAudio": "../../de-shared/q/welche-buchstabe-fehlt.mp3",
+   "book": "booklet",
+   "page": 20,
+   "ex": "5",
+   "items": [
+    {
+     "word": "Käse",
+     "gaps": [
+      0
+     ],
+     "answer": "K",
+     "pic": "../../pics/cheese.png",
+     "audio": "../../de-shared/q/kaese.mp3"
+    },
+    {
+     "word": "Joghurt",
+     "gaps": [
+      0
+     ],
+     "answer": "J",
+     "pic": "../../pics/yogurt.png",
+     "audio": "../../de-shared/q/joghurt.mp3"
+    },
+    {
+     "word": "Pizza",
+     "gaps": [
+      0
+     ],
+     "answer": "P",
+     "pic": "../../pics/pizza.png",
+     "audio": "../../de-shared/q/pizza.mp3"
+    },
+    {
+     "word": "Kuchen",
+     "gaps": [
+      0
+     ],
+     "answer": "K",
+     "pic": "../../pics/cake-u4l4.png",
+     "audio": "../../de-shared/q/kuchen.mp3"
+    },
+    {
+     "word": "Salat",
+     "gaps": [
+      0
+     ],
+     "answer": "S",
+     "pic": "../../pics/salad.png",
+     "audio": "../../de-shared/q/salat.mp3"
+    },
+    {
+     "word": "Brot",
+     "gaps": [
+      0
+     ],
+     "answer": "B",
+     "pic": "../../pics/bread.png",
+     "audio": "../../de-shared/q/brot.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Wähle aus!",
+   "taskAudio": "../../de-shared/q/waehle-aus.mp3",
+   "book": "booklet",
+   "page": 21,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Ich mag Eis.",
+     "lead": "Ich mag",
+     "options": [
+      "Pizza",
+      "Eis",
+      "Brot"
+     ],
+     "answer": 1,
+     "tail": ".",
+     "audio": "../../de-shared/q/ich-mag-eis.mp3",
+     "pic": "../../pics/ice-cream.png",
+     "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
+    },
+    {
+     "word": "Ich mag Brot.",
+     "lead": "Ich mag",
+     "options": [
+      "Pizza",
+      "Eis",
+      "Brot"
+     ],
+     "answer": 2,
+     "tail": ".",
+     "audio": "../../de-shared/q/ich-mag-brot.mp3",
+     "pic": "../../pics/bread.png",
+     "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
+    },
+    {
+     "word": "Ich mag Pizza.",
+     "lead": "Ich mag",
+     "options": [
+      "Pizza",
+      "Eis",
+      "Brot"
+     ],
+     "answer": 0,
+     "tail": ".",
+     "audio": "../../de-shared/q/ich-mag-pizza.mp3",
+     "pic": "../../pics/pizza.png",
+     "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
+    },
+    {
+     "word": "Magst du Schokolade?",
+     "lead": "Magst du",
+     "options": [
+      "Salat",
+      "Kuchen",
+      "Schokolade"
+     ],
+     "answer": 2,
+     "tail": "?",
+     "audio": "../../de-shared/q/magst-du-schokolade.mp3",
+     "pic": "../../pics/chocolate.png",
+     "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
+    },
+    {
+     "word": "Magst du Salat?",
+     "lead": "Magst du",
+     "options": [
+      "Salat",
+      "Kuchen",
+      "Schokolade"
+     ],
+     "answer": 0,
+     "tail": "?",
+     "audio": "../../de-shared/q/magst-du-salat.mp3",
+     "pic": "../../pics/salad.png",
+     "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
+    },
+    {
+     "word": "Magst du Kuchen?",
+     "lead": "Magst du",
+     "options": [
+      "Salat",
+      "Kuchen",
+      "Schokolade"
+     ],
+     "answer": 1,
+     "tail": "?",
+     "audio": "../../de-shared/q/magst-du-kuchen.mp3",
+     "pic": "../../pics/cake-u4l4.png",
+     "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "task": "Dialog 3",
+   "taskAudio": "../../de-shared/q/dialog-3.mp3",
+   "book": "lesson",
+   "page": 24,
+   "grp": "dialog3",
+   "items": [
+    {
+     "pics": [
+      "../../pics/de-d3-a.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Magst du Kuchen?",
+       "a": "../../de-shared/q/magst-du-kuchen.mp3"
+      },
+      {
+       "t": "Ja. Und du?",
+       "a": "../../de-shared/q/ja-und-du.mp3"
+      },
+      {
+       "t": "Ich auch.",
+       "a": "../../de-shared/q/ich-auch.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-d3-b.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Magst du Brot?",
+       "a": "../../de-shared/q/magst-du-brot.mp3"
+      },
+      {
+       "t": "Ja. Und du?",
+       "a": "../../de-shared/q/ja-und-du.mp3"
+      },
+      {
+       "t": "Ich nicht.",
+       "a": "../../de-shared/q/ich-nicht.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-d3-c.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Das ist Joghurt.",
+       "a": "../../de-shared/q/das-ist-joghurt.mp3"
+      },
+      {
+       "t": "Was ist das?",
+       "a": "../../de-shared/q/was-ist-das.mp3"
+      },
+      {
+       "t": "Ich nicht!",
+       "a": "../../de-shared/q/ich-nicht.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-d3-d.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Das ist Käse.",
+       "a": "../../de-shared/q/das-ist-kaese.mp3"
+      },
+      {
+       "t": "Was ist das?",
+       "a": "../../de-shared/q/was-ist-das.mp3"
+      },
+      {
+       "t": "Wow, Spinnen!",
+       "a": "../../de-shared/q/wow-spinnen.mp3"
+      },
+      {
+       "t": "Ich liebe Spinnen.",
+       "a": "../../de-shared/q/ich-liebe-spinnen.mp3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Wähle die richtige Antwort aus!",
+   "taskAudio": "../../de-shared/q/waehle-die-richtige-antwort-aus.mp3",
+   "book": "booklet",
+   "page": 26,
+   "ex": "W1",
+   "items": [
+    {
+     "word": "Das ist Joghurt.",
+     "lead": "Das ist",
+     "options": [
+      "Eis",
+      "Kuchen",
+      "Joghurt"
+     ],
+     "answer": 2,
+     "tail": ".",
+     "audio": "../../de-shared/q/das-ist-joghurt.mp3",
+     "pic": "../../pics/yogurt.png",
+     "askAudio": "../../de-shared/q/ask-751d4ff7c8.mp3"
+    },
+    {
+     "word": "Ich mag Joghurt.",
+     "lead": "Ich mag",
+     "options": [
+      "Eis",
+      "Kuchen",
+      "Joghurt"
+     ],
+     "answer": 2,
+     "tail": ".",
+     "audio": "../../de-shared/q/ich-mag-joghurt.mp3",
+     "pic": "../../pics/yogurt.png",
+     "askAudio": "../../de-shared/q/ask-94bc581098.mp3"
+    },
+    {
+     "word": "Das ist Eis.",
+     "lead": "Das ist",
+     "options": [
+      "Eis",
+      "Käse",
+      "Pizza"
+     ],
+     "answer": 0,
+     "tail": ".",
+     "audio": "../../de-shared/q/das-ist-eis.mp3",
+     "pic": "../../pics/ice-cream.png",
+     "askAudio": "../../de-shared/q/ask-c515143c1f.mp3"
+    },
+    {
+     "word": "Ich mag Eis.",
+     "lead": "Ich mag",
+     "options": [
+      "Eis",
+      "Käse",
+      "Pizza"
+     ],
+     "answer": 0,
+     "tail": ".",
+     "audio": "../../de-shared/q/ich-mag-eis.mp3",
+     "pic": "../../pics/ice-cream.png",
+     "askAudio": "../../de-shared/q/ask-f4062ee7c7.mp3"
+    },
+    {
+     "word": "Das ist Kuchen.",
+     "lead": "Das ist",
+     "options": [
+      "Kuchen",
+      "Joghurt",
+      "Käse"
+     ],
+     "answer": 0,
+     "tail": ".",
+     "audio": "../../de-shared/q/das-ist-kuchen.mp3",
+     "pic": "../../pics/cake-u4l4.png",
+     "askAudio": "../../de-shared/q/ask-f648eea8b9.mp3"
+    },
+    {
+     "word": "Ich mag Kuchen.",
+     "lead": "Ich mag",
+     "options": [
+      "Kuchen",
+      "Joghurt",
+      "Käse"
+     ],
+     "answer": 0,
+     "tail": ".",
+     "audio": "../../de-shared/q/ich-mag-kuchen.mp3",
+     "pic": "../../pics/cake-u4l4.png",
+     "askAudio": "../../de-shared/q/ask-5403b7cf7c.mp3"
+    },
+    {
+     "word": "Das ist Käse.",
+     "lead": "Das ist",
+     "options": [
+      "Käse",
+      "Pizza",
+      "Eis"
+     ],
+     "answer": 0,
+     "tail": ".",
+     "audio": "../../de-shared/q/das-ist-kaese.mp3",
+     "pic": "../../pics/cheese.png",
+     "askAudio": "../../de-shared/q/ask-1615e7ee09.mp3"
+    },
+    {
+     "word": "Ich mag Käse.",
+     "lead": "Ich mag",
+     "options": [
+      "Käse",
+      "Pizza",
+      "Eis"
+     ],
+     "answer": 0,
+     "tail": ".",
+     "audio": "../../de-shared/q/ich-mag-kaese.mp3",
+     "pic": "../../pics/cheese.png",
+     "askAudio": "../../de-shared/q/ask-68b5ffb62e.mp3"
+    }
+   ]
+  }
+ ]
+}

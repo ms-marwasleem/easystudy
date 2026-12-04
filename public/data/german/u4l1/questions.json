@@ -1,0 +1,574 @@
+{
+ "sets": [
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 29,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Null",
+     "pic": "../../pics/zero.png",
+     "audio": "../../de-shared/q/null.mp3"
+    },
+    {
+     "word": "Eins",
+     "pic": "../../pics/one.png",
+     "audio": "../../de-shared/q/eins.mp3"
+    },
+    {
+     "word": "Zwei",
+     "pic": "../../pics/two.png",
+     "audio": "../../de-shared/q/zwei.mp3"
+    },
+    {
+     "word": "Drei",
+     "pic": "../../pics/three.png",
+     "audio": "../../de-shared/q/drei.mp3"
+    },
+    {
+     "word": "Vier",
+     "pic": "../../pics/four.png",
+     "audio": "../../de-shared/q/vier.mp3"
+    },
+    {
+     "word": "Fünf",
+     "pic": "../../pics/five.png",
+     "audio": "../../de-shared/q/fuenf.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 29,
+   "ex": "2",
+   "items": [
+    {
+     "word": "Sechs",
+     "pic": "../../pics/six.png",
+     "audio": "../../de-shared/q/sechs.mp3"
+    },
+    {
+     "word": "Sieben",
+     "pic": "../../pics/seven.png",
+     "audio": "../../de-shared/q/sieben.mp3"
+    },
+    {
+     "word": "Acht",
+     "pic": "../../pics/eight.png",
+     "audio": "../../de-shared/q/acht.mp3"
+    },
+    {
+     "word": "Neun",
+     "pic": "../../pics/nine.png",
+     "audio": "../../de-shared/q/neun.mp3"
+    },
+    {
+     "word": "Zehn",
+     "pic": "../../pics/ten.png",
+     "audio": "../../de-shared/q/zehn.mp3"
+    }
+   ]
+  },
+  {
+   "type": "type",
+   "task": "Ergänze bitte!",
+   "taskAudio": "../../de-shared/q/ergaenze-bitte.mp3",
+   "book": "booklet",
+   "page": 30,
+   "ex": "3",
+   "items": [
+    {
+     "word": "eins",
+     "gaps": [
+      1,
+      3
+     ],
+     "answer": "i",
+     "pic": "../../pics/one.png",
+     "audio": "../../de-shared/q/eins.mp3"
+    },
+    {
+     "word": "acht",
+     "gaps": [
+      0,
+      3
+     ],
+     "answer": "a",
+     "pic": "../../pics/eight.png",
+     "audio": "../../de-shared/q/acht.mp3"
+    },
+    {
+     "word": "zehn",
+     "gaps": [
+      0,
+      2
+     ],
+     "answer": "z",
+     "pic": "../../pics/ten.png",
+     "audio": "../../de-shared/q/zehn.mp3"
+    },
+    {
+     "word": "sechs",
+     "gaps": [
+      1,
+      4
+     ],
+     "answer": "e",
+     "pic": "../../pics/six.png",
+     "audio": "../../de-shared/q/sechs.mp3"
+    },
+    {
+     "word": "sieben",
+     "gaps": [
+      1,
+      4
+     ],
+     "answer": "i",
+     "pic": "../../pics/seven.png",
+     "audio": "../../de-shared/q/sieben.mp3"
+    },
+    {
+     "word": "neun",
+     "gaps": [
+      1
+     ],
+     "answer": "e",
+     "pic": "../../pics/nine.png",
+     "audio": "../../de-shared/q/neun.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Wie heißt das?",
+   "taskAudio": "../../de-shared/q/wie-heisst-das.mp3",
+   "book": "booklet",
+   "page": 31,
+   "ex": "4",
+   "items": [
+    {
+     "word": "null",
+     "options": [
+      "0",
+      "3",
+      "6"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/null.mp3"
+    },
+    {
+     "word": "eins",
+     "options": [
+      "4",
+      "7",
+      "1"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/eins.mp3"
+    },
+    {
+     "word": "zwei",
+     "options": [
+      "8",
+      "2",
+      "5"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/zwei.mp3"
+    },
+    {
+     "word": "drei",
+     "options": [
+      "3",
+      "6",
+      "9"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/drei.mp3"
+    },
+    {
+     "word": "vier",
+     "options": [
+      "7",
+      "10",
+      "4"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/vier.mp3"
+    },
+    {
+     "word": "fünf",
+     "options": [
+      "0",
+      "5",
+      "8"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/fuenf.mp3"
+    },
+    {
+     "word": "sechs",
+     "options": [
+      "6",
+      "9",
+      "1"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/sechs.mp3"
+    },
+    {
+     "word": "sieben",
+     "options": [
+      "10",
+      "2",
+      "7"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/sieben.mp3"
+    },
+    {
+     "word": "acht",
+     "options": [
+      "3",
+      "8",
+      "0"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/acht.mp3"
+    },
+    {
+     "word": "neun",
+     "options": [
+      "9",
+      "1",
+      "4"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/neun.mp3"
+    },
+    {
+     "word": "zehn",
+     "options": [
+      "2",
+      "5",
+      "10"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/zehn.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Was ist diese Nummer?",
+   "taskAudio": "../../de-shared/q/was-ist-diese-nummer.mp3",
+   "book": "booklet",
+   "page": 32,
+   "ex": "5",
+   "items": [
+    {
+     "word": "eins",
+     "options": [
+      "eins",
+      "drei",
+      "sechs"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/eins.mp3",
+     "pic": "../../pics/one.png",
+     "askAudio": "../../de-shared/q/ask-e6ced41cab.mp3"
+    },
+    {
+     "word": "zwei",
+     "options": [
+      "vier",
+      "sieben",
+      "zwei"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/zwei.mp3",
+     "pic": "../../pics/two.png",
+     "askAudio": "../../de-shared/q/ask-a5a131fe4b.mp3"
+    },
+    {
+     "word": "drei",
+     "options": [
+      "acht",
+      "drei",
+      "fünf"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/drei.mp3",
+     "pic": "../../pics/three.png",
+     "askAudio": "../../de-shared/q/ask-edb4eb7517.mp3"
+    },
+    {
+     "word": "vier",
+     "options": [
+      "vier",
+      "sechs",
+      "neun"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/vier.mp3",
+     "pic": "../../pics/four.png",
+     "askAudio": "../../de-shared/q/ask-584a5c577f.mp3"
+    },
+    {
+     "word": "fünf",
+     "options": [
+      "sieben",
+      "zehn",
+      "fünf"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/fuenf.mp3",
+     "pic": "../../pics/five.png",
+     "askAudio": "../../de-shared/q/ask-d41bfcd358.mp3"
+    },
+    {
+     "word": "sechs",
+     "options": [
+      "null",
+      "sechs",
+      "acht"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/sechs.mp3",
+     "pic": "../../pics/six.png",
+     "askAudio": "../../de-shared/q/ask-6aeecbb5cb.mp3"
+    },
+    {
+     "word": "sieben",
+     "options": [
+      "sieben",
+      "neun",
+      "eins"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/sieben.mp3",
+     "pic": "../../pics/seven.png",
+     "askAudio": "../../de-shared/q/ask-2d96ddee4f.mp3"
+    },
+    {
+     "word": "acht",
+     "options": [
+      "zehn",
+      "zwei",
+      "acht"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/acht.mp3",
+     "pic": "../../pics/eight.png",
+     "askAudio": "../../de-shared/q/ask-e8cf4a56bc.mp3"
+    },
+    {
+     "word": "neun",
+     "options": [
+      "drei",
+      "neun",
+      "null"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/neun.mp3",
+     "pic": "../../pics/nine.png",
+     "askAudio": "../../de-shared/q/ask-8f91305134.mp3"
+    },
+    {
+     "word": "zehn",
+     "options": [
+      "zehn",
+      "eins",
+      "vier"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/zehn.mp3",
+     "pic": "../../pics/ten.png",
+     "askAudio": "../../de-shared/q/ask-90aa716d20.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Wählen Sie das Richtige Wort aus!",
+   "taskAudio": "../../de-shared/q/waehlen-sie-das-richtige-wort-aus.mp3",
+   "book": "booklet",
+   "page": 33,
+   "ex": "6",
+   "items": [
+    {
+     "word": "eins",
+     "options": [
+      "eins",
+      "sechs"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/eins.mp3",
+     "pic": "../../pics/one.png",
+     "askAudio": "../../de-shared/q/ask-65f6ed9e78.mp3"
+    },
+    {
+     "word": "zehn",
+     "options": [
+      "sieben",
+      "zehn"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/zehn.mp3",
+     "pic": "../../pics/ten.png",
+     "askAudio": "../../de-shared/q/ask-16cbd8d531.mp3"
+    },
+    {
+     "word": "sechs",
+     "options": [
+      "eins",
+      "sechs"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/sechs.mp3",
+     "pic": "../../pics/six.png",
+     "askAudio": "../../de-shared/q/ask-65f6ed9e78.mp3"
+    },
+    {
+     "word": "sieben",
+     "options": [
+      "sieben",
+      "zehn"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/sieben.mp3",
+     "pic": "../../pics/seven.png",
+     "askAudio": "../../de-shared/q/ask-16cbd8d531.mp3"
+    },
+    {
+     "word": "neun",
+     "options": [
+      "neun",
+      "vier"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/neun.mp3",
+     "pic": "../../pics/nine.png",
+     "askAudio": "../../de-shared/q/ask-15bb0a6f1d.mp3"
+    },
+    {
+     "word": "fünf",
+     "options": [
+      "zwei",
+      "fünf"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/fuenf.mp3",
+     "pic": "../../pics/five.png",
+     "askAudio": "../../de-shared/q/ask-b982edf336.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Welche Nummer passt zum welchem Bild!",
+   "taskAudio": "../../de-shared/q/welche-nummer-passt-zum-welchem-bild.mp3",
+   "book": "booklet",
+   "page": 34,
+   "ex": "W1",
+   "items": [
+    {
+     "word": "sieben",
+     "options": [
+      "vier",
+      "zehn",
+      "eins",
+      "sieben",
+      "drei",
+      "acht"
+     ],
+     "answer": 3,
+     "audio": "../../de-shared/q/sieben.mp3",
+     "pic": "../../pics/seven.png",
+     "askAudio": "../../de-shared/q/ask-1d21ad7c7b.mp3"
+    },
+    {
+     "word": "zehn",
+     "options": [
+      "vier",
+      "zehn",
+      "eins",
+      "sieben",
+      "drei",
+      "acht"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/zehn.mp3",
+     "pic": "../../pics/ten.png",
+     "askAudio": "../../de-shared/q/ask-1d21ad7c7b.mp3"
+    },
+    {
+     "word": "vier",
+     "options": [
+      "vier",
+      "zehn",
+      "eins",
+      "sieben",
+      "drei",
+      "acht"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/vier.mp3",
+     "pic": "../../pics/four.png",
+     "askAudio": "../../de-shared/q/ask-1d21ad7c7b.mp3"
+    },
+    {
+     "word": "eins",
+     "options": [
+      "vier",
+      "zehn",
+      "eins",
+      "sieben",
+      "drei",
+      "acht"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/eins.mp3",
+     "pic": "../../pics/one.png",
+     "askAudio": "../../de-shared/q/ask-1d21ad7c7b.mp3"
+    },
+    {
+     "word": "drei",
+     "options": [
+      "vier",
+      "zehn",
+      "eins",
+      "sieben",
+      "drei",
+      "acht"
+     ],
+     "answer": 4,
+     "audio": "../../de-shared/q/drei.mp3",
+     "pic": "../../pics/three.png",
+     "askAudio": "../../de-shared/q/ask-1d21ad7c7b.mp3"
+    },
+    {
+     "word": "acht",
+     "options": [
+      "vier",
+      "zehn",
+      "eins",
+      "sieben",
+      "drei",
+      "acht"
+     ],
+     "answer": 5,
+     "audio": "../../de-shared/q/acht.mp3",
+     "pic": "../../pics/eight.png",
+     "askAudio": "../../de-shared/q/ask-1d21ad7c7b.mp3"
+    }
+   ]
+  }
+ ]
+}

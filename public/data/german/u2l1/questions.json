@@ -1,0 +1,189 @@
+{
+ "sets": [
+  {
+   "type": "explain",
+   "task": "Dialog 2",
+   "taskAudio": "../../de-shared/q/dialog-2.mp3",
+   "book": "lesson",
+   "page": 13,
+   "grp": "dialog2",
+   "items": [
+    {
+     "pics": [
+      "../../pics/de-d2-a.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Magst du rot?",
+       "a": "../../de-shared/q/magst-du-rot.mp3"
+      },
+      {
+       "t": "Ja.",
+       "a": "../../de-shared/q/ja.mp3"
+      }
+     ]
+    },
+    {
+     "pics": [
+      "../../pics/de-d2-b.jpg"
+     ],
+     "lines": [
+      {
+       "t": "Magst du grün?",
+       "a": "../../de-shared/q/magst-du-gruen.mp3"
+      },
+      {
+       "t": "Nein.",
+       "a": "../../de-shared/q/nein.mp3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Welche Farbe passt zu welchem Gegenstand?",
+   "taskAudio": "../../de-shared/q/welche-farbe-passt-zu-welchem-gegenstand.mp3",
+   "book": "booklet",
+   "page": 14,
+   "ex": "6",
+   "items": [
+    {
+     "word": "orange",
+     "pic": "../../pics/shirt-orange.png",
+     "audio": "../../de-shared/q/orange.mp3"
+    },
+    {
+     "word": "schwarz",
+     "pic": "../../pics/car-black.png",
+     "audio": "../../de-shared/q/schwarz.mp3"
+    },
+    {
+     "word": "rosa",
+     "pic": "../../pics/backpack-pink.png",
+     "audio": "../../de-shared/q/rosa.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Welche Farbe passt zu welchem Gegenstand?",
+   "taskAudio": "../../de-shared/q/welche-farbe-passt-zu-welchem-gegenstand.mp3",
+   "book": "booklet",
+   "page": 14,
+   "ex": "6",
+   "items": [
+    {
+     "word": "grün",
+     "pic": "../../pics/germ-green.png",
+     "audio": "../../de-shared/q/gruen.mp3"
+    },
+    {
+     "word": "lila",
+     "pic": "../../pics/skateboard-purple.png",
+     "audio": "../../de-shared/q/lila.mp3"
+    },
+    {
+     "word": "gelb",
+     "pic": "../../pics/sun.png",
+     "audio": "../../de-shared/q/gelb.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Welche Farbe passt zu welchem Gegenstand?",
+   "taskAudio": "../../de-shared/q/welche-farbe-passt-zu-welchem-gegenstand.mp3",
+   "book": "booklet",
+   "page": 14,
+   "ex": "6",
+   "items": [
+    {
+     "word": "bunt",
+     "pic": "../../pics/rainbow.png",
+     "audio": "../../de-shared/q/bunt.mp3"
+    },
+    {
+     "word": "blau",
+     "pic": "../../pics/jeans-u6l4.png",
+     "audio": "../../de-shared/q/blau.mp3"
+    },
+    {
+     "word": "rot",
+     "pic": "../../pics/ball-red.png",
+     "audio": "../../de-shared/q/rot.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Welche Farbe passt zu welchem Gegenstand?",
+   "taskAudio": "../../de-shared/q/welche-farbe-passt-zu-welchem-gegenstand.mp3",
+   "book": "booklet",
+   "page": 14,
+   "ex": "6",
+   "items": [
+    {
+     "word": "grau",
+     "pic": "../../pics/shirt-grey.png",
+     "audio": "../../de-shared/q/grau.mp3"
+    },
+    {
+     "word": "weiß",
+     "pic": "../../pics/dog-white.png",
+     "audio": "../../de-shared/q/weiss.mp3"
+    },
+    {
+     "word": "braun",
+     "pic": "../../pics/door-brown.png",
+     "audio": "../../de-shared/q/braun.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 15,
+   "ex": "1",
+   "items": [
+    {
+     "word": "rot",
+     "pic": "../../pics/colour-cloud-red.png",
+     "audio": "../../de-shared/q/rot.mp3"
+    },
+    {
+     "word": "blau",
+     "pic": "../../pics/colour-cloud-blue.png",
+     "audio": "../../de-shared/q/blau.mp3"
+    },
+    {
+     "word": "gelb",
+     "pic": "../../pics/colour-cloud-yellow.png",
+     "audio": "../../de-shared/q/gelb.mp3"
+    },
+    {
+     "word": "grün",
+     "pic": "../../pics/colour-cloud-green.png",
+     "audio": "../../de-shared/q/gruen.mp3"
+    },
+    {
+     "word": "weiß",
+     "pic": "../../pics/colour-cloud-white.png",
+     "audio": "../../de-shared/q/weiss.mp3"
+    },
+    {
+     "word": "orange",
+     "pic": "../../pics/colour-cloud-orange.png",
+     "audio": "../../de-shared/q/orange.mp3"
+    },
+    {
+     "word": "lila",
+     "pic": "../../pics/colour-cloud-purple.png",
+     "audio": "../../de-shared/q/lila.mp3"
+    }
+   ]
+  }
+ ]
+}

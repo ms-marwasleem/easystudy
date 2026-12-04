@@ -1,0 +1,195 @@
+{
+ "unit": 4,
+ "lesson": 1,
+ "title": "eins, zwei, drei",
+ "sceneAlt": "eins, zwei, drei",
+ "tabs": [
+  "read",
+  "words",
+  "booklet"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-scene-u4.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "null",
+   "school": "nour-el-ilm",
+   "img": "../../pics/zero.png",
+   "parts": [
+    {
+     "t": "null",
+     "ph": "null",
+     "audio": "../../de-shared/syl/null.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/null.mp3"
+   }
+  },
+  {
+   "word": "eins",
+   "school": "nour-el-ilm",
+   "img": "../../pics/one.png",
+   "parts": [
+    {
+     "t": "eins",
+     "ph": "eins",
+     "audio": "../../de-shared/syl/eins.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/eins.mp3"
+   }
+  },
+  {
+   "word": "zwei",
+   "school": "nour-el-ilm",
+   "img": "../../pics/two.png",
+   "parts": [
+    {
+     "t": "zwei",
+     "ph": "zwei",
+     "audio": "../../de-shared/syl/zwei.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/zwei.mp3"
+   }
+  },
+  {
+   "word": "drei",
+   "school": "nour-el-ilm",
+   "img": "../../pics/three.png",
+   "parts": [
+    {
+     "t": "drei",
+     "ph": "drei",
+     "audio": "../../de-shared/syl/drei.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/drei.mp3"
+   }
+  },
+  {
+   "word": "vier",
+   "school": "nour-el-ilm",
+   "img": "../../pics/four.png",
+   "parts": [
+    {
+     "t": "vier",
+     "ph": "vier",
+     "audio": "../../de-shared/syl/vier.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/vier.mp3"
+   }
+  },
+  {
+   "word": "fünf",
+   "school": "nour-el-ilm",
+   "img": "../../pics/five.png",
+   "parts": [
+    {
+     "t": "fünf",
+     "ph": "fünf",
+     "audio": "../../de-shared/syl/fuenf.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/fuenf.mp3"
+   }
+  },
+  {
+   "word": "sechs",
+   "school": "nour-el-ilm",
+   "img": "../../pics/six.png",
+   "parts": [
+    {
+     "t": "sechs",
+     "ph": "sechs",
+     "audio": "../../de-shared/syl/sechs.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/sechs.mp3"
+   }
+  },
+  {
+   "word": "sieben",
+   "school": "nour-el-ilm",
+   "img": "../../pics/seven.png",
+   "parts": [
+    {
+     "t": "sie",
+     "ph": "sie",
+     "audio": "../../de-shared/syl/sie.mp3"
+    },
+    {
+     "t": "ben",
+     "ph": "ben",
+     "audio": "../../de-shared/syl/ben.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/sieben.mp3"
+   }
+  },
+  {
+   "word": "acht",
+   "school": "nour-el-ilm",
+   "img": "../../pics/eight.png",
+   "parts": [
+    {
+     "t": "acht",
+     "ph": "acht",
+     "audio": "../../de-shared/syl/acht.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/acht.mp3"
+   }
+  },
+  {
+   "word": "neun",
+   "school": "nour-el-ilm",
+   "img": "../../pics/nine.png",
+   "parts": [
+    {
+     "t": "neun",
+     "ph": "neun",
+     "audio": "../../de-shared/syl/neun.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/neun.mp3"
+   }
+  },
+  {
+   "word": "zehn",
+   "school": "nour-el-ilm",
+   "img": "../../pics/ten.png",
+   "parts": [
+    {
+     "t": "zehn",
+     "ph": "zehn",
+     "audio": "../../de-shared/syl/zehn.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/zehn.mp3"
+   }
+  }
+ ]
+}

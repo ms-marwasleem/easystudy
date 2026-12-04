@@ -1,0 +1,160 @@
+{
+ "unit": 2,
+ "lesson": 1,
+ "title": "Rot, gelb, grün",
+ "sceneAlt": "Rot, gelb, grün",
+ "tabs": [
+  "read",
+  "words",
+  "booklet"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-scene-u2.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "rot",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-red.png",
+   "parts": [
+    {
+     "t": "rot",
+     "ph": "rot",
+     "audio": "../../de-shared/syl/rot.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/rot.mp3"
+   }
+  },
+  {
+   "word": "orange",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-orange.png",
+   "parts": [
+    {
+     "t": "o",
+     "ph": "o",
+     "audio": "../../de-shared/syl/o.mp3"
+    },
+    {
+     "t": "ran",
+     "ph": "ran",
+     "audio": "../../de-shared/syl/ran.mp3"
+    },
+    {
+     "t": "ge",
+     "ph": "ge",
+     "audio": "../../de-shared/syl/ge.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/orange.mp3"
+   }
+  },
+  {
+   "word": "gelb",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-yellow.png",
+   "parts": [
+    {
+     "t": "gelb",
+     "ph": "gelb",
+     "audio": "../../de-shared/syl/gelb.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/gelb.mp3"
+   }
+  },
+  {
+   "word": "grün",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-green.png",
+   "parts": [
+    {
+     "t": "grün",
+     "ph": "grün",
+     "audio": "../../de-shared/syl/gruen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/gruen.mp3"
+   }
+  },
+  {
+   "word": "blau",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-blue.png",
+   "parts": [
+    {
+     "t": "blau",
+     "ph": "blau",
+     "audio": "../../de-shared/syl/blau.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/blau.mp3"
+   }
+  },
+  {
+   "word": "lila",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-purple.png",
+   "parts": [
+    {
+     "t": "li",
+     "ph": "li",
+     "audio": "../../de-shared/syl/li.mp3"
+    },
+    {
+     "t": "la",
+     "ph": "la",
+     "audio": "../../de-shared/syl/la.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/lila.mp3"
+   }
+  },
+  {
+   "word": "weiß",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-white.png",
+   "parts": [
+    {
+     "t": "weiß",
+     "ph": "weiß",
+     "audio": "../../de-shared/syl/weiss.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/weiss.mp3"
+   }
+  },
+  {
+   "word": "grau",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-grey.png",
+   "parts": [
+    {
+     "t": "grau",
+     "ph": "grau",
+     "audio": "../../de-shared/syl/grau.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/grau.mp3"
+   }
+  }
+ ]
+}

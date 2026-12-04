@@ -4,6 +4,22 @@
   {
    "unit": 1,
    "title": "Hallo, Jana. Hallo, Dino."
+  },
+  {
+   "unit": 2,
+   "title": "Rot, gelb, grün"
+  },
+  {
+   "unit": 3,
+   "title": "Ich mag Eis."
+  },
+  {
+   "unit": 4,
+   "title": "eins, zwei, drei"
+  },
+  {
+   "unit": 5,
+   "title": "Das Alphabet"
   }
  ],
  "lessons": [
@@ -30,6 +46,129 @@
     ],
     "read": [
      10
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "booklet"
+   ]
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "folder": "u2l1",
+   "title": "Rot, gelb, grün",
+   "pages": {
+    "booklet": [
+     13,
+     14,
+     15
+    ],
+    "words": [
+     14
+    ],
+    "read": [
+     13
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "booklet"
+   ]
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "folder": "u3l1",
+   "title": "Ich mag Eis.",
+   "pages": {
+    "booklet": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "words": [
+     17
+    ],
+    "read": [
+     16,
+     24
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "booklet"
+   ]
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "folder": "u4l1",
+   "title": "eins, zwei, drei",
+   "pages": {
+    "booklet": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "words": [
+     28
+    ],
+    "read": [
+     27
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "booklet"
+   ]
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "folder": "u5l1",
+   "title": "Das Alphabet",
+   "pages": {
+    "booklet": [
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50
+    ],
+    "words": [
+     35
+    ],
+    "read": [
+     35
     ]
    },
    "tabs": [

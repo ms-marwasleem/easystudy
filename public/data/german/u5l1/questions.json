@@ -1,0 +1,284 @@
+{
+ "sets": [
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 38,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Apfel",
+     "pic": "../../pics/apple-toon.png",
+     "audio": "../../de-shared/q/apfel.mp3"
+    },
+    {
+     "word": "Delfin",
+     "pic": "../../pics/dolphin.png",
+     "audio": "../../de-shared/q/delfin.mp3"
+    },
+    {
+     "word": "Hund",
+     "pic": "../../pics/dog.png",
+     "audio": "../../de-shared/q/hund.mp3"
+    },
+    {
+     "word": "Clown",
+     "pic": "../../pics/clown.png",
+     "audio": "../../de-shared/q/clown.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 39,
+   "ex": "2",
+   "items": [
+    {
+     "word": "Hh",
+     "pic": "../../pics/dog.png",
+     "audio": "../../de-shared/q/hh.mp3"
+    },
+    {
+     "word": "Ee",
+     "pic": "../../pics/elephant.png",
+     "audio": "../../de-shared/q/ee.mp3"
+    },
+    {
+     "word": "Gg",
+     "pic": "../../pics/goose.png",
+     "audio": "../../de-shared/q/gg.mp3"
+    },
+    {
+     "word": "Bb",
+     "pic": "../../pics/banana-single.png",
+     "audio": "../../de-shared/q/bb.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 43,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Orange",
+     "pic": "../../pics/orange.png",
+     "audio": "../../de-shared/q/orange.mp3"
+    },
+    {
+     "word": "Nase",
+     "pic": "../../pics/nose-6.png",
+     "audio": "../../de-shared/q/nase.mp3"
+    },
+    {
+     "word": "Igel",
+     "pic": "../../pics/hedgehog.png",
+     "audio": "../../de-shared/q/igel.mp3"
+    },
+    {
+     "word": "Pizza",
+     "pic": "../../pics/pizza.png",
+     "audio": "../../de-shared/q/pizza.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 46,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Uhr",
+     "pic": "../../pics/clock.png",
+     "audio": "../../de-shared/q/uhr.mp3"
+    },
+    {
+     "word": "Sonne",
+     "pic": "../../pics/sun.png",
+     "audio": "../../de-shared/q/sonne.mp3"
+    },
+    {
+     "word": "Quark",
+     "pic": "../../pics/quark.jpg",
+     "audio": "../../de-shared/q/quark.mp3"
+    },
+    {
+     "word": "Vater",
+     "pic": "../../pics/father.png",
+     "audio": "../../de-shared/q/vater.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde!",
+   "taskAudio": "../../de-shared/q/verbinde.mp3",
+   "book": "booklet",
+   "page": 48,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Zoo",
+     "pic": "../../pics/zoo-animals.png",
+     "audio": "../../de-shared/q/zoo.mp3"
+    },
+    {
+     "word": "Yacht",
+     "pic": "../../pics/yacht.png",
+     "audio": "../../de-shared/q/yacht.mp3"
+    },
+    {
+     "word": "Wasser",
+     "pic": "../../pics/water.jpg",
+     "audio": "../../de-shared/q/wasser.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Wähle das richtige Wort aus!",
+   "taskAudio": "../../de-shared/q/waehle-das-richtige-wort-aus.mp3",
+   "book": "booklet",
+   "page": 48,
+   "ex": "2",
+   "items": [
+    {
+     "word": "Yacht",
+     "options": [
+      "Telefon",
+      "Quark",
+      "Yacht"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/yacht.mp3",
+     "pic": "../../pics/yacht.png",
+     "askAudio": "../../de-shared/q/ask-0022bb6ac8.mp3"
+    },
+    {
+     "word": "Zoo",
+     "options": [
+      "Zoo",
+      "Sonne",
+      "Xylophon"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/zoo.mp3",
+     "pic": "../../pics/zoo-animals.png",
+     "askAudio": "../../de-shared/q/ask-cb417034cc.mp3"
+    },
+    {
+     "word": "Sonne",
+     "options": [
+      "Uhr",
+      "Sonne",
+      "Wasser"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/sonne.mp3",
+     "pic": "../../pics/sun.png",
+     "askAudio": "../../de-shared/q/ask-128bf7bc78.mp3"
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Verbinde bitte!",
+   "taskAudio": "../../de-shared/q/verbinde-bitte.mp3",
+   "book": "booklet",
+   "page": 49,
+   "ex": "1",
+   "items": [
+    {
+     "word": "Uhr",
+     "pic": "../../pics/clock.png",
+     "audio": "../../de-shared/q/uhr.mp3"
+    },
+    {
+     "word": "Sonne",
+     "pic": "../../pics/sun.png",
+     "audio": "../../de-shared/q/sonne.mp3"
+    },
+    {
+     "word": "Löwe",
+     "pic": "../../pics/lion.png",
+     "audio": "../../de-shared/q/loewe.mp3"
+    },
+    {
+     "word": "Katze",
+     "pic": "../../pics/cat.png",
+     "audio": "../../de-shared/q/katze.mp3"
+    },
+    {
+     "word": "Nase",
+     "pic": "../../pics/nose-6.png",
+     "audio": "../../de-shared/q/nase.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Was passt hier nicht?",
+   "taskAudio": "../../de-shared/q/was-passt-hier-nicht.mp3",
+   "book": "booklet",
+   "page": 49,
+   "ex": "2",
+   "items": [
+    {
+     "word": "Eins – vier – Zehn – Pizza",
+     "options": [
+      "Eins",
+      "vier",
+      "Zehn",
+      "Pizza"
+     ],
+     "answer": 3,
+     "audio": "../../de-shared/q/eins-vier-zehn-pizza.mp3"
+    },
+    {
+     "word": "Kuchen – Eis – Orange – Acht",
+     "options": [
+      "Kuchen",
+      "Eis",
+      "Orange",
+      "Acht"
+     ],
+     "answer": 3,
+     "audio": "../../de-shared/q/kuchen-eis-orange-acht.mp3"
+    },
+    {
+     "word": "blau – rot – gelb – telefon",
+     "options": [
+      "blau",
+      "rot",
+      "gelb",
+      "telefon"
+     ],
+     "answer": 3,
+     "audio": "../../de-shared/q/blau-rot-gelb-telefon.mp3"
+    },
+    {
+     "word": "Apfel – Orange – Joghurt – Vater",
+     "options": [
+      "Apfel",
+      "Orange",
+      "Joghurt",
+      "Vater"
+     ],
+     "answer": 3,
+     "audio": "../../de-shared/q/apfel-orange-joghurt-vater.mp3"
+    }
+   ]
+  }
+ ]
+}

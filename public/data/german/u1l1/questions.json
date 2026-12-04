@@ -103,7 +103,8 @@
       "Gute Nacht"
      ],
      "answer": 1,
-     "audio": "../../de-shared/q/gute-nacht.mp3"
+     "audio": "../../de-shared/q/gute-nacht.mp3",
+     "askAudio": "../../de-shared/q/ask-4d7423331f.mp3"
     },
     {
      "word": "Guten Abend",
@@ -113,7 +114,8 @@
       "Guten Abend"
      ],
      "answer": 1,
-     "audio": "../../de-shared/q/guten-abend.mp3"
+     "audio": "../../de-shared/q/guten-abend.mp3",
+     "askAudio": "../../de-shared/q/ask-870bd1979b.mp3"
     },
     {
      "word": "Tschüss",
@@ -123,7 +125,8 @@
       "Hallo"
      ],
      "answer": 0,
-     "audio": "../../de-shared/q/tschuess.mp3"
+     "audio": "../../de-shared/q/tschuess.mp3",
+     "askAudio": "../../de-shared/q/ask-98f80dd9bf.mp3"
     },
     {
      "word": "Guten Morgen",
@@ -133,7 +136,8 @@
       "Hallo"
      ],
      "answer": 0,
-     "audio": "../../de-shared/q/guten-morgen.mp3"
+     "audio": "../../de-shared/q/guten-morgen.mp3",
+     "askAudio": "../../de-shared/q/ask-b85a325701.mp3"
     },
     {
      "word": "Hallo",
@@ -143,7 +147,8 @@
       "Hallo"
      ],
      "answer": 1,
-     "audio": "../../de-shared/q/hallo.mp3"
+     "audio": "../../de-shared/q/hallo.mp3",
+     "askAudio": "../../de-shared/q/ask-b85a325701.mp3"
     }
    ]
   },
@@ -299,7 +304,8 @@
       "Ich",
       "Morgen"
      ],
-     "audio": "../../de-shared/q/guten-morgen-guten-morgen-wer-bist-du-ich-bin-sara-tschuess-tschuess.mp3"
+     "audio": "../../de-shared/q/guten-morgen-guten-morgen-wer-bist-du-ich-bin-sara-tschuess-tschuess.mp3",
+     "askAudio": "../../de-shared/q/ask-ceedea98ac.mp3"
     }
    ]
   },
@@ -319,7 +325,8 @@
       "du"
      ],
      "answer": 0,
-     "audio": "../../de-shared/q/ich.mp3"
+     "audio": "../../de-shared/q/ich.mp3",
+     "askAudio": "../../de-shared/q/ask-3190dd3b4b.mp3"
     },
     {
      "word": "du",
@@ -329,7 +336,8 @@
       "du"
      ],
      "answer": 1,
-     "audio": "../../de-shared/q/du.mp3"
+     "audio": "../../de-shared/q/du.mp3",
+     "askAudio": "../../de-shared/q/ask-3190dd3b4b.mp3"
     },
     {
      "word": "Hallo",
@@ -339,7 +347,8 @@
       "Gute Nacht"
      ],
      "answer": 0,
-     "audio": "../../de-shared/q/hallo.mp3"
+     "audio": "../../de-shared/q/hallo.mp3",
+     "askAudio": "../../de-shared/q/ask-2b91a34be1.mp3"
     },
     {
      "word": "Guten Tag",
@@ -349,7 +358,8 @@
       "Guten Tag"
      ],
      "answer": 1,
-     "audio": "../../de-shared/q/guten-tag.mp3"
+     "audio": "../../de-shared/q/guten-tag.mp3",
+     "askAudio": "../../de-shared/q/ask-a3449b29c2.mp3"
     },
     {
      "word": "Guten Morgen",
@@ -359,7 +369,8 @@
       "Guten Morgen"
      ],
      "answer": 1,
-     "audio": "../../de-shared/q/guten-morgen.mp3"
+     "audio": "../../de-shared/q/guten-morgen.mp3",
+     "askAudio": "../../de-shared/q/ask-d438b5e6c5.mp3"
     }
    ]
   },
