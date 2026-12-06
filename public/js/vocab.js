@@ -19,7 +19,7 @@ let VDONE={}; try{ VDONE=JSON.parse(localStorage.getItem('zoom-vocab')||'{}')||{
 const vDone=()=>VDONE[LESSON.id]=VDONE[LESSON.id]||[];
 const vSleep=(ms,run)=>new Promise((res,rej)=>setTimeout(()=>run===vs.run?res():rej('stop'),ms));
 let lastCancel=0, keepU=[];
-function vStop(){ vs.run++; try{ if(speechSynthesis.speaking||speechSynthesis.pending){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){} if(vs.src){ try{vs.src.stop();}catch(e){} vs.src=null; } }
+function vStop(){ vs.run++; if(typeof wordMotionReset==='function') wordMotionReset(false); try{ if(speechSynthesis.speaking||speechSynthesis.pending){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){} if(vs.src){ try{vs.src.stop();}catch(e){} vs.src=null; } }
 // talking voice of the device (used only where there is no recording yet)
 // Arabic is NEVER machine-voiced: only Ahmed's recordings; a missing one stays silent
 // voice packs: a paper (exam) ships voice.mp3 + voice.json made with the man's Kokoro voice; English text found there is played from it, the device voice is only the last resort
@@ -120,9 +120,11 @@ function showWords(){
   if(vMode()){ $('.vword').addEventListener('click',()=>vMeanSay('word')); $('.vmeaning').addEventListener('click',()=>vMeanSay('rel')); }
   showHint(pick,LESSON.hints&&LESSON.hints.vocabPick,900,'vocabPick');
   setTimeout(()=>{ if(tab==='words') vTeach(); },350);
+  setTimeout(()=>{ if(typeof wordMotionWarm==='function') wordMotionWarm(LESSON.vocab); },1500);   // lazy: the catalog and this lesson's motion sounds load a moment after the tab is up
 }
 function vRender(fill){
   const v=LESSON.vocab[vs.i], img=$('.vimg');
+  if(typeof wordMotionReset==='function') wordMotionReset(false);
   if(!img._fit){ img._fit=1; img.addEventListener('load',vFitImg); }
   if(v.img&&img.getAttribute('src')!==v.img){ img.src=v.img; if(anim){ G.set(img,{opacity:0}); const go=()=>G.to(img,{opacity:1,duration:.3}); img.decode?img.decode().then(go,go):go(); } }
   const boy=$('.vboy'); if(boy){ boy.hidden=!v.har; if(v.har) boy.src=LESSON.base+'../../pics/boy-'+v.har+'.png'; }
@@ -240,12 +242,14 @@ function vHelp(){
 async function vWin(v){
   vs.mode='done'; vRail(); const run=vs.run;
   vStatus(''); celebrate($('.vword'));   // the celebration is the praise: no "Good job" said or written
-  if(vs.popup){ await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(run!==vs.run||tab!=='words') return; vs.mode='idle'; vRail(); const x=$('.wpclose'); if(x) x.click(); return; }   // the pen popup: no star / progress, only the word, then back to the lesson
+  // the picture acts out the word (js/wordmotion.js, sound with each movement): starts after the fanfare so two sounds never overlap
+  if(!vMode()&&typeof wordMotion==='function'){ await new Promise(r=>setTimeout(r,650)); if(run!==vs.run) return; await wordMotion(v,$('.vimg')).catch(()=>0); if(run!==vs.run) return; }
+  if(vs.popup){ await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(typeof wordMotionReset==='function') wordMotionReset(true); if(run!==vs.run||tab!=='words') return; vs.mode='idle'; vRail(); const x=$('.wpclose'); if(x) x.click(); return; }   // the pen popup: no star / progress, only the word, then back to the lesson
   const d=vDone(); if(!d.includes(v.word)){ d.push(v.word); try{ localStorage.setItem('zoom-vocab',JSON.stringify(VDONE)); }catch(e){} } (vs.seen||(vs.seen=new Set())).add(v.word);
   vCar(true);
   const th=$$('.vthumb')[vs.i]; if(th&&!$('.vst',th)) th.append(el('span','vst',STAR(true)));
   await new Promise(r=>setTimeout(r,500)); if(run!==vs.run) return;
-  await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(run!==vs.run||tab!=='words') return;
+  await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(typeof wordMotionReset==='function') wordMotionReset(true); if(run!==vs.run||tab!=='words') return;
   if(vs.popup){ vs.mode='idle'; vRail(); const x=$('.wpclose'); if(x) x.click(); return; }   // popup: one word only, then back to the words page
   const left=LESSON.vocab.map((x,i)=>i).filter(i=>!vs.seen.has(LESSON.vocab[i].word));
   if(!left.length){ const ip=$('#vin'); if(ip) ip.blur(); vs.mode='idle'; vRail(); award(LESSON.id,'words'); return; }

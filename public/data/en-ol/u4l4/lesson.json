@@ -301,6 +301,11 @@
      "audio": "../../phonics/rn/936ce62179.mp3"
     },
     {
+     "t": "e",
+     "ph": "silent",
+     "silent": true
+    },
+    {
      "t": "n",
      "ph": "rn:n",
      "audio": "../../phonics/rn/b837168bca.mp3"

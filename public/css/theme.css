@@ -951,7 +951,7 @@
   --map-mtab-shadow:rgba(30,10,0,.7);
   --map-mtab-text:var(--t-light);
   --map-mtitle-shadow:rgba(0,0,0,.35);
-  --map-meadow:#74D45A; --map-title-ink:#1F3B14; --map-title-glow:rgba(255,255,255,.85);
+  --map-top-safe:3.5rem; --map-meadow:#74D45A; --map-title-ink:#1F3B14; --map-title-glow:rgba(255,255,255,.85);
   --map-mview-shadow:rgba(0,0,0,.35);
   --map-on-bg:#fff;
   --map-rdash-fill:#fff;

@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>window.APP_V='06aafd924f16'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<!doctype html><html><head><script>window.APP_V='261e41f7fddd'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>EasyStudy</title>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);background:#FFA825}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 @keyframes ldb{to{transform:translateY(-6px)}}@keyframes ldw{to{transform:rotate(360deg)}}@keyframes ldr{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
@@ -15,13 +15,10 @@
 #splashName .ldab i{width:.35em;height:.35em;border-radius:50%;background:#fff;box-shadow:0 0 0 .08em #6B2E0C}</style>
 <!-- everything below loads without stopping the page from drawing: the splash screen shows at once -->
 <script>var cssReady=new Promise(function(r){window.cssDone=r});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@600;800&family=Chewy&family=Luckiest+Guy&family=Bubblegum+Sans&family=Gochi+Hand&family=Noto+Naskh+Arabic:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <!-- design: css/app.css is made by tools/build-app.py from one file per screen (change looks in css/<screen>.css, then run the script) -->
-<link rel="preload" as="style" href="css/app.css" onload="this.onload=function(){cssDone()};this.rel='stylesheet'" onerror="cssDone()">
-<script defer src="js/gsap.min.js"></script><!-- gsap 3.12.5 kept on our own server (works with no internet; a slow cdnjs held the first screen back) -->
+<!-- gsap 3.12.5 kept on our own server (works with no internet; a slow cdnjs held the first screen back) -->
 <!-- behaviour: js/app-first.js (core, lib, subjects, start) draws the subjects page; start.js then loads js/app-rest.js (every other screen) in the background. Both made by tools/build-app.py -->
-<script defer src="js/app-first.js"></script>
+
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -206,4 +203,12 @@ setTimeout(check,12000)})();</script>
 
 <div class="hint" id="hint" hidden><span class="hint-text" id="hintText"></span><svg class="hint-arrow" id="hintArrow" viewBox="0 0 100 100"><path d=""/></svg></div>
 
+<script>/* FIRST PAINT FIRST (2026-12-06): the fonts, design and code files below are NOT in the head any more. A file asked for while the page is still drawing for the first time is answered by the
+   service worker (sw.js) after the device's file store is opened, which on a phone with the whole app kept on it takes seconds, and the page stayed WHITE until then (measured in WebKit: first paint 640 ms -> 127 ms).
+   They are added right after the first frame (loading screen already showing); same files, same order, same effect. */
+(function(){var L=[["p", "https://fonts.googleapis.com", 0], ["p", "https://fonts.gstatic.com", 1], ["c", "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@600;800&family=Chewy&family=Luckiest+Guy&family=Bubblegum+Sans&family=Gochi+Hand&family=Noto+Naskh+Arabic:wght@400;700&display=swap", 0], ["c", "css/app.css", 1], ["s", "js/gsap.min.js"], ["s", "js/app-first.js"]],done=0;
+function go(){if(done)return;done=1;L.forEach(function(x){var e;if(x[0]=='p'){e=document.createElement('link');e.rel='preconnect';e.href=x[1];if(x[2])e.crossOrigin='';document.head.appendChild(e)}
+else if(x[0]=='c'){e=document.createElement('link');e.rel='stylesheet';e.href=x[1];if(x[2]){e.onload=e.onerror=function(){window.cssDone&&window.cssDone()}}document.head.appendChild(e)}
+else{e=document.createElement('script');e.src=x[1];e.async=false;document.head.appendChild(e)}})}
+requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1500)})();</script>
 </body></html>

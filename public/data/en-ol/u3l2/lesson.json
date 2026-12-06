@@ -397,14 +397,9 @@
      "audio": "../../phonics/rn/4ee0a26cfe.mp3"
     },
     {
-     "t": "t",
-     "ph": "rn:t",
-     "audio": "../../phonics/rn/2120222872.mp3"
-    },
-    {
      "t": "zz",
-     "ph": "rn:s",
-     "audio": "../../phonics/rn/36c6ea4082.mp3"
+     "ph": "rn:ts",
+     "audio": "../../phonics/rn/ts-pizza.mp3"
     },
     {
      "t": "a",

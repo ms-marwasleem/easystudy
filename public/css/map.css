@@ -2,6 +2,8 @@
 .map-wrap{position:relative;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;cursor:grab;
   /* no book-page picture any more (Marwa 2026-11-04): the map sits straight on the background; the same border widths stay as plain padding so nothing moves */
   border:solid transparent;border-width:1.15rem 1.1rem 0 2.3rem;background:none}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
+/* Easy Study only: the scrolling map starts BELOW the title + icons (one top safe zone --map-top-safe, Ahmed 2026-12-06): content never runs behind the school, title or grid icon */
+html:not([data-theme="words"]) .map-wrap{border-top-width:.3rem;margin-top:var(--map-top-safe)}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
 /* map scene (Ahmed 2026-12-06, approved v3): bright meadow with a small school at the top centre, drawn as 3 light pictures (data/mapbg: school, sky strip repeats sideways, meadow repeats both ways) at ONE fixed scale (405px per tile) on every screen; no filter, no shadow on repeated items (iPad). */
 html:not([data-theme="words"]) #map{background:url(../data/mapbg/school.png) center 66px/84px auto no-repeat,url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow)}
 #map>.top{grid-row:1}#map>.map-wrap{grid-row:2;grid-column:1}#map>.mtabs{grid-row:3;margin-top:-.25rem}

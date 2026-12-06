@@ -769,7 +769,7 @@ let VDONE={}; try{ VDONE=JSON.parse(localStorage.getItem('zoom-vocab')||'{}')||{
 const vDone=()=>VDONE[LESSON.id]=VDONE[LESSON.id]||[];
 const vSleep=(ms,run)=>new Promise((res,rej)=>setTimeout(()=>run===vs.run?res():rej('stop'),ms));
 let lastCancel=0, keepU=[];
-function vStop(){ vs.run++; try{ if(speechSynthesis.speaking||speechSynthesis.pending){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){} if(vs.src){ try{vs.src.stop();}catch(e){} vs.src=null; } }
+function vStop(){ vs.run++; if(typeof wordMotionReset==='function') wordMotionReset(false); try{ if(speechSynthesis.speaking||speechSynthesis.pending){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){} if(vs.src){ try{vs.src.stop();}catch(e){} vs.src=null; } }
 // talking voice of the device (used only where there is no recording yet)
 // Arabic is NEVER machine-voiced: only Ahmed's recordings; a missing one stays silent
 // voice packs: a paper (exam) ships voice.mp3 + voice.json made with the man's Kokoro voice; English text found there is played from it, the device voice is only the last resort
@@ -870,9 +870,11 @@ function showWords(){
   if(vMode()){ $('.vword').addEventListener('click',()=>vMeanSay('word')); $('.vmeaning').addEventListener('click',()=>vMeanSay('rel')); }
   showHint(pick,LESSON.hints&&LESSON.hints.vocabPick,900,'vocabPick');
   setTimeout(()=>{ if(tab==='words') vTeach(); },350);
+  setTimeout(()=>{ if(typeof wordMotionWarm==='function') wordMotionWarm(LESSON.vocab); },1500);   // lazy: the catalog and this lesson's motion sounds load a moment after the tab is up
 }
 function vRender(fill){
   const v=LESSON.vocab[vs.i], img=$('.vimg');
+  if(typeof wordMotionReset==='function') wordMotionReset(false);
   if(!img._fit){ img._fit=1; img.addEventListener('load',vFitImg); }
   if(v.img&&img.getAttribute('src')!==v.img){ img.src=v.img; if(anim){ G.set(img,{opacity:0}); const go=()=>G.to(img,{opacity:1,duration:.3}); img.decode?img.decode().then(go,go):go(); } }
   const boy=$('.vboy'); if(boy){ boy.hidden=!v.har; if(v.har) boy.src=LESSON.base+'../../pics/boy-'+v.har+'.png'; }
@@ -990,12 +992,14 @@ function vHelp(){
 async function vWin(v){
   vs.mode='done'; vRail(); const run=vs.run;
   vStatus(''); celebrate($('.vword'));   // the celebration is the praise: no "Good job" said or written
-  if(vs.popup){ await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(run!==vs.run||tab!=='words') return; vs.mode='idle'; vRail(); const x=$('.wpclose'); if(x) x.click(); return; }   // the pen popup: no star / progress, only the word, then back to the lesson
+  // the picture acts out the word (js/wordmotion.js, sound with each movement): starts after the fanfare so two sounds never overlap
+  if(!vMode()&&typeof wordMotion==='function'){ await new Promise(r=>setTimeout(r,650)); if(run!==vs.run) return; await wordMotion(v,$('.vimg')).catch(()=>0); if(run!==vs.run) return; }
+  if(vs.popup){ await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(typeof wordMotionReset==='function') wordMotionReset(true); if(run!==vs.run||tab!=='words') return; vs.mode='idle'; vRail(); const x=$('.wpclose'); if(x) x.click(); return; }   // the pen popup: no star / progress, only the word, then back to the lesson
   const d=vDone(); if(!d.includes(v.word)){ d.push(v.word); try{ localStorage.setItem('zoom-vocab',JSON.stringify(VDONE)); }catch(e){} } (vs.seen||(vs.seen=new Set())).add(v.word);
   vCar(true);
   const th=$$('.vthumb')[vs.i]; if(th&&!$('.vst',th)) th.append(el('span','vst',STAR(true)));
   await new Promise(r=>setTimeout(r,500)); if(run!==vs.run) return;
-  await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(run!==vs.run||tab!=='words') return;
+  await sayWord(v); await new Promise(r=>setTimeout(r,700)); if(typeof wordMotionReset==='function') wordMotionReset(true); if(run!==vs.run||tab!=='words') return;
   if(vs.popup){ vs.mode='idle'; vRail(); const x=$('.wpclose'); if(x) x.click(); return; }   // popup: one word only, then back to the words page
   const left=LESSON.vocab.map((x,i)=>i).filter(i=>!vs.seen.has(LESSON.vocab[i].word));
   if(!left.length){ const ip=$('#vin'); if(ip) ip.blur(); vs.mode='idle'; vRail(); award(LESSON.id,'words'); return; }
@@ -1103,6 +1107,65 @@ function penify(){
   });
 }
 { let pt=0; new MutationObserver(()=>{ clearTimeout(pt); pt=setTimeout(penify,60); }).observe(stage,{childList:true,subtree:true}); }
+;
+/* ===== js/wordmotion.js ===== */
+/* WORD MOTION — the reward when a child WRITES a vocabulary word right (Easy Study words tab + Easy Words; ONE file shared by both apps, built in by both build scripts).
+   The word's picture moves according to its meaning (kangaroo hops out, carrot is eaten, hand fingers flutter...) with a sound effect fired at the exact moment of each movement.
+   ONE source: data/motion/catalog.json = LIBRARY PICTURE id -> motion type (so every word that shows that picture, in any subject or app, moves the same); data/motion/types.json documents the sound of
+   each type; sounds data/motion/sfx/*.mp3 are generated by code (no licence); recipe + prototype: /mnt/project-files/motion-proto (tools/build_catalog.py, tools/gen_sfx.py).
+   Rules: only transforms / opacity / mask on the ONE picture (never a CSS filter or shadow on a repeated element: iPad); sounds only as the reward after a correct write (autoplay rule);
+   catalog + sounds are loaded lazily the first time the words tab opens (wordMotionWarm), never at startup. */
+const WM={cat:null,p:null,buf:{},busy:null,el:null,ov:null};
+const wmId=src=>{ let i=String(src||'').split('/').pop().replace(/\.(png|jpe?g|webp)(#\w+)?$/i,'').replace(/\.png#\w+$/i,''); return i.replace(/^al-u\d+l\d+-w-/,'').replace(/-u\d+l\d+$/,'').replace(/\.svg$/,''); };
+const wmLoad=()=>WM.p||(WM.p=fetch('data/motion/catalog.json').then(r=>r.ok?r.json():{pics:{}}).catch(()=>({pics:{}})).then(j=>{ WM.cat=j.pics||{}; return WM.cat; }));
+const WM_SFX={hopOut:['boing'],hopInPlace:['ribbit'],bounce:['thud'],eaten:['crunch'],drink:['gulp'],swim:['bubble'],flyAway:['flap'],launch:['vroom'],driveOut:['vroom'],walkOut:['step'],ring:['ring'],play:['chime'],wave:['flutter'],happy:['boing','chime'],shine:['chime'],grow:['sprout'],swing:['click'],shiver:['bubble'],rise:['whoosh'],fall:['whoosh'],wiggle:['squeak'],fingers:['flutter'],tada:['chime'],floatPop:['pop']};
+function wmBuf(n){ if(WM.buf[n]) return WM.buf[n]; const c=ac(); if(!c) return Promise.resolve(null);
+  return WM.buf[n]=fetch('data/motion/sfx/'+n+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>decodeSnd(c,b)).then(d=>{ WM.buf[n]=d; return d; }).catch(()=>{ delete WM.buf[n]; return null; }); }   // the promise is replaced by the decoded sound once it is ready
+// load the catalog and ONLY the sounds the open lesson's pictures use (called when the words tab opens, after the page is up)
+async function wordMotionWarm(vocab){ try{ const cat=await wmLoad(); const need=new Set(); (vocab||[]).forEach(v=>{ const m=cat[wmId(v.img)]; if(m) (WM_SFX[m]||[]).forEach(s=>need.add(s)); }); need.forEach(wmBuf); }catch(e){} }
+const wmPlay=n=>{ const b=WM.buf[n]; if(!b||typeof b.then==='function') return; const c=ac(); if(!c) return; try{ const s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(); }catch(e){} };
+const wmW=()=>innerWidth;
+const WMM={
+  hopOut(el,tl,A){ const w=wmW(); for(let i=0;i<3;i++){ const x=(i+1)*w*.4; tl.call(()=>A('boing')).to(el,{y:-80-i*40,x:x-w*.2,rotation:8,duration:.28,ease:'power2.out'}).to(el,{y:0,x:x,rotation:0,duration:.26,ease:'power2.in'}).to(el,{scaleY:.85,scaleX:1.08,duration:.06,transformOrigin:'50% 100%'}).to(el,{scaleY:1,scaleX:1,duration:.08}); } },
+  eaten(el,tl,A){ const bites=[{x:.95,y:.35},{x:.72,y:.6},{x:.48,y:.4},{x:.25,y:.55},{x:.05,y:.5}], arr=[];
+    const apply=()=>{ const g=arr.map(b=>`radial-gradient(circle at ${b.x*100}% ${b.y*100}%, transparent ${b.r}%, #000 ${b.r+.4}%)`).join(','); el.style.webkitMaskImage=el.style.maskImage=g||'none'; el.style.webkitMaskComposite='source-in'; el.style.maskComposite='intersect'; };
+    bites.forEach((b,i)=>{ const o={x:b.x,y:b.y,r:0}; arr.push(o); const last=i===bites.length-1; tl.call(()=>A('crunch')).to(o,{r:last?110:22,duration:.35,ease:'power1.out',onUpdate:apply}).to(el,{rotation:(i%2?-1:1)*3,duration:.05,yoyo:true,repeat:1},'<'); }); },
+  drink(el,tl,A){ const o={v:0}; for(let i=1;i<=3;i++) tl.call(()=>A('gulp')).to(o,{v:i*34,duration:.4,onUpdate:()=>{ el.style.clipPath=`inset(${o.v>=99?100:o.v}% 0 0 0)`; }}).to(el,{y:5,duration:.06,yoyo:true,repeat:1},'<'); tl.set(el,{opacity:0}); },
+  swim(el,tl,A){ const w=wmW(); tl.call(()=>A('bubble')).to(el,{x:-30,duration:.2}).to(el,{x:w*.9,duration:1.6,ease:'power1.in'}).call(()=>A('bubble'),null,'-=1.0'); tl.to(el,{rotation:6,duration:.2,yoyo:true,repeat:7,ease:'sine.inOut'},'<').to(el,{y:-30,duration:.8,yoyo:true,repeat:1,ease:'sine.inOut'},'<'); },
+  flyAway(el,tl,A){ for(let i=0;i<3;i++) tl.call(()=>A('flap')).to(el,{y:-20,scaleY:.9,duration:.12,yoyo:true,repeat:1}); tl.to(el,{y:-innerHeight*.9,x:wmW()*.35,scale:.5,rotation:12,duration:1.3,ease:'power2.in'},'>-.1'); },
+  bounce(el,tl,A){ [1,.7,.45,.25].forEach(k=>{ tl.to(el,{y:-160*k,scaleX:.92,scaleY:1.08,duration:.28*k+.12,ease:'power2.out',transformOrigin:'50% 100%'}).to(el,{y:0,scaleX:1,scaleY:1,duration:.28*k+.12,ease:'power2.in'}).call(()=>A('thud')).to(el,{scaleY:.8,scaleX:1.15,duration:.06}).to(el,{scaleY:1,scaleX:1,duration:.1}); }); },
+  shine(el,tl,A){ tl.call(()=>A('chime')).to(el,{rotation:360,scale:1.25,duration:1.1,ease:'power1.inOut'}).call(()=>A('chime')).to(el,{scale:1,duration:.4,ease:'elastic.out(1,.4)'}).set(el,{rotation:0}); },
+  driveOut(el,tl,A){ tl.call(()=>A('vroom')).to(el,{x:-14,duration:.05,yoyo:true,repeat:9}).to(el,{x:wmW()*1.1,duration:1,ease:'power2.in'}); },
+  hopInPlace(el,tl,A){ for(let i=0;i<2;i++){ tl.call(()=>A('ribbit')).to(el,{y:-110,scaleY:1.1,scaleX:.93,duration:.3,ease:'power2.out',transformOrigin:'50% 100%'}).to(el,{y:0,scaleY:1,scaleX:1,duration:.26,ease:'power2.in'}).to(el,{scaleY:.85,scaleX:1.1,duration:.07}).to(el,{scaleY:1,scaleX:1,duration:.1}).to({}, {duration:.15}); } },
+  walkOut(el,tl,A){ tl.to(el,{x:wmW()*.95,duration:2,ease:'none'}); for(let i=0;i<8;i++){ const at=i*.25; tl.call(()=>A('step'),null,at).to(el,{y:-12,rotation:i%2?5:-5,duration:.125,ease:'sine.out'},at).to(el,{y:0,duration:.125,ease:'sine.in'},at+.125); } },
+  ring(el,tl,A){ tl.call(()=>A('ring')).to(el,{rotation:12,duration:.06,yoyo:true,repeat:11,transformOrigin:'50% 15%'}).call(()=>A('ring')).to(el,{rotation:-12,duration:.06,yoyo:true,repeat:11}); },
+  grow(el,tl,A){ tl.set(el,{scale:.15,transformOrigin:'50% 100%'}).call(()=>A('sprout')).to(el,{scale:1.2,duration:.6,ease:'power2.out'}).to(el,{scale:1,duration:.3,ease:'elastic.out(1,.4)'}); },
+  swing(el,tl,A){ tl.call(()=>A('click')).to(el,{transformPerspective:500,rotationY:-65,transformOrigin:'0% 50%',duration:.6,ease:'power2.inOut'}).to({}, {duration:.4}).to(el,{rotationY:0,duration:.5,ease:'power2.inOut'}).call(()=>A('click')); },
+  wiggle(el,tl,A){ for(let i=0;i<3;i++){ tl.call(()=>A('squeak')).to(el,{rotation:10,scale:1.1,duration:.1,yoyo:true,repeat:1}).to(el,{rotation:-10,duration:.1,yoyo:true,repeat:1}); } },
+  play(el,tl,A){ tl.call(()=>A('chime')).to(el,{rotation:8,y:-8,duration:.15,yoyo:true,repeat:7,ease:'sine.inOut'}); },
+  tada(el,tl,A){ tl.call(()=>A('chime')).to(el,{scale:1.3,rotation:-6,duration:.15}).to(el,{rotation:6,duration:.1,yoyo:true,repeat:3}).to(el,{scale:1,rotation:0,duration:.3,ease:'elastic.out(1,.4)'}); },
+  rise(el,tl,A){ tl.call(()=>A('whoosh')).to(el,{y:-90,duration:.7,ease:'power2.out'}).to(el,{y:0,duration:.5,ease:'power2.inOut'}); },
+  fall(el,tl,A){ tl.call(()=>A('whoosh')).to(el,{y:90,duration:.5,ease:'power2.in'}).to(el,{y:0,duration:.6,ease:'power2.out'}); },
+  wave(el,tl,A){ tl.set(el,{transformOrigin:'50% 100%'}); for(let i=0;i<5;i++) tl.call(()=>A('flutter')).to(el,{rotation:i%2?-18:18,duration:.2,ease:'sine.inOut'}); tl.to(el,{rotation:0,duration:.15}); },
+  happy(el,tl,A){ for(let i=0;i<2;i++){ tl.call(()=>A('boing')).to(el,{y:-70,duration:.25,ease:'power2.out',transformOrigin:'50% 100%'}).to(el,{y:0,duration:.22,ease:'power2.in'}).to(el,{scaleY:.88,scaleX:1.08,duration:.06}).to(el,{scaleY:1,scaleX:1,duration:.08}); } tl.call(()=>A('chime')).to(el,{rotation:360,duration:.5,ease:'power1.inOut'}).set(el,{rotation:0}); },
+  launch(el,tl,A){ tl.call(()=>A('vroom')).to(el,{x:-6,duration:.05,yoyo:true,repeat:9}).to(el,{y:-innerHeight*1.1,scale:.6,duration:1,ease:'power2.in'}); },
+  shiver(el,tl,A){ for(let i=0;i<4;i++) tl.call(()=>A('bubble')).to(el,{y:6,x:i%2?5:-5,duration:.12,yoyo:true,repeat:1}).to({}, {duration:.1}); },
+  // the picture is cut into 4 fingers + palm laid over the picture (the real image is hidden meanwhile); the fingers flutter one after the other
+  fingers(el,tl,A){ const wrap=el.parentNode, bg=`url("${el.currentSrc||el.src}")`, iw=427, ih=480, cut=205, cols=[[0,100],[70,155],[145,218],[205,300]];
+    const ov=document.createElement('div'); ov.style.cssText=`position:absolute;left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;pointer-events:none`; WM.ov=ov; wrap.appendChild(ov); el.style.visibility='hidden';
+    const mk=(x0,x1,y0,y1)=>{ const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;background:${bg} center/contain no-repeat;clip-path:inset(${y0/ih*100}% ${(1-x1/iw)*100}% ${(1-y1/ih)*100}% ${x0/iw*100}%)`; ov.appendChild(d); return d; };
+    mk(0,iw,cut-8,ih); const th=cols.map(c=>{ const d=mk(c[0],c[1],0,cut); d.style.transformOrigin=`${(c[0]+c[1])/2/iw*100}% ${cut/ih*100}%`; return d; });
+    for(let r=0;r<3;r++) th.forEach((d,i)=>{ const at=r*.5+i*.1; tl.to(d,{rotation:i<2?-14:14,duration:.09,yoyo:true,repeat:1,ease:'sine.inOut'},at).call(()=>A('flutter'),null,at); }); tl.to({}, {duration:.1}); }
+};
+// put the picture back (after the motion, once the word has been said): a picture that left the screen fades back in
+function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; }
+  if(!el) return; WM.el=null; G.killTweensOf(el); G.set(el,{clearProps:'transform,opacity,clipPath,visibility'}); el.style.webkitMaskImage=el.style.maskImage=''; el.style.webkitMaskComposite=el.style.maskComposite='';
+  if(fade&&anim) G.fromTo(el,{opacity:0},{opacity:1,duration:.35}); }
+// the reward: resolves when the movement is over (never longer than 4 s)
+async function wordMotion(v,img){ if(!anim||!img||!v||!G) return; const cat=await wmLoad().catch(()=>null); if(!cat) return;
+  const t=cat[wmId(v.img)]; if(!t||!WMM[t]) return; wordMotionReset(false);
+  await Promise.all((WM_SFX[t]||[]).map(wmBuf)); WM.el=img;
+  return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](img,tl,wmPlay); }catch(e){ ok(); } setTimeout(ok,4000); }); }
 ;
 /* ===== js/quiz.js ===== */
 /* QUESTIONS tab — the book's exercises as a game. Content: data/<subject>/<lesson>/questions.json.
@@ -1553,8 +1616,10 @@ async function qLinkTry(bd,s,a,b){
   if(wb.dataset.k!==pb.dataset.k&&!(s.group&&(it.text2?s.items[+pb.dataset.k].text2===it.text2:it.pic&&s.items[+pb.dataset.k].word===it.word))){ const l=qLinkLine(bd,wb,pb,'qlj bad'); setTimeout(()=>l.remove(),500); return qBad([wb,pb]); }
   if(!qSetMoreAfter(s)) qz.busy=true; wb.classList.add('done'); pb.classList.add('done'); bd._pairs.push([wb,pb]);
   const l=qLinkLine(bd,wb,pb); if(anim){ const len=l.getTotalLength?l.getTotalLength():300; G.fromTo(l,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.35,ease:'power2.out'}); }
-  celebrate(pb); qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
-  if(qMore(s)) return; return qDone(s,run,900);
+  celebrate(pb); const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
+  if(qMore(s)) return;
+  try{ await said; }catch(_){}   // the LAST pair: wait until its word has really finished (loading + playing) before the next page / award can cut it
+  if(run!==qz.run) return; return qDone(s,run,900);
 }
 /* choice: tap the right word of the two; it gets a hand-drawn ring */
 async function qChoose(btn,k,q){

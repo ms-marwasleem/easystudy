@@ -953,7 +953,7 @@
   --map-mtab-shadow:rgba(30,10,0,.7);
   --map-mtab-text:var(--t-light);
   --map-mtitle-shadow:rgba(0,0,0,.35);
-  --map-meadow:#74D45A; --map-title-ink:#1F3B14; --map-title-glow:rgba(255,255,255,.85);
+  --map-top-safe:3.5rem; --map-meadow:#74D45A; --map-title-ink:#1F3B14; --map-title-glow:rgba(255,255,255,.85);
   --map-mview-shadow:rgba(0,0,0,.35);
   --map-on-bg:#fff;
   --map-rdash-fill:#fff;
@@ -1762,6 +1762,8 @@ body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
 .map-wrap{position:relative;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;cursor:grab;
   /* no book-page picture any more (Marwa 2026-11-04): the map sits straight on the background; the same border widths stay as plain padding so nothing moves */
   border:solid transparent;border-width:1.15rem 1.1rem 0 2.3rem;background:none}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
+/* Easy Study only: the scrolling map starts BELOW the title + icons (one top safe zone --map-top-safe, Ahmed 2026-12-06): content never runs behind the school, title or grid icon */
+html:not([data-theme="words"]) .map-wrap{border-top-width:.3rem;margin-top:var(--map-top-safe)}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
 /* map scene (Ahmed 2026-12-06, approved v3): bright meadow with a small school at the top centre, drawn as 3 light pictures (data/mapbg: school, sky strip repeats sideways, meadow repeats both ways) at ONE fixed scale (405px per tile) on every screen; no filter, no shadow on repeated items (iPad). */
 html:not([data-theme="words"]) #map{background:url(../data/mapbg/school.png) center 66px/84px auto no-repeat,url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow)}
 #map>.top{grid-row:1}#map>.map-wrap{grid-row:2;grid-column:1}#map>.mtabs{grid-row:3;margin-top:-.25rem}
@@ -5577,4 +5579,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"7ff5e48958"}
+:root{--app-build:"66d00ac258"}

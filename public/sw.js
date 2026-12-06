@@ -19,6 +19,20 @@ const SCOPE = new URL(self.registration.scope).pathname;
 const at_ = p => new URL(p, self.registration.scope).href;
 const MEDIA = /\.(mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg|woff2?|ttf)$/i;
 const HOME = WORDS ? 'words.html' : 'index.html';
+// ---------- 0. the start pages (2026-12-06) ----------
+// Why: on iPhone the home-screen app showed a WHITE page for ~3 s before the loading screen. WebKit reads the index of EVERY file kept in this site's Cache Storage the first time
+// ANY cache is opened after the app starts (measured: 1k files 60 ms, 4k 160 ms, 8k 275 ms, 15k 450 ms on a fast PC; a phone is several times slower), and the page waited for that.
+// So the two start pages are ALSO kept in IndexedDB (a separate small store, opened in a few ms whatever the size of the Cache Storage) and the opening page is answered from there:
+// the loading screen paints at once; the big Cache Storage is opened later, behind the loading screen, by the page's own files.
+const idb = () => new Promise((ok, no) => { const q = indexedDB.open('es-shell', 1); q.onupgradeneeded = () => q.result.createObjectStore('p'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+async function shellPut(pg, r) {
+  const buf = await r.clone().arrayBuffer(), ct = r.headers.get('content-type') || 'text/html; charset=utf-8', db = await idb();
+  try { await new Promise((ok, no) => { const t = db.transaction('p', 'readwrite'); t.objectStore('p').put({ buf, ct }, pg); t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); }
+}
+async function shellGet(pg) {
+  const db = await idb();
+  try { const v = await new Promise((ok, no) => { const q = db.transaction('p').objectStore('p').get(pg); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); return v && v.buf ? new Response(v.buf, { status: 200, headers: { 'Content-Type': v.ct } }) : null; } finally { db.close(); }
+}
 const PAGES = { '': HOME, 'index.html': 'index.html', 'index': 'index.html', 'words.html': 'words.html', 'words': 'words.html' };
 
 // ---------- 1. keeping the app on the device ----------
@@ -70,7 +84,7 @@ function sync() {   // one run at a time; safe to call as often as wanted
       const fc = await caches.open(FILES);
       for (const p of code) { const r = await sc.match(at_(p)); if (r) { await fc.put(at_(p), r); have[p] = files[p]; await sc.delete(at_(p)); } }
       for (const p of Object.keys(have)) if (!(p in files)) { await fc.delete(at_(p)); delete have[p]; }   // files that no longer exist
-      try { const sh2 = await caches.open(SHELL); for (const pg of ['index.html', 'words.html']) { const r = await fc.match(at_(pg)); if (r) await sh2.put(at_(pg), r); } } catch (e) {}
+      try { const sh2 = await caches.open(SHELL); for (const pg of ['index.html', 'words.html']) { const r = await fc.match(at_(pg)); if (r) { await shellPut(pg, r.clone()).catch(() => {}); await sh2.put(at_(pg), r); } } } catch (e) {}
       await meta('stage', {}); await meta('have', have);
       ver = { v: nv.v }; await meta('app-ver', ver); done += code.length;
       tell({ type: 'es-updated', v: nv.v });
@@ -214,9 +228,10 @@ self.addEventListener('fetch', e => {
     const pg = PAGES[rel];
     // opening the app: the kept page shows at once; the newer-version check is asked for by the page (message 'fresh') while its loading screen shows
     e.respondWith((async () => {
-      if (pg) { try { const sh3 = await caches.open(SHELL), h = await sh3.match(at_(pg)); if (h) return h; } catch (e) {} }   // the kept start page at once (no version check, no search in the big cache)
+      if (pg) { try { const q = await shellGet(pg); if (q) return q; } catch (e) {} }   // the kept start page at once from IndexedDB: nothing of the big Cache Storage is touched (see section 0)
+      if (pg) { try { const sh3 = await caches.open(SHELL), h = await sh3.match(at_(pg)); if (h) { shellPut(pg, h.clone()).catch(() => {}); return h; } } catch (e) {} }   // older copy kept only in the small cache: answered, and moved to IndexedDB for the next opening
       let a = await keep(FILES, new Request(at_(pg || rel), { headers: r.headers }), at_(pg || rel));
-      if (pg && ver && a.ok) caches.open(SHELL).then(c => c.put(at_(pg), a.clone())).catch(() => {});   // first open after the update: kept for the next one
+      if (pg && ver && a.ok) { shellPut(pg, a).catch(() => {}); caches.open(SHELL).then(c => c.put(at_(pg), a.clone())).catch(() => {}); }   // first open after the update: kept for the next one
       if (!a.ok && pg && pg !== HOME) a = await keep(FILES, new Request(at_(HOME)), at_(HOME));   // no internet and this page not kept: the app page
       return a;
     })().catch(gone));

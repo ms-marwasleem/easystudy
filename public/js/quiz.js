@@ -446,8 +446,10 @@ async function qLinkTry(bd,s,a,b){
   if(wb.dataset.k!==pb.dataset.k&&!(s.group&&(it.text2?s.items[+pb.dataset.k].text2===it.text2:it.pic&&s.items[+pb.dataset.k].word===it.word))){ const l=qLinkLine(bd,wb,pb,'qlj bad'); setTimeout(()=>l.remove(),500); return qBad([wb,pb]); }
   if(!qSetMoreAfter(s)) qz.busy=true; wb.classList.add('done'); pb.classList.add('done'); bd._pairs.push([wb,pb]);
   const l=qLinkLine(bd,wb,pb); if(anim){ const len=l.getTotalLength?l.getTotalLength():300; G.fromTo(l,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.35,ease:'power2.out'}); }
-  celebrate(pb); qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
-  if(qMore(s)) return; return qDone(s,run,900);
+  celebrate(pb); const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
+  if(qMore(s)) return;
+  try{ await said; }catch(_){}   // the LAST pair: wait until its word has really finished (loading + playing) before the next page / award can cut it
+  if(run!==qz.run) return; return qDone(s,run,900);
 }
 /* choice: tap the right word of the two; it gets a hand-drawn ring */
 async function qChoose(btn,k,q){
