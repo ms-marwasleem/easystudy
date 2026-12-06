@@ -246,9 +246,14 @@
      "audio": "../../phonics/rn/00b3a9653e.mp3"
     },
     {
-     "t": "re",
+     "t": "r",
      "ph": "rn:r",
      "audio": "../../phonics/rn/0164ae20cf.mp3"
+    },
+    {
+     "t": "e",
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/6303ecde94.mp3"
     }
    ],
    "audio": {

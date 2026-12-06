@@ -2,6 +2,8 @@
 .map-wrap{position:relative;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;cursor:grab;
   /* no book-page picture any more (Marwa 2026-11-04): the map sits straight on the background; the same border widths stay as plain padding so nothing moves */
   border:solid transparent;border-width:1.15rem 1.1rem 0 2.3rem;background:none}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
+/* map scene (Ahmed 2026-12-06, approved v3): bright meadow with a small school at the top centre, drawn as 3 light pictures (data/mapbg: school, sky strip repeats sideways, meadow repeats both ways) at ONE fixed scale (405px per tile) on every screen; no filter, no shadow on repeated items (iPad). */
+#map{background:url(../data/mapbg/school.png) center 66px/84px auto no-repeat,url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow)}
 #map>.top{grid-row:1}#map>.map-wrap{grid-row:2;grid-column:1}#map>.mtabs{grid-row:3;margin-top:-.25rem}
 .map-wrap::-webkit-scrollbar{display:none}
 .map-wrap.drag{cursor:grabbing;user-select:none}
@@ -10,9 +12,9 @@
    map's grid cell, so its left edge lines up with the home button and the toggle's right edge with the star counter (Marwa 2026-11-05) */
 #map>.mtitle{grid-row:2;grid-column:1;align-self:start;position:relative;height:0;z-index:5;pointer-events:none}
 .mtitle>div{position:absolute;left:0;top:1.3rem;line-height:1.05;font-size:var(--fs-1rem)}
-.mtitle b{display:block;font-family:var(--f-title);font-weight:400;font-size:var(--fs-1p25em);color:var(--c-white);text-shadow:0 .08em .15em var(--map-mtitle-shadow)}
+.mtitle b{display:block;font-family:var(--f-title);font-weight:400;font-size:var(--fs-1p25em);color:var(--map-title-ink);text-shadow:0 0 .35em var(--map-title-glow),0 0 .15em var(--map-title-glow)}
 .mtitle b.ar{font-family:var(--f-ui);font-weight:800}
-.mtitle small{display:block;font-family:var(--f-ui);font-weight:600;font-size:var(--fs-p7em);color:var(--c-white);letter-spacing:.03em;text-shadow:0 .08em .15em var(--map-mtitle-shadow)}
+.mtitle small{display:block;font-family:var(--f-ui);font-weight:600;font-size:var(--fs-p7em);color:var(--map-title-ink);letter-spacing:.03em;text-shadow:0 0 .35em var(--map-title-glow),0 0 .15em var(--map-title-glow)}
 /* the big lettering (white, chunky, tilted letters) is kept for the unit books */
 .gt{font-family:var(--f-logo);font-weight:400;color:var(--map-gt-text);letter-spacing:.02em;text-shadow:0 0.05em 0 var(--ol),0.025em 0 0 var(--ol),-0.025em 0 0 var(--ol),0 -0.025em 0 var(--ol)}
 .gt .w{display:inline-block;white-space:nowrap}.gt i{font-style:normal;display:inline-block}
@@ -114,19 +116,19 @@
 .gl .js svg{display:block}
 .gl .jsoon{max-width:100%;white-space:nowrap}
 /* the lesson's name, small, under its circle (Marwa 2026-11-04) */
-.gname{display:block;max-width:100%;margin-top:.2rem;font-family:var(--f-title);font-size:var(--fs-p58rem);line-height:1.12;color:var(--c-white);text-shadow:0 .06rem .12rem var(--map-gname-shadow);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.gname{display:block;max-width:100%;margin-top:.2rem;font-family:var(--f-title);font-size:var(--fs-p58rem);line-height:1.12;color:var(--map-title-ink);text-shadow:0 0 .3em var(--map-title-glow),0 0 .12em var(--map-title-glow);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .gl.soon .gname{opacity:.55}
 /* tests / reviews / tools: the red sign (or the tool's name) with its label, straight after their lesson */
 .gt{gap:.2rem}
 .gc.gt{flex-direction:column-reverse;justify-content:flex-end;padding-top:1.05rem}   /* the test's name sits UNDER its icon, like the lesson names (Ahmed 2026-11-16) */
-.gc.gt small{font-family:var(--f-title);font-size:var(--fs-p58rem);line-height:1.12;color:var(--c-white);white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere;text-shadow:0 .06rem .12rem var(--map-gt-shadow)}   /* only the grid's test label: the unit book's word 'Unit' (.ubox b.gt small) stays white (Marwa 2026-11-04) */
+.gc.gt small{font-family:var(--f-title);font-size:var(--fs-p58rem);line-height:1.12;color:var(--map-title-ink);white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere;text-shadow:0 0 .3em var(--map-title-glow),0 0 .12em var(--map-title-glow)}   /* only the grid's test label: the unit book's word 'Unit' (.ubox b.gt small) stays white (Marwa 2026-11-04) */
 .gt .jex{display:block;width:2.2rem;height:2.2rem;padding:.35rem;box-sizing:border-box;border-radius:var(--r-p7rem);border:2px solid var(--sign-ex);background:linear-gradient(var(--c-paper2),var(--sign-ex-bg));color:var(--sign-ex);box-shadow:0 .15rem 0 var(--map-jex-shadow)}
 .gt .jex svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gt.tl small{display:none}.gt.tl .jex{background:var(--gear-img) center/100% 100% no-repeat;border:0;border-radius:var(--r-map-jex);box-shadow:none;color:var(--c-tool-ink);font-size:var(--fs-p78rem);font-weight:700;letter-spacing:.03em;line-height:1;white-space:nowrap;display:grid;place-items:center;width:3rem;height:3rem;padding:0}
 .gt b{font-weight:400}
 
 /* map view toggle (road / grid): a white icon at the top-right, its right edge under the star counter, same white as the subject title */
-.mview{position:absolute;right:0;top:1.3rem;width:2.1rem;height:2.1rem;padding:.2rem;border:0;background:none;cursor:pointer;color:var(--c-white);pointer-events:auto;filter:drop-shadow(0 .08rem .12rem var(--map-mview-shadow))}
+.mview{position:absolute;right:0;top:1.3rem;width:2.1rem;height:2.1rem;padding:.2rem;border:0;background:none;cursor:pointer;color:var(--map-title-ink);pointer-events:auto}
 .mview svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mview:active{transform:scale(.9)}
 

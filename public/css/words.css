@@ -467,3 +467,10 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
   .ew-home[data-n="4"],.ew-home[data-n="5"],.ew-home[data-n="6"],.ew-home[data-n="7"],.ew-home[data-n="8"]{flex-direction:row;flex-wrap:wrap;align-content:center;gap:clamp(.5rem,2vw,1.2rem)}
   .ew-home[data-n="4"] .ew-subj,.ew-home[data-n="5"] .ew-subj,.ew-home[data-n="6"] .ew-subj,.ew-home[data-n="7"] .ew-subj,.ew-home[data-n="8"] .ew-subj{width:min(44cqw,calc((100cqh - 4cqh - 2.2rem)/2.4));min-width:0}
 }
+
+/* floating start button (Ahmed 2026-12-06): fixed to the bottom of the picking screen, the count lives inside it in small light grey, the label is bolder; the page keeps a safe space at the end so the last content is never covered */
+#ewTestBody{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+#ewTestBody .ewt-go{position:sticky;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:20;margin:1rem auto 0;pointer-events:none}
+#ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(78%,18rem);padding-block:.45rem}
+#ewTestBody .ewt-lbl{font-weight:800}
+#ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}

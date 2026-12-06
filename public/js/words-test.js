@@ -22,7 +22,7 @@ function ewtDraw(s){
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson;
     return `<div class="ew-lrow${L?'':' solo'}"><button class="ew-lsq ewt-pick${L?'':' soon'}" data-k="l${l.id}" ${L?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${dir}">${l.name}</span>${L?'':'<i>قريبًا</i>'}</button>`+
       (L?`<div class="ew-words">${L.vocab.map(v=>`<button class="ew-wsq ewt-pick" data-k="w${v.key}" aria-label="${v.word}"><span class="ew-wimg">${v.img?`<img src="${v.img}" alt=""${/\.png$/i.test(v.img)?' class="cut"':''}>`:''}</span><b dir="${dir}">${v.word}</b></button>`).join('')}</div>`:'')+`</div>`; }).join('')+`</div></section>`).join('')}</div>
-  <div class="ewt-go"><span class="ewt-sum"></span><button class="ewt-start pill green">${learn?'ابدأ التعلم':'ابدأ الاختبار'}</button></div>`;
+  <div class="ewt-go"><button class="ewt-start pill green"><b class="ewt-lbl">${learn?'ابدأ التعلم':'ابدأ الاختبار'}</b><small class="ewt-sum"></small></button></div>`;
   body.classList.toggle('ewt-ar',ar);
   const tf=$('#ewtFold',body); tf.addEventListener('click',()=>{ blip(600); const c=tf.dataset.mode==='close'; $$('.ewt-unit',body).forEach(u=>u.classList.toggle('closed',c)); tf.dataset.mode=c?'open':'close'; tf.setAttribute('aria-label',c?'فتح الكل':'إغلاق الكل'); });
   ewtPaint();

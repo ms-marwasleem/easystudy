@@ -172,9 +172,14 @@
      "audio": "../../phonics/rn/87eada3291.mp3"
     },
     {
-     "t": "ke",
+     "t": "k",
      "ph": "rn:k",
      "audio": "../../phonics/rn/189e83b7c7.mp3"
+    },
+    {
+     "t": "e",
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/6303ecde94.mp3"
     }
    ],
    "audio": {

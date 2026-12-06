@@ -114,9 +114,14 @@
      "audio": "../../phonics/rn/87eada3291.mp3"
     },
     {
-     "t": "ve",
+     "t": "v",
      "ph": "rn:v",
      "audio": "../../phonics/rn/d9e095dcd3.mp3"
+    },
+    {
+     "t": "e",
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/6303ecde94.mp3"
     }
    ],
    "audio": {

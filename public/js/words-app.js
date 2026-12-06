@@ -1,4 +1,4 @@
-const EW_BUILD='d8c0790343';
+const EW_BUILD='28d02a4b56';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -2935,6 +2935,28 @@ const Q_ARR='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
 const Q_KEY='<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h1M11.5 10h1M16.5 10h1M8 14h8"/></svg>';
 const Q_TICK='<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg>', Q_CROSS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
+/* Ahmed 2026-12-05: in Math multiple choice (mcq) with 3+ NUMBER choices the book data had the right answer in the middle almost always (326 of 410), so the child just tapped the middle.
+   The position of the right choice is now planned per set, deterministic (seeded by the lesson file + set number, so a reload never reshuffles) and evenly spread: blocks of every position in a seeded order, never the same twice in a row.
+   The other choices keep their book order. Only number choices are moved (words keep the book's order); this changes the position only, never the data. English Math + Arabic Math identically. */
+function qAnsPlan(s,file){
+  if(s.type!=='mcq'||!/^math/.test(SUBJECT.id)) return null;
+  const isNum=x=>/^\s*[\d٠-٩]+([.,٫][\d٠-٩]+)?\s*$/.test(String(x));
+  const ok=it=>it.options&&it.options.length>=3&&Number.isInteger(it.answer)&&it.options.every(isNum); if(!s.items.some(ok)) return null;
+  let h=2166136261; for(const c of file+'#'+s.ex+'#'+s.page+'#'+(s.task||'')) h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const rnd=()=>{ h=(h+0x6D2B79F5)>>>0; let t=Math.imul(h^h>>>15,1|h); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  const out=[]; let last=-1;
+  while(out.length<s.items.length){ if(!ok(s.items[out.length])){ out.push(null); continue; } const n=s.items[out.length].options.length, blk=Array.from({length:n},(_,i)=>i);
+    for(let i=n-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [blk[i],blk[j]]=[blk[j],blk[i]]; }
+    if(blk[0]===last&&n>1) blk.push(blk.shift());
+    for(const b of blk){ while(out.length<s.items.length&&!ok(s.items[out.length])) out.push(null); if(out.length<s.items.length){ out.push(Math.min(b,s.items[out.length].options.length-1)); last=b; } } }
+  return out;
+}
+function qAnsPlace(q,to){   // move the right choice to position "to"; the others keep their order (optSay follows)
+  const a=q.answer, o=q.options.slice(), sy=q.optSay&&q.optSay.length===o.length?q.optSay.slice():null;
+  if(to==null||to===a) return; const mv=arr=>{ const x=arr.splice(a,1)[0]; arr.splice(to,0,x); return arr; };
+  q.options=mv(o); if(sy) q.optSay=mv(sy); q.answer=to;
+}
+
 async function qLoad(){
   const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id); if(!m) return false;
   const file=m.file.replace(/lesson\.json$/,'questions.json');
@@ -2956,8 +2978,9 @@ async function qLoad(){
     if(s.type==='sound'){ qz.all.push({set:s,si,k:0,items:s.items}); return; }   // "sound": all the pictures of the exercise on ONE page
     if((QM[s.type]||{}).onePage&&s.scene){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it})),askTask:1,word:' '}); return; }   // a model with onePage:1 (shade): ALL the things of the exercise (the book's side-by-side boxes, or one scene + table rows) on ONE page (Ahmed 2026-11-22)
     if(s.type==='qa'&&s.together){ qz.all.push({set:s,si,k:0,together:1,items:s.items.map(it=>({...it,audio:R(it.audio),ansAudio:it.ansAudio,pic:R(it.pic)}))}); return; }   // "together": all the question+answer pairs on one page
+    const posPlan=qAnsPlan(s,file);   // Ahmed 2026-12-05: the right answer must not always sit in the middle (see qAnsPlan)
     s.items.forEach((it,k)=>{
-    const q={...it,set:s,si,k,audio:R(it.audio)}; if(it.pics) q.pics=it.pics.map(R); if(it.picsTall) q.picsTall=it.picsTall.map(R); if(it.pic) q.pic=R(it.pic); qz.all.push(q); }); });
+    const q={...it,set:s,si,k,audio:R(it.audio)}; if(posPlan) qAnsPlace(q,posPlan[k]); if(it.pics) q.pics=it.pics.map(R); if(it.picsTall) q.picsTall=it.picsTall.map(R); if(it.pic) q.pic=R(it.pic); qz.all.push(q); }); });
   preloadImgs(qz.sets.flatMap(s=>[s.centerPic&&R(s.centerPic),...(s.items||[]).flatMap(it=>[...(it.pics||[]).map(R),it.pic&&R(it.pic)])]));
   qPick(qz.src); return true;
 }
@@ -3885,7 +3908,7 @@ function ewtDraw(s){
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson;
     return `<div class="ew-lrow${L?'':' solo'}"><button class="ew-lsq ewt-pick${L?'':' soon'}" data-k="l${l.id}" ${L?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${dir}">${l.name}</span>${L?'':'<i>قريبًا</i>'}</button>`+
       (L?`<div class="ew-words">${L.vocab.map(v=>`<button class="ew-wsq ewt-pick" data-k="w${v.key}" aria-label="${v.word}"><span class="ew-wimg">${v.img?`<img src="${v.img}" alt=""${/\.png$/i.test(v.img)?' class="cut"':''}>`:''}</span><b dir="${dir}">${v.word}</b></button>`).join('')}</div>`:'')+`</div>`; }).join('')+`</div></section>`).join('')}</div>
-  <div class="ewt-go"><span class="ewt-sum"></span><button class="ewt-start pill green">${learn?'ابدأ التعلم':'ابدأ الاختبار'}</button></div>`;
+  <div class="ewt-go"><button class="ewt-start pill green"><b class="ewt-lbl">${learn?'ابدأ التعلم':'ابدأ الاختبار'}</b><small class="ewt-sum"></small></button></div>`;
   body.classList.toggle('ewt-ar',ar);
   const tf=$('#ewtFold',body); tf.addEventListener('click',()=>{ blip(600); const c=tf.dataset.mode==='close'; $$('.ewt-unit',body).forEach(u=>u.classList.toggle('closed',c)); tf.dataset.mode=c?'open':'close'; tf.setAttribute('aria-label',c?'فتح الكل':'إغلاق الكل'); });
   ewtPaint();

@@ -216,9 +216,14 @@
      "audio": "../../phonics/rn/00383d8c33.mp3"
     },
     {
-     "t": "se",
+     "t": "s",
      "ph": "rn:z",
      "audio": "../../phonics/rn/c8abc0b953.mp3"
+    },
+    {
+     "t": "e",
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/6303ecde94.mp3"
     }
    ],
    "audio": {
@@ -294,9 +299,14 @@
      "audio": "../../phonics/rn/d5b0739ece.mp3"
     },
     {
-     "t": "se",
+     "t": "s",
      "ph": "rn:s",
      "audio": "../../phonics/rn/36c6ea4082.mp3"
+    },
+    {
+     "t": "e",
+     "ph": "rn:e",
+     "audio": "../../phonics/rn/6303ecde94.mp3"
     }
    ],
    "audio": {
