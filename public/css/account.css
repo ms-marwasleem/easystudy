@@ -181,7 +181,6 @@ html[data-theme="words"] [data-view="welcome"],html[data-theme="words"] body[dat
 #coinPop.pro .lksub{display:flex;flex-direction:column;gap:.6rem;align-items:stretch;border-top:1px solid var(--pb);padding-top:.9rem}
 #coinPop.pro .lksub h3{margin:0;font-size:var(--fs-1p15rem);font-weight:800;color:var(--pt)}
 #coinPop.pro .lksub p{margin:0}
-#coinPop.pro .lkor{display:none}
 #coinPop.pro .lkp s{color:var(--pm);font-weight:600;margin-inline-end:.3rem}
 #coinPop.pro .cpromo{color:var(--pm);font-weight:700;text-decoration:underline}
 #coinPop.pro .shgrid{gap:.6rem}

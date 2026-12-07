@@ -446,7 +446,7 @@
      "answer": 1,
      "pic": "../../pics/octopus.png",
      "audio": "../../en-shared/q/i-can-see-an-octopus.mp3",
-     "askAudio": "../../en-shared/q/askc-ca86d075bc.mp3"
+     "askAudio": "../../en-shared/q/askw-631eaeff08.mp3"
     },
     {
      "word": "This is a fish.",
@@ -458,7 +458,7 @@
      "answer": 0,
      "pic": "../../pics/fish.png",
      "audio": "../../en-shared/q/this-is-a-fish.mp3",
-     "askAudio": "../../en-shared/q/askc-11aef20d67.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     }
    ]
   },
@@ -514,7 +514,7 @@
      "answer": 1,
      "pic": "../../pics/fan-u5l4.png",
      "audio": "../../en-shared/q/i-can-see-a-fan.mp3",
-     "askAudio": "../../en-shared/q/askc-50489c98db.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "word": "This is an ostrich.",
@@ -526,7 +526,7 @@
      "answer": 1,
      "pic": "../../pics/ostrich-u4l2.png",
      "audio": "../../en-shared/q/this-is-an-ostrich.mp3",
-     "askAudio": "../../en-shared/q/askc-e5b3f0cd15.mp3"
+     "askAudio": "../../en-shared/q/askw-2d75afb833.mp3"
     }
    ]
   },
@@ -582,7 +582,7 @@
      "answer": 0,
      "pic": "../../pics/fox.png",
      "audio": "../../en-shared/q/i-can-see-a-fox.mp3",
-     "askAudio": "../../en-shared/q/askc-50489c98db.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "word": "This is a fork.",
@@ -594,7 +594,7 @@
      "answer": 1,
      "pic": "../../pics/fork-u4l2.png",
      "audio": "../../en-shared/q/this-is-a-fork.mp3",
-     "askAudio": "../../en-shared/q/askc-7c04b1c74c.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     }
    ]
   },

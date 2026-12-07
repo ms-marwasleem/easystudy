@@ -1,4 +1,4 @@
-const EW_BUILD='0603288880';
+const EW_BUILD='39f4607fef';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -399,7 +399,7 @@ function levelUp(id,isNew){
   const o=$('#levelUp'), t=$('#lvlTitle'); const word=tr(isNew?'Great!':'Super!'); t.textContent=word; t.dataset.t=word; const lvlBtn=(id,ic,w)=>{ const b=$('#'+id); b.innerHTML=`<i class="bic">${ICON[ic]}</i><span>${tr(w)}</span>`; };   // a small picture beside each word: the child understands by the shape (Ahmed 2026-12-04)
   lvlBtn('lvlAgain','restart','Again'); lvlBtn('lvlMap','map','Map'); lvlBtn('lvlNext','next','Next');
   $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
-  { const order=$$('#slots .slot').map(x=>x.dataset.p), at=order.indexOf(tab), nx=at>=0?order[at+1]:null; const nb=$('#lvlNext'); nb.hidden=!nx; nb.dataset.p=nx||''; nb.classList.toggle('rtl',typeof isAr==='function'&&isAr()); }   // Next = the tab after the one just finished (none after the last)
+  { const order=$$('#slots .slot').map(x=>x.dataset.p), at=order.indexOf(tab), nx=at>=0?order[at+1]:null; const nb=$('#lvlNext'); nb.hidden=false; nb.dataset.p=nx||''; nb.classList.toggle('rtl',typeof isAr==='function'&&isAr()); }   // Next = the tab after the one just finished (none after the last)
   { const sl=$('#slots'), n=sl.children.length; sl.style.setProperty('--n',n); sl.classList.toggle('n3',n<=3); sl.classList.toggle('many',n>3); }
   putCar($('#lvlCar'),'wow'); o.hidden=false; spinRays(o);
   if(!anim) return;
@@ -412,7 +412,9 @@ function levelUp(id,isNew){
 }
 $('#lvlAgain').addEventListener('click',()=>{ $('#levelUp').hidden=true; if(tab==='words'){ vs.i=0; vTeach(); } else if(tab==='read'&&LESSON&&LESSON.layout==='nahw'&&typeof nahwRestart==='function') nahwRestart(); else if(inQ()) showQuiz(0); else playFrom(0); });
 $('#lvlMap').addEventListener('click',()=>{ $('#levelUp').hidden=true; openMap(); });
-$('#lvlNext').addEventListener('click',()=>{ const p=$('#lvlNext').dataset.p; $('#levelUp').hidden=true; if(p) switchTab(p); });
+$('#lvlNext').addEventListener('click',()=>{ const p=$('#lvlNext').dataset.p; $('#levelUp').hidden=true; if(p){ switchTab(p); return; }
+  // the last tab of a lesson: Next = the next lesson of this subject (the same Next button in every subject), the map when there is none (Ahmed 2026-12-07)
+  const L=SUBJECT&&SUBJECT.lessons||[], i=L.findIndex(x=>LESSON&&x.id===LESSON.id), m=i>=0?L[i+1]:null; if(m) openLesson(m); else openMap(); });
 // each star (and its name) opens that part of the lesson: Lesson, Vocabulary or Questions
 $('#slots').addEventListener('click',e=>{ const s=e.target.closest('.slot'); if(!s) return; $('#levelUp').hidden=true; switchTab(s.dataset.p); });
 $('#levelUp').addEventListener('click',e=>{ if(!e.target.closest('button')){ $('#levelUp').hidden=true; if(tab==='read') showHint(rd.words[0]&&rd.words[0].el, LESSON.hints&&LESSON.hints.word, 400,'word'); } });
@@ -488,7 +490,11 @@ const KB={h:0,touch:false};
 function kbRoom(){ const vv=window.visualViewport, H=document.documentElement.clientHeight||innerHeight; if(!vv) return null;   // the page height without the keyboard (iPhone keeps it; innerHeight may follow the keyboard)
   return {top:vv.offsetTop,bottom:vv.offsetTop+vv.height,kb:Math.max(0,Math.round(H-vv.height-vv.offsetTop)),H}; }
 function kbPin(){ if(!KB.touch&&(scrollY||document.documentElement.scrollTop)) scrollTo(0,0); }
-function kbSync(){ const R=kbRoom(); if(!R) return; const h=R.kb>120?R.kb:0;
+// 2026-12-07 (Ahmed: leaving the app for another app and coming back made the bottom lesson tabs vanish): the phone keyboard can only be open while a text box is focused.
+// After coming back, the phone may report a stale/short viewport or miss the keyboard-closed event, which left body.kb-open / ws-typing stuck (they hide the bottom bar).
+const kbEditing=()=>{ const t=document.activeElement; return !!(t&&t.matches&&t.matches('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=""],[contenteditable="true"]')); };
+function kbResume(){ if(kbEditing()) return; KB.h=0; document.documentElement.style.removeProperty('--kb'); document.body.classList.remove('kb-open','ws-typing','ws-tight'); if(typeof wsKeep==='function') wsKeep(); kbPin(); }
+function kbSync(){ const R=kbRoom(); if(!R) return; const h=(R.kb>120&&kbEditing())?R.kb:0;
   if(h!==KB.h){ KB.h=h; document.documentElement.style.setProperty('--kb',h+'px'); document.body.classList.toggle('kb-open',!!h); if(h) setTimeout(kbShow,60); }
   kbPin(); }
 // the text box being written in stands in the room above the keyboard (its label too), scrolled smoothly inside its own screen
@@ -502,6 +508,9 @@ function kbShow(){ const t=document.activeElement; if(!kbField(t)) return; const
   if(Math.abs(d)>2) sc.scrollTo({top:sc.scrollTop+d,behavior:calm?'auto':'smooth'}); }   // an exact place (called again while it slides, it never overshoots)
 if(window.visualViewport){ visualViewport.addEventListener('resize',kbSync); visualViewport.addEventListener('scroll',kbSync); }
 addEventListener('scroll',()=>{ if(KB.h) kbPin(); },{passive:true});
+{ const back=()=>{ kbResume(); if(!KB.touch) scrollTo(0,0); [60,350,900].forEach(t=>setTimeout(kbResume,t)); };
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ const t=document.activeElement; if(kbEditing()&&t.blur) t.blur(); } else back(); });
+  addEventListener('pageshow',back); addEventListener('focus',back); }
 document.addEventListener('touchstart',()=>{ KB.touch=true; },{passive:true,capture:true});
 document.addEventListener('touchend',()=>{ KB.touch=false; setTimeout(kbPin,30); },{passive:true,capture:true});
 document.addEventListener('touchcancel',()=>{ KB.touch=false; },{passive:true,capture:true});
@@ -936,49 +945,28 @@ function shareGo(k,text,url){ if(text==null){ text=CS().shareText||CS().appName|
   if(k==='ms'){ try{ navigator.clipboard.writeText((text+' '+(url||'')).trim()); }catch(x){} COPIED=!shareMobile(); }   // Messenger cannot take a text: the full message is copied, the parent pastes it there
   if(/^https?:/.test(h)) window.open(h,'_blank'); else location.href=h; }
 let COPIED=false;
-// the popup with the four buttons; onGo(key) runs when one is tapped (the share check starts there)
-function sharePick(onGo,after,noPay){ const w=wallet(), p=noPay?0:sharePays(w);
-  coinPopPro(`<h2 class="outline">${CT('ادعو صديق','Invite a friend')}</h2><p class="msg-text">${CT('اختار التطبيق، وبعدين اختار صاحبك وابعت الرسالة من جواه','Pick an app, then choose your friend and send the message there')}</p>
-    <div class="shgrid">${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${CT(a[1],a[2])}</span></button>`).join('')}</div>${p?`<p class="msg-text shpay">${CT('+'+num(p)+' كريدت لكل مشاركة','+'+num(p)+' credit per share')}</p>`:''}`, pp=>{
-    $$('[data-sh]',pp).forEach(b=>b.addEventListener('click',()=>{ if(onGo) onGo(b.dataset.sh); shareGo(b.dataset.sh); }));
-    if(after) $('.popx',pp).addEventListener('click',after); }); }
-// how many credits one share pays now (0 = today's cap of shares is reached)
-function sharePays(w){ const C=CS(), per=CV('shareCoins'), cap=CV('dailyCap'), day=new Date().toDateString(),
-    n=w.hist.filter(h=>h.k==='share'&&new Date(h.at).toDateString()===day).length;
-  return n<cap?per:0; }
-/* SHARE CHECK (Marwa 2026-11-05: "do the most we can to make sure the share happened"). A web page can never see inside WhatsApp / Facebook,
-   so the strongest proof on the device is: after the tap the app must really LEAVE (WhatsApp / Facebook / Messenger opened over it; for
-   "copy link" the parent goes to another app to paste) within a few seconds, stay away long enough to send (coins.shareMinSec, default 8 s),
-   and come BACK. A tap with no leaving, or a quick bounce back, pays nothing. On top: one pay per type per cooldownH, the day cap, and on the
-   server the per-account / device / IP limits plus the referral bonus (the only share that is fully proven: a new parent registers). */
+/* SHARE-TO-UNLOCK (Ahmed 2026-12-07, replaces the credits system): a locked lesson opens right after ONE share of THAT lesson. No credits, no counting, no daily cap.
+   The lock popup (lockTap below) shows the four app buttons; the share check = the app must really LEAVE (WhatsApp / Facebook / Messenger opened over it) within a few seconds,
+   stay away at least coins.shareMinSec (8 s) and come BACK; then the lesson opens. Switch: dashboard coins.enabled ("فتح الدروس بالشير"); off = no share button, subscribe only. */
 let SHR=null;
 const shareMin=()=>CV('shareMinSec')*1000;
-function shareArm(k,p,after){ const me=SHR={p,at:Date.now(),left:0,after}, copy=k==='ms'&&!shareMobile(), leaveIn=copy?60000:6000;
+function shareArm(k,ul,after){ const me=SHR={ul,at:Date.now(),left:0,after}, copy=k==='ms'&&!shareMobile(), leaveIn=copy?60000:6000;
   setTimeout(()=>{ if(SHR===me&&!SHR.left){ SHR=null; shareNote(copy?'copied':'no',after); } },leaveIn); }
-function shareStart(after){ const w=wallet(), p=sharePays(w);
-  if(!p) return sharePick(null,after);   // the day's shares are paid: the share still opens, no credits
-  sharePick(k=>shareArm(k,p,after),after); }
 document.addEventListener('visibilitychange',()=>{ if(!SHR) return;
   if(document.hidden){ if(!SHR.left) SHR.left=Date.now(); return; }
   if(!SHR.left) return; const s=SHR; SHR=null;
   if(Date.now()-s.left<shareMin()) return shareNote('short',s.after);
-  sharePay(s.after); });
-function sharePay(after){ const w=wallet(), p=sharePays(w); if(!p) return coinSheet(after);
-  w.bal+=p; w.hist.push({k:'share',n:p,at:Date.now()}); walletSave(w); paintHud();
-  apiCall('/share',{}).then(apiTake);   // the server pays again by its own rules and sends the true wallet
-  if(typeof chime==='function') chime(2);
-  coinPopPro(`<h2 class="outline">${CT('شكرًا!','Thank you!')}</h2>${balLine(w.bal)}<p class="msg-text">${CT(`أخدت ${CRED(p)} على المشاركة`,`You got ${CRED(p)} for sharing`)}</p><button class="pill green" data-ok>${CT('تمام','OK')}</button>`,
-    pp=>$('[data-ok]',pp).addEventListener('click',()=>coinSheet(after))); }
+  shareUnlocked(s.ul); });
+// the share happened: this lesson opens for this child (to 31 Aug like every opened lesson), no credits
+function shareUnlocked(ul){ if(!ul) return; const s=cGet(unlockKey(),[]); if(!s.includes(ul.id)) s.push(ul.id); cSet(unlockKey(),s); if(typeof subSeason==='function') subSeason();
+  coinClose(); lockBack=null; if(typeof chime==='function') chime(3); ul.onOpen&&ul.onOpen(); }
 function shareNote(why,after){
-  const txt={no:CT('ملحقناش نشوف المشاركة اتبعتت. ابعت الرسالة وارجع هنا عشان تاخد الكريدتس','We did not see the share go out. Send the message, then come back here to get the credits'),
-    short:CT('رجعت بسرعة قوي. ابعت الرسالة فعلًا وارجع هنا عشان تاخد الكريدتس','You came back too fast. Really send the message, then come back here for the credits'),
-    cap:CT('خلصت مشاركات النهارده (٢٠). كمّل بكرة','You reached today\'s 20 shares. Continue tomorrow'),
-    copied:CT('الرابط اتنسخ. الصقه في محادثة أو جروب وابعته، وارجع هنا عشان تاخد الكريدتس','The link is copied. Paste it in a chat or group and send it, then come back here for the credits')}[why];
-  coinPopPro(`<h2 class="outline">${why==='copied'?CT('اتنسخ','Copied'):why==='cap'?CT('كفاية النهارده','Enough for today'):CT('لسه','Not yet')}</h2><p class="msg-text">${txt}</p><button class="pill green" data-ok>${CT('تمام','OK')}</button>`,
-    pp=>$('[data-ok]',pp).addEventListener('click',()=>why==='copied'?coinClose():coinSheet(after))); }
-const shareGrid=()=>`<div class="shgrid">${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${CT(a[1],a[2])}</span></button>`).join('')}</div>`;
-// the credits popup: the message is built from the dashboard numbers (credits per share, shares per day), then ONE button per app
-// Ahmed 2026-11-20: "share the app" and "invite a friend" were two screens with the same content; both open the invite page now (its buttons keep the credits-per-share rule)
+  const txt={no:CT('ملحقناش نشوف المشاركة اتبعتت. ابعت الرسالة وارجع هنا عشان الدرس يتفتح','We did not see the share go out. Send the message, then come back here to open the lesson'),
+    short:CT('رجعت بسرعة قوي. ابعت الرسالة فعلًا وارجع هنا عشان الدرس يتفتح','You came back too fast. Really send the message, then come back here to open the lesson'),
+    copied:CT('الرابط اتنسخ. الصقه في محادثة أو جروب وابعته، وارجع هنا عشان الدرس يتفتح','The link is copied. Paste it in a chat or group and send it, then come back here to open the lesson')}[why];
+  coinPopPro(`<h2 class="outline">${why==='copied'?CT('اتنسخ','Copied'):CT('لسه','Not yet')}</h2><p class="msg-text">${txt}</p><button class="pill green" data-ok>${CT('تمام','OK')}</button>`,
+    pp=>$('[data-ok]',pp).addEventListener('click',()=>why==='copied'&&!after?coinClose():(after?after():coinClose()))); }
+// "invite a friend" from the account page = the same app buttons, no rewards
 function coinSheet(after){ coinClose(); invitePage(null,after); }
 
 /* ---------- INVITE A FRIEND (Ahmed 2026-11-17) — account page row "دعوة صديق" ----------
@@ -1001,79 +989,46 @@ async function inviteEnsure(){
   return false; }
 function invitePage(tried,after){
   let o=$('#invPage'); if(!o){ o=el('div','acctpage',''); o.id='invPage'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Invite a friend'); document.body.append(o); }
-  const A=window.ACCOUNT||{}, ok=!!(A.ref&&A.token), url=ok?shareLink():'', R=CS().referral||{}, n=Math.max(0,+R.subCoins||0), n0=R.on===false?0:Math.max(0,+R.coins||0),
-    HH=((wallet().hist)||[]), sg=HH.filter(h=>h.k==='ref'||h.k==='referral'), sb=HH.filter(h=>h.k==='refsub'), tot=a=>a.reduce((x,h)=>x+(+h.n||0),0);
+  const A=window.ACCOUNT||{}, ok=!!(A.ref&&A.token), url=ok?shareLink():'';
   const wait=!ok&&tried!=='done';
-  const C=CS(), per=CV('shareCoins'), cap=CV('dailyCap'), pay=sharePays(wallet()), CI=x=>`<bdi class="cre cinl" dir="ltr"><span class="cico">${COIN}</span>${EN(x)}</bdi>`;
-  const steps=[['ابعت لينكك لأصحابك',''],...(n0?[[`لما صديقك يسجّل حساب جديد من لينكك هتاخد ${CI(n0)} كريدت`,'']]:[]),...(n?[[`ولما صديقك يشترك اشتراك مدفوع هتاخد ${CI(n)} كريدت`,'']]:[]),...(per?[[`كل مرة تشارك التطبيق هتاخد ${CI(per)} كريدت${cap?` (لحد ${num(cap)} مشاركة في اليوم)`:''}`,'']]:[])];
   o.innerHTML=`<div class="ac-top"><button class="rb ac-back inv-back" aria-label="Back">${ICON.back}</button><h2>دعوة صديق</h2></div>
-    <div class="ac-in inv-card"><section class="ac-card inv-hero"><i class="inv-ic">${ACH.inv}</i><h3>شارك لينكك واكسب كريدتس</h3><p>كل ما صاحب ليك يستخدم التطبيق من لينكك، رصيدك بيزيد.</p></section>
-      <section class="ac-card"><h3>إزاي بتكسب؟</h3><ol class="inv-steps">${steps.map(x=>`<li><i></i><span>${x[0]}</span></li>`).join('')}</ol></section>
+    <div class="ac-in inv-card"><section class="ac-card inv-hero"><i class="inv-ic">${ACH.inv}</i><h3>شارك لينكك مع أصحابك</h3><p>ابعت لينك التطبيق لأي صاحب ليك.</p></section>
       <section class="ac-card">${ok?`<label class="inv-l"><span>لينكك</span></label><div class="inv-row"><input class="inv-url" type="text" readonly dir="ltr" value="${wlEsc(url)}"><button class="pill green inv-copy" type="button">نسخ</button></div><p class="pf-ok inv-ok" hidden>اتنسخ</p>
-        <p class="inv-or">أو ابعته على</p>${per?`<p class="inv-note">${pay?'ابعت الرسالة فعلًا وارجع هنا عشان الكريدتس تتحسب':'خلصت مشاركات النهارده، لسه تقدر تشارك من غير كريدتس'}</p>`:''}<div class="inv-apps">${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${a[1]}</span></button>`).join('')}</div>`
+        <p class="inv-or">أو ابعته على</p><div class="inv-apps">${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${a[1]}</span></button>`).join('')}</div>`
       :wait?`<p class="inv-wait">جاري تجهيز لينكك…</p>`
-      :`<p class="wl-err">مقدرناش نجهز لينكك دلوقتي. اتأكد إنك متصل بالإنترنت وجرب تاني.</p><button class="pill green inv-retry" type="button">جرب تاني</button>`}</section>
-      <div class="inv-st2"><div class="ac-card"><small>كريدتس من تسجيل الأصدقاء</small><b>${num(tot(sg))}</b><em>${num(sg.length)} صديق</em></div><div class="ac-card"><small>كريدتس من اشتراك الأصدقاء</small><b>${num(tot(sb))}</b><em>${num(sb.length)} اشتراك</em></div></div></div>`;
+      :`<p class="wl-err">مقدرناش نجهز لينكك دلوقتي. اتأكد إنك متصل بالإنترنت وجرب تاني.</p><button class="pill green inv-retry" type="button">جرب تاني</button>`}</section></div>`;
   $('.inv-back',o).addEventListener('click',()=>{ o.hidden=true; if(after) after(); });
   const cp=$('.inv-copy',o), rt=$('.inv-retry',o);
   if(cp) cp.addEventListener('click',async()=>{ const f=$('.inv-url',o), t=(CS().shareText||'')+' '+url; try{ await navigator.clipboard.writeText(t.trim()); }catch(e){ f.select(); try{ document.execCommand('copy'); }catch(x){} } $('.inv-ok',o).hidden=false; });
-  $$('[data-sh]',o).forEach(b=>b.addEventListener('click',()=>{ const pp=sharePays(wallet()); if(pp) shareArm(b.dataset.sh,pp,after); shareGo(b.dataset.sh); }));
+  $$('[data-sh]',o).forEach(b=>b.addEventListener('click',()=>{ shareGo(b.dataset.sh); }));
   if(rt) rt.addEventListener('click',()=>invitePage(null,after));
   if(!tried) document.body.append(o); o.hidden=false; if(!tried) pop('.ac-card',{y:14});
   if(!ok&&!tried) inviteEnsure().then(g=>{ if(!o.hidden) invitePage('done',after); }); }
 
-/* ---------- the parent's credits page (children popup -> "رصيدي") — total, from shares, from invites, then the history ---------- */
-const HK={gift:['هدية التسجيل','Sign-up gift'],share:['مشاركة','Share'],ref:['ولي أمر سجّل من رابطك','A parent joined from your link'],refsub:['اشتراك من دعوتك','A friend subscribed from your link'],referral:['ولي أمر سجّل من رابطك','A parent joined from your link'],
-  promo:['تفعيل بكود','Code activated'],'unlock-lesson':['فتح درس','Unlocked a lesson'],'unlock-unit':['فتح وحدة','Unlocked a unit']};
-function histName(h){ const b=HK[h.k]||[h.k,h.k]; let x=CT(b[0],b[1]);
-  if(h.k==='promo') x+=': '+promoWhat(h.id);
-  if(h.k==='refsub'&&h.who) x+=': '+h.who;
-  if(h.id&&h.k==='unlock-lesson'){ const l=lessonOf(h.id), s=subjOf(h.id); if(l) x+=': '+(s?s.name+' · ':'')+(l.title||''); }
-  if(h.id&&h.k==='unlock-unit'){ const p=h.id.split(':'), s=subjOf(h.id); x+=': '+(s?s.name+' · ':'')+CT('الوحدة ','Unit ')+num(p[2]||''); }
-  return x; }
-function creditBtn(){ return coinsOn()?`<button class="pill yellow wl-big wl-cred"><span class="wl-ar">${CT('رصيدي:','My credits:')} ${CRED(coinBal())}</span><small>${CT('اجمع كريدتس وافتح دروس','Earn credits, open lessons')}</small></button>`:''; }
-function creditsPage(){ parentGate(()=>{
-  let o=$('#credPage'); if(!o){ o=el('div','acctpage',''); o.id='credPage'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Credits'); document.body.append(o); }
-  const w=wallet(), H=w.hist||[], sum=f=>H.filter(f).reduce((a,h)=>a+(+h.n||0),0);
-  const sh=sum(h=>h.k==='share'), inv=sum(h=>h.k==='ref'||h.k==='referral'||h.k==='refsub');
-  const dt=at=>{ try{ return new Date(at).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return ''; } };
-  o.innerHTML=`<div class="ac-top"><button class="rb ac-back cr-back" aria-label="Back">${ICON.back}</button><h2>رصيدي</h2></div>
-    <div class="ac-in"><section class="ac-card cr-tot"><small>إجمالي الكريدتس</small>${balLine(w.bal)}</section>
-      <div class="cr-cols"><div class="ac-card"><b>${num(inv)}</b><small>من الدعوات</small></div><div class="ac-card"><b>${num(sh)}</b><small>من المشاركة</small></div></div>
-      <section class="ac-card cr-cta"><h3>محتاج كريدتس أكتر؟</h3><p>ادعو أصحابك أو شارك التطبيق واكسب كريدتس تفتح بيها دروس جديدة.</p>
-        <div class="cr-btns"><button class="pill green cr-inv" type="button">دعوة أصدقاء</button><button class="pill cream cr-share" type="button">شارك التطبيق</button></div></section>
-      <section class="ac-card"><h3>السجل</h3><div class="cr-hist">${H.slice().reverse().map(h=>`<div class="crow"><span class="cpm ${h.k==='promo'?'p':h.n<0?'m':'p'}">${h.k==='promo'?'✓':h.n<0?'−':'+'}</span><span class="cn"><b>${wlEsc(histName(h))}</b><small>${dt(h.at)}</small></span>${h.k==='promo'?'':`<span class="ca ${h.n<0?'m':'p'}" dir="ltr">${h.n<0?'-':'+'}${num(Math.abs(h.n))}</span>`}</div>`).join('')||'<p class="cnote">لسه مفيش حاجة</p>'}</div></section></div>`;
-  $('.cr-back',o).addEventListener('click',()=>o.hidden=true);
-  $('.cr-inv',o).addEventListener('click',()=>invitePage());
-  $('.cr-share',o).addEventListener('click',()=>coinSheet(creditsPage));
-  document.body.append(o); o.hidden=false; pop('.ac-card',{y:14}); }); }
-
-/* ---------- a tap on a locked lesson / unit ----------
-   kind 'lesson': open this lesson (lessonCost), or its whole unit (unitCost) when unitCost is set; a free pick when the policy gives picks.
-   kind 'unit':   open the whole unit (unitCost). Credits off, or no price = "this opens later". onOpen() redraws the map. */
+/* ---------- a tap on a locked lesson (Ahmed 2026-12-07: share-to-unlock, NO credits) ----------
+   kind 'lesson': popup "إنت على الباقة المجانية": (1) share THIS lesson (WhatsApp / Facebook / Messenger / Telegram) and it opens right after the share (dashboard coins.enabled = on);
+   (2) beneath, the term subscription (every subject + lesson to 31 Aug) when subscriptions are on. Neither on / kind 'unit' = "this opens later". onOpen() redraws the map. */
 function lockTap(kind,item,cost,art,onOpen){
-  const C=CS(), title=CT('مقفول','Locked');
+  const title=CT('إنت على الباقة المجانية','You are on the free plan');
   const kid=typeof kidNow==='function'?kidNow():null, subOk=kind==='lesson'&&!!kid&&typeof subIsOn==='function'&&subIsOn()&&typeof subTermsFor==='function'&&subTermsFor(kid).some(x=>x[0]===subTermNow());
-  if(kind!=='lesson'||(!coinsOn()&&!subOk)){ message(title,kind==='lesson'&&cost?CT(`تفتحه بـ ${COINTXT(cost)}`,`Open it with ${COINTXT(cost)}!`):CT('ده هيتفتح قريبًا','This opens later!'),art); return; }
-  const lid='l:'+item.id, lc=cost||CV('lessonCost');   // credits open LESSONS only (Ahmed 2026-11-11): no whole-unit buy, no sign-up gift
-  const done=()=>{ coinClose(); paintHud(); if(typeof chime==='function') chime(3); onOpen&&onOpen(); };
-  const again=()=>lockTap(kind,item,cost,art,onOpen);
-  parentGate(()=>{ const bal=coinBal(), ok=bal>=lc, on=coinsOn(), t=subTermNow(), pr=subOk?subPrice(kid.grade||'p1',t):null;
-    const tn=(SUBT_ALL.find(x=>x[0]===t)||[])[1]||'';
-    coinPopPro(`<h2 class="outline">${title}</h2><div class="lkart">${art||''}</div>
-      ${on?`${balLine(bal)}
-      <button class="pill ${ok?'green':'cream off'} cbuy" data-l${ok?'':' disabled aria-disabled="true"'}><span>${CT('افتح الدرس بـ','Open the lesson for')} ${CRE(lc)}</span></button>
-      ${ok?'':`<p class="msg-text clow">${CT('رصيدك لا يكفي','Not enough credits')}</p>`}
-      <button class="pill cream" data-more>${CT('اجمع','Get')} Credits</button>`:''}
-      ${subOk?`<div class="lksub">${on?`<div class="lkor"><span>${CT('أو','or')}</span></div>`:''}<h3>${CT('اشترك في','Subscribe to')} ${tn}</h3>
-        <p class="msg-text">${CT('كل المواد لـ','All subjects for')} <b>${wlEsc(kid.name)}</b> · <bdi dir="ltr" class="lkp">${pr.disc?`<s>${EN(pr.price)}</s> `:''}${EN(pr.fin)}</bdi> ${CT('جنيه','EGP')}</p>
-        <button class="pill ${on?'':'green'} lkbtn" data-sub>${CT('اشترك الآن','Subscribe now')}</button></div>`:''}
-      ${on?promoLine():''}`, p=>{
-      if(on) promoWire(p,onOpen);
-      const l=$('[data-l]',p);
-      if(l) l.addEventListener('click',()=>{ if(coinBal()<lc) return; addUnlock(lid,lc,'unlock-lesson'); done(); });
-      const m=$('[data-more]',p); if(m) m.addEventListener('click',()=>coinSheet(again));
-      const b=$('[data-sub]',p); if(b) b.addEventListener('click',()=>{ coinClose(); subBuy(kid.id,t,again,onOpen); }); }); });
+  const shOk=kind==='lesson'&&coinsOn()&&!!item&&!!item.id;
+  if(!shOk&&!subOk){ message(CT('مقفول','Locked'),CT('ده هيتفتح قريبًا','This opens later!'),art); return; }
+  const lid='l:'+item.id, again=()=>lockTap(kind,item,cost,art,onOpen), t=subTermNow(), pr=subOk?subPrice(kid.grade||'p1',t):null, tn=subOk?((SUBT_ALL.find(x=>x[0]===t)||[])[1]||''):'';
+  coinPopPro(`<div class="lkart">${art||''}</div><h2 class="outline">${title}</h2>
+    ${shOk?`<p class="msg-text lkmsg">${CT('شارك','Share')} <b>${CT('الدرس ده','this lesson')}</b>${CT('، ابعته لصاحبك. أول ما ترجع، الدرس هيتفتح','. Send it to a friend. As soon as you come back, the lesson opens')}</p>
+      <button class="pill lkshare" data-share>${CT('شارك','Share')}</button>
+      <div class="shgrid lkapps" hidden>${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${CT(a[1],a[2])}</span></button>`).join('')}</div>`:''}
+    ${subOk?`<div class="lksub">${shOk?`<div class="lkor"><span>${CT('أو','or')}</span></div>`:''}
+      <p class="msg-text">${CT('اشترك مرة واحدة وافتح','Subscribe once and open')} <b>${CT('الترم كله: كل المواد وكل الدروس المتاحة','the whole term: every subject and every available lesson')}</b> ${CT('طول السنة الدراسية لحد 31/8','for the whole school year, until 31/8')}<br><span class="lkstu">${pr.disc?`<bdi dir="ltr" class="lkp">${EN(pr.fin)}</bdi> ${CT('بدل','instead of')} <bdi dir="ltr" class="lkold">${EN(pr.price)}</bdi>`:`<bdi dir="ltr" class="lkp">${EN(pr.fin)}</bdi>`} ${CT('جنيه','EGP')} · ${tn}</span></p>
+      <button class="pill ${shOk?'':'green'} lkbtn" data-sub>${CT('اشترك','Subscribe')}</button></div>`:''}
+    ${promoLine()}`, p=>{
+    promoWire(p,onOpen);
+    const sb=$('[data-share]',p), ap=$('.lkapps',p);
+    if(sb) sb.addEventListener('click',()=>{ sb.hidden=true; ap.hidden=false; });
+    $$('[data-sh]',p).forEach(b=>b.addEventListener('click',()=>{
+      const txt=(CS().shareText||CS().appName||'EasyStudy')+(item.title?' — '+item.title:'');
+      shareArm(b.dataset.sh,{id:lid,onOpen},again); shareGo(b.dataset.sh,txt,shareLink()); }));
+    const b=$('[data-sub]',p); if(b) b.addEventListener('click',()=>parentGate(()=>{ coinClose(); subBuy(kid.id,t,again,onOpen); })); });
 }
 
 /* ---------- PROMO CODES (Marwa 2026-11-05) ----------
@@ -1473,7 +1428,7 @@ function kidMenu(){
     <div class="ac-in"><section class="ac-card ac-me"><i class="ac-meic">${ACH.user}</i><div><b>ولي الأمر</b>${[(a.email&&!/@phone\.local$/.test(a.email))?a.email:'',a.phone].filter(Boolean).map(x=>`<small dir="ltr">${wlEsc(x)}</small>`).join('')}</div></section>
     <section class="ac-card"><h3>الطلاب</h3><div class="ac-kids">${kids().map(k=>`<div class="ac-kid${cur&&k.id===cur.id?' on':''}"><button class="ac-pic" data-kid="${k.id}" aria-label="${wlEsc(k.name)}">${wlAv(k)}</button><button class="ac-pen" data-edit="${k.id}" aria-label="Edit ${wlEsc(k.name)}">${ICON.pencil}</button><button class="ac-del" data-del="${k.id}" aria-label="Delete ${wlEsc(k.name)}">${ACH.trash}</button><b>${wlEsc(k.name)}</b><small>${wlEsc(gradeLabel(k.grade))}</small></div>`).join('')}
       <div class="ac-kid"><button class="ac-pic ac-add" aria-label="Add a child">${ICON.plus}</button><b>إضافة طالب</b></div></div></section>
-    <div class="arows">${wlRow('ac-prof',ACH.user,'الملف الشخصي','')}${typeof coinsOn==='function'&&coinsOn()?wlRow('wl-cred',ACH.coin,'رصيدي',CRED(coinBal())):''}${typeof invitePage==='function'?wlRow('ac-inv',ACH.inv,'دعوة صديق',''):''}${(typeof subIsOn==='function'&&(subIsOn()||subHasAny()))?wlRow('ac-subs',ACH.card,'اشتراكاتي',''):''}${wlRow('ac-news',ACH.bell,'الإشعارات',subNews().length?num(subNews().length)+' جديد':'')}${typeof acctExtraRows==='function'?acctExtraRows():''}</div></div>`;
+    <div class="arows">${wlRow('ac-prof',ACH.user,'الملف الشخصي','')}${typeof invitePage==='function'?wlRow('ac-inv',ACH.inv,'دعوة صديق',''):''}${(typeof subIsOn==='function'&&(subIsOn()||subHasAny()))?wlRow('ac-subs',ACH.card,'اشتراكاتي',''):''}${wlRow('ac-news',ACH.bell,'الإشعارات',subNews().length?num(subNews().length)+' جديد':'')}${typeof acctExtraRows==='function'?acctExtraRows():''}</div></div>`;
   $('.ac-back',o).addEventListener('click',()=>o.hidden=true);
   $$('[data-kid]',o).forEach(b=>b.addEventListener('click',()=>{ o.hidden=true; kidSwitch(b.dataset.kid); }));
   $$('[data-edit]',o).forEach(b=>b.addEventListener('click',()=>{ o.hidden=true; openKidEdit(b.dataset.edit); }));
@@ -1484,7 +1439,6 @@ function kidMenu(){
   $('.ac-news',o).addEventListener('click',notifsPage);
   { const ib=$('.ac-inv',o); if(ib) ib.addEventListener('click',invitePage); }
   if(typeof acctExtraBind==='function') acctExtraBind(o);   // the other app's own rows (Easy Words: the report)
-  const cb=$('.wl-cred',o); if(cb) cb.addEventListener('click',()=>{ creditsPage(); });   // the parent's credits (js/coins.js)
   syMenuButtons(o,()=>o.hidden=true);   // confirm the email / sign out (server only, js/sync.js)
   o.hidden=false; pop('.ac-card, .arow',{y:14});
 }
@@ -2489,7 +2443,7 @@ function wsParts(){ const a=document.activeElement, id=a&&a.id; if(!WS_IN.includ
 // how much of the screen the phone keyboard leaves: the visible top and bottom (page px). Inside a frame (preview) the phone does not tell the frame, so a touch screen guesses the keyboard.
 function framedTouch(){ try{ return window.top!==window&&matchMedia('(pointer:coarse)').matches; }catch(e){ return matchMedia('(pointer:coarse)').matches; } }
 let WS_GUESS=false;   // true while the room is only a guess (framed preview): then the keyboard never reports back, so nothing may react to scroll/resize events (that made the word jump up and down)
-function wsRoom(){ WS_GUESS=false; const vv=window.visualViewport, H=document.documentElement.clientHeight||innerHeight; if(!vv) return null;   // the page height without the keyboard (js/core.js kbRoom)
+function wsRoom(){ WS_GUESS=false; if(typeof kbEditing==='function'&&!kbEditing()) return null; const vv=window.visualViewport, H=document.documentElement.clientHeight||innerHeight; if(!vv) return null;   // the page height without the keyboard (js/core.js kbRoom)
   if(H-vv.height>120) return {top:vv.offsetTop,bottom:vv.offsetTop+vv.height};
   let framed=false; try{ framed=window.top!==window; }catch(e){ framed=true; }
   if(framed&&matchMedia('(pointer:coarse)').matches){ WS_GUESS=true; return {top:0,bottom:Math.round(H*(innerWidth>H?.42:.55))}; }
@@ -2911,13 +2865,34 @@ function penify(){
 const WM={cat:null,p:null,buf:{},busy:null,el:null,ov:null};
 const wmId=src=>{ let i=String(src||'').split('/').pop().replace(/\.(png|jpe?g|webp)(#\w+)?$/i,'').replace(/\.png#\w+$/i,''); return i.replace(/^al-u\d+l\d+-w-/,'').replace(/-u\d+l\d+$/,'').replace(/\.svg$/,''); };
 const wmLoad=()=>WM.p||(WM.p=fetch('data/motion/catalog.json').then(r=>r.ok?r.json():{pics:{}}).catch(()=>({pics:{}})).then(j=>{ WM.cat=j.pics||{}; return WM.cat; }));
-const WM_SFX={hopOut:['boing'],hopInPlace:['ribbit'],bounce:['thud'],eaten:['crunch'],drink:['gulp'],swim:['bubble'],flyAway:['flap'],launch:['vroom'],driveOut:['vroom'],walkOut:['step'],ring:['ring'],play:['chime'],wave:['flutter'],happy:['boing','chime'],shine:['chime'],grow:['sprout'],swing:['click'],shiver:['bubble'],rise:['whoosh'],fall:['whoosh'],wiggle:['squeak'],fingers:['flutter'],tada:['chime'],floatPop:['pop']};
+const WM_SFX={hopOut:['boing'],hopInPlace:['ribbit'],bounce:['thud'],eaten:['crunch'],drink:['gulp'],swim:['bubble'],flyAway:['flap'],launch:['vroom'],driveOut:['vroom'],walkOut:['step'],ring:['ring'],play:['chime'],wave:['flutter'],happy:['boing','chime'],shine:['chime'],grow:['sprout'],swing:['click'],shiver:['bubble'],rise:['whoosh'],fall:['whoosh'],wiggle:['squeak'],fingers:['flutter'],tada:['chime'],floatPop:['pop'],crawl:['tiptap'],biteApple:['crunchapple'],biteApricot:['chomp'],flex:['flex'],flex2:['flex'],bowShot:['click','draw','twang','whoosh'],byeBye:['laugh','flutter'],reachArms:['coo','boing'],rubBack:['rub'],bagBook:['zip','whoosh','pop'],bagFill:['plop','thud']};
+const WM_PICS='data/pics/';   // library pictures used as extra props (book, vegetables)
 function wmBuf(n){ if(WM.buf[n]) return WM.buf[n]; const c=ac(); if(!c) return Promise.resolve(null);
   return WM.buf[n]=fetch('data/motion/sfx/'+n+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>decodeSnd(c,b)).then(d=>{ WM.buf[n]=d; return d; }).catch(()=>{ delete WM.buf[n]; return null; }); }   // the promise is replaced by the decoded sound once it is ready
 // load the catalog and ONLY the sounds the open lesson's pictures use (called when the words tab opens, after the page is up)
 async function wordMotionWarm(vocab){ try{ const cat=await wmLoad(); const need=new Set(); (vocab||[]).forEach(v=>{ const m=cat[wmId(v.img)]; if(m) (WM_SFX[m]||[]).forEach(s=>need.add(s)); }); need.forEach(wmBuf); }catch(e){} }
 const wmPlay=n=>{ const b=WM.buf[n]; if(!b||typeof b.then==='function') return; const c=ac(); if(!c) return; try{ const s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(); }catch(e){} };
 const wmW=()=>innerWidth;
+
+// ---- pictures cut into parts (legs, forearm, hands...): an overlay laid exactly over the picture; the real picture is hidden meanwhile ----
+const wmPoly=pts=>'polygon('+pts.map(p=>(p[0]*100)+'% '+(p[1]*100)+'%').join(',')+')';
+const wmRect=(x0,y0,x1,y1,g)=>{ g=g||0; return [[x0-g,y0-g],[x1+g,y0-g],[x1+g,y1+g],[x0-g,y1+g]]; };   // g = grow a moving part a little over its hole, so no hairline gap shows
+// the whole picture EXCEPT the given parts (so a moving part leaves a gap, not a ghost copy)
+const wmHoles=holes=>'polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%'+holes.map(h=>','+h.concat([h[0]]).map(p=>(p[0]*100)+'% '+(p[1]*100)+'%').join(',')+',0% 0%').join('')+')';
+const wmPJ=()=>WM.pj||(WM.pj=fetch('data/motion/parts/parts.json').then(r=>r.ok?r.json():{}).catch(()=>({})));   // parts cut along the picture's own shape (tools: motion-proto/tools/cut_parts.py): data/motion/parts/<id>/{base,<part>}.png + pivots
+function wmNat(el){ return new Promise(ok=>{ if(el.tagName==='IMG'&&el.naturalWidth) return ok({w:el.naturalWidth,h:el.naturalHeight,src:el.currentSrc||el.src});
+  const src=el.dataset.src||(el.querySelector('.im')||{}).dataset&&el.querySelector('.im').dataset.src; const i=new Image(); i.onload=()=>ok({w:i.naturalWidth,h:i.naturalHeight,src:i.src}); i.onerror=()=>ok(null); i.src=src; }); }
+function wmParts(el,nat){
+  const isI=el.tagName==='IMG', wrap=isI?el.parentNode:el, bw=isI?el.offsetWidth:el.clientWidth, bh=isI?el.offsetHeight:el.clientHeight, bl=isI?el.offsetLeft:0, bt=isI?el.offsetTop:0;
+  const k=Math.min(bw/nat.w,bh/nat.h), W=nat.w*k, H=nat.h*k;
+  const ov=document.createElement('div'); ov.style.cssText=`position:absolute;left:${bl+(bw-W)/2}px;top:${bt+(bh-H)/2}px;width:${W}px;height:${H}px;pointer-events:none;overflow:visible`; wrap.appendChild(ov); WM.ov=ov;
+  if(isI) el.style.visibility='hidden'; else { const im=el.querySelector('.im'); if(im){ im.style.visibility='hidden'; WM.hid=im; } }
+  const layer=(clip,org,z)=>{ const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;background:url("${nat.src}") 0 0/100% 100% no-repeat;${clip?'clip-path:'+clip+';':''}${org?'transform-origin:'+(org[0]*100)+'% '+(org[1]*100)+'%;':''}${z!=null?'z-index:'+z+';':''}`; ov.appendChild(d); return d; };
+  const prop=(src,x,y,w,o)=>{ const d=document.createElement('img'); d.src=WM_PICS+src; d.style.cssText=`position:absolute;left:${x*W}px;top:${y*H}px;width:${w*W}px;height:auto;${o||''}`; ov.appendChild(d); return d; };
+  // a cut part (data/motion/parts/<id>/<name>.png, same canvas as the picture, so it lines up at 100%): pivot from parts.json
+  const part=(id,name,z)=>{ const pv=(WM.pjv&&WM.pjv[id]&&WM.pjv[id].parts[name]||{pivot:[.5,.5]}).pivot; const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;background:url("data/motion/parts/${id}/${name}.png") 0 0/100% 100% no-repeat;transform-origin:${pv[0]*100}% ${pv[1]*100}%;${z!=null?'z-index:'+z+';':''}`; ov.appendChild(d); return d; };
+  return {ov,W,H,layer,prop,part};
+}
 const WMM={
   hopOut(el,tl,A){ const w=wmW(); for(let i=0;i<3;i++){ const x=(i+1)*w*.4; tl.call(()=>A('boing')).to(el,{y:-80-i*40,x:x-w*.2,rotation:8,duration:.28,ease:'power2.out'}).to(el,{y:0,x:x,rotation:0,duration:.26,ease:'power2.in'}).to(el,{scaleY:.85,scaleX:1.08,duration:.06,transformOrigin:'50% 100%'}).to(el,{scaleY:1,scaleX:1,duration:.08}); } },
   eaten(el,tl,A){ const bites=[{x:.95,y:.35},{x:.72,y:.6},{x:.48,y:.4},{x:.25,y:.55},{x:.05,y:.5}], arr=[];
@@ -2943,22 +2918,71 @@ const WMM={
   happy(el,tl,A){ for(let i=0;i<2;i++){ tl.call(()=>A('boing')).to(el,{y:-70,duration:.25,ease:'power2.out',transformOrigin:'50% 100%'}).to(el,{y:0,duration:.22,ease:'power2.in'}).to(el,{scaleY:.88,scaleX:1.08,duration:.06}).to(el,{scaleY:1,scaleX:1,duration:.08}); } tl.call(()=>A('chime')).to(el,{rotation:360,duration:.5,ease:'power1.inOut'}).set(el,{rotation:0}); },
   launch(el,tl,A){ tl.call(()=>A('vroom')).to(el,{x:-6,duration:.05,yoyo:true,repeat:9}).to(el,{y:-innerHeight*1.1,scale:.6,duration:1,ease:'power2.in'}); },
   shiver(el,tl,A){ for(let i=0;i<4;i++) tl.call(()=>A('bubble')).to(el,{y:6,x:i%2?5:-5,duration:.12,yoyo:true,repeat:1}).to({}, {duration:.1}); },
-  // the picture is cut into 4 fingers + palm laid over the picture (the real image is hidden meanwhile); the fingers flutter one after the other
-  fingers(el,tl,A){ const wrap=el.parentNode, bg=`url("${el.currentSrc||el.src}")`, iw=427, ih=480, cut=205, cols=[[0,100],[70,155],[145,218],[205,300]];
-    const ov=document.createElement('div'); ov.style.cssText=`position:absolute;left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;pointer-events:none`; WM.ov=ov; wrap.appendChild(ov); el.style.visibility='hidden';
-    const mk=(x0,x1,y0,y1)=>{ const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;background:${bg} center/contain no-repeat;clip-path:inset(${y0/ih*100}% ${(1-x1/iw)*100}% ${(1-y1/ih)*100}% ${x0/iw*100}%)`; ov.appendChild(d); return d; };
-    mk(0,iw,cut-8,ih); const th=cols.map(c=>{ const d=mk(c[0],c[1],0,cut); d.style.transformOrigin=`${(c[0]+c[1])/2/iw*100}% ${cut/ih*100}%`; return d; });
-    for(let r=0;r<3;r++) th.forEach((d,i)=>{ const at=r*.5+i*.1; tl.to(d,{rotation:i<2?-14:14,duration:.09,yoyo:true,repeat:1,ease:'sine.inOut'},at).call(()=>A('flutter'),null,at); }); tl.to({}, {duration:.1}); }
+  // fingers: 4 fingers cut ALONG their outline (data/motion/parts/hand), each bends at its base, one after the other
+  fingers(el,tl,A,X,id){ X.part(id,'base'); const th=['pinky','ring','middle','index'].map(n=>X.part(id,n));
+    for(let r=0;r<3;r++) th.forEach((d,i)=>{ const at=r*.5+i*.1; tl.to(d,{rotation:i<2?-14:14,duration:.09,yoyo:true,repeat:1,ease:'sine.inOut'},at).call(()=>A('flutter'),null,at); }); tl.to({}, {duration:.1}); },
+  // Ahmed 2026-12-07 list (one motion per picture, drawn from his words) -----------------------------------------------------------------------------
+  // ant / ants: the legs scuttle (alternate strips of the lower picture) while the whole ant walks smoothly across, no hopping
+  crawl(el,tl,A,X,id){ const ph=id==='ants'?.4:.58, n=id==='ants'?14:8; X.layer(null);   // the whole picture stays underneath, so a moving leg strip never leaves a gap
+    for(let i=0;i<n;i++){ const x0=Math.max(0,i/n-.03),x1=Math.min(1,(i+1)/n+.03),d=X.layer(wmPoly(wmRect(x0,ph,x1,1)),[(x0+x1)/2,ph]); tl.to(d,{rotation:i%2?5:-5,y:i%2?2:-2,duration:.14,yoyo:true,repeat:17,ease:'sine.inOut'},0); }
+    tl.to(X.ov,{x:Math.min(innerWidth*.8,X.W*2.2),duration:2.6,ease:'none'},0); for(let k=0;k<8;k++) tl.call(()=>A('tiptap'),null,k*.32); },
+  // apple / apricot: ragged bites (tooth marks); apple = crisp crunch, apricot = soft chomp
+  biteJag(el,tl,A,X,id){ const W=el.offsetWidth||200,H=el.offsetHeight||200,M=Math.max(W,H),snd=id==='apricot'?'chomp':'crunchapple',arr=[],bites=[{x:.95,y:.4},{x:.72,y:.62},{x:.48,y:.42},{x:.25,y:.6},{x:.05,y:.5}];
+    const grad=(cx,cy,r)=>`radial-gradient(circle at ${cx}px ${cy}px,transparent ${r}px,#000 ${r+.6}px)`;
+    const apply=()=>{ const g=[]; arr.forEach(b=>{ g.push(grad(b.x*W,b.y*H,b.r)); if(b.teeth&&b.r>4){ for(let t=0;t<9;t++){ const a=t*Math.PI*2/9+b.s; g.push(grad(b.x*W+Math.cos(a)*b.r*.98,b.y*H+Math.sin(a)*b.r*.98,b.r*.2)); } } });
+      el.style.webkitMaskImage=el.style.maskImage=g.join(',')||'none'; el.style.webkitMaskComposite='source-in'; el.style.maskComposite='intersect'; };
+    bites.forEach((b,i)=>{ const o={x:b.x,y:b.y,r:0,teeth:false,s:Math.random()*2}; arr.push(o); const last=i===bites.length-1;
+      tl.call(()=>A(snd)).to(o,{r:last?M*1.3:M*.2,duration:.35,ease:'power1.out',onUpdate:apply,onComplete:()=>{ o.teeth=!last; apply(); }}).to(el,{rotation:(i%2?-1:1)*3,duration:.05,yoyo:true,repeat:1},'<'); }); },
+  // arm: the forearm bends at the elbow while the muscle swells and relaxes
+  flex(el,tl,A,X,id){ const base=X.part(id,'base'), fore=X.part(id,'fore'); base.style.transformOrigin='90% 65%';   // the forearm (cut along the arm's outline) bends at the elbow while the whole upper arm swells
+    for(let i=0;i<3;i++){ tl.call(()=>A('flex')).to(fore,{rotation:16,duration:.45,ease:'power2.inOut'},i*1.1).to(base,{scale:1.06,duration:.45,ease:'power2.inOut'},i*1.1).to(fore,{rotation:0,duration:.5,ease:'power2.inOut'},i*1.1+.5).to(base,{scale:1,duration:.5,ease:'power2.inOut'},i*1.1+.5); } },
+  // arms (two raised arms, each cut as its own piece): both muscles swell one after the other
+  flex2(el,tl,A,X,id){ const L=X.part(id,'l'), R=X.part(id,'r');
+    for(let i=0;i<3;i++){ tl.call(()=>A('flex')).to(L,{scale:1.08,rotation:-2,duration:.4,ease:'power2.inOut'},i*1.0).to(L,{scale:1,rotation:0,duration:.5},i*1.0+.4).to(R,{scale:1.08,rotation:2,duration:.4,ease:'power2.inOut'},i*1.0+.2).to(R,{scale:1,rotation:0,duration:.5},i*1.0+.6); } },
+  // arrow: a bow is DRAWN over the picture, the arrow is pulled back, the string twangs and the arrow shoots out
+  bowShot(el,tl,A,X){ const W=X.W,H=X.H, tail={x:.95*W,y:.03*H}, tip={x:.03*W,y:.97*H}, vx=tip.x-tail.x, vy=tip.y-tail.y, vl=Math.hypot(vx,vy), u={x:vx/vl,y:vy/vl}, nn={x:-u.y,y:u.x};
+    const s0=.28*vl, B={x:tail.x+u.x*s0,y:tail.y+u.y*s0}, Ln=.5*Math.min(W,H), E1={x:B.x-nn.x*Ln,y:B.y-nn.y*Ln}, E2={x:B.x+nn.x*Ln,y:B.y+nn.y*Ln}, dmax=.3*vl;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('width',W); svg.setAttribute('height',H); svg.style.cssText='position:absolute;left:0;top:0;overflow:visible;z-index:5;opacity:0';
+    svg.innerHTML=`<path class="bw" fill="none" stroke="#7a4a1e" stroke-width="${Math.max(5,W*.025)}" stroke-linecap="round"/><path class="bs" fill="none" stroke="#4a2b00" stroke-width="${Math.max(2,W*.008)}"/>`; X.ov.appendChild(svg);
+    const bw=svg.querySelector('.bw'), str=svg.querySelector('.bs'), arrow=X.layer(null,null,4), o={s:0,d:0};
+    const draw=()=>{ const q={x:B.x-u.x*o.d,y:B.y-u.y*o.d}, f=o.d/dmax, k=Ln*(.55-.5*Math.max(0,f)), C={x:B.x+u.x*k*2,y:B.y+u.y*k*2};   // the limbs bend towards the archer as the string is drawn
+      bw.setAttribute('d',`M${E1.x},${E1.y} Q${C.x},${C.y} ${E2.x},${E2.y}`); str.setAttribute('d',`M${E1.x},${E1.y} L${q.x},${q.y} L${E2.x},${E2.y}`); G.set(arrow,{x:u.x*(o.s-o.d),y:u.y*(o.s-o.d)}); };
+    draw(); tl.call(()=>A('click')).to(svg,{opacity:1,duration:.25}).to(o,{s:s0,duration:.4,ease:'power2.inOut',onUpdate:draw},'<')
+      .call(()=>A('draw')).to(o,{d:dmax,duration:1,ease:'power1.inOut',onUpdate:draw}).to({}, {duration:.25})
+      .call(()=>{ A('twang'); A('whoosh'); }).to(o,{d:0,duration:.35,ease:'elastic.out(1.2,.25)',onUpdate:draw}).to(o,{s:s0+innerWidth*1.2,duration:.55,ease:'power2.in',onUpdate:draw},'<'); },
+  // babies: the raised hands wave bye-bye one after the other
+  byeBye(el,tl,A,X,id){ X.part(id,'base'); const L=['h1','h2','h3','h4','h5','h6'].map(n=>X.part(id,n));   // each raised hand (cut along its outline) waves
+    tl.call(()=>A('laugh')); L.forEach((d,i)=>{ tl.to(d,{rotation:i%2?-20:20,duration:.18,yoyo:true,repeat:9,ease:'sine.inOut'},i*.06); }); tl.call(()=>A('flutter'),null,.4); },
+  // baby: both arms flap up and down, "pick me up"
+  reachArms(el,tl,A,X,id){ X.part(id,'base'); const L=X.part(id,'l'), R=X.part(id,'r');
+    tl.call(()=>A('coo')); for(let i=0;i<4;i++){ const at=i*.4, up=i%2===0; tl.to(L,{rotation:up?18:-10,duration:.2,ease:'sine.inOut'},at).to(R,{rotation:up?-18:10,duration:.2,ease:'sine.inOut'},at); if(up) tl.call(()=>A('boing'),null,at+.2); } tl.to([L,R],{rotation:0,duration:.2}); },
+  // back: one hand sweeps over his back (rubbing)
+  rubBack(el,tl,A,X,id){ X.part(id,'base'); const a=X.part(id,'arm');   // the arm (cut along its outline) sweeps over his back
+    tl.call(()=>A('rub')); for(let i=0;i<4;i++) tl.to(a,{rotation:i%2?16:40,duration:.27,ease:'sine.inOut'},i*.27).to(X.ov,{rotation:i%2?-.6:.6,duration:.27},i*.27); tl.to(a,{rotation:0,duration:.3}).to(X.ov,{rotation:0,duration:.2},'<'); },
+  // backpack: a book rises out of the top (from behind the bag), wobbles, then slips back in
+  bagBook(el,tl,A,X){ const book=X.prop('book.png',.18,.2,.64,'z-index:0'); X.layer(null,[.5,1],1); const base=X.ov.lastChild; G.set(book,{y:X.H*.05,scale:.8,transformOrigin:'50% 100%'});
+    tl.call(()=>A('zip')).to(base,{scaleY:1.03,duration:.15,yoyo:true,repeat:1}).call(()=>A('whoosh')).to(book,{y:-X.H*.38,scale:.85,duration:.8,ease:'back.out(1.2)'}).call(()=>A('pop')).to(book,{rotation:-6,duration:.2,yoyo:true,repeat:3}).to({}, {duration:.3}).to(book,{y:X.H*.05,scale:.8,duration:.45,ease:'power2.in'}); },
+  // paper bag: vegetables drop in one after another and the bag fills up
+  bagFill(el,tl,A,X){ X.layer(null,[.5,.9],3); const base=X.ov.lastChild;
+    const items=[['tomato.png',.4,.34,.0,0],['carrot.png',.1,.44,-.08,-62],['cucumber.png',.64,.2,-.1,8],['carrot.png',.28,.42,-.06,-82]];
+    items.forEach((it,k)=>{ const im=X.prop(it[0],it[1],-.8,it[2],`z-index:0;transform-origin:50% 50%;`); G.set(im,{rotation:it[4]}); const ty=it[3]*X.H; // lands so that its top sticks out of the bag
+      tl.to(im,{y:ty+.8*X.H,duration:.45,ease:'power2.in'},k*.6).call(()=>A('plop'),null,k*.6+.42).to(base,{scaleX:1.025,scaleY:.985,duration:.08,yoyo:true,repeat:1},k*.6+.42); }); }
 };
 // put the picture back (after the motion, once the word has been said): a picture that left the screen fades back in
-function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; }
+function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; } if(WM.hid){ WM.hid.style.visibility=''; WM.hid=null; }
   if(!el) return; WM.el=null; G.killTweensOf(el); G.set(el,{clearProps:'transform,opacity,clipPath,visibility'}); el.style.webkitMaskImage=el.style.maskImage=''; el.style.webkitMaskComposite=el.style.maskComposite='';
   if(fade&&anim) G.fromTo(el,{opacity:0},{opacity:1,duration:.35}); }
-// the reward: resolves when the movement is over (never longer than 4 s)
-async function wordMotion(v,img){ if(!anim||!img||!v||!G) return; const cat=await wmLoad().catch(()=>null); if(!cat) return;
-  const t=cat[wmId(v.img)]; if(!t||!WMM[t]) return; wordMotionReset(false);
-  await Promise.all((WM_SFX[t]||[]).map(wmBuf)); WM.el=img;
-  return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](img,tl,wmPlay); }catch(e){ ok(); } setTimeout(ok,4000); }); }
+const WM_PARTS=new Set(['fingers','crawl','flex','flex2','bowShot','byeBye','reachArms','rubBack','bagBook','bagFill']);
+// run motion type t on element el (the picture <img>, or a stage <div> with data-src); id = the picture id (some motions differ per picture). Resolves when over (never longer than 5 s)
+async function wmRun(t,el,id){ if(!WMM[t]) return; wordMotionReset(false);
+  await Promise.all((WM_SFX[t]||[]).map(wmBuf)); WM.el=el; let X=null;
+  if(WM_PARTS.has(t)){ const nat=await wmNat(el); if(!nat) return; WM.pjv=await wmPJ(); const pj=WM.pjv[id]; if(pj) await Promise.all(['base',...Object.keys(pj.parts)].map(n=>new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=ok; i.src=`data/motion/parts/${id}/${n}.png`; }))); X=wmParts(el,nat); if(t==='bagFill'||t==='bagBook') await Promise.all([...X.ov.querySelectorAll('img')].map(i=>i.decode&&i.decode().catch(()=>0))); }
+  return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](el,tl,wmPlay,X,id); }catch(e){ console.warn('motion',e); ok(); } setTimeout(ok,5000); }); }
+// the reward: resolves when the movement is over
+async function wordMotion(v,img){ if(!anim||!img||!v||!G) return;
+  if(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='en-al') return;   // Ahmed 2026-12-07: English AL pictures are cut from the book, so they never move
+  if(/^al-u\d+l\d+-/.test(String(v.img||'').split('/').pop())) return;
+  const cat=await wmLoad().catch(()=>null); if(!cat) return; const id=wmId(v.img), t=cat[id]; if(!t||!WMM[t]) return; return wmRun(t,img,id); }
 ;
 /* ===== js/quiz.js ===== */
 /* QUESTIONS tab — the book's exercises as a game. Content: data/<subject>/<lesson>/questions.json.
@@ -3126,7 +3150,9 @@ const qHalf=a=>{ const o=a.map((x,k)=>k); if(Math.random()<.5) o.reverse(); retu
    (it can carry the vocab pen) but says nothing unless the model gives it its own recording (onTap). qToks = alToks. ---------- */
 const alSlug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
 const alClean=w=>String(w).replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
-const alWordSrc=w=>`data/en-shared/q/${alSlug(alClean(w))}.mp3`;
+const alIsDe=()=>/(^|\/)german\//.test(qz.file||'');   // German lesson: every word clip is the man voice Conrad, German text (Ahmed 2026-12-07)
+const alDeSlug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const alWordSrc=w=>alIsDe()?`data/de-shared/q/${alDeSlug(String(w).replace(/^[^A-Za-zÄÖÜäöüß0-9']+|[^A-Za-zÄÖÜäöüß0-9']+$/g,''))}.mp3`:`data/en-shared/q/${alSlug(alClean(w))}.mp3`;
 // text -> tappable words (a tap reads that word alone: the child is learning to read)
 function alToks(host,text,onTap){
   String(text).split(/\s+/).filter(Boolean).forEach((w,k)=>{ const sp=el('span','alw',w); if(/[\u0600-\u06FF]/.test(w)&&!onTap){ host.append(k?' ':'',sp); return; } sp.addEventListener('click',e=>{ e.stopPropagation(); if(qz.busy&&!onTap) return; hideHint(); vStop(); sp.classList.add('lit'); qSound(alWordSrc(w),alClean(w)).then(()=>sp.classList.remove('lit')); if(onTap) onTap(w); });
@@ -3210,7 +3236,8 @@ function qLines(fresh){ const bd=$('.qboard'); if(!bd||$('.quiz').dataset.type!=
 function qStar(){ const d=$(`.qdots i[data-i="${qz.i}"]`); if(d){ d.innerHTML=STAR(true); d.classList.add('got'); if(anim) G.fromTo(d,{scale:1.8},{scale:1,duration:.6,ease:'elastic.out(1.2,.4)'}); } carFrac((qz.i+1)/qz.list.length); lnavPaint(); }
 const qCross=b=>{ const m=$('.qmark',b); if(!m) return; m.className='qmark bad'; m.innerHTML=Q_CROSS; setTimeout(()=>{ m.className='qmark'; m.innerHTML=''; },700); };   // a wrong picture: a red cross for a moment
 function qBad(b){ tone(170,'square',.06,.18); if(anim) G.fromTo(b,{x:-9},{x:0,duration:.5,ease:'elastic.out(1.5,.25)'}); }
-function qSound(src,text){ vStop(); if(Array.isArray(src)){ const vr=vs.run; return src.reduce((p,f)=>p.then(()=>{ if(vr===vs.run) return playFile(f); }),Promise.resolve()).catch(()=>{}); } return (src?playFile(src).catch(()=>tts(text,isAr()?'ar':'en',.75)):tts(text,isAr()?'ar':'en',.75)).catch(()=>{}); }
+function qSound(src,text){ vStop(); if(Array.isArray(src)){ const vr=vs.run; return src.reduce((p,f)=>p.then(()=>{ if(vr===vs.run) return playFile(f); }),Promise.resolve()).catch(()=>{}); } if(alIsDe()) return (src?playFile(src):Promise.resolve()).catch(()=>{});   /* German: never a machine/English voice, only the Conrad clip */
+  return (src?playFile(src).catch(()=>tts(text,isAr()?'ar':'en',.75)):tts(text,isAr()?'ar':'en',.75)).catch(()=>{}); }
 async function qMatch(btn,it,s){
   if(qz.busy) return; hideHint();
   if(btn.classList.contains('done')) return s.silent?null:qSound(it.src,it.word);
@@ -4082,20 +4109,21 @@ function ewPopup(kind,info){
     <div class="ew-pstars"><div class="ew-ps${sw?' on':''}"><i>${STAR(sw)}</i><small>${T('كلمات','Words')}</small></div><div class="ew-ps${sp?' on':''}"><i>${STAR(sp)}</i><small>${T('تدريبات','Practice')}</small></div></div>
     ${line?`<p class="ew-ptxt">${line}</p>`:''}
     <div class="ew-bar" dir="ltr"><div class="ew-fill" style="width:${pct}%"></div><b>${real?`${earned}/${total}`:''}</b><span class="ew-bstar">${STAR(true)}</span></div>
-    <div class="ew-pbtns" dir="ltr">
-      <button class="ew-pb nav" aria-label="${kind==='words'?T('التدريبات','Practice'):T('الكلمات','Words')}">${(kind==='words')!==ar?EW_PI.next:EW_PI.prev}</button>
-      <button class="ew-pb again" aria-label="${T('تاني','Again')}">${EW_PI.again}</button>
-      <button class="ew-pb map" aria-label="${T('الدروس','Lessons')}">${EW_PI.map}</button>
+    <div class="btns ew-pbtns" dir="${ar?'rtl':'ltr'}">
+      <button class="pill blue again"><i class="bic">${ICON.restart}</i><span>${T('تاني','Again')}</span></button>
+      <button class="pill yellow nav"><i class="bic" style="${ar?'transform:scaleX(-1)':''}">${ICON.next}</i><span>${T('التالي','Next')}</span></button>
+      <button class="pill green map"><i class="bic">${ICON.map}</i><span>${T('الخريطة','Map')}</span></button>
     </div>`;
   const close=()=>{ o.hidden=true; };
   o.onclick=e=>{ if(e.target===o) close(); };   // tapping outside the card closes the pop-up (review item 1)
   $('.again',pop).onclick=()=>{ close(); if(kind==='words'){ vs.i=0; vTeach(); } else epStart(); };
   $('.map',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); openMap(); };
-  // ONE arrow: in the words it goes on to the practice, in the practice it goes back to the words
-  $('.nav',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); switchTab(kind==='words'?'practice':'words'); };
+  // Next (same button as the curriculum app): words -> practice; practice -> the next lesson (the map when there is none)
+  $('.nav',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); if(kind==='words'){ switchTab('practice'); return; }
+    const A=ewAllLessons(), i=L?A.findIndex(x=>x.id===L.id):-1, m=i>=0?A[i+1]:null; if(m) ewOpenLesson(m.id); else openMap(); };
   o.hidden=false; spinRays(o); chime(2); confetti(110);
   if(anim){ G.from('.ew-ribbon',{scale:0,duration:.5,ease:'back.out(2.4)'}); G.from('.ew-ps i',{scale:0,rotation:-120,duration:.45,stagger:.18,delay:.2,ease:'back.out(2)'});
-    G.from('.ew-fill',{width:0,duration:.8,delay:.5,ease:'power2.out'}); G.from('.ew-pbtns .ew-pb',{scale:0,duration:.3,stagger:.07,delay:.7,ease:'back.out(2)'}); }
+    G.from('.ew-fill',{width:0,duration:.8,delay:.5,ease:'power2.out'}); G.from('.ew-pbtns .pill',{scale:0,duration:.3,stagger:.07,delay:.7,ease:'back.out(2)'}); }
 }
 ;
 /* ===== js/words-start.js ===== */
@@ -4108,9 +4136,10 @@ async function ewStart(){
   try{ await ESET_P; }catch(e){}   // the school permission (dashboard) decides the child's curriculum
   try{ const k=kidNow(); EW.curr=k&&k.curr?currEff(k.curr):EW.curr; }catch(e){}
   ewDefs(); await cssReady;
-  if(document.fonts&&document.fonts.ready) await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]);
+  if(document.fonts&&document.fonts.ready) await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,350))]);
   $('#ewWlLogo').innerHTML=ewIcon('app'); paintHud(); kidPaint(); busy(false);
   if(!kidNow()||!EW.curr||!ewChoices().some(c=>c.id===EW.curr)){ openWelcome(); } else openSubjects();
+  setTimeout(()=>{ document.documentElement.classList.remove('ldfirst'); document.documentElement.classList.add('ldlive'); try{ localStorage.setItem('es.seen','1'); }catch(e){} },400);   // from now on the logo + bar are for in-app waits only
 }
 ewStart();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(swKick).catch(()=>{});   // keeps the app on the device (and the bell works): same file as the curriculum app

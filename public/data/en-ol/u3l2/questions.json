@@ -279,7 +279,7 @@
      "pic": "../../pics/pizza.png",
      "audio": "../../en-shared/q/this-is-pizza.mp3",
      "word": "This is pizza.",
-     "askAudio": "../../en-shared/q/askc-737d8082a8.mp3"
+     "askAudio": "../../en-shared/q/askw-3a88ac83d6.mp3"
     },
     {
      "lead": "I have 1",
@@ -291,7 +291,7 @@
      "pic": "../../pics/nose-6.png",
      "audio": "../../en-shared/q/i-have-1-nose.mp3",
      "word": "I have 1 nose.",
-     "askAudio": "../../en-shared/q/askc-32619c891c.mp3"
+     "askAudio": "../../en-shared/q/askw-9d805421df.mp3"
     },
     {
      "lead": "This is a",
@@ -303,7 +303,7 @@
      "pic": "../../pics/nail.png",
      "audio": "../../en-shared/q/this-is-a-nail.mp3",
      "word": "This is a nail.",
-     "askAudio": "../../en-shared/q/askc-6a14ccc5f6.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     },
     {
      "lead": "I can see a",
@@ -315,7 +315,7 @@
      "pic": "../../pics/potato.png",
      "audio": "../../en-shared/q/i-can-see-a-potato.mp3",
      "word": "I can see a potato.",
-     "askAudio": "../../en-shared/q/askc-8a9a089e43.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "lead": "I have 1",
@@ -327,7 +327,7 @@
      "pic": "../../pics/neck.png",
      "audio": "../../en-shared/q/i-have-1-neck.mp3",
      "word": "I have 1 neck.",
-     "askAudio": "../../en-shared/q/askc-32619c891c.mp3"
+     "askAudio": "../../en-shared/q/askw-9d805421df.mp3"
     }
    ]
   },
@@ -412,7 +412,7 @@
      "pic": "../../pics/father.png",
      "audio": "../../en-shared/q/this-is-my-father.mp3",
      "word": "This is my father.",
-     "askAudio": "../../en-shared/q/askc-8af1ac4040.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "lead": "I can see",
@@ -424,7 +424,7 @@
      "pic": "../../pics/pizza.png",
      "audio": "../../en-shared/q/i-can-see-pizza.mp3",
      "word": "I can see pizza.",
-     "askAudio": "../../en-shared/q/askc-70c64eb905.mp3"
+     "askAudio": "../../en-shared/q/askw-3002a3f68f.mp3"
     },
     {
      "lead": "This is a",
@@ -436,7 +436,7 @@
      "pic": "../../pics/nurse.png",
      "audio": "../../en-shared/q/this-is-a-nurse.mp3",
      "word": "This is a nurse.",
-     "askAudio": "../../en-shared/q/askc-46c5fced50.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     }
    ]
   },
@@ -492,7 +492,7 @@
      "pic": "../../pics/pencil.png",
      "audio": "../../en-shared/q/i-can-see-a-pencil.mp3",
      "word": "I can see a pencil.",
-     "askAudio": "../../en-shared/q/askc-d3d1bcdb67.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "lead": "This is my",
@@ -504,7 +504,7 @@
      "pic": "../../pics/grandfather.png",
      "audio": "../../en-shared/q/this-is-my-grandfather.mp3",
      "word": "This is my grandfather.",
-     "askAudio": "../../en-shared/q/askc-8af1ac4040.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "lead": "I have 1",
@@ -516,7 +516,7 @@
      "pic": "../../pics/nose-6.png",
      "audio": "../../en-shared/q/i-have-1-nose.mp3",
      "word": "I have 1 nose.",
-     "askAudio": "../../en-shared/q/askc-32619c891c.mp3"
+     "askAudio": "../../en-shared/q/askw-9d805421df.mp3"
     }
    ]
   },
@@ -574,7 +574,7 @@
      "pic": "../../pics/sisters.png",
      "audio": "../../en-shared/q/i-have-2-sisters.mp3",
      "word": "I have 2 sisters.",
-     "askAudio": "../../en-shared/q/askc-97fb33fd7f.mp3"
+     "askAudio": "../../en-shared/q/askw-2d17914165.mp3"
     },
     {
      "lead": "I can see a",
@@ -586,7 +586,7 @@
      "pic": "../../pics/parrot.png",
      "audio": "../../en-shared/q/i-can-see-a-parrot.mp3",
      "word": "I can see a parrot.",
-     "askAudio": "../../en-shared/q/askc-f54befc779.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "lead": "This is a",
@@ -598,7 +598,7 @@
      "pic": "../../pics/neck.png",
      "audio": "../../en-shared/q/this-is-a-neck.mp3",
      "word": "This is a neck.",
-     "askAudio": "../../en-shared/q/askc-0f0aa2f90a.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     }
    ]
   },

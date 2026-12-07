@@ -266,7 +266,7 @@
      "tail": "flowers.",
      "audio": "../../en-shared/q/there-are-2-flowers.mp3",
      "word": "There are 2 flowers.",
-     "askAudio": "../../en-shared/q/askc-2d42f02fa7.mp3"
+     "askAudio": "../../en-shared/q/askw-4f4d8bfc13.mp3"
     },
     {
      "ask": "How many apples are there?",
@@ -280,7 +280,7 @@
      "tail": "apples.",
      "audio": "../../en-shared/q/there-are-4-apples.mp3",
      "word": "There are 4 apples.",
-     "askAudio": "../../en-shared/q/askc-a108a4dd7f.mp3"
+     "askAudio": "../../en-shared/q/askw-7465a29e55.mp3"
     },
     {
      "ask": "How many bees are there?",
@@ -294,7 +294,7 @@
      "tail": "bees.",
      "audio": "../../en-shared/q/there-are-3-bees.mp3",
      "word": "There are 3 bees.",
-     "askAudio": "../../en-shared/q/askc-6bf7352969.mp3"
+     "askAudio": "../../en-shared/q/askw-20a6b7a4aa.mp3"
     }
    ]
   },
@@ -320,7 +320,7 @@
      "tail": "books.",
      "audio": "../../en-shared/q/there-are-4-books.mp3",
      "word": "There are 4 books.",
-     "askAudio": "../../en-shared/q/askc-727766296b.mp3"
+     "askAudio": "../../en-shared/q/askw-9baad51c73.mp3"
     },
     {
      "lead": "There are",
@@ -333,7 +333,7 @@
      "tail": "birds.",
      "audio": "../../en-shared/q/there-are-5-birds.mp3",
      "word": "There are 5 birds.",
-     "askAudio": "../../en-shared/q/askc-4d8a52bc31.mp3"
+     "askAudio": "../../en-shared/q/askw-a2aa804922.mp3"
     },
     {
      "lead": "There are",
@@ -346,7 +346,7 @@
      "tail": "trees.",
      "audio": "../../en-shared/q/there-are-2-trees.mp3",
      "word": "There are 2 trees.",
-     "askAudio": "../../en-shared/q/askc-cc2ab0d377.mp3"
+     "askAudio": "../../en-shared/q/askw-b1d8416973.mp3"
     },
     {
      "lead": "I have",
@@ -359,7 +359,7 @@
      "tail": "brother.",
      "audio": "../../en-shared/q/i-have-1-brother.mp3",
      "word": "I have 1 brother.",
-     "askAudio": "../../en-shared/q/askc-d393bbcfab.mp3"
+     "askAudio": "../../en-shared/q/askw-b43df329c2.mp3"
     }
    ]
   }

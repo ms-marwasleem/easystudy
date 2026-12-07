@@ -351,7 +351,7 @@
      "pic": "../../pics/circle-red.png",
      "audio": "../../en-shared/q/this-is-a-circle.mp3",
      "word": "This is a circle.",
-     "askAudio": "../../en-shared/q/askc-5d27ee6bd9.mp3"
+     "askAudio": "../../en-shared/q/askw-8dbe33ffe8.mp3"
     },
     {
      "ask": "What color is the triangle?",
@@ -364,7 +364,7 @@
      "pic": "../../pics/triangle-yellow.png",
      "audio": "../../en-shared/q/the-triangle-is-yellow.mp3",
      "word": "The triangle is yellow.",
-     "askAudio": "../../en-shared/q/askc-cbf00112c1.mp3"
+     "askAudio": "../../en-shared/q/askw-9995964d8c.mp3"
     },
     {
      "ask": "What shape is this?",
@@ -377,7 +377,7 @@
      "pic": "../../pics/square-green.png",
      "audio": "../../en-shared/q/this-is-a-square.mp3",
      "word": "This is a square.",
-     "askAudio": "../../en-shared/q/askc-6e15469233.mp3"
+     "askAudio": "../../en-shared/q/askw-8dbe33ffe8.mp3"
     }
    ]
   },

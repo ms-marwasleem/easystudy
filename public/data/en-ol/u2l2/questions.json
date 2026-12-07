@@ -335,7 +335,7 @@
      "tail": "is green.",
      "audio": "../../en-shared/q/the-grass-is-green.mp3",
      "word": "The grass is green.",
-     "askAudio": "../../en-shared/q/askc-aea8fad07c.mp3"
+     "askAudio": "../../en-shared/q/askw-c6c0cf3ffa.mp3"
     },
     {
      "lead": "This is a",
@@ -347,7 +347,7 @@
      "pic": "../../pics/flower.png",
      "audio": "../../en-shared/q/this-is-a-flower.mp3",
      "word": "This is a flower.",
-     "askAudio": "../../en-shared/q/askc-9cbd285be9.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     }
    ]
   },
@@ -403,7 +403,7 @@
      "pic": "../../pics/butterfly.png",
      "audio": "../../en-shared/q/i-can-see-a-butterfly.mp3",
      "word": "I can see a butterfly.",
-     "askAudio": "../../en-shared/q/askc-55e188d895.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "lead": "This is a",
@@ -415,7 +415,7 @@
      "pic": "../../pics/tree.png",
      "audio": "../../en-shared/q/this-is-a-tree.mp3",
      "word": "This is a tree.",
-     "askAudio": "../../en-shared/q/askc-3120807375.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     }
    ]
   },
@@ -471,7 +471,7 @@
      "pic": "../../pics/spoon.png",
      "audio": "../../en-shared/q/this-is-a-spoon.mp3",
      "word": "This is a spoon.",
-     "askAudio": "../../en-shared/q/askc-350fbf72d2.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     },
     {
      "lead": "I can see the",
@@ -483,7 +483,7 @@
      "pic": "../../pics/sky-toon.png",
      "audio": "../../en-shared/q/i-can-see-the-sky.mp3",
      "word": "I can see the sky.",
-     "askAudio": "../../en-shared/q/askc-01c2419c20.mp3"
+     "askAudio": "../../en-shared/q/askw-c2f228bff3.mp3"
     }
    ]
   }

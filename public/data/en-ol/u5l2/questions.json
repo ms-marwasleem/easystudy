@@ -541,7 +541,7 @@
      "answer": 1,
      "pic": "../../pics/duck.png",
      "audio": "../../en-shared/q/thing-colour-duck-small.mp3",
-     "askAudio": "../../en-shared/q/askc-1ee8f042ab.mp3"
+     "askAudio": "../../en-shared/q/askw-0e0d3b53a0.mp3"
     },
     {
      "word": "The horse is big.",
@@ -553,7 +553,7 @@
      "answer": 1,
      "pic": "../../pics/horse.png",
      "audio": "../../en-shared/q/thing-colour-horse-big.mp3",
-     "askAudio": "../../en-shared/q/askc-54a4ce6479.mp3"
+     "askAudio": "../../en-shared/q/askw-cead236b43.mp3"
     }
    ]
   },
@@ -612,7 +612,7 @@
      "answer": 0,
      "pic": "../../pics/chicken-u5l1.png",
      "audio": "../../en-shared/q/thing-colour-chicken-small.mp3",
-     "askAudio": "../../en-shared/q/askc-25deb33752.mp3"
+     "askAudio": "../../en-shared/q/askw-0e7542b033.mp3"
     },
     {
      "word": "The cow is big.",
@@ -624,7 +624,7 @@
      "answer": 1,
      "pic": "../../pics/cow.png",
      "audio": "../../en-shared/q/thing-colour-cow-big.mp3",
-     "askAudio": "../../en-shared/q/askc-b5c4e2bf23.mp3"
+     "askAudio": "../../en-shared/q/askw-4657584167.mp3"
     }
    ]
   },
@@ -683,7 +683,7 @@
      "answer": 1,
      "pic": "../../pics/horse.png",
      "audio": "../../en-shared/q/thing-colour-horse-big.mp3",
-     "askAudio": "../../en-shared/q/askc-54a4ce6479.mp3"
+     "askAudio": "../../en-shared/q/askw-cead236b43.mp3"
     },
     {
      "word": "The bird is small.",
@@ -695,7 +695,7 @@
      "answer": 0,
      "pic": "../../pics/bird.png",
      "audio": "../../en-shared/q/thing-colour-bird-small.mp3",
-     "askAudio": "../../en-shared/q/askc-a9555d292a.mp3"
+     "askAudio": "../../en-shared/q/askw-652a4b12ee.mp3"
     }
    ]
   }

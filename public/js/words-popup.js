@@ -22,18 +22,19 @@ function ewPopup(kind,info){
     <div class="ew-pstars"><div class="ew-ps${sw?' on':''}"><i>${STAR(sw)}</i><small>${T('كلمات','Words')}</small></div><div class="ew-ps${sp?' on':''}"><i>${STAR(sp)}</i><small>${T('تدريبات','Practice')}</small></div></div>
     ${line?`<p class="ew-ptxt">${line}</p>`:''}
     <div class="ew-bar" dir="ltr"><div class="ew-fill" style="width:${pct}%"></div><b>${real?`${earned}/${total}`:''}</b><span class="ew-bstar">${STAR(true)}</span></div>
-    <div class="ew-pbtns" dir="ltr">
-      <button class="ew-pb nav" aria-label="${kind==='words'?T('التدريبات','Practice'):T('الكلمات','Words')}">${(kind==='words')!==ar?EW_PI.next:EW_PI.prev}</button>
-      <button class="ew-pb again" aria-label="${T('تاني','Again')}">${EW_PI.again}</button>
-      <button class="ew-pb map" aria-label="${T('الدروس','Lessons')}">${EW_PI.map}</button>
+    <div class="btns ew-pbtns" dir="${ar?'rtl':'ltr'}">
+      <button class="pill blue again"><i class="bic">${ICON.restart}</i><span>${T('تاني','Again')}</span></button>
+      <button class="pill yellow nav"><i class="bic" style="${ar?'transform:scaleX(-1)':''}">${ICON.next}</i><span>${T('التالي','Next')}</span></button>
+      <button class="pill green map"><i class="bic">${ICON.map}</i><span>${T('الخريطة','Map')}</span></button>
     </div>`;
   const close=()=>{ o.hidden=true; };
   o.onclick=e=>{ if(e.target===o) close(); };   // tapping outside the card closes the pop-up (review item 1)
   $('.again',pop).onclick=()=>{ close(); if(kind==='words'){ vs.i=0; vTeach(); } else epStart(); };
   $('.map',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); openMap(); };
-  // ONE arrow: in the words it goes on to the practice, in the practice it goes back to the words
-  $('.nav',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); switchTab(kind==='words'?'practice':'words'); };
+  // Next (same button as the curriculum app): words -> practice; practice -> the next lesson (the map when there is none)
+  $('.nav',pop).onclick=()=>{ close(); epHelpBtn&&epHelpBtn(null); if(kind==='words'){ switchTab('practice'); return; }
+    const A=ewAllLessons(), i=L?A.findIndex(x=>x.id===L.id):-1, m=i>=0?A[i+1]:null; if(m) ewOpenLesson(m.id); else openMap(); };
   o.hidden=false; spinRays(o); chime(2); confetti(110);
   if(anim){ G.from('.ew-ribbon',{scale:0,duration:.5,ease:'back.out(2.4)'}); G.from('.ew-ps i',{scale:0,rotation:-120,duration:.45,stagger:.18,delay:.2,ease:'back.out(2)'});
-    G.from('.ew-fill',{width:0,duration:.8,delay:.5,ease:'power2.out'}); G.from('.ew-pbtns .ew-pb',{scale:0,duration:.3,stagger:.07,delay:.7,ease:'back.out(2)'}); }
+    G.from('.ew-fill',{width:0,duration:.8,delay:.5,ease:'power2.out'}); G.from('.ew-pbtns .pill',{scale:0,duration:.3,stagger:.07,delay:.7,ease:'back.out(2)'}); }
 }

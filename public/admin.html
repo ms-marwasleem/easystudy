@@ -33,7 +33,7 @@
   </section>
 
   <section id="p-shares" class="page" hidden>
-    <div class="card"><h2>المشاركات والكريدتس</h2>
+    <div class="card"><h2>المشاركات</h2>
       <p class="note" id="sh-where"></p>
       <nav class="stabs" id="sh-tabs"><button data-h="acc" class="on">كريدتس كل حساب</button><button data-h="shares">المشاركات</button><button data-h="spend">الصرف وفتح الدروس</button></nav>
       <div class="row" style="gap:.6rem;margin:.6rem 0;align-items:center"><input id="sh-q" type="search" placeholder="دوري بالإيميل أو الموبايل أو اسم الطالب" style="flex:1"><b id="sh-count"></b></div>
@@ -79,20 +79,13 @@
     </div>
 
     <div class="card" data-st="credits">
-      <h2>الكريدتس</h2>
-      <label class="sw"><input type="checkbox" id="c-enabled"><span></span> تشغيل نظام الكريدتس</label>
-      <div class="grid">
-        <label>كريدتس كل مشاركة <input type="number" min="0" id="c-shareCoins"></label>
-        <label>سعر فتح درس <input type="number" min="0" id="c-lessonCost"></label>
-        <label>أقصى مشاركات في اليوم <input type="number" min="0" id="c-dailyCap"></label>
-      </div>
-      <label class="sw"><input type="checkbox" id="c-parentGate"><span></span> سؤال لولي الأمر قبل المشاركة والفتح (عشان الطالب ميضغطش لوحده)</label>
+      <h2>فتح الدروس بالشير</h2>
+      <label class="sw"><input type="checkbox" id="c-enabled"><span></span> فتح الدروس بالشير (الطالب يشارك الدرس فيتفتح فورًا)</label>
+      <label class="sw"><input type="checkbox" id="c-parentGate"><span></span> سؤال لولي الأمر قبل الاشتراك</label>
       <div class="grid">
         <label class="wide">رسالة الدعوة والمشاركة <small>(بتتبعت مع لينك التطبيق من أزرار واتساب وفيسبوك وماسنجر وتيليجرام، وفي «ادعو صديق»)</small><textarea id="c-shareText" rows="2"></textarea></label>
         <label class="wide">رابط التطبيق <input type="url" id="c-shareUrl" dir="ltr"></label>
       </div>
-      <label class="sw"><input type="checkbox" id="r-on"><span></span> دعوة صديق (1): كريدتس لصاحب اللينك لما حد يسجل حساب جديد من لينكه (0 = متوقف) <input type="number" min="0" id="r-coins" class="mini"> كريدت</label>
-      <label class="wide"> دعوة صديق (2): كريدتس لصاحب اللينك لما اشتراك واحد من اللي دعاهم يتفعّل بعد التأكد من الإيصال (مرة لكل اشتراك، 0 = متوقف) <input type="number" min="0" id="r-sub" class="mini"> كريدت</label>
     </div>
 
     <div class="card" data-st="curr">
@@ -106,7 +99,7 @@
 
     <div class="card" data-st="free">
       <h2>الدروس المجانية</h2>
-      <p class="hint">عدد الدروس المفتوحة مجانًا من أول وحدة في كل مادة. الباقي بالكريدتس أو بالاشتراك.</p>
+      <p class="hint">عدد الدروس المفتوحة مجانًا من أول وحدة في كل مادة. الباقي بالشير (لو شغّال) أو بالاشتراك.</p>
       <div class="grid">
         <label>الافتراضي لكل مادة <input type="number" min="0" id="f-count"></label>
       </div>

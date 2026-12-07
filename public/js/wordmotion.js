@@ -7,13 +7,34 @@
 const WM={cat:null,p:null,buf:{},busy:null,el:null,ov:null};
 const wmId=src=>{ let i=String(src||'').split('/').pop().replace(/\.(png|jpe?g|webp)(#\w+)?$/i,'').replace(/\.png#\w+$/i,''); return i.replace(/^al-u\d+l\d+-w-/,'').replace(/-u\d+l\d+$/,'').replace(/\.svg$/,''); };
 const wmLoad=()=>WM.p||(WM.p=fetch('data/motion/catalog.json').then(r=>r.ok?r.json():{pics:{}}).catch(()=>({pics:{}})).then(j=>{ WM.cat=j.pics||{}; return WM.cat; }));
-const WM_SFX={hopOut:['boing'],hopInPlace:['ribbit'],bounce:['thud'],eaten:['crunch'],drink:['gulp'],swim:['bubble'],flyAway:['flap'],launch:['vroom'],driveOut:['vroom'],walkOut:['step'],ring:['ring'],play:['chime'],wave:['flutter'],happy:['boing','chime'],shine:['chime'],grow:['sprout'],swing:['click'],shiver:['bubble'],rise:['whoosh'],fall:['whoosh'],wiggle:['squeak'],fingers:['flutter'],tada:['chime'],floatPop:['pop']};
+const WM_SFX={hopOut:['boing'],hopInPlace:['ribbit'],bounce:['thud'],eaten:['crunch'],drink:['gulp'],swim:['bubble'],flyAway:['flap'],launch:['vroom'],driveOut:['vroom'],walkOut:['step'],ring:['ring'],play:['chime'],wave:['flutter'],happy:['boing','chime'],shine:['chime'],grow:['sprout'],swing:['click'],shiver:['bubble'],rise:['whoosh'],fall:['whoosh'],wiggle:['squeak'],fingers:['flutter'],tada:['chime'],floatPop:['pop'],crawl:['tiptap'],biteApple:['crunchapple'],biteApricot:['chomp'],flex:['flex'],flex2:['flex'],bowShot:['click','draw','twang','whoosh'],byeBye:['laugh','flutter'],reachArms:['coo','boing'],rubBack:['rub'],bagBook:['zip','whoosh','pop'],bagFill:['plop','thud']};
+const WM_PICS='data/pics/';   // library pictures used as extra props (book, vegetables)
 function wmBuf(n){ if(WM.buf[n]) return WM.buf[n]; const c=ac(); if(!c) return Promise.resolve(null);
   return WM.buf[n]=fetch('data/motion/sfx/'+n+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>decodeSnd(c,b)).then(d=>{ WM.buf[n]=d; return d; }).catch(()=>{ delete WM.buf[n]; return null; }); }   // the promise is replaced by the decoded sound once it is ready
 // load the catalog and ONLY the sounds the open lesson's pictures use (called when the words tab opens, after the page is up)
 async function wordMotionWarm(vocab){ try{ const cat=await wmLoad(); const need=new Set(); (vocab||[]).forEach(v=>{ const m=cat[wmId(v.img)]; if(m) (WM_SFX[m]||[]).forEach(s=>need.add(s)); }); need.forEach(wmBuf); }catch(e){} }
 const wmPlay=n=>{ const b=WM.buf[n]; if(!b||typeof b.then==='function') return; const c=ac(); if(!c) return; try{ const s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(); }catch(e){} };
 const wmW=()=>innerWidth;
+
+// ---- pictures cut into parts (legs, forearm, hands...): an overlay laid exactly over the picture; the real picture is hidden meanwhile ----
+const wmPoly=pts=>'polygon('+pts.map(p=>(p[0]*100)+'% '+(p[1]*100)+'%').join(',')+')';
+const wmRect=(x0,y0,x1,y1,g)=>{ g=g||0; return [[x0-g,y0-g],[x1+g,y0-g],[x1+g,y1+g],[x0-g,y1+g]]; };   // g = grow a moving part a little over its hole, so no hairline gap shows
+// the whole picture EXCEPT the given parts (so a moving part leaves a gap, not a ghost copy)
+const wmHoles=holes=>'polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%'+holes.map(h=>','+h.concat([h[0]]).map(p=>(p[0]*100)+'% '+(p[1]*100)+'%').join(',')+',0% 0%').join('')+')';
+const wmPJ=()=>WM.pj||(WM.pj=fetch('data/motion/parts/parts.json').then(r=>r.ok?r.json():{}).catch(()=>({})));   // parts cut along the picture's own shape (tools: motion-proto/tools/cut_parts.py): data/motion/parts/<id>/{base,<part>}.png + pivots
+function wmNat(el){ return new Promise(ok=>{ if(el.tagName==='IMG'&&el.naturalWidth) return ok({w:el.naturalWidth,h:el.naturalHeight,src:el.currentSrc||el.src});
+  const src=el.dataset.src||(el.querySelector('.im')||{}).dataset&&el.querySelector('.im').dataset.src; const i=new Image(); i.onload=()=>ok({w:i.naturalWidth,h:i.naturalHeight,src:i.src}); i.onerror=()=>ok(null); i.src=src; }); }
+function wmParts(el,nat){
+  const isI=el.tagName==='IMG', wrap=isI?el.parentNode:el, bw=isI?el.offsetWidth:el.clientWidth, bh=isI?el.offsetHeight:el.clientHeight, bl=isI?el.offsetLeft:0, bt=isI?el.offsetTop:0;
+  const k=Math.min(bw/nat.w,bh/nat.h), W=nat.w*k, H=nat.h*k;
+  const ov=document.createElement('div'); ov.style.cssText=`position:absolute;left:${bl+(bw-W)/2}px;top:${bt+(bh-H)/2}px;width:${W}px;height:${H}px;pointer-events:none;overflow:visible`; wrap.appendChild(ov); WM.ov=ov;
+  if(isI) el.style.visibility='hidden'; else { const im=el.querySelector('.im'); if(im){ im.style.visibility='hidden'; WM.hid=im; } }
+  const layer=(clip,org,z)=>{ const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;background:url("${nat.src}") 0 0/100% 100% no-repeat;${clip?'clip-path:'+clip+';':''}${org?'transform-origin:'+(org[0]*100)+'% '+(org[1]*100)+'%;':''}${z!=null?'z-index:'+z+';':''}`; ov.appendChild(d); return d; };
+  const prop=(src,x,y,w,o)=>{ const d=document.createElement('img'); d.src=WM_PICS+src; d.style.cssText=`position:absolute;left:${x*W}px;top:${y*H}px;width:${w*W}px;height:auto;${o||''}`; ov.appendChild(d); return d; };
+  // a cut part (data/motion/parts/<id>/<name>.png, same canvas as the picture, so it lines up at 100%): pivot from parts.json
+  const part=(id,name,z)=>{ const pv=(WM.pjv&&WM.pjv[id]&&WM.pjv[id].parts[name]||{pivot:[.5,.5]}).pivot; const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;background:url("data/motion/parts/${id}/${name}.png") 0 0/100% 100% no-repeat;transform-origin:${pv[0]*100}% ${pv[1]*100}%;${z!=null?'z-index:'+z+';':''}`; ov.appendChild(d); return d; };
+  return {ov,W,H,layer,prop,part};
+}
 const WMM={
   hopOut(el,tl,A){ const w=wmW(); for(let i=0;i<3;i++){ const x=(i+1)*w*.4; tl.call(()=>A('boing')).to(el,{y:-80-i*40,x:x-w*.2,rotation:8,duration:.28,ease:'power2.out'}).to(el,{y:0,x:x,rotation:0,duration:.26,ease:'power2.in'}).to(el,{scaleY:.85,scaleX:1.08,duration:.06,transformOrigin:'50% 100%'}).to(el,{scaleY:1,scaleX:1,duration:.08}); } },
   eaten(el,tl,A){ const bites=[{x:.95,y:.35},{x:.72,y:.6},{x:.48,y:.4},{x:.25,y:.55},{x:.05,y:.5}], arr=[];
@@ -39,19 +60,68 @@ const WMM={
   happy(el,tl,A){ for(let i=0;i<2;i++){ tl.call(()=>A('boing')).to(el,{y:-70,duration:.25,ease:'power2.out',transformOrigin:'50% 100%'}).to(el,{y:0,duration:.22,ease:'power2.in'}).to(el,{scaleY:.88,scaleX:1.08,duration:.06}).to(el,{scaleY:1,scaleX:1,duration:.08}); } tl.call(()=>A('chime')).to(el,{rotation:360,duration:.5,ease:'power1.inOut'}).set(el,{rotation:0}); },
   launch(el,tl,A){ tl.call(()=>A('vroom')).to(el,{x:-6,duration:.05,yoyo:true,repeat:9}).to(el,{y:-innerHeight*1.1,scale:.6,duration:1,ease:'power2.in'}); },
   shiver(el,tl,A){ for(let i=0;i<4;i++) tl.call(()=>A('bubble')).to(el,{y:6,x:i%2?5:-5,duration:.12,yoyo:true,repeat:1}).to({}, {duration:.1}); },
-  // the picture is cut into 4 fingers + palm laid over the picture (the real image is hidden meanwhile); the fingers flutter one after the other
-  fingers(el,tl,A){ const wrap=el.parentNode, bg=`url("${el.currentSrc||el.src}")`, iw=427, ih=480, cut=205, cols=[[0,100],[70,155],[145,218],[205,300]];
-    const ov=document.createElement('div'); ov.style.cssText=`position:absolute;left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;pointer-events:none`; WM.ov=ov; wrap.appendChild(ov); el.style.visibility='hidden';
-    const mk=(x0,x1,y0,y1)=>{ const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;background:${bg} center/contain no-repeat;clip-path:inset(${y0/ih*100}% ${(1-x1/iw)*100}% ${(1-y1/ih)*100}% ${x0/iw*100}%)`; ov.appendChild(d); return d; };
-    mk(0,iw,cut-8,ih); const th=cols.map(c=>{ const d=mk(c[0],c[1],0,cut); d.style.transformOrigin=`${(c[0]+c[1])/2/iw*100}% ${cut/ih*100}%`; return d; });
-    for(let r=0;r<3;r++) th.forEach((d,i)=>{ const at=r*.5+i*.1; tl.to(d,{rotation:i<2?-14:14,duration:.09,yoyo:true,repeat:1,ease:'sine.inOut'},at).call(()=>A('flutter'),null,at); }); tl.to({}, {duration:.1}); }
+  // fingers: 4 fingers cut ALONG their outline (data/motion/parts/hand), each bends at its base, one after the other
+  fingers(el,tl,A,X,id){ X.part(id,'base'); const th=['pinky','ring','middle','index'].map(n=>X.part(id,n));
+    for(let r=0;r<3;r++) th.forEach((d,i)=>{ const at=r*.5+i*.1; tl.to(d,{rotation:i<2?-14:14,duration:.09,yoyo:true,repeat:1,ease:'sine.inOut'},at).call(()=>A('flutter'),null,at); }); tl.to({}, {duration:.1}); },
+  // Ahmed 2026-12-07 list (one motion per picture, drawn from his words) -----------------------------------------------------------------------------
+  // ant / ants: the legs scuttle (alternate strips of the lower picture) while the whole ant walks smoothly across, no hopping
+  crawl(el,tl,A,X,id){ const ph=id==='ants'?.4:.58, n=id==='ants'?14:8; X.layer(null);   // the whole picture stays underneath, so a moving leg strip never leaves a gap
+    for(let i=0;i<n;i++){ const x0=Math.max(0,i/n-.03),x1=Math.min(1,(i+1)/n+.03),d=X.layer(wmPoly(wmRect(x0,ph,x1,1)),[(x0+x1)/2,ph]); tl.to(d,{rotation:i%2?5:-5,y:i%2?2:-2,duration:.14,yoyo:true,repeat:17,ease:'sine.inOut'},0); }
+    tl.to(X.ov,{x:Math.min(innerWidth*.8,X.W*2.2),duration:2.6,ease:'none'},0); for(let k=0;k<8;k++) tl.call(()=>A('tiptap'),null,k*.32); },
+  // apple / apricot: ragged bites (tooth marks); apple = crisp crunch, apricot = soft chomp
+  biteJag(el,tl,A,X,id){ const W=el.offsetWidth||200,H=el.offsetHeight||200,M=Math.max(W,H),snd=id==='apricot'?'chomp':'crunchapple',arr=[],bites=[{x:.95,y:.4},{x:.72,y:.62},{x:.48,y:.42},{x:.25,y:.6},{x:.05,y:.5}];
+    const grad=(cx,cy,r)=>`radial-gradient(circle at ${cx}px ${cy}px,transparent ${r}px,#000 ${r+.6}px)`;
+    const apply=()=>{ const g=[]; arr.forEach(b=>{ g.push(grad(b.x*W,b.y*H,b.r)); if(b.teeth&&b.r>4){ for(let t=0;t<9;t++){ const a=t*Math.PI*2/9+b.s; g.push(grad(b.x*W+Math.cos(a)*b.r*.98,b.y*H+Math.sin(a)*b.r*.98,b.r*.2)); } } });
+      el.style.webkitMaskImage=el.style.maskImage=g.join(',')||'none'; el.style.webkitMaskComposite='source-in'; el.style.maskComposite='intersect'; };
+    bites.forEach((b,i)=>{ const o={x:b.x,y:b.y,r:0,teeth:false,s:Math.random()*2}; arr.push(o); const last=i===bites.length-1;
+      tl.call(()=>A(snd)).to(o,{r:last?M*1.3:M*.2,duration:.35,ease:'power1.out',onUpdate:apply,onComplete:()=>{ o.teeth=!last; apply(); }}).to(el,{rotation:(i%2?-1:1)*3,duration:.05,yoyo:true,repeat:1},'<'); }); },
+  // arm: the forearm bends at the elbow while the muscle swells and relaxes
+  flex(el,tl,A,X,id){ const base=X.part(id,'base'), fore=X.part(id,'fore'); base.style.transformOrigin='90% 65%';   // the forearm (cut along the arm's outline) bends at the elbow while the whole upper arm swells
+    for(let i=0;i<3;i++){ tl.call(()=>A('flex')).to(fore,{rotation:16,duration:.45,ease:'power2.inOut'},i*1.1).to(base,{scale:1.06,duration:.45,ease:'power2.inOut'},i*1.1).to(fore,{rotation:0,duration:.5,ease:'power2.inOut'},i*1.1+.5).to(base,{scale:1,duration:.5,ease:'power2.inOut'},i*1.1+.5); } },
+  // arms (two raised arms, each cut as its own piece): both muscles swell one after the other
+  flex2(el,tl,A,X,id){ const L=X.part(id,'l'), R=X.part(id,'r');
+    for(let i=0;i<3;i++){ tl.call(()=>A('flex')).to(L,{scale:1.08,rotation:-2,duration:.4,ease:'power2.inOut'},i*1.0).to(L,{scale:1,rotation:0,duration:.5},i*1.0+.4).to(R,{scale:1.08,rotation:2,duration:.4,ease:'power2.inOut'},i*1.0+.2).to(R,{scale:1,rotation:0,duration:.5},i*1.0+.6); } },
+  // arrow: a bow is DRAWN over the picture, the arrow is pulled back, the string twangs and the arrow shoots out
+  bowShot(el,tl,A,X){ const W=X.W,H=X.H, tail={x:.95*W,y:.03*H}, tip={x:.03*W,y:.97*H}, vx=tip.x-tail.x, vy=tip.y-tail.y, vl=Math.hypot(vx,vy), u={x:vx/vl,y:vy/vl}, nn={x:-u.y,y:u.x};
+    const s0=.28*vl, B={x:tail.x+u.x*s0,y:tail.y+u.y*s0}, Ln=.5*Math.min(W,H), E1={x:B.x-nn.x*Ln,y:B.y-nn.y*Ln}, E2={x:B.x+nn.x*Ln,y:B.y+nn.y*Ln}, dmax=.3*vl;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('width',W); svg.setAttribute('height',H); svg.style.cssText='position:absolute;left:0;top:0;overflow:visible;z-index:5;opacity:0';
+    svg.innerHTML=`<path class="bw" fill="none" stroke="#7a4a1e" stroke-width="${Math.max(5,W*.025)}" stroke-linecap="round"/><path class="bs" fill="none" stroke="#4a2b00" stroke-width="${Math.max(2,W*.008)}"/>`; X.ov.appendChild(svg);
+    const bw=svg.querySelector('.bw'), str=svg.querySelector('.bs'), arrow=X.layer(null,null,4), o={s:0,d:0};
+    const draw=()=>{ const q={x:B.x-u.x*o.d,y:B.y-u.y*o.d}, f=o.d/dmax, k=Ln*(.55-.5*Math.max(0,f)), C={x:B.x+u.x*k*2,y:B.y+u.y*k*2};   // the limbs bend towards the archer as the string is drawn
+      bw.setAttribute('d',`M${E1.x},${E1.y} Q${C.x},${C.y} ${E2.x},${E2.y}`); str.setAttribute('d',`M${E1.x},${E1.y} L${q.x},${q.y} L${E2.x},${E2.y}`); G.set(arrow,{x:u.x*(o.s-o.d),y:u.y*(o.s-o.d)}); };
+    draw(); tl.call(()=>A('click')).to(svg,{opacity:1,duration:.25}).to(o,{s:s0,duration:.4,ease:'power2.inOut',onUpdate:draw},'<')
+      .call(()=>A('draw')).to(o,{d:dmax,duration:1,ease:'power1.inOut',onUpdate:draw}).to({}, {duration:.25})
+      .call(()=>{ A('twang'); A('whoosh'); }).to(o,{d:0,duration:.35,ease:'elastic.out(1.2,.25)',onUpdate:draw}).to(o,{s:s0+innerWidth*1.2,duration:.55,ease:'power2.in',onUpdate:draw},'<'); },
+  // babies: the raised hands wave bye-bye one after the other
+  byeBye(el,tl,A,X,id){ X.part(id,'base'); const L=['h1','h2','h3','h4','h5','h6'].map(n=>X.part(id,n));   // each raised hand (cut along its outline) waves
+    tl.call(()=>A('laugh')); L.forEach((d,i)=>{ tl.to(d,{rotation:i%2?-20:20,duration:.18,yoyo:true,repeat:9,ease:'sine.inOut'},i*.06); }); tl.call(()=>A('flutter'),null,.4); },
+  // baby: both arms flap up and down, "pick me up"
+  reachArms(el,tl,A,X,id){ X.part(id,'base'); const L=X.part(id,'l'), R=X.part(id,'r');
+    tl.call(()=>A('coo')); for(let i=0;i<4;i++){ const at=i*.4, up=i%2===0; tl.to(L,{rotation:up?18:-10,duration:.2,ease:'sine.inOut'},at).to(R,{rotation:up?-18:10,duration:.2,ease:'sine.inOut'},at); if(up) tl.call(()=>A('boing'),null,at+.2); } tl.to([L,R],{rotation:0,duration:.2}); },
+  // back: one hand sweeps over his back (rubbing)
+  rubBack(el,tl,A,X,id){ X.part(id,'base'); const a=X.part(id,'arm');   // the arm (cut along its outline) sweeps over his back
+    tl.call(()=>A('rub')); for(let i=0;i<4;i++) tl.to(a,{rotation:i%2?16:40,duration:.27,ease:'sine.inOut'},i*.27).to(X.ov,{rotation:i%2?-.6:.6,duration:.27},i*.27); tl.to(a,{rotation:0,duration:.3}).to(X.ov,{rotation:0,duration:.2},'<'); },
+  // backpack: a book rises out of the top (from behind the bag), wobbles, then slips back in
+  bagBook(el,tl,A,X){ const book=X.prop('book.png',.18,.2,.64,'z-index:0'); X.layer(null,[.5,1],1); const base=X.ov.lastChild; G.set(book,{y:X.H*.05,scale:.8,transformOrigin:'50% 100%'});
+    tl.call(()=>A('zip')).to(base,{scaleY:1.03,duration:.15,yoyo:true,repeat:1}).call(()=>A('whoosh')).to(book,{y:-X.H*.38,scale:.85,duration:.8,ease:'back.out(1.2)'}).call(()=>A('pop')).to(book,{rotation:-6,duration:.2,yoyo:true,repeat:3}).to({}, {duration:.3}).to(book,{y:X.H*.05,scale:.8,duration:.45,ease:'power2.in'}); },
+  // paper bag: vegetables drop in one after another and the bag fills up
+  bagFill(el,tl,A,X){ X.layer(null,[.5,.9],3); const base=X.ov.lastChild;
+    const items=[['tomato.png',.4,.34,.0,0],['carrot.png',.1,.44,-.08,-62],['cucumber.png',.64,.2,-.1,8],['carrot.png',.28,.42,-.06,-82]];
+    items.forEach((it,k)=>{ const im=X.prop(it[0],it[1],-.8,it[2],`z-index:0;transform-origin:50% 50%;`); G.set(im,{rotation:it[4]}); const ty=it[3]*X.H; // lands so that its top sticks out of the bag
+      tl.to(im,{y:ty+.8*X.H,duration:.45,ease:'power2.in'},k*.6).call(()=>A('plop'),null,k*.6+.42).to(base,{scaleX:1.025,scaleY:.985,duration:.08,yoyo:true,repeat:1},k*.6+.42); }); }
 };
 // put the picture back (after the motion, once the word has been said): a picture that left the screen fades back in
-function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; }
+function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; } if(WM.hid){ WM.hid.style.visibility=''; WM.hid=null; }
   if(!el) return; WM.el=null; G.killTweensOf(el); G.set(el,{clearProps:'transform,opacity,clipPath,visibility'}); el.style.webkitMaskImage=el.style.maskImage=''; el.style.webkitMaskComposite=el.style.maskComposite='';
   if(fade&&anim) G.fromTo(el,{opacity:0},{opacity:1,duration:.35}); }
-// the reward: resolves when the movement is over (never longer than 4 s)
-async function wordMotion(v,img){ if(!anim||!img||!v||!G) return; const cat=await wmLoad().catch(()=>null); if(!cat) return;
-  const t=cat[wmId(v.img)]; if(!t||!WMM[t]) return; wordMotionReset(false);
-  await Promise.all((WM_SFX[t]||[]).map(wmBuf)); WM.el=img;
-  return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](img,tl,wmPlay); }catch(e){ ok(); } setTimeout(ok,4000); }); }
+const WM_PARTS=new Set(['fingers','crawl','flex','flex2','bowShot','byeBye','reachArms','rubBack','bagBook','bagFill']);
+// run motion type t on element el (the picture <img>, or a stage <div> with data-src); id = the picture id (some motions differ per picture). Resolves when over (never longer than 5 s)
+async function wmRun(t,el,id){ if(!WMM[t]) return; wordMotionReset(false);
+  await Promise.all((WM_SFX[t]||[]).map(wmBuf)); WM.el=el; let X=null;
+  if(WM_PARTS.has(t)){ const nat=await wmNat(el); if(!nat) return; WM.pjv=await wmPJ(); const pj=WM.pjv[id]; if(pj) await Promise.all(['base',...Object.keys(pj.parts)].map(n=>new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=ok; i.src=`data/motion/parts/${id}/${n}.png`; }))); X=wmParts(el,nat); if(t==='bagFill'||t==='bagBook') await Promise.all([...X.ov.querySelectorAll('img')].map(i=>i.decode&&i.decode().catch(()=>0))); }
+  return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](el,tl,wmPlay,X,id); }catch(e){ console.warn('motion',e); ok(); } setTimeout(ok,5000); }); }
+// the reward: resolves when the movement is over
+async function wordMotion(v,img){ if(!anim||!img||!v||!G) return;
+  if(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='en-al') return;   // Ahmed 2026-12-07: English AL pictures are cut from the book, so they never move
+  if(/^al-u\d+l\d+-/.test(String(v.img||'').split('/').pop())) return;
+  const cat=await wmLoad().catch(()=>null); if(!cat) return; const id=wmId(v.img), t=cat[id]; if(!t||!WMM[t]) return; return wmRun(t,img,id); }

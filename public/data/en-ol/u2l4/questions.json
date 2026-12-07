@@ -553,7 +553,7 @@
      "pic": "../../pics/ant.png",
      "audio": "../../en-shared/q/this-is-an-ant.mp3",
      "word": "This is an ant.",
-     "askAudio": "../../en-shared/q/askc-ae8fb0c3ab.mp3"
+     "askAudio": "../../en-shared/q/askw-2d75afb833.mp3"
     },
     {
      "lead": "I can see an",
@@ -565,7 +565,7 @@
      "pic": "../../pics/arrow.png",
      "audio": "../../en-shared/q/i-can-see-an-arrow.mp3",
      "word": "I can see an arrow.",
-     "askAudio": "../../en-shared/q/askc-4fe1ab05c1.mp3"
+     "askAudio": "../../en-shared/q/askw-631eaeff08.mp3"
     },
     {
      "lead": "I can see an",
@@ -577,7 +577,7 @@
      "pic": "../../pics/apple-toon.png",
      "audio": "../../en-shared/q/i-can-see-an-apple.mp3",
      "word": "I can see an apple.",
-     "askAudio": "../../en-shared/q/askc-e84cbbd113.mp3"
+     "askAudio": "../../en-shared/q/askw-631eaeff08.mp3"
     },
     {
      "lead": "This is an",
@@ -589,7 +589,7 @@
      "pic": "../../pics/axe.png",
      "audio": "../../en-shared/q/this-is-an-axe.mp3",
      "word": "This is an axe.",
-     "askAudio": "../../en-shared/q/askc-2afca50000.mp3"
+     "askAudio": "../../en-shared/q/askw-2d75afb833.mp3"
     }
    ]
   },
@@ -702,7 +702,7 @@
      "pic": "../../pics/triangle-yellow.png",
      "audio": "../../en-shared/q/this-is-a-triangle.mp3",
      "word": "This is a triangle.",
-     "askAudio": "../../en-shared/q/askc-a030e94eec.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     },
     {
      "lead": "The square is",
@@ -714,7 +714,7 @@
      "pic": "../../pics/square-blue.png",
      "audio": "../../en-shared/q/the-square-is-blue.mp3",
      "word": "The square is blue.",
-     "askAudio": "../../en-shared/q/askc-0dab70a0c7.mp3"
+     "askAudio": "../../en-shared/q/askw-ea5f8b41ba.mp3"
     }
    ]
   },
@@ -770,7 +770,7 @@
      "pic": "../../pics/circle-red.png",
      "audio": "../../en-shared/q/this-is-a-circle.mp3",
      "word": "This is a circle.",
-     "askAudio": "../../en-shared/q/askc-3860a030ae.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     },
     {
      "lead": "The triangle is",
@@ -782,7 +782,7 @@
      "pic": "../../pics/triangle-yellow.png",
      "audio": "../../en-shared/q/the-triangle-is-yellow.mp3",
      "word": "The triangle is yellow.",
-     "askAudio": "../../en-shared/q/askc-25b000eb40.mp3"
+     "askAudio": "../../en-shared/q/askw-78109e4ff4.mp3"
     }
    ]
   },
@@ -838,7 +838,7 @@
      "pic": "../../pics/rectangle-blue.png",
      "audio": "../../en-shared/q/this-is-a-rectangle.mp3",
      "word": "This is a rectangle.",
-     "askAudio": "../../en-shared/q/askc-b2fb23ff4e.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     },
     {
      "lead": "The circle is",
@@ -850,7 +850,7 @@
      "pic": "../../pics/circle-red.png",
      "audio": "../../en-shared/q/the-circle-is-red.mp3",
      "word": "The circle is red.",
-     "askAudio": "../../en-shared/q/askc-dea7d4518c.mp3"
+     "askAudio": "../../en-shared/q/askw-b9563a05b5.mp3"
     }
    ]
   }

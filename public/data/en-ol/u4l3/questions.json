@@ -20,7 +20,7 @@
      "pic": "../../pics/eyes.png",
      "tail": "with my eyes.",
      "audio": "../../en-shared/q/i-can-see-with-my-eyes.mp3",
-     "askAudio": "../../en-shared/q/askc-3a6513b4af.mp3"
+     "askAudio": "../../en-shared/q/askw-bb13b916ac.mp3"
     },
     {
      "word": "I can hear with my ears.",
@@ -33,7 +33,7 @@
      "pic": "../../pics/ear.png",
      "tail": "with my ears.",
      "audio": "../../en-shared/q/i-can-hear-with-my-ears.mp3",
-     "askAudio": "../../en-shared/q/askc-efae925947.mp3"
+     "askAudio": "../../en-shared/q/askw-5294adc424.mp3"
     },
     {
      "word": "I can smell with my nose.",
@@ -46,7 +46,7 @@
      "pic": "../../pics/nose-6.png",
      "tail": "with my nose.",
      "audio": "../../en-shared/q/i-can-smell-with-my-nose.mp3",
-     "askAudio": "../../en-shared/q/askc-d17cccf143.mp3"
+     "askAudio": "../../en-shared/q/askw-16cbfeeffb.mp3"
     },
     {
      "word": "I can taste with my tongue.",
@@ -59,7 +59,7 @@
      "pic": "../../pics/tongue-open-u4q.png",
      "tail": "with my tongue.",
      "audio": "../../en-shared/q/i-can-taste-with-my-tongue.mp3",
-     "askAudio": "../../en-shared/q/askc-94f3fc42a2.mp3"
+     "askAudio": "../../en-shared/q/askw-6a5d434a09.mp3"
     }
    ]
   },
@@ -112,7 +112,7 @@
      "answer": 1,
      "pic": "../../pics/music-notes.png",
      "audio": "../../en-shared/q/i-use-my-ears.mp3",
-     "askAudio": "../../en-shared/q/askc-8a55900b8b.mp3"
+     "askAudio": "../../en-shared/q/askw-31afc3c570.mp3"
     },
     {
      "word": "I use my nose.",
@@ -125,7 +125,7 @@
      "answer": 1,
      "pic": "../../pics/daisies-u4l3.png",
      "audio": "../../en-shared/q/i-use-my-nose.mp3",
-     "askAudio": "../../en-shared/q/askc-265879fad0.mp3"
+     "askAudio": "../../en-shared/q/askw-31afc3c570.mp3"
     },
     {
      "word": "I use my eyes.",
@@ -138,7 +138,7 @@
      "answer": 0,
      "pic": "../../pics/sun.png",
      "audio": "../../en-shared/q/i-use-my-eyes.mp3",
-     "askAudio": "../../en-shared/q/askc-3fa0ca9478.mp3"
+     "askAudio": "../../en-shared/q/askw-31afc3c570.mp3"
     },
     {
      "word": "I use my tongue.",
@@ -151,7 +151,7 @@
      "answer": 2,
      "pic": "../../pics/ice-cream.png",
      "audio": "../../en-shared/q/i-use-my-tongue.mp3",
-     "askAudio": "../../en-shared/q/askc-4a44c34211.mp3"
+     "askAudio": "../../en-shared/q/askw-31afc3c570.mp3"
     }
    ]
   },
@@ -211,7 +211,7 @@
      "pic": "../../pics/eyes.png",
      "tail": "with my eyes.",
      "audio": "../../en-shared/q/i-can-see-with-my-eyes.mp3",
-     "askAudio": "../../en-shared/q/askc-320fb44cce.mp3"
+     "askAudio": "../../en-shared/q/askw-bb13b916ac.mp3"
     },
     {
      "word": "I can hear with my ears.",
@@ -224,7 +224,7 @@
      "pic": "../../pics/ear.png",
      "tail": "with my ears.",
      "audio": "../../en-shared/q/i-can-hear-with-my-ears.mp3",
-     "askAudio": "../../en-shared/q/askc-6340960b94.mp3"
+     "askAudio": "../../en-shared/q/askw-5294adc424.mp3"
     },
     {
      "word": "I can touch with my hands.",
@@ -237,7 +237,7 @@
      "pic": "../../pics/hand.png",
      "tail": "with my hands.",
      "audio": "../../en-shared/q/i-can-touch-with-my-hands.mp3",
-     "askAudio": "../../en-shared/q/askc-f47150a9e3.mp3"
+     "askAudio": "../../en-shared/q/askw-6cfeb86e75.mp3"
     },
     {
      "word": "I can taste with my tongue.",
@@ -250,7 +250,7 @@
      "pic": "../../pics/tongue-open-u4q.png",
      "tail": "with my tongue.",
      "audio": "../../en-shared/q/i-can-taste-with-my-tongue.mp3",
-     "askAudio": "../../en-shared/q/askc-94f3fc42a2.mp3"
+     "askAudio": "../../en-shared/q/askw-6a5d434a09.mp3"
     }
    ]
   },

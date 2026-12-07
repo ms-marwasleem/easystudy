@@ -194,7 +194,7 @@
      "answer": 1,
      "pic": "../../pics/house-u3l4.png",
      "audio": "../../en-shared/q/this-is-a-house.mp3",
-     "askAudio": "../../en-shared/q/askc-8c71cf0452.mp3"
+     "askAudio": "../../en-shared/q/askw-38deeb1f4f.mp3"
     },
     {
      "word": "I can see a door.",
@@ -206,7 +206,7 @@
      "answer": 0,
      "pic": "../../pics/door-u3l4.png",
      "audio": "../../en-shared/q/i-can-see-a-door.mp3",
-     "askAudio": "../../en-shared/q/askc-44047aeac5.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "word": "This is my hair.",
@@ -218,7 +218,7 @@
      "answer": 0,
      "pic": "../../pics/hair.png",
      "audio": "../../en-shared/q/this-is-my-hair.mp3",
-     "askAudio": "../../en-shared/q/askc-2b009deb30.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "word": "There is 1 drum.",
@@ -230,7 +230,7 @@
      "answer": 0,
      "pic": "../../pics/drum-u3l4.png",
      "audio": "../../en-shared/q/there-is-1-drum.mp3",
-     "askAudio": "../../en-shared/q/askc-6b7ac3bee4.mp3"
+     "askAudio": "../../en-shared/q/askw-45469f817c.mp3"
     },
     {
      "word": "I have 2 hands.",
@@ -242,7 +242,7 @@
      "answer": 1,
      "pic": "../../pics/hands-u3l4.png",
      "audio": "../../en-shared/q/i-have-2-hands.mp3",
-     "askAudio": "../../en-shared/q/askc-699586eb56.mp3"
+     "askAudio": "../../en-shared/q/askw-2d17914165.mp3"
     }
    ]
   },
@@ -368,7 +368,7 @@
      "pic": "../../pics/apple-toon.png#1",
      "tail": "apple.",
      "audio": "../../en-shared/q/there-is-1-apple.mp3",
-     "askAudio": "../../en-shared/q/askc-0201709d27.mp3"
+     "askAudio": "../../en-shared/q/askw-cdc6e5d590.mp3"
     },
     {
      "word": "There are 3 trees.",
@@ -381,7 +381,7 @@
      "pic": "../../pics/tree.png#3",
      "tail": "trees.",
      "audio": "../../en-shared/q/there-are-3-trees.mp3",
-     "askAudio": "../../en-shared/q/askc-9d57ae3215.mp3"
+     "askAudio": "../../en-shared/q/askw-b1d8416973.mp3"
     }
    ]
   },
@@ -438,7 +438,7 @@
      "pic": "../../pics/bird.png#2",
      "tail": "birds.",
      "audio": "../../en-shared/q/there-are-2-birds.mp3",
-     "askAudio": "../../en-shared/q/askc-a6b59d4579.mp3"
+     "askAudio": "../../en-shared/q/askw-a2aa804922.mp3"
     },
     {
      "word": "There are 4 flowers.",
@@ -451,7 +451,7 @@
      "pic": "../../pics/flower.png#4",
      "tail": "flowers.",
      "audio": "../../en-shared/q/there-are-4-flowers.mp3",
-     "askAudio": "../../en-shared/q/askc-c59b7d2cf7.mp3"
+     "askAudio": "../../en-shared/q/askw-553796b1bd.mp3"
     }
    ]
   },
@@ -508,7 +508,7 @@
      "pic": "../../pics/butterfly.png#5",
      "tail": "butterflies.",
      "audio": "../../en-shared/q/there-are-5-butterflies.mp3",
-     "askAudio": "../../en-shared/q/askc-1c2d78970f.mp3"
+     "askAudio": "../../en-shared/q/askw-6301a45fed.mp3"
     },
     {
      "word": "There is 1 bird.",
@@ -521,7 +521,7 @@
      "pic": "../../pics/bird.png#1",
      "tail": "bird.",
      "audio": "../../en-shared/q/there-is-1-bird.mp3",
-     "askAudio": "../../en-shared/q/askc-c83bd4b334.mp3"
+     "askAudio": "../../en-shared/q/askw-93781156be.mp3"
     }
    ]
   },

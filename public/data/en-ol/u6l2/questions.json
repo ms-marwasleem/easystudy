@@ -402,7 +402,7 @@
      "answer": 0,
      "pic": "../../pics/boy-waving.png",
      "audio": "../../en-shared/q/i-can-see-a-boy.mp3",
-     "askAudio": "../../en-shared/q/askc-47c7b6a20d.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "word": "There is a lamp.",
@@ -414,7 +414,7 @@
      "answer": 0,
      "pic": "../../pics/bulb.png",
      "audio": "../../en-shared/q/there-is-a-lamp.mp3",
-     "askAudio": "../../en-shared/q/askc-70f897e552.mp3"
+     "askAudio": "../../en-shared/q/askw-c6530e0c87.mp3"
     },
     {
      "word": "This is my lunch.",
@@ -426,7 +426,7 @@
      "answer": 1,
      "pic": "../../pics/lunch-u6l2.png",
      "audio": "../../en-shared/q/this-is-my-lunch.mp3",
-     "askAudio": "../../en-shared/q/askc-954f3874a6.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "word": "The leaf is green.",
@@ -439,7 +439,7 @@
      "pic": "../../pics/leaf.png",
      "tail": "is green.",
      "audio": "../../en-shared/q/thing-colour-leaf-green.mp3",
-     "askAudio": "../../en-shared/q/askc-5bbee09bf2.mp3"
+     "askAudio": "../../en-shared/q/askw-c6c0cf3ffa.mp3"
     },
     {
      "word": "The banana is yellow.",
@@ -452,7 +452,7 @@
      "pic": "../../pics/banana-single.png",
      "tail": "is yellow.",
      "audio": "../../en-shared/q/thing-colour-banana-yellow.mp3",
-     "askAudio": "../../en-shared/q/askc-d9cb9429a4.mp3"
+     "askAudio": "../../en-shared/q/askw-7c38036e76.mp3"
     }
    ]
   },

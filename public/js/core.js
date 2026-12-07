@@ -391,7 +391,7 @@ function levelUp(id,isNew){
   const o=$('#levelUp'), t=$('#lvlTitle'); const word=tr(isNew?'Great!':'Super!'); t.textContent=word; t.dataset.t=word; const lvlBtn=(id,ic,w)=>{ const b=$('#'+id); b.innerHTML=`<i class="bic">${ICON[ic]}</i><span>${tr(w)}</span>`; };   // a small picture beside each word: the child understands by the shape (Ahmed 2026-12-04)
   lvlBtn('lvlAgain','restart','Again'); lvlBtn('lvlMap','map','Map'); lvlBtn('lvlNext','next','Next');
   $('#slots').innerHTML=PARTS.filter(([p])=>{ const t=$('.tab[data-tab="'+p+'"]'); return t?!t.hidden:(LESSON&&LESSON.tabs?LESSON.tabs.includes(p):['read','words','quiz'].includes(p)); }).map(([p,l0])=>{ const l=tabName(p)||(typeof TABAR!=='undefined'&&isAr()&&TABAR[p==='workbook'?'Assignments':l0])||tr(l0); return `<button class="slot" data-p="${p}" aria-label="Go to ${l}">${STAR(false)}${STARS[id]&&STARS[id][p]?`<span class="on" style="position:absolute;inset:0">${STAR(true)}</span>`:''}<span class="lbl">${l}</span></button>`; }).join('');
-  { const order=$$('#slots .slot').map(x=>x.dataset.p), at=order.indexOf(tab), nx=at>=0?order[at+1]:null; const nb=$('#lvlNext'); nb.hidden=!nx; nb.dataset.p=nx||''; nb.classList.toggle('rtl',typeof isAr==='function'&&isAr()); }   // Next = the tab after the one just finished (none after the last)
+  { const order=$$('#slots .slot').map(x=>x.dataset.p), at=order.indexOf(tab), nx=at>=0?order[at+1]:null; const nb=$('#lvlNext'); nb.hidden=false; nb.dataset.p=nx||''; nb.classList.toggle('rtl',typeof isAr==='function'&&isAr()); }   // Next = the tab after the one just finished (none after the last)
   { const sl=$('#slots'), n=sl.children.length; sl.style.setProperty('--n',n); sl.classList.toggle('n3',n<=3); sl.classList.toggle('many',n>3); }
   putCar($('#lvlCar'),'wow'); o.hidden=false; spinRays(o);
   if(!anim) return;
@@ -404,7 +404,9 @@ function levelUp(id,isNew){
 }
 $('#lvlAgain').addEventListener('click',()=>{ $('#levelUp').hidden=true; if(tab==='words'){ vs.i=0; vTeach(); } else if(tab==='read'&&LESSON&&LESSON.layout==='nahw'&&typeof nahwRestart==='function') nahwRestart(); else if(inQ()) showQuiz(0); else playFrom(0); });
 $('#lvlMap').addEventListener('click',()=>{ $('#levelUp').hidden=true; openMap(); });
-$('#lvlNext').addEventListener('click',()=>{ const p=$('#lvlNext').dataset.p; $('#levelUp').hidden=true; if(p) switchTab(p); });
+$('#lvlNext').addEventListener('click',()=>{ const p=$('#lvlNext').dataset.p; $('#levelUp').hidden=true; if(p){ switchTab(p); return; }
+  // the last tab of a lesson: Next = the next lesson of this subject (the same Next button in every subject), the map when there is none (Ahmed 2026-12-07)
+  const L=SUBJECT&&SUBJECT.lessons||[], i=L.findIndex(x=>LESSON&&x.id===LESSON.id), m=i>=0?L[i+1]:null; if(m) openLesson(m); else openMap(); });
 // each star (and its name) opens that part of the lesson: Lesson, Vocabulary or Questions
 $('#slots').addEventListener('click',e=>{ const s=e.target.closest('.slot'); if(!s) return; $('#levelUp').hidden=true; switchTab(s.dataset.p); });
 $('#levelUp').addEventListener('click',e=>{ if(!e.target.closest('button')){ $('#levelUp').hidden=true; if(tab==='read') showHint(rd.words[0]&&rd.words[0].el, LESSON.hints&&LESSON.hints.word, 400,'word'); } });
@@ -480,7 +482,11 @@ const KB={h:0,touch:false};
 function kbRoom(){ const vv=window.visualViewport, H=document.documentElement.clientHeight||innerHeight; if(!vv) return null;   // the page height without the keyboard (iPhone keeps it; innerHeight may follow the keyboard)
   return {top:vv.offsetTop,bottom:vv.offsetTop+vv.height,kb:Math.max(0,Math.round(H-vv.height-vv.offsetTop)),H}; }
 function kbPin(){ if(!KB.touch&&(scrollY||document.documentElement.scrollTop)) scrollTo(0,0); }
-function kbSync(){ const R=kbRoom(); if(!R) return; const h=R.kb>120?R.kb:0;
+// 2026-12-07 (Ahmed: leaving the app for another app and coming back made the bottom lesson tabs vanish): the phone keyboard can only be open while a text box is focused.
+// After coming back, the phone may report a stale/short viewport or miss the keyboard-closed event, which left body.kb-open / ws-typing stuck (they hide the bottom bar).
+const kbEditing=()=>{ const t=document.activeElement; return !!(t&&t.matches&&t.matches('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=""],[contenteditable="true"]')); };
+function kbResume(){ if(kbEditing()) return; KB.h=0; document.documentElement.style.removeProperty('--kb'); document.body.classList.remove('kb-open','ws-typing','ws-tight'); if(typeof wsKeep==='function') wsKeep(); kbPin(); }
+function kbSync(){ const R=kbRoom(); if(!R) return; const h=(R.kb>120&&kbEditing())?R.kb:0;
   if(h!==KB.h){ KB.h=h; document.documentElement.style.setProperty('--kb',h+'px'); document.body.classList.toggle('kb-open',!!h); if(h) setTimeout(kbShow,60); }
   kbPin(); }
 // the text box being written in stands in the room above the keyboard (its label too), scrolled smoothly inside its own screen
@@ -494,6 +500,9 @@ function kbShow(){ const t=document.activeElement; if(!kbField(t)) return; const
   if(Math.abs(d)>2) sc.scrollTo({top:sc.scrollTop+d,behavior:calm?'auto':'smooth'}); }   // an exact place (called again while it slides, it never overshoots)
 if(window.visualViewport){ visualViewport.addEventListener('resize',kbSync); visualViewport.addEventListener('scroll',kbSync); }
 addEventListener('scroll',()=>{ if(KB.h) kbPin(); },{passive:true});
+{ const back=()=>{ kbResume(); if(!KB.touch) scrollTo(0,0); [60,350,900].forEach(t=>setTimeout(kbResume,t)); };
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ const t=document.activeElement; if(kbEditing()&&t.blur) t.blur(); } else back(); });
+  addEventListener('pageshow',back); addEventListener('focus',back); }
 document.addEventListener('touchstart',()=>{ KB.touch=true; },{passive:true,capture:true});
 document.addEventListener('touchend',()=>{ KB.touch=false; setTimeout(kbPin,30); },{passive:true,capture:true});
 document.addEventListener('touchcancel',()=>{ KB.touch=false; },{passive:true,capture:true});

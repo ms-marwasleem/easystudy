@@ -202,7 +202,7 @@
      "pic": "../../pics/catcouch-u6l3.png",
      "tail": "the couch.",
      "audio": "../../en-shared/q/thing-colour-cat-on-the-couch.mp3",
-     "askAudio": "../../en-shared/q/askc-2d5a96b4f3.mp3"
+     "askAudio": "../../en-shared/q/askw-5f5a53f5a0.mp3"
     },
     {
      "word": "The dog is under the chair.",
@@ -215,7 +215,7 @@
      "pic": "../../pics/dogchair-u6l3.png",
      "tail": "the chair.",
      "audio": "../../en-shared/q/thing-colour-dog-under-the-chair.mp3",
-     "askAudio": "../../en-shared/q/askc-d13c409d68.mp3"
+     "askAudio": "../../en-shared/q/askw-e8ac7781af.mp3"
     },
     {
      "word": "The bird is in the cage.",
@@ -228,7 +228,7 @@
      "pic": "../../pics/cage.png",
      "tail": "the cage.",
      "audio": "../../en-shared/q/thing-colour-bird-in-the-cage.mp3",
-     "askAudio": "../../en-shared/q/askc-c6b67eeccc.mp3"
+     "askAudio": "../../en-shared/q/askw-f81b7efada.mp3"
     }
    ]
   },

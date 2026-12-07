@@ -296,7 +296,7 @@
      "answer": 0,
      "pic": "../../pics/cat.png",
      "audio": "../../en-shared/q/i-have-a-cat.mp3",
-     "askAudio": "../../en-shared/q/askc-764833d90c.mp3"
+     "askAudio": "../../en-shared/q/askw-af9f6d0cba.mp3"
     },
     {
      "word": "I can see a kite.",
@@ -308,7 +308,7 @@
      "answer": 0,
      "pic": "../../pics/kite-u4l4.png",
      "audio": "../../en-shared/q/i-can-see-a-kite.mp3",
-     "askAudio": "../../en-shared/q/askc-2668762246.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     },
     {
      "word": "This is my car.",
@@ -320,7 +320,7 @@
      "answer": 0,
      "pic": "../../pics/car.png",
      "audio": "../../en-shared/q/this-is-my-car.mp3",
-     "askAudio": "../../en-shared/q/askc-d472ea501d.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "word": "I can see a kangaroo.",
@@ -332,7 +332,7 @@
      "answer": 1,
      "pic": "../../pics/kangaroo.png",
      "audio": "../../en-shared/q/i-can-see-a-kangaroo.mp3",
-     "askAudio": "../../en-shared/q/askc-a047c5efda.mp3"
+     "askAudio": "../../en-shared/q/askw-2267e0e291.mp3"
     }
    ]
   },

@@ -1739,6 +1739,9 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
 .btns .pill .bic{display:inline-grid;width:1.15em;height:1.15em;flex:none}
 .btns .pill .bic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .btns .pill[hidden]{display:none}
+/* the stars popup: always the SAME three buttons (Again, Next, Map) on ONE row, equal size, in every subject and language (Ahmed 2026-12-07) */
+#levelUp .btns,#ewDone .btns{flex-wrap:nowrap;gap:.5rem;width:100%}
+#levelUp .btns .pill,#ewDone .btns .pill{flex:1 1 0;min-height:3rem;min-width:0;padding-inline:.4rem;display:flex;align-items:center;justify-content:center;gap:.3em;white-space:nowrap;font-size:min(var(--fs-pill,1.1rem),4.6vw)}
 body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
 /* ===== css/subjects.css ===== */
 /* ---------- Subject boxes (3D cardboard) ---------- */
@@ -1765,7 +1768,9 @@ body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
 /* Easy Study only: the scrolling map starts BELOW the title + icons (one top safe zone --map-top-safe, Ahmed 2026-12-06): content never runs behind the school, title or grid icon */
 html:not([data-theme="words"]) .map-wrap{border-top-width:.3rem;margin-top:var(--map-top-safe)}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
 /* map scene (Ahmed 2026-12-06, approved v3): bright meadow with a small school at the top centre, drawn as 3 light pictures (data/mapbg: school, sky strip repeats sideways, meadow repeats both ways) at ONE fixed scale (405px per tile) on every screen; no filter, no shadow on repeated items (iPad). */
-html:not([data-theme="words"]) #map{background:url(../data/mapbg/school.png) center 66px/84px auto no-repeat,url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow)}
+html:not([data-theme="words"])[data-view="map"]{background:url(../data/mapbg/school.png) center calc(66px + env(safe-area-inset-top,0px))/84px auto no-repeat,url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow);background-color:var(--map-meadow)}
+html:not([data-theme="words"])[data-view="map"] body{background:none}
+html:not([data-theme="words"]) #map{background:none}   /* the picture is painted on the page itself (the whole screen incl. safe areas + side padding), not on the padded #map box (Ahmed 2026-12-07) */
 #map>.top{grid-row:1}#map>.map-wrap{grid-row:2;grid-column:1}#map>.mtabs{grid-row:3;margin-top:-.25rem}
 .map-wrap::-webkit-scrollbar{display:none}
 .map-wrap.drag{cursor:grabbing;user-select:none}
@@ -5196,6 +5201,16 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 .shbtn:active{transform:translateY(.15rem);box-shadow:none}
 .shbtn i{display:grid;place-items:center}.shbtn svg{width:2.4rem;height:2.4rem}
 .shpay{font-weight:800}
+/* SHARE-TO-UNLOCK popup (Ahmed 2026-12-07) */
+#coinPop.pro .lkmsg{margin:.2rem 0 0;line-height:1.7}
+#coinPop.pro .lkshare{width:100%}
+#coinPop.pro .lkapps[hidden]{display:none}
+#coinPop.pro .lkstu{display:inline-block;margin-top:.4rem;color:var(--pm);font-size:var(--fs-p95rem)}
+#coinPop.pro .lkor{display:flex;align-items:center;gap:.6rem;color:var(--pm);font-size:var(--fs-p95rem)}
+#coinPop.pro .lkor::before,#coinPop.pro .lkor::after{content:"";flex:1;height:1px;background:var(--pb)}
+#coinPop.pro .lkp{font-weight:800;font-size:1.15em;color:var(--pt)}
+#coinPop.pro .lkold{position:relative;display:inline-block;font-size:1.3em;font-weight:700;padding:0 .15em}
+#coinPop.pro .lkold::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.12em;background:#d33;border-radius:.1em;transform:rotate(-18deg)}
 /* ===== css/report.css ===== */
 /* REPORT A PROBLEM (js/report.js): a small flag beside the book-page tag (lesson row) and at the end of the exam header; a light popup. */
 .rpbtn{display:inline-flex;align-items:center;justify-content:center;position:relative;width:1.05rem;height:1.9rem;margin:0;padding:0;border:0;background:none;color:var(--c-on-bg,var(--report-rpbtn-text));opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -5496,7 +5511,6 @@ html[data-theme="words"] [data-view="welcome"],html[data-theme="words"] body[dat
 #coinPop.pro .lksub{display:flex;flex-direction:column;gap:.6rem;align-items:stretch;border-top:1px solid var(--pb);padding-top:.9rem}
 #coinPop.pro .lksub h3{margin:0;font-size:var(--fs-1p15rem);font-weight:800;color:var(--pt)}
 #coinPop.pro .lksub p{margin:0}
-#coinPop.pro .lkor{display:none}
 #coinPop.pro .lkp s{color:var(--pm);font-weight:600;margin-inline-end:.3rem}
 #coinPop.pro .cpromo{color:var(--pm);font-weight:700;text-decoration:underline}
 #coinPop.pro .shgrid{gap:.6rem}
@@ -6056,4 +6070,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(78%,18rem);padding-block:.45rem}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}
-:root{--app-build:"0603288880"}
+:root{--app-build:"39f4607fef"}

@@ -66,7 +66,7 @@
      "pic": "../../pics/sisters.png",
      "audio": "../../en-shared/q/this-is-my-sister.mp3",
      "word": "This is my sister.",
-     "askAudio": "../../en-shared/q/askc-9b5eb10115.mp3"
+     "askAudio": "../../en-shared/q/askw-84cb499a59.mp3"
     },
     {
      "ask": "Who's this?",
@@ -79,7 +79,7 @@
      "pic": "../../pics/father.png",
      "audio": "../../en-shared/q/this-is-my-father.mp3",
      "word": "This is my father.",
-     "askAudio": "../../en-shared/q/askc-699626dd63.mp3"
+     "askAudio": "../../en-shared/q/askw-84cb499a59.mp3"
     },
     {
      "ask": "Who's this?",
@@ -92,7 +92,7 @@
      "pic": "../../pics/grandmother.png",
      "audio": "../../en-shared/q/this-is-my-grandmother.mp3",
      "word": "This is my grandmother.",
-     "askAudio": "../../en-shared/q/askc-fc7c42718a.mp3"
+     "askAudio": "../../en-shared/q/askw-84cb499a59.mp3"
     }
    ]
   },
@@ -154,7 +154,7 @@
      "pic": "../../pics/grandmother.png",
      "audio": "../../en-shared/q/this-is-my-grandmother.mp3",
      "word": "This is my grandmother.",
-     "askAudio": "../../en-shared/q/askc-93e8965924.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "lead": "This is my",
@@ -166,7 +166,7 @@
      "pic": "../../pics/father.png",
      "audio": "../../en-shared/q/this-is-my-father.mp3",
      "word": "This is my father.",
-     "askAudio": "../../en-shared/q/askc-99c0ae1e17.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "lead": "I have 2",
@@ -178,7 +178,7 @@
      "pic": "../../pics/brothers.png",
      "audio": "../../en-shared/q/i-have-2-brothers.mp3",
      "word": "I have 2 brothers.",
-     "askAudio": "../../en-shared/q/askc-97fb33fd7f.mp3"
+     "askAudio": "../../en-shared/q/askw-2d17914165.mp3"
     },
     {
      "lead": "I have 2",
@@ -190,7 +190,7 @@
      "pic": "../../pics/sisters.png",
      "audio": "../../en-shared/q/i-have-2-sisters.mp3",
      "word": "I have 2 sisters.",
-     "askAudio": "../../en-shared/q/askc-97fb33fd7f.mp3"
+     "askAudio": "../../en-shared/q/askw-2d17914165.mp3"
     }
    ]
   },
@@ -260,7 +260,7 @@
      "pic": "../../pics/father.png",
      "audio": "../../en-shared/q/this-is-my-father.mp3",
      "word": "This is my father.",
-     "askAudio": "../../en-shared/q/askc-18fa72b3af.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "lead": "I have 2",
@@ -274,7 +274,7 @@
      "pic": "../../pics/brothers.png",
      "audio": "../../en-shared/q/i-have-2-brothers.mp3",
      "word": "I have 2 brothers.",
-     "askAudio": "../../en-shared/q/askc-97d3dfdb8d.mp3"
+     "askAudio": "../../en-shared/q/askw-2d17914165.mp3"
     },
     {
      "lead": "This is my",
@@ -288,7 +288,7 @@
      "pic": "../../pics/grandmother.png",
      "audio": "../../en-shared/q/this-is-my-grandmother.mp3",
      "word": "This is my grandmother.",
-     "askAudio": "../../en-shared/q/askc-18fa72b3af.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "lead": "I have 2",
@@ -302,7 +302,7 @@
      "pic": "../../pics/sisters.png",
      "audio": "../../en-shared/q/i-have-2-sisters.mp3",
      "word": "I have 2 sisters.",
-     "askAudio": "../../en-shared/q/askc-97d3dfdb8d.mp3"
+     "askAudio": "../../en-shared/q/askw-2d17914165.mp3"
     }
    ]
   },

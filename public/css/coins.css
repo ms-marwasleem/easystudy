@@ -80,3 +80,13 @@
 .shbtn:active{transform:translateY(.15rem);box-shadow:none}
 .shbtn i{display:grid;place-items:center}.shbtn svg{width:2.4rem;height:2.4rem}
 .shpay{font-weight:800}
+/* SHARE-TO-UNLOCK popup (Ahmed 2026-12-07) */
+#coinPop.pro .lkmsg{margin:.2rem 0 0;line-height:1.7}
+#coinPop.pro .lkshare{width:100%}
+#coinPop.pro .lkapps[hidden]{display:none}
+#coinPop.pro .lkstu{display:inline-block;margin-top:.4rem;color:var(--pm);font-size:var(--fs-p95rem)}
+#coinPop.pro .lkor{display:flex;align-items:center;gap:.6rem;color:var(--pm);font-size:var(--fs-p95rem)}
+#coinPop.pro .lkor::before,#coinPop.pro .lkor::after{content:"";flex:1;height:1px;background:var(--pb)}
+#coinPop.pro .lkp{font-weight:800;font-size:1.15em;color:var(--pt)}
+#coinPop.pro .lkold{position:relative;display:inline-block;font-size:1.3em;font-weight:700;padding:0 .15em}
+#coinPop.pro .lkold::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.12em;background:#d33;border-radius:.1em;transform:rotate(-18deg)}

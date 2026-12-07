@@ -474,7 +474,7 @@
      "answer": 0,
      "pic": "../../pics/desk.png",
      "audio": "q/this-is-my-desk.mp3",
-     "askAudio": "../../en-shared/q/askc-0f25433615.mp3"
+     "askAudio": "../../en-shared/q/askw-5c8fa21199.mp3"
     },
     {
      "word": "I can see ink.",
@@ -486,7 +486,7 @@
      "answer": 0,
      "pic": "../../pics/ink.png",
      "audio": "q/i-can-see-ink.mp3",
-     "askAudio": "../../en-shared/q/askc-c781cb4110.mp3"
+     "askAudio": "../../en-shared/q/askw-3002a3f68f.mp3"
     },
     {
      "word": "There is 1 tiger.",
@@ -498,7 +498,7 @@
      "answer": 0,
      "pic": "../../pics/tiger.png",
      "audio": "q/there-is-1-tiger.mp3",
-     "askAudio": "../../en-shared/q/askc-a6c1e59e10.mp3"
+     "askAudio": "../../en-shared/q/askw-45469f817c.mp3"
     },
     {
      "word": "I can see pizza.",
@@ -510,7 +510,7 @@
      "answer": 1,
      "pic": "../../pics/pizza.png",
      "audio": "../../en-shared/q/i-can-see-pizza.mp3",
-     "askAudio": "../../en-shared/q/askc-723755e260.mp3"
+     "askAudio": "../../en-shared/q/askw-3002a3f68f.mp3"
     }
    ]
   },
