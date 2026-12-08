@@ -1,0 +1,46 @@
+/* German dialog story (js/dstory.js): fixed-zone frame, the scene fills the picture zone, bubbles live INSIDE the scene */
+.qx.qx-dstory{position:relative;flex:1 1 0;min-height:0;width:100%;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dsw{width:100%;max-width:min(100%,calc((100dvh - 22rem) * 1.38));display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.dsstage{position:relative;width:100%;aspect-ratio:400/290;border-radius:1.1rem;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 .25rem .8rem rgba(0,0,0,.22);container-type:inline-size}
+.dsc{position:absolute;inset:0}
+.dsc.in{animation:dsin .45s ease-out both}.dsc.out{animation:dsout .4s ease-in both;pointer-events:none}
+@keyframes dsin{from{transform:translateX(18%);opacity:0}to{transform:none;opacity:1}}@keyframes dsout{to{transform:translateX(-18%);opacity:0}}
+.dsvg,.dstails{position:absolute;inset:0;width:100%;height:100%}.dstails{pointer-events:none}
+.dstail{fill:#fff;stroke:#3b2a2a;stroke-width:2;stroke-linejoin:round}
+.dsb{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #3b2a2a;border-radius:1rem;padding:.35em .7em;max-width:56%;width:max-content;z-index:2;text-align:center;color:#2b1d1d;font-weight:700;font-size:max(13px,4.4cqw);line-height:1.22;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.dsb[hidden]{display:none}.dsb.pop{animation:dspop .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes dspop{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.dsb .dst{margin:0}.dsb .alw{cursor:pointer}
+.dsdots{display:flex;gap:.45rem}.dsdots i{width:.55rem;height:.55rem;border-radius:50%;background:rgba(255,255,255,.45)}.dsdots i.on{background:#fff}
+/* characters: mouth + blink + bob */
+.dsch .mc,.dsch .mf,.dsch .mw,.dsch .mo{display:none}.dsch .mc{display:inline}
+.dsch.m-sad .mc{display:none}.dsch.m-sad .mf{display:inline}.dsch.m-eek .mc{display:none}.dsch.m-eek .mw{display:inline}
+.dsch.talk .mc,.dsch.talk .mf,.dsch.talk .mw{display:none}.dsch.talk .mo{display:inline;animation:dsmo .3s steps(1) infinite}
+@keyframes dsmo{0%{opacity:1}50%{opacity:.0}}
+.dsch .dseyes{transform-box:fill-box;transform-origin:center;animation:dsbl 4.2s infinite}@keyframes dsbl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.dsch.talk .dsbody{animation:dsbob .5s ease-in-out infinite}.dsch.talk .dshead{animation:dsbob .5s ease-in-out infinite}
+@keyframes dsbob{50%{transform:translateY(-2px)}}
+.dsc-girl .dsarmD,.dsc-girl .dsarmF{display:none}.dsc-girl.pose-down .dsarmD{display:inline}.dsc-girl.pose-hold .dsarmF,.dsc-girl.pose-point .dsarmF{display:inline}
+.dsc-dino .dsarmF{display:none}.dsc-dino.pose-hold .dsarmF{display:inline}
+@media (prefers-reduced-motion:reduce){.dsc.in,.dsc.out,.dsb.pop{animation-duration:.01s}}
+.dsb .wpn{display:none}
+
+/* more faces (joy / wow) + small gestures */
+.dsch .dsbr{transform-box:fill-box;transform-origin:center}
+.dsch.m-joy .dsbr,.dsch.m-wow .dsbr{transform:translateY(-3px)}.dsch.m-eek .dsbr,.dsch.m-sad .dsbr{transform:translateY(1.5px)}
+.dsch.m-joy .mc{transform:scale(1.5,1.7);transform-box:fill-box;transform-origin:center}
+.dsch.m-wow .mc,.dsch.m-wow .mf{display:none}.dsch.m-wow .mo{display:inline}
+.dsch .dsarmF{transform-box:fill-box;transform-origin:0% 50%}
+.dsch.g-offer .dsarmF{animation:dsoffer 1.3s ease-in-out both}
+@keyframes dsoffer{0%{transform:none}35%,65%{transform:translate(7px,-5px) rotate(-14deg)}100%{transform:none}}
+.dsch .dshead{transform-box:fill-box;transform-origin:50% 100%}
+.dsch.g-nod .dshead{animation:dsnod .8s ease-in-out 2 both}@keyframes dsnod{50%{transform:translateY(4px) rotate(3deg)}}
+.dsch.g-shake .dshead{animation:dsshake .5s ease-in-out 3 both}@keyframes dsshake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.dsch.g-hop .dsbody,.dsch.g-hop .dshead{animation:dshop .45s ease-out 2 both}@keyframes dshop{40%{transform:translateY(-7px)}}
+
+.dsc-dog.talk .mo{display:inline;animation:dsmo .3s steps(1) infinite}.dsc-dog .mo{display:none}
+.dsc-dog .dswag{transform-box:fill-box;transform-origin:100% 100%;animation:dswag .5s ease-in-out infinite alternate}@keyframes dswag{to{transform:rotate(-18deg)}}
+.dsc-dog.talk .dshead{animation:dsbob .5s ease-in-out infinite}
+.dsspi{animation:dsspi 1.6s ease-in-out infinite alternate}@keyframes dsspi{to{transform:translateY(8px)}}
+.dsch.g-wave .dsarmF{animation:dswv .35s ease-in-out 4 both}@keyframes dswv{50%{transform:rotate(-16deg)}}
+.dsc-dino.pose-hold .dsarmF{display:inline}

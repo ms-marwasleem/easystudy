@@ -1,4 +1,4 @@
-const EW_BUILD='39f4607fef';
+const EW_BUILD='0bb1268220';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -3062,7 +3062,8 @@ async function qLoad(){
         it.pos=[(c+.5+(cols-inRow)/2)*100/cols,(r+.5)*100/rows]; } });   // no "pos": spread them in rows of 3
       s.items.filter(it=>it.answer).forEach((it,k)=>qz.all.push({set:s,si,k,word:s.center||''})); return; }
     if(s.type==='colour'&&s.table){ qz.all.push({set:s,si,k:0,table:1,items:s.items}); return; }   // "table": ONE question, the whole table to colour
-    if(s.type==='sound'){ qz.all.push({set:s,si,k:0,items:s.items}); return; }   // "sound": all the pictures of the exercise on ONE page
+    if(s.type==='sound'){ qz.all.push({set:s,si,k:0,items:s.items}); return; }
+    if(s.type==='dstory'){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it,beats:(it.beats||[]).map(b=>({...b,a:b.a}))}))}); return; }   // German dialog story: ALL scenes on ONE page (js/dstory.js)   // "sound": all the pictures of the exercise on ONE page
     if((QM[s.type]||{}).onePage&&s.scene){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it})),askTask:1,word:' '}); return; }   // a model with onePage:1 (shade): ALL the things of the exercise (the book's side-by-side boxes, or one scene + table rows) on ONE page (Ahmed 2026-11-22)
     if(s.type==='qa'&&s.together){ qz.all.push({set:s,si,k:0,together:1,items:s.items.map(it=>({...it,audio:R(it.audio),ansAudio:it.ansAudio,pic:R(it.pic)}))}); return; }   // "together": all the question+answer pairs on one page
     const posPlan=qAnsPlan(s,file);   // Ahmed 2026-12-05: the right answer must not always sit in the middle (see qAnsPlan)
@@ -3405,18 +3406,20 @@ function qLinkLines(){ const bd=$('.qlink'); if(!bd) return; $$('.qlj',bd).forEa
 function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._set, n=s.items.length;
   const wordsOnly=s.items.every(it=>!it.picSrc&&!it.wpicSrc);   // word-to-word joins (meaning / plural): in portrait two columns, so the words can be BIG with room for the dots (Ahmed 2026-11-09)
   const mx=Math.max(...s.items.map(it=>Math.max(it.word.length,(it.text2||'').length))), sent=!land&&s.items.some(it=>it.word.split(/\s+/).length>=3&&it.word.length>16);   // whole sentences do not fit side by side on a tall screen (Ahmed 2026-11-09)
-  bd.classList.toggle('cols',s.layout==='cols'||(!land&&(n>4||wordsOnly||sent))); bd.classList.toggle('sent',sent);
+  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&(n>4||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly);   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
   const B=bd.getBoundingClientRect(), cols=bd.classList.contains('cols');
   const cw=cols?B.width*.4:(B.width-(n-1)*8)/n-14, rh=cols?B.height/n*.5:40;
   const gp=parseFloat(getComputedStyle(cols?bd:($('.qlw',bd)||bd)).columnGap)||0, colW=cols?(B.width-gp)/2:(B.width-(n-1)*gp)/n;   // the room one word box really has
   let fs=Math.max(12,Math.min(isAr()?48:32,cw/(.6*mx),rh*1.1,colW/(1.12*(.6*mx+1.2))));
+  if(wordsOnly) fs=14;   /* tcols: the grow loop below finds the biggest size that fits */
   if(sent) fs=Math.max(14,Math.min(26,colW/(.6*mx/2.4),rh*.55));   // 2-3 wrapped lines per sentence
   if(cols&&wordsOnly) fs=Math.max(fs,Math.min(38,colW/3.2,rh*1.1));   // big words: the fit loop below shrinks it if a word does not fit
+  { const longW=cols&&!wordsOnly&&mx>5; bd.style.setProperty('--wc',longW?'1fr':''); bd.style.setProperty('--pc',longW?'1fr':''); bd.style.setProperty('--ww',longW?'100%':''); }   /* long words beside pictures get a wider column (Ahmed 2026-12-08) */
   bd.style.setProperty('--fs',fs+'px');
   // the WHOLE word must sit inside its rectangle: shrink until the widest text fits its box (never cut, never over the connector dot)
-  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*.38))); });
+  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*(land?.5:.38)))||bx.scrollHeight>bx.clientHeight+1||(!cols&&!wordsOnly&&bx.classList.contains('qlkw')&&!bx.classList.contains('pw')&&bx.offsetHeight>B.height*.42)); });
   /* FIT RULE (Ahmed 2026-12-04, both orientations): the text is as BIG as its box allows and never outside it: grow while it still fits, then shrink until it does */
-  if(!badFit()){ const cap=sent?(isAr()?34:30):(isAr()?52:40);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
+  if(!badFit()){ const cap=wordsOnly?(isAr()?44:42):sent?(isAr()?34:30):(isAr()?52:40);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
   for(let k=0;k<40&&fs>10;k++){ if(!badFit()) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
   qLinkUnify(bd); qLinkLines(); }
 /* picture cards: repeated units (counts, e.g. the ants of a count picture) AND a plain single picture of the same exercise show the unit at ONE size = the one that fits the fullest card; never one big and one small.

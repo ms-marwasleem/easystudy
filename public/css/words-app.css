@@ -1768,7 +1768,7 @@ body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
 /* Easy Study only: the scrolling map starts BELOW the title + icons (one top safe zone --map-top-safe, Ahmed 2026-12-06): content never runs behind the school, title or grid icon */
 html:not([data-theme="words"]) .map-wrap{border-top-width:.3rem;margin-top:var(--map-top-safe)}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
 /* map scene (Ahmed 2026-12-06, approved v3): bright meadow with a small school at the top centre, drawn as 3 light pictures (data/mapbg: school, sky strip repeats sideways, meadow repeats both ways) at ONE fixed scale (405px per tile) on every screen; no filter, no shadow on repeated items (iPad). */
-html:not([data-theme="words"])[data-view="map"]{background:url(../data/mapbg/school.png) center calc(66px + env(safe-area-inset-top,0px))/84px auto no-repeat,url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow);background-color:var(--map-meadow)}
+html:not([data-theme="words"])[data-view="map"]{background:url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow);background-color:var(--map-meadow)}
 html:not([data-theme="words"])[data-view="map"] body{background:none}
 html:not([data-theme="words"]) #map{background:none}   /* the picture is painted on the page itself (the whole screen incl. safe areas + side padding), not on the padded #map box (Ahmed 2026-12-07) */
 #map>.top{grid-row:1}#map>.map-wrap{grid-row:2;grid-column:1}#map>.mtabs{grid-row:3;margin-top:-.25rem}
@@ -1909,6 +1909,13 @@ html:not([data-theme="words"]) .mview{position:absolute;right:0;top:1.3rem;width
 /* lesson title «حرف X» (js/core.js lessonTitleHTML, used by both apps' maps): small thin word raised, the letter big beside it */
 .lt-w{font-size:var(--fs-p7em);font-weight:400;vertical-align:.45em;margin-inline-end:.25em}
 .lt-l{font-size:var(--fs-1p5em);line-height:1}
+/* Ahmed 2026-12-08: no scenery (tree/bush) under the subject title, and no hard cut line at the top of the scrolling map.
+   The tile's bush/tree that sat under the title were removed from data/mapbg/meadow.jpg; the map fades out softly under the header. Easy Study only. */
+html:not([data-theme="words"]) .map-wrap{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 0.7rem);mask-image:linear-gradient(to bottom,transparent 0,#000 0.7rem)}
+/* Ahmed 2026-12-08: the school keeps its size (84px) and its bottom edge sits exactly on the line where the map is cut, so the road starts at its base */
+html:not([data-theme="words"]) #map>.mtitle::before{content:"";position:absolute;left:50%;top:var(--map-top-safe);width:84px;height:62px;transform:translate(-50%,-100%);background:url(../data/mapbg/school.png) center bottom/100% 100% no-repeat;pointer-events:none}
+/* Ahmed 2026-12-08: the grid/map-view icon (top right) is bigger so it stands out; the two hill bushes (data/mapbg/sky.jpg) were moved lower so none sits behind the title or this icon */
+html:not([data-theme="words"]) .mview{width:2.8rem;height:2.8rem;top:1rem;right:-.2rem;padding:.25rem}
 /* ===== css/lesson.css ===== */
 /* ---------- Lesson ---------- */
 #lesson{grid-template-rows:auto minmax(0,1fr) auto;gap:0.625rem}
@@ -4421,6 +4428,53 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 
 /* Ahmed 2026-12-04 (Unit 1 Lesson 6): a Try page with a keypad (0-10) on a tall screen gets more of the height, so the keys are never cut by the Stop / Restart buttons */
 @media (orientation:portrait){.xpl:has(.xkeys){grid-template-rows:minmax(0,40fr) minmax(0,60fr)}}
+/* ===== css/dstory.css ===== */
+/* German dialog story (js/dstory.js): fixed-zone frame, the scene fills the picture zone, bubbles live INSIDE the scene */
+.qx.qx-dstory{position:relative;flex:1 1 0;min-height:0;width:100%;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dsw{width:100%;max-width:min(100%,calc((100dvh - 22rem) * 1.38));display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.dsstage{position:relative;width:100%;aspect-ratio:400/290;border-radius:1.1rem;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 .25rem .8rem rgba(0,0,0,.22);container-type:inline-size}
+.dsc{position:absolute;inset:0}
+.dsc.in{animation:dsin .45s ease-out both}.dsc.out{animation:dsout .4s ease-in both;pointer-events:none}
+@keyframes dsin{from{transform:translateX(18%);opacity:0}to{transform:none;opacity:1}}@keyframes dsout{to{transform:translateX(-18%);opacity:0}}
+.dsvg,.dstails{position:absolute;inset:0;width:100%;height:100%}.dstails{pointer-events:none}
+.dstail{fill:#fff;stroke:#3b2a2a;stroke-width:2;stroke-linejoin:round}
+.dsb{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #3b2a2a;border-radius:1rem;padding:.35em .7em;max-width:56%;width:max-content;z-index:2;text-align:center;color:#2b1d1d;font-weight:700;font-size:max(13px,4.4cqw);line-height:1.22;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.dsb[hidden]{display:none}.dsb.pop{animation:dspop .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes dspop{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.dsb .dst{margin:0}.dsb .alw{cursor:pointer}
+.dsdots{display:flex;gap:.45rem}.dsdots i{width:.55rem;height:.55rem;border-radius:50%;background:rgba(255,255,255,.45)}.dsdots i.on{background:#fff}
+/* characters: mouth + blink + bob */
+.dsch .mc,.dsch .mf,.dsch .mw,.dsch .mo{display:none}.dsch .mc{display:inline}
+.dsch.m-sad .mc{display:none}.dsch.m-sad .mf{display:inline}.dsch.m-eek .mc{display:none}.dsch.m-eek .mw{display:inline}
+.dsch.talk .mc,.dsch.talk .mf,.dsch.talk .mw{display:none}.dsch.talk .mo{display:inline;animation:dsmo .3s steps(1) infinite}
+@keyframes dsmo{0%{opacity:1}50%{opacity:.0}}
+.dsch .dseyes{transform-box:fill-box;transform-origin:center;animation:dsbl 4.2s infinite}@keyframes dsbl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.dsch.talk .dsbody{animation:dsbob .5s ease-in-out infinite}.dsch.talk .dshead{animation:dsbob .5s ease-in-out infinite}
+@keyframes dsbob{50%{transform:translateY(-2px)}}
+.dsc-girl .dsarmD,.dsc-girl .dsarmF{display:none}.dsc-girl.pose-down .dsarmD{display:inline}.dsc-girl.pose-hold .dsarmF,.dsc-girl.pose-point .dsarmF{display:inline}
+.dsc-dino .dsarmF{display:none}.dsc-dino.pose-hold .dsarmF{display:inline}
+@media (prefers-reduced-motion:reduce){.dsc.in,.dsc.out,.dsb.pop{animation-duration:.01s}}
+.dsb .wpn{display:none}
+
+/* more faces (joy / wow) + small gestures */
+.dsch .dsbr{transform-box:fill-box;transform-origin:center}
+.dsch.m-joy .dsbr,.dsch.m-wow .dsbr{transform:translateY(-3px)}.dsch.m-eek .dsbr,.dsch.m-sad .dsbr{transform:translateY(1.5px)}
+.dsch.m-joy .mc{transform:scale(1.5,1.7);transform-box:fill-box;transform-origin:center}
+.dsch.m-wow .mc,.dsch.m-wow .mf{display:none}.dsch.m-wow .mo{display:inline}
+.dsch .dsarmF{transform-box:fill-box;transform-origin:0% 50%}
+.dsch.g-offer .dsarmF{animation:dsoffer 1.3s ease-in-out both}
+@keyframes dsoffer{0%{transform:none}35%,65%{transform:translate(7px,-5px) rotate(-14deg)}100%{transform:none}}
+.dsch .dshead{transform-box:fill-box;transform-origin:50% 100%}
+.dsch.g-nod .dshead{animation:dsnod .8s ease-in-out 2 both}@keyframes dsnod{50%{transform:translateY(4px) rotate(3deg)}}
+.dsch.g-shake .dshead{animation:dsshake .5s ease-in-out 3 both}@keyframes dsshake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.dsch.g-hop .dsbody,.dsch.g-hop .dshead{animation:dshop .45s ease-out 2 both}@keyframes dshop{40%{transform:translateY(-7px)}}
+
+.dsc-dog.talk .mo{display:inline;animation:dsmo .3s steps(1) infinite}.dsc-dog .mo{display:none}
+.dsc-dog .dswag{transform-box:fill-box;transform-origin:100% 100%;animation:dswag .5s ease-in-out infinite alternate}@keyframes dswag{to{transform:rotate(-18deg)}}
+.dsc-dog.talk .dshead{animation:dsbob .5s ease-in-out infinite}
+.dsspi{animation:dsspi 1.6s ease-in-out infinite alternate}@keyframes dsspi{to{transform:translateY(8px)}}
+.dsch.g-wave .dsarmF{animation:dswv .35s ease-in-out 4 both}@keyframes dswv{50%{transform:rotate(-16deg)}}
+.dsc-dino.pose-hold .dsarmF{display:inline}
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -5076,10 +5130,10 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 .qlink.cols .qlkp:not(.tx) img,.qlink.cols .qlkw.pw img{object-position:center}
 /* a word / number card next to picture cards: same height as them, centred text, a narrow card for a number */
 .qlink.cols:has(.qlkp:not(.tx)) .qlkw:not(.pw){align-self:center;height:100%;max-height:9.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.qlink.cols:has(.qlkp:not(.tx)):not(.sent) .qlkw:not(.pw){width:clamp(3.25rem,22cqw,8rem);max-width:100%}
+.qlink.cols:has(.qlkp:not(.tx)):not(.sent) .qlkw:not(.pw){width:var(--ww,clamp(3.25rem,22cqw,8rem));max-width:100%}
 .qlink.cols:has(.qlkp:not(.tx)).sent .qlkw:not(.pw){justify-self:stretch}
 .qlink.cols .qlkw.pw::after{left:auto;right:-0.5rem;bottom:auto;top:50%;transform:translateY(-50%)}
-.qlink.cols:has(.qlkp:not(.tx)):not(.sent){grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(2rem,15cqw,7rem)}   /* numbers narrow, pictures get the room; the gap in the middle is for the lines */
+.qlink.cols:has(.qlkp:not(.tx)):not(.sent){grid-template-columns:minmax(0,var(--wc,.55fr)) minmax(0,var(--pc,1.45fr));gap:clamp(2rem,15cqw,7rem)}   /* numbers narrow, pictures get the room; the gap in the middle is for the lines */
 .qlink:not(.cols) .qlp{grid-template-rows:minmax(0,1fr)}
 .qlkp:not(.tx),.qlkw.pw{max-height:min(40cqh,14rem)}
 .qlink:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw){min-width:min(100%,7rem);min-height:3.75rem;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -5118,6 +5172,13 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 
 /* Fix 25 (Ahmed 2026-12-04): link board in a ROW (landscape / tablet): the word boxes have a real height so a sentence wraps inside and the fit can grow it (it was a 40px strip with tiny text) */
 .qlink:not(.cols) .qlkw:not(.pw){min-height:clamp(3rem,15cqh,6.5rem);display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* TEXT-TO-TEXT LINK (Ahmed 2026-12-08, every orientation, both apps): two equal columns, big text that wraps INSIDE its box with safe padding (never on the frame, never outside), a clear gap in the middle for the lines.
+   The JS fit (--fs) grows the text to the biggest size that stays inside. */
+.qlink.cols.tcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,13cqw,9rem);padding-inline:clamp(.75rem,3.2vw,1.75rem)}
+.qlink.cols.tcols :is(.qlkw,.qlp .qlkp.tx){justify-self:stretch;align-self:center;width:auto;max-width:none;height:100%;max-height:8rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.3em .75em;box-sizing:border-box}
+.qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{display:block;white-space:normal;overflow-wrap:anywhere;font-size:var(--fs);line-height:1.15;text-align:center;max-width:100%}
+#lesson.ar .qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{line-height:1.7}
 /* ===== css/coins.css ===== */
 /* COINS — the coin chip beside the star counter, the share sheet and the unlock popup (js/coins.js). Same popup look as the app's messages. */
 .coinhud{position:relative;display:flex;align-items:center;height:2.2rem;padding:0 .9rem 0 2.3rem;margin-left:1.6rem;border-radius:var(--r-62p4375rem);border:0;cursor:pointer;
@@ -6070,4 +6131,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(78%,18rem);padding-block:.45rem}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}
-:root{--app-build:"39f4607fef"}
+:root{--app-build:"0bb1268220"}

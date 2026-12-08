@@ -224,10 +224,10 @@
 .qlink.cols .qlkp:not(.tx) img,.qlink.cols .qlkw.pw img{object-position:center}
 /* a word / number card next to picture cards: same height as them, centred text, a narrow card for a number */
 .qlink.cols:has(.qlkp:not(.tx)) .qlkw:not(.pw){align-self:center;height:100%;max-height:9.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.qlink.cols:has(.qlkp:not(.tx)):not(.sent) .qlkw:not(.pw){width:clamp(3.25rem,22cqw,8rem);max-width:100%}
+.qlink.cols:has(.qlkp:not(.tx)):not(.sent) .qlkw:not(.pw){width:var(--ww,clamp(3.25rem,22cqw,8rem));max-width:100%}
 .qlink.cols:has(.qlkp:not(.tx)).sent .qlkw:not(.pw){justify-self:stretch}
 .qlink.cols .qlkw.pw::after{left:auto;right:-0.5rem;bottom:auto;top:50%;transform:translateY(-50%)}
-.qlink.cols:has(.qlkp:not(.tx)):not(.sent){grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(2rem,15cqw,7rem)}   /* numbers narrow, pictures get the room; the gap in the middle is for the lines */
+.qlink.cols:has(.qlkp:not(.tx)):not(.sent){grid-template-columns:minmax(0,var(--wc,.55fr)) minmax(0,var(--pc,1.45fr));gap:clamp(2rem,15cqw,7rem)}   /* numbers narrow, pictures get the room; the gap in the middle is for the lines */
 .qlink:not(.cols) .qlp{grid-template-rows:minmax(0,1fr)}
 .qlkp:not(.tx),.qlkw.pw{max-height:min(40cqh,14rem)}
 .qlink:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw){min-width:min(100%,7rem);min-height:3.75rem;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -266,3 +266,10 @@
 
 /* Fix 25 (Ahmed 2026-12-04): link board in a ROW (landscape / tablet): the word boxes have a real height so a sentence wraps inside and the fit can grow it (it was a 40px strip with tiny text) */
 .qlink:not(.cols) .qlkw:not(.pw){min-height:clamp(3rem,15cqh,6.5rem);display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* TEXT-TO-TEXT LINK (Ahmed 2026-12-08, every orientation, both apps): two equal columns, big text that wraps INSIDE its box with safe padding (never on the frame, never outside), a clear gap in the middle for the lines.
+   The JS fit (--fs) grows the text to the biggest size that stays inside. */
+.qlink.cols.tcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,13cqw,9rem);padding-inline:clamp(.75rem,3.2vw,1.75rem)}
+.qlink.cols.tcols :is(.qlkw,.qlp .qlkp.tx){justify-self:stretch;align-self:center;width:auto;max-width:none;height:100%;max-height:8rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.3em .75em;box-sizing:border-box}
+.qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{display:block;white-space:normal;overflow-wrap:anywhere;font-size:var(--fs);line-height:1.15;text-align:center;max-width:100%}
+#lesson.ar .qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{line-height:1.7}

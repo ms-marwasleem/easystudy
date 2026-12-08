@@ -5,7 +5,7 @@
 /* Easy Study only: the scrolling map starts BELOW the title + icons (one top safe zone --map-top-safe, Ahmed 2026-12-06): content never runs behind the school, title or grid icon */
 html:not([data-theme="words"]) .map-wrap{border-top-width:.3rem;margin-top:var(--map-top-safe)}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
 /* map scene (Ahmed 2026-12-06, approved v3): bright meadow with a small school at the top centre, drawn as 3 light pictures (data/mapbg: school, sky strip repeats sideways, meadow repeats both ways) at ONE fixed scale (405px per tile) on every screen; no filter, no shadow on repeated items (iPad). */
-html:not([data-theme="words"])[data-view="map"]{background:url(../data/mapbg/school.png) center calc(66px + env(safe-area-inset-top,0px))/84px auto no-repeat,url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow);background-color:var(--map-meadow)}
+html:not([data-theme="words"])[data-view="map"]{background:url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow);background-color:var(--map-meadow)}
 html:not([data-theme="words"])[data-view="map"] body{background:none}
 html:not([data-theme="words"]) #map{background:none}   /* the picture is painted on the page itself (the whole screen incl. safe areas + side padding), not on the padded #map box (Ahmed 2026-12-07) */
 #map>.top{grid-row:1}#map>.map-wrap{grid-row:2;grid-column:1}#map>.mtabs{grid-row:3;margin-top:-.25rem}
@@ -146,3 +146,10 @@ html:not([data-theme="words"]) .mview{position:absolute;right:0;top:1.3rem;width
 /* lesson title «حرف X» (js/core.js lessonTitleHTML, used by both apps' maps): small thin word raised, the letter big beside it */
 .lt-w{font-size:var(--fs-p7em);font-weight:400;vertical-align:.45em;margin-inline-end:.25em}
 .lt-l{font-size:var(--fs-1p5em);line-height:1}
+/* Ahmed 2026-12-08: no scenery (tree/bush) under the subject title, and no hard cut line at the top of the scrolling map.
+   The tile's bush/tree that sat under the title were removed from data/mapbg/meadow.jpg; the map fades out softly under the header. Easy Study only. */
+html:not([data-theme="words"]) .map-wrap{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 0.7rem);mask-image:linear-gradient(to bottom,transparent 0,#000 0.7rem)}
+/* Ahmed 2026-12-08: the school keeps its size (84px) and its bottom edge sits exactly on the line where the map is cut, so the road starts at its base */
+html:not([data-theme="words"]) #map>.mtitle::before{content:"";position:absolute;left:50%;top:var(--map-top-safe);width:84px;height:62px;transform:translate(-50%,-100%);background:url(../data/mapbg/school.png) center bottom/100% 100% no-repeat;pointer-events:none}
+/* Ahmed 2026-12-08: the grid/map-view icon (top right) is bigger so it stands out; the two hill bushes (data/mapbg/sky.jpg) were moved lower so none sits behind the title or this icon */
+html:not([data-theme="words"]) .mview{width:2.8rem;height:2.8rem;top:1rem;right:-.2rem;padding:.25rem}

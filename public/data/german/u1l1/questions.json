@@ -415,7 +415,7 @@
    ]
   },
   {
-   "type": "explain",
+   "type": "dstory",
    "task": "Dialog 1",
    "taskAudio": "../../de-shared/q/dialog-1.mp3",
    "book": "lesson",
@@ -423,43 +423,152 @@
    "grp": "dialog1",
    "items": [
     {
-     "pics": [
-      "../../pics/de-dialog1-a.jpg"
-     ],
-     "lines": [
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "sit": 1,
+      "mood": "wow"
+     },
+     "extras": [
       {
+       "k": "egg",
+       "x": 95,
+       "y": 262,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
        "t": "Hallo.",
-       "a": "../../de-shared/q/hallo.mp3"
+       "a": "../../de-shared/q/hallo.mp3",
+       "at": [
+        56,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "wave"
+       }
       }
      ]
     },
     {
-     "pics": [
-      "../../pics/de-dialog1-b.jpg"
-     ],
-     "lines": [
+     "bg": "bedroom",
+     "girl": {
+      "x": 305,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "joy"
+     },
+     "extras": [
       {
+       "k": "shells",
+       "x": 60,
+       "y": 272,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
        "t": "Wer bist du?",
-       "a": "../../de-shared/q/wer-bist-du.mp3"
+       "a": "../../de-shared/q/wer-bist-du.mp3",
+       "at": [
+        62,
+        11
+       ],
+       "m": {
+        "girl": "wow",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "offer"
+       }
       },
       {
+       "who": "dino",
        "t": "Ich bin Dino.",
-       "a": "../../de-shared/q/ich-bin-dino.mp3"
+       "a": "../../de-shared/q/ich-bin-dino.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
       }
      ]
     },
     {
-     "pics": [
-      "../../pics/de-dialog1-c.jpg"
-     ],
-     "lines": [
+     "bg": "bedroom",
+     "girl": {
+      "x": 305,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "wow"
+     },
+     "extras": [
       {
+       "k": "shells",
+       "x": 60,
+       "y": 272,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
        "t": "Und du?",
-       "a": "../../de-shared/q/und-du.mp3"
+       "a": "../../de-shared/q/und-du.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
       },
       {
+       "who": "girl",
        "t": "Ich bin Jana.",
-       "a": "../../de-shared/q/ich-bin-jana.mp3"
+       "a": "../../de-shared/q/ich-bin-jana.mp3",
+       "at": [
+        66,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
       }
      ]
     }

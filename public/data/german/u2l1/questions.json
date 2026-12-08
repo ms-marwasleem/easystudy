@@ -1,7 +1,7 @@
 {
  "sets": [
   {
-   "type": "explain",
+   "type": "dstory",
    "task": "Dialog 2",
    "taskAudio": "../../de-shared/q/dialog-2.mp3",
    "book": "lesson",
@@ -9,32 +9,98 @@
    "grp": "dialog2",
    "items": [
     {
-     "pics": [
-      "../../pics/de-d2-a.jpg"
-     ],
-     "lines": [
+     "bg": "plain",
+     "girl": {
+      "x": 100,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 305,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "shirtred",
+      "mood": "wow"
+     },
+     "beats": [
       {
+       "who": "dino",
        "t": "Magst du rot?",
-       "a": "../../de-shared/q/magst-du-rot.mp3"
+       "a": "../../de-shared/q/magst-du-rot.mp3",
+       "at": [
+        66,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "offer"
+       }
       },
       {
+       "who": "girl",
        "t": "Ja.",
-       "a": "../../de-shared/q/ja.mp3"
+       "a": "../../de-shared/q/ja.mp3",
+       "at": [
+        24,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
       }
      ]
     },
     {
-     "pics": [
-      "../../pics/de-d2-b.jpg"
-     ],
-     "lines": [
+     "bg": "plain",
+     "girl": {
+      "x": 100,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 305,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "shirtgreen",
+      "mood": "wow"
+     },
+     "beats": [
       {
+       "who": "dino",
        "t": "Magst du grün?",
-       "a": "../../de-shared/q/magst-du-gruen.mp3"
+       "a": "../../de-shared/q/magst-du-gruen.mp3",
+       "at": [
+        66,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "offer"
+       }
       },
       {
+       "who": "girl",
        "t": "Nein.",
-       "a": "../../de-shared/q/nein.mp3"
+       "a": "../../de-shared/q/nein.mp3",
+       "at": [
+        24,
+        12
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "shake"
+       }
       }
      ]
     }
