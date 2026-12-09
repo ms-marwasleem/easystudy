@@ -10,12 +10,12 @@
    "items": [
     {
      "word": "Tschüss",
-     "pic": "../../pics/de-tschuess.jpg",
+     "pic": "../../pics/de-tschuess.png",
      "audio": "../../de-shared/q/tschuess.mp3"
     },
     {
      "word": "Hallo",
-     "pic": "../../pics/de-hallo.jpg",
+     "pic": "../../pics/de-hallo.png",
      "audio": "../../de-shared/q/hallo.mp3"
     },
     {
@@ -64,7 +64,7 @@
     {
      "word": "Hallo",
      "audio": "../../de-shared/q/hallo.mp3",
-     "pic": "../../pics/de-hallo.jpg",
+     "pic": "../../pics/de-hallo.png",
      "answer": true
     },
     {
@@ -76,7 +76,7 @@
     {
      "word": "Tschüss",
      "audio": "../../de-shared/q/tschuess.mp3",
-     "pic": "../../pics/de-tschuess.jpg",
+     "pic": "../../pics/de-tschuess.png",
      "answer": true
     },
     {
@@ -119,7 +119,7 @@
     },
     {
      "word": "Tschüss",
-     "pic": "../../pics/de-tschuess.jpg",
+     "pic": "../../pics/de-tschuess.png",
      "options": [
       "Tschüss",
       "Hallo"
@@ -141,7 +141,7 @@
     },
     {
      "word": "Hallo",
-     "pic": "../../pics/de-hallo.jpg",
+     "pic": "../../pics/de-hallo.png",
      "options": [
       "Guten Morgen",
       "Hallo"
@@ -185,7 +185,7 @@
       5
      ],
      "answer": "s",
-     "pic": "../../pics/de-tschuess.jpg",
+     "pic": "../../pics/de-tschuess.png",
      "audio": "../../de-shared/q/tschuess.mp3"
     },
     {
@@ -194,7 +194,7 @@
       2
      ],
      "answer": "l",
-     "pic": "../../pics/de-hallo.jpg",
+     "pic": "../../pics/de-hallo.png",
      "audio": "../../de-shared/q/hallo.mp3"
     },
     {
@@ -238,7 +238,7 @@
     },
     {
      "word": "Hallo",
-     "pic": "../../pics/de-hallo.jpg",
+     "pic": "../../pics/de-hallo.png",
      "audio": "../../de-shared/q/hallo.mp3"
     },
     {
@@ -248,7 +248,7 @@
     },
     {
      "word": "Tschüss",
-     "pic": "../../pics/de-tschuess.jpg",
+     "pic": "../../pics/de-tschuess.png",
      "audio": "../../de-shared/q/tschuess.mp3"
     },
     {
@@ -268,7 +268,7 @@
    "items": [
     {
      "word": "I",
-     "pic": "../../pics/de-ich.jpg",
+     "pic": "../../pics/de-ich.png",
      "options": [
       "Ich",
       "Du"
@@ -278,7 +278,7 @@
     },
     {
      "word": "YOU",
-     "pic": "../../pics/de-du.jpg",
+     "pic": "../../pics/de-du.png",
      "options": [
       "Ich",
       "Du"
@@ -319,7 +319,7 @@
    "items": [
     {
      "word": "ich",
-     "pic": "../../pics/de-ich.jpg",
+     "pic": "../../pics/de-ich.png",
      "options": [
       "ich",
       "du"
@@ -330,7 +330,7 @@
     },
     {
      "word": "du",
-     "pic": "../../pics/de-du.jpg",
+     "pic": "../../pics/de-du.png",
      "options": [
       "ich",
       "du"
@@ -341,7 +341,7 @@
     },
     {
      "word": "Hallo",
-     "pic": "../../pics/de-hallo.jpg",
+     "pic": "../../pics/de-hallo.png",
      "options": [
       "Hallo",
       "Gute Nacht"

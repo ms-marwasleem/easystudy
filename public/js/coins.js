@@ -247,19 +247,23 @@ function invitePage(tried,after){
 /* ---------- a tap on a locked lesson (Ahmed 2026-12-07: share-to-unlock, NO credits) ----------
    kind 'lesson': popup "إنت على الباقة المجانية": (1) share THIS lesson (WhatsApp / Facebook / Messenger / Telegram) and it opens right after the share (dashboard coins.enabled = on);
    (2) beneath, the term subscription (every subject + lesson to 31 Aug) when subscriptions are on. Neither on / kind 'unit' = "this opens later". onOpen() redraws the map. */
+// one column of the subscribe choice in the lock popup (monthly | term): title, what it opens, price (old price struck through when discounted), its own button
+function lkCol(key,ttl,what,pr,btn,tn){ return `<div class="lkcol"><h3>${ttl}</h3><p class="msg-text">${what}</p><p class="lkstu">${pr.disc?`<bdi dir="ltr" class="lkp">${EN(pr.fin)}</bdi> ${CT('بدل','instead of')} <bdi dir="ltr" class="lkold">${EN(pr.price)}</bdi>`:`<bdi dir="ltr" class="lkp">${EN(pr.fin)}</bdi>`} ${CT('جنيه','EGP')}${tn?' · '+tn:''}</p><button class="pill lkbtn" data-sub="${key}">${btn}</button></div>`; }
 function lockTap(kind,item,cost,art,onOpen){
   const title=CT('إنت على الباقة المجانية','You are on the free plan');
   const kid=typeof kidNow==='function'?kidNow():null, subOk=kind==='lesson'&&!!kid&&typeof subIsOn==='function'&&subIsOn()&&typeof subTermsFor==='function'&&subTermsFor(kid).some(x=>x[0]===subTermNow());
   const shOk=kind==='lesson'&&coinsOn()&&!!item&&!!item.id;
   if(!shOk&&!subOk){ message(CT('مقفول','Locked'),CT('ده هيتفتح قريبًا','This opens later!'),art); return; }
-  const lid='l:'+item.id, again=()=>lockTap(kind,item,cost,art,onOpen), t=subTermNow(), pr=subOk?subPrice(kid.grade||'p1',t):null, tn=subOk?((SUBT_ALL.find(x=>x[0]===t)||[])[1]||''):'';
+  const lid='l:'+item.id, again=()=>lockTap(kind,item,cost,art,onOpen), t=subTermNow(), pr=subOk?subPrice(kid.grade||'p1',t):null, pm=subOk?subPrice(kid.grade||'p1',t+'m'):null, tn=subOk?((SUBT_ALL.find(x=>x[0]===t)||[])[1]||''):'';
   coinPopPro(`<div class="lkart">${art||''}</div><h2 class="outline">${title}</h2>
     ${shOk?`<p class="msg-text lkmsg">${CT('شارك','Share')} <b>${CT('الدرس ده','this lesson')}</b>${CT('، ابعته لصاحبك. أول ما ترجع، الدرس هيتفتح','. Send it to a friend. As soon as you come back, the lesson opens')}</p>
       <button class="pill lkshare" data-share>${CT('شارك','Share')}</button>
       <div class="shgrid lkapps" hidden>${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${CT(a[1],a[2])}</span></button>`).join('')}</div>`:''}
     ${subOk?`<div class="lksub">${shOk?`<div class="lkor"><span>${CT('أو','or')}</span></div>`:''}
-      <p class="msg-text">${CT('اشترك مرة واحدة وافتح','Subscribe once and open')} <b>${CT('الترم كله: كل المواد وكل الدروس المتاحة','the whole term: every subject and every available lesson')}</b> ${CT('طول السنة الدراسية لحد 31/8','for the whole school year, until 31/8')}<br><span class="lkstu">${pr.disc?`<bdi dir="ltr" class="lkp">${EN(pr.fin)}</bdi> ${CT('بدل','instead of')} <bdi dir="ltr" class="lkold">${EN(pr.price)}</bdi>`:`<bdi dir="ltr" class="lkp">${EN(pr.fin)}</bdi>`} ${CT('جنيه','EGP')} · ${tn}</span></p>
-      <button class="pill ${shOk?'':'green'} lkbtn" data-sub>${CT('اشترك','Subscribe')}</button></div>`:''}
+      <div class="lkcols${pm.fin>0?'':' one'}">
+        ${pm.fin>0?lkCol(t+'m',CT('اشتراك شهري','Monthly'),CT('كل المواد وكل الدروس المتاحة لمدة 30 يوم','Every subject and available lesson for 30 days'),pm,CT('اشترك شهر','Subscribe 1 month'),''):''}
+        ${lkCol(t,CT('اشتراك الترم','Term'),CT('كل المواد وكل الدروس المتاحة طول السنة الدراسية لحد 31/8','Every subject and available lesson until 31/8'),pr,CT('اشترك ترم','Subscribe term'),'')}
+      </div></div>`:''}
     ${promoLine()}`, p=>{
     promoWire(p,onOpen);
     const sb=$('[data-share]',p), ap=$('.lkapps',p);
@@ -267,7 +271,7 @@ function lockTap(kind,item,cost,art,onOpen){
     $$('[data-sh]',p).forEach(b=>b.addEventListener('click',()=>{
       const txt=(CS().shareText||CS().appName||'EasyStudy')+(item.title?' — '+item.title:'');
       shareArm(b.dataset.sh,{id:lid,onOpen},again); shareGo(b.dataset.sh,txt,shareLink()); }));
-    const b=$('[data-sub]',p); if(b) b.addEventListener('click',()=>parentGate(()=>{ coinClose(); subBuy(kid.id,t,again,onOpen); })); });
+    $$('[data-sub]',p).forEach(b=>b.addEventListener('click',()=>parentGate(()=>{ coinClose(); subBuy(kid.id,b.dataset.sub,again,onOpen); }))); });
 }
 
 /* ---------- PROMO CODES (Marwa 2026-11-05) ----------

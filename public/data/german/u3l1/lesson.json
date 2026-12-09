@@ -24,7 +24,7 @@
   {
    "word": "Salat",
    "school": "nour-el-ilm",
-   "img": "../../pics/salad.png",
+   "img": "../../pics/de-salad.png",
    "parts": [
     {
      "t": "Sa",
@@ -38,13 +38,16 @@
     }
    ],
    "audio": {
-    "word": "words/salat.mp3"
-   }
+    "word": "words/salat.mp3",
+    "ar": "../../ar-meanings/de-596ab8312a.mp3"
+   },
+   "ar": "سلطة",
+   "anim": "de-salad"
   },
   {
    "word": "Eis",
    "school": "nour-el-ilm",
-   "img": "../../pics/ice-cream.png",
+   "img": "../../pics/de-icecream.png",
    "parts": [
     {
      "t": "Eis",
@@ -53,13 +56,15 @@
     }
    ],
    "audio": {
-    "word": "words/eis.mp3"
-   }
+    "word": "words/eis.mp3",
+    "ar": "../../ar-meanings/de-0a9df874c4.mp3"
+   },
+   "ar": "آيس كريم"
   },
   {
    "word": "Schokolade",
    "school": "nour-el-ilm",
-   "img": "../../pics/chocolate.png",
+   "img": "../../pics/de-chocolate.png",
    "parts": [
     {
      "t": "Scho",
@@ -83,13 +88,16 @@
     }
    ],
    "audio": {
-    "word": "words/schokolade.mp3"
-   }
+    "word": "words/schokolade.mp3",
+    "ar": "../../ar-meanings/de-f38aa5e58c.mp3"
+   },
+   "ar": "شوكولاتة",
+   "anim": "de-choco"
   },
   {
    "word": "Käse",
    "school": "nour-el-ilm",
-   "img": "../../pics/cheese.png",
+   "img": "../../pics/de-cheese.png",
    "parts": [
     {
      "t": "Kä",
@@ -103,13 +111,15 @@
     }
    ],
    "audio": {
-    "word": "words/kaese.mp3"
-   }
+    "word": "words/kaese.mp3",
+    "ar": "../../ar-meanings/de-e23934a34a.mp3"
+   },
+   "ar": "جبن"
   },
   {
    "word": "Pizza",
    "school": "nour-el-ilm",
-   "img": "../../pics/pizza.png",
+   "img": "../../pics/de-pizza.png",
    "parts": [
     {
      "t": "Piz",
@@ -123,13 +133,16 @@
     }
    ],
    "audio": {
-    "word": "words/pizza.mp3"
-   }
+    "word": "words/pizza.mp3",
+    "ar": "../../ar-meanings/de-529bfccd1a.mp3"
+   },
+   "ar": "بيتزا",
+   "anim": "de-pizza"
   },
   {
    "word": "Brot",
    "school": "nour-el-ilm",
-   "img": "../../pics/bread.png",
+   "img": "../../pics/de-bread.png",
    "parts": [
     {
      "t": "Brot",
@@ -138,13 +151,16 @@
     }
    ],
    "audio": {
-    "word": "words/brot.mp3"
-   }
+    "word": "words/brot.mp3",
+    "ar": "../../ar-meanings/de-fb2d491197.mp3"
+   },
+   "ar": "خبز",
+   "anim": "de-bread"
   },
   {
    "word": "Joghurt",
    "school": "nour-el-ilm",
-   "img": "../../pics/yogurt.png",
+   "img": "../../pics/joghurt.png",
    "parts": [
     {
      "t": "Jog",
@@ -158,13 +174,16 @@
     }
    ],
    "audio": {
-    "word": "words/joghurt.mp3"
-   }
+    "word": "words/joghurt.mp3",
+    "ar": "../../ar-meanings/de-38d9189d06.mp3"
+   },
+   "ar": "زبادي",
+   "anim": "de-joghurt"
   },
   {
    "word": "Kuchen",
    "school": "nour-el-ilm",
-   "img": "../../pics/cake-u4l4.png",
+   "img": "../../pics/de-cake.png",
    "parts": [
     {
      "t": "Ku",
@@ -178,8 +197,11 @@
     }
    ],
    "audio": {
-    "word": "words/kuchen.mp3"
-   }
+    "word": "words/kuchen.mp3",
+    "ar": "../../ar-meanings/de-125ea0948c.mp3"
+   },
+   "ar": "كعكة",
+   "anim": "de-cake"
   }
  ]
 }

@@ -24,7 +24,7 @@
   {
    "word": "Apfel",
    "school": "nour-el-ilm",
-   "img": "../../pics/apple-toon.png",
+   "img": "../../pics/de-apple.png",
    "parts": [
     {
      "t": "Ap",
@@ -38,13 +38,16 @@
     }
    ],
    "audio": {
-    "word": "words/apfel.mp3"
-   }
+    "word": "words/apfel.mp3",
+    "ar": "../../ar-meanings/de-645bfda3c4.mp3"
+   },
+   "ar": "تفاحة",
+   "anim": "de-apple"
   },
   {
    "word": "Banane",
    "school": "nour-el-ilm",
-   "img": "../../pics/banana-single.png",
+   "img": "../../pics/de-banana.png",
    "parts": [
     {
      "t": "Ba",
@@ -63,13 +66,15 @@
     }
    ],
    "audio": {
-    "word": "words/banane.mp3"
-   }
+    "word": "words/banane.mp3",
+    "ar": "../../ar-meanings/de-6909c10780.mp3"
+   },
+   "ar": "موزة"
   },
   {
    "word": "Clown",
    "school": "nour-el-ilm",
-   "img": "../../pics/clown.png",
+   "img": "../../pics/de-clown.png",
    "parts": [
     {
      "t": "Clown",
@@ -78,13 +83,16 @@
     }
    ],
    "audio": {
-    "word": "words/clown.mp3"
-   }
+    "word": "words/clown.mp3",
+    "ar": "../../ar-meanings/de-bb34cafd1a.mp3"
+   },
+   "ar": "مهرّج",
+   "anim": "de-clown"
   },
   {
    "word": "Delfin",
    "school": "nour-el-ilm",
-   "img": "../../pics/dolphin.png",
+   "img": "../../pics/de-dolphin.png",
    "parts": [
     {
      "t": "Del",
@@ -98,13 +106,15 @@
     }
    ],
    "audio": {
-    "word": "words/delfin.mp3"
-   }
+    "word": "words/delfin.mp3",
+    "ar": "../../ar-meanings/de-c7fe5acaef.mp3"
+   },
+   "ar": "دلفين"
   },
   {
    "word": "Elefant",
    "school": "nour-el-ilm",
-   "img": "../../pics/elephant.png",
+   "img": "../../pics/de-elephant.png",
    "parts": [
     {
      "t": "E",
@@ -123,13 +133,16 @@
     }
    ],
    "audio": {
-    "word": "words/elefant.mp3"
-   }
+    "word": "words/elefant.mp3",
+    "ar": "../../ar-meanings/de-374211dc5f.mp3"
+   },
+   "ar": "فيل",
+   "anim": "de-elephant"
   },
   {
    "word": "Fisch",
    "school": "nour-el-ilm",
-   "img": "../../pics/fish.png",
+   "img": "../../pics/de-fish.png",
    "parts": [
     {
      "t": "Fisch",
@@ -138,13 +151,16 @@
     }
    ],
    "audio": {
-    "word": "words/fisch.mp3"
-   }
+    "word": "words/fisch.mp3",
+    "ar": "../../ar-meanings/de-67cd5651e6.mp3"
+   },
+   "ar": "سمكة",
+   "anim": "de-fish"
   },
   {
    "word": "Gans",
    "school": "nour-el-ilm",
-   "img": "../../pics/goose.png",
+   "img": "../../pics/de-goose.png",
    "parts": [
     {
      "t": "Gans",
@@ -153,13 +169,16 @@
     }
    ],
    "audio": {
-    "word": "words/gans.mp3"
-   }
+    "word": "words/gans.mp3",
+    "ar": "../../ar-meanings/de-c95417b6b5.mp3"
+   },
+   "ar": "إوزّة",
+   "anim": "de-goose"
   },
   {
    "word": "Hund",
    "school": "nour-el-ilm",
-   "img": "../../pics/dog.png",
+   "img": "../../pics/de-dog.png",
    "parts": [
     {
      "t": "Hund",
@@ -168,13 +187,16 @@
     }
    ],
    "audio": {
-    "word": "words/hund.mp3"
-   }
+    "word": "words/hund.mp3",
+    "ar": "../../ar-meanings/de-8e6d1cc710.mp3"
+   },
+   "ar": "كلب",
+   "anim": "de-dog"
   },
   {
    "word": "Igel",
    "school": "nour-el-ilm",
-   "img": "../../pics/hedgehog.png",
+   "img": "../../pics/de-hedgehog.png",
    "parts": [
     {
      "t": "I",
@@ -188,13 +210,16 @@
     }
    ],
    "audio": {
-    "word": "words/igel.mp3"
-   }
+    "word": "words/igel.mp3",
+    "ar": "../../ar-meanings/de-902eb69b70.mp3"
+   },
+   "ar": "قنفذ",
+   "anim": "de-hedgehog"
   },
   {
    "word": "Junge",
    "school": "nour-el-ilm",
-   "img": "../../pics/boy-waving.png",
+   "img": "../../pics/de-boy.png",
    "parts": [
     {
      "t": "Jun",
@@ -208,13 +233,15 @@
     }
    ],
    "audio": {
-    "word": "words/junge.mp3"
-   }
+    "word": "words/junge.mp3",
+    "ar": "../../ar-meanings/de-39541b675a.mp3"
+   },
+   "ar": "ولد"
   },
   {
    "word": "Katze",
    "school": "nour-el-ilm",
-   "img": "../../pics/cat.png",
+   "img": "../../pics/de-cat.png",
    "parts": [
     {
      "t": "Kat",
@@ -228,13 +255,16 @@
     }
    ],
    "audio": {
-    "word": "words/katze.mp3"
-   }
+    "word": "words/katze.mp3",
+    "ar": "../../ar-meanings/de-43bd1f8a2d.mp3"
+   },
+   "ar": "قطة",
+   "anim": "de-cat"
   },
   {
    "word": "Löwe",
    "school": "nour-el-ilm",
-   "img": "../../pics/lion.png",
+   "img": "../../pics/de-lion.png",
    "parts": [
     {
      "t": "Lö",
@@ -248,13 +278,16 @@
     }
    ],
    "audio": {
-    "word": "words/loewe.mp3"
-   }
+    "word": "words/loewe.mp3",
+    "ar": "../../ar-meanings/de-a7aa0eae56.mp3"
+   },
+   "ar": "أسد",
+   "anim": "de-lion"
   },
   {
    "word": "Maus",
    "school": "nour-el-ilm",
-   "img": "../../pics/mouse.png",
+   "img": "../../pics/de-mouse.png",
    "parts": [
     {
      "t": "Maus",
@@ -263,13 +296,16 @@
     }
    ],
    "audio": {
-    "word": "words/maus.mp3"
-   }
+    "word": "words/maus.mp3",
+    "ar": "../../ar-meanings/de-e24dd4a177.mp3"
+   },
+   "ar": "فأر",
+   "anim": "de-mouse"
   },
   {
    "word": "Nase",
    "school": "nour-el-ilm",
-   "img": "../../pics/nose-6.png",
+   "img": "../../pics/de-nose.png",
    "parts": [
     {
      "t": "Na",
@@ -283,13 +319,15 @@
     }
    ],
    "audio": {
-    "word": "words/nase.mp3"
-   }
+    "word": "words/nase.mp3",
+    "ar": "../../ar-meanings/de-1d9151e1e4.mp3"
+   },
+   "ar": "أنف"
   },
   {
    "word": "Orange",
    "school": "nour-el-ilm",
-   "img": "../../pics/orange.png",
+   "img": "../../pics/de-orange.png",
    "parts": [
     {
      "t": "O",
@@ -308,13 +346,16 @@
     }
    ],
    "audio": {
-    "word": "words/orange.mp3"
-   }
+    "word": "words/orange.mp3",
+    "ar": "../../ar-meanings/de-c09a38d19f.mp3"
+   },
+   "ar": "برتقالة",
+   "anim": "de-orange"
   },
   {
    "word": "Pizza",
    "school": "nour-el-ilm",
-   "img": "../../pics/pizza.png",
+   "img": "../../pics/de-pizza.png",
    "parts": [
     {
      "t": "Piz",
@@ -328,13 +369,16 @@
     }
    ],
    "audio": {
-    "word": "words/pizza.mp3"
-   }
+    "word": "words/pizza.mp3",
+    "ar": "../../ar-meanings/de-529bfccd1a.mp3"
+   },
+   "ar": "بيتزا",
+   "anim": "de-pizza"
   },
   {
    "word": "Quark",
    "school": "nour-el-ilm",
-   "img": "../../pics/quark.jpg",
+   "img": "../../pics/de-quark.png",
    "parts": [
     {
      "t": "Quark",
@@ -343,8 +387,11 @@
     }
    ],
    "audio": {
-    "word": "words/quark.mp3"
-   }
+    "word": "words/quark.mp3",
+    "ar": "../../ar-meanings/de-706d2779e5.mp3"
+   },
+   "ar": "جبنة كوارك",
+   "anim": "de-quark"
   },
   {
    "word": "Rot",
@@ -358,13 +405,15 @@
     }
    ],
    "audio": {
-    "word": "words/rot.mp3"
-   }
+    "word": "words/rot.mp3",
+    "ar": "../../ar-meanings/de-418d6357bb.mp3"
+   },
+   "ar": "أحمر"
   },
   {
    "word": "Sonne",
    "school": "nour-el-ilm",
-   "img": "../../pics/sun.png",
+   "img": "../../pics/de-sun.png",
    "parts": [
     {
      "t": "Son",
@@ -378,13 +427,16 @@
     }
    ],
    "audio": {
-    "word": "words/sonne.mp3"
-   }
+    "word": "words/sonne.mp3",
+    "ar": "../../ar-meanings/de-ea971debdc.mp3"
+   },
+   "ar": "شمس",
+   "anim": "de-sun"
   },
   {
    "word": "Telefon",
    "school": "nour-el-ilm",
-   "img": "../../pics/phone.png",
+   "img": "../../pics/de-phone.png",
    "parts": [
     {
      "t": "Te",
@@ -403,13 +455,16 @@
     }
    ],
    "audio": {
-    "word": "words/telefon.mp3"
-   }
+    "word": "words/telefon.mp3",
+    "ar": "../../ar-meanings/de-f3e396592d.mp3"
+   },
+   "ar": "هاتف",
+   "anim": "de-phone"
   },
   {
    "word": "Uhr",
    "school": "nour-el-ilm",
-   "img": "../../pics/clock.png",
+   "img": "../../pics/de-clock.png",
    "parts": [
     {
      "t": "Uhr",
@@ -418,13 +473,15 @@
     }
    ],
    "audio": {
-    "word": "words/uhr.mp3"
-   }
+    "word": "words/uhr.mp3",
+    "ar": "../../ar-meanings/de-cee12f60f0.mp3"
+   },
+   "ar": "ساعة"
   },
   {
    "word": "Vater",
    "school": "nour-el-ilm",
-   "img": "../../pics/father.png",
+   "img": "../../pics/de-father.png",
    "parts": [
     {
      "t": "Va",
@@ -438,13 +495,15 @@
     }
    ],
    "audio": {
-    "word": "words/vater.mp3"
-   }
+    "word": "words/vater.mp3",
+    "ar": "../../ar-meanings/de-a9cb8667ce.mp3"
+   },
+   "ar": "أب"
   },
   {
    "word": "Wasser",
    "school": "nour-el-ilm",
-   "img": "../../pics/water.jpg",
+   "img": "../../pics/de-water.png",
    "parts": [
     {
      "t": "Was",
@@ -458,13 +517,16 @@
     }
    ],
    "audio": {
-    "word": "words/wasser.mp3"
-   }
+    "word": "words/wasser.mp3",
+    "ar": "../../ar-meanings/de-60afccfb9e.mp3"
+   },
+   "ar": "ماء",
+   "anim": "de-water"
   },
   {
    "word": "Xylophon",
    "school": "nour-el-ilm",
-   "img": "../../pics/xylophone.png",
+   "img": "../../pics/xylophon.png",
    "parts": [
     {
      "t": "Xy",
@@ -483,13 +545,15 @@
     }
    ],
    "audio": {
-    "word": "words/xylophon.mp3"
-   }
+    "word": "words/xylophon.mp3",
+    "ar": "../../ar-meanings/de-e93519402b.mp3"
+   },
+   "ar": "زيلوفون"
   },
   {
    "word": "Yacht",
    "school": "nour-el-ilm",
-   "img": "../../pics/yacht.png",
+   "img": "../../pics/de-yacht.png",
    "parts": [
     {
      "t": "Yacht",
@@ -498,13 +562,15 @@
     }
    ],
    "audio": {
-    "word": "words/yacht.mp3"
-   }
+    "word": "words/yacht.mp3",
+    "ar": "../../ar-meanings/de-b7c2106bde.mp3"
+   },
+   "ar": "يخت"
   },
   {
    "word": "Zoo",
    "school": "nour-el-ilm",
-   "img": "../../pics/zoo-animals.png",
+   "img": "../../pics/de-zoo.png",
    "parts": [
     {
      "t": "Zoo",
@@ -513,8 +579,11 @@
     }
    ],
    "audio": {
-    "word": "words/zoo.mp3"
-   }
+    "word": "words/zoo.mp3",
+    "ar": "../../ar-meanings/de-fbc1afc0cd.mp3"
+   },
+   "ar": "حديقة الحيوان",
+   "anim": "de-zoo"
   }
  ]
 }

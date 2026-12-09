@@ -33,8 +33,10 @@
     }
    ],
    "audio": {
-    "word": "words/rot.mp3"
-   }
+    "word": "words/rot.mp3",
+    "ar": "../../ar-meanings/de-418d6357bb.mp3"
+   },
+   "ar": "أحمر"
   },
   {
    "word": "orange",
@@ -58,8 +60,10 @@
     }
    ],
    "audio": {
-    "word": "words/orange.mp3"
-   }
+    "word": "words/orange.mp3",
+    "ar": "../../ar-meanings/de-86ffba523d.mp3"
+   },
+   "ar": "برتقالي"
   },
   {
    "word": "gelb",
@@ -73,8 +77,10 @@
     }
    ],
    "audio": {
-    "word": "words/gelb.mp3"
-   }
+    "word": "words/gelb.mp3",
+    "ar": "../../ar-meanings/de-5f607ab3da.mp3"
+   },
+   "ar": "أصفر"
   },
   {
    "word": "grün",
@@ -88,8 +94,10 @@
     }
    ],
    "audio": {
-    "word": "words/gruen.mp3"
-   }
+    "word": "words/gruen.mp3",
+    "ar": "../../ar-meanings/de-e1b9b730aa.mp3"
+   },
+   "ar": "أخضر"
   },
   {
    "word": "blau",
@@ -103,8 +111,10 @@
     }
    ],
    "audio": {
-    "word": "words/blau.mp3"
-   }
+    "word": "words/blau.mp3",
+    "ar": "../../ar-meanings/de-67f7c2b481.mp3"
+   },
+   "ar": "أزرق"
   },
   {
    "word": "lila",
@@ -123,8 +133,10 @@
     }
    ],
    "audio": {
-    "word": "words/lila.mp3"
-   }
+    "word": "words/lila.mp3",
+    "ar": "../../ar-meanings/de-58405199f9.mp3"
+   },
+   "ar": "بنفسجي"
   },
   {
    "word": "weiß",
@@ -138,8 +150,10 @@
     }
    ],
    "audio": {
-    "word": "words/weiss.mp3"
-   }
+    "word": "words/weiss.mp3",
+    "ar": "../../ar-meanings/de-8d3d430ce8.mp3"
+   },
+   "ar": "أبيض"
   },
   {
    "word": "grau",
@@ -153,8 +167,10 @@
     }
    ],
    "audio": {
-    "word": "words/grau.mp3"
-   }
+    "word": "words/grau.mp3",
+    "ar": "../../ar-meanings/de-240c5421b6.mp3"
+   },
+   "ar": "رمادي"
   }
  ]
 }

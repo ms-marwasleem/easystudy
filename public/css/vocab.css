@@ -119,6 +119,12 @@
 #lesson.vmode .vinfo{margin-bottom:.75rem}#lesson.ar.vmode .vm-t span{line-height:1.6;padding-bottom:.1em}
 
 /* keyboard open: the picture shrinks INTO its own place (it spilled over the buttons and thumbnails: Ahmed 2026-12-03) */
+/* KEYBOARD OPEN, portrait (Ahmed 2026-12-08): the page above the keyboard is short, so the picture row collapsed to nothing and the picture (and the celebration shown on it) was hidden.
+   Now: the word and its meaning stay on top EXACTLY as they are (never smaller); the row under them holds the picture on one side and the 5 buttons on the other; the thumbnail strip under that.
+   The grid follows the page direction, so Arabic mirrors it. Back to the normal layout when the keyboard closes. */
+body.kb-open #lesson.v-port:not(.vmode) .vocab{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"word word" "info info" "img tools" "pick pick";align-content:stretch;column-gap:clamp(.375rem,2vw,.875rem)}
+body.kb-open #lesson.v-port:not(.vmode) .vtools{align-self:center;flex-wrap:wrap;row-gap:.25rem}
 body.kb-open #lesson .vimgwrap{container-type:size;overflow:hidden}
 body.kb-open #lesson .vimg{max-height:calc(100cqh - .625rem);max-width:calc(100cqw - .75rem)}
 

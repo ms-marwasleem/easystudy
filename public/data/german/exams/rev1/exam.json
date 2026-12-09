@@ -1,0 +1,1298 @@
+{
+ "title": "Revision Unit 1",
+ "lang": "de",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Modul 1",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Verbinde!",
+     "audio": "../../../de-shared/q/verbinde.mp3",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "Guten Morgen",
+        "Gute Nacht",
+        "Hallo",
+        "Tschüss",
+        "Guten Abend"
+       ],
+       "b": [
+        {
+         "art": "img/nacht.jpg"
+        },
+        {
+         "art": "img/morgen.jpg"
+        },
+        {
+         "art": "img/hallo.png"
+        },
+        {
+         "art": "img/abend.jpg"
+        },
+        {
+         "art": "img/tschuess.jpg"
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         4,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Wähle das richtige Wort aus !",
+     "audio": "../../../de-shared/q/waehle-das-richtige-wort-aus.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Guten Morgen",
+          "Guten Tag"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Gute Nacht",
+          "Tschüss"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "ich",
+          "du"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/ich.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "ich",
+          "du"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/du.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Guten Abend",
+          "Hallo"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/hallo.png",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Ist das Richtig (R) oder Falsch (F):",
+     "audio": "../../../de-shared/q/ist-das-richtig-r-oder-falsch-f.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a. Guten Morgen"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b. Gute Nacht"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/nacht.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c. ich"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/du.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d. Tschüss"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e. Guten Abend"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/abend.jpg",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Modul 2",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Welche Buchstabe fehlt :",
+     "audio": "../../../de-shared/q/welche-buchstabe-fehlt.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a. [[G:tiny]]uten Morgen",
+         "listen": "Guten Morgen",
+         "laudio": "../../../de-shared/q/guten-morgen.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b. Gute [[N:tiny]]acht",
+         "listen": "Gute Nacht",
+         "laudio": "../../../de-shared/q/gute-nacht.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/nacht.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c. [[i:tiny]]ch",
+         "listen": "ich",
+         "laudio": "../../../de-shared/q/ich.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/ich.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d. Tschü[[s:tiny]]s",
+         "listen": "Tschüss",
+         "laudio": "../../../de-shared/q/tschuess.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e. Guten [[A:tiny]]bend",
+         "listen": "Guten Abend",
+         "laudio": "../../../de-shared/q/guten-abend.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/abend.jpg",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Verbinde!",
+     "audio": "../../../de-shared/q/verbinde.mp3",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "Guten Morgen",
+        "Gute Nacht",
+        "Hallo",
+        "Tschüss",
+        "Guten Abend"
+       ],
+       "b": [
+        {
+         "art": "img/nacht.jpg"
+        },
+        {
+         "art": "img/morgen.jpg"
+        },
+        {
+         "art": "img/hallo.png"
+        },
+        {
+         "art": "img/abend.jpg"
+        },
+        {
+         "art": "img/tschuess.jpg"
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         4,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Wähle das richtige Wort aus !",
+     "audio": "../../../de-shared/q/waehle-das-richtige-wort-aus.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Guten Morgen",
+          "Guten Tag"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Gute Nacht",
+          "Tschüss"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "ich",
+          "du"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/ich.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "ich",
+          "du"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/du.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Guten Abend",
+          "Hallo"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/hallo.png",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Modul 3",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Wähle das richtige Wort aus !",
+     "audio": "../../../de-shared/q/waehle-das-richtige-wort-aus.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Guten Morgen",
+          "Guten Tag"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Gute Nacht",
+          "Tschüss"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "ich",
+          "du"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/ich.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "ich",
+          "du"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/du.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e."
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Guten Abend",
+          "Hallo"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/hallo.png",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Ist das Richtig (R) oder Falsch (F):",
+     "audio": "../../../de-shared/q/ist-das-richtig-r-oder-falsch-f.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a. Guten Morgen"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b. Gute Nacht"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/nacht.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c. ich"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/du.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d. Tschüss"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e. Guten Abend"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "R",
+          "F"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "art",
+         "art": "img/abend.jpg",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Welche Buchstabe fehlt :",
+     "audio": "../../../de-shared/q/welche-buchstabe-fehlt.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a. [[G:tiny]]uten Morgen",
+         "listen": "Guten Morgen",
+         "laudio": "../../../de-shared/q/guten-morgen.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b. Gute [[N:tiny]]acht",
+         "listen": "Gute Nacht",
+         "laudio": "../../../de-shared/q/gute-nacht.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/nacht.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c. [[i:tiny]]ch",
+         "listen": "ich",
+         "laudio": "../../../de-shared/q/ich.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/ich.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d. Tschü[[s:tiny]]s",
+         "listen": "Tschüss",
+         "laudio": "../../../de-shared/q/tschuess.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e. Guten [[A:tiny]]bend",
+         "listen": "Guten Abend",
+         "laudio": "../../../de-shared/q/guten-abend.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/abend.jpg",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Modul 4",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Verbinde!",
+     "audio": "../../../de-shared/q/verbinde.mp3",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "Guten Morgen",
+        "Gute Nacht",
+        "Hallo",
+        "Tschüss",
+        "Guten Abend"
+       ],
+       "b": [
+        {
+         "art": "img/nacht.jpg"
+        },
+        {
+         "art": "img/morgen.jpg"
+        },
+        {
+         "art": "img/hallo.png"
+        },
+        {
+         "art": "img/abend.jpg"
+        },
+        {
+         "art": "img/tschuess.jpg"
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         4,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Was passt hier nicht:",
+     "audio": "../../../de-shared/q/was-passt-hier-nicht.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a. Guten Morgen - du - ich"
+        },
+        {
+         "t": "text",
+         "text": "[[Guten Morgen:wide]]"
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b. Gute Nacht - Guten Tag - ich"
+        },
+        {
+         "t": "text",
+         "text": "[[ich:wide]]"
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c. Guten Morgen - Tschüss - Guten Abend"
+        },
+        {
+         "t": "text",
+         "text": "[[Tschüss|Tschuess|Tschuss:wide]]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "",
+   "chip": "Revision",
+   "tab": "Revision",
+   "group": "rev",
+   "fs": 1.5,
+   "style": "bold",
+   "blocks": [
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Welche Buchstabe fehlt :",
+     "audio": "../../../de-shared/q/welche-buchstabe-fehlt.mp3",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "a. [[G:tiny]]uten Morgen",
+         "listen": "Guten Morgen",
+         "laudio": "../../../de-shared/q/guten-morgen.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/morgen.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "b. Gute [[N:tiny]]acht",
+         "listen": "Gute Nacht",
+         "laudio": "../../../de-shared/q/gute-nacht.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/nacht.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "c. [[i:tiny]]ch",
+         "listen": "ich",
+         "laudio": "../../../de-shared/q/ich.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/ich.png",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "d. Tschü[[s:tiny]]s",
+         "listen": "Tschüss",
+         "laudio": "../../../de-shared/q/tschuess.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/tschuess.jpg",
+         "h": 4.4
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "e. Guten [[A:tiny]]bend",
+         "listen": "Guten Abend",
+         "laudio": "../../../de-shared/q/guten-abend.mp3"
+        },
+        {
+         "t": "art",
+         "art": "img/abend.jpg",
+         "h": 4.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -74,7 +74,7 @@ function drawSchools(){ const box=$('#school-perm'); if(!box) return; const L=wi
   box.innerHTML=L.length?`<div class="utwrap"><table class="utbl sctbl"><thead><tr><th>المدرسة</th><th>محتاجة سماح</th></tr></thead><tbody>`+L.map(c=>`<tr data-sc="${esc(c.id)}"><td><b>${esc(c.ar)}</b></td><td><label class="sw"><input type="checkbox"${schoolPerm(c.id)?' checked':''}><span></span></label></td></tr>`).join('')+`</tbody></table></div>`:'<p class="empty">مفيش مدارس.</p>';
   $$('tr[data-sc]',box).forEach(r=>$('input',r).addEventListener('change',e=>{ S.schoolPerm[r.dataset.sc]=e.target.checked; mark(); drawUsers(); })); }
 function drawPrices(){ const P=S.subs.prices, box=$('#prices'), rows=[];
-  GRADES.forEach(g=>TERMS.forEach(([t,tn])=>{ const k=g.id+':'+t, p=P[k]||{}, fin=p.discOn&&+p.disc>0?+p.disc:(+p.price||0);
+  GRADES.forEach(g=>TERMS.flatMap(([t,tn])=>[[t,tn],[t+'m','اشتراك شهري (30 يوم)']]).forEach(([t,tn])=>{ const k=g.id+':'+t, p=P[k]||{}, fin=p.discOn&&+p.disc>0?+p.disc:(+p.price||0);
     rows.push(`<div class="row prc" data-k="${k}"><b class="nm">${esc(g.ar)} — ${tn}</b>
       <label>السعر <input type="number" min="0" data-f="price" value="${p.price!=null?p.price:''}" placeholder="500"></label>
       <label class="sw"><input type="checkbox" data-f="discOn"${p.discOn?' checked':''}><span></span> خصم</label>
@@ -278,7 +278,7 @@ $('#u-form').addEventListener('submit',async e=>{ e.preventDefault(); const f=e.
   const x=await post('/admin/user',body); if(!x||!x.ok){ er.textContent=U_ERR[x&&x.error]||'ما اتضافش، جربي تاني'; er.hidden=false; return; }
   f.reset(); toast('اتضاف المستخدم'); await refreshUsers(); });
 /* ---------- term subscriptions (server only; docs/subscriptions-spec.md): pending receipts first, activate / reject / close, grant with no receipt ---------- */
-const termNow=()=>/2/.test((COURSE&&COURSE.term)||'')?'t2':'t1', TNAME={t1:'الترم الأول',t2:'الترم التاني'};
+const termNow=()=>/2/.test((COURSE&&COURSE.term)||'')?'t2':'t1', TNAME={t1:'الترم الأول',t2:'الترم التاني',t1m:'شهري',t2m:'شهري'};
 const STN={pending:'منتظر المراجعة',active:'مفعّل',rejected:'مرفوض',closed:'مقفول'};
 const post=(path,body)=>fetch(S.api+AQ(path),{method:body?'POST':'GET',credentials:'include',headers:hdr(),body:body?JSON.stringify(body):undefined}).then(r=>r.json()).catch(()=>null);
 const subOf=id=>{ const r=(SRV.subs||[]).filter(x=>x.child===id&&x.st==='active'&&x.until>Date.now()); return r.length?'مفعّل: '+r.map(x=>TNAME[x.term.split(':')[1]]).join('، '):'بدون اشتراك'; };
@@ -359,6 +359,14 @@ function rpPlace(r){ const c=r.ctx||{}, o=[]; o.push(c.subjectName||r.subject||'
   if(c.lessonTitle) o.push('«'+c.lessonTitle+'»'); if(r.tab) o.push(RPTAB[r.tab]||r.tab); if(c.title) o.push(c.title); if(c.part&&r.tab==='exam') o.push(c.part);
   if(r.page!==''&&r.page!=null) o.push('صفحة '+ar(r.page)); if(r.ex!==''&&r.ex!=null) o.push('سؤال '+ar(r.ex)); else if(c.qi) o.push('السؤال رقم '+ar(c.qi)+(c.qn?' من '+ar(c.qn):''));
   if(c.word) o.push('الكلمة: '+c.word); if(c.readPage) o.push('صفحة الشاشة '+ar(c.readPage)); return o.filter(Boolean).join(' — '); }
+/* who sent the report (2026-12-08): name + email / mobile + the student; tapping opens that account in المستخدمين. Old reports without an account show «غير معروف». */
+function repWho(r){ const kid=r.ctx&&r.ctx.child&&r.ctx.child.name, hint=r.p_email||r.p_phone||r.parent||'';
+  if(!r.pid&&!r.parent) return '<p class="rep-who none">المبلّغ: غير معروف</p>';
+  const bits=[r.parent,r.p_email,r.p_phone].filter(Boolean).map(esc).join(' — ')||'حساب';
+  return `<p class="rep-who"><button type="button" class="rep-u" data-pid="${esc(r.pid||'')}" data-hint="${esc(hint)}">المبلّغ: ${bits}${kid?' — الطالب: '+esc(kid):''}</button></p>`; }
+function goUser(pid,hint){ const q=$('#u-q'); if(q) q.value=hint||''; showTab('users'); drawUsers();
+  const sel='#users tr[data-p="'+String(pid).replace(/"/g,'')+'"]';
+  setTimeout(()=>{ const tr=pid&&$(sel); if(!tr) return; tr.scrollIntoView({block:'center',behavior:'smooth'}); $$(sel).forEach(x=>x.classList.add('u-hl')); setTimeout(()=>$$('#users .u-hl').forEach(x=>x.classList.toggle('u-hl',false)),3500); },150); }
 function drawReports(){
   const all=reportList(), st=$('#rp-status').value, sj=$('#rp-subj'), cur=sj.value, q=$('#rp-q').value.trim().toLowerCase();
   const subs=[...new Set(all.map(r=>r.subject).filter(Boolean))];
@@ -369,10 +377,12 @@ function drawReports(){
   $('#reports').innerHTML=L.length?L.map(r=>`<div class="rep${r.status==='done'?' done':''}" data-id="${esc(r.id)}">
     <div class="rep-top"><b>${esc(rpPlace(r))}</b><span class="rep-at">${fmt(r.at)}</span></div>
     ${r.kind?`<span class="rep-kind">${esc(RPKIND[r.kind]||r.kind)}</span>`:''}${r.comment?`<p class="rep-c">${esc(r.comment)}</p>`:'<p class="rep-c none">من غير تعليق</p>'}
+    ${repWho(r)}
     ${r.ctx&&r.ctx.task?`<p class="rep-t">${esc(r.ctx.task)}</p>`:''}
     <div class="rep-act"><button data-s="${r.status==='done'?'open':'done'}">${r.status==='done'?'رجّعيه مفتوح':'اتحل ✓'}</button></div></div>`).join(''):'<p class="empty">مفيش بلاغات.</p>';
-  $$('#reports .rep').forEach(d=>$('button',d).addEventListener('click',async e=>{ const id=d.dataset.id, s=e.target.dataset.s;
-    if(SRV.reports){ const ok=await apiPost('/admin/report/'+id,{status:s}); if(!ok) return toast('مش متاح دلوقتي، حاولي تاني'); const r=SRV.reports.find(x=>x.id===id); if(r) r.status=s; }
+  $$('#reports .rep-u').forEach(b=>b.addEventListener('click',()=>goUser(b.dataset.pid,b.dataset.hint)));
+  $$('#reports .rep').forEach(d=>$('.rep-act button',d).addEventListener('click',async e=>{ const id=d.dataset.id, s=e.target.dataset.s;
+    if(SRV.reports){ const ok=await apiPost('/admin/report/'+id,{status:s}); if(!ok) return toast('مش متاح دلوقتي، حاولي تاني'); if(s==='done') toast(ok.told?'اتحلّت، واتبعت إشعار لصاحب البلاغ':'اتحلّت، والإشعار في التطبيق عند صاحب البلاغ'); const r=SRV.reports.find(x=>x.id===id); if(r) r.status=s; }
     else { const q2=lsGet('es.reports',[]), r=q2.find(x=>x.id===id); if(r){ r.done=s==='done'?1:0; localStorage.setItem('es.reports',JSON.stringify(q2)); } }
     drawReports(); }));
 }
@@ -405,15 +415,26 @@ $('#pu-t').addEventListener('change',puLink);
 async function loadPush(){ const r=await api('/admin/push'); const c=$('#pu-count');
   if(!r){ c.textContent='الإشعارات مش متاحة دلوقتي. اتأكدي من الإنترنت وكلمة السر.'; $('#pu-list').innerHTML=''; return; }
   c.textContent=ar(r.subs)+' جهاز مفعّل الإشعارات'+(r.ready?'':' — الإشعارات لسه مش جاهزة للإرسال');
-  $('#pu-list').innerHTML=r.msgs.length?r.msgs.map(m=>`<div class="rep"><div class="rep-top"><b>${esc(m.title)}</b><span class="rep-at">${fmt(m.at)}</span></div><p class="rep-c">${esc(m.body)}</p><span class="rep-kind">وصلت لـ ${ar(m.sent)} جهاز${m.gone?' — اتشال '+ar(m.gone)+' جهاز مقفول':''}</span></div>`).join(''):'<p class="empty">لسه ما بعتّيش حاجة.</p>'; }
+  $('#pu-list').innerHTML=r.msgs.length?r.msgs.map(m=>`<div class="rep"><div class="rep-top"><b>${esc(m.title)}</b><span class="rep-at">${fmt(m.at)}</span></div><p class="rep-c">${esc(m.body)}</p>${m.im?'<span class="rep-kind">📷 مع صورة</span> ':''}<span class="rep-kind">وصلت لـ ${ar(m.sent)} جهاز${m.gone?' — اتشال '+ar(m.gone)+' جهاز مقفول':''}</span></div>`).join(''):'<p class="empty">لسه ما بعتّيش حاجة.</p>'; }
+/* the picture of a notification (2026-12-08): shrunk here to at most 720 px wide and a JPEG under ~100 KB; the server keeps it with the message */
+let PU_IMG='';
+function puShrink(file){ return new Promise(res=>{ const im=new Image(), u=URL.createObjectURL(file); im.onload=()=>{ URL.revokeObjectURL(u);
+  let w=im.naturalWidth, h=im.naturalHeight, k=Math.min(1,720/w,720/h); w=Math.round(w*k); h=Math.round(h*k);
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
+  let q=.85, d=c.toDataURL('image/jpeg',q); while(d.length>140000&&q>.4){ q-=.1; d=c.toDataURL('image/jpeg',q); }
+  if(d.length>140000){ const c2=document.createElement('canvas'); c2.width=Math.round(w*.7); c2.height=Math.round(h*.7); c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height); d=c2.toDataURL('image/jpeg',.6); }
+  res(d.length>148000?'':d); }; im.onerror=()=>res(''); im.src=u; }); }
+function puImgSet(d){ PU_IMG=d||''; $('#pu-imgprev').hidden=!PU_IMG; if(PU_IMG) $('#pu-imgthumb').src=PU_IMG; if(!PU_IMG) $('#pu-img').value=''; }
+$('#pu-img').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return puImgSet(''); const d=await puShrink(f); if(!d) toast('الصورة مش مناسبة، جربي صورة تانية'); puImgSet(d); });
+$('#pu-imgdel').addEventListener('click',()=>puImgSet(''));
 $('#pu-send').addEventListener('click',async()=>{
   const title=$('#pu-title').value.trim(), body=$('#pu-body').value.trim(), url=$('#pu-url').value.trim(); if(!title||!body) return toast('اكتبي العنوان والنص');
   if(!S.api) return toast('مش متاح دلوقتي، حاولي تاني');
   if(!confirm('تبعتي الإشعار ده لكل الأجهزة المفعّلة؟\n\n'+title+'\n'+body)) return;
   const btn=$('#pu-send'); btn.disabled=true;
-  try{ const r=await apiPost('/admin/push/send',{title,body,url}); if(!r||!r.id) return toast('ماتبعتش');
+  try{ const r=await apiPost('/admin/push/send',{title,body,url,img:PU_IMG}); if(!r||!r.id) return toast('ماتبعتش');
     let left=1, tries=0; while(left>0&&tries++<200){ const d=await apiPost('/admin/push/deliver/'+r.id,{}); if(!d) { toast('وقف في النص، دوسي ابعت تاني'); break; } left=d.left; btn.textContent='بيتبعت… باقي '+ar(left); }
-    $('#pu-title').value=$('#pu-body').value=''; toast('اتبعت'); }
+    $('#pu-title').value=$('#pu-body').value=''; puImgSet(''); toast('اتبعت'); }
   finally{ btn.disabled=false; btn.textContent='ابعت لكل الأجهزة'; loadPush(); } });
 
 /* ---------- tabs + save / download / reset ---------- */
@@ -475,3 +496,59 @@ async function edNotices(){ const r=await edApi('GET','/api/notices'), L=(r&&r.o
 $('#ed-notices')&&$('#ed-notices').addEventListener('click',async e=>{ const b=e.target.closest('[data-nt]'); if(!b) return; await edApi('DELETE','/api/notices?id='+encodeURIComponent(b.dataset.nt)); edNotices(); });
 edNotices();
 if(!$('#p-editors').hidden) edLoad();   // opened straight on this tab (refresh / #editors)
+
+
+/* ---------- ADMIN notifications + red counters (2026-12-08, Ahmed) ----------
+   Counters: الاشتراكات = subscriptions waiting for activation; المستخدمين = accounts created since this device last opened the tab (first run: nothing counts).
+   Push: this page is installed on the phone's Home Screen; the button below subscribes THIS device (service worker admin/sw-admin.js, scope /admin/). Server: POST /admin/push/sub-admin. */
+const NB_KEY='es.adminUsersSeen';
+function nbUpdate(){
+  const seen=+(localStorage.getItem(NB_KEY)||0); if(!seen) localStorage.setItem(NB_KEY,String(Date.now()));
+  const us=seen?(SRV.accounts||[]).filter(a=>(typeof a.created==='string'?Date.parse(a.created):+a.created)>seen).length:0, sb=(SRV.subs||[]).filter(x=>x.st==='pending').length;
+  const set=(id,n)=>{ const b=$(id); if(b){ b.hidden=!n; b.textContent=n>99?'99+':ar(n); } };
+  set('#usBadge',us); set('#sbBadge',sb);
+  try{ if(navigator.setAppBadge){ (us+sb)?navigator.setAppBadge(us+sb):navigator.clearAppBadge(); } }catch(e){}
+}
+const nbSeenUsers=()=>{ localStorage.setItem(NB_KEY,String(Date.now())); nbUpdate(); };
+$('#tabs button[data-p="users"]').addEventListener('click',()=>setTimeout(nbSeenUsers,50));
+const _drawU=drawUsers, _drawS=drawSubs;
+drawUsers=function(){ const r=_drawU.apply(this,arguments); nbUpdate(); return r; };
+drawSubs=function(){ const r=_drawS.apply(this,arguments); nbUpdate(); return r; };
+let nbBusy=false;
+async function nbRefresh(){ if(nbBusy||!S.api||LOCKED||document.hidden) return; nbBusy=true; try{ await refreshUsers(); }catch(e){} nbBusy=false; }
+setInterval(nbRefresh,60000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) nbRefresh(); });
+const apIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const apStand=navigator.standalone===true||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const apKey=k=>{ const p='='.repeat((4-k.length%4)%4), r=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r,c=>c.charCodeAt(0)); };
+async function apReg(){ return navigator.serviceWorker.register('admin/sw-admin.js',{scope:'/admin/'}).then(()=>navigator.serviceWorker.getRegistration('/admin/')).then(async r=>{ await navigator.serviceWorker.ready; return r; }); }
+async function apState(){
+  const st=$('#ap-st'), b=$('#ap-btn'); if(!st) return;
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)&&!apIOS){ st.textContent='المتصفح ده مش بيدعم الإشعارات'; b.hidden=true; return; }
+  if(apIOS&&!apStand){ st.textContent='افتحي الداشبورد من أيقونة الشاشة الرئيسية الأول (مش من Safari)'; b.hidden=true; return; }
+  let sub=null; try{ const r=await navigator.serviceWorker.getRegistration('/admin/'); sub=r&&await r.pushManager.getSubscription(); }catch(e){}
+  const on=!!sub&&Notification.permission==='granted';
+  st.textContent=on?'إشعارات الأدمن شغّالة على الجهاز ده':(Notification.permission==='denied'?'الإشعارات متقفلة من إعدادات الجهاز':'الإشعارات مش مفعّلة على الجهاز ده');
+  b.hidden=false; b.textContent=on?'وقّفي إشعارات الأدمن':'فعّلي إشعارات الأدمن'; b.dataset.on=on?'1':''; }
+$('#ap-btn').addEventListener('click',async()=>{
+  const b=$('#ap-btn'); b.disabled=true;
+  try{
+    const reg=await apReg(), cur=await reg.pushManager.getSubscription();
+    if(b.dataset.on){ if(cur){ await apiPost('/admin/push/sub-admin',{endpoint:cur.endpoint,off:1}); await cur.unsubscribe(); } toast('اتوقفت'); }
+    else{
+      if(await Notification.requestPermission()!=='granted') return toast('لازم توافقي على الإشعارات');
+      const k=await post('/push/key'); if(!k||!k.key) return toast('السيرفر مش جاهز للإشعارات لسه');
+      const s=cur||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:apKey(k.key)});
+      const r=await apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); toast(r&&r.ok?'اتفعّلت':'ما اتفعلتش، اتأكدي من كلمة السر');
+    }
+  }catch(e){ toast('ما اتفعلتش، جربي تاني'); }
+  finally{ b.disabled=false; apState(); } });
+apState();
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data||{}; if(d.type==='admin-refresh') nbRefresh(); if(d.type==='admin-go'){ const g=(/[?&]go=(\w+)/.exec(d.url)||[])[1]; if(g) showTab(g); nbRefresh(); } });
+{ const g=(/[?&]go=(\w+)/.exec(location.search)||[])[1]; if(g&&$('#tabs button[data-p="'+g+'"]')) setTimeout(()=>showTab(g),400); }
+
+/* which admin notices reach the phone (2026-12-09): S.adminNotify {signup,sub,share,remind,remindHours}; saved with the settings (autosave); read by the Worker (adminOpts) from the Easy Study settings */
+function aoDraw(){ const o=(S&&S.adminNotify)||{}, c=$('#ap-opts'); if(!c) return; c.hidden=!!window.ADMIN_WORDS;
+  $('#ao-signup').checked=o.signup!==false; $('#ao-sub').checked=o.sub!==false; $('#ao-share').checked=o.share===true; $('#ao-remind').checked=o.remind!==false; $('#ao-hours').value=String(o.remindHours||12); $('#ao-hours').disabled=!$('#ao-remind').checked; }
+['signup','sub','share','remind'].forEach(k=>$('#ao-'+k).addEventListener('change',e=>{ S.adminNotify=S.adminNotify||{}; S.adminNotify[k]=e.target.checked; $('#ao-hours').disabled=!$('#ao-remind').checked; mark(); }));
+$('#ao-hours').addEventListener('change',e=>{ S.adminNotify=S.adminNotify||{}; S.adminNotify.remindHours=+e.target.value; mark(); });
+aoDraw(); $('#tabs button[data-p="push"]').addEventListener('click',aoDraw);

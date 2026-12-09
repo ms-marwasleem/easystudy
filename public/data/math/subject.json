@@ -546,6 +546,18 @@
     "quiz",
     "booklet",
     "workbook"
+   ],
+   "weekly": [
+    {
+     "id": "wk-u2l2",
+     "title": "Weekly Assessment",
+     "label": "Weekly assessment",
+     "file": "data/math/exams/wk-u2l2/exam.json",
+     "page": [
+      28,
+      29
+     ]
+    }
    ]
   },
   {
@@ -917,6 +929,18 @@
     "quiz",
     "booklet",
     "workbook"
+   ],
+   "weekly": [
+    {
+     "id": "wk-u5l3",
+     "title": "Weekly Assessment",
+     "label": "Weekly assessment",
+     "file": "data/math/exams/wk-u5l3/exam.json",
+     "page": [
+      46,
+      47
+     ]
+    }
    ]
   },
   {
@@ -995,6 +1019,18 @@
     "quiz",
     "booklet",
     "workbook"
+   ],
+   "weekly": [
+    {
+     "id": "wk-u6l3",
+     "title": "Weekly Assessment",
+     "label": "Weekly assessment",
+     "file": "data/math/exams/wk-u6l3/exam.json",
+     "page": [
+      54,
+      55
+     ]
+    }
    ]
   },
   {
@@ -1080,6 +1116,17 @@
     "quiz",
     "booklet",
     "workbook"
+   ],
+   "weekly": [
+    {
+     "id": "wk-u7l3",
+     "title": "Weekly Assessment",
+     "label": "Weekly assessment",
+     "file": "data/math/exams/wk-u7l3/exam.json",
+     "page": [
+      59
+     ]
+    }
    ]
   },
   {
@@ -1169,6 +1216,17 @@
     "read",
     "quiz",
     "workbook"
+   ],
+   "weekly": [
+    {
+     "id": "wk-u7l6",
+     "title": "Weekly Assessment",
+     "label": "Weekly assessment",
+     "file": "data/math/exams/wk-u7l6/exam.json",
+     "page": [
+      62
+     ]
+    }
    ]
   },
   {
@@ -1194,6 +1252,17 @@
     "quiz",
     "booklet",
     "workbook"
+   ],
+   "weekly": [
+    {
+     "id": "wk-u8l1",
+     "title": "Weekly Assessment",
+     "label": "Weekly assessment",
+     "file": "data/math/exams/wk-u8l1/exam.json",
+     "page": [
+      64
+     ]
+    }
    ]
   },
   {
@@ -1279,6 +1348,17 @@
     "quiz",
     "booklet",
     "workbook"
+   ],
+   "weekly": [
+    {
+     "id": "wk-u9l3",
+     "title": "Weekly Assessment",
+     "label": "Weekly assessment",
+     "file": "data/math/exams/wk-u9l3/exam.json",
+     "page": [
+      67
+     ]
+    }
    ]
   }
  ]

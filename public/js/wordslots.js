@@ -67,7 +67,7 @@ function wsKeep(){
   if(open&&!WS_GUESS&&typeof kbPin==='function') kbPin();   // the page never stays slid under the keyboard (js/core.js)
   B.classList.toggle('ws-typing',open);
   const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
-  B.classList.toggle('ws-tight',open&&R.bottom-R.top<rem*22);   // little room (phone on its side): the title, lesson name and road step aside while typing
+  B.classList.toggle('ws-tight',open&&R.bottom-R.top<rem*(document.activeElement&&document.activeElement.id==='vin'?40:22));   // little room (phone on its side): the title, lesson name and road step aside while typing
   wsHelp(null);
   prev.forEach(e=>e.classList.remove('ws-mv'));
   if(!open) return;

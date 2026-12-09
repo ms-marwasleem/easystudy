@@ -1,0 +1,246 @@
+{
+ "title": "Weekly Assessment",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Model A",
+   "chip": "A",
+   "group": "A",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Draw the hour and minute hands:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Half past 6",
+     "body": [
+      {
+       "t": "clock",
+       "h": 6,
+       "m": 30,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "7 o'clock",
+     "body": [
+      {
+       "t": "clock",
+       "h": 7,
+       "m": 0,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Half past 9",
+     "body": [
+      {
+       "t": "clock",
+       "h": 9,
+       "m": 30,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "Write the time:"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "What time is it?",
+     "body": [
+      {
+       "t": "clock",
+       "h": 9,
+       "m": 0,
+       "mode": "read"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "What time is it?",
+     "body": [
+      {
+       "t": "clock",
+       "h": 4,
+       "m": 0,
+       "mode": "read"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model B",
+   "chip": "B",
+   "group": "B",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Draw the hour and minute hands:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Half past 3",
+     "body": [
+      {
+       "t": "clock",
+       "h": 3,
+       "m": 30,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "4 o'clock",
+     "body": [
+      {
+       "t": "clock",
+       "h": 4,
+       "m": 0,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Half past 2",
+     "body": [
+      {
+       "t": "clock",
+       "h": 2,
+       "m": 30,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "Write the time:"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "What time is it?",
+     "body": [
+      {
+       "t": "clock",
+       "h": 9,
+       "m": 0,
+       "mode": "read"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "What time is it?",
+     "body": [
+      {
+       "t": "clock",
+       "h": 2,
+       "m": 0,
+       "mode": "read"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model C",
+   "chip": "C",
+   "group": "C",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Draw the hour and minute hands:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Half past 10",
+     "body": [
+      {
+       "t": "clock",
+       "h": 10,
+       "m": 30,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "5 o'clock",
+     "body": [
+      {
+       "t": "clock",
+       "h": 5,
+       "m": 0,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Half past 12",
+     "body": [
+      {
+       "t": "clock",
+       "h": 12,
+       "m": 30,
+       "mode": "set"
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "Write the time:"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "What time is it?",
+     "body": [
+      {
+       "t": "clock",
+       "h": 2,
+       "m": 0,
+       "mode": "read"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "What time is it?",
+     "body": [
+      {
+       "t": "clock",
+       "h": 4,
+       "m": 0,
+       "mode": "read"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

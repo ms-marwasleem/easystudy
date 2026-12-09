@@ -1,0 +1,26 @@
+{
+ "unit": 4,
+ "lesson": 4,
+ "title": "Skills Review 3 and 4",
+ "sceneAlt": "Skills Review 3 and 4",
+ "type": "al",
+ "scene": "img/scene.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "vocab": [],
+ "lines": [],
+ "end": 1,
+ "tabs": [
+  "read",
+  "quiz"
+ ],
+ "tabLabels": {
+  "quiz": "Book's Questions"
+ }
+}

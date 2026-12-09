@@ -21,7 +21,11 @@ async function migrate(env) {
   for (const q of ["ALTER TABLE subs ADD COLUMN note TEXT NOT NULL DEFAULT ''", "ALTER TABLE parents ADD COLUMN notify INTEGER NOT NULL DEFAULT 1", "ALTER TABLE coin_events ADD COLUMN note TEXT NOT NULL DEFAULT ''", "ALTER TABLE parents ADD COLUMN pending_ref TEXT NOT NULL DEFAULT ''", "ALTER TABLE subs ADD COLUMN inv TEXT NOT NULL DEFAULT ''", "ALTER TABLE children ADD COLUMN sgrant INTEGER NOT NULL DEFAULT 0", "ALTER TABLE subs ADD COLUMN promo TEXT NOT NULL DEFAULT ''",
     // merge of the two dashboards / databases (2026-11-21): columns that only add (the tables whose primary key changes are rebuilt by docs/d1-merge-2026-11-21.sql)
     "ALTER TABLE parents ADD COLUMN bal_w INTEGER NOT NULL DEFAULT 0", "ALTER TABLE children ADD COLUMN progress_w TEXT NOT NULL DEFAULT '{}'", "ALTER TABLE children ADD COLUMN progress_at_w INTEGER NOT NULL DEFAULT 0",
-    "ALTER TABLE coin_events ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE reports ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE push_subs ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE push_msgs ADD COLUMN app TEXT NOT NULL DEFAULT 'study'",
+    "ALTER TABLE coin_events ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE reports ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE push_subs ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE push_msgs ADD COLUMN app TEXT NOT NULL DEFAULT 'study'", "ALTER TABLE push_msgs ADD COLUMN img TEXT NOT NULL DEFAULT ''",
+    "ALTER TABLE push_subs ADD COLUMN parent_id TEXT NOT NULL DEFAULT ''", "ALTER TABLE push_subs ADD COLUMN note INTEGER NOT NULL DEFAULT 0",
+    "CREATE TABLE IF NOT EXISTS user_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, parent_id TEXT NOT NULL, app TEXT NOT NULL DEFAULT 'study', at INTEGER NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')",
+    "CREATE TABLE IF NOT EXISTS admin_subs (endpoint TEXT PRIMARY KEY, created INTEGER NOT NULL, last_ev INTEGER NOT NULL DEFAULT 0, seen_ev INTEGER NOT NULL DEFAULT 0)",
+    "CREATE TABLE IF NOT EXISTS admin_events (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', app TEXT NOT NULL DEFAULT 'study')",
     "CREATE TABLE IF NOT EXISTS kid_alias (old_id TEXT PRIMARY KEY, child_id TEXT NOT NULL)",
     // which app each account signed in from (2026-12-03): one row per account and app; src 'tracked' = seen by that app's Worker, 'inferred' = guessed once from older data (credits events / progress)
     "CREATE TABLE IF NOT EXISTS app_use (parent_id TEXT NOT NULL, app TEXT NOT NULL, first_at INTEGER NOT NULL, last_at INTEGER NOT NULL, src TEXT NOT NULL DEFAULT 'tracked', PRIMARY KEY(parent_id, app))",
@@ -196,6 +200,7 @@ async function enterParent(env, b, ip, email, device, kid) {
   stmts.push(env.DB.prepare('INSERT INTO sessions(hash,parent_id,device,created,last_seen) VALUES(?,?,?,?,?)').bind(await sha('s:' + tok), p.id, device, t, t));
   stmts.push(markApp(env, p.id, t));
   await env.DB.batch(stmts);
+  if (isNew) await adminEvent(env, 'signup', 'مستخدم جديد - ' + appName(env), [p.name, kid && kid.name ? 'الطالب: ' + kid.name : '', p.email && !/@phone\.local$/.test(p.email) ? p.email : '', p.phone].filter(Boolean).join(' | '));
   return J({ ok: true, token: tok, isNew, me: await me(env, p.id) });
 }
 const ev = (env, pid, kind, ref, child, amount, t, device, ip, note) =>
@@ -277,6 +282,7 @@ async function share(req, env, p, ip, child) {
     }
   }
   if (pay) await env.DB.batch([ev(env, p.id, 'share', T.id, '', pay, t, clip(b.device, 40), ip), env.DB.prepare(`UPDATE parents SET ${BAL(env)}=${BAL(env)}+? WHERE id=?`).bind(pay, p.id)]);
+  if (pay) await adminEvent(env, 'share', 'مشاركة جديدة - ' + appName(env), [p.name, p.email && !/@phone\.local$/.test(p.email) ? p.email : '', '+' + pay + ' كريدت'].filter(Boolean).join(' | '));
   return J({ ok: true, paid: pay, ...(await walletOf(env, p.id, child)) });
 }
 // the price of an item: the admin's own price, else lessonCost / unitCost (never the app's price)
@@ -327,7 +333,9 @@ async function pick(req, env, p) {
    Admin: GET /api/admin/subs?st=pending|all (no receipts); GET /api/admin/sub/<child>/<term>/receipt -> {receipt}; POST /api/admin/sub {child, term, action: activate|reject|close}
      activate / reject / close work on an existing row; POST /api/admin/sub/grant {child, term} opens it with no receipt (creates the row).
    Everything ends 31 August (subEnd, Cairo time); a row past 'until' counts as closed for the app. */
-const TERM = /^[\w-]{1,12}:t[12]$/;
+const TERM = /^[\w-]{1,12}:t[12]m?$/;   // 't1m' = the monthly plan of term 1 (Ahmed 2026-12-08): 30 days, never past 31 Aug; price settings.subs.prices['p1:t1m']
+const isMonthTerm = term => /m$/.test(String(term || ''));
+const termEnd = (term, t = now()) => isMonthTerm(term) ? Math.min(t + 30 * 864e5, subEnd(t)) : subEnd(t);
 // the last 31 Aug at or before t (the start of the current season)
 function seasonStart(t = now()) { const y = +day(t).slice(0, 4), e = Date.parse(y + '-08-31T23:59:59+03:00'); return t > e ? e : Date.parse((y - 1) + '-08-31T23:59:59+03:00'); }
 function subEnd(t = now()) { const y = +day(t).slice(0, 4), e = Date.parse(y + '-08-31T23:59:59+03:00'); return t > e ? Date.parse((y + 1) + '-08-31T23:59:59+03:00') : e; }
@@ -367,15 +375,21 @@ async function subsIn(req, env, p) {
   if (free) {
     await env.DB.prepare(`INSERT INTO subs(child_id,term,parent_id,st,price,ref,receipt,at,trial,until,decided,by,promo,app) VALUES(?,?,?,'active',0,?,'',?,0,?,?,'promo',?,?)
       ON CONFLICT(app,child_id,term) DO UPDATE SET st='active',price=0,ref=excluded.ref,receipt='',at=excluded.at,trial=0,until=excluded.until,decided=excluded.decided,by='promo',promo=excluded.promo`)
-      .bind(child, term, p.id, 'code:' + promoNorm(clip(b.promo, 40)), t, subEnd(t), t, promoNorm(clip(b.promo, 40)), appOf(env)).run();
-    return J({ ok: true, at: t, trial: 0, until: subEnd(t), active: true });
+      .bind(child, term, p.id, 'code:' + promoNorm(clip(b.promo, 40)), t, termEnd(term, t), t, promoNorm(clip(b.promo, 40)), appOf(env)).run();
+    await adminEvent(env, 'promo', 'اشتراك ببرومو كود - ' + appName(env), (await subWho(env, child, p.id)) + ' | ' + term + ' | ' + promoNorm(clip(b.promo, 40)));
+    return J({ ok: true, at: t, trial: 0, until: termEnd(term, t), active: true });
   }
-  const trial = old ? (old.until > t && old.st === 'pending' ? old.trial : 0) : t + 864e5, until = subEnd(t);   // 24 h only the first time ever for this child + term
+  const trial = old ? (old.until > t && old.st === 'pending' ? old.trial : 0) : t + 864e5, until = termEnd(term, t);   // 24 h only the first time ever for this child + term
   await env.DB.prepare(`INSERT INTO subs(child_id,term,parent_id,st,price,ref,receipt,at,trial,until,promo,app) VALUES(?,?,?,'pending',?,?,?,?,?,?,?,?)
     ON CONFLICT(app,child_id,term) DO UPDATE SET st='pending',price=excluded.price,ref=excluded.ref,receipt=excluded.receipt,at=excluded.at,trial=excluded.trial,until=excluded.until,decided=0,by='',promo=excluded.promo`)
     .bind(child, term, p.id, fin, ref, rc, t, trial, until, b.promo ? promoNorm(clip(b.promo, 40)) : '', appOf(env)).run();
+  await adminEvent(env, 'sub', 'اشتراك جديد محتاج التفعيل - ' + appName(env), (await subWho(env, child, p.id)) + ' | ' + term + ' | ' + fin + ' جنيه');
   try { await Promise.allSettled([waNotifySub(env, S, child, term, fin, ref, p.id), mailNotifySub(env, S, child, term, fin, ref, p.id)]); } catch (e) { /* the notices never block the subscription */ }
   return J({ ok: true, at: t, trial, until });
+}
+async function subWho(env, child, parentId) {
+  const c = await env.DB.prepare('SELECT c.name,p.name pn,p.email,p.phone FROM children c JOIN parents p ON p.id=? WHERE c.id=?').bind(parentId, child).first() || {};
+  return [c.name, c.email && !/@phone\.local$/.test(c.email) ? c.email : '', c.phone].filter(Boolean).join(' | ') || '-';
 }
 // "new subscription needs activation" to the admin WhatsApp number (settings "whatsapp"), sent by the server through the WhatsApp Business Cloud API.
 // Needs the Worker secrets WA_TOKEN + WA_PHONE_ID (Meta); WA_TEMPLATE (an approved template whose body has 5 variables: student, term, price, ref, contact; WA_LANG default ar)
@@ -433,7 +447,7 @@ async function adminUserAdd(req, env) {
     stmts.push(env.DB.prepare('INSERT INTO parents(id,email,name,phone,curr,ref_code,ref_by,bal,blocked,created,last_seen) VALUES(?,?,?,?,?,?,NULL,0,0,?,?)')
       .bind(p.id, email || (phone.replace(/\D/g, '') + '@phone.local'), '', phone, '{}', rnd(7), t, t)); }
   stmts.push(env.DB.prepare('INSERT INTO children(id,parent_id,name,grade,curr,created) VALUES(?,?,?,?,?,?)').bind(cid, p.id, kid, grade, JSON.stringify(b.curr || {}), t));
-  if (act) stmts.push(env.DB.prepare(`INSERT INTO subs(child_id,term,parent_id,st,at,until,decided,by,app) VALUES(?,?,?,'active',?,?,?,'admin',?)`).bind(cid, act, p.id, t, subEnd(t), t, appOf(env)));
+  if (act) stmts.push(env.DB.prepare(`INSERT INTO subs(child_id,term,parent_id,st,at,until,decided,by,app) VALUES(?,?,?,'active',?,?,?,'admin',?)`).bind(cid, act, p.id, t, termEnd(act, t), t, appOf(env)));
   await env.DB.batch(stmts); return J({ ok: true, parent: p.id, child: cid });
 }
 // POST /api/admin/user/<id> {email?, phone?}: edit a parent's contact (an empty email = phone-only account). POST /api/admin/kid/<id> {name}: rename a student.
@@ -533,17 +547,17 @@ async function awardReferralSub(env, child, term) {
   } catch (e) { return 0; }   // the award never blocks the activation
 }
 async function adminSub(req, env, path) {
-  const rc = path.match(/^\/api\/admin\/sub\/(k\w+)\/([\w-]+:t[12])\/receipt$/);
+  const rc = path.match(/^\/api\/admin\/sub\/(k\w+)\/([\w-]+:t[12]m?)\/receipt$/);
   if (rc) { const r = await env.DB.prepare('SELECT receipt FROM subs WHERE child_id=? AND term=? AND app=?').bind(rc[1], rc[2], appOf(env)).first(); return r && r.receipt ? J({ ok: true, receipt: r.receipt }) : ERR('not-found', 404); }
   const b = await body(req); if (!b) return ERR('bad-body');
   const child = clip(b.child, 32), term = clip(b.term, 20), t = now(); if (!TERM.test(term)) return ERR('bad-body');
   if (path === '/api/admin/sub/grant') {   // open a child's term with NO receipt (cash, gift, a problem with the picture)
     const c = await env.DB.prepare('SELECT parent_id FROM children WHERE id=? AND deleted=0').bind(child).first(); if (!c) return ERR('not-found', 404);
     await env.DB.prepare(`INSERT INTO subs(child_id,term,parent_id,st,at,until,decided,by,app) VALUES(?,?,?,'active',?,?,?,'admin',?)
-      ON CONFLICT(app,child_id,term) DO UPDATE SET st='active',until=excluded.until,decided=excluded.decided,by='admin'`).bind(child, term, c.parent_id, t, subEnd(t), t, appOf(env)).run(); await awardReferralSub(env, child, term); return J({ ok: true }); }
+      ON CONFLICT(app,child_id,term) DO UPDATE SET st='active',until=excluded.until,decided=excluded.decided,by='admin'`).bind(child, term, c.parent_id, t, termEnd(term, t), t, appOf(env)).run(); await awardReferralSub(env, child, term); return J({ ok: true }); }
   const st = { activate: 'active', reject: 'rejected', close: 'closed' }[b.action]; if (!st) return ERR('bad-body');
   const note = st === 'rejected' ? clip(b.message, 500) : '';
-  const r = await env.DB.prepare('UPDATE subs SET st=?, decided=?, by=\'admin\', note=?, trial=CASE WHEN ?=\'active\' THEN trial ELSE 0 END WHERE child_id=? AND term=? AND app=?').bind(st, t, note, st, child, term, appOf(env)).run();
+  const r = await env.DB.prepare('UPDATE subs SET st=?, decided=?, by=\'admin\', note=?, trial=CASE WHEN ?=\'active\' THEN trial ELSE 0 END, until=CASE WHEN ?=\'active\' AND ?=1 THEN ? ELSE until END WHERE child_id=? AND term=? AND app=?').bind(st, t, note, st, st, isMonthTerm(term) ? 1 : 0, termEnd(term, t), child, term, appOf(env)).run();
   if (!(r.meta && r.meta.changes)) return ERR('not-found', 404);
   if (st === 'active') await awardReferralSub(env, child, term);
   let mailed = false; if (st === 'rejected') { try { mailed = await mailRejectSub(env, child, term, note); } catch (e) { /* the in-app notice still reaches the parent */ } }
@@ -703,16 +717,33 @@ async function reportIn(req, env, ip) {
 // GET /api/admin/reports?status=open|done|all&subject=<id> -> {reports:[{id,at,status,subject,unit,lesson,tab,page,ex,kind,comment,ctx,parent,device,done_at}]} newest first, at most 500
 async function adminReports(env, url) {
   const st = url.searchParams.get('status') || 'open', sj = clip(url.searchParams.get('subject'), 40);
-  const rows = (await env.DB.prepare(`SELECT r.*, p.name parent FROM reports r LEFT JOIN parents p ON p.id=r.parent_id WHERE r.app=? AND (?='all' OR r.status=?) AND (?='' OR r.subject=?) ORDER BY r.at DESC LIMIT 500`).bind(appOf(env), st, st, sj, sj).all()).results;
+  const rows = (await env.DB.prepare(`SELECT r.*, p.name parent, p.email p_email, p.phone p_phone FROM reports r LEFT JOIN parents p ON p.id=r.parent_id WHERE r.app=? AND (?='all' OR r.status=?) AND (?='' OR r.subject=?) ORDER BY r.at DESC LIMIT 500`).bind(appOf(env), st, st, sj, sj).all()).results;
   const open = (await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE status='open' AND app=?").bind(appOf(env)).first()).n;
   const pj = s => { try { return JSON.parse(s); } catch (e) { return {}; } };
-  return J({ ok: true, open, reports: rows.map(r => ({ ...r, ctx: pj(r.ctx), parent_id: undefined })) });
+  return J({ ok: true, open, reports: rows.map(r => ({ ...r, ctx: pj(r.ctx), pid: r.parent_id || '', parent_id: undefined, p_email: /@phone\.local$/.test(r.p_email || '') ? '' : (r.p_email || '') })) });
+}
+// "the problem you reported was resolved": an in-app notice for that parent (user_notes) + a push to THAT parent's devices only (push_subs.parent_id); no device = the in-app notice stays
+async function reportResolvedNotice(env, o) {
+  let c = {}; try { c = JSON.parse(o.ctx); } catch (e) {}
+  const place = [c.subjectName || o.subject, c.lessonNo != null && c.lessonNo !== '' ? 'الدرس ' + c.lessonNo : o.lesson, c.lessonTitle ? '«' + c.lessonTitle + '»' : ''].filter(Boolean).join(' - ');
+  const n = await env.DB.prepare('INSERT INTO user_notes(parent_id,app,at,title,body,url) VALUES(?,?,?,?,?,?)').bind(o.parent_id, appOf(env), now(), 'تم حل المشكلة اللي بلّغت عنها ✓', clip(place, 200), '').run();
+  const K = vk(env); if (!K.pub || !K.priv) return 0;
+  const rows = (await env.DB.prepare('SELECT endpoint FROM push_subs WHERE parent_id=? AND app=? LIMIT 10').bind(o.parent_id, appOf(env)).all()).results; let sent = 0;
+  await Promise.all(rows.map(async ({ endpoint }) => {
+    await env.DB.prepare('UPDATE push_subs SET note=? WHERE endpoint=?').bind(n.meta.last_row_id, endpoint).run();
+    let st = 0; try { st = (await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, ''), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' }, signal: AbortSignal.timeout(5000) })).status; } catch (e) { st = 0; }
+    if (st === 404 || st === 410) await env.DB.prepare('DELETE FROM push_subs WHERE endpoint=?').bind(endpoint).run(); else if (st >= 200 && st < 300) sent++;
+  }));
+  return sent;
 }
 // POST /api/admin/report/<id> {status}
 async function adminReport(req, env, id) {
   const b = await body(req); if (!b || !['open', 'done'].includes(b.status)) return ERR('bad-body');
+  const old = await env.DB.prepare('SELECT status,parent_id,subject,unit,lesson,tab,ctx FROM reports WHERE id=?').bind(id).first();
   const r = await env.DB.prepare('UPDATE reports SET status=?, done_at=? WHERE id=?').bind(b.status, b.status === 'done' ? now() : 0, id).run();
-  return r.meta.changes ? J({ ok: true }) : ERR('not-found', 404);
+  let told = 0;
+  if (r.meta.changes && b.status === 'done' && old && old.status !== 'done' && old.parent_id) told = await reportResolvedNotice(env, old);   // only the reporting parent, once
+  return r.meta.changes ? J({ ok: true, told }) : ERR('not-found', 404);
 }
 
 /* ---------- push notifications (2026-11-09, Ahmed): MANUAL ONLY. Nothing here sends by itself: no schedule, no trigger. ----------
@@ -724,8 +755,8 @@ const b64 = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/
 // the VAPID keys of an app: the Easy Words devices were subscribed with the Easy Words Worker's key. The dashboard (on the Easy Study Worker) sends to them with VAPID_*_WORDS when those secrets are set; the Easy Words Worker itself uses its own VAPID_*
 const vk = env => appOf(env) === 'words' && env.VAPID_PUBLIC_WORDS && env.VAPID_PRIVATE_WORDS ? { pub: env.VAPID_PUBLIC_WORDS, priv: env.VAPID_PRIVATE_WORDS, sub: env.VAPID_SUBJECT_WORDS || env.VAPID_SUBJECT } : { pub: env.VAPID_PUBLIC, priv: env.VAPID_PRIVATE, sub: env.VAPID_SUBJECT };
 const VKEYS = {};
-async function vapidHeader(env, endpoint, subject) {
-  const K = vk(env); if (!VKEYS[K.pub]) VKEYS[K.pub] = await crypto.subtle.importKey('jwk', JSON.parse(K.priv), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+async function vapidHeader(env, endpoint, subject, KK) {
+  const K = KK || vk(env); if (!VKEYS[K.pub]) VKEYS[K.pub] = await crypto.subtle.importKey('jwk', JSON.parse(K.priv), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const head = b64(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
   const pl = b64(enc.encode(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(now() / 1000) + 12 * 3600, sub: K.sub || (subject ? 'mailto:' + subject : 'mailto:admin@example.com') })));
   const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, VKEYS[K.pub], enc.encode(head + '.' + pl)));
@@ -734,25 +765,34 @@ async function vapidHeader(env, endpoint, subject) {
 const ENDPOINT = /^https:\/\/[\w.-]{3,100}\/[\w\-./~%+=?&:@]{8,900}$/;
 async function pushSub(req, env, ip, on) {
   const b = await body(req), e = b && clip(b.endpoint, 1000); if (!e || !ENDPOINT.test(e)) return ERR('bad-body');
+  const pp = on ? await who(req, env).catch(() => null) : null;   // a signed-in parent: this device is linked to the account (targeted notices, e.g. "your report was resolved")
+  if (pp) { const u = await env.DB.prepare('UPDATE push_subs SET parent_id=? WHERE endpoint=? AND app=?').bind(pp.id, e, appOf(env)).run(); if (u.meta.changes) return J({ ok: true }); }
   if (!on) { await env.DB.prepare('DELETE FROM push_subs WHERE endpoint=? AND app=?').bind(e, appOf(env)).run(); return J({ ok: true }); }
   const d = day(), k = 'push:' + ip + ':' + d, r = await env.DB.prepare('SELECT n FROM limits WHERE key=?').bind(k).first();
   if (ip && r && r.n >= 60) return ERR('slow', 429);
   const last = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM push_msgs WHERE app=?').bind(appOf(env)).first()).m;   // a new device does not get the old messages
-  const ins = await env.DB.prepare('INSERT OR IGNORE INTO push_subs(endpoint,created,last_msg,app) VALUES(?,?,?,?)').bind(e, now(), last, appOf(env)).run();
+  const ins = await env.DB.prepare('INSERT OR IGNORE INTO push_subs(endpoint,created,last_msg,app,parent_id) VALUES(?,?,?,?,?)').bind(e, now(), last, appOf(env), pp ? pp.id : '').run();
   if (ip && ins.meta.changes) await env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(k, d).run();
   return J({ ok: true });
 }
+// the picture of a message (2026-12-08): a small JPEG kept as base64 in push_msgs.img, shown in the device notification and in the app's notifications page
+async function pushImg(env, id) {
+  const r = await env.DB.prepare('SELECT img FROM push_msgs WHERE id=? AND app=?').bind(id, appOf(env)).first(); if (!r || !r.img) return ERR('not-found', 404);
+  const bin = atob(r.img), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Response(u, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*' } });
+}
 async function adminPush(env) {
   const subs = (await env.DB.prepare('SELECT COUNT(*) n FROM push_subs WHERE app=?').bind(appOf(env)).first()).n;
-  const msgs = (await env.DB.prepare('SELECT id,at,title,body,url,sent,gone FROM push_msgs WHERE app=? ORDER BY id DESC LIMIT 30').bind(appOf(env)).all()).results;
+  const msgs = (await env.DB.prepare("SELECT id,at,title,body,url,sent,gone,img<>'' AS im FROM push_msgs WHERE app=? ORDER BY id DESC LIMIT 30").bind(appOf(env)).all()).results;
   return J({ ok: true, subs, ready: !!(vk(env).pub && vk(env).priv), msgs });
 }
 async function adminPushSend(req, env) {
   const b = await body(req), title = b && clip(b.title, 80), text = b && clip(b.body, 300), url = b && clip(b.url, 200);
   if (!title || !text) return ERR('bad-body');
+  let img = ''; if (b.img) { img = String(b.img).replace(/^data:image\/jpeg;base64,/, ''); if (img.length > 150000 || !/^[A-Za-z0-9+\/]+=*$/.test(img)) return ERR('bad-image'); }
   if (url && !/^(\/|https:\/\/)/.test(url)) return ERR('bad-url');
   if (!vk(env).pub || !vk(env).priv) return ERR('no-keys', 500);
-  const r = await env.DB.prepare('INSERT INTO push_msgs(at,title,body,url,app) VALUES(?,?,?,?,?)').bind(now(), title, text, url, appOf(env)).run();
+  const r = await env.DB.prepare('INSERT INTO push_msgs(at,title,body,url,app,img) VALUES(?,?,?,?,?,?)').bind(now(), title, text, url, appOf(env), img).run();
   return J({ ok: true, id: r.meta.last_row_id });
 }
 async function adminPushDeliver(env, id) {
@@ -771,6 +811,63 @@ async function adminPushDeliver(env, id) {
   return J({ ok: true, sent, gone, left });
 }
 
+
+/* ---------- ADMIN notifications (2026-12-08, Ahmed): the dashboard installed on the admin's phone gets a push when a NEW parent registers or a subscription (receipt / promo) arrives.
+   Events are written to admin_events (both apps, shared D1); the push has no text: the admin service worker (admin/sw-admin.js) asks POST /api/admin/push/note {endpoint}
+   for what is new. Devices: POST /api/admin/push/sub-admin {endpoint} (admin only) -> admin_subs. The Easy Words Worker only records the event and pings the Easy Study Worker
+   (GET /api/push/admin-ping: harmless, it only delivers events that already exist and were not pushed yet), so ONLY the Easy Study VAPID keys are needed. Never blocks registration / subscription. */
+const adminVk = env => ({ pub: env.VAPID_PUBLIC, priv: env.VAPID_PRIVATE, sub: env.VAPID_SUBJECT });
+// the admin's own options (dashboard الإشعارات > إشعارات الأدمن), always read from the Easy Study settings (one set for both apps): adminNotify {signup, sub, share, remind, remindHours}
+async function adminOpts(env) {
+  let o = {}; try { const r = await env.DB.prepare("SELECT json FROM settings WHERE key='app'").first(); o = (r && JSON.parse(r.json).adminNotify) || {}; } catch (e) {}
+  return { signup: o.signup !== false, sub: o.sub !== false, share: o.share === true, remind: o.remind !== false, remindHours: Math.min(72, Math.max(1, +o.remindHours || 12)) };
+}
+async function adminEvent(env, kind, title, body) {
+  try {
+    const O = await adminOpts(env); if (!(kind === 'promo' ? O.sub : O[kind])) return;
+    await env.DB.prepare('INSERT INTO admin_events(at,kind,title,body,app) VALUES(?,?,?,?,?)').bind(now(), kind, clip(title, 120), clip(body, 300), appOf(env)).run();
+    if (appOf(env) === 'words') { if (env.STUDY_ORIGIN) await fetch(env.STUDY_ORIGIN.replace(/\/$/, '') + '/api/push/admin-ping', { signal: AbortSignal.timeout(4000) }).catch(() => {}); }
+    else await adminNoteDeliver(env);
+  } catch (e) { /* the notice never blocks anything */ }
+}
+async function adminNoteDeliver(env) {
+  const K = adminVk(env); if (!K.pub || !K.priv) return { sent: 0 };
+  const top = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM admin_events').first()).m;
+  const rows = (await env.DB.prepare('SELECT endpoint FROM admin_subs WHERE last_ev<? LIMIT 20').bind(top).all()).results; let sent = 0;
+  await Promise.all(rows.map(async ({ endpoint }) => {
+    let st = 0; try { st = (await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, '', K), TTL: '86400', Urgency: 'high', 'Content-Length': '0' }, signal: AbortSignal.timeout(5000) })).status; } catch (e) { st = 0; }
+    if (st === 404 || st === 410) await env.DB.prepare('DELETE FROM admin_subs WHERE endpoint=?').bind(endpoint).run();
+    else { if (st >= 200 && st < 300) sent++; await env.DB.prepare('UPDATE admin_subs SET last_ev=? WHERE endpoint=?').bind(top, endpoint).run(); }
+  }));
+  return { sent };
+}
+async function adminPushSubAdmin(req, env) {
+  const b = await body(req), e = b && clip(b.endpoint, 1000); if (!e || !ENDPOINT.test(e)) return ERR('bad-body');
+  if (b.off) { await env.DB.prepare('DELETE FROM admin_subs WHERE endpoint=?').bind(e).run(); return J({ ok: true }); }
+  const top = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM admin_events').first()).m;
+  await env.DB.prepare('INSERT OR IGNORE INTO admin_subs(endpoint,created,last_ev,seen_ev) VALUES(?,?,?,?)').bind(e, now(), top, top).run();
+  return J({ ok: true, key: adminVk(env).pub || '' });
+}
+// a reminder of the subscriptions still waiting for activation, every `remindHours` while there is any (checked lazily on API calls, at most once every 5 minutes per Worker; no cron needed)
+let REMIND_AT = 0;
+async function remindCheck(env, timer) {
+  if (!timer && now() - REMIND_AT < 300e3) return; REMIND_AT = now();
+  try {
+    const O = await adminOpts(env); if (!O.remind) return;
+    await env.DB.prepare("INSERT OR IGNORE INTO settings(key,json,updated) VALUES('admin-remind-at','{}',0)").run();
+    const n = (await env.DB.prepare("SELECT COUNT(*) n FROM subs WHERE st='pending'").first()).n; if (!n) return;
+    const t = now(), u = await env.DB.prepare("UPDATE settings SET updated=? WHERE key='admin-remind-at' AND updated<=?").bind(t, t - O.remindHours * 3600e3).run();   // one Worker wins
+    if (u.meta.changes) await adminEvent(env, 'remind', 'تذكير: ' + n + ' اشتراك منتظر التفعيل', 'افتحي «الاشتراكات» في الداشبورد');
+  } catch (e) {}
+}
+// called by the admin service worker (no login there): the endpoint itself is the secret of that device; answers what is new since it last asked
+async function adminPushNote(req, env) {
+  const b = await body(req), e = b && clip(b.endpoint, 1000); if (!e) return ERR('bad-body');
+  const d = await env.DB.prepare('SELECT seen_ev FROM admin_subs WHERE endpoint=?').bind(e).first(); if (!d) return ERR('not-found', 404);
+  const ev = (await env.DB.prepare('SELECT id,kind,title,body FROM admin_events WHERE id>? ORDER BY id LIMIT 20').bind(d.seen_ev).all()).results;
+  if (ev.length) await env.DB.prepare('UPDATE admin_subs SET seen_ev=? WHERE endpoint=?').bind(ev[ev.length - 1].id, e).run();
+  return J({ ok: true, events: ev });
+}
 
 /* ---------- MERGE of the old Easy Words database into the shared one (2026-11-21, once) ----------
    POST /api/admin/merge-words {dryRun?:true, force?:true}. Needs the binding WORDS_OLD = the OLD Easy Words D1 database (kept untouched: it is the rollback copy).
@@ -870,6 +967,8 @@ async function mergeWords(req, env) {
 
 /* ---------- router ---------- */
 export default {
+  // the timer (Cron Trigger every 30 min, wrangler.jsonc of the Easy Study Worker): the reminder of pending subscriptions does not depend on anybody opening the app
+  async scheduled(event, env, ctx) { await migrate(env); ctx.waitUntil(remindCheck(env, true)); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url), path = url.pathname, m = req.method, ip = req.headers.get('cf-connecting-ip') || '';
     if (!path.startsWith('/api/')) {
@@ -883,14 +982,25 @@ export default {
     }
     if (m === 'POST' || m === 'PUT') { const o = req.headers.get('origin'); if (o && o !== url.origin && !(env.DEV_CODES === '1')) return ERR('origin', 403); }
     try {
-      if (path.startsWith('/api/')) await migrate(env);
+      if (path.startsWith('/api/')) { await migrate(env); if (ctx && ctx.waitUntil && !path.startsWith('/api/push/')) ctx.waitUntil(remindCheck(env)); }
       if (path === '/api/ping') return J({ ok: true, v: 1 });
       // the Easy Words Worker still holds the OLD database binding (WORDS_OLD) until its data is merged: it answers 'maintenance' (the app stays on its own copy) so nothing new lands in the shared database before the merge
       if (env.WORDS_OLD && appOf(env) === 'words' && !path.startsWith('/api/admin/') && !(await mergeDone(env))) return ERR('maintenance', 503);
       if (path === '/api/settings' && m === 'GET') { const S = await settings(env); delete S.promos; return J(S); }   // promo codes stay on the server
       if (path === '/api/report' && m === 'POST') return await reportIn(req, env, ip);
       if (path === '/api/push/key' && m === 'GET') return J({ ok: true, key: env.VAPID_PUBLIC || '' });
-      if (path === '/api/push/latest' && m === 'GET') { const r = await env.DB.prepare('SELECT id,title,body,url FROM push_msgs WHERE app=? ORDER BY id DESC LIMIT 1').bind(appOf(env)).first(); return J({ ok: true, msg: r || null }); }
+      if (path === '/api/push/latest' && m === 'GET') {   // ?e=<this device's endpoint>: a notice written for ONE parent (report resolved) is read first, once; else the newest broadcast
+        const e = clip(url.searchParams.get('e'), 1000);
+        if (e) { const sb = await env.DB.prepare('SELECT note FROM push_subs WHERE endpoint=? AND app=? AND note>0').bind(e, appOf(env)).first();
+          if (sb) { const n = await env.DB.prepare('SELECT id,title,body,url FROM user_notes WHERE id=?').bind(sb.note).first(); await env.DB.prepare('UPDATE push_subs SET note=0 WHERE endpoint=?').bind(e).run(); if (n) return J({ ok: true, msg: { ...n, img: '' } }); } }
+        const r = await env.DB.prepare("SELECT id,title,body,url,img<>'' AS im FROM push_msgs WHERE app=? ORDER BY id DESC LIMIT 1").bind(appOf(env)).first(); if (r) { r.img = r.im ? '/api/push/img/' + r.id : ''; delete r.im; } return J({ ok: true, msg: r || null }); }
+      if (path === '/api/push/list' && m === 'GET') { const rs = (await env.DB.prepare("SELECT id,at,title,body,url,img<>'' AS im FROM push_msgs WHERE app=? ORDER BY id DESC LIMIT 20").bind(appOf(env)).all()).results;
+        const pp = await who(req, env).catch(() => null);   // + the notices written for this parent only (ids start at 1e9 so they never meet a broadcast id)
+        const un = pp ? (await env.DB.prepare('SELECT id,at,title,body,url FROM user_notes WHERE parent_id=? AND app=? ORDER BY id DESC LIMIT 20').bind(pp.id, appOf(env)).all()).results.map(n => ({ id: 1e9 + n.id, at: n.at, title: n.title, body: n.body, url: n.url, img: '' })) : [];
+        return J({ ok: true, msgs: [...rs.map(r => ({ id: r.id, at: r.at, title: r.title, body: r.body, url: r.url, img: r.im ? '/api/push/img/' + r.id : '' })), ...un].sort((a, b) => b.at - a.at) }); }
+      const pim = path.match(/^\/api\/push\/img\/(\d{1,12})$/); if (pim && m === 'GET') return await pushImg(env, +pim[1]);
+      if (path === '/api/push/admin-ping' && m === 'GET') { if (appOf(env) === 'words') return ERR('not-here', 404); return J({ ok: true, ...(await adminNoteDeliver(env)) }); }
+      if (path === '/api/admin/push/note' && m === 'POST') return await adminPushNote(req, env);
       if (path === '/api/push/sub' && m === 'POST') return await pushSub(req, env, ip, true);
       if (path === '/api/push/unsub' && m === 'POST') return await pushSub(req, env, ip, false);
       if (path === '/api/auth/start' && m === 'POST') return await authStart(req, env, ip);
@@ -912,6 +1022,7 @@ export default {
         if (path === '/api/admin/stats' && m === 'GET') return await adminStats(env);
         if (path === '/api/admin/reports' && m === 'GET') return await adminReports(env, url);
         if (path === '/api/admin/push' && m === 'GET') return await adminPush(env);
+        if (path === '/api/admin/push/sub-admin' && m === 'POST') return await adminPushSubAdmin(req, env);
         if (path === '/api/admin/push/send' && m === 'POST') return await adminPushSend(req, env);
         const pd = path.match(/^\/api\/admin\/push\/deliver\/(\d{1,12})$/); if (pd && m === 'POST') return await adminPushDeliver(env, +pd[1]);
         const rp = path.match(/^\/api\/admin\/report\/(r_[\w-]+)$/); if (rp && m === 'POST') return await adminReport(req, env, rp[1]);

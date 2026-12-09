@@ -1,0 +1,339 @@
+{
+ "title": "Weekly Assessment",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Model A",
+   "chip": "A",
+   "group": "A",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Choose the correct answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw5-palms.jpg",
+     "w": 12,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Which of the two palm trees is longer?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The right one",
+        "The left one"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw5-buscar.jpg",
+     "w": 16,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Note the unit of measurement used and then compare the lengths of the cars: which is longer?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The bus",
+        "The red car"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Who is longer, the teacher or you?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The teacher",
+        "Me"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Which is longer, the closet or the chair?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The closet",
+        "The chair"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Which is longer, the pencil or the eraser?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The pencil",
+        "The eraser"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model B",
+   "chip": "B",
+   "group": "B",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Choose the correct answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw5-spoons.jpg",
+     "w": 14,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Which of the two spoons is longer?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The top (wooden) one",
+        "The bottom one"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw5-cupbook.jpg",
+     "w": 14,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Note the unit of measurement used and then compare the lengths of the objects: which is longer?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The cup",
+        "The notebook"
+       ],
+       "answer": 1,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Which is longer, the teacher or the child?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The teacher",
+        "The child"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Which is longer, the bus or the bicycle?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The bus",
+        "The bicycle"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Which is longer, the pencil or the key?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The pencil",
+        "The key"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model C",
+   "chip": "C",
+   "group": "C",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Choose the correct answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw5-pens-v.jpg",
+     "w": 12,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Which pen is longer?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The left one",
+        "The right one"
+       ],
+       "answer": 1,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw5-keyscissors.jpg",
+     "w": 14,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Note the unit of measurement used and then compare the lengths of the objects: which is longer?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The key",
+        "The scissors"
+       ],
+       "answer": 1,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Which is longer, the mother or her baby?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The mother",
+        "Her baby"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Which is longer, a car or a bike?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "A car",
+        "A bike"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Which is longer, the airplane or the train?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The airplane",
+        "The train"
+       ],
+       "answer": 1,
+       "labels": "lower"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

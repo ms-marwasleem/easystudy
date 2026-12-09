@@ -28,3 +28,7 @@
 /* ONE speaker-icon size everywhere (Marwa 2026-11-04): --icon-speaker in theme.css; the touch box is the icon + a margin */
 :is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay) svg{width:var(--spk-icon);height:var(--spk-icon)}
 :is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay){width:var(--spk-box);height:var(--spk-box);margin:0}
+
+/* Words tab picture (.vimg): sized by vFitImg to the picture's own shape; never letterboxed inside its white frame (Ahmed 2026-12-08) */
+.vimg{object-fit:fill}
+body.kb-open #lesson .vimg{max-height:none;max-width:none}

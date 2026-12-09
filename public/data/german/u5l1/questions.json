@@ -29,22 +29,22 @@
    "items": [
     {
      "word": "Apfel",
-     "pic": "../../pics/apple-toon.png",
+     "pic": "../../pics/de-apple.png",
      "audio": "../../de-shared/q/apfel.mp3"
     },
     {
      "word": "Delfin",
-     "pic": "../../pics/dolphin.png",
+     "pic": "../../pics/de-dolphin.png",
      "audio": "../../de-shared/q/delfin.mp3"
     },
     {
      "word": "Hund",
-     "pic": "../../pics/dog.png",
+     "pic": "../../pics/de-dog.png",
      "audio": "../../de-shared/q/hund.mp3"
     },
     {
      "word": "Clown",
-     "pic": "../../pics/clown.png",
+     "pic": "../../pics/de-clown.png",
      "audio": "../../de-shared/q/clown.mp3"
     }
    ]
@@ -59,22 +59,22 @@
    "items": [
     {
      "word": "Hh",
-     "pic": "../../pics/dog.png",
+     "pic": "../../pics/de-dog.png",
      "audio": "../../de-shared/q/hh.mp3"
     },
     {
      "word": "Ee",
-     "pic": "../../pics/elephant.png",
+     "pic": "../../pics/de-elephant.png",
      "audio": "../../de-shared/q/ee.mp3"
     },
     {
      "word": "Gg",
-     "pic": "../../pics/goose.png",
+     "pic": "../../pics/de-goose.png",
      "audio": "../../de-shared/q/gg.mp3"
     },
     {
      "word": "Bb",
-     "pic": "../../pics/banana-single.png",
+     "pic": "../../pics/de-banana.png",
      "audio": "../../de-shared/q/bb.mp3"
     }
    ]
@@ -89,22 +89,22 @@
    "items": [
     {
      "word": "Orange",
-     "pic": "../../pics/orange.png",
+     "pic": "../../pics/de-orange.png",
      "audio": "../../de-shared/q/orange.mp3"
     },
     {
      "word": "Nase",
-     "pic": "../../pics/nose-6.png",
+     "pic": "../../pics/de-nose.png",
      "audio": "../../de-shared/q/nase.mp3"
     },
     {
      "word": "Igel",
-     "pic": "../../pics/hedgehog.png",
+     "pic": "../../pics/de-hedgehog.png",
      "audio": "../../de-shared/q/igel.mp3"
     },
     {
      "word": "Pizza",
-     "pic": "../../pics/pizza.png",
+     "pic": "../../pics/de-pizza.png",
      "audio": "../../de-shared/q/pizza.mp3"
     }
    ]
@@ -119,27 +119,27 @@
    "items": [
     {
      "word": "Uhr",
-     "pic": "../../pics/clock.png",
+     "pic": "../../pics/de-clock.png",
      "audio": "../../de-shared/q/uhr.mp3"
     },
     {
      "word": "Sonne",
-     "pic": "../../pics/sun.png",
+     "pic": "../../pics/de-sun.png",
      "audio": "../../de-shared/q/sonne.mp3"
     },
     {
      "word": "Telefon",
-     "pic": "../../pics/phone.png",
+     "pic": "../../pics/de-phone.png",
      "audio": "../../de-shared/q/telefon.mp3"
     },
     {
      "word": "Quark",
-     "pic": "../../pics/quark.jpg",
+     "pic": "../../pics/de-quark.png",
      "audio": "../../de-shared/q/quark.mp3"
     },
     {
      "word": "Vater",
-     "pic": "../../pics/father.png",
+     "pic": "../../pics/de-father.png",
      "audio": "../../de-shared/q/vater.mp3"
     }
    ]
@@ -154,17 +154,17 @@
    "items": [
     {
      "word": "Zoo",
-     "pic": "../../pics/zoo-animals.png",
+     "pic": "../../pics/de-zoo.png",
      "audio": "../../de-shared/q/zoo.mp3"
     },
     {
      "word": "Yacht",
-     "pic": "../../pics/yacht.png",
+     "pic": "../../pics/de-yacht.png",
      "audio": "../../de-shared/q/yacht.mp3"
     },
     {
      "word": "Wasser",
-     "pic": "../../pics/water.jpg",
+     "pic": "../../pics/de-water.png",
      "audio": "../../de-shared/q/wasser.mp3"
     }
    ]
@@ -186,7 +186,7 @@
      ],
      "answer": 2,
      "audio": "../../de-shared/q/yacht.mp3",
-     "pic": "../../pics/yacht.png",
+     "pic": "../../pics/de-yacht.png",
      "askAudio": "../../de-shared/q/ask-0022bb6ac8.mp3"
     },
     {
@@ -198,7 +198,7 @@
      ],
      "answer": 0,
      "audio": "../../de-shared/q/zoo.mp3",
-     "pic": "../../pics/zoo-animals.png",
+     "pic": "../../pics/de-zoo.png",
      "askAudio": "../../de-shared/q/ask-cb417034cc.mp3"
     },
     {
@@ -210,7 +210,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/sonne.mp3",
-     "pic": "../../pics/sun.png",
+     "pic": "../../pics/de-sun.png",
      "askAudio": "../../de-shared/q/ask-128bf7bc78.mp3"
     }
    ]
@@ -225,32 +225,32 @@
    "items": [
     {
      "word": "Uhr",
-     "pic": "../../pics/clock.png",
+     "pic": "../../pics/de-clock.png",
      "audio": "../../de-shared/q/uhr.mp3"
     },
     {
      "word": "Sonne",
-     "pic": "../../pics/sun.png",
+     "pic": "../../pics/de-sun.png",
      "audio": "../../de-shared/q/sonne.mp3"
     },
     {
      "word": "Löwe",
-     "pic": "../../pics/lion.png",
+     "pic": "../../pics/de-lion.png",
      "audio": "../../de-shared/q/loewe.mp3"
     },
     {
      "word": "Katze",
-     "pic": "../../pics/cat.png",
+     "pic": "../../pics/de-cat.png",
      "audio": "../../de-shared/q/katze.mp3"
     },
     {
      "word": "Nase",
-     "pic": "../../pics/nose-6.png",
+     "pic": "../../pics/de-nose.png",
      "audio": "../../de-shared/q/nase.mp3"
     },
     {
      "word": "Vater",
-     "pic": "../../pics/father.png",
+     "pic": "../../pics/de-father.png",
      "audio": "../../de-shared/q/vater.mp3"
     }
    ]

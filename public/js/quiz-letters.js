@@ -30,9 +30,9 @@ function qxGo(w,q,i,run){
 const qxBad=b=>qBad(b);
 // a right answer: celebrate, say the word, on to the next
 // the answer sentence is said to its END before the next question comes (Marwa: it was cut off), then a short pause
-async function qxWin(target,q,ms=1500){ if(qz.busy) return; qz.busy=true; const run=qz.run; vStop(); q.solved=true; celebrate(target);
+async function qxWin(target,q,ms=1500,teach){ if(qz.busy) return; qz.busy=true; const run=qz.run; vStop(); q.solved=true; celebrate(target);
   const t0=Date.now(); await Promise.race([Promise.resolve(qSay()).catch(()=>{}),new Promise(r=>setTimeout(r,15000))]);
-  return qAdvance(run,Math.max(900,ms-(Date.now()-t0))); }
+  return qAdvance(run,Math.max(900,ms-(Date.now()-t0)),teach); }
 function qxLetters(word){ return glyphs(word); }
 
 function qxPosition(box,q,s,run){
@@ -204,7 +204,7 @@ function qxQAAll(box,q,s,run){
   async function play(){ const k0=++tok; vStop();
     for(;;){ for(let j=0;j<lines.length;j++){ const L=lines[j]; if(!(await one(L.w,L.src,L.t,k0))) return; await sleep(j<lines.length-1?350:700); if(k0!==tok||!live()) return; }   // an item without "ask" is an answer-only slide
       if(i+1<q.items.length) show(i+1,1); else break; await sleep(450); if(k0!==tok||!live()) return; }
-    playing=false; paint(); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,900); }
+    playing=false; paint(); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,900,true); }
   q.sl={live,i:()=>i,n:q.items.length,go:d=>{ stop(); show(i+d,d); }};   // the shared pager's model (book.js lnavModel): the child's swipe moves the slides first
   scene.addEventListener('click',()=>{ if(playing) stop(); });
   $('#lesson').classList.add('qrail'); show(0,0); paint(); box._after=()=>play();
@@ -235,7 +235,7 @@ function qxStory(box,q,s,run){
     await Promise.all([snd,sleep(ws.length*350)]); sched.forEach(clearTimeout); if(t!==tok||run!==qz.run||!inQ()) return;
     els.forEach(x=>x.classList.remove('reading')); await sleep(500); if(t!==tok||run!==qz.run||!inQ()) return;
     ask.hidden=false; await qSound(R_Q(q.askAudio),q.ask); if(t!==tok||run!==qz.run||!inQ()) return;
-    paint(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1500); }
+    paint(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1500,true); }
   btn.onclick=()=>btn.classList.contains('on')?(stop(),paint(false)):play(); paint(false); box._after=()=>play();
 }
 QM.story={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxStory};
@@ -251,7 +251,7 @@ function qxSound(box,q,s,run){
   const sideBtn=on=>{ if(!row.isConnected) return; setRail(on?[{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ ++tok; vStop(); cells.forEach(c=>c.classList.remove('lit')); sideBtn(false); }}]:[{kind:'go',icon:'play',label:tr('Listen'),click:()=>playAll()}]); };
   async function playAll(){ const t=++tok; vStop(); sideBtn(true);
     for(let i=0;i<cells.length;i++){ if(t!==tok||run!==qz.run||!inQ()) return; await say(i,t); await new Promise(r=>setTimeout(r,500)); }
-    if(t!==tok||run!==qz.run||!inQ()) return; sideBtn(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1200); }
+    if(t!==tok||run!==qz.run||!inQ()) return; sideBtn(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1200,true); }
   cells.forEach((b,i)=>b.addEventListener('click',()=>{ const t=++tok; vStop(); cells.forEach(c=>c.classList.remove('lit')); sideBtn(false); say(i,t); }));
   $('#lesson').classList.add('qrail'); sideBtn(false); box._after=()=>playAll();
 }

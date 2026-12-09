@@ -151,16 +151,16 @@ window.showNahw=function(){
   const host=el('div','scene xhost nhhost'); stage.append(host);
   const i=rd.page-1, np=nPages(), done=np_done[LESSON.id]=np_done[LESSON.id]||{}; let playing=false;
   const rail=on=>{ playing=on; if(!host.isConnected||tab!=='read') return; setRail([
-      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; x.stop(); rail(false); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; go(rd.page-1); }},
-      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; go(rd.page-1); }}]); };
+      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; rd.slideAuto=false; x.stop(); rail(false); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; rd.slideAuto=true; go(rd.page-1); }},
+      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; rd.slideAuto=true; go(rd.page-1); }}]); };
   if(typeof vStop==='function') vStop();
   const x=Nahw.mount(host,LESSON.nahw,{base:LESSON.base,play:u=>{ if(typeof vStop==='function') vStop(); return playFile(u); },stop:()=>{ if(typeof vStop==='function') vStop(); },
     onDone:k=>{ rail(false); done[k]=1; carFrac((k+1)/np); if(Object.keys(done).length>=np) award(LESSON.id,'read');
       if(rd.auto!==false&&rd.page<np) rd.autoT=setTimeout(()=>{ if(tab==='read'&&host.isConnected) readGo(1,true); },900); }});
   const go=k=>{ rail(true); carFrac(k/np); x.play(k); };
   window.nahwStop=()=>{ try{ x.stop(); }catch(e){} };
-  window.nahwRestart=()=>{ rd.auto=true; rd.page=1; if(typeof stopVoice==='function') stopVoice(); showRead(); };   // the star pop-up's "again": the animated slide starts over (its own sound, not the story player)
+  window.nahwRestart=()=>{ rd.auto=true; rd.slideAuto=true; rd.page=1; if(typeof stopVoice==='function') stopVoice(); showRead(); };   // the star pop-up's "again": the animated slide starts over (its own sound, not the story player)
   carFrac(i/np); rail(false); if(typeof bookTag==='function') bookTag();
-  rd.auto=true; go(i);
+  rd.auto=rd.slideAuto!==false; go(i);
 };
 })();

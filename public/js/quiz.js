@@ -110,7 +110,7 @@ function qPick(src){ qz.src=src; qz.list=qz.all.filter(q=>qSrcOf(q.set)===src); 
 function qStart(i){ const w=$('.quiz'); if(!w) return;
   $('.qdots',w).innerHTML=qz.list.map((q,k)=>`${k&&qGrp(q.set)!==qGrp(qz.list[k-1].set)?'<span class="qsep"></span>':''}<i data-i="${k}">${STAR(false)}</i>`).join('');
   $('.qdots',w).style.setProperty('--n',qz.list.length+$$('.qsep',w).length*2);
-  $('.qdots',w).onclick=e=>{ const d=e.target.closest('i[data-i]'); if(!d) return; hideHint(); qz.busy=false; qGo(+d.dataset.i); };   // each star opens its own question
+  $('.qdots',w).onclick=e=>{ const d=e.target.closest('i[data-i]'); if(!d) return; hideHint(); qz.busy=false; qGo(+d.dataset.i,true); };   // each star opens its own question
   qLayout(); qGo(Math.min(i,qz.list.length-1)); }
 // the arrows: to the start of the next / previous exercise of this book (not the items inside one)
 // the star of the question we are on is 'cur'; the stars of its whole part (same exercise) are 'grp'
@@ -122,12 +122,12 @@ const qGrp=s=>s.grp?s.page+'|'+s.grp:s.ex!=null?s.page+'|'+s.ex:s;   // sets wit
 function qSetStart(d){ const s=qz.list[qz.i]&&qz.list[qz.i].set; if(!s) return -1; const g=qGrp(s); let i=qz.i;
   if(d>0){ while(i<qz.list.length&&qGrp(qz.list[i].set)===g) i++; return i<qz.list.length?i:-1; }
   while(i>0&&qGrp(qz.list[i-1].set)===g) i--; if(i===0) return -1; const p=qGrp(qz.list[i-1].set); i--; while(i>0&&qGrp(qz.list[i-1].set)===p) i--; return i; }
-function qSet(d){ const i=qSetStart(d); if(i<0) return; hideHint(); blip(600); qGo(i); }
+function qSet(d){ const i=qSetStart(d); if(i<0) return; hideHint(); blip(600); qGo(i,true); }
 // which question a book page starts at (used by the page jump); picks Book or Workbook from the page
 function qFirstOnPage(p,src){ const f=qz.all.find(q=>q.set.page===p&&(!src||qSrcOf(q.set)===src)); qPick(f?qSrcOf(f.set):src||'book');
   const i=qz.list.findIndex(q=>q.set.page===p); return i<0?0:i; }
-function qGo(i){
-  stopVoice(); $$('#lmeta .qxhelp').forEach(x=>x.remove()); hideHint(); setTimeout(qHelpShow,60); const run=++qz.run; qz.i=i; qz.busy=false;
+function qGo(i,manual){   // manual = the child's own move (swipe, dot, star, arrows): it ends the automatic run of teaching pages
+  qz.manual=!!manual; stopVoice(); $$('#lmeta .qxhelp').forEach(x=>x.remove()); hideHint(); setTimeout(qHelpShow,60); const run=++qz.run; qz.i=i; qz.busy=false;
   const q=qz.list[i], s=q.set, w=$('.quiz'); if(!w) return;
   q.solved=false;   // every visit draws the question unsolved, so its speaker reads the question again (never the answer)
   w.dataset.type=s.type;
@@ -151,6 +151,7 @@ function qGo(i){
   const play=$('.qplay',w), ans=$('.qans',w); play.innerHTML=''; ans.innerHTML='';
   m.draw(play,ans,q,s);
   qLayout(); carFrac(i/qz.list.length);
+  deArClear(w); if(alIsDe()&&m.sheet==='word'&&(/\s/.test(String(q.word||'').trim())||/[.?!]$/.test(String(q.word||'')))) deArLine($('.qword',w),q.word,{mode:'in',cls:'deal-q'});   // German sentence on a word-sheet question
   // the first question of each exercise: the instruction is read first, then the word
   setTimeout(async()=>{ if(run!==qz.run||!inQ()) return; const nw=qNewEx(); if(nw) await qTask(); if(run===qz.run&&inQ()){ if(s.type==='type') qFocus(); if(qAuto(q)&&!(nw&&qHdrOnly(q))) qSay(); } },350);   // Ahmed 2026-11-16: every Listen speaker plays by itself when its question appears (the header first on a new exercise); the speaker replays
 }
@@ -165,6 +166,24 @@ const qHalf=a=>{ const o=a.map((x,k)=>k); if(Math.random()<.5) o.reverse(); retu
 const alSlug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
 const alClean=w=>String(w).replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
 const alIsDe=()=>/(^|\/)german\//.test(qz.file||'');   // German lesson: every word clip is the man voice Conrad, German text (Ahmed 2026-12-07)
+/* German Arabic translation (Ahmed 2026-12-08): ONE «ع» toggle beside the report flag (state kept in localStorage es.dear). ON = the Arabic is written UNDER each German sentence (no frame, same colour/style),
+   each line with its own speaker (German sentence speaker = Conrad, Arabic line speaker = Shakir). OFF = hidden. Not used by the vocabulary tab (its small meaning stays). Data = data/de-shared/ar.json (German text -> {ar,a}), made by tools/lessons/de_ar.py. */
+let DE_AR=null; const deArLoad=()=>DE_AR||(DE_AR=fetch('data/de-shared/ar.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
+const deArKey=t=>String(t).replace(/\[\[|\]\]/g,'').replace(/^[AB]:\s*/,'').replace(/\s+/g,' ').trim();
+const deArOn=()=>{ try{ return localStorage.getItem('es.dear')==='1'; }catch(e){ return false; } };
+function deArPaint(){ document.body.classList.toggle('dear-on',deArOn()); $$('.deain-top').forEach(b=>b.classList.toggle('on',deArOn())); document.dispatchEvent(new Event('dear')); }
+function deArTopInit(){ const sg=$('#lesson .sign'); if(!sg) return; let b=$('.deain-top',sg); const de=typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='german';
+  if(!b){ b=el('button','deain-top','ع'); b.type='button'; b.setAttribute('aria-label','Arabic translation'); b.onclick=()=>{ try{ localStorage.setItem('es.dear',deArOn()?'0':'1'); }catch(e){} deArPaint(); }; const f=$('.rpbtn',sg); if(f) sg.insertBefore(b,f); else sg.append(b); }
+  b.hidden=!de; b.classList.toggle('on',deArOn()); document.body.classList.toggle('dear-on',de&&deArOn()); }
+{ const m=$('#lessonMeta'); if(m) new MutationObserver(()=>setTimeout(deArTopInit,0)).observe(m,{childList:true,characterData:true,subtree:true}); setTimeout(deArTopInit,800); }
+function deArClear(root){ $$('.deal',root||document).forEach(x=>x.parentNode&&x.parentNode.removeChild(x)); }
+// an Arabic line (kept hidden by css until the toggle is on) with its own speaker; mode 'after' = a block after `host`, 'in' = appended inside `host`
+async function deArLine(host,texts,o){ o=o||{}; if(!alIsDe()) return null; const m=await deArLoad(), src=[].concat(texts).filter(x=>m[deArKey(x)]), list=src.map(x=>m[deArKey(x)]); if(!list.length||!host.isConnected) return null;
+  const lab=o.lab?src.map(x=>({A:'أ:',B:'ب:'})[(String(x).match(/^([AB]):/)||[])[1]]||''):[];
+  const d=el('div','deal'+(o.cls?' '+o.cls:'')); d.dir='rtl'; const p=el('p','deal-t'); p.textContent=list.map((x,k)=>(lab[k]?lab[k]+' ':'')+x.ar).join(' '); const s=el('button','qsay deal-s'); s.type='button'; s.setAttribute('aria-label','Arabic'); s.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; d.append(p,s);
+  let tk=0; s.addEventListener('click',async e=>{ e.stopPropagation(); if(o.before) o.before(); const t=++tk; vStop(); s.classList.add('on'); for(const x of list){ if(t!==tk) break; await playFile('data/'+x.a).catch(()=>{}); } s.classList.remove('on'); });
+  if(o.cs){ const cs=getComputedStyle(host); d.style.fontSize=cs.fontSize; }
+  if(o.mode==='in') host.append(d); else host.after(d); return d; }
 const alDeSlug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const alWordSrc=w=>alIsDe()?`data/de-shared/q/${alDeSlug(String(w).replace(/^[^A-Za-zÄÖÜäöüß0-9']+|[^A-Za-zÄÖÜäöüß0-9']+$/g,''))}.mp3`:`data/en-shared/q/${alSlug(alClean(w))}.mp3`;
 // text -> tappable words (a tap reads that word alone: the child is learning to read)
@@ -419,7 +438,7 @@ function qLinkLines(){ const bd=$('.qlink'); if(!bd) return; $$('.qlj',bd).forEa
 function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._set, n=s.items.length;
   const wordsOnly=s.items.every(it=>!it.picSrc&&!it.wpicSrc);   // word-to-word joins (meaning / plural): in portrait two columns, so the words can be BIG with room for the dots (Ahmed 2026-11-09)
   const mx=Math.max(...s.items.map(it=>Math.max(it.word.length,(it.text2||'').length))), sent=!land&&s.items.some(it=>it.word.split(/\s+/).length>=3&&it.word.length>16);   // whole sentences do not fit side by side on a tall screen (Ahmed 2026-11-09)
-  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&(n>4||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly);   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
+  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&(n>4||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly); bd.classList.toggle('wrapw',!wordsOnly&&s.items.some(it=>it.picSrc&&/\D/.test(it.word)&&it.word.length>=5));   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
   const B=bd.getBoundingClientRect(), cols=bd.classList.contains('cols');
   const cw=cols?B.width*.4:(B.width-(n-1)*8)/n-14, rh=cols?B.height/n*.5:40;
   const gp=parseFloat(getComputedStyle(cols?bd:($('.qlw',bd)||bd)).columnGap)||0, colW=cols?(B.width-gp)/2:(B.width-(n-1)*gp)/n;   // the room one word box really has
@@ -430,9 +449,9 @@ function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._s
   { const longW=cols&&!wordsOnly&&mx>5; bd.style.setProperty('--wc',longW?'1fr':''); bd.style.setProperty('--pc',longW?'1fr':''); bd.style.setProperty('--ww',longW?'100%':''); }   /* long words beside pictures get a wider column (Ahmed 2026-12-08) */
   bd.style.setProperty('--fs',fs+'px');
   // the WHOLE word must sit inside its rectangle: shrink until the widest text fits its box (never cut, never over the connector dot)
-  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*(land?.5:.38)))||bx.scrollHeight>bx.clientHeight+1||(!cols&&!wordsOnly&&bx.classList.contains('qlkw')&&!bx.classList.contains('pw')&&bx.offsetHeight>B.height*.42)); });
+  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*(land?.5:.38)))||[...bx.children].reduce((t,c)=>t+c.getBoundingClientRect().height,0)>bx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+1||(!cols&&!wordsOnly&&bx.classList.contains('qlkw')&&!bx.classList.contains('pw')&&bx.offsetHeight>B.height*.42)); });
   /* FIT RULE (Ahmed 2026-12-04, both orientations): the text is as BIG as its box allows and never outside it: grow while it still fits, then shrink until it does */
-  if(!badFit()){ const cap=wordsOnly?(isAr()?44:42):sent?(isAr()?34:30):(isAr()?52:40);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
+  if(!badFit()){ const cap=wordsOnly?(isAr()?44:42):sent?(isAr()?34:30):(isAr()?52:36);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
   for(let k=0;k<40&&fs>10;k++){ if(!badFit()) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
   qLinkUnify(bd); qLinkLines(); }
 /* picture cards: repeated units (counts, e.g. the ants of a count picture) AND a plain single picture of the same exercise show the unit at ONE size = the one that fits the fullest card; never one big and one small.
@@ -464,8 +483,8 @@ async function qChoose(btn,k,q){
   qz.busy=true; q.solved=true; const run=qz.run; qRing(btn); btn.classList.add('on'); $$('.qans .qch').forEach(o=>o!==btn&&o.classList.add('dim')); { const bl=$('.qword .qblank'); if(bl){ bl.textContent=q.options[k]; bl.classList.add('got'); } } celebrate(btn); qSay();   // solved: now the whole answer sentence is said
   return qAdvance(run,1900);
 }
-async function qAdvance(run,ms){
-  qStar();
+async function qAdvance(run,ms,teach){   // teach = a teaching page (story, listening, explain): read to its end by itself it goes on by itself; after the child's own slide move (qz.manual) it stays (Ahmed 2026-12-08)
+  qStar(); if(teach&&qz.manual){ qz.busy=false; return; }
   await new Promise(r=>setTimeout(r,ms)); await qIdle(run); if(run!==qz.run||!inQ()) return;
   if(qz.i+1<qz.list.length) qGo(qz.i+1); else { qz.busy=false; award(LESSON.id,qKey()); }
 }

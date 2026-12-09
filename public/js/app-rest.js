@@ -226,7 +226,7 @@ async function openLesson(m,_ok){
     if(typeof mVocabPics==='function'&&(LESSON.vocab||[]).some(v=>/^data:draw,/.test(v.img||''))) await mVocabPics(LESSON);   // maths WORDS tab: the pictures are drawn
     preloadImgs([LESSON.scene,LESSON.picture,...(LESSON.pagePictures||[]),...(LESSON.vocab||[]).map(v=>v.img),...(LESSON.lines||[]).map(l=>l.pic),...Object.values(LESSON.bk||{}).map(b=>b.img)]);
     if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
-    player.bufs={}; player.ready=null; vs.i=0; rd.page=1; rd.done={}; ensureAudio().catch(()=>{}); busy(false);   // an Arabic story not recorded yet (requested slot) stays silent: no error
+    player.bufs={}; player.ready=null; vs.i=0; rd.page=1; rd.done={}; rd.slideAuto=true; ensureAudio().catch(()=>{}); busy(false);   // an Arabic story not recorded yet (requested slot) stays silent: no error
   }
   rd.halted=false; rd.hold=false; show('lesson'); LESSON.tool=m.tool||null; LESSON.toolN=m.toolN||5;
   $('#lessonMeta').textContent=`${SUBJECT.name} · ${tr(COURSE.grade)} · ${tr(COURSE.term)}`;
@@ -335,7 +335,7 @@ function paintTabs(){ $$('.tab').forEach(b=>{ const [l0,ic]=TABS[b.dataset.tab],
 // a default lesson shows Booklet / PTS only when it has that book (its pages in subject.json, or questions of that book)
 function hasBook(k){ const m=SUBJECT&&LESSON&&SUBJECT.lessons.find(l=>l.id===LESSON.id); return !!(m&&m.pages&&[].concat(m.pages[k]||[]).length)||!!(qz.sets&&qz.file&&LESSON&&qz.file.includes('/'+(m&&m.folder)+'/')&&qz.all.some(q=>qSrcOf(q.set)===k)); }
 function setRail(items){ rail.innerHTML=''; items.forEach(it=>{ const b=el('button','dash '+it.kind+(it.on?' on':'')+(it.icon==='restart'?' ln':''),`<span class="rb${it.kind==='tool'?' tgear':''}">${it.kind==='tool'?toolLabel(LESSON.tool):ICON[it.icon]}</span><span>${it.label}</span>`); b.addEventListener('click',it.click); rail.append(b); }); }
-function switchTab(t,at){ setLook(t); if(typeof WP!=='undefined'&&WP.saved) wpClose(); stopVoice(); { const r=$('#lmeta .lm-r'); if(r) r.innerHTML=''; } hideHint(); $('#lesson').classList.remove('vtab','qtab','story','poem'); document.body.classList.remove('typing','kb'); tab=t; paintTabs(); lnavPaint(); carAt(0); (t==='booklet'||t==='workbook'||(t==='read'&&rq())||(t==='quiz'&&isAL()))?showQuiz(at):t==='grammar'?showGrammar():t==='read'?showRead():t==='words'&&LESSON.vocab?showWords():t==='quiz'&&typeof showQuiz==='function'?showQuiz(at):showGarage(); if(typeof bookTag==='function') bookTag(); pop('#stage > *',{scale:.85,y:10}); pop('#rail .dash',{x:30,y:0}); if(t==='read') readAuto(); }
+function switchTab(t,at){ if(t==='read') rd.slideAuto=true; setLook(t); if(typeof WP!=='undefined'&&WP.saved) wpClose(); stopVoice(); { const r=$('#lmeta .lm-r'); if(r) r.innerHTML=''; } hideHint(); $('#lesson').classList.remove('vtab','qtab','story','poem'); document.body.classList.remove('typing','kb'); tab=t; paintTabs(); lnavPaint(); carAt(0); (t==='booklet'||t==='workbook'||(t==='read'&&rq())||(t==='quiz'&&isAL()))?showQuiz(at):t==='grammar'?showGrammar():t==='read'?showRead():t==='words'&&LESSON.vocab?showWords():t==='quiz'&&typeof showQuiz==='function'?showQuiz(at):showGarage(); if(typeof bookTag==='function') bookTag(); pop('#stage > *',{scale:.85,y:10}); pop('#rail .dash',{x:30,y:0}); if(t==='read') readAuto(); }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 
 // default speed: always normal; a child's own choice per page wins
@@ -362,7 +362,7 @@ function readAuto(){ if(!LESSON||!LESSON.audio||OWNPLAYER()) return; const id=LE
     if(nPages()>1&&!LESSON.lines.some(l=>l.page===rd.page)) return; const [ps,pe]=pageSpan(); playFrom(ps,pe,true,true,true); },350)); }
 // pages of one lesson: a swipe / drag left or right, the dots above the tabs, or a dot tap. A new page ALWAYS starts reading by itself (Marwa 2026-11-01).
 const isStoryPage=p=>{ const m=LT[(LESSON.pageLayouts||[])[p-1]]||LT[LESSON.layout]||LT[LESSON.type]; return !m||m.story; };
-function readGo(d,auto){ const np=nPages(), to=rd.page+d; if(to<1||to>np) return; if($('.scene.story:not(.point)')&&isStoryPage(to)) return storyGo(d,auto);
+function readGo(d,auto){ const np=nPages(), to=rd.page+d; if(to<1||to>np) return; rd.slideAuto=!!auto;   /* the child's own move (swipe, dot, arrows) ends the automatic run of slides; the automatic run itself keeps it */ if($('.scene.story:not(.point)')&&isStoryPage(to)) return storyGo(d,auto);
   if(!auto) stopVoice(); clearMarks(); rd.page=to; lnavPaint(); showRead(); carAt(pageSpan()[0]);
   if(LESSON.lines.some(l=>l.page===rd.page)){ const [ps,pe]=pageSpan(); playFrom(ps,pe,true,!!auto); } }   // a new page ALWAYS starts reading by itself (Marwa 2026-11-01, Ahmed 2026-11-13: even after a Stop); the child's own move reads that page only, the automatic run goes on to the next
 function readPager(){}   // swipe itself = the shared pager in book.js
@@ -500,7 +500,7 @@ function fitPoem(){
 }
 // d = +1 next / -1 previous. auto = the run that goes by itself (the sound just ended): it reads the new page too
 function storyGo(d,auto){
-  const to=rd.page+d; if(to<1||to>nPages()) return;
+  const to=rd.page+d; if(to<1||to>nPages()) return; rd.slideAuto=!!auto;
   const scene=$('.scene.story'); if(!scene) return;
   if(!auto) stopVoice();   // the child's own move: sound off, no automatic run
   clearMarks(); rd.page=to; rd.words=[]; rd.lineEls=[]; rd.spotEls=[]; rd.cur=-1; rd.curLine=-1;
@@ -707,7 +707,7 @@ function wsKeep(){
   if(open&&!WS_GUESS&&typeof kbPin==='function') kbPin();   // the page never stays slid under the keyboard (js/core.js)
   B.classList.toggle('ws-typing',open);
   const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
-  B.classList.toggle('ws-tight',open&&R.bottom-R.top<rem*22);   // little room (phone on its side): the title, lesson name and road step aside while typing
+  B.classList.toggle('ws-tight',open&&R.bottom-R.top<rem*(document.activeElement&&document.activeElement.id==='vin'?40:22));   // little room (phone on its side): the title, lesson name and road step aside while typing
   wsHelp(null);
   prev.forEach(e=>e.classList.remove('ws-mv'));
   if(!open) return;
@@ -876,6 +876,7 @@ function vRender(fill){
   const v=LESSON.vocab[vs.i], img=$('.vimg');
   if(typeof wordMotionReset==='function') wordMotionReset(false);
   if(!img._fit){ img._fit=1; img.addEventListener('load',vFitImg); }
+  { const wr=img.parentElement; if(wr&&!wr._ro&&window.ResizeObserver){ wr._ro=1; let f=0; new ResizeObserver(()=>{ cancelAnimationFrame(f); f=requestAnimationFrame(vFitImg); }).observe(wr); } }   // the picture's room changes (keyboard layout): refit its frame
   if(v.img&&img.getAttribute('src')!==v.img){ img.src=v.img; if(anim){ G.set(img,{opacity:0}); const go=()=>G.to(img,{opacity:1,duration:.3}); img.decode?img.decode().then(go,go):go(); } }
   const boy=$('.vboy'); if(boy){ boy.hidden=!v.har; if(v.har) boy.src=LESSON.base+'../../pics/boy-'+v.har+'.png'; }
   img.alt=v.word; img.classList.toggle('cut',/\.png$/i.test(v.img||'')); if(vMode()&&v.rel) $('.vm-t').innerHTML=`<small>${v.rel.label}</small><span>${v.rel.text}</span>`; else $('.vm-t').textContent=v.ar||''; $('.vmeaning').hidden=!(v.ar||v.rel);   // library cut-outs are png
@@ -1058,11 +1059,13 @@ function vLayout(){
 // the picture's white frame hugs the picture (no empty strips): the box is cut to the picture's own proportions, as big as the room allows
 function vFitImg(){ const im=$('.vimg'), wrap=im&&im.parentElement; if(!im||!im.naturalWidth||!wrap||!wrap.clientWidth) return;
   const b=parseFloat(getComputedStyle(im).borderTopWidth)||0, pich=parseFloat($('#lesson').style.getPropertyValue('--pich'))||140, ar=im.naturalWidth/im.naturalHeight;
-  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, bw=wrap.clientWidth-.75*rem-2*b, bh=wrap.clientHeight-.625*rem-2*b;   /* same margins as the css max-width/max-height, so the box never gets clamped away from the picture's shape */ let h=Math.min(pich-2*b,bh), w=h*ar; if(w>bw){ w=bw; h=w/ar; }   // w x h = the PICTURE; the frame border is added round it
-  im.style.width=Math.max(20,w)+2*b+'px'; im.style.height=Math.max(20,h)+2*b+'px'; }
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, bw=wrap.clientWidth-.75*rem-2*b, bh=wrap.clientHeight-.625*rem-2*b;   /* same margins as the css max-width/max-height, so the box never gets clamped away from the picture's shape */ let h=document.body.classList.contains('kb-open')?bh:Math.min(pich-2*b,bh), w=h*ar;   // keyboard open: the picture takes ALL the room it has (Ahmed 2026-12-08)
+   if(w>bw){ w=bw; h=w/ar; }   // w x h = the PICTURE; the frame border is added round it
+  im.style.maxWidth='none'; im.style.maxHeight='none'; im.style.width=Math.max(20,w)+2*b+'px'; im.style.height=Math.max(20,h)+2*b+'px'; }   // inline size = the picture's own shape; css max-* must never clamp one side (it left white strips)
 // word buttons without pictures (vmode) in the landscape column: as many columns as it takes so every word shows whole (never cut at the bottom)
 function vPickFit(){ const pk=$('.vpick'); if(!pk) return; pk.style.gridTemplateColumns=''; if(!$('#lesson').classList.contains('vmode')||!$('#lesson').classList.contains('v-land')) return;
   for(let c=2;c<=4&&pk.scrollHeight>pk.clientHeight+1;c++) pk.style.gridTemplateColumns=`repeat(${c},auto)`; }
+if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ if(tab==='words'&&$('.vword')) setTimeout(()=>{ fitWord(); vFitImg(); },120); });   // keyboard opens/closes: the layout changes (css/vocab.css, picture left), so refit the word and the picture
 addEventListener('resize',()=>{ if(tab==='words'){ vLayout(); fitWord(); vPickFit(); setTimeout(vFitImg,60); } });
 // iPhone may slide the page under the keyboard: js/core.js (kbSync / kbPin) slides it back, for every screen
 
@@ -1117,14 +1120,16 @@ function penify(){
    catalog + sounds are loaded lazily the first time the words tab opens (wordMotionWarm), never at startup. */
 const WM={cat:null,p:null,buf:{},busy:null,el:null,ov:null};
 const wmId=src=>{ let i=String(src||'').split('/').pop().replace(/\.(png|jpe?g|webp)(#\w+)?$/i,'').replace(/\.png#\w+$/i,''); return i.replace(/^al-u\d+l\d+-w-/,'').replace(/-u\d+l\d+$/,'').replace(/\.svg$/,''); };
-const wmLoad=()=>WM.p||(WM.p=fetch('data/motion/catalog.json').then(r=>r.ok?r.json():{pics:{}}).catch(()=>({pics:{}})).then(j=>{ WM.cat=j.pics||{}; return WM.cat; }));
-const WM_SFX={hopOut:['boing'],hopInPlace:['ribbit'],bounce:['thud'],eaten:['crunch'],drink:['gulp'],swim:['bubble'],flyAway:['flap'],launch:['vroom'],driveOut:['vroom'],walkOut:['step'],ring:['ring'],play:['chime'],wave:['flutter'],happy:['boing','chime'],shine:['chime'],grow:['sprout'],swing:['click'],shiver:['bubble'],rise:['whoosh'],fall:['whoosh'],wiggle:['squeak'],fingers:['flutter'],tada:['chime'],floatPop:['pop'],crawl:['tiptap'],biteApple:['crunchapple'],biteApricot:['chomp'],flex:['flex'],flex2:['flex'],bowShot:['click','draw','twang','whoosh'],byeBye:['laugh','flutter'],reachArms:['coo','boing'],rubBack:['rub'],bagBook:['zip','whoosh','pop'],bagFill:['plop','thud']};
+const wmLoad=()=>WM.p||(WM.p=Promise.all([fetch('data/motion/catalog.json').then(r=>r.ok?r.json():{pics:{}}).catch(()=>({pics:{}})),fetch('data/pics/animated/index.json').then(r=>r.ok?r.json():{items:{}}).catch(()=>({items:{}}))]).then(([j,a])=>{ WM.cat=j.pics||{}; WM.anim=a.items||{}; return WM.cat; }));
+// ANIMATED PICTURES section (data/pics/animated/index.json, Ahmed 2026-12-09): only approved drawing+motion+sound items. A vocab word points at one by `anim:<id>` or by sharing its `pic`; the item wins over the legacy catalog. Resolves {t: motion type, id: art id, sfx: extra sounds}
+function wmResolve(v){ const A=WM.anim||{}; let k=v&&v.anim; if(!k||!A[k]){ k=Object.keys(A).find(x=>A[x].pic&&A[x].pic===wmId(v.img)); } const it=k&&A[k]; if(it&&it.approved) return {item:it,t:it.motion,id:it.art||it.pic||wmId(v.img),sfx:it.sfx||[]}; const id=wmId(v.img); return {t:(WM.cat||{})[id],id,sfx:[]}; }
+const WM_SFX={hopOut:['boing'],hopInPlace:['ribbit'],bounce:['thud'],eaten:['crunch'],drink:['gulp'],swim:['bubble'],flyAway:['flap'],launch:['vroom'],driveOut:['vroom'],walkOut:['step'],ring:['ring'],play:['chime'],wave:['flutter'],happy:['boing','chime'],shine:['chime'],grow:['sprout'],swing:['click'],shiver:['bubble'],rise:['whoosh'],fall:['whoosh'],wiggle:['squeak'],fingers:['flutter'],tada:['chime'],floatPop:['pop'],crawl:['tiptap'],biteApple:['crunchapple'],biteApricot:['chomp'],flex:['flex'],flex2:['flex'],bowShot:['click','draw','twang','whoosh'],byeBye:['laugh','flutter'],reachArms:['coo','boing'],rubBack:['rub'],bagBook:['zip','whoosh','pop'],bagFill:['plop','thud'],packOpen:['zip','de-cloth','pop'],carDrive:['de-car-start','de-car-horn','de-car-swoosh'],ballBounce:['de-ballbounce'],chocoEat:['de-crinkle','de-snap','chomp'],dogBark:['de-bark'],doorOpen:['de-door-open','de-door-close'],bushRustle:['de-rustle'],quarkStir:['de-stir','pop'],rainbowDraw:['de-sparkle','chime','de-glitter','pop'],saladChop:['de-chop','pop','plop'],foldShirt:['de-cloth','pop'],skateRoll:['de-skate','pop','whoosh'],waterDrink:['gulp','chime'],zooPlay:['de-trumpet','de-squeak2','de-roar'],biteJag:['crunchapple','chomp'],handWave:['flutter','boing','whoosh'],ichTap:['pop'],duPoint:['pop','boing'],greetMorning:['whoosh','de-crow'],greetDay:['de-chirp'],greetEvening:['de-waves'],greetNight:['de-lullaby'],cloudPuff:['pop','chime'],numBurst:['chime','boing'],jelly:['plop','chime'],xyloPlay:['chime'],rockBoat:['de-waves','whoosh'],iceLick:['de-yum','de-eat'],bananaPeel:['de-crinkle','de-eat','de-yum'],clownHonk:['de-squeak2','de-trumpet'],dolphinJump:['de-dive','de-splash'],elephantTrumpet:['de-trumpet'],fishSwim:['bubble','de-flap'],gooseWaddle:['de-goose'],hedgeCurl:['de-rustle'],boyCheer:['de-cheer','boing'],catMeow:['de-meow'],lionRoar:['de-roar'],mouseSniff:['de-squeak2'],noseSniff:['whoosh','de-sneeze'],sunRise:['de-magic'],phoneRing:['de-phone'],clockAlarm:['de-tick','de-alarm'],fatherWave:['flutter','pop'],paintDrop:['de-fall','de-splat'],eatYogurt:['de-clink','de-yum'],cakeSlice:['de-cutlery','de-eat','de-yum'],xyloMallets:['de-marimba'],yachtSail:['de-waves','de-ship']};
 const WM_PICS='data/pics/';   // library pictures used as extra props (book, vegetables)
 function wmBuf(n){ if(WM.buf[n]) return WM.buf[n]; const c=ac(); if(!c) return Promise.resolve(null);
-  return WM.buf[n]=fetch('data/motion/sfx/'+n+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>decodeSnd(c,b)).then(d=>{ WM.buf[n]=d; return d; }).catch(()=>{ delete WM.buf[n]; return null; }); }   // the promise is replaced by the decoded sound once it is ready
+  return WM.buf[n]=fetch((/^[sbc]-/.test(n)?'data/pics/animated/sfx/':'data/motion/sfx/')+n+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>decodeSnd(c,b)).then(d=>{ WM.buf[n]=d; return d; }).catch(()=>{ delete WM.buf[n]; return null; }); }   // the promise is replaced by the decoded sound once it is ready
 // load the catalog and ONLY the sounds the open lesson's pictures use (called when the words tab opens, after the page is up)
-async function wordMotionWarm(vocab){ try{ const cat=await wmLoad(); const need=new Set(); (vocab||[]).forEach(v=>{ const m=cat[wmId(v.img)]; if(m) (WM_SFX[m]||[]).forEach(s=>need.add(s)); }); need.forEach(wmBuf); }catch(e){} }
-const wmPlay=n=>{ const b=WM.buf[n]; if(!b||typeof b.then==='function') return; const c=ac(); if(!c) return; try{ const s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(); }catch(e){} };
+async function wordMotionWarm(vocab){ try{ const cat=await wmLoad(); const need=new Set(); (vocab||[]).forEach(v=>{ const r=wmResolve(v); if(r.t) (WM_SFX[r.t]||[]).concat(r.sfx).forEach(s=>need.add(s)); if(r.item&&r.item.render==='svg'){ (r.item.sfx||[]).forEach(s=>need.add(s)); wmSvgLoad(r.item.svg); } }); need.forEach(wmBuf); }catch(e){} }
+const wmPlay=(n,rate)=>{ const b=WM.buf[n]; if(!b||typeof b.then==='function') return; const c=ac(); if(!c) return; try{ const s=c.createBufferSource(); s.buffer=b; if(rate) s.playbackRate.value=rate; s.connect(c.destination); s.start(); }catch(e){} };
 const wmW=()=>innerWidth;
 
 // ---- pictures cut into parts (legs, forearm, hands...): an overlay laid exactly over the picture; the real picture is hidden meanwhile ----
@@ -1180,7 +1185,7 @@ const WMM={
     for(let i=0;i<n;i++){ const x0=Math.max(0,i/n-.03),x1=Math.min(1,(i+1)/n+.03),d=X.layer(wmPoly(wmRect(x0,ph,x1,1)),[(x0+x1)/2,ph]); tl.to(d,{rotation:i%2?5:-5,y:i%2?2:-2,duration:.14,yoyo:true,repeat:17,ease:'sine.inOut'},0); }
     tl.to(X.ov,{x:Math.min(innerWidth*.8,X.W*2.2),duration:2.6,ease:'none'},0); for(let k=0;k<8;k++) tl.call(()=>A('tiptap'),null,k*.32); },
   // apple / apricot: ragged bites (tooth marks); apple = crisp crunch, apricot = soft chomp
-  biteJag(el,tl,A,X,id){ const W=el.offsetWidth||200,H=el.offsetHeight||200,M=Math.max(W,H),snd=id==='apricot'?'chomp':'crunchapple',arr=[],bites=[{x:.95,y:.4},{x:.72,y:.62},{x:.48,y:.42},{x:.25,y:.6},{x:.05,y:.5}];
+  biteJag(el,tl,A,X,id){ const W=el.offsetWidth||200,H=el.offsetHeight||200,M=Math.max(W,H),snd=/apple/.test(id)?'crunchapple':'chomp',arr=[],bites=[{x:.95,y:.4},{x:.72,y:.62},{x:.48,y:.42},{x:.25,y:.6},{x:.05,y:.5}];
     const grad=(cx,cy,r)=>`radial-gradient(circle at ${cx}px ${cy}px,transparent ${r}px,#000 ${r+.6}px)`;
     const apply=()=>{ const g=[]; arr.forEach(b=>{ g.push(grad(b.x*W,b.y*H,b.r)); if(b.teeth&&b.r>4){ for(let t=0;t<9;t++){ const a=t*Math.PI*2/9+b.s; g.push(grad(b.x*W+Math.cos(a)*b.r*.98,b.y*H+Math.sin(a)*b.r*.98,b.r*.2)); } } });
       el.style.webkitMaskImage=el.style.maskImage=g.join(',')||'none'; el.style.webkitMaskComposite='source-in'; el.style.maskComposite='intersect'; };
@@ -1219,23 +1224,541 @@ const WMM={
   bagFill(el,tl,A,X){ X.layer(null,[.5,.9],3); const base=X.ov.lastChild;
     const items=[['tomato.png',.4,.34,.0,0],['carrot.png',.1,.44,-.08,-62],['cucumber.png',.64,.2,-.1,8],['carrot.png',.28,.42,-.06,-82]];
     items.forEach((it,k)=>{ const im=X.prop(it[0],it[1],-.8,it[2],`z-index:0;transform-origin:50% 50%;`); G.set(im,{rotation:it[4]}); const ty=it[3]*X.H; // lands so that its top sticks out of the bag
-      tl.to(im,{y:ty+.8*X.H,duration:.45,ease:'power2.in'},k*.6).call(()=>A('plop'),null,k*.6+.42).to(base,{scaleX:1.025,scaleY:.985,duration:.08,yoyo:true,repeat:1},k*.6+.42); }); }
+      tl.to(im,{y:ty+.8*X.H,duration:.45,ease:'power2.in'},k*.6).call(()=>A('plop'),null,k*.6+.42).to(base,{scaleX:1.025,scaleY:.985,duration:.08,yoyo:true,repeat:1},k*.6+.42); }); },
+  // ---- German word pictures (Ahmed 2026-12-08): layers cut from the SVG sources (tools: /mnt/project-files/de-motion/tools/gen_parts.py) ----
+  // pink backpack: the front pocket opens and a book slides out of it, wobbles, and slides back in
+  packOpen(el,tl,A,X,id){ X.part(id,'base'); const book=X.prop('book.png',.24,.62,.52,'transform-origin:50% 100%'); const pk=X.part(id,'pocket'); G.set(pk,{transformPerspective:500});
+    tl.call(()=>A('zip')).to(pk,{rotationX:42,duration:.4,ease:'power2.out'}).call(()=>A('de-cloth')).to(book,{y:-X.H*.62,duration:.8,ease:'back.out(1.1)'}).call(()=>A('pop'))
+      .to(book,{rotation:-7,duration:.18,yoyo:true,repeat:3}).to({}, {duration:.2}).to(book,{y:0,rotation:0,duration:.5,ease:'power2.in'}).to(pk,{rotationX:0,duration:.3,ease:'power2.in'}).call(()=>A('pop')); },
+  // black car: engine starts and idles (body bobs on its wheels), exhaust puffs, beep-beep, drives off
+  carDrive(el,tl,A,X,id){ const body=X.part(id,'base'), wh=X.part(id,'wheels');
+    const puff=(d)=>{ const p=document.createElement('div'); p.style.cssText=`position:absolute;left:${-X.W*.03}px;top:${X.H*.78}px;width:${X.H*.16}px;height:${X.H*.16}px;border-radius:50%;background:#cfd3d8;opacity:0`; X.ov.appendChild(p); tl.fromTo(p,{opacity:.85,scale:.4,x:0,y:0},{opacity:0,scale:1.6,x:-X.W*.14,y:-X.H*.1,duration:.7,ease:'power1.out'},d); };
+    tl.call(()=>A('de-car-start'),null,0).to(body,{y:-3,duration:.06,yoyo:true,repeat:21,ease:'sine.inOut'},0); [.2,.55,.9,1.25].forEach(puff);
+    tl.call(()=>A('de-car-horn'),null,1.35).call(()=>A('de-car-horn'),null,1.75).to(body,{y:-6,duration:.08,yoyo:true,repeat:1},1.35).to(body,{y:-6,duration:.08,yoyo:true,repeat:1},1.75)
+      .call(()=>A('de-car-swoosh'),null,2.15).to(X.ov,{x:innerWidth*1.1,duration:1.1,ease:'power2.in'},2.15).to(body,{y:-3,duration:.05,yoyo:true,repeat:21},2.15); },
+  // red ball: bounces on the ground only (no spin, no falling from above), lower each time, landings match the recorded bounce sound
+  ballBounce(el,tl,A){ G.set(el,{transformOrigin:'50% 100%'}); tl.call(()=>A('de-ballbounce'),null,0)
+    .to(el,{scaleY:1.06,scaleX:.96,duration:.08},0).to(el,{y:-120,scaleY:1,scaleX:1,duration:.22,ease:'power2.out'},.08).to(el,{y:0,duration:.3,ease:'power2.in'},.3).to(el,{scaleY:.84,scaleX:1.12,duration:.05},.6).to(el,{scaleY:1,scaleX:1,duration:.06},.65)
+    .to(el,{y:-62,duration:.27,ease:'power2.out'},.65).to(el,{y:0,duration:.3,ease:'power2.in'},.92).to(el,{scaleY:.88,scaleX:1.08,duration:.05},1.25).to(el,{scaleY:1,scaleX:1,duration:.06},1.3)
+    .to(el,{y:-26,duration:.13,ease:'power2.out'},1.3).to(el,{y:0,duration:.14,ease:'power2.in'},1.43).to(el,{scaleY:.94,scaleX:1.04,duration:.05,yoyo:true,repeat:1},1.57); },
+  // chocolate: the wrapper stays at the bottom; the squares are eaten from the top, row by row (snap, hop up, chomp)
+  chocoEat(el,tl,A,X,id){ X.part(id,'base'); X.part(id,'rest'); const sq=['t0','t1','t2','t3','u0','u1','u2','u3'].map(n=>X.part(id,n)); X.part(id,'wrap');
+    tl.call(()=>A('de-crinkle'),null,0).to(X.ov,{rotation:-3,duration:.2,yoyo:true,repeat:1},0);
+    sq.forEach((d,i)=>{ const at=.35+i*.4; tl.call(()=>A('de-snap'),null,at).to(d,{y:-6,rotation:-5,duration:.08},at).to(d,{x:-X.W*.06,y:-X.H*.3,scale:.45,rotation:-25,duration:.22,ease:'power2.in'},at+.08).call(()=>A('chomp'),null,at+.28).to(d,{opacity:0,duration:.06},at+.3); }); },
+  // white dog: barks twice (head up, mouth to the sky) while the tail wags all the time
+  dogBark(el,tl,A,X,id){ const tail=X.part(id,'tail'); X.part(id,'base'); const head=X.part(id,'head');
+    tl.call(()=>A('de-bark'),null,0).to(tail,{rotation:30,duration:.11,yoyo:true,repeat:14,ease:'sine.inOut'},0);
+    const arcs=(t)=>{ for(let k=0;k<3;k++){ const d=document.createElement('div'); d.style.cssText=`position:absolute;left:${-X.W*.12}px;top:${X.H*.3}px;width:${X.H*.16}px;height:${X.H*.3}px;border-left:4px solid #8a8f98;border-radius:50%;opacity:0;transform-origin:100% 50%`; X.ov.appendChild(d); tl.fromTo(d,{opacity:.9,scale:.4,x:0},{opacity:0,scale:1.1+k*.35,x:-X.W*(.03+k*.05),duration:.4,ease:'power1.out'},t+.05+k*.07); } };
+    arcs(.05); arcs(.85);
+    [.05,.85].forEach(t=>tl.to(head,{rotation:-16,x:-X.W*.02,y:-X.H*.03,scale:1.1,duration:.1,ease:'power2.out'},t).to(head,{rotation:-4,x:0,y:0,scale:1,duration:.3},t+.22).to(X.ov,{y:-X.H*.05,duration:.1,yoyo:true,repeat:1},t)); },
+  // brown door: opens on its hinge (creak) onto a lit room, waits, closes with a bang
+  doorOpen(el,tl,A,X,id){ const room=document.createElement('div'); room.style.cssText='position:absolute;left:4%;top:3%;width:92%;height:94%;border-radius:8%;background:linear-gradient(#fff6cf,#ffd98a)'; X.ov.appendChild(room); const d=X.part(id,'door'); G.set(d,{transformPerspective:800});
+    tl.call(()=>A('de-door-open'),null,0).to(d,{rotationY:-74,duration:1.3,ease:'power2.inOut'},0).to(d,{rotationY:-74,duration:.2}).call(()=>A('de-door-close'),null,1.5).to(d,{rotationY:0,duration:1.6,ease:'power2.in'},1.6).to(X.ov,{x:3,duration:.04,yoyo:true,repeat:3},3.25); },
+  // green bush: the wind rustles it, each cluster of leaves sways on its own and the berries jiggle
+  bushRustle(el,tl,A,X,id){ const c=['L','R','M','B'].map(n=>X.part(id,n)); X.part(id,'base');
+    tl.call(()=>A('de-rustle'),null,0); c.forEach((d,i)=>tl.to(d,{rotation:i%2?4:-4,scale:1.03,x:i%2?6:-6,duration:.14+i*.02,yoyo:true,repeat:9,ease:'sine.inOut'},i*.05)); },
+    // quark: a spoon comes in, stirs the quark round and round, and leaves
+  quarkStir(el,tl,A,X,id){ X.part(id,'base'); const sw=X.part(id,'swirl'); const sp=X.prop('../motion/parts/quark/spoon.png',.46,-.2,.1,'transform-origin:50% 82%;z-index:6'); G.set(sp,{rotation:28,y:-X.H*1.1});
+    const o={a:0}; const place=()=>{ G.set(sp,{x:Math.cos(o.a)*X.W*.07,y:Math.sin(o.a)*X.H*.035}); };
+    tl.call(()=>A('pop'),null,0).to(sp,{y:0,duration:.5,ease:'power2.out'},0).call(()=>A('de-stir'),null,.5)
+      .to(o,{a:Math.PI*4,duration:1.8,ease:'none',onUpdate:place},.5).to(sw,{rotation:-16,duration:.45,ease:'sine.inOut'},.5).to(sw,{rotation:16,duration:.9,ease:'sine.inOut'},.95).to(sw,{rotation:0,duration:.45,ease:'sine.inOut'},1.85)
+      .to(sp,{y:-X.H*1.1,x:X.W*.05,duration:.5,ease:'power2.in'},2.4); },
+  // rainbow: clouds puff up, then the six colours are painted one after the other (red first), a sparkle at the end
+  rainbowDraw(el,tl,A,X,id){ const arcs=[0,1,2,3,4,5].map(i=>X.part(id,'a'+i)); const base=X.part(id,'base');
+    tl.call(()=>A('pop'),null,0).from(base,{scale:.2,opacity:0,transformOrigin:'50% 100%',duration:.35,ease:'back.out(1.6)'},0).call(()=>A('de-sparkle'),null,.3);
+    arcs.forEach((d,i)=>{ const at=.4+i*.5; G.set(d,{clipPath:'inset(0 100% 0 0)'}); tl.call(()=>A('chime',[1,1.12,1.26,1.41,1.59,1.78][i]),null,at).to(d,{clipPath:'inset(0 0% 0 0)',duration:.48,ease:'power1.inOut'},at); });
+    tl.call(()=>A('de-glitter'),null,3.5).to(X.ov,{scale:1.06,duration:.25,yoyo:true,repeat:1,transformOrigin:'50% 100%'},3.5); },
+  // salad: a knife chops three times (as the recorded chops land) and the pieces tumble into the bowl
+  saladChop(el,tl,A,X,id){ X.part(id,'base'); const L=['leaf1','leaf2','t1','t2','egg','cheese'].map(n=>X.part(id,n)); G.set(L,{opacity:0});
+    const cw=.4*X.W, cx=.08*X.W, cy=-.5*X.H, ch=cw*.5;   // cucumber lying above the bowl, 3 slices
+    const cu=X.prop('../motion/parts/salad/cuke.png',.08,-.5,.4,'z-index:5'); const kn=X.prop('knife.png',0,0,.2,'transform-origin:80% 20%;z-index:7'); const kw=.2*X.W, kh=kw*1.036;
+    const knPos=i=>({x:cx+(i+1)/3*cw-.03*kw, y:cy-kh*.95}); G.set(kn,{x:knPos(0).x,y:knPos(0).y,rotation:-18,opacity:0});
+    tl.call(()=>A('de-chop'),null,0).to(kn,{opacity:1,duration:.1},0);
+    const clones=[0,1,2].map(i=>{ const c=X.prop('../motion/parts/salad/cuke.png',.08,-.5,.4,'z-index:5;clip-path:inset(0 '+((2-i)/3*100)+'% 0 '+(i/3*100)+'%)'); return c; });
+    [.15,.4,.65].forEach((t,i)=>{ const kp=knPos(i); tl.to(kn,{x:kp.x,duration:.08},t-.2).to(kn,{y:kp.y+ch*1.05,rotation:-4,duration:.07,ease:'power2.in'},t-.07).to(kn,{y:kp.y,rotation:-18,duration:.12},t+.02);
+      tl.set(cu,{clipPath:`inset(0 0 0 ${(i+1)/3*100}%)`},t); const bx=X.W*.5-(cx+(i+.5)/3*cw);   // the slice that was cut off tumbles into the bowl
+      tl.to(clones[i],{x:bx,y:X.H*.75,rotation:25-i*20,opacity:0,duration:.55,ease:'power2.in'},t+.05);
+      const pcs=i===0?[0,1]:i===1?[2,3]:[4,5]; pcs.forEach((k,j)=>{ const d=L[k], at=t+.05+j*.12; tl.set(d,{opacity:1,y:-X.H*.55},at).to(d,{y:0,duration:.35,ease:'power2.in'},at).call(()=>A('pop'),null,at+.33).to(d,{scaleY:.93,scaleX:1.04,duration:.06,yoyo:true,repeat:1,transformOrigin:'50% 100%'},at+.35); }); });
+    tl.to(kn,{opacity:0,duration:.2},1.1).to(X.ov,{scale:1.05,duration:.2,yoyo:true,repeat:1,transformOrigin:'50% 100%'},1.6); },
+  // T-shirt: the two sleeves fold in, then the bottom folds up (cloth sounds), neat little parcel
+  foldShirt(el,tl,A,X,id){ X.part(id,'base'); const L=X.part(id,'L'), R=X.part(id,'R'), B=X.part(id,'B'); G.set([L,R,B],{transformPerspective:700});
+    tl.call(()=>A('de-cloth'),null,.1).to(L,{rotationY:180,duration:.6,ease:'power2.inOut'},.1).call(()=>A('de-cloth'),null,.9).to(R,{rotationY:-180,duration:.6,ease:'power2.inOut'},.9)
+      .call(()=>A('de-cloth'),null,1.8).to(B,{rotationX:-180,duration:.8,ease:'power2.inOut'},1.8).call(()=>A('pop'),null,2.65).to(X.ov,{scale:1.05,duration:.15,yoyo:true,repeat:1,transformOrigin:'50% 50%'},2.65); },
+  // skateboard: rolls in place, ollies (nose up, hop, lands with a clack) and rolls off
+  skateRoll(el,tl,A){ const w=wmW(); tl.call(()=>A('de-skate'),null,0).to(el,{x:w*.18,duration:.8,ease:'power1.in'},0).to(el,{y:-70,rotation:-14,transformOrigin:'25% 100%',duration:.28,ease:'power2.out'},.8).call(()=>A('whoosh'),null,.8)
+    .to(el,{y:0,rotation:0,duration:.25,ease:'power2.in'},1.08).call(()=>A('pop'),null,1.33).to(el,{x:w*1.0,duration:.9,ease:'power2.in'},1.35); },
+  // glass of water: lifted to the mouth, three sips (level drops), put down empty
+  waterDrink(el,tl,A,X,id){ X.part(id,'base'); const lq=X.part(id,'liquid'); const o={v:0};
+    tl.to(X.ov,{y:-X.H*.1,rotation:-8,transformOrigin:'50% 100%',duration:.45,ease:'power2.out'},0);
+    for(let i=0;i<3;i++){ const at=.5+i*.75; tl.call(()=>A('gulp'),null,at).to(X.ov,{rotation:-24,duration:.3,ease:'power2.inOut'},at).to(o,{v:i===2?100:28+(i+1)*24,duration:.4,onUpdate:()=>{ lq.style.clipPath=`inset(${o.v}% 0 0 0)`; }},at+.05).to(X.ov,{rotation:-8,duration:.3},at+.4); }
+    tl.to(X.ov,{y:0,rotation:0,duration:.4,ease:'power2.inOut'},2.8).call(()=>A('chime'),null,3.1); },
+  // zoo animals: elephant swings its trunk and trumpets, giraffe sways its neck and nods (and steps), lion roars
+  zooPlay(el,tl,A,X,id){ const el1=X.part(id,'elephant'), tr=X.part(id,'trunk'), gn=X.part(id,'gneck'), gb=X.part(id,'gbody'), li=X.part(id,'lion'); X.part(id,'base');
+    tl.call(()=>A('de-trumpet'),null,0).to(tr,{rotation:55,duration:.4,ease:'power2.out'},0).to(el1,{scale:1.05,transformOrigin:'50% 100%',duration:.25,yoyo:true,repeat:1},.35).to(tr,{rotation:0,duration:.4},1.0)
+      .call(()=>A('de-squeak2'),null,1.4).to(gn,{rotation:-9,duration:.35,yoyo:true,repeat:3,ease:'sine.inOut'},1.4).to(gb,{y:-3,duration:.18,yoyo:true,repeat:7,ease:'sine.inOut'},1.4).to(gn,{y:-3,duration:.18,yoyo:true,repeat:7,ease:'sine.inOut'},1.4)
+      .call(()=>A('de-roar'),null,2.9).to(li,{scale:1.16,rotation:-3,transformOrigin:'50% 80%',duration:.2,ease:'power2.out'},2.9).to(li,{scale:1,rotation:0,duration:.6,ease:'elastic.out(1,.5)'},3.15); },
+  // ---- batch 2 (Ahmed 2026-12-08): characters, greeting scenes, colours, numbers, other German words ----
+  // boy waves (Hallo) / waves bye and walks away (Tschüss)
+  handWave(el,tl,A,X,id){ const pre=X.part(id,'pre'), a1=X.part(id,'a1'), a2=X.part(id,'a2'), post=X.part(id,'post');
+    tl.call(()=>A('flutter'),null,0).to(a1,{rotation:20,duration:.2,yoyo:true,repeat:9,ease:'sine.inOut'},0).to(post,{rotation:4,duration:.4,yoyo:true,repeat:4,ease:'sine.inOut'},0).to([pre,a1,a2,post],{y:-X.H*.03,duration:.2,yoyo:true,repeat:1},.1).call(()=>A('boing'),null,.1);
+    if(id==='de-tschuess') tl.call(()=>A('whoosh'),null,2.2).to(X.ov,{x:innerWidth*.6,duration:.9,ease:'power2.in'},2.2).to(X.ov,{y:-X.H*.03,duration:.12,yoyo:true,repeat:7},2.2); },
+  // "Ich": the hand taps the chest, the head nods, a little hop
+  ichTap(el,tl,A,X,id){ const pre=X.part(id,'pre'), a1=X.part(id,'a1'), a2=X.part(id,'a2'), post=X.part(id,'post');
+    for(let i=0;i<3;i++){ const at=i*.55; tl.call(()=>A('pop'),null,at+.12).to(a1,{rotation:-12,x:X.W*.04,duration:.12,ease:'power2.out'},at).to(a1,{rotation:0,x:0,duration:.18},at+.12).to(post,{rotation:i%2?-5:5,y:X.H*.01,duration:.15,yoyo:true,repeat:1},at).to([pre,a1,a2,post],{y:-X.H*.025,duration:.12,yoyo:true,repeat:1},at+.28); } },
+  // "Du": the first boy points at the second, who hops with joy
+  duPoint(el,tl,A,X,id){ const L=['b0pre','b0a1','b0a2','b0post','b1pre','b1a1','b1a2','b1post'].map(n=>X.part(id,n)); const [,a1,,p0,b1pre,b1a1,b1a2,b1post]=L;
+    for(let i=0;i<3;i++){ const at=i*.6; tl.call(()=>A('pop'),null,at).to(a1,{x:X.W*.05,duration:.15,ease:'power2.out'},at).to(a1,{x:0,duration:.25},at+.15).to(p0,{rotation:3,duration:.2,yoyo:true,repeat:1},at); }
+    tl.call(()=>A('boing'),null,.7).to([b1pre,b1a1,b1a2,b1post],{y:-X.H*.1,duration:.22,ease:'power2.out',yoyo:true,repeat:1},.7).call(()=>A('boing'),null,1.3).to([b1pre,b1a1,b1a2,b1post],{y:-X.H*.1,duration:.22,ease:'power2.out',yoyo:true,repeat:1},1.3); },
+  // greeting scenes: each shows the time of day, the little clock's hour hand moves to the time
+  greetMorning(el,tl,A,X,id){ X.ov.style.overflow='hidden'; X.ov.style.borderRadius='6.5%'; const g=n=>X.part(id,n), sky=g('sky'),rays=g('rays'),sun=g('sun'),land=g('land'),roo=g('rooster'),dawn=g('dawn'),clk=g('clk'),hh=g('hh'),bd=g('border');
+    G.set([rays,sun],{y:X.H*.4}); G.set(dawn,{opacity:.65}); G.set(hh,{rotation:-60});
+    tl.call(()=>A('whoosh'),null,0).to([rays,sun],{y:0,duration:2.2,ease:'power1.out'},0).to(dawn,{opacity:0,duration:2.2},0).to(hh,{rotation:0,duration:2.2,ease:'power1.inOut'},0).to(rays,{rotation:25,duration:3.6,ease:'none'},0)
+      .call(()=>A('de-crow'),null,1.5).to(roo,{scale:1.08,rotation:-5,transformOrigin:'50% 100%',duration:.35,ease:'power2.out'},1.5).to(roo,{scale:1,rotation:0,duration:.5,ease:'elastic.out(1,.5)'},2.4); },
+  greetDay(el,tl,A,X,id){ X.ov.style.overflow='hidden'; X.ov.style.borderRadius='6.5%'; const g=n=>X.part(id,n), sky=g('sky'),sun=g('sun'),cloud=g('cloud'),land=g('land'),house=g('house'),tree=g('tree'),birds=g('birds'),clk=g('clk'),hh=g('hh'),bd=g('border');
+    G.set(hh,{rotation:-90}); G.set(birds,{x:-X.W*.35});
+    tl.to(hh,{rotation:0,duration:2.4,ease:'power1.inOut'},0).to(sun,{rotation:360,duration:3.4,ease:'none'},0).to(sun,{scale:1.1,duration:.8,yoyo:true,repeat:3,ease:'sine.inOut'},0).to(cloud,{x:X.W*.3,duration:3.4,ease:'none'},0)
+      .call(()=>A('de-chirp'),null,.4).to(birds,{x:X.W*1.2,duration:2.6,ease:'none'},.3).to(birds,{y:-X.H*.04,duration:.3,yoyo:true,repeat:7,ease:'sine.inOut'},.3).call(()=>A('de-chirp'),null,1.6).to(tree,{rotation:3,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},0); },
+  greetEvening(el,tl,A,X,id){ X.ov.style.overflow='hidden'; X.ov.style.borderRadius='6.5%'; const g=n=>X.part(id,n), sky=g('sky'),sun=g('sun'),sea=g('sea'),glint=g('glint'),dusk=g('dusk'),palm=g('palm'),clk=g('clk'),hh=g('hh'),bd=g('border');
+    G.set(dusk,{opacity:0}); G.set(hh,{rotation:-90});
+    tl.call(()=>A('de-waves'),null,0).to(sun,{y:X.H*.3,duration:3.2,ease:'power1.in'},0).to(dusk,{opacity:.5,duration:3.2},0).to(hh,{rotation:0,duration:3.2,ease:'power1.inOut'},0).to(glint,{scaleX:1.25,duration:.4,yoyo:true,repeat:7,ease:'sine.inOut'},0).to(palm,{rotation:1.8,duration:.8,yoyo:true,repeat:3,ease:'sine.inOut',transformOrigin:'50% 100%'},0); },
+  greetNight(el,tl,A,X,id){ X.ov.style.overflow='hidden'; X.ov.style.borderRadius='6.5%'; const g=n=>X.part(id,n), bg=g('bg'),moon=g('moon'),stars=g('stars'),room=g('room'),zzz=g('zzz'),clk=g('clk'),hh=g('hh'),bd=g('border');
+    G.set(zzz,{opacity:0}); G.set(hh,{rotation:-60});
+    tl.call(()=>A('de-lullaby'),null,0).to(hh,{rotation:0,duration:2.2,ease:'power1.inOut'},0).to(moon,{scale:1.12,duration:.9,yoyo:true,repeat:3,ease:'sine.inOut'},0).to(stars,{opacity:.35,scale:1.08,duration:.45,yoyo:true,repeat:7,ease:'sine.inOut'},0)
+      .to(room,{scaleY:1.02,duration:.8,yoyo:true,repeat:3,ease:'sine.inOut'},0);
+    for(let i=0;i<3;i++) tl.fromTo(zzz,{opacity:0,y:X.H*.05},{opacity:1,y:-X.H*.06,duration:.8,ease:'power1.out'},i*1.1).to(zzz,{opacity:0,duration:.3},i*1.1+.8); },
+  // colour clouds: puff up and float
+  cloudPuff(el,tl,A){ tl.call(()=>A('pop')).to(el,{scale:1.18,y:-14,duration:.25,ease:'power2.out'}).to(el,{scale:1,x:18,y:0,duration:.8,ease:'sine.inOut'}).to(el,{x:-18,y:-10,duration:.9,ease:'sine.inOut'}).call(()=>A('chime'),null,'-=.4').to(el,{x:0,y:0,scale:1,duration:.6,ease:'elastic.out(1,.5)'}); },
+  // numbers: the number pops and that many stars burst around it, one per beat (zero: a "nothing" wobble)
+  numBurst(el,tl,A,X,id){ const N={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10}[id]||0; const num=X.layer(null,[.5,1]);
+    tl.call(()=>A('boing')).from(num,{scale:.6,duration:.4,ease:'back.out(2)'}); if(!N){ tl.to(num,{rotation:-8,duration:.1,yoyo:true,repeat:5},.4); return; }
+    for(let i=0;i<N;i++){ const a=-Math.PI/2+(i/N)*Math.PI*2, r=Math.max(X.W,X.H)*.42, st=document.createElement('div'); const sz=Math.min(X.W,X.H)*.16;
+      st.style.cssText=`position:absolute;left:${X.W/2-sz/2}px;top:${X.H/2-sz/2}px;width:${sz}px;height:${sz}px;background:#f6cf4a;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:0;z-index:7`; X.ov.appendChild(st);
+      const at=.45+i*.17; tl.call(()=>A('chime',1+i*.07),null,at).fromTo(st,{opacity:1,scale:.2,x:0,y:0},{opacity:1,scale:1,x:Math.cos(a)*r,y:Math.sin(a)*r,duration:.3,ease:'back.out(2)'},at).to(st,{opacity:0,duration:.3},at+.55); } },
+  // yoghurt: the cup wobbles like jelly
+  jelly(el,tl,A){ G.set(el,{transformOrigin:'50% 100%'}); for(let i=0;i<3;i++) tl.call(()=>A('plop')).to(el,{scaleY:.86,scaleX:1.1,duration:.1}).to(el,{scaleY:1.06,scaleX:.96,duration:.14}).to(el,{scaleY:1,scaleX:1,duration:.2,ease:'elastic.out(1,.4)'}); tl.call(()=>A('chime')); },
+  // xylophone: the seven bars hop one after another, each with its own note (do re mi fa sol la si)
+  // colour drop falls to the ground and splats («تش»)
+  paintDrop(el,tl,A,X,id){ const sp=X.part(id,'splat'), dr=X.part(id,'drop',3); G.set(sp,{scale:0,opacity:0}); G.set(dr,{y:-X.H*.75,opacity:1});
+    for(let i=0;i<2;i++){ tl.to(dr,{y:0,duration:.42,ease:'power2.in'}).call(()=>A('de-splat')).set(dr,{opacity:0}).set(sp,{opacity:1,scale:0}).to(sp,{scale:1.15,duration:.22,ease:'power3.out'}).to(sp,{scale:1,duration:.4,ease:'elastic.out(1,.4)'}).to(sp,{scale:1.04,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'}); if(i===0) tl.to(sp,{opacity:0,scale:.85,duration:.35,delay:.2}).set(dr,{opacity:1,y:-X.H*.75}); } },
+  // yoghurt: spoon scoops it and brings it to the mouth, three spoonfuls
+  eatYogurt(el,tl,A,X,id){ X.part(id,'cup'); const yg=X.part(id,'yog'), sc=X.part(id,'scoop',6), sp=X.part(id,'spoon',5); G.set(sc,{opacity:0}); 
+    const H=X.H, W=X.W; sc.style.transformOrigin=sp.style.transformOrigin; G.set([sp,sc],{rotation:-18,x:W*.04,y:-H*.03});
+    for(let i=0;i<3;i++){ tl.to([sp,sc],{rotation:6,x:0,y:H*.02,duration:.35,ease:'power2.inOut'}).call(()=>A('de-clink')).set(sc,{opacity:1}).to(yg,{y:(i+1)*H*.045,scaleX:1-(i+1)*.05,scaleY:1-(i+1)*.1,duration:.2},'<')
+      .to([sp,sc],{x:-W*.16,y:-H*.2,rotation:-34,duration:.55,ease:'power2.out'}).call(()=>A('de-yum')).to([sp,sc],{x:-W*.18,y:-H*.22,rotation:-24,duration:.12,yoyo:true,repeat:1}).set(sc,{opacity:0})
+      .to([sp,sc],{x:W*.04,y:-H*.03,rotation:-18,duration:.35,ease:'power2.inOut'}); } },
+  // cake: a wedge is cut, lifted and eaten
+  cakeSlice(el,tl,A,X,id){ X.part(id,'plate'); X.part(id,'cake'); const w=X.part(id,'wedge',3), H=X.H, W=X.W;
+    tl.call(()=>A('de-cutlery')).to(w,{x:W*.1,y:H*.06,rotation:6,duration:.45,ease:'power2.out'}).to(w,{x:W*.02,y:-H*.42,rotation:-14,scale:.8,duration:.6,ease:'power2.inOut'}).call(()=>A('de-eat')).to(w,{scale:.55,x:W*.0,y:-H*.5,duration:.25,yoyo:true,repeat:1}).call(()=>A('de-yum')).to(w,{scale:0,opacity:0,duration:.25}).to({}, {duration:.3}); },
+  // xylophone: two real mallets strike the bars one after another
+  xyloMallets(el,tl,A,X,id){ X.part(id,'base'); const rates=[1,1.122,1.26,1.335,1.498,1.682,1.888], bars=[0,1,2,3,4,5,6].map(i=>X.part(id,'b'+i)); const mL=X.part(id,'mL',5), mR=X.part(id,'mR',5), H=X.H;
+    G.set(mL,{rotation:0}); G.set(mR,{rotation:0}); const hit=(px,i)=>{ const dx=70+56*i-px; return Math.asin(Math.max(-.98,Math.min(.98,dx/196)))*180/Math.PI; };
+    const rest={L:-36,R:36};
+    for(let i=0;i<7;i++){ const L=i<4, m=L?mL:mR, px=L?170:310, a=hit(px,i)-(L?rest.L:rest.R), up=a+(L?-14:14);
+      tl.to(m,{rotation:up,duration:.18,ease:'power2.out'}).to(m,{rotation:a,duration:.09,ease:'power3.in'}).call(()=>A('de-marimba',rates[i])).to(bars[i],{y:H*.025,duration:.06},'<').to(bars[i],{y:0,duration:.25,ease:'bounce.out'}).to(m,{rotation:up,duration:.12},'<'); }
+    tl.to([mL,mR],{rotation:0,duration:.4,ease:'power2.inOut'}); },
+  // yacht: waves roll, boat rocks, sail billows, flag flutters, then sails away
+  yachtSail(el,tl,A,X,id){ const bk=X.part(id,'back'), bt=X.part(id,'boat'), sl=X.part(id,'sails'), fl=X.part(id,'flag'), fr=X.part(id,'front',6), W=X.W;
+    const boat=[bt,sl,fl]; tl.call(()=>A('de-waves'),null,0).to(boat,{rotation:4,y:3,duration:.55,yoyo:true,repeat:5,ease:'sine.inOut'},0).to(fr,{x:6,duration:.55,yoyo:true,repeat:5,ease:'sine.inOut'},0).to(bk,{x:-6,duration:.55,yoyo:true,repeat:5,ease:'sine.inOut'},0)
+      .to(sl,{scaleX:1.06,duration:.4,yoyo:true,repeat:6,ease:'sine.inOut'},0).to(fl,{rotation:12,duration:.2,yoyo:true,repeat:13,ease:'sine.inOut'},0)
+      .call(()=>A('de-ship'),null,3.2).to(boat,{x:W*.9,rotation:2,duration:1.4,ease:'power2.in'},3.2); },
+  // ---- batch 4: every remaining German word, own drawing + meaning-based motion
+  iceLick(el,tl,A,X,id){ const cone=X.part(id,'cone'), c2=X.part(id,'sc2'), c1=X.part(id,'sc1'), dr=X.part(id,'drip'), tg=X.part(id,'tongue',5), H=X.H, W=X.W; G.set(tg,{opacity:0});
+    for(let i=0;i<3;i++){ tl.set(tg,{opacity:1,x:W*.12,y:H*.1,rotation:0}).to(tg,{x:-W*.02,y:-H*.22,rotation:-12,duration:.35,ease:'power1.inOut'}).call(()=>A('de-yum')).to(c1,{scale:1-(i+1)*.2,y:(i+1)*H*.025,duration:.3},'<').to(tg,{x:W*.12,y:H*.1,duration:.3}).set(tg,{opacity:0}); if(i===1) tl.to(dr,{y:H*.14,scaleY:1.25,duration:.5,ease:'power1.in'},'<').to(dr,{opacity:0,duration:.15}); }
+    tl.call(()=>A('de-eat')).to([c1,c2],{rotation:-4,duration:.12,yoyo:true,repeat:1}); },
+  bananaPeel(el,tl,A,X,id){ const fr=X.part(id,'fruit'), pl=X.part(id,'peelL',3), pr=X.part(id,'peelR',3), st=X.part(id,'stem',4), H=X.H; const o={v:0};
+    tl.call(()=>A('de-crinkle')).to(pl,{rotation:-52,duration:.7,ease:'power2.out'}).to(pr,{rotation:52,duration:.7,ease:'power2.out'},'<.1');
+    for(let i=1;i<=3;i++) tl.call(()=>A('de-eat')).to(o,{v:i*26,duration:.3,onUpdate:()=>{ fr.style.clipPath=`inset(${o.v}% 0 0 0)`; }}).to(st,{y:i*H*.09,duration:.3},'<').to([pl,pr],{y:i*H*.02,duration:.3},'<').call(()=>A('de-yum')); tl.set(st,{opacity:0}); },
+  clownHonk(el,tl,A,X,id){ const body=X.part(id,'body'), face=X.part(id,'face'), hair=X.part(id,'hair'), bow=X.part(id,'bow'), hat=X.part(id,'hat'), nose=X.part(id,'nose',5), H=X.H;
+    for(let i=0;i<3;i++){ tl.call(()=>A('de-squeak2',1+i*.12)).to(nose,{scale:1.7,duration:.1,ease:'power2.out'}).to(face,{scaleY:.96,duration:.1},'<').to(nose,{scale:1,duration:.3,ease:'elastic.out(1,.4)'}).to(face,{scaleY:1,duration:.2},'<').to(hair,{rotation:i%2?6:-6,duration:.15,yoyo:true,repeat:1},'<').to(bow,{scale:1.15,duration:.1,yoyo:true,repeat:1},'<'); }
+    tl.call(()=>A('de-trumpet')).to(hat,{y:-H*.3,rotation:40,duration:.35,ease:'power2.out'}).to(hat,{y:0,rotation:0,duration:.4,ease:'bounce.out'}); },
+  dolphinJump(el,tl,A,X,id){ const bk=X.part(id,'back'), d=X.part(id,'dolphin'), dp=X.part(id,'drops',4), fr=X.part(id,'front',6), W=X.W, H=X.H; G.set(dp,{opacity:0}); G.set(d,{x:-W*.45,y:H*.35,rotation:-50});
+    tl.to([bk,fr],{x:8,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},0).call(()=>A('de-dive'),null,.1).to(d,{x:-W*.02,y:-H*.1,rotation:-8,duration:.7,ease:'power2.out'},.1).to(d,{x:W*.4,y:H*.4,rotation:55,duration:.7,ease:'power2.in'}).call(()=>A('de-splash'),null,'-=.2')
+      .set(dp,{opacity:1,x:W*.3,y:0,scale:.4}).to(dp,{y:-H*.2,scale:1,duration:.3,ease:'power2.out'}).to(dp,{y:H*.1,opacity:0,duration:.35,ease:'power2.in'}).to({}, {duration:.3}); },
+  elephantTrumpet(el,tl,A,X,id){ const body=X.part(id,'body'), ear=X.part(id,'ear'), head=X.part(id,'head'), tusk=X.part(id,'tusk'), tr=X.part(id,'trunk',5);
+    tl.call(()=>A('de-trumpet'),null,.1).to(tr,{rotation:118,duration:.5,ease:'power2.out'},.1).to([head,tusk],{rotation:-5,duration:.5},.1).to(ear,{rotation:-14,duration:.12,yoyo:true,repeat:7,ease:'sine.inOut'},.2).to(body,{y:-4,duration:.1,yoyo:true,repeat:5},.4).to(tr,{rotation:0,duration:.6,ease:'power2.inOut'},1.5).to([head,tusk],{rotation:0,duration:.5},1.5); },
+  fishSwim(el,tl,A,X,id){ const tail=X.part(id,'tail'), body=X.part(id,'body'), fin=X.part(id,'fin'), bub=X.part(id,'bub',4), W=X.W, H=X.H; G.set(bub,{opacity:0});
+    tl.call(()=>A('bubble'),null,0).to(tail,{rotation:20,duration:.14,yoyo:true,repeat:17,ease:'sine.inOut'},0).to([tail,body,fin],{x:W*.75,y:-H*.05,duration:2.4,ease:'power1.in'},0).to([tail,body,fin],{y:H*.06,duration:.8,yoyo:true,repeat:2,ease:'sine.inOut'},0).to(fin,{rotation:8,duration:.2,yoyo:true,repeat:11},0)
+      .set(bub,{opacity:1,y:0,x:0},.2).to(bub,{y:-H*.3,x:W*.08,opacity:0,duration:1.2,ease:'power1.out'},.2).call(()=>A('de-flap'),null,1.2); },
+  gooseWaddle(el,tl,A,X,id){ const legs=X.part(id,'legs'), body=X.part(id,'body'), neck=X.part(id,'neck'), W=X.W; G.set([legs,body],{transformOrigin:'50% 92%'});
+    tl.to([legs,body],{rotation:8,duration:.22,yoyo:true,repeat:9,ease:'sine.inOut'},0).to([legs,body,neck],{x:W*.12,duration:2.2,ease:'none'},0).call(()=>A('de-goose'),null,.3).to(neck,{rotation:22,scaleY:1.08,duration:.35,yoyo:true,repeat:1},.3).to(neck,{rotation:-6,duration:.3,yoyo:true,repeat:1},1.2).to(neck,{rotation:22,duration:.3,yoyo:true,repeat:1},1.7); },
+  hedgeCurl(el,tl,A,X,id){ const sp=X.part(id,'spikes'), body=X.part(id,'body'), feet=X.part(id,'feet'), W=X.W; G.set([sp,body,feet],{transformOrigin:'55% 70%'});
+    tl.call(()=>A('de-rustle'),null,0).to(sp,{scale:1.1,duration:.15,yoyo:true,repeat:5},0).to(body,{x:-3,duration:.08,yoyo:true,repeat:9},0)
+      .to(feet,{opacity:0,duration:.2},1).to(body,{scaleX:.7,x:W*.1,duration:.35,ease:'power2.in'},1).to(sp,{scale:1.12,duration:.35},1).call(()=>A('de-rustle'),null,1.4).to([sp,body],{rotation:360,x:'+='+W*.35,duration:1.1,ease:'power1.inOut'},1.4); },
+  boyCheer(el,tl,A,X,id){ const legs=X.part(id,'legs'), body=X.part(id,'body'), aL=X.part(id,'armL'), aR=X.part(id,'armR'), head=X.part(id,'head'), H=X.H; const grp=[body,aL,aR,head];
+    tl.call(()=>A('de-cheer'),null,0).to(aL,{rotation:125,duration:.3,ease:'back.out(2)'},0).to(aR,{rotation:-125,duration:.3,ease:'back.out(2)'},0);
+    for(let i=0;i<3;i++) tl.call(()=>A('boing',1+i*.1),null,.4+i*.5).to(grp,{y:-H*.1,duration:.22,ease:'power2.out'},.4+i*.5).to(legs,{scaleY:.9,transformOrigin:'50% 100%',duration:.22},.4+i*.5).to(grp,{y:0,duration:.22,ease:'power2.in'},.62+i*.5).to(legs,{scaleY:1,duration:.22},.62+i*.5);
+    tl.to(head,{rotation:8,duration:.12,yoyo:true,repeat:5},.4); },
+  catMeow(el,tl,A,X,id){ const tail=X.part(id,'tail'), body=X.part(id,'body'), head=X.part(id,'head'), mo=X.part(id,'mouth',5); G.set(mo,{scaleY:0,transformOrigin:'50% 0%'});
+    tl.to(tail,{rotation:18,duration:.35,yoyo:true,repeat:7,ease:'sine.inOut'},0).to([head,mo],{rotation:-8,y:-6,duration:.3},.2).to(mo,{scaleY:1,duration:.15},.4).call(()=>A('de-meow'),null,.4).to(mo,{scaleY:.5,duration:.2,yoyo:true,repeat:5},.6).to(mo,{scaleY:0,duration:.15},1.9).to([head,mo],{rotation:0,y:0,duration:.3},1.9); },
+  lionRoar(el,tl,A,X,id){ const mane=X.part(id,'mane'), head=X.part(id,'head'), jaw=X.part(id,'jaw',5); G.set(jaw,{scaleY:0,transformOrigin:'50% 0%'}); const g=[mane,head,jaw];
+    tl.call(()=>A('de-roar'),null,.1).to(jaw,{scaleY:1,duration:.3,ease:'power2.out'},.1).to(g,{scale:1.1,duration:.3},.1).to(g,{x:6,duration:.06,yoyo:true,repeat:15},.45).to(mane,{scale:1.16,duration:.2,yoyo:true,repeat:3},.5).to(jaw,{scaleY:0,duration:.3},1.8).to(g,{scale:1,x:0,duration:.3},1.8); },
+  mouseSniff(el,tl,A,X,id){ const tail=X.part(id,'tail'), body=X.part(id,'body'), head=X.part(id,'head'), ear=X.part(id,'ear',4), nose=X.part(id,'nose',5), W=X.W, all=[tail,body,head,ear,nose];
+    tl.to(ear,{rotation:-12,duration:.12,yoyo:true,repeat:7},0).to(nose,{scale:1.3,duration:.1,yoyo:true,repeat:9},0).to(head,{rotation:-5,duration:.3,yoyo:true,repeat:3},0).to(tail,{rotation:10,duration:.25,yoyo:true,repeat:5},0).call(()=>A('de-squeak2',1.3),null,.6)
+      .to(all,{x:-W*.9,duration:.9,ease:'power2.in'},1.4).to(all,{y:-6,duration:.09,yoyo:true,repeat:9},1.4); },
+  noseSniff(el,tl,A,X,id){ const face=X.part(id,'face'), nose=X.part(id,'nose',3), fl=X.part(id,'flower',4), pol=X.part(id,'pollen',5), W=X.W, H=X.H; G.set(pol,{opacity:0});
+    tl.to(fl,{x:W*.27,y:-H*.2,rotation:-20,duration:.5,ease:'power2.out'},0);
+    for(let i=0;i<3;i++) tl.call(()=>A('whoosh',1.8),null,.5+i*.35).to(nose,{scale:1.1,duration:.12,yoyo:true,repeat:1},.5+i*.35).to(fl,{rotation:-8+i*-6,duration:.15,yoyo:true,repeat:1},.5+i*.35);
+    tl.call(()=>A('de-sneeze'),null,1.7).to(face,{rotation:-5,duration:.2},1.5).to([face,nose],{rotation:6,y:H*.02,duration:.1},1.75).to(nose,{scale:1.2,duration:.1},1.75).set(pol,{opacity:1,x:0,y:0},1.75).to(pol,{x:W*.2,y:H*.18,opacity:0,duration:.6},1.75).to([face,nose],{rotation:0,y:0,scale:1,duration:.3},2); },
+  sunRise(el,tl,A,X,id){ const rays=X.part(id,'rays'), sun=X.part(id,'sun'), hill=X.part(id,'hill',5), H=X.H; G.set([rays,sun],{y:H*.45});
+    tl.call(()=>A('de-magic'),null,0).to([rays,sun],{y:0,duration:1.3,ease:'power2.out'},0).to(rays,{rotation:90,duration:3,ease:'none'},0).to(sun,{scale:1.08,duration:.4,yoyo:true,repeat:3,ease:'sine.inOut'},1.3).to(rays,{scale:1.1,duration:.4,yoyo:true,repeat:3},1.3); },
+  phoneRing(el,tl,A,X,id){ const body=X.part(id,'body'), scr=X.part(id,'scr'), wl=X.part(id,'wl'), wr=X.part(id,'wr'); G.set([wl,wr],{opacity:0}); G.set(wl,{transformOrigin:'100% 50%'}); G.set(wr,{transformOrigin:'0% 50%'});
+    tl.call(()=>A('de-phone'),null,0).to([body,scr],{rotation:5,duration:.06,yoyo:true,repeat:39,ease:'none'},0).to(scr,{scale:1.1,duration:.2,yoyo:true,repeat:9},0);
+    for(let i=0;i<4;i++) tl.set([wl,wr],{opacity:1,scale:.7},i*.7).to([wl,wr],{scale:1.15,opacity:0,duration:.6},i*.7); },
+  clockAlarm(el,tl,A,X,id){ const legs=X.part(id,'legs'), bl=X.part(id,'bellL'), br=X.part(id,'bellR'), face=X.part(id,'face'), hh=X.part(id,'hh'), mh=X.part(id,'mh');
+    tl.call(()=>A('de-tick'),null,0).to(mh,{rotation:720,duration:1.6,ease:'power1.inOut'},0).to(hh,{rotation:60,duration:1.6,ease:'power1.inOut'},0).call(()=>A('de-alarm'),null,1.7).to([bl],{rotation:-16,x:-4,duration:.07,yoyo:true,repeat:21},1.7).to([br],{rotation:16,x:4,duration:.07,yoyo:true,repeat:21},1.7).to([face,legs,hh,mh],{x:3,duration:.05,yoyo:true,repeat:30},1.7); },
+  fatherWave(el,tl,A,X,id){ const legs=X.part(id,'legs'), body=X.part(id,'body'), aL=X.part(id,'armL'), head=X.part(id,'head'), aR=X.part(id,'armR'), ht=X.part(id,'heart',5), H=X.H, W=X.W; G.set(ht,{opacity:0});
+    tl.call(()=>A('flutter'),null,.1).to(aR,{rotation:-14,duration:.2,yoyo:true,repeat:8,ease:'sine.inOut'},.1).to(head,{rotation:4,duration:.4,yoyo:true,repeat:3},.1).to(aL,{rotation:-4,duration:.4,yoyo:true,repeat:3},.1)
+      .call(()=>A('pop'),null,1).set(ht,{opacity:1,y:0,scale:.3},1).to(ht,{y:-H*.08,scale:1.1,duration:.8,ease:'power2.out'},1).to(ht,{opacity:0,duration:.3},1.7); },
+  xyloPlay(el,tl,A,X,id){ const cx=[.115,.25,.385,.52,.656,.79,.92], hw=.065, rates=[1,1.122,1.26,1.335,1.498,1.682,1.888], rs=cx.map(c=>wmRect(c-hw,0,c+hw,.78));
+    X.layer(wmHoles(rs)); const bars=rs.map((r,i)=>X.layer(wmPoly(r),[cx[i],.4]));
+    cx.forEach((c,i)=>{ const at=i*.38; tl.call(()=>A('chime',rates[i]),null,at).to(bars[i],{y:-X.H*.06,duration:.12,ease:'power2.out'},at).to(bars[i],{y:0,duration:.2,ease:'bounce.out'},at+.12); });
+    X.layer(wmPoly(wmRect(0,.78,1,1))); },
+  // yacht: rocks on the waves, then sails off
+  rockBoat(el,tl,A){ G.set(el,{transformOrigin:'50% 90%'}); tl.call(()=>A('de-waves'),null,0).to(el,{rotation:6,y:4,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},0).call(()=>A('whoosh'),null,2.6).to(el,{x:innerWidth*.9,rotation:3,duration:1.3,ease:'power2.in'},2.6); }
 };
 // put the picture back (after the motion, once the word has been said): a picture that left the screen fades back in
 function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; } if(WM.hid){ WM.hid.style.visibility=''; WM.hid=null; }
   if(!el) return; WM.el=null; G.killTweensOf(el); G.set(el,{clearProps:'transform,opacity,clipPath,visibility'}); el.style.webkitMaskImage=el.style.maskImage=''; el.style.webkitMaskComposite=el.style.maskComposite='';
   if(fade&&anim) G.fromTo(el,{opacity:0},{opacity:1,duration:.35}); }
-const WM_PARTS=new Set(['fingers','crawl','flex','flex2','bowShot','byeBye','reachArms','rubBack','bagBook','bagFill']);
+const WM_PARTS=new Set(['iceLick','bananaPeel','clownHonk','dolphinJump','elephantTrumpet','fishSwim','gooseWaddle','hedgeCurl','boyCheer','catMeow','lionRoar','mouseSniff','noseSniff','sunRise','phoneRing','clockAlarm','fatherWave','paintDrop','eatYogurt','cakeSlice','xyloMallets','yachtSail','handWave','ichTap','duPoint','greetMorning','greetDay','greetEvening','greetNight','numBurst','xyloPlay','packOpen','carDrive','chocoEat','dogBark','doorOpen','bushRustle','quarkStir','rainbowDraw','saladChop','foldShirt','waterDrink','zooPlay','fingers','crawl','flex','flex2','bowShot','byeBye','reachArms','rubBack','bagBook','bagFill']);
 // run motion type t on element el (the picture <img>, or a stage <div> with data-src); id = the picture id (some motions differ per picture). Resolves when over (never longer than 5 s)
-async function wmRun(t,el,id){ if(!WMM[t]) return; wordMotionReset(false);
-  await Promise.all((WM_SFX[t]||[]).map(wmBuf)); WM.el=el; let X=null;
+// iPhone silent switch mutes WebAudio unless the page audio session is "playback" and a silent <audio> is playing (same logic as de-motion/sonnet/src/audio.js); done once, inside the tap that starts a motion
+let WM_UNL=false; function wmUnlock(){ if(WM_UNL) return; WM_UNL=true; try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} try{ const a=document.createElement('audio'); a.setAttribute('playsinline',''); a.loop=true; a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(()=>{}); window._wmKeep=a; }catch(e){} }
+async function wmRun(t,el,id,xs){ wmUnlock(); if(!WMM[t]) return; wordMotionReset(false);
+  await Promise.all((WM_SFX[t]||[]).concat(xs||[]).map(wmBuf)); WM.el=el; let X=null;
   if(WM_PARTS.has(t)){ const nat=await wmNat(el); if(!nat) return; WM.pjv=await wmPJ(); const pj=WM.pjv[id]; if(pj) await Promise.all(['base',...Object.keys(pj.parts)].map(n=>new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=ok; i.src=`data/motion/parts/${id}/${n}.png`; }))); X=wmParts(el,nat); if(t==='bagFill'||t==='bagBook') await Promise.all([...X.ov.querySelectorAll('img')].map(i=>i.decode&&i.decode().catch(()=>0))); }
   return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](el,tl,wmPlay,X,id); }catch(e){ console.warn('motion',e); ok(); } setTimeout(ok,5000); }); }
+// ---- animated items drawn as own SVG parts + GSAP (render:'svg', data/pics/animated/svg/<file>.js builds window.ANIM_SVG[key]={svg(),build(root,A)}); the item's still frame is the picture on screen, the SVG is laid exactly over it ----
+const WM_SVGJS={};
+const wmSvgLoad=n=>WM_SVGJS[n]||(WM_SVGJS[n]=new Promise(ok=>{ const s=document.createElement('script'); s.src='data/pics/animated/svg/'+n+'.js'; s.onload=()=>ok(window.ANIM_SVG); s.onerror=()=>ok(null); document.head.appendChild(s); }));
+async function wmSvgRun(it,el){ wmUnlock(); const [lib]=await Promise.all([wmSvgLoad(it.svg),Promise.all((it.sfx||[]).map(wmBuf))]); const d=lib&&lib[it.key]; if(!d) return; wordMotionReset(false); WM.el=el;
+  const nat=await wmNat(el); if(!nat) return; const X=wmParts(el,nat), c=it.crop||[0,0,1,1];
+  const root=document.createElement('div'); root.style.cssText='position:absolute;inset:0;overflow:visible;pointer-events:none'; X.ov.appendChild(root); root.innerHTML=d.svg();
+  const s=root.querySelector('svg'), fw=X.W/(c[2]-c[0]), fh=X.H/(c[3]-c[1]); s.setAttribute('width',fw); s.setAttribute('height',fh); s.style.cssText=`position:absolute;left:${-c[0]*fw}px;top:${-c[1]*fh}px;overflow:visible`;
+  return new Promise(ok=>{ const tl=d.build(root,wmPlay); WM.tl=tl; tl.eventCallback('onComplete',ok); tl.play(0); setTimeout(ok,10500); }); }
 // the reward: resolves when the movement is over
 async function wordMotion(v,img){ if(!anim||!img||!v||!G) return;
   if(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='en-al') return;   // Ahmed 2026-12-07: English AL pictures are cut from the book, so they never move
   if(/^al-u\d+l\d+-/.test(String(v.img||'').split('/').pop())) return;
-  const cat=await wmLoad().catch(()=>null); if(!cat) return; const id=wmId(v.img), t=cat[id]; if(!t||!WMM[t]) return; return wmRun(t,img,id); }
+  const cat=await wmLoad().catch(()=>null); if(!cat) return; const r=wmResolve(v); if(r.item&&r.item.render==='svg') return wmSvgRun(r.item,img); if(!r.t||!WMM[r.t]) return; return wmRun(r.t,img,r.id,r.sfx); }   // only here: after the word is written right (vWin), never anywhere else
+// ===== German vocab batch 5 (2026-12-08): Fluent pictures (MIT) + lively motions: anticipation, squash & stretch, particles (crumbs, drops, stars, confetti, bubbles, sound arcs). Sounds = Mixkit (data/motion/CREDITS.md)
+const WFX={
+  star:c=>`<path d="M0-9L2.6-2.8 9.4-2.8 3.9 1.2 6 8 0 3.9-6 8-3.9 1.2-9.4-2.8-2.6-2.8Z" fill="${c}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>`,
+  drop:c=>`<path d="M0-9C4-3 6 0 6 3A6 6 0 0 1-6 3C-6 0-4-3 0-9Z" fill="${c}"/><ellipse cx="-2" cy="2" rx="1.4" ry="2.4" fill="#fff" opacity=".7"/>`,
+  crumb:c=>`<path d="M-6-4L2-7 7-1 4 6-5 5Z" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width=".8"/>`,
+  heart:c=>`<path d="M0 8C-9 1-8-7-3-7-1-7 0-5 0-4 0-5 1-7 3-7 8-7 9 1 0 8Z" fill="${c}" stroke="#fff" stroke-width="1.2"/>`,
+  note:c=>`<path d="M-3 6a3.2 2.6 0 1 1 0-.2V-8l9 2.4v4l-6.5-1.6V6Z" fill="${c}" stroke="#fff" stroke-width=".8"/>`,
+  bubble:()=>`<circle r="8" fill="#dff4ff" fill-opacity=".45" stroke="#5ab8f0" stroke-width="1.6"/><circle cx="-3" cy="-3" r="2" fill="#fff"/>`,
+  puff:c=>`<g fill="${c}" opacity=".9"><circle cx="-4" cy="1" r="5"/><circle cx="3" cy="-1" r="6"/><circle cx="1" cy="4" r="4.5"/></g>`,
+  conf:c=>`<rect x="-5" y="-2.5" width="10" height="5" rx="1.2" fill="${c}"/>`,
+  leaf:c=>`<path d="M-7 3C-6-5 2-8 8-7 7 0 1 6-7 3Z" fill="${c}"/><path d="M-6 2L6-6" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`,
+  arc:c=>`<path d="M-3-8Q6 0-3 8" fill="none" stroke="#5a3a10" stroke-width="5" stroke-linecap="round" opacity=".35"/><path d="M-3-8Q6 0-3 8" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+  spark:c=>`<path d="M0-10V-3M0 3V10M-10 0H-3M3 0H10" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,
+};
+const CONF=['#ff5a5f','#ffc93c','#4cc9f0','#7bd389','#b388ff','#ff8fab'];
+// one particle (inline svg) in the overlay, centred at (x,y) = fractions of the picture, size s = fraction of the picture width
+function wfx(X,k,c,x,y,s,z){ const d=document.createElement('div'), px=s*X.W; d.style.cssText=`position:absolute;left:${x*X.W-px/2}px;top:${y*X.H-px/2}px;width:${px}px;height:${px}px;pointer-events:none;opacity:0;z-index:${z==null?20:z}`;
+  d.innerHTML=`<svg viewBox="-10 -10 20 20" style="width:100%;height:100%;display:block;overflow:visible">${WFX[k](c)}</svg>`; X.ov.appendChild(d); return d; }
+// burst: n particles fly out from (x,y) between angles a0..a1 (90 = up), then fall (g) and fade
+function wburst(X,tl,at,k,cols,x,y,n,o){ o=o||{}; const a0=o.a0==null?0:o.a0, a1=o.a1==null?360:o.a1, sp=o.sp||.4, s=o.s||.07, g=o.g==null?.3:o.g, dur=o.dur||.85;
+  for(let i=0;i<n;i++){ const a=(a0+(a1-a0)*(n>1?i/(n-1):.5)+(Math.random()-.5)*18)*Math.PI/180, r=sp*(.55+Math.random()*.6), d=wfx(X,k,cols[i%cols.length],x,y,s*(.7+Math.random()*.6),o.z);
+    const dx=Math.cos(a)*r*X.W, dy=-Math.sin(a)*r*X.W;
+    tl.set(d,{opacity:1,scale:.3,rotation:Math.random()*90},at).to(d,{x:dx,duration:dur,ease:'power2.out'},at).to(d,{y:dy,duration:dur*.5,ease:'power2.out'},at).to(d,{y:dy+g*X.H,duration:dur*.5,ease:'power2.in'},at+dur*.5)
+      .to(d,{scale:1,rotation:'+=200',duration:dur,ease:'none'},at).to(d,{opacity:0,duration:.25},at+dur-.25); } }
+// rising particles (bubbles, notes, hearts, smoke): from (x,y) float up and fade
+function wrise(X,tl,at,k,cols,x,y,n,o){ o=o||{}; for(let i=0;i<n;i++){ const t=at+i*(o.gap||.18), d=wfx(X,k,cols[i%cols.length],x+(Math.random()-.5)*(o.w||.1),y,(o.s||.08)*(.8+Math.random()*.4),o.z);
+    tl.set(d,{opacity:1,scale:.4},t).to(d,{y:-(o.h||.45)*X.H,x:(Math.random()-.5)*X.W*.15,scale:1.1,duration:o.dur||1,ease:'sine.out'},t).to(d,{opacity:0,duration:.3},t+(o.dur||1)-.3); } }
+// sound arcs: 3 arcs pulse outwards from (x,y); dir 1 = to the right, -1 = to the left
+function warcs(X,tl,at,x,y,dir,rep,c,s){ s=s||.1; for(let k=0;k<3;k++){ const d=wfx(X,'arc',c||'#fff',x+dir*k*s*.55,y,s*(1+k*.45)); if(dir<0) d.firstChild.style.transform='scaleX(-1)';
+    for(let r=0;r<(rep||2);r++){ const t=at+r*.45+k*.07; tl.to(d,{opacity:1,duration:.06},t).to(d,{opacity:0,duration:.22},t+.2); } } }
+// squash & stretch helpers on one element (origin at its feet)
+const wsquash=(tl,el,at,k)=>tl.to(el,{scaleY:1-.18*(k||1),scaleX:1+.12*(k||1),duration:.14,ease:'power2.out'},at).to(el,{scaleY:1,scaleX:1,duration:.3,ease:'elastic.out(1,.45)'},at+.14);
+function wjump(tl,el,at,h,o){ o=o||{}; tl.to(el,{scaleY:.82,scaleX:1.12,duration:.13,ease:'power2.out'},at).to(el,{y:-h,scaleY:1.1,scaleX:.93,rotation:o.rot||0,duration:.3,ease:'power2.out'},at+.13)
+  .to(el,{y:0,scaleY:1,scaleX:1,rotation:0,duration:.26,ease:'power2.in'},at+.43).to(el,{scaleY:.84,scaleX:1.12,duration:.07},at+.69).to(el,{scaleY:1,scaleX:1,duration:.3,ease:'elastic.out(1,.4)'},at+.76); return at+1.06; }
+// bites with tooth marks on a layer (mask), crumbs fly from each bite
+function wbites(X,tl,at,el,bites,snd,A,cols,gap){ const W=X.W,H=X.H,M=Math.max(W,H),arr=[];
+  const grad=(cx,cy,r)=>`radial-gradient(circle at ${cx}px ${cy}px,transparent ${r}px,#000 ${r+.6}px)`;
+  const apply=()=>{ const g=[]; arr.forEach(b=>{ g.push(grad(b.x*W,b.y*H,b.r)); if(b.r>4&&b.r<M) for(let t=0;t<7;t++){ const a=t*Math.PI*2/7+b.s; g.push(grad(b.x*W+Math.cos(a)*b.r*.95,b.y*H+Math.sin(a)*b.r*.95,b.r*.26)); } });
+    el.style.webkitMaskImage=el.style.maskImage=g.join(',')||'none'; el.style.webkitMaskComposite='source-in'; el.style.maskComposite='intersect'; };
+  bites.forEach((b,i)=>{ const o={x:b[0],y:b[1],r:0,s:i*.7}; arr.push(o); const t=at+i*(gap||.55);
+    tl.call(()=>A(snd),null,t).to(o,{r:M*(b[2]||.2),duration:.16,ease:'power2.out',onUpdate:apply},t).to(el,{rotation:(i%2?-1:1)*4,scale:.97,duration:.07,yoyo:true,repeat:1},t);
+    wburst(X,tl,t+.05,'crumb',cols,b[0],b[1],6,{sp:.25,s:.05,g:.35,dur:.6}); }); return at+bites.length*(gap||.55); }
+const wcf=(X,tl,at,x,y,n)=>wburst(X,tl,at,'conf',CONF,x==null?.5:x,y==null?.4:y,(n||16)+8,{a0:15,a1:165,sp:.75,s:.085,g:.7,dur:1.3});
+const wstars=(X,tl,at,n,c)=>{ for(let i=0;i<(n||5);i++){ const a=i/(n||5)*Math.PI*2, d=wfx(X,'star',c||'#ffd23f',.5+Math.cos(a)*.52,.5+Math.sin(a)*.5,.11); tl.set(d,{opacity:1,scale:0},at+i*.06).to(d,{scale:1.2,rotation:180,duration:.35,ease:'back.out(3)'},at+i*.06).to(d,{scale:0,opacity:0,duration:.3},at+i*.06+.5); } };
+function wEat(X,tl,A,id,cfg){ const P=X.layer(null,[.5,.9]); G.set(P,{transformOrigin:'50% 90%'});
+  tl.to(P,{y:-X.H*.06,rotation:-4,duration:.25,ease:'power2.out'},0).to(P,{y:0,rotation:0,duration:.2,ease:'power2.in'},.25);
+  const t=wbites(X,tl,.5,P,cfg.b,cfg.snd,A,cfg.c,cfg.gap); tl.call(()=>A('de-yum'),null,t).to(P,{scale:0,duration:.3,ease:'back.in(2)'},t); wstars(X,tl,t+.05,6); return t+.6; }
+Object.assign(WMM,{
+  fApple(el,tl,A,X,id){ wEat(X,tl,A,id,{snd:'de-bite-crunch',c:['#e2343c','#fff1d0','#ffe9b0'],b:[[1.05,.45,.24],[.82,.18,.22],[.8,.75,.24],[.52,.48,.3]]}); },
+  fPizza(el,tl,A,X,id){ wEat(X,tl,A,id,{snd:'de-bite-crisp',c:['#ffd27a','#e8443a','#f0b060'],b:[[1.02,1.02,.24],[.8,.78,.22],[.6,.55,.25],[.38,.35,.3]]}); },
+  fCheese(el,tl,A,X,id){ wEat(X,tl,A,id,{snd:'de-bite-soft',gap:.42,c:['#ffd84a','#ffe98a'],b:[[1.05,.55,.2],[.85,.3,.19],[.86,.82,.2],[.6,.55,.24],[.3,.55,.3]]}); },
+  fBread(el,tl,A,X,id){ wEat(X,tl,A,id,{snd:'de-bite-crisp',c:['#c98a4a','#f3d7a6'],b:[[1.05,.6,.24],[.82,.32,.24],[.8,.82,.24],[.5,.55,.3]]}); },
+  // birthday cake: flames flicker, a puff of air blows them out, smoke, party horn + confetti
+  fCake(el,tl,A,X,id){ X.part(id,'base'); const fl=X.part(id,'flames',3); G.set(fl,{transformOrigin:'50% 22%'});
+    tl.to(fl,{scaleY:1.15,scaleX:.92,duration:.12,yoyo:true,repeat:5,ease:'sine.inOut'},0).call(()=>A('de-blow'),null,.75);
+    const pf=wfx(X,'puff','#ffffff',-.05,.12,.18); tl.set(pf,{opacity:.95,scale:.4},.75).to(pf,{x:X.W*.6,scale:1.4,opacity:0,duration:.7,ease:'power1.out'},.75);
+    tl.to(fl,{skewX:-25,x:X.W*.03,duration:.2},.8).to(fl,{scale:0,opacity:0,duration:.25},1.05);
+    [.3,.5,.7].forEach((x,i)=>wrise(X,tl,1.15+i*.05,'puff',['#d9dde3'],x,.08,2,{s:.07,h:.3,dur:.9,gap:.2}));
+    tl.call(()=>A('de-partyhorn'),null,1.9).to(X.ov,{scale:1.06,duration:.15,yoyo:true,repeat:1},1.9); wcf(X,tl,1.95,.5,.3,22); tl.call(()=>A('de-bday-cheer'),null,2.4); },
+  // clown: honk-honk on the nose (it squeezes), then the circus horn, head wobbles, confetti
+  fClown(el,tl,A,X,id){ const b=X.part(id,'base'), n=X.part(id,'nose',3), both=[b,n]; G.set(both,{transformOrigin:'50% 95%'}); G.set(n,{transformOrigin:`${WM.pjv[id].parts.nose.pivot[0]*100}% ${WM.pjv[id].parts.nose.pivot[1]*100}%`});
+    for(let i=0;i<2;i++){ const t=.2+i*.5; tl.call(()=>A('de-clown-nose'),null,t).to(n,{scale:2.4,duration:.1,ease:'power2.out'},t).to(n,{scale:1,duration:.35,ease:'elastic.out(1,.35)'},t+.18).to(b,{scaleY:.94,duration:.08,yoyo:true,repeat:1},t); }
+    tl.call(()=>A('de-clown-horns'),null,1.3).to(both,{rotation:10,duration:.13,yoyo:true,repeat:5,ease:'sine.inOut'},1.3); wjump(tl,both,2.1,X.H*.15); wcf(X,tl,2.4,.5,.25,20); },
+  // dolphin: crouch, leap with a somersault (whistle), splash back down
+  fDolphin(el,tl,A,X,id){ const P=X.layer(null,[.5,.55]); tl.call(()=>A('de-fish-jump'),null,.1).to(P,{y:X.H*.06,scaleY:.9,duration:.15},0).to(P,{y:-X.H*.45,rotation:-360,scaleY:1,duration:.75,ease:'power2.out'},.15)
+      .call(()=>A('de-dolphin-whistle'),null,.55).to(P,{y:0,rotation:-360,duration:.5,ease:'power2.in'},.9).set(P,{rotation:0},1.4).call(()=>A('de-splash'),null,1.35);
+    wburst(X,tl,1.38,'drop',['#5ab8f0','#a8dcff','#2f8de4'],.5,.95,16,{a0:30,a1:150,sp:.6,s:.1,g:.5,dur:.9}); wjump(tl,P,1.45,0);
+    wrise(X,tl,1.6,'bubble',['#fff'],.45,.6,5,{s:.08,h:.4}); tl.call(()=>A('de-dolphin-whistle',1.15),null,2.2).to(P,{rotation:8,duration:.15,yoyo:true,repeat:3},2.2); },
+  // fish: tail flicks fast, the fish swims a loop inside its box, bubbles rise
+  fFish(el,tl,A,X,id){ const b=X.part(id,'base'), t=X.part(id,'tail'), F=[b,t]; G.set(F,{transformOrigin:'50% 50%'});
+    tl.call(()=>A('de-fish-move'),null,0).to(t,{rotation:22,duration:.12,yoyo:true,repeat:23,ease:'sine.inOut'},0);
+    tl.to(F,{x:-X.W*.22,y:-X.H*.1,rotation:-8,duration:.7,ease:'sine.inOut'},0).to(F,{x:X.W*.15,y:X.H*.08,rotation:6,duration:.8,ease:'sine.inOut'},.7).to(F,{x:0,y:0,rotation:0,duration:.6,ease:'sine.inOut'},1.5);
+    tl.call(()=>A('bubble'),null,.4).call(()=>A('bubble',1.2),null,1.4); wrise(X,tl,.3,'bubble',['#fff'],.08,.42,6,{s:.08,h:.5,gap:.28}); tl.to(F,{scale:1.1,duration:.12,yoyo:true,repeat:1},2.2); wstars(X,tl,2.3,5,'#7fd4ff'); },
+  // hedgehog: sniffs, curls up and rolls away and back, pops open
+  fHedge(el,tl,A,X,id){ const P=X.layer(null,[.5,.6]);
+    tl.call(()=>A('de-sniff'),null,0).to(P,{rotation:-4,duration:.12,yoyo:true,repeat:5,transformOrigin:'80% 90%'},0);
+    tl.call(()=>A('de-rustle'),null,.9).to(P,{scaleX:.72,scaleY:.72,borderRadius:'50%',duration:.2},.9).to(P,{x:X.W*.3,rotation:360,duration:.6,ease:'power1.inOut'},1.1).to(P,{x:-X.W*.1,rotation:-60,duration:.6,ease:'power1.inOut'},1.7).to(P,{x:0,rotation:0,duration:.3},2.3);
+    tl.call(()=>A('de-spring'),null,2.6).to(P,{scaleX:1,scaleY:1,duration:.4,ease:'elastic.out(1,.4)'},2.6); wburst(X,tl,2.6,'leaf',['#7bc96f','#e0a040'],.5,.9,8,{a0:20,a1:160,sp:.45,s:.07}); },
+  // cat: tail swishes, stretches, meows, hearts float up
+  fCat(el,tl,A,X,id){ const tt=X.part(id,'tail'), b=X.part(id,'base',2), F=[b,tt]; G.set(F,{transformOrigin:'50% 98%'});
+    tl.to(tt,{rotation:-18,duration:.35,yoyo:true,repeat:7,ease:'sine.inOut'},0).to(F,{scaleX:1.1,scaleY:.9,duration:.4,ease:'sine.inOut'},.2).to(F,{scaleX:1,scaleY:1,duration:.4,ease:'elastic.out(1,.5)'},.6);
+    tl.call(()=>A('de-meow'),null,1.1).to(b,{rotation:-5,duration:.15,yoyo:true,repeat:1,transformOrigin:'70% 90%'},1.1); warcs(X,tl,1.1,.0,.25,-1,2,'#fff',.11); wrise(X,tl,1.6,'heart',['#ff6b8b','#ff9ab0'],.3,.2,3,{s:.09,h:.35}); },
+  // mouse: sniff-sniff, squeaks with little hops, scurries off and back
+  fMouse(el,tl,A,X,id){ const P=X.layer(null,[.5,.95]); G.set(P,{transformOrigin:'20% 90%'});
+    tl.to(P,{rotation:-5,duration:.08,yoyo:true,repeat:7},0); [0,1,2].forEach(i=>{ const t=.8+i*.3; tl.call(()=>A('de-mouse-squeak',1+i*.12),null,t).to(P,{y:-X.H*.08,duration:.1,yoyo:true,repeat:1},t); warcs(X,tl,t,.02,.3,-1,1,'#fff',.08); });
+    tl.call(()=>A('whoosh'),null,1.8).to(P,{x:-X.W*.3,duration:.3,ease:'power2.in'},1.8).to(P,{x:X.W*.12,duration:.35,ease:'power1.inOut'},2.1).to(P,{x:0,duration:.25,ease:'back.out(2)'},2.45); for(let k=0;k<6;k++) tl.to(P,{y:-X.H*.03,duration:.05,yoyo:true,repeat:1},1.8+k*.12); },
+  // sun: rises, rays turn, it glows and smiles, sparkles, birds chirp
+  fSun(el,tl,A,X,id){ const r=X.part(id,'rays'), f=X.part(id,'base',2); G.set([r,f],{y:X.H*.4,opacity:0});
+    tl.call(()=>A('de-sparkle-whoosh'),null,0).to([r,f],{y:0,opacity:1,duration:.9,ease:'back.out(1.4)'},0).to(r,{rotation:200,duration:3.2,ease:'power1.out'},0).to(f,{scale:1.1,duration:.35,yoyo:true,repeat:3,ease:'sine.inOut'},.9);
+    tl.call(()=>A('de-chirp'),null,1.2); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2, d=wfx(X,'spark','#fff3a0',.5+Math.cos(a)*.58,.5+Math.sin(a)*.58,.1); tl.set(d,{opacity:1,scale:0},1+i*.08).to(d,{scale:1.2,duration:.25},1+i*.08).to(d,{opacity:0,scale:.3,duration:.3},1.3+i*.08); } },
+  // phone: rings (the receiver rattles, arcs), then it is picked up
+  fPhone(el,tl,A,X,id){ const b=X.part(id,'base'), r=X.part(id,'receiver',3); tl.call(()=>A('de-toyphone'),null,0);
+    for(let i=0;i<10;i++){ const t=i*.1; tl.to(r,{y:-X.H*.05,rotation:i%2?4:-4,duration:.05},t).to(r,{y:0,duration:.05},t+.05).to(b,{x:i%2?3:-3,duration:.05},t); }
+    warcs(X,tl,0,-.04,.3,-1,2,'#fff',.13); warcs(X,tl,0,1.04,.3,1,2,'#fff',.13); tl.to(b,{x:0,duration:.05},1);
+    for(let i=0;i<8;i++){ const t=1.3+i*.1; tl.to(r,{y:-X.H*.05,rotation:i%2?4:-4,duration:.05},t).to(r,{y:0,duration:.05},t+.05); }
+    tl.call(()=>A('pop'),null,2.3).to(r,{y:-X.H*.35,x:-X.W*.08,rotation:-25,duration:.4,ease:'back.out(2)'},2.3); wstars(X,tl,2.5,5); tl.to(r,{y:0,x:0,rotation:0,duration:.35,ease:'power2.in'},3.1).call(()=>A('click'),null,3.45); },
+  // yacht: waves roll, the boat rocks, sails forward and back, wind lines
+  fYacht(el,tl,A,X,id){ const w=X.part(id,'water',3), b=X.part(id,'base',2); G.set(b,{transformOrigin:'50% 85%'}); tl.call(()=>A('de-waves'),null,0);
+    tl.to(w,{x:X.W*.05,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},0).to(b,{rotation:7,y:X.H*.02,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},0).to(b,{x:X.W*.2,duration:1.4,ease:'sine.inOut'},.4).to(b,{x:0,duration:1.2,ease:'sine.inOut'},1.8);
+    warcs(X,tl,.4,-.05,.35,1,3,'#fff',.13); tl.call(()=>A('de-ship'),null,1.5); wburst(X,tl,1.6,'drop',['#a8dcff','#ffffff'],.3,.85,8,{a0:60,a1:150,sp:.3,s:.05,g:.3}); },
+  // water: the glass is drunk in three gulps (the water level goes down), bubbles, "aah"
+  fWater(el,tl,A,X,id){ X.part(id,'base'); const lq=X.part(id,'liquid',2); const b=WM.pjv[id]; const o={v:0};
+    const top=.2, bot=.98; for(let i=1;i<=3;i++){ const t=.2+(i-1)*.6; tl.call(()=>A('gulp'),null,t).to(o,{v:i/3,duration:.4,ease:'power1.inOut',onUpdate:()=>{ lq.style.clipPath=`inset(${(top+(bot-top)*o.v)*100}% 0 0 0)`; }},t).to(X.ov,{y:-4,duration:.08,yoyo:true,repeat:1},t);
+      wrise(X,tl,t,'bubble',['#fff'],.5,.85,2,{s:.06,h:.4,gap:.15}); }
+    tl.call(()=>A('chime'),null,2.1).to(X.ov,{scale:1.06,duration:.15,yoyo:true,repeat:1},2.1); wstars(X,tl,2.1,5,'#7fd4ff'); },
+  // zoo: the elephant toots, the giraffe stretches its neck, the lion roars, then all hop together
+  fZoo(el,tl,A,X,id){ const e=X.part(id,'el'), g=X.part(id,'gi',1), l=X.part(id,'li',2); G.set([e,g,l],{transformOrigin:'50% 100%'});
+    tl.call(()=>A('de-elephant-horn'),null,0).to(e,{rotation:-10,duration:.15,yoyo:true,repeat:3},0); warcs(X,tl,0,.05,.55,-1,2,'#fff',.09);
+    tl.call(()=>A('boing'),null,.8).to(g,{scaleY:1.18,duration:.3,ease:'power2.out'},.8).to(g,{scaleY:1,duration:.4,ease:'elastic.out(1,.4)'},1.1);
+    tl.call(()=>A('de-roar'),null,1.6).to(l,{scale:1.25,duration:.15,ease:'back.out(3)'},1.6).to(l,{x:3,duration:.05,yoyo:true,repeat:9},1.75).to(l,{scale:1,duration:.3},2.25); warcs(X,tl,1.65,.98,.6,1,2,'#fff',.09);
+    [e,g,l].forEach((p,i)=>wjump(tl,p,2.6+i*.12,X.H*.15)); wcf(X,tl,2.8,.5,.3,14); },
+});
+['fApple','fBanana','fPizza','fCheese','fBread','fChoco','fIce','fCake','fClown','fDolphin','fElephant','fFish','fGoose','fDog','fHedge','fBoy','fCat','fLion','fMouse','fNose','fOrange','fSun','fPhone','fClock','fFather','fYacht','fSalad','fQuark','fWater','fZoo'].forEach(t=>WM_PARTS.add(t));
+Object.assign(WM_SFX,{fApple:['de-bite-crunch','de-yum'],fBanana:['de-bite-soft','de-yum'],fPizza:['de-bite-crisp','de-yum'],fCheese:['de-bite-soft','de-yum'],fBread:['de-bite-crisp','de-yum'],fChoco:['de-snap','de-bite-choc','de-yum'],fIce:['de-bite-soft','de-yum'],
+  fCake:['de-blow','de-partyhorn','de-bday-cheer'],fClown:['de-clown-nose','de-clown-horns'],fDolphin:['de-fish-jump','de-dolphin-whistle','de-splash'],fElephant:['de-elephant-horn','de-splash','thud'],fFish:['de-fish-move','bubble'],fGoose:['step','de-goose'],fDog:['de-bark'],
+  fHedge:['de-sniff','de-rustle','de-spring'],fBoy:['de-kid-cheer','boing'],fCat:['de-meow'],fLion:['de-roar'],fMouse:['de-mouse-squeak','whoosh'],fNose:['de-sniff','de-sneeze'],fOrange:['thud','de-drip','de-wand'],fSun:['de-sparkle-whoosh','de-chirp'],
+  fPhone:['de-toyphone','pop','click'],fClock:['de-tick','de-alarm-bell'],fFather:['flutter','de-wand'],fYacht:['de-waves','de-ship'],fSalad:['de-rustle','plop','de-yum'],fQuark:['de-stir','pop','de-yum'],fWater:['gulp','chime'],fZoo:['de-elephant-horn','boing','de-roar']});
+
+// ===== German vocab batch 6 (2026-12-09, Ahmed's notes on batch 5): eat only the inside (peel/wrapper stay), lick+melt, knife salad, stir in the bowl, animals call first then walk off the screen on moving legs (no jumping), lion opens its mouth, clock hands turn then ring, orange wedge cut + squeezed, boy waves bye-bye and laughs, father kisses the boy (heart), yogurt spoonfuls lower the level
+Object.assign(WFX,{
+  mouth:()=>`<path d="M-8-3Q0-6 8-3Q7.5 7 0 9Q-7.5 7-8-3Z" fill="#5a1020"/><path d="M-5 5.2Q0 2.4 5 5.2Q3 8.8 0 8.9Q-3 8.8-5 5.2Z" fill="#ff6b8b"/><path d="M-6.6-3.7L-5.3 1.4-3.9-4.3ZM6.6-3.7L5.3 1.4 3.9-4.3Z" fill="#fff"/><path d="M-4.6 7.9L-3.8 4.6-2.8 8.5ZM4.6 7.9L3.8 4.6 2.8 8.5Z" fill="#fff"/>`,
+  tongue:()=>`<path d="M10-5.5Q0-7.5-7.5-3.2Q-10.5 0-7.5 3.2Q0 7.5 10 5.5Z" fill="#ff7d96" stroke="#e0566f" stroke-width=".7"/><path d="M9-.2Q0 .6-5 .2" stroke="#e0566f" stroke-width="1" fill="none" stroke-linecap="round"/><ellipse cx="-3" cy="-2.6" rx="2.6" ry=".9" fill="#fff" opacity=".5"/>`,
+  puddle:c=>`<ellipse cy="0" rx="10" ry="2.6" fill="${c}" stroke="rgba(0,0,0,.08)" stroke-width=".4"/><ellipse cx="-3" cy="-.8" rx="3" ry=".7" fill="#fff" opacity=".7"/>`,
+  slice:()=>`<circle r="8" fill="#3f9a45"/><circle r="6.4" fill="#d8f5a0"/><g fill="#a5d977"><circle cx="-2" cy="-1.3" r="1.1"/><circle cx="2" cy="-1.3" r="1.1"/><circle cx="0" cy="2.2" r="1.1"/></g>`,
+  blob:()=>`<path d="M-7 3Q-8-4-2-5Q1-9 4-5Q9-4 7 3Q0 6-7 3Z" fill="#fffdf8" stroke="#eadfd6" stroke-width=".8"/>`,
+  ha:c=>`<text x="0" y="4" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="9" fill="${c}" stroke="#fff" stroke-width="1.4" paint-order="stroke">ha</text>`,
+});
+// a full-size svg over the picture, coordinates in picture pixels (X.W x X.H)
+function wfull(X,inner,z){ const d=document.createElement('div'); d.style.cssText=`position:absolute;inset:0;pointer-events:none;z-index:${z==null?1:z}`; d.innerHTML=`<svg viewBox="0 0 ${X.W} ${X.H}" style="width:100%;height:100%;display:block;overflow:visible">${inner}</svg>`; X.ov.appendChild(d); return d; }
+const wPivot=(d,p)=>G.set(d,{transformOrigin:`${p[0]*100}% ${p[1]*100}%`});
+const wPv=(id,n)=>WM.pjv[id].parts[n].pivot;
+const wOffLeft=X=>-(X.ov.getBoundingClientRect().right+40);
+// walk off to the left on moving legs: the body bobs a little each step, legs swing in turn (no jumping)
+function wWalkOff(X,tl,A,at,body,legs,o){ const n=o.steps||8, st=o.st||.3, dist=wOffLeft(X), all=body.concat(legs);
+  tl.to(all,{x:dist,duration:n*st,ease:'power1.in'},at);
+  for(let i=0;i<n;i++){ const t=at+i*st; tl.call(()=>A(o.snd||'step'),null,t+st*.45).to(all,{y:-X.H*(o.bob||.025),duration:st/2,ease:'sine.out'},t).to(all,{y:0,duration:st/2,ease:'sine.in'},t+st/2);
+    legs.forEach((lg,k)=>tl.to(lg,{rotation:((i+k)%2?1:-1)*(o.sw||16),duration:st,ease:'sine.inOut'},t)); if(o.tilt) tl.to(body,{rotation:i%2?o.tilt:-o.tilt,duration:st,ease:'sine.inOut'},t); }
+  return at+n*st; }
+// eat only one layer (flesh / chocolate) with bites from a start point; other layers (peel, wrapper) stay
+function wEatLayer(X,tl,A,at,P,bites,snd,cols){ const t=wbites(X,tl,at,P,bites,snd,A,cols,.5); tl.to(P,{opacity:0,duration:.2},t-.1).call(()=>A('de-yum'),null,t); return t; }
+// ice cream licked + melting (shared by the ice cream pictures): cfg.top/mid/low = y of each lick, bot = bottom of the lowest swirl, tg = tongue size, drip = x of drips, dy = y where drips start, tip = y of the cone tip
+function wIce(X,tl,A,id,c){ const co=X.part(id,'cone',1), bo=X.part(id,'bot',2), mi=X.part(id,'mid',3), to=X.part(id,'top',4); G.set([bo,mi,to],{transformOrigin:`50% ${c.bot*100}%`});
+  const pud=wfx(X,'puddle',c.pc||'#ffe9b8',.5,c.tip,c.pw||1,0), tg=wfx(X,'tongue',null,1.2,.3,c.tg,6); G.set(pud,{transformOrigin:'50% 50%'});
+  const lick=(t,y,d,last)=>{ tl.set(tg,{opacity:1,x:0,y:X.H*(y-.3),rotation:-8},t).call(()=>A('de-slurp'),null,t).to(tg,{x:-X.W*.75,rotation:6,duration:.6,ease:'sine.inOut'},t).to(tg,{x:0,opacity:0,duration:.25},t+.62)
+    .to(d,last?{scaleY:.8,duration:.4}:{scaleY:.25,scaleX:.85,opacity:0,duration:.5,ease:'power1.in'},t+.15); };
+  lick(.1,c.top,to); lick(1.0,c.mid,mi); lick(1.9,c.low,bo,1);
+  tl.to(bo,{scaleY:.62,scaleX:1.06,duration:1.1,ease:'sine.inOut'},2.2);
+  c.drip.forEach((x,i)=>{ const t=2.3+i*.2, d=wfx(X,'drop',c.dc||'#fff0c8',x,c.dy,(c.ds||.07),5); tl.set(d,{opacity:1,scale:.3},t).to(d,{scale:1,y:X.H*.05,duration:.35,ease:'power1.in'},t).to(d,{y:X.H*(c.tip-c.dy-.02),x:(.5-x)*X.W*.9,duration:.55,ease:'power2.in'},t+.35).to(d,{opacity:0,duration:.1},t+.85); });
+  tl.set(pud,{opacity:1,scale:.1},2.8).to(pud,{scale:1,duration:.9,ease:'power1.out'},2.8).call(()=>A('de-yum'),null,3.4); wrise(X,tl,3.3,'heart',['#ff6b8b','#ff9ab0'],.75,.2,3,{s:c.hs||.1,h:.3,gap:.2,dur:.7}); }
+// stir (shared by the bowl pictures): a cream swirl turns inside the bowl surface (ellipse cx,cy,rx,ry = picture fractions), the spoon circles in it, the bowl shakes; nothing leaves the bowl
+function wStir(X,tl,A,bowl,s,c){ const W=X.W, H=X.H, cx=c.cx*W, cy=c.cy*H, rx=c.rx*W, ry=c.ry*H;
+  const sw=wfull(X,`<defs><clipPath id="wqc${c.z||2}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs><g clip-path="url(#wqc${c.z||2})"><g class="wqs" style="transform-box:view-box;transform-origin:${cx}px ${cy}px;transform:scaleY(${ry/rx})">`+
+    [0,1,2].map(k=>`<path d="M${cx} ${cy} m${-rx*.15} 0 a${rx*.15} ${rx*.15} 0 1 1 ${rx*.3} 0 a${rx*.35} ${rx*.35} 0 1 1 ${-rx*.7} 0 a${rx*.6} ${rx*.6} 0 1 1 ${rx*1.2} 0" fill="none" stroke="${['#cdbfac','#ffffff','#b9a891'][k]}" stroke-width="${W*.035}" stroke-linecap="round" opacity=".9" transform="rotate(${k*120} ${cx} ${cy})"/>`).join('')+`</g></g>`,c.z||2);
+  const g=sw.querySelector('.wqs'), o={a:0}, all=bowl.concat([s,sw]); G.set(sw,{opacity:0}); G.set(s,{transformOrigin:c.so});
+  tl.to(sw,{opacity:1,duration:.3},0).call(()=>A('de-stir'),null,0).to(o,{a:Math.PI*6,duration:2.4,ease:'sine.inOut',onUpdate:()=>{ G.set(s,{x:Math.cos(o.a)*W*c.sx,y:Math.sin(o.a)*H*c.sy,rotation:Math.sin(o.a)*6}); g.style.transform=`rotate(${-o.a*57.3}deg) scaleY(${ry/rx})`; }},0);
+  tl.to(all,{rotation:3,duration:.1,yoyo:true,repeat:23,ease:'sine.inOut',transformOrigin:'50% 90%'},0).to(bowl.concat([sw]),{x:3,duration:.06,yoyo:true,repeat:39},0);
+  tl.to(all,{rotation:0,x:0,duration:.15},2.45).to(sw,{opacity:0,duration:.4},2.5).call(()=>A('de-yum'),null,2.6); wstars(X,tl,2.6,5); }
+Object.assign(WMM,{
+  // banana: the peel opens (peel sound), only the inside is eaten from the top in bites, the peel stays
+  fBanana(el,tl,A,X,id){ const fl=X.part(id,'flaps',1), fs=X.part(id,'flesh',2), pe=X.part(id,'peel',3); wPivot(fl,wPv(id,'flaps'));
+    tl.call(()=>A('de-peel'),null,.1).to(fl,{scaleX:1.12,scaleY:.9,y:X.H*.03,duration:.5,ease:'back.out(2)'},.1).to(fs,{y:-X.H*.05,duration:.4,ease:'power2.out'},.2);
+    const t=wEatLayer(X,tl,A,.8,fs,[[.6,.02,.17],[.52,.2,.19],[.42,.38,.2],[.34,.56,.22],[.3,.8,.5]],'de-bite-soft',['#fff5c8','#f6e08a']);
+    tl.to([fl,pe],{rotation:-6,duration:.15,yoyo:true,repeat:1,transformOrigin:'50% 90%'},t); wstars(X,tl,t+.1,6); },
+  // chocolate: the wrapper is torn off (paper sound) and falls away, then the bar is eaten bite by bite (wrapper never eaten)
+  fChoco(el,tl,A,X,id){ const ch=X.part(id,'choc',1), wr=X.part(id,'wrap',2); wPivot(wr,[.64,.64]);
+    tl.call(()=>A('de-unwrap'),null,.05).to(wr,{x:X.W*.06,y:X.H*.06,rotation:6,duration:.45,ease:'power1.inOut'},.05).to(wr,{x:X.W*.35,y:X.H*.9,rotation:50,opacity:0,duration:.6,ease:'power2.in'},.55);
+    const t=wEatLayer(X,tl,A,1.25,ch,[[.06,.06,.2],[.3,.15,.2],[.15,.35,.2],[.45,.38,.22],[.3,.6,.24],[.55,.6,.6]],'de-bite-choc',['#6b3a1e','#8a5230']); wstars(X,tl,t+.1,6); },
+  // ice cream: a tongue licks it three times (slurp), the swirls get smaller, the last one melts down onto the cone, drips run down into a puddle
+  fIce(el,tl,A,X,id){ wIce(X,tl,A,id,{bot:.74,top:.02,mid:.3,low:.5,tg:.5,drip:[.28,.4,.52,.64,.74],dy:.7,tip:.99}); },
+  // salad: the bowl is empty, a knife chops a cucumber (slices drop in), then lettuce fills the bowl and tomatoes + eggs fall in
+  fSalad(el,tl,A,X,id){ X.part(id,'base',0); const gr=X.part(id,'greens',2), tm=X.part(id,'tom',3), eg=X.part(id,'egg',4); G.set(gr,{transformOrigin:'50% 60%',scaleY:0,opacity:0}); G.set([tm,eg],{y:-X.H*.8,opacity:0});
+    const cu=X.prop('../motion/parts/de-salad/cuke.png',.14,.0,.24,'z-index:6;transform-origin:50% 50%'); G.set(cu,{rotation:42});
+    const kn=X.prop('../motion/parts/de-salad/knife.png',.26,-.16,.26,'z-index:8;transform-origin:20% 15%'); G.set(kn,{opacity:0,rotation:-25});
+    tl.to(kn,{opacity:1,duration:.15},0);
+    for(let i=0;i<3;i++){ const t=.25+i*.55; tl.set(kn,{x:-X.W*(.05+i*.08)},t).to(kn,{y:X.H*.14,rotation:-8,duration:.12,ease:'power2.in'},t).call(()=>A('de-chop2'),null,t+.12).to(kn,{y:0,rotation:-25,duration:.25,ease:'power2.out'},t+.14)
+      .to(cu,{clipPath:`inset(0 0 ${(i+1)*25}% 0)`,duration:.05},t+.12);
+      const s=wfx(X,'slice',null,.38-i*.07,.08,.1,7); tl.set(s,{opacity:1},t+.12).to(s,{y:X.H*.3,rotation:120,duration:.45,ease:'power2.in'},t+.14).to(s,{opacity:0,duration:.1},t+.62); }
+    tl.to([kn,cu],{opacity:0,y:'-='+X.H*.1,duration:.3},1.95).call(()=>A('de-rustle'),null,1.9).to(gr,{scaleY:1,opacity:1,duration:.5,ease:'back.out(1.8)'},1.9);
+    tl.to(tm,{opacity:1,duration:.05},2.35).to(tm,{y:0,duration:.45,ease:'bounce.out'},2.35).call(()=>A('plop'),null,2.65).to(eg,{opacity:1,duration:.05},2.75).to(eg,{y:0,duration:.45,ease:'bounce.out'},2.75).call(()=>A('plop'),null,3.05);
+    tl.call(()=>A('de-yum'),null,3.4); wstars(X,tl,3.4,5,'#8ad66e'); },
+  // quark: the spoon stirs round inside the bowl, the cream turns in a swirl and the bowl shakes; the spoon stays in the bowl
+  fQuark(el,tl,A,X,id){ wStir(X,tl,A,[X.part(id,'base',1)],X.part(id,'spoon',3),{cx:.45,cy:.4,rx:.34,ry:.15,sx:.09,sy:.035,so:'66% 35%'}); },
+  // boy: waves bye-bye with his hand and laughs
+  fBoy(el,tl,A,X,id){ const b=X.part(id,'base',1), h=X.part(id,'hand',2); wPivot(h,[.2,.37]); G.set(b,{transformOrigin:'50% 100%'});
+    tl.call(()=>A('flutter'),null,.05); for(let i=0;i<8;i++) tl.to(h,{rotation:i%2?-18:18,duration:.22,ease:'sine.inOut'},.05+i*.22); tl.to(h,{rotation:0,duration:.2},1.85);
+    tl.call(()=>A('de-kid-laugh'),null,.6); for(let i=0;i<6;i++) tl.to([b,h],{y:-X.H*.025,scaleY:1.02,duration:.12,yoyo:true,repeat:1,ease:'sine.inOut'},.7+i*.3);
+    wrise(X,tl,.75,'ha',['#ff8a00','#ff5a5f','#4cc9f0'],.85,.25,4,{s:.2,h:.3,gap:.35,dur:.9,w:.15}); },
+  // lion: crouches, then roars: the mouth opens wide (teeth), the head pushes forward, roar arcs
+  fLion(el,tl,A,X,id){ const P=X.layer(null,[.5,.9]), m=wfx(X,'mouth',null,.5,.73,.3,3); G.set(P,{transformOrigin:'50% 90%'}); G.set(m,{scaleY:0,scaleX:.5,transformOrigin:'50% 25%'});
+    tl.to([P,m],{scale:.92,y:X.H*.03,duration:.35,ease:'power2.out'},0).call(()=>A('de-roar'),null,.4).set(m,{opacity:1},.4).to(m,{scaleY:1.1,scaleX:1,duration:.18,ease:'back.out(2)'},.4).to(P,{scale:1.15,y:-X.H*.03,duration:.18,ease:'back.out(3)'},.4)
+      .to([P,m],{x:4,duration:.05,yoyo:true,repeat:17},.6).to(m,{scaleY:0,scaleX:.5,duration:.25},1.55).set(m,{opacity:0},1.8).to(P,{scale:1,y:0,duration:.5,ease:'elastic.out(1,.5)'},1.55);
+    warcs(X,tl,.5,-.05,.62,-1,3,'#fff',.16); warcs(X,tl,.5,1.05,.62,1,3,'#fff',.16); },
+  // alarm clock: both hands go round (ticking), then the bells ring and the clock shakes
+  fClock(el,tl,A,X,id){ const b=X.part(id,'base',1), bl=X.part(id,'bellL',2), br=X.part(id,'bellR',2), hh=X.part(id,'hh',3), mh=X.part(id,'mh',4), c=[.5,.538];
+    wPivot(hh,c); wPivot(mh,c); wPivot(bl,[.3,.3]); wPivot(br,[.7,.3]);
+    tl.call(()=>A('de-tick'),null,0).to(mh,{rotation:720,duration:1.8,ease:'power1.inOut'},0).to(hh,{rotation:60,duration:1.8,ease:'power1.inOut'},0).call(()=>A('de-alarm-bell'),null,1.9)
+      .to(bl,{rotation:-16,x:-4,duration:.06,yoyo:true,repeat:25},1.9).to(br,{rotation:16,x:4,duration:.06,yoyo:true,repeat:25},1.9).to([b,hh,mh],{x:3,duration:.05,yoyo:true,repeat:31},1.9);
+    warcs(X,tl,1.9,.0,.12,-1,3,'#fff',.12); warcs(X,tl,1.9,1,.12,1,3,'#fff',.12); },
+  // elephant: trumpets first (real elephant), then walks off the screen, its legs moving, heavy steps
+  fElephant(el,tl,A,X,id){ const lA=X.part(id,'legA',1), lB=X.part(id,'legB',1), b=X.part(id,'base',2); wPivot(lA,wPv(id,'legA')); wPivot(lB,wPv(id,'legB')); G.set(b,{transformOrigin:'50% 100%'});
+    tl.to(b,{rotation:4,duration:.3,ease:'power2.out'},0).call(()=>A('de-elephant'),null,.15); warcs(X,tl,.25,-.03,.42,-1,3,'#fff',.14); tl.to(b,{rotation:0,duration:.3},1.5);
+    wWalkOff(X,tl,A,1.8,[b],[lA,lB],{steps:7,st:.42,snd:'de-heavystep',sw:12,bob:.015,tilt:1.2}); },
+  // goose: honks first, then waddles off the screen on its legs
+  fGoose(el,tl,A,X,id){ const lL=X.part(id,'legL',1), lR=X.part(id,'legR',1), b=X.part(id,'base',2); wPivot(lL,wPv(id,'legL')); wPivot(lR,wPv(id,'legR')); G.set(b,{transformOrigin:'50% 90%'});
+    tl.call(()=>A('de-goose-honk'),null,.1).to(b,{rotation:-6,duration:.12,yoyo:true,repeat:3,transformOrigin:'40% 80%'},.1); warcs(X,tl,.15,.02,.1,-1,2,'#fff',.12);
+    tl.call(()=>A('de-goose-honk'),null,.9); warcs(X,tl,.95,.02,.1,-1,1,'#fff',.12);
+    wWalkOff(X,tl,A,1.6,[b],[lL,lR],{steps:10,st:.28,sw:22,bob:.02,tilt:5}); },
+  // dog: wags and barks first, then trots off the screen on its legs, tail wagging
+  fDog(el,tl,A,X,id){ const t2=X.part(id,'tail',1), lA=X.part(id,'legA',1), lB=X.part(id,'legB',1), b=X.part(id,'base',2); wPivot(t2,wPv(id,'tail')); wPivot(lA,wPv(id,'legA')); wPivot(lB,wPv(id,'legB'));
+    tl.to(t2,{rotation:-22,duration:.09,yoyo:true,repeat:45,ease:'sine.inOut'},0).call(()=>A('de-bark'),null,.1).to(b,{rotation:-3,duration:.1,yoyo:true,repeat:5,transformOrigin:'20% 90%'},.1); warcs(X,tl,.12,0,.22,-1,3,'#fff',.12);
+    wWalkOff(X,tl,A,1.6,[b,t2],[lA,lB],{steps:10,st:.25,sw:20,bob:.02}); },
+  // orange: a triangular wedge is cut out, pulled out and squeezed: juice drips
+  fOrange(el,tl,A,X,id){ const W=X.W,H=X.H, C=[.5,.585], P1=[.778,.256], Po=[.99,.30], P2=[.967,.481], tri=[C,P1,Po,P2], r=.486*W, px=p=>[p[0]*W,p[1]*H];
+    const [cx,cy]=px(C),[x1,y1]=px(P1),[x2,y2]=px(P2);
+    const seg=`<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="#ffb648"/>`+[.25,.5,.75].map(k=>{ const a=(55-40*k)*Math.PI/180; return `<path d="M${cx} ${cy}L${cx+Math.cos(a)*r*.95} ${cy-Math.sin(a)*r*.95}" stroke="#fff2c8" stroke-width="${W*.012}" opacity=".8"/>`; }).join('');
+    wfull(X,`<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="#e88a1c"/><path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="#ffc35a" opacity=".55"/>`,0);
+    X.layer(wmHoles([tri]),null,1); const wg=document.createElement('div'); wg.style.cssText='position:absolute;inset:0;z-index:5;transform-origin:83% 38%'; X.ov.appendChild(wg);
+    const sk=X.layer(wmPoly(tri)); wg.appendChild(sk); const fl=wfull(X,seg+`<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="none" stroke="#f08a10" stroke-width="${W*.02}"/>`,2); wg.appendChild(fl); G.set(fl,{opacity:0});
+    const kn=X.prop('../motion/parts/de-salad/knife.png',.55,-.15,.3,'z-index:7'); G.set(kn,{opacity:0,rotation:-40});
+    tl.to(kn,{opacity:1,duration:.1},0).call(()=>A('de-chop2'),null,.25).to(kn,{x:-W*.12,y:H*.22,rotation:-10,duration:.25,ease:'power2.in'},.05).to(kn,{x:W*.1,y:-H*.1,opacity:0,duration:.3},.4);
+    tl.to(wg,{x:W*.12,y:-H*.22,rotation:25,duration:.5,ease:'back.out(1.6)'},.75).to(fl,{opacity:1,duration:.3},1.0).to(wg,{x:W*.0,y:-H*.3,rotation:0,scale:1.25,duration:.4},1.25);
+    tl.call(()=>A('de-squeeze'),null,1.75).to(wg,{scaleY:.7,scaleX:1.35,duration:.35,ease:'power2.out'},1.75).to(wg,{scaleY:.55,scaleX:1.5,duration:.3},2.1);
+    wburst(X,tl,1.8,'drop',['#ff9f1c','#ffbf3c','#ffd27a'],.83,.1,14,{a0:200,a1:340,sp:.35,s:.06,g:.9,dur:1});
+    for(let i=0;i<6;i++){ const d=wfx(X,'drop','#ffb020',.78+(i%3)*.04,.18,.06,6), t=1.9+i*.15; tl.set(d,{opacity:1,scale:.5},t).to(d,{y:H*.7,scale:1,duration:.6,ease:'power2.in'},t).to(d,{opacity:0,duration:.1},t+.55); }
+    tl.call(()=>A('de-yum'),null,2.9); wstars(X,tl,2.9,6,'#ffb020'); },
+  // nose: a tulip comes up to the nostril (inside the picture), sniff sniff, aaah, then a sneeze
+  fNose(el,tl,A,X,id){ const P=X.layer(null,[.5,.8]), fw=X.prop('../motion/parts/de-nose/flower.png',.02,.42,.3,'z-index:4;transform-origin:50% 100%'); G.set(fw,{y:X.H*.4,rotation:25,opacity:0}); G.set(P,{transformOrigin:'50% 80%'});
+    tl.to(fw,{y:0,opacity:1,duration:.5,ease:'back.out(1.5)'},0);
+    for(let i=0;i<2;i++){ const t=.6+i*.6; tl.call(()=>A('de-sniff'),null,t).to(P,{scaleX:1.1,scaleY:1.04,duration:.2,yoyo:true,repeat:1},t).to(fw,{rotation:35,duration:.2,yoyo:true,repeat:1},t);
+      for(let k=0;k<3;k++){ const d=wfx(X,'heart','#ff7ab8',.17,.5,.05,5), tk=t+k*.08; tl.set(d,{opacity:.9,scale:.6},tk).to(d,{x:X.W*.12,y:X.H*.3,scale:.2,opacity:0,duration:.4,ease:'power1.in'},tk); } }
+    tl.to(P,{rotation:-6,scaleY:1.06,duration:.35,ease:'power2.out'},1.9).call(()=>A('de-sneeze'),null,2.2).to(P,{rotation:6,scaleY:.92,duration:.08},2.25).to(P,{rotation:0,scaleY:1,duration:.4,ease:'elastic.out(1,.4)'},2.35)
+      .to(fw,{rotation:-20,x:-X.W*.05,duration:.1,yoyo:true,repeat:3},2.25); wburst(X,tl,2.27,'drop',['#bfe6ff','#e6f6ff'],.3,.9,10,{a0:180,a1:300,sp:.4,s:.05,g:.2,dur:.7}); },
+  // father: leans to his son and kisses him: a kiss mark on the boy's cheek, a big heart rises
+  fFather(el,tl,A,X,id){ const ma=X.part(id,'ma',1), by=X.part(id,'by',2); wPivot(ma,wPv(id,'ma')); wPivot(by,wPv(id,'by'));
+    const ks=X.prop('../motion/parts/de-father/kiss.png',.72,.6,.12,'z-index:5'), ht=X.prop('../motion/parts/de-father/heart.png',.5,.25,.2,'z-index:6'); G.set([ks,ht],{opacity:0,scale:.2});
+    tl.to(ma,{rotation:14,x:X.W*.06,duration:.5,ease:'power2.inOut'},.1).to(by,{rotation:-5,duration:.5,ease:'power2.inOut'},.1).call(()=>A('de-kiss'),null,.55)
+      .to(ks,{opacity:1,scale:1,rotation:-15,duration:.25,ease:'back.out(3)'},.65).to(ma,{rotation:0,x:0,duration:.45,ease:'power2.inOut'},.9).to(by,{rotation:0,duration:.4},.9)
+      .call(()=>A('de-wand'),null,1.1).to(ht,{opacity:1,scale:1,y:-X.H*.15,duration:.6,ease:'back.out(2)'},1.1).to(ht,{scale:1.15,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},1.7).to([ht,ks],{opacity:0,duration:.4},2.8);
+    wrise(X,tl,1.3,'heart',['#ff6b8b','#ff9ab0'],.5,.3,4,{s:.07,h:.4,gap:.25,w:.4}); },
+  // yogurt: the lid pops off, the spoon takes three spoonfuls (the yogurt level goes down each time), yum
+  fJoghurt(el,tl,A,X,id){ const b=X.part(id,'base',1), y=X.part(id,'yog',2), ld=X.part(id,'lid',4); G.set(y,{clipPath:'ellipse(47.6% 9.2% at 50% 27.4%)'});
+    const sp=X.prop('../motion/parts/de-joghurt/spoon.png',.4,-.45,.42,'z-index:6;transform-origin:20% 20%'), bl=wfx(X,'blob',null,.5,.25,.12,7); G.set(sp,{opacity:0,rotation:-30});
+    tl.call(()=>A('pop'),null,.1).to(ld,{y:-X.H*.35,x:-X.W*.2,rotation:-35,opacity:0,duration:.5,ease:'power2.out'},.1).to(sp,{opacity:1,duration:.15},.4);
+    for(let i=0;i<3;i++){ const t=.55+i*.9; tl.to(sp,{y:X.H*.55,rotation:-5,duration:.3,ease:'power2.in'},t).call(()=>A('de-clink'),null,t+.3).to(y,{y:X.H*.03*(i+1),scaleX:1-.06*(i+1),duration:.25},t+.3)
+      .set(bl,{opacity:1,scale:.8,x:-X.W*.02,y:X.H*.03},t+.32).to(sp,{y:0,rotation:-30,duration:.35,ease:'power2.out'},t+.38).to(bl,{y:-X.H*.42,x:-X.W*.02,duration:.35,ease:'power2.out'},t+.38)
+      .call(()=>A('de-yum'),null,t+.7).to(bl,{scale:0,opacity:0,duration:.15},t+.72); }
+    tl.to(sp,{opacity:0,y:-X.H*.3,duration:.3},3.3); wstars(X,tl,3.35,5,'#ff8db8'); },
+});
+WM_PARTS.add('fJoghurt');
+Object.assign(WM_SFX,{fBanana:['de-peel','de-bite-soft','de-yum'],fChoco:['de-unwrap','de-bite-choc','de-yum'],fIce:['de-slurp','de-yum'],fSalad:['de-chop2','de-rustle','plop','de-yum'],fQuark:['de-stir','de-yum'],
+  fBoy:['flutter','de-kid-laugh'],fLion:['de-roar'],fClock:['de-tick','de-alarm-bell'],fElephant:['de-elephant','de-heavystep'],fGoose:['de-goose-honk','step'],fDog:['de-bark','step'],fOrange:['de-chop2','de-squeeze','de-yum'],
+  fNose:['de-sniff','de-sneeze'],fFather:['de-kiss','de-wand'],fJoghurt:['pop','de-clink','de-yum']});
+
+// ===== Opus own drawings approved by Ahmed 2026-12-09 (cake, chocolate, salad, lion, elephant, quark): motions on their own parts (data/motion/parts/own-*), picture = animated/<id>/still.png =====
+const oMk=(id,n)=>WM.pjv[id].marks[n];
+// a knife prop that chops down at picture x (fraction) between y0 and y1 (fractions; negative = above the picture)
+function oChop(X,tl,A,kn,kw,t,x,y0,y1,snd){ const kx=(x-kw*.42)*X.W;
+  tl.set(kn,{x:kx,y:y0*X.H,rotation:-8},t).to(kn,{y:y1*X.H,rotation:0,duration:.1,ease:'power2.in'},t).call(()=>A(snd||'de-chop2'),null,t+.1).to(kn,{y:y0*X.H,rotation:-8,duration:.18,ease:'power2.out'},t+.13); }
+// a cut piece (its own part) appears at the cut point and drops straight into its place (no bounce, no growing)
+function oDrop(X,tl,A,p,id,n,at,fx,fy,snd){ const pv=wPv(id,n); G.set(p,{opacity:0,x:(fx-pv[0])*X.W,y:(fy-pv[1])*X.H,rotation:(Math.random()-.5)*60});
+  tl.set(p,{opacity:1},at).to(p,{x:0,y:0,rotation:0,duration:.26,ease:'power2.in'},at).to(p,{scaleY:.88,duration:.06,yoyo:true,repeat:1,transformOrigin:'50% 100%'},at+.26); if(snd) tl.call(()=>A(snd),null,at+.24); }
+Object.assign(WMM,{
+  // elephant: lifts its head and trumpets (real elephant), then walks off the screen: 4 legs step in diagonal pairs, tail swings, heavy steps
+  oElephant(el,tl,A,X,id){ const fb=X.part(id,'legFB',1), ff=X.part(id,'legFF',1), ta=X.part(id,'tail',1), b=X.part(id,'base',2), lb=X.part(id,'legB',3), lf=X.part(id,'legF',3);
+    [fb,ff,ta,lb,lf].forEach((d,k)=>wPivot(d,wPv(id,['legFB','legFF','tail','legB','legF'][k]))); const body=[b,ta];
+    tl.to(body.concat([fb,ff,lb,lf]),{rotation:5,duration:.35,ease:'power2.out',transformOrigin:'85% 95%'},0).call(()=>A('de-elephant'),null,.15); warcs(X,tl,.25,-.02,.62,-1,3,'#fff',.14);
+    tl.to(ta,{rotation:20,duration:.2,yoyo:true,repeat:5},.2).to(body.concat([fb,ff,lb,lf]),{rotation:0,duration:.35},1.5);
+    wWalkOff(X,tl,A,1.85,body,[lf,lb,fb,ff],{steps:7,st:.42,snd:'de-heavystep',sw:10,bob:.015}); },
+  // lion: crouches, the mane bristles, the mouth opens wide with teeth and the roar shakes the face
+  oLion(el,tl,A,X,id){ const mn=X.part(id,'mane',1), f=X.part(id,'base',2), m=X.part(id,'mouth',3); wPivot(mn,wPv(id,'mane')); wPivot(m,wPv(id,'mouth')); G.set(f,{transformOrigin:'50% 60%'}); G.set(m,{scaleY:0,scaleX:.6,opacity:0});
+    const all=[mn,f,m]; tl.to(all,{scale:.92,y:X.H*.03,duration:.35,ease:'power2.out'},0).call(()=>A('de-roar'),null,.4)
+      .set(m,{opacity:1},.4).to(m,{scaleY:1,scaleX:1,duration:.2,ease:'back.out(2.2)'},.4).to([f,m],{scale:1.1,y:-X.H*.02,duration:.2,ease:'back.out(3)'},.4).to(mn,{scale:1.16,rotation:6,duration:.2,ease:'back.out(3)'},.4)
+      .to(mn,{rotation:-6,duration:.08,yoyo:true,repeat:11,ease:'sine.inOut'},.6).to([f,m],{x:3,duration:.05,yoyo:true,repeat:17},.6)
+      .to(m,{scaleY:0,scaleX:.6,duration:.25},1.55).set(m,{opacity:0},1.8).to(all,{scale:1,y:0,rotation:0,duration:.5,ease:'elastic.out(1,.5)'},1.55);
+    warcs(X,tl,.5,-.04,.66,-1,3,'#fff',.16); warcs(X,tl,.5,1.04,.66,1,3,'#fff',.16); },
+  // quark: the cream swirls round inside the bowl, the spoon stirs in it, the bowl shakes (same as the Fluent one, own drawing)
+  oQuark(el,tl,A,X,id){ const mk=WM.pjv[id].marks, b=X.part(id,'base',1), f=X.part(id,'front',4), rx=mk.r[0]-mk.c[0];
+    wStir(X,tl,A,[b,f],X.part(id,'spoon',3),{cx:mk.c[0],cy:mk.c[1],rx:rx*.9,ry:rx*.9*X.W/X.H*.32,sx:.09,sy:.025,so:'58% 42%',z:2}); },
+  // salad v2: the bowl is empty; the knife chops a lettuce, a cucumber and a tomato above it: every piece falls straight into the bowl the moment it is cut and stays; egg halves last
+  oSalad(el,tl,A,X,id){ X.part(id,'base',0); const P=n=>X.part(id,n,n==='front'?30:null), pr=n=>'../motion/parts/own-salad/'+n+'.png';
+    const lv=[0,1,2,3,4,5,6,7].map(i=>{ const d=P('leaf'+i); d.style.zIndex=2+i; return d; }), cs=[0,1,2,3,4].map(i=>{ const d=P('cs'+i); d.style.zIndex=12+i; return d; }),
+      tm=[0,1,2].map(i=>{ const d=P('tom'+i); d.style.zIndex=18+i; return d; }), eg=[0,1].map(i=>{ const d=P('egg'+i); d.style.zIndex=22+i; return d; }); P('front');
+    [...lv,...cs,...tm,...eg].forEach(d=>G.set(d,{opacity:0}));
+    const kw=.42, kn=X.prop(pr('knife'),0,0,kw,'z-index:40;transform-origin:85% 50%'), le=X.prop(pr('lettuce'),.36,-.3,.26,'z-index:35'), cu=X.prop(pr('cuke'),.2,-.22,.6,'z-index:35'), to=X.prop(pr('tomato'),.4,-.26,.2,'z-index:35');
+    G.set([kn,le,cu,to],{opacity:0}); const ky0=-.42, rim=oMk(id,'rim')[1];
+    // lettuce: 3 cuts, leaves land at once
+    tl.to([le,kn],{opacity:1,duration:.15},0); const lg=[[4,2,3],[0,5,7],[1,6]];
+    lg.forEach((g,i)=>{ const t=.2+i*.38, cx=.38+.28*(i+1)/3.4; oChop(X,tl,A,kn,kw,t,cx,ky0,-.26); tl.to(le,{clipPath:`inset(0 0 0 ${(i+1)/3*100}%)`,duration:.05},t+.1);
+      g.forEach((k,j)=>oDrop(X,tl,A,lv[k],id,'leaf'+k,t+.11+j*.05,cx,-.16,j?null:'de-rustle')); });
+    // cucumber: 5 slices
+    tl.to(cu,{opacity:1,duration:.15},1.3); [0,1,2,3,4].forEach(i=>{ const t=1.42+i*.24, cx=.2+.6*(.12+i*.15); oChop(X,tl,A,kn,kw,t,cx,ky0,-.3); tl.to(cu,{clipPath:`inset(0 0 0 ${(.12+i*.15)*100+3}%)`,duration:.04},t+.1);
+      oDrop(X,tl,A,cs[i],id,'cs'+i,t+.11,cx,-.14); });
+    tl.to(cu,{opacity:0,duration:.15},2.62);
+    // tomato: 3 wedges
+    tl.to(to,{opacity:1,duration:.15},2.62); [0,1,2].forEach(i=>{ const t=2.75+i*.28, cx=.42+.16*(i+1)/3; oChop(X,tl,A,kn,kw,t,cx,ky0,-.3); tl.to(to,{clipPath:`inset(0 0 0 ${(i+1)/3*100}%)`,duration:.04},t+.1);
+      oDrop(X,tl,A,tm[i],id,'tom'+i,t+.11,cx,-.14,i===2?'plop':null); });
+    tl.to([kn,to],{opacity:0,y:'-='+X.H*.1,duration:.25},3.6);
+    eg.forEach((e,i)=>oDrop(X,tl,A,e,id,'egg'+i,3.65+i*.18,wPv(id,'egg'+i)[0],-.2,'plop'));
+    tl.call(()=>A('de-yum'),null,4.1); wstars(X,tl,4.1,5,'#8ad66e'); void rim; },
+  // chocolate: the paper wrapper slides down (paper sound), the bar is eaten from the top down to the wrapper; then the empty wrapper crumples (the wrapper is never eaten)
+  oChoco(el,tl,A,X,id){ const ch=X.part(id,'choc',1), wr=X.part(id,'wrap',2), H=X.H, w=oMk(id,'w');
+    tl.call(()=>A('de-unwrap'),null,.05).to(wr,{y:H*.06,duration:.5,ease:'power1.inOut'},.05).to(ch,{y:-H*.03,duration:.5},.05);
+    const t=wEatLayer(X,tl,A,.7,ch,[[.3,.02,.22],[.72,.06,.22],[.4,.2,.22],[.7,.3,.24],[.3,.38,.24],[.6,w[1]-.04,.26]],'de-bite-choc',['#6b3a1e','#8a5230']);
+    tl.call(()=>A('de-crinkle'),null,t+.15).to(wr,{scaleY:.55,scaleX:.85,rotation:-6,y:H*.03,duration:.35,ease:'back.out(2)',transformOrigin:'50% 100%'},t+.15); wstars(X,tl,t+.2,6); },
+  // cake: the candles flicker, are blown out (smoke), then the knife cuts a piece from the front: it slides onto the plate and is eaten; the rest of the cake stays
+  oCake(el,tl,A,X,id){ X.part(id,'base',0); X.part(id,'inside',1); X.part(id,'cake',2); const wd=X.part(id,'wedge',3), fl=X.part(id,'flames',4), W=X.W,H=X.H; G.set(fl,{transformOrigin:'50% 100%'});
+    tl.to(fl,{scaleY:1.15,scaleX:.9,duration:.1,yoyo:true,repeat:3,ease:'sine.inOut'},0).call(()=>A('de-blow'),null,.45);
+    for(let k=0;k<3;k++){ const d=wfx(X,'arc','#fff',.02+k*.05,.12,.1+k*.04); tl.to(d,{opacity:1,duration:.06},.45+k*.07).to(d,{x:W*.2,opacity:0,duration:.35},.52+k*.07); }
+    tl.to(fl,{skewX:-18,duration:.15},.55).to(fl,{scaleY:0,opacity:0,duration:.2},.7);
+    ['c1','c2','c3'].forEach((n,i)=>{ const c=oMk(id,n); wrise(X,tl,.8+i*.06,'puff',['#d8d8d8','#eeeeee'],c[0],c[1],2,{s:.06,h:.25,gap:.15,dur:.8,z:5}); });
+    tl.call(()=>A('de-partyhorn'),null,1.0);
+    const wt=oMk(id,'wt'), wb=oMk(id,'wb'), kw=.32, kn=X.prop('../motion/parts/own-salad/knife.png',0,0,kw,'z-index:7;transform-origin:85% 50%'); G.set(kn,{opacity:0});
+    tl.to(kn,{opacity:1,duration:.1},1.35); [-.12,.12].forEach((dx,i)=>{ const t=1.45+i*.32; oChop(X,tl,A,kn,kw,t,wt[0]+dx*.9,wt[1]-.45,wt[1]-.12); });
+    tl.to(kn,{opacity:0,duration:.15},2.05).to(wd,{y:H*.1,scale:1.06,duration:.35,ease:'power2.out',transformOrigin:'50% 100%'},2.1).call(()=>A('plop'),null,2.4);
+    const m=oMk(id,'wm'); const t=wEatLayer(X,tl,A,2.55,wd,[[wt[0],wt[1],.12],[wt[0]-.05,m[1]+.02,.12],[wt[0]+.05,m[1]+.06,.12],[wb[0],wb[1]+.04,.16]],'de-bite-soft',['#ffd9a6','#ff8db8']); wstars(X,tl,t+.1,6,'#ff8db8'); },
+});
+['oElephant','oLion','oQuark','oSalad','oChoco','oCake'].forEach(t=>WM_PARTS.add(t));
+Object.assign(WM_SFX,{oElephant:['de-elephant','de-heavystep'],oLion:['de-roar'],oQuark:['de-stir','de-yum'],oSalad:['de-chop2','de-rustle','plop','de-yum'],oChoco:['de-unwrap','de-bite-choc','de-crinkle','de-yum'],oCake:['de-blow','de-partyhorn','de-chop2','plop','de-bite-soft','de-yum']});
 ;
 /* ===== js/quiz.js ===== */
 /* QUESTIONS tab — the book's exercises as a game. Content: data/<subject>/<lesson>/questions.json.
@@ -1350,7 +1873,7 @@ function qPick(src){ qz.src=src; qz.list=qz.all.filter(q=>qSrcOf(q.set)===src); 
 function qStart(i){ const w=$('.quiz'); if(!w) return;
   $('.qdots',w).innerHTML=qz.list.map((q,k)=>`${k&&qGrp(q.set)!==qGrp(qz.list[k-1].set)?'<span class="qsep"></span>':''}<i data-i="${k}">${STAR(false)}</i>`).join('');
   $('.qdots',w).style.setProperty('--n',qz.list.length+$$('.qsep',w).length*2);
-  $('.qdots',w).onclick=e=>{ const d=e.target.closest('i[data-i]'); if(!d) return; hideHint(); qz.busy=false; qGo(+d.dataset.i); };   // each star opens its own question
+  $('.qdots',w).onclick=e=>{ const d=e.target.closest('i[data-i]'); if(!d) return; hideHint(); qz.busy=false; qGo(+d.dataset.i,true); };   // each star opens its own question
   qLayout(); qGo(Math.min(i,qz.list.length-1)); }
 // the arrows: to the start of the next / previous exercise of this book (not the items inside one)
 // the star of the question we are on is 'cur'; the stars of its whole part (same exercise) are 'grp'
@@ -1362,12 +1885,12 @@ const qGrp=s=>s.grp?s.page+'|'+s.grp:s.ex!=null?s.page+'|'+s.ex:s;   // sets wit
 function qSetStart(d){ const s=qz.list[qz.i]&&qz.list[qz.i].set; if(!s) return -1; const g=qGrp(s); let i=qz.i;
   if(d>0){ while(i<qz.list.length&&qGrp(qz.list[i].set)===g) i++; return i<qz.list.length?i:-1; }
   while(i>0&&qGrp(qz.list[i-1].set)===g) i--; if(i===0) return -1; const p=qGrp(qz.list[i-1].set); i--; while(i>0&&qGrp(qz.list[i-1].set)===p) i--; return i; }
-function qSet(d){ const i=qSetStart(d); if(i<0) return; hideHint(); blip(600); qGo(i); }
+function qSet(d){ const i=qSetStart(d); if(i<0) return; hideHint(); blip(600); qGo(i,true); }
 // which question a book page starts at (used by the page jump); picks Book or Workbook from the page
 function qFirstOnPage(p,src){ const f=qz.all.find(q=>q.set.page===p&&(!src||qSrcOf(q.set)===src)); qPick(f?qSrcOf(f.set):src||'book');
   const i=qz.list.findIndex(q=>q.set.page===p); return i<0?0:i; }
-function qGo(i){
-  stopVoice(); $$('#lmeta .qxhelp').forEach(x=>x.remove()); hideHint(); setTimeout(qHelpShow,60); const run=++qz.run; qz.i=i; qz.busy=false;
+function qGo(i,manual){   // manual = the child's own move (swipe, dot, star, arrows): it ends the automatic run of teaching pages
+  qz.manual=!!manual; stopVoice(); $$('#lmeta .qxhelp').forEach(x=>x.remove()); hideHint(); setTimeout(qHelpShow,60); const run=++qz.run; qz.i=i; qz.busy=false;
   const q=qz.list[i], s=q.set, w=$('.quiz'); if(!w) return;
   q.solved=false;   // every visit draws the question unsolved, so its speaker reads the question again (never the answer)
   w.dataset.type=s.type;
@@ -1391,6 +1914,7 @@ function qGo(i){
   const play=$('.qplay',w), ans=$('.qans',w); play.innerHTML=''; ans.innerHTML='';
   m.draw(play,ans,q,s);
   qLayout(); carFrac(i/qz.list.length);
+  deArClear(w); if(alIsDe()&&m.sheet==='word'&&(/\s/.test(String(q.word||'').trim())||/[.?!]$/.test(String(q.word||'')))) deArLine($('.qword',w),q.word,{mode:'in',cls:'deal-q'});   // German sentence on a word-sheet question
   // the first question of each exercise: the instruction is read first, then the word
   setTimeout(async()=>{ if(run!==qz.run||!inQ()) return; const nw=qNewEx(); if(nw) await qTask(); if(run===qz.run&&inQ()){ if(s.type==='type') qFocus(); if(qAuto(q)&&!(nw&&qHdrOnly(q))) qSay(); } },350);   // Ahmed 2026-11-16: every Listen speaker plays by itself when its question appears (the header first on a new exercise); the speaker replays
 }
@@ -1405,6 +1929,24 @@ const qHalf=a=>{ const o=a.map((x,k)=>k); if(Math.random()<.5) o.reverse(); retu
 const alSlug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
 const alClean=w=>String(w).replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
 const alIsDe=()=>/(^|\/)german\//.test(qz.file||'');   // German lesson: every word clip is the man voice Conrad, German text (Ahmed 2026-12-07)
+/* German Arabic translation (Ahmed 2026-12-08): ONE «ع» toggle beside the report flag (state kept in localStorage es.dear). ON = the Arabic is written UNDER each German sentence (no frame, same colour/style),
+   each line with its own speaker (German sentence speaker = Conrad, Arabic line speaker = Shakir). OFF = hidden. Not used by the vocabulary tab (its small meaning stays). Data = data/de-shared/ar.json (German text -> {ar,a}), made by tools/lessons/de_ar.py. */
+let DE_AR=null; const deArLoad=()=>DE_AR||(DE_AR=fetch('data/de-shared/ar.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
+const deArKey=t=>String(t).replace(/\[\[|\]\]/g,'').replace(/^[AB]:\s*/,'').replace(/\s+/g,' ').trim();
+const deArOn=()=>{ try{ return localStorage.getItem('es.dear')==='1'; }catch(e){ return false; } };
+function deArPaint(){ document.body.classList.toggle('dear-on',deArOn()); $$('.deain-top').forEach(b=>b.classList.toggle('on',deArOn())); document.dispatchEvent(new Event('dear')); }
+function deArTopInit(){ const sg=$('#lesson .sign'); if(!sg) return; let b=$('.deain-top',sg); const de=typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='german';
+  if(!b){ b=el('button','deain-top','ع'); b.type='button'; b.setAttribute('aria-label','Arabic translation'); b.onclick=()=>{ try{ localStorage.setItem('es.dear',deArOn()?'0':'1'); }catch(e){} deArPaint(); }; const f=$('.rpbtn',sg); if(f) sg.insertBefore(b,f); else sg.append(b); }
+  b.hidden=!de; b.classList.toggle('on',deArOn()); document.body.classList.toggle('dear-on',de&&deArOn()); }
+{ const m=$('#lessonMeta'); if(m) new MutationObserver(()=>setTimeout(deArTopInit,0)).observe(m,{childList:true,characterData:true,subtree:true}); setTimeout(deArTopInit,800); }
+function deArClear(root){ $$('.deal',root||document).forEach(x=>x.parentNode&&x.parentNode.removeChild(x)); }
+// an Arabic line (kept hidden by css until the toggle is on) with its own speaker; mode 'after' = a block after `host`, 'in' = appended inside `host`
+async function deArLine(host,texts,o){ o=o||{}; if(!alIsDe()) return null; const m=await deArLoad(), src=[].concat(texts).filter(x=>m[deArKey(x)]), list=src.map(x=>m[deArKey(x)]); if(!list.length||!host.isConnected) return null;
+  const lab=o.lab?src.map(x=>({A:'أ:',B:'ب:'})[(String(x).match(/^([AB]):/)||[])[1]]||''):[];
+  const d=el('div','deal'+(o.cls?' '+o.cls:'')); d.dir='rtl'; const p=el('p','deal-t'); p.textContent=list.map((x,k)=>(lab[k]?lab[k]+' ':'')+x.ar).join(' '); const s=el('button','qsay deal-s'); s.type='button'; s.setAttribute('aria-label','Arabic'); s.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; d.append(p,s);
+  let tk=0; s.addEventListener('click',async e=>{ e.stopPropagation(); if(o.before) o.before(); const t=++tk; vStop(); s.classList.add('on'); for(const x of list){ if(t!==tk) break; await playFile('data/'+x.a).catch(()=>{}); } s.classList.remove('on'); });
+  if(o.cs){ const cs=getComputedStyle(host); d.style.fontSize=cs.fontSize; }
+  if(o.mode==='in') host.append(d); else host.after(d); return d; }
 const alDeSlug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const alWordSrc=w=>alIsDe()?`data/de-shared/q/${alDeSlug(String(w).replace(/^[^A-Za-zÄÖÜäöüß0-9']+|[^A-Za-zÄÖÜäöüß0-9']+$/g,''))}.mp3`:`data/en-shared/q/${alSlug(alClean(w))}.mp3`;
 // text -> tappable words (a tap reads that word alone: the child is learning to read)
@@ -1659,7 +2201,7 @@ function qLinkLines(){ const bd=$('.qlink'); if(!bd) return; $$('.qlj',bd).forEa
 function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._set, n=s.items.length;
   const wordsOnly=s.items.every(it=>!it.picSrc&&!it.wpicSrc);   // word-to-word joins (meaning / plural): in portrait two columns, so the words can be BIG with room for the dots (Ahmed 2026-11-09)
   const mx=Math.max(...s.items.map(it=>Math.max(it.word.length,(it.text2||'').length))), sent=!land&&s.items.some(it=>it.word.split(/\s+/).length>=3&&it.word.length>16);   // whole sentences do not fit side by side on a tall screen (Ahmed 2026-11-09)
-  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&(n>4||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly);   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
+  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&(n>4||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly); bd.classList.toggle('wrapw',!wordsOnly&&s.items.some(it=>it.picSrc&&/\D/.test(it.word)&&it.word.length>=5));   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
   const B=bd.getBoundingClientRect(), cols=bd.classList.contains('cols');
   const cw=cols?B.width*.4:(B.width-(n-1)*8)/n-14, rh=cols?B.height/n*.5:40;
   const gp=parseFloat(getComputedStyle(cols?bd:($('.qlw',bd)||bd)).columnGap)||0, colW=cols?(B.width-gp)/2:(B.width-(n-1)*gp)/n;   // the room one word box really has
@@ -1670,9 +2212,9 @@ function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._s
   { const longW=cols&&!wordsOnly&&mx>5; bd.style.setProperty('--wc',longW?'1fr':''); bd.style.setProperty('--pc',longW?'1fr':''); bd.style.setProperty('--ww',longW?'100%':''); }   /* long words beside pictures get a wider column (Ahmed 2026-12-08) */
   bd.style.setProperty('--fs',fs+'px');
   // the WHOLE word must sit inside its rectangle: shrink until the widest text fits its box (never cut, never over the connector dot)
-  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*(land?.5:.38)))||bx.scrollHeight>bx.clientHeight+1||(!cols&&!wordsOnly&&bx.classList.contains('qlkw')&&!bx.classList.contains('pw')&&bx.offsetHeight>B.height*.42)); });
+  const badFit=()=>$$('.qlkw,.qlkp.tx',bd).some(bx=>{ const b=$('b',bx), cs=getComputedStyle(bx); return b&&(b.scrollWidth>bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1||b.getBoundingClientRect().bottom>bd.getBoundingClientRect().bottom+1||b.getBoundingClientRect().height>bx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+1||(sent&&bx.offsetHeight>(cols?B.height/n*.96:B.height*(land?.5:.38)))||[...bx.children].reduce((t,c)=>t+c.getBoundingClientRect().height,0)>bx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+1||(!cols&&!wordsOnly&&bx.classList.contains('qlkw')&&!bx.classList.contains('pw')&&bx.offsetHeight>B.height*.42)); });
   /* FIT RULE (Ahmed 2026-12-04, both orientations): the text is as BIG as its box allows and never outside it: grow while it still fits, then shrink until it does */
-  if(!badFit()){ const cap=wordsOnly?(isAr()?44:42):sent?(isAr()?34:30):(isAr()?52:40);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
+  if(!badFit()){ const cap=wordsOnly?(isAr()?44:42):sent?(isAr()?34:30):(isAr()?52:36);  /* Fix 25: sentences grow too */ for(let k=0;k<30&&fs<cap;k++){ fs+=2; bd.style.setProperty('--fs',fs+'px'); if(badFit()){ fs-=2; bd.style.setProperty('--fs',fs+'px'); break; } } }
   for(let k=0;k<40&&fs>10;k++){ if(!badFit()) break; fs-=1; bd.style.setProperty('--fs',fs+'px'); }
   qLinkUnify(bd); qLinkLines(); }
 /* picture cards: repeated units (counts, e.g. the ants of a count picture) AND a plain single picture of the same exercise show the unit at ONE size = the one that fits the fullest card; never one big and one small.
@@ -1704,8 +2246,8 @@ async function qChoose(btn,k,q){
   qz.busy=true; q.solved=true; const run=qz.run; qRing(btn); btn.classList.add('on'); $$('.qans .qch').forEach(o=>o!==btn&&o.classList.add('dim')); { const bl=$('.qword .qblank'); if(bl){ bl.textContent=q.options[k]; bl.classList.add('got'); } } celebrate(btn); qSay();   // solved: now the whole answer sentence is said
   return qAdvance(run,1900);
 }
-async function qAdvance(run,ms){
-  qStar();
+async function qAdvance(run,ms,teach){   // teach = a teaching page (story, listening, explain): read to its end by itself it goes on by itself; after the child's own slide move (qz.manual) it stays (Ahmed 2026-12-08)
+  qStar(); if(teach&&qz.manual){ qz.busy=false; return; }
   await new Promise(r=>setTimeout(r,ms)); await qIdle(run); if(run!==qz.run||!inQ()) return;
   if(qz.i+1<qz.list.length) qGo(qz.i+1); else { qz.busy=false; award(LESSON.id,qKey()); }
 }
@@ -1824,7 +2366,7 @@ function showLetter(){
   stage.innerHTML=''; rd.words=[]; rd.lineEls=[]; rd.spotEls=[]; lt.run++;
   const scene=el('div','scene pics letter p'+pg), grid=el('div','lgrid p'+pg); grid.dir='rtl';
   scene.append(el('p','task',STAR(true)+Lt.tasks[pg-1]),grid);
-  const card=(cls,k,html,fn)=>{ const b=el('button','lcard '+cls+(h[pg+':'+k]?' heard':''),html+`<span class="lst">${STAR(true)}</span>`); b.addEventListener('click',()=>fn(b)); b._play=()=>fn(b); grid.append(b); return b; };
+  const card=(cls,k,html,fn)=>{ const b=el('button','lcard '+cls+(h[pg+':'+k]?' heard':''),html+`<span class="lst">${STAR(true)}</span>`); b.addEventListener('click',()=>{ rd.slideAuto=false; fn(b); }); b._play=()=>fn(b); grid.append(b); return b; };
   if(pg===1){
     const say=el('button','lspk',SAY_LN); say.setAttribute('aria-label','Listen'); say.onclick=()=>lPlay(Lt.nameAudio,say);
     grid.append(el('div','lhead',`<img src="${Lt.pic}" alt="">`)); $('.lhead',grid).append(say,el('b','lbig',Lt.ch)); $('.lhead',grid).style.direction='ltr';
@@ -1833,7 +2375,7 @@ function showLetter(){
     Lt.sounds.forEach((s,k)=>card('snd',k,`<img src="${s.pic}" alt="">${s.t?`<span class="lglyph">${s.t}</span>`:''}<span class="llab">${s.label}</span>`,async b=>{ lMark(2,k,b); await lPlay(s.say,b); }));
   }
   readPager(scene); stage.append(scene);
-  setRail([{kind:'go',icon:'play',label:tr('Listen'),click:lAll}]);
+  setRail([{kind:'go',icon:'play',label:tr('Listen'),click:()=>{ rd.slideAuto=true; lAll(); }}]);
   if(typeof bookTag==='function') bookTag(); showHint($('#rail .dash.go .rb'),LESSON.hints&&LESSON.hints.read,1400,'read');
   letterAuto();   // every page plays by itself, card after card (Ahmed 2026-11-13)
 }
@@ -1843,7 +2385,7 @@ function letterAuto(fn){ const r=lt.run, g=rd.autoGen=(rd.autoGen||0)+1, id=LESS
 // the rail button: every card of the page in turn
 async function lAll(){ const cards=$$('.lgrid .lcard'); vStop(); let run=++lt.run, vr=vs.run; const dead=()=>run!==lt.run||vr!==vs.run||tab!=='read';
   for(const c of cards){ if(dead()) return; const r0=lt.run, v0=vs.run; await c._play(); if(lt.run===r0+1&&vs.run===v0+1){ run=lt.run; vr=vs.run; } if(dead()) return;   /* a card's own play = lPlay: it starts with vStop() and lt.run++ (exactly +1 each): take those over, or the list stopped after the first card; any other change (a tap, a tab) still stops it (Ahmed 2026-11-13) */ await nap(450); if(dead()) return; }   // card by card: each one to its END (places of the letter / harakat), then a short pause
-  if(!dead()&&rd.page<nPages()) readGo(1,true); }   // the Listen button reads the whole lesson: on to the next page, which reads by itself
+  if(!dead()&&rd.slideAuto!==false&&rd.page<nPages()) readGo(1,true); }   // the Listen button reads the whole lesson: on to the next page, which reads by itself
 
 /* CHANT page (lesson.json letter.chant = {pic, task, lines:[{t, audio}]}): the book's picture + the chant lines written big; the rail = the listening controls
    (Read / Stop (pause) / Continue, Restart, Slow / Normal). The audio is the library's recording of each line (an empty requested slot stays silent: the lines still light one by one). */
@@ -1863,18 +2405,18 @@ async function chRun(from){ const Lt=LESSON.letter.chant; vStop(); lt.run++; con
   const dead=()=>run!==lt.run||vr!==vs.run||tab!=='read';
   for(let i=from;i<Lt.lines.length;i++){ ch.i=i; chLit(i); try{ await chSay(Lt.lines[i].audio,i); }catch(e){} if(dead()) return; if(i<Lt.lines.length-1) await nap(350); if(dead()) return; }
   ch.on=false; ch.i=0; chLit(-1); chRail(); rd.done[1]=1; if(Object.keys(rd.done).length>=nPages()) award(LESSON.id,'read'); carFrac(1);
-  await nap(900); if(!dead()&&rd.page<nPages()) readGo(1,true); }   // then the next page (places of the letter) reads by itself
-function chPause(){ vStop(); lt.run++; ch.on=false; chWordsStop(); chRail(); }
+  await nap(900); if(!dead()&&rd.slideAuto!==false&&rd.page<nPages()) readGo(1,true); }   // then the next page (places of the letter) reads by itself
+function chPause(){ rd.slideAuto=false; vStop(); lt.run++; ch.on=false; chWordsStop(); chRail(); }
 function chRail(){ if(tab!=='read'||!$('.lchant')) return; const res=!ch.on&&ch.i>0;
-  setRail([ ch.on?{kind:'stop',icon:'stop',label:tr('Stop'),click:chPause}:{kind:'go',icon:'play',label:tr(res?'Continue':'Read'),click:()=>chRun(ch.i)},
-    {kind:'again',icon:'restart',label:tr('Restart'),click:()=>chRun(0)},
+  setRail([ ch.on?{kind:'stop',icon:'stop',label:tr('Stop'),click:chPause}:{kind:'go',icon:'play',label:tr(res?'Continue':'Read'),click:()=>{ rd.slideAuto=true; chRun(ch.i); }},
+    {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.slideAuto=true; chRun(0); }},
     {kind:'speed',icon:ch.slow?'slow':'fast',label:tr(ch.slow?'Slow':'Normal'),click:()=>{ ch.slow=!ch.slow; if(ch.on) chRun(ch.i); else chRail(); }} ]); }
 function showChant(){
   const C=LESSON.letter.chant; stage.innerHTML=''; lt.run++; ch.on=false; ch.i=0;
   const scene=el('div','scene pics letter chantp'), body=el('div','lchant');
   scene.append(el('p','task',STAR(true)+(C.task||'نشيد الحرف')),body);
   body.append(el('div','cpic fit-media',`<img src="${C.pic}" alt="">`)); const tx=el('div','ctx'); body.append(tx);
-  C.lines.forEach((l,i)=>{ const b=el('button','cl txt'); String(l.t).split(/\s+/).filter(Boolean).forEach((w,k,a)=>{ b.append(el('span','w',w)); if(k<a.length-1) b.append(' '); }); b.addEventListener('click',()=>{ chRun(i); }); tx.append(b); });
+  C.lines.forEach((l,i)=>{ const b=el('button','cl txt'); String(l.t).split(/\s+/).filter(Boolean).forEach((w,k,a)=>{ b.append(el('span','w',w)); if(k<a.length-1) b.append(' '); }); b.addEventListener('click',()=>{ rd.slideAuto=false; chRun(i); }); tx.append(b); });
   readPager(scene); stage.append(scene); carFrac(0); chRail(); letterAuto(()=>chRun(0));   // the nasheed of the letter plays by itself
   if(typeof bookTag==='function') bookTag(); showHint($('#rail .dash.go .rb'),LESSON.hints&&LESSON.hints.chant||LESSON.hints&&LESSON.hints.read,1400,'read');
 }
@@ -1912,9 +2454,9 @@ function qxGo(w,q,i,run){
 const qxBad=b=>qBad(b);
 // a right answer: celebrate, say the word, on to the next
 // the answer sentence is said to its END before the next question comes (Marwa: it was cut off), then a short pause
-async function qxWin(target,q,ms=1500){ if(qz.busy) return; qz.busy=true; const run=qz.run; vStop(); q.solved=true; celebrate(target);
+async function qxWin(target,q,ms=1500,teach){ if(qz.busy) return; qz.busy=true; const run=qz.run; vStop(); q.solved=true; celebrate(target);
   const t0=Date.now(); await Promise.race([Promise.resolve(qSay()).catch(()=>{}),new Promise(r=>setTimeout(r,15000))]);
-  return qAdvance(run,Math.max(900,ms-(Date.now()-t0))); }
+  return qAdvance(run,Math.max(900,ms-(Date.now()-t0)),teach); }
 function qxLetters(word){ return glyphs(word); }
 
 function qxPosition(box,q,s,run){
@@ -2086,7 +2628,7 @@ function qxQAAll(box,q,s,run){
   async function play(){ const k0=++tok; vStop();
     for(;;){ for(let j=0;j<lines.length;j++){ const L=lines[j]; if(!(await one(L.w,L.src,L.t,k0))) return; await sleep(j<lines.length-1?350:700); if(k0!==tok||!live()) return; }   // an item without "ask" is an answer-only slide
       if(i+1<q.items.length) show(i+1,1); else break; await sleep(450); if(k0!==tok||!live()) return; }
-    playing=false; paint(); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,900); }
+    playing=false; paint(); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,900,true); }
   q.sl={live,i:()=>i,n:q.items.length,go:d=>{ stop(); show(i+d,d); }};   // the shared pager's model (book.js lnavModel): the child's swipe moves the slides first
   scene.addEventListener('click',()=>{ if(playing) stop(); });
   $('#lesson').classList.add('qrail'); show(0,0); paint(); box._after=()=>play();
@@ -2117,7 +2659,7 @@ function qxStory(box,q,s,run){
     await Promise.all([snd,sleep(ws.length*350)]); sched.forEach(clearTimeout); if(t!==tok||run!==qz.run||!inQ()) return;
     els.forEach(x=>x.classList.remove('reading')); await sleep(500); if(t!==tok||run!==qz.run||!inQ()) return;
     ask.hidden=false; await qSound(R_Q(q.askAudio),q.ask); if(t!==tok||run!==qz.run||!inQ()) return;
-    paint(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1500); }
+    paint(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1500,true); }
   btn.onclick=()=>btn.classList.contains('on')?(stop(),paint(false)):play(); paint(false); box._after=()=>play();
 }
 QM.story={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxStory};
@@ -2133,7 +2675,7 @@ function qxSound(box,q,s,run){
   const sideBtn=on=>{ if(!row.isConnected) return; setRail(on?[{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ ++tok; vStop(); cells.forEach(c=>c.classList.remove('lit')); sideBtn(false); }}]:[{kind:'go',icon:'play',label:tr('Listen'),click:()=>playAll()}]); };
   async function playAll(){ const t=++tok; vStop(); sideBtn(true);
     for(let i=0;i<cells.length;i++){ if(t!==tok||run!==qz.run||!inQ()) return; await say(i,t); await new Promise(r=>setTimeout(r,500)); }
-    if(t!==tok||run!==qz.run||!inQ()) return; sideBtn(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1200); }
+    if(t!==tok||run!==qz.run||!inQ()) return; sideBtn(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1200,true); }
   cells.forEach((b,i)=>b.addEventListener('click',()=>{ const t=++tok; vStop(); cells.forEach(c=>c.classList.remove('lit')); sideBtn(false); say(i,t); }));
   $('#lesson').classList.add('qrail'); sideBtn(false); box._after=()=>playAll();
 }
@@ -2485,7 +3027,10 @@ function alExplain(box,q,s,run){
   const all=async()=>{ const my=++tok; clearOn(); vStop(); const id=++allGen; setPl(true); try{ return await all0(my); } finally{ if(id===allGen) setPl(false); } };
   const all0=async my=>{ for(const r of rows){ if(my!==tok||qz.list[qz.i]!==q||!inQ()) return false; await r.play(); if(my!==tok) return false; await new Promise(z=>setTimeout(z,r.row.classList.contains('al-head')?300:450)); }
     for(const l of labs){ if(my!==tok||qz.list[qz.i]!==q||!inQ()) return false; l.b.classList.add('lit'); await qSound(alWordSrc(l.w),alClean(l.w)); l.b.classList.remove('lit'); heard(l.id); if(my!==tok) return false; await new Promise(z=>setTimeout(z,350)); } return my===tok; };
-  box._after=async()=>{ if(!q._done) await all(); };
+  box._after=async()=>{ if(!q._done){ const ok=await all(); next(ok); } };
+  // Ahmed 2026-12-08: a teaching page that was read to its end by itself goes on to the next teaching page; the child's own move or any tap / Stop ends the automatic run
+  function next(ok,again){ if(!ok||qz.manual) return; const run=qz.run, nx=qz.list[qz.i+1]; if(!nx||!nx.set||nx.set.type!=='explain'||qz.list[qz.i]!==q) return;
+    setTimeout(()=>{ if(run!==qz.run||qz.manual||!inQ()||qz.list[qz.i]!==q) return; qGo(qz.i+1); },again?1200:1000); }
 }
 
 /* ---------- fixed passage over a question (reading comprehension) ---------- */
@@ -2605,6 +3150,7 @@ function alCloze(box,q,s,run){
   let n=0; sentences.forEach(seg=>{ const m=/^\[\[(.+?)\]\]$/.exec(seg);
     if(m){ ans.push(m[1]); const b=el('button','alblank',`<i></i>`); ++n; b.dataset.n=n-1; txt.append(b); }
     else seg.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) return txt.append(' '); const sp=el('span','alw',t); sp.addEventListener('click',()=>{ hideHint(); vStop(); sp.classList.add('lit'); qSound(alWordSrc(t),alClean(t)).then(()=>sp.classList.remove('lit')); }); txt.append(sp); }); });
+  if(alIsDe()) deArLine(txt,String(q.text).split('\n'),{mode:'in',lab:1,cs:1,cls:'deal-c'});   // German dialog: the Arabic lines under the text (toggle), one speaker reads them all
   const bank=el('div','albank'); const one=ans.length===1&&String(q.text).replace(/\[\[|\]\]/g,'').length<=90;   // Marwa 2026-11-04: ONLY a passage keeps the word choices pinned on top (text slides under them)
   if(one){ w.classList.add('one'); $$('.alblank small',txt).forEach(x=>x.remove()); w.append(bank); } else w.prepend(bank); let cur=0; const blanks=$$('.alblank',txt);
   const filled=new Set(); const firstOpen=()=>blanks.findIndex((b,k)=>!filled.has(k));
@@ -2810,10 +3356,10 @@ function qxDStory(box,q,s,run){
     ex('back'); ['dog','dino','girl'].forEach(w=>{ if(d[w]) svg.append(dsChar(w,d[w])); }); ex('front'); const fg=document.createElementNS(DS_NS,'g'); fg.setAttribute('transform','translate(0,50)'); fg.innerHTML=DS_FG[d.bg](d.table); svg.append(fg);
     // the dinosaur's own props (held) after the foreground only for the room scenes where it holds food above the table
     el0.append(svg); const tails=document.createElementNS(DS_NS,'svg'); tails.setAttribute('class','dstails'); el0.append(tails);
-    const sc={el:el0,svg,tails,d:{girl:d.girl,dino:d.dino,dog:d.dog},bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); });
+    const sc={el:el0,svg,tails,d:{girl:d.girl,dino:d.dino,dog:d.dog},bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); { const gs=el('button','qsay dsgs'); gs.type='button'; gs.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; gs.onclick=e=>{ e.stopPropagation(); pause(); qSound(R_Q(b.a),b.t); }; p.append(gs); deArLine(bub,b.t,{mode:'in',before:()=>pause(),cls:'deal-b'}); } });
     return sc; }
   const showB=(sc,n,on)=>{ const b=sc.item.beats[n], bub=sc.bubs[n]; sc.item.beats.forEach((o,k)=>{ if(k!==n&&o.who===b.who&&k<n){ sc.bubs[k].hidden=true; if(sc.bubs[k]._tail){ sc.bubs[k]._tail.remove(); sc.bubs[k]._tail=null; } } });   // one speech bubble per speaker at a time (the new line replaces that speaker's old one)
-     bub.hidden=false; if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } if(!bub._tail) tail(sc,b,bub); };
+     bub.hidden=false; if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } if(!bub._tail) tail(sc,b,bub); setTimeout(()=>{ if(typeof retail==='function') retail(); },420); };
   function paintDots(){ $$('i',dots).forEach((x,k)=>x.classList.toggle('on',k===i)); }
   function show(k,full){ const old=cur; i=k; const sc=build(k); sc.el.classList.add('in'); stageEl.append(sc.el); cur=sc; if(old){ old.el.classList.add('out'); setTimeout(()=>old.el.remove(),420); } paintDots();
     if(full) sc.item.beats.forEach((_,n)=>showB(sc,n,false)); setTimeout(()=>sc.item.beats.forEach((b,n)=>{ const bb=sc.bubs[n]; if(!bb.hidden&&bb._tail) { bb._tail.remove(); bb._tail=null; tail(sc,b,bb); } }),60); lnavPaint&&lnavPaint(); }
@@ -2830,7 +3376,7 @@ function qxDStory(box,q,s,run){
     playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar(); }
   q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
   wrap.addEventListener('pointerdown',e=>{ if(e.target.closest('.alw')) return; },true);
-  new ResizeObserver(()=>{ if(cur) cur.bubs.forEach((bb,n)=>{ if(bb._tail){ bb._tail.remove(); bb._tail=null; tail(cur,cur.item.beats[n],bb); } }); }).observe(stageEl);
+  const retail=()=>{ if(cur) cur.bubs.forEach((bb,n)=>{ if(!bb.hidden){ bb.style.top=cur.item.beats[n].at[1]+'%'; const er=cur.el.getBoundingClientRect(), br=bb.getBoundingClientRect(); let dy=0; if(br.top<er.top+10) dy=er.top+10-br.top; else if(br.bottom>er.bottom-10) dy=er.bottom-10-br.bottom; if(dy) bb.style.top='calc('+cur.item.beats[n].at[1]+'% + '+Math.round(dy)+'px)'; } if(bb._tail){ bb._tail.remove(); bb._tail=null; tail(cur,cur.item.beats[n],bb); } }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
   $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>play(true);
 }
 QM.dstory={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxDStory};
@@ -3138,7 +3684,7 @@ function mxLearn(box,q,s,run){
   const stopAll=()=>{ mx.all++; mx.run++; vStop(); $$('.mxin .on').forEach(x=>x.classList.remove('on')); $$('.mxin .mxline').forEach(x=>{ x.classList.remove('mxplay'); $$('.mxarrow',x).forEach(a=>a.parentNode.removeChild(a)); }); rail(false); };
   const again=()=>{ stopAll(); setTimeout(()=>{ if(startFn&&scene.isConnected&&run===qz.run) startFn(); },60); };
   window.mxQrail=rail; $('#lesson').classList.add('qrail'); setTimeout(()=>rail(false),0);
-  const fin=()=>{ if(!q.solved&&heard.size>=ROWS.length){ q.solved=true; setTimeout(()=>{ if(run===qz.run) qxWin(scene,q,900); },900); } };
+  const fin=()=>{ if(!q.solved&&heard.size>=ROWS.length){ q.solved=true; setTimeout(()=>{ if(run===qz.run) qxWin(scene,q,900,true); },900); } };
   const tap=(b,r,i)=>b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; heard.add(i); b.classList.add('heard'); mxSay(r,b).then(()=>{ if(run===qz.run) fin(); }); });
   if(LN){
     const line=el('div','mxline'); const end=(c,o)=>{ const b=el('button','mxend '+c,`${o.img?`<img src="${o.img}" alt="">`:''}<b>${o.word}</b>`); b.addEventListener('click',e=>{ if(e.isTrusted) mx.all++; mxSay(o,b); }); return b; };
@@ -3245,6 +3791,7 @@ async function mxAnim(){
   for(const a of arrows){ if(!live()) break; void a.offsetWidth; a.classList.add('draw'); await wait(dur); }
   await done; if(!live()) return stop();
   box.classList.remove('mxplay'); clean(); mxDone(); mxPlayRail(false,mxAnim);
+  mxNext(tok);
 }
 // the listening lesson starts by itself when the student enters it (Ahmed 2026-11-21); whenSound waits for the first tap where the browser blocks sound; a tap before it starts cancels it
 function mxAuto(go){ const id=LESSON&&LESSON.id, st=stage.firstChild, t=mx.all; whenSound(()=>setTimeout(()=>{ if(!LESSON||LESSON.id!==id||tab!=='read'||!st||!st.isConnected||t!==mx.all) return; go(); },350)); }
@@ -3262,10 +3809,12 @@ function showMathExplain(){
   if(typeof bookTag==='function') bookTag();
 }
 // Listen (the big green button): every row in order, each one after the last has finished; a tap on a row stops the sequence
-async function mxSeq(els){ vStop(); const tok=++mx.all; for(const r of els){ if(tok!==mx.all) return; r.click(); await new Promise(x=>setTimeout(x,120)); while(tok===mx.all&&r.classList.contains('on')) await new Promise(x=>setTimeout(x,80)); await new Promise(x=>setTimeout(x,200)); } }
+// the page is read to its end by itself: on to the next slide, which reads by itself (unless the child interrupted: a tap, Pause, or his own slide move)
+function mxNext(tok){ if(inQ()||tab!=='read'||rd.slideAuto===false||rd.page>=nPages()) return; setTimeout(()=>{ if(tok===mx.all&&tab==='read'&&!inQ()&&rd.slideAuto!==false) readGo(1,true); },900); }
+async function mxSeq(els){ vStop(); const tok=++mx.all; for(const r of els){ if(tok!==mx.all) return; r.click(); await new Promise(x=>setTimeout(x,120)); while(tok===mx.all&&r.classList.contains('on')) await new Promise(x=>setTimeout(x,80)); await new Promise(x=>setTimeout(x,200)); } return tok; }
 // the Listen button turns into Pause while the sound plays and back to Listen when it ends or is stopped (Ahmed 2026-11-16)
-function mxPlayRail(on,go){ if(inQ()){ if(window.mxQrail) window.mxQrail(on); return; } setRail([on?{kind:'stop',icon:'pause',label:tr('Pause'),click:()=>{ mx.all++; mx.run++; vStop(); mxPlayRail(false,go); }}:{kind:'go',icon:'play',label:tr('Listen'),click:go},...mxTool()]); }
-const mxAll=async()=>{ mxPlayRail(true,mxAll); await mxSeq($$('.mxgrid .mxrow')); if($('.mxgrid')) mxPlayRail(false,mxAll); };
+function mxPlayRail(on,go){ if(inQ()){ if(window.mxQrail) window.mxQrail(on); return; } setRail([on?{kind:'stop',icon:'pause',label:tr('Pause'),click:()=>{ rd.slideAuto=false; mx.all++; mx.run++; vStop(); mxPlayRail(false,go); }}:{kind:'go',icon:'play',label:tr('Listen'),click:()=>{ rd.slideAuto=true; go(); }},...mxTool()]); }
+const mxAll=async()=>{ mxPlayRail(true,mxAll); const tk=await mxSeq($$('.mxgrid .mxrow')); if($('.mxgrid')) mxPlayRail(false,mxAll); if(tk) mxNext(tk); };
 
 const mxTool=()=>LESSON.tool?[{kind:'tool',icon:'arcs',label:toolName(LESSON.tool),click:()=>toolOpen(LESSON.toolN)}]:[];
 ;
@@ -3335,7 +3884,7 @@ function lnavModel(){
     const pg=[], sec=[], cp=cur.set.page, cg=qGrp(cur.set);
     qz.list.forEach((q,i)=>{ const p=q.set.page; if(p!=null&&!pg.some(x=>x.n===p)) pg.push({n:p,i}); });
     qz.list.forEach((q,i)=>{ if(q.set.page!==cp) return; const g=qGrp(q.set); if(!sec.some(x=>x.g===g)) sec.push({g,i,l:q.set.part||(q.set.ex!=null?num(q.set.ex):q.set.model||num(sec.length+1))}); });
-    const pi=pg.findIndex(x=>x.n===cp), jump=i=>{ hideHint(); blip(600); qz.busy=false; qGo(i); };
+    const pi=pg.findIndex(x=>x.n===cp), jump=i=>{ hideHint(); blip(600); qz.busy=false; qGo(i,true); };
     return {pages:pg.map(x=>({l:num(x.n),on:x.n===cp,go:()=>jump(x.i)})), secs:sec.length>1||(sec[0]&&pg.length>0)?sec.map(x=>({l:x.l,on:x.g===cg,go:()=>jump(x.i)})):[],
       pPrev:pi>0&&(()=>jump(pg[pi-1].i)), pNext:pi>=0&&pi<pg.length-1&&(()=>jump(pg[pi+1].i)),
       sPrev:cur.sl&&cur.sl.live()&&cur.sl.i()>0?()=>cur.sl.go(-1):qSetStart(-1)>=0&&(()=>qSet(-1)),   // Q&A slides (quiz-letters.js qxQAAll): a swipe moves the slides first
@@ -3354,9 +3903,9 @@ let LM={prev:null,next:null};
 function lnavPaint(){
   const d=$('#lmDots'); if(!d) return; const md=lnavModel(), q=inQ();
   // questions: ONE dot per QUESTION (a gap between exercise groups, lit once answered right), same look as Easy Words (Ahmed 2026-11-16: the stars above the question are gone)
-  const items=q?qz.list.map((x,i)=>{ const s=$(`.qdots i[data-i="${i}"]`); return {on:i===qz.i,gs:i>0&&qGrp(x.set)!==qGrp(qz.list[i-1].set),done:!!(s&&s.classList.contains('got')),go:()=>{ hideHint(); blip(600); qz.busy=false; qGo(i); }}; })
+  const items=q?qz.list.map((x,i)=>{ const s=$(`.qdots i[data-i="${i}"]`); return {on:i===qz.i,gs:i>0&&qGrp(x.set)!==qGrp(qz.list[i-1].set),done:!!(s&&s.classList.contains('got')),go:()=>{ hideHint(); blip(600); qz.busy=false; qGo(i,true); }}; })
     :(md.pages||[]);
-  if(q){ const cur=qz.list[qz.i], stepQ=k=>(k>0?qz.i<qz.list.length-1:qz.i>0)?()=>{ hideHint(); blip(600); qz.busy=false; qGo(qz.i+k); }:null;   // a swipe moves between single questions, never groups
+  if(q){ const cur=qz.list[qz.i], stepQ=k=>(k>0?qz.i<qz.list.length-1:qz.i>0)?()=>{ hideHint(); blip(600); qz.busy=false; qGo(qz.i+k,true); }:null;   // a swipe moves between single questions, never groups
     LM.prev=cur&&cur.sl&&cur.sl.live()&&cur.sl.i()>0?()=>cur.sl.go(-1):stepQ(-1); LM.next=cur&&cur.sl&&cur.sl.live()&&cur.sl.i()<cur.sl.n-1?()=>cur.sl.go(1):stepQ(1); }
   else { LM.prev=md.sPrev||md.pPrev||null; LM.next=md.sNext||md.pNext||null; }
   d.classList.toggle('qd',!!q);
@@ -3558,6 +4107,7 @@ function xArt(spec,base){ if(!spec) return ''; if(/^data:image\//.test(spec)) re
    The red marker on the map: a lesson in subject.json gets "exams":[{"id":"models","title":"Models","file":"data/math/exams/models/exam.json"}].
    Drawings come from js/exam-art.js. Question audio: "audio" path on a question (recording) else the device voice reads the text (English only; Arabic never). */
 const X={base:location.href,qs:[],pages:[],run:0,links:[]};
+const xNoTts=()=>isAr()||(X.d&&X.d.lang==='de');   // no phone voice: Arabic never, German (paper "lang":"de") only its own Conrad clips
 const xNorm=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(new RegExp('['+AR_MARKS+'\\u0640]','g'),'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim().replace(/\s+/g,' ');
 
 // ---------- open / build ----------
@@ -3565,7 +4115,7 @@ async function openExam(lesson,ex,_ok){
   if(!_ok&&lockGuard(lesson,()=>openExam(lesson,ex,1))) return;   // js/coins.js
   stopAll(); vStop(); busy(true);
   let d; try{ X.base=new URL(ex.file,location.href).href; d=await get(ex.file); if(ex.only) d={...d,pages:(d.pages||[]).filter((_,i)=>ex.only.includes(i))}; }catch(e){ busy(false); message('Oops!','This paper did not load. Check the internet and try again.'); return; }
-  await vpLoad(isAr()?null:new URL('.',X.base).href);
+  await vpLoad(isAr()||d.lang==='de'?null:new URL('.',X.base).href);
   X.d=d; X.lesson=lesson; X.title=ex.title||d.title||'Exam'; X.qs=[]; X.pages=[]; X.links=[]; X.run++;
   const root=$('#xPages'); root.innerHTML='';
   (d.pages||[]).forEach((pg,i)=>root.append(xPage(pg,i,d)));
@@ -3631,7 +4181,8 @@ const xSpoken=raw=>String(raw).replace(/\{\{.*?\}\}/g,' ').replace(/\[\[.*?\]\]/
 async function xSay(Q){
   vStop(); stopAll(); const run=++X.run;
   const say=Q.say||xSpoken(Q.raw);
-  if(Q.audio){ try{ await playFile(new URL(Q.audio,X.base).href); return; }catch(e){ if(isAr()) return; } }
+  if(Q.audio){ try{ await playFile(new URL(Q.audio,X.base).href); return; }catch(e){ if(xNoTts()) return; } }
+  if(xNoTts()) return;   // German papers (exam.json "lang":"de"): only the Conrad clips, never the phone's English voice
   if(run===X.run) await tts(vpClip(say)?say:say.replace(/⌷/g,', '),isAr()?'ar':'en',.8);   // vocab.js plays it from the paper's voice pack (voice.mp3); only a text missing there falls to the device voice
 }
 function xHelp(Q){
@@ -3645,7 +4196,7 @@ function xAtom(a,Q){
   if(a.cls) e.classList.add(...a.cls.split(' ')); if(a.float) e.classList.add('xfl-'+a.float); return e;
 }
 function xTextAtom(a,Q){ const d=el('div','xtext '+(a.style||'')); xInline(a.text,Q,d);
-  if(a.listen){ const b=el('button','xwl',SAY_LN); b.setAttribute('aria-label','Listen'); b.onclick=async()=>{ vStop(); stopAll(); await tts(a.listen,'en',.8); }; d.append(b); }   // a small speaker that reads the whole word (the blanks hide its spelling)
+  if(a.listen){ const b=el('button','xwl',SAY_LN); b.setAttribute('aria-label','Listen'); b.onclick=async()=>{ vStop(); stopAll(); if(a.laudio){ try{ await playFile(new URL(a.laudio,X.base).href); }catch(e){} return; } if(xNoTts()) return; await tts(a.listen,'en',.8); }; d.append(b); }   // a small speaker that reads the whole word (the blanks hide its spelling)
   return d; }
 // reorder: tap the words one after another to build the sentence; tap a placed word to take it back. {t:"order",words:[..],answer:"Nice to meet you"|[..],end:"."}
 function xOrder(a,Q){
@@ -3653,7 +4204,7 @@ function xOrder(a,Q){
   const chips=a.words.map(w=>{ const b=el('button','xw'); b.textContent=w; return b; }), placed=[];
   const at={solved:false,el:d,help(){ if(at.solved) return null; line.dataset.ghost=[].concat(a.answer)[0]+end; d.classList.add('help'); return ()=>d.classList.remove('help'); }}; Q.atoms.push(at);
   const draw=()=>{ line.innerHTML=''; placed.forEach(c=>line.append(c)); if(end) line.append(el('i','xend',end)); pool.innerHTML=''; chips.filter(c=>!placed.includes(c)).forEach(c=>pool.append(c)); line.classList.toggle('has',placed.length>0); };
-  chips.forEach(c=>c.addEventListener('click',()=>{ if(at.solved) return; vStop(); stopAll(); if(!isAr()) tts(c.textContent,'en',.8);   // Arabic: never the device voice
+  chips.forEach(c=>c.addEventListener('click',()=>{ if(at.solved) return; vStop(); stopAll(); if(!xNoTts()) tts(c.textContent,'en',.8);   // Arabic: never the device voice
     if(placed.includes(c)){ placed.splice(placed.indexOf(c),1); draw(); return; }
     placed.push(c); draw();
     if(placed.length===chips.length){ const t=xNorm(placed.map(x=>x.textContent).join(' '));
@@ -3667,9 +4218,9 @@ function xClock(a,Q){ const d=el('div','xclk'), at={solved:false,el:d,help(){ re
   d.append(w); return d; }
 // a word to listen to (tap it): its recording, or (English only) the device voice
 function xSayAtom(a){ const b=el('button','xsay '+(a.style||''),`<span class="xsw"></span>${SAY_LN}`); $('.xsw',b).textContent=a.text;
-  b.onclick=async()=>{ vStop(); stopAll(); if(a.audio){ try{ await playFile(new URL(a.audio,X.base).href); return; }catch(e){} } if(!isAr()) await tts(a.text,'en',.8); }; return b; }
+  b.onclick=async()=>{ vStop(); stopAll(); if(a.audio){ try{ await playFile(new URL(a.audio,X.base).href); return; }catch(e){} } if(!xNoTts()) await tts(a.text,'en',.8); }; return b; }
 
-function xArtAtom(a){ const d=el('div','xartbox '+(a.frame?'frame':'')); if(a.w) d.style.width=a.w+'em'; d.innerHTML=xArt(a.art,X.base); return d; }
+function xArtAtom(a){ const d=el('div','xartbox '+(a.frame?'frame':'')+(a.h?' fixh':'')); if(a.h) d.style.setProperty('--ah',a.h+'em'); else if(a.w) d.style.width=a.w+'em'; d.innerHTML=xArt(a.art,X.base); return d; }
 // a picture with writing places around it (book "read the word and write it in the right place"): {t:"pins",art,w,pins:[{x,y,text:"[[أب:box,wide]]"}]} (x,y = % of the frame, the place's centre)
 function xPins(a,Q){ const d=el('div','xpins'); if(a.w) d.style.width=a.w+'em';
   const im=el('div','xpimg'); im.innerHTML=xArt(a.art,X.base); d.append(im);
@@ -4481,8 +5032,8 @@ function showExplain(){
   const host=el('div','scene xhost'); stage.append(host);
   const off=+(LESSON.explain&&LESSON.explain.skip)||0, i=rd.page-1-off, np=nPages(), done=xp.done[LESSON.id]=xp.done[LESSON.id]||{};   // explain.skip = pages before the first slide that are another layout (the Math table page)
   const rail=on=>{ if(!host.isConnected||tab!=='read') return; setRail([
-      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; x.stop(); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; x.play(rd.page-1); }},
-      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; x.play(rd.page-1); }}]); };
+      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; rd.slideAuto=false; x.stop(); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; rd.slideAuto=true; x.play(rd.page-1); }},
+      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; rd.slideAuto=true; x.play(rd.page-1); }}]); };
   if(typeof vStop==='function') vStop();
   const x=Explainer.mount(host,LESSON.explain,{base:LESSON.base,play:u=>{ if(typeof vStop==='function') vStop(); return playFile(u); },stop:()=>{ if(typeof vStop==='function') vStop(); },wrong:()=>{ if(typeof tone==='function') tone(170,'square',.06,.18); },onState:rail,
     onBeat:(k,f)=>{ if(host.isConnected&&tab==='read') carFrac((k+off+f)/np); },
@@ -4490,7 +5041,7 @@ function showExplain(){
       if(rd.auto!==false&&rd.page<np) rd.autoT=setTimeout(()=>{ if(tab==='read'&&host.isConnected) readGo(1,true); },900); }});
   carFrac((i+off)/np); rail(false); if(typeof bookTag==='function') bookTag();
   window.explainStop=()=>{ try{ x.stop(); }catch(e){} };   // core.js stopVoice: leaving the lesson/tab stops the explain animation and its queued clips
-  rd.auto=true; x.play(i);   // a new page always starts by itself
+  rd.auto=rd.slideAuto!==false; x.play(i);   // a new page always starts by itself; after the child's own slide move it reads that page only (no automatic slide on)
 }
 ;
 /* ===== js/nahw.js ===== */
@@ -4647,17 +5198,17 @@ window.showNahw=function(){
   const host=el('div','scene xhost nhhost'); stage.append(host);
   const i=rd.page-1, np=nPages(), done=np_done[LESSON.id]=np_done[LESSON.id]||{}; let playing=false;
   const rail=on=>{ playing=on; if(!host.isConnected||tab!=='read') return; setRail([
-      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; x.stop(); rail(false); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; go(rd.page-1); }},
-      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; go(rd.page-1); }}]); };
+      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; rd.slideAuto=false; x.stop(); rail(false); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; rd.slideAuto=true; go(rd.page-1); }},
+      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; rd.slideAuto=true; go(rd.page-1); }}]); };
   if(typeof vStop==='function') vStop();
   const x=Nahw.mount(host,LESSON.nahw,{base:LESSON.base,play:u=>{ if(typeof vStop==='function') vStop(); return playFile(u); },stop:()=>{ if(typeof vStop==='function') vStop(); },
     onDone:k=>{ rail(false); done[k]=1; carFrac((k+1)/np); if(Object.keys(done).length>=np) award(LESSON.id,'read');
       if(rd.auto!==false&&rd.page<np) rd.autoT=setTimeout(()=>{ if(tab==='read'&&host.isConnected) readGo(1,true); },900); }});
   const go=k=>{ rail(true); carFrac(k/np); x.play(k); };
   window.nahwStop=()=>{ try{ x.stop(); }catch(e){} };
-  window.nahwRestart=()=>{ rd.auto=true; rd.page=1; if(typeof stopVoice==='function') stopVoice(); showRead(); };   // the star pop-up's "again": the animated slide starts over (its own sound, not the story player)
+  window.nahwRestart=()=>{ rd.auto=true; rd.slideAuto=true; rd.page=1; if(typeof stopVoice==='function') stopVoice(); showRead(); };   // the star pop-up's "again": the animated slide starts over (its own sound, not the story player)
   carFrac(i/np); rail(false); if(typeof bookTag==='function') bookTag();
-  rd.auto=true; go(i);
+  rd.auto=rd.slideAuto!==false; go(i);
 };
 })();
 ;
@@ -4861,6 +5412,7 @@ function rpOpen(){
   $('.rp-no',o).onclick=close;
   $$('.rp-k',o).forEach(b=>b.onclick=()=>{ kind=kind===b.dataset.k?'':b.dataset.k; $$('.rp-k',o).forEach(x=>x.classList.toggle('on',x.dataset.k===kind)); });
   $('.rp-go',o).onclick=async()=>{ const go=$('.rp-go',o); go.disabled=true;
+    try{ const kd=typeof kidNow==='function'?kidNow():null; if(kd) c.child={id:kd.id,name:kd.name}; }catch(e){}
     const r={id:'r_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:Date.now(),ctx:c,kind,comment:$('.rp-txt',o).value.trim()};
     const sent=await rpSend(r); $('.rp-pop',o).innerHTML=`<span class="car rp-car">${CAR('happy')}</span><p class="rp-where">${sent?t.thanks:t.kept}</p>`; setTimeout(close,1600); };   // a thank-you in the same popup, then it closes by itself
   if(typeof anim!=='undefined'&&anim) G.from($('.rp-pop',o),{scale:.9,opacity:0,duration:.2,ease:'power2.out',clearProps:'transform,opacity'});

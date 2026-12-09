@@ -1,0 +1,177 @@
+{
+ "title": "Weekly Assessment",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Model A",
+   "chip": "A",
+   "group": "A",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "First: Choose the correct answer:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "There are 5 people on the car, 3 people got off, then 3 got in. The mathematical sentence that expresses this situation is:",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "5 + 3 + 3",
+        "3 + 5 + 3",
+        "3 + 3 + 5",
+        "5 − 3 + 3"
+       ],
+       "answer": 3,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "Second: Find the result:"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "5 − 3 + 3 = [[5:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "12 − 4 − 3 = [[5:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "4 + 3 + 1 = [[8:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "15 − 10 + 2 = [[7:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model B",
+   "chip": "B",
+   "group": "B",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "First: Choose the correct answer:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "There are 7 people on the car, 4 people got off, then 4 got in. The mathematical sentence that expresses this situation is:",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "7 + 4 + 4",
+        "4 + 7 + 4",
+        "7 − 4 + 4",
+        "4 + 4 + 7"
+       ],
+       "answer": 2,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "Second: Find the result:"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "7 − 4 + 4 = [[7:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "15 − 10 − 3 = [[2:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "6 + 3 + 7 = [[16:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "19 − 10 + 2 = [[11:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model C",
+   "chip": "C",
+   "group": "C",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "First: Choose the correct answer:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "There are 9 people on the car, 3 people got off, then 3 got in. The mathematical sentence that expresses this situation is:",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "9 + 3 + 3",
+        "3 + 9 + 3",
+        "9 − 3 + 3",
+        "3 + 3 + 9"
+       ],
+       "answer": 2,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "Second: Find the result:"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "9 − 3 + 3 = [[9:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "13 − 5 − 3 = [[5:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "14 + 3 + 1 = [[18:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "14 − 10 + 2 = [[6:wide]]",
+     "body": []
+    }
+   ]
+  }
+ ]
+}

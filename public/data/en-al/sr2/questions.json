@@ -1,0 +1,195 @@
+{
+ "sets": [
+  {
+   "type": "explain",
+   "task": "Listen and read. My House and My Toys",
+   "taskAudio": "../../en-shared/q/listen-and-read-my-house-and-my-toys.mp3",
+   "book": "lesson",
+   "items": [
+    {
+     "pics": [
+      "img/s1.jpg"
+     ],
+     "lines": [
+      {
+       "t": "My House and My Toys",
+       "a": "../../en-shared/q/my-house-and-my-toys.mp3",
+       "cls": "head"
+      },
+      {
+       "t": "Let's go back in time again. I am a child. Welcome to my house! What rooms are downstairs? The table and chairs are in the dining room. The sofa and TV are in the living room. My dad has a desk and a lamp for work.",
+       "a": "../../en-shared/q/let-s-go-back-in-time-again-i-am-a-child-welcome-t-7c5a116a.mp3"
+      },
+      {
+       "t": "What rooms are upstairs? There is a TV room. It is between my parents' bedroom and my bedroom. My sister's bedroom is upstairs, too.",
+       "a": "../../en-shared/q/what-rooms-are-upstairs-there-is-a-tv-room-it-is-b-92b5f547.mp3"
+      }
+     ]
+    }
+   ],
+   "page": 92
+  },
+  {
+   "type": "explain",
+   "task": "Listen and read.",
+   "taskAudio": "../../en-shared/q/listen-and-read.mp3",
+   "book": "lesson",
+   "items": [
+    {
+     "pics": [
+      "img/s2.jpg"
+     ],
+     "lines": [
+      {
+       "t": "I have many toys. Some of my friends like teddy bears. But my favorite toy is a lion. It is from Maasai Mara National Park. My lion is always with me! I love modeling clay, too. I use it to make things. I can make animals and robots. I can make pretty flowers and ugly monsters. It is fun!",
+       "a": "../../en-shared/q/i-have-many-toys-some-of-my-friends-like-teddy-bea-df0a5949.mp3"
+      },
+      {
+       "t": "I play with toys, and I play outside. I see animals in the garden. There are so many cool animals! I want to learn about animals in the sea.",
+       "a": "../../en-shared/q/i-play-with-toys-and-i-play-outside-i-see-animals-23fc8f72.mp3"
+      }
+     ]
+    }
+   ],
+   "page": 92
+  },
+  {
+   "type": "mcq",
+   "task": "What is in the house? Read the lesson again. Circle the correct answer.",
+   "taskAudio": "../../en-shared/q/what-is-in-the-house-read-the-lesson-again-circle-e50b7536.mp3",
+   "book": "bq",
+   "items": [
+    {
+     "stem": "The table and chairs are in the ____.",
+     "options": [
+      "dining room",
+      "living room"
+     ],
+     "answer": 0,
+     "word": "The table and chairs are in the dining room.",
+     "audio": "../../en-shared/q/the-table-and-chairs-are-in-the-dining-room.mp3",
+     "parts": [
+      "../../en-shared/q/the-table-and-chairs-are-in-the.mp3"
+     ]
+    },
+    {
+     "stem": "The sofa and TV are in the ____.",
+     "options": [
+      "dining room",
+      "living room"
+     ],
+     "answer": 1,
+     "word": "The sofa and TV are in the living room.",
+     "audio": "../../en-shared/q/the-sofa-and-tv-are-in-the-living-room.mp3",
+     "parts": [
+      "../../en-shared/q/the-sofa-and-tv-are-in-the.mp3"
+     ]
+    }
+   ],
+   "page": 93,
+   "ex": "C"
+  },
+  {
+   "type": "mcq",
+   "task": "Scan for Information. Read the lesson again. Circle.",
+   "taskAudio": "../../en-shared/q/scan-for-information-read-the-lesson-again-circle.mp3",
+   "book": "bq",
+   "items": [
+    {
+     "stem": "Who has a lamp?",
+     "options": [
+      "dad",
+      "sister"
+     ],
+     "answer": 0,
+     "word": "Who has a lamp?",
+     "audio": "../../en-shared/q/who-has-a-lamp.mp3"
+    },
+    {
+     "stem": "Where is Jah's sister's bedroom?",
+     "options": [
+      "upstairs",
+      "downstairs"
+     ],
+     "answer": 0,
+     "word": "Where is Jah's sister's bedroom?",
+     "audio": "../../en-shared/q/where-is-jah-s-sister-s-bedroom.mp3"
+    },
+    {
+     "stem": "What is Jah's favorite toy?",
+     "options": [
+      "a lion",
+      "a teddy bear"
+     ],
+     "answer": 0,
+     "word": "What is Jah's favorite toy?",
+     "audio": "../../en-shared/q/what-is-jah-s-favorite-toy.mp3"
+    },
+    {
+     "stem": "Where does Jah see animals?",
+     "options": [
+      "in the dining room",
+      "in the garden"
+     ],
+     "answer": 1,
+     "word": "Where does Jah see animals?",
+     "audio": "../../en-shared/q/where-does-jah-see-animals.mp3"
+    }
+   ],
+   "page": 93,
+   "ex": "D"
+  },
+  {
+   "type": "mcq",
+   "task": "Match.",
+   "taskAudio": "../../en-shared/q/match.mp3",
+   "book": "bq",
+   "items": [
+    {
+     "stem": "Dad has a desk and a lamp ____.",
+     "options": [
+      "for work.",
+      "because it's my favorite toy!",
+      "because I see cool animals!"
+     ],
+     "answer": 0,
+     "word": "Dad has a desk and a lamp for work..",
+     "audio": "../../en-shared/q/dad-has-a-desk-and-a-lamp-for-work.mp3",
+     "parts": [
+      "../../en-shared/q/dad-has-a-desk-and-a-lamp.mp3"
+     ]
+    },
+    {
+     "stem": "My lion is always with me ____.",
+     "options": [
+      "for work.",
+      "because it's my favorite toy!",
+      "because I see cool animals!"
+     ],
+     "answer": 1,
+     "word": "My lion is always with me because it's my favorite toy!.",
+     "audio": "../../en-shared/q/my-lion-is-always-with-me-because-it-s-my-favorite-toy.mp3",
+     "parts": [
+      "../../en-shared/q/my-lion-is-always-with-me.mp3"
+     ]
+    },
+    {
+     "stem": "I like to play on the beach ____.",
+     "options": [
+      "for work.",
+      "because it's my favorite toy!",
+      "because I see cool animals!"
+     ],
+     "answer": 2,
+     "word": "I like to play on the beach because I see cool animals!.",
+     "audio": "../../en-shared/q/i-like-to-play-on-the-beach-because-i-see-cool-animals.mp3",
+     "parts": [
+      "../../en-shared/q/i-like-to-play-on-the-beach.mp3"
+     ]
+    }
+   ],
+   "page": 93,
+   "ex": "E"
+  }
+ ]
+}

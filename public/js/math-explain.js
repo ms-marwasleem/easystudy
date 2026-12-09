@@ -57,6 +57,7 @@ async function mxAnim(){
   for(const a of arrows){ if(!live()) break; void a.offsetWidth; a.classList.add('draw'); await wait(dur); }
   await done; if(!live()) return stop();
   box.classList.remove('mxplay'); clean(); mxDone(); mxPlayRail(false,mxAnim);
+  mxNext(tok);
 }
 // the listening lesson starts by itself when the student enters it (Ahmed 2026-11-21); whenSound waits for the first tap where the browser blocks sound; a tap before it starts cancels it
 function mxAuto(go){ const id=LESSON&&LESSON.id, st=stage.firstChild, t=mx.all; whenSound(()=>setTimeout(()=>{ if(!LESSON||LESSON.id!==id||tab!=='read'||!st||!st.isConnected||t!==mx.all) return; go(); },350)); }
@@ -74,9 +75,11 @@ function showMathExplain(){
   if(typeof bookTag==='function') bookTag();
 }
 // Listen (the big green button): every row in order, each one after the last has finished; a tap on a row stops the sequence
-async function mxSeq(els){ vStop(); const tok=++mx.all; for(const r of els){ if(tok!==mx.all) return; r.click(); await new Promise(x=>setTimeout(x,120)); while(tok===mx.all&&r.classList.contains('on')) await new Promise(x=>setTimeout(x,80)); await new Promise(x=>setTimeout(x,200)); } }
+// the page is read to its end by itself: on to the next slide, which reads by itself (unless the child interrupted: a tap, Pause, or his own slide move)
+function mxNext(tok){ if(inQ()||tab!=='read'||rd.slideAuto===false||rd.page>=nPages()) return; setTimeout(()=>{ if(tok===mx.all&&tab==='read'&&!inQ()&&rd.slideAuto!==false) readGo(1,true); },900); }
+async function mxSeq(els){ vStop(); const tok=++mx.all; for(const r of els){ if(tok!==mx.all) return; r.click(); await new Promise(x=>setTimeout(x,120)); while(tok===mx.all&&r.classList.contains('on')) await new Promise(x=>setTimeout(x,80)); await new Promise(x=>setTimeout(x,200)); } return tok; }
 // the Listen button turns into Pause while the sound plays and back to Listen when it ends or is stopped (Ahmed 2026-11-16)
-function mxPlayRail(on,go){ if(inQ()){ if(window.mxQrail) window.mxQrail(on); return; } setRail([on?{kind:'stop',icon:'pause',label:tr('Pause'),click:()=>{ mx.all++; mx.run++; vStop(); mxPlayRail(false,go); }}:{kind:'go',icon:'play',label:tr('Listen'),click:go},...mxTool()]); }
-const mxAll=async()=>{ mxPlayRail(true,mxAll); await mxSeq($$('.mxgrid .mxrow')); if($('.mxgrid')) mxPlayRail(false,mxAll); };
+function mxPlayRail(on,go){ if(inQ()){ if(window.mxQrail) window.mxQrail(on); return; } setRail([on?{kind:'stop',icon:'pause',label:tr('Pause'),click:()=>{ rd.slideAuto=false; mx.all++; mx.run++; vStop(); mxPlayRail(false,go); }}:{kind:'go',icon:'play',label:tr('Listen'),click:()=>{ rd.slideAuto=true; go(); }},...mxTool()]); }
+const mxAll=async()=>{ mxPlayRail(true,mxAll); const tk=await mxSeq($$('.mxgrid .mxrow')); if($('.mxgrid')) mxPlayRail(false,mxAll); if(tk) mxNext(tk); };
 
 const mxTool=()=>LESSON.tool?[{kind:'tool',icon:'arcs',label:toolName(LESSON.tool),click:()=>toolOpen(LESSON.toolN)}]:[];

@@ -2205,6 +2205,12 @@ html:not([data-theme="words"]) .mview{width:2.8rem;height:2.8rem;top:1rem;right:
 #lesson.vmode .vinfo{margin-bottom:.75rem}#lesson.ar.vmode .vm-t span{line-height:1.6;padding-bottom:.1em}
 
 /* keyboard open: the picture shrinks INTO its own place (it spilled over the buttons and thumbnails: Ahmed 2026-12-03) */
+/* KEYBOARD OPEN, portrait (Ahmed 2026-12-08): the page above the keyboard is short, so the picture row collapsed to nothing and the picture (and the celebration shown on it) was hidden.
+   Now: the word and its meaning stay on top EXACTLY as they are (never smaller); the row under them holds the picture on one side and the 5 buttons on the other; the thumbnail strip under that.
+   The grid follows the page direction, so Arabic mirrors it. Back to the normal layout when the keyboard closes. */
+body.kb-open #lesson.v-port:not(.vmode) .vocab{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"word word" "info info" "img tools" "pick pick";align-content:stretch;column-gap:clamp(.375rem,2vw,.875rem)}
+body.kb-open #lesson.v-port:not(.vmode) .vtools{align-self:center;flex-wrap:wrap;row-gap:.25rem}
 body.kb-open #lesson .vimgwrap{container-type:size;overflow:hidden}
 body.kb-open #lesson .vimg{max-height:calc(100cqh - .625rem);max-width:calc(100cqw - .75rem)}
 
@@ -3488,6 +3494,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xrow.plates .xtext{display:flex;align-items:center;justify-content:space-between;gap:.5em;border:.14em dashed var(--blue);border-radius:var(--r-p9em);padding:.3em .5em;background:var(--exam-xtext-bg-2);margin:0}
 .xartbox.frame,.xfloat.frame{border:.16em solid var(--exam-frame-line);border-radius:var(--r-p8em);padding:.4em;background:var(--exam-frame-bg)}
 .xrow .xartbox svg{max-width:100%}
+.xartbox.fixh img.xart{height:var(--ah);width:auto;max-width:100%;object-fit:contain;display:block}
 .xpins{position:relative;margin:.4em auto;padding:3.2em 0}.xpins .xpimg{width:58%;margin:0 auto}.xpins .xpimg img{display:block;width:100%;height:auto}
 .xpin{position:absolute;transform:translate(-50%,-50%);z-index:2;white-space:nowrap}.xpin .xbl{margin:0}
 .xfloat{float:right;margin:.2em 0 .5em 1em;z-index:1}.xfloat.left{float:left}
@@ -3611,6 +3618,9 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xex{color:var(--exam-xex-text);font-weight:700}
 
 .xclr{clear:both;height:0}
+
+/* paper option "style":"bold" (German revision, Ahmed 2026-12-08: text bigger + thicker so it reads well) */
+.xpage.bold .xq,.xpage.bold .xtext,.xpage.bold .xo,.xpage.bold .xit,.xpage.bold .xin{font-weight:700}
 /* ===== css/tool.css ===== */
 /* TOOLS (js/tool.js): the round yellow marker on the map, the arcs button on lessons, the Make-numbers slide in a popup */
 .toolpop{z-index:30}
@@ -4475,6 +4485,26 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .dsspi{animation:dsspi 1.6s ease-in-out infinite alternate}@keyframes dsspi{to{transform:translateY(8px)}}
 .dsch.g-wave .dsarmF{animation:dswv .35s ease-in-out 4 both}@keyframes dswv{50%{transform:rotate(-16deg)}}
 .dsc-dino.pose-hold .dsarmF{display:inline}
+
+/* German Arabic translation: ONE «ع» toggle beside the report flag; Arabic lines under the German text with their own speaker (js/quiz.js deArLine) */
+.deain-top{display:inline-flex;align-items:center;justify-content:center;position:absolute;bottom:0;right:1.9rem;z-index:1;width:1.5rem;height:1.5rem;margin:0;padding:0;border-radius:50%;border:2px solid #e8890c;background:#fff4dc;color:#b45f00;font:700 .95rem/1 var(--f-read,inherit);cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.deain-top[hidden]{display:none}.deain-top.on{background:#ffb84d;color:#fff}
+.deal{display:none}body.dear-on .deal{display:flex;align-items:center;justify-content:center;gap:.4em}
+.deal-t{margin:0;font-family:var(--f-read,inherit);font-weight:700;color:inherit}
+.deal-s.on{filter:brightness(1.2)}
+.deal-q{font-size:calc(var(--q-sentence-size,1.6rem) * .8);color:var(--q-body-color);padding:.1em 0}
+.deal-q .deal-t{color:var(--q-body-color)}
+.alcloze .deal-c{display:none;margin:.3em 0 0}body.dear-on .alcloze .deal-c{display:flex;justify-content:flex-start;flex-direction:row-reverse}
+.deal-c .deal-t{text-align:right}
+.dsb .deal-b{margin-top:.2em;font-size:.85em;border-top:1px dashed rgba(0,0,0,.2);padding-top:.15em}.dsb .deal-b .deal-t{color:#2b1d1d}
+.dsgs{display:none}body.dear-on .dsgs{display:inline-flex}
+.dsb .qsay{width:1.5em;height:1.5em;min-width:0;margin-inline-start:.3em;vertical-align:middle;padding:0}
+.dsb .qsay svg{width:100%;height:100%}
+.qword{flex-wrap:wrap}.qword .deal-q{flex:0 0 100%;justify-content:center}
+#lesson.ar .deain-top{right:auto;left:1.9rem}
+.quiz .qword:has(>.deal){flex-wrap:wrap;row-gap:.2rem}
+.quiz .qword:has(>.deal)>b{flex:0 1 auto;width:auto;min-width:0;max-width:calc(100% - 3.5rem)}
+.quiz .qword .deal .qsay{width:1.8rem;height:1.8rem;margin:0}
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -4610,6 +4640,10 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 /* ONE speaker-icon size everywhere (Marwa 2026-11-04): --icon-speaker in theme.css; the touch box is the icon + a margin */
 :is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay) svg{width:var(--spk-icon);height:var(--spk-icon)}
 :is(#lesson,#exam,#map,.exam) :is(.qsay,.vsay,.vm-say,.alsp,.alreplay){width:var(--spk-box);height:var(--spk-box);margin:0}
+
+/* Words tab picture (.vimg): sized by vFitImg to the picture's own shape; never letterboxed inside its white frame (Ahmed 2026-12-08) */
+.vimg{object-fit:fill}
+body.kb-open #lesson .vimg{max-height:none;max-width:none}
 /* ===== css/wordslots.css ===== */
 /* ===== THE WORD COMPONENT: ONE look for every word the child reads or writes, in every subject and every place (Marwa 2026-11-04, RULES.md "Word slots") =====
    Built only by js/wordslots.js (wsFill / wsWord): <b class="ws [ws-ar]"> [<span class="wsg">] <span class="lt [hid cur peek got bad fnt]">letter</span> ...
@@ -5179,6 +5213,12 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 .qlink.cols.tcols :is(.qlkw,.qlp .qlkp.tx){justify-self:stretch;align-self:center;width:auto;max-width:none;height:100%;max-height:8rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.3em .75em;box-sizing:border-box}
 .qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{display:block;white-space:normal;overflow-wrap:anywhere;font-size:var(--fs);line-height:1.15;text-align:center;max-width:100%}
 #lesson.ar .qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{line-height:1.7}
+/* WORD ABOVE PICTURE in a row (landscape / tablet; Ahmed 2026-12-08): the word box takes the whole width of its column and a real height, the word wraps to 2 lines inside and the fit grows it big */
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw){justify-self:stretch;padding:.3em .5em}
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw) b{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.15;text-align:center}
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlw{align-items:stretch;align-self:start}
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw){align-self:stretch}
+#lesson.ar .qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw) b{line-height:1.7}
 /* ===== css/coins.css ===== */
 /* COINS — the coin chip beside the star counter, the share sheet and the unlock popup (js/coins.js). Same popup look as the app's messages. */
 .coinhud{position:relative;display:flex;align-items:center;height:2.2rem;padding:0 .9rem 0 2.3rem;margin-left:1.6rem;border-radius:var(--r-62p4375rem);border:0;cursor:pointer;
@@ -5272,6 +5312,17 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 #coinPop.pro .lkp{font-weight:800;font-size:1.15em;color:var(--pt)}
 #coinPop.pro .lkold{position:relative;display:inline-block;font-size:1.3em;font-weight:700;padding:0 .15em}
 #coinPop.pro .lkold::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.12em;background:#d33;border-radius:.1em;transform:rotate(-18deg)}
+
+/* the subscribe choice in the lock popup: monthly (right) | term (left), Ahmed 2026-12-08 */
+#coinPop.pro .lkcols{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-items:stretch}
+#coinPop.pro .lkcols.one{grid-template-columns:1fr}
+#coinPop.pro .lkcol{display:flex;flex-direction:column;gap:.45rem;align-items:stretch;text-align:center;padding:.7rem .55rem;border:1px solid var(--pb);border-radius:.75rem}
+#coinPop.pro .lkcol h3{margin:0;font-size:var(--fs-1p15rem);font-weight:800;color:var(--pt)}
+#coinPop.pro .lkcol .msg-text{margin:0;font-size:var(--fs-p95rem);flex:1}
+#coinPop.pro .lkcol .lkbtn{margin-top:auto}
+#coinPop.pro .lkcol .lkstu{margin:0;white-space:nowrap;display:block}
+#coinPop.pro .lkcol .lkbtn{white-space:nowrap;padding-inline:.4rem;font-size:var(--fs-p95rem)}
+#coinPop.pro .lkcol .msg-text{min-height:4.6em}
 /* ===== css/report.css ===== */
 /* REPORT A PROBLEM (js/report.js): a small flag beside the book-page tag (lesson row) and at the end of the exam header; a light popup. */
 .rpbtn{display:inline-flex;align-items:center;justify-content:center;position:relative;width:1.05rem;height:1.9rem;margin:0;padding:0;border:0;background:none;color:var(--c-on-bg,var(--report-rpbtn-text));opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -5313,6 +5364,9 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 /* sign-up popup asking for notifications (js/push.js puAsk); look = #coinPop.pro in css/account.css */
 .pu-ic{width:4rem;height:4rem;border-radius:var(--r-50pc);background:var(--pa-soft);color:var(--pa-dk);display:grid;place-items:center;margin:0 auto}
 .pu-ic svg{width:2.1rem;height:2.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* picture of a notification message in the notifications page (2026-12-08) */
+.sp-nimg{display:block;max-width:100%;max-height:18rem;border-radius:var(--r-0p5rem);margin-top:.4rem;object-fit:contain;align-self:center}
 /* ===== css/subs.css ===== */
 /* term subscriptions screens (js/subs.js) — inside the shared coin popup */
 .subscroll{width:100%;max-height:68vh;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;align-items:center;padding:.1rem}
@@ -5654,4 +5708,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"5529f99927"}
+:root{--app-build:"a98eaefcb4"}

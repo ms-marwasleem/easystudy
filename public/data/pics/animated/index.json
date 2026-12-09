@@ -1,0 +1,412 @@
+{
+ "_doc": "ANIMATED PICTURES section of the library (Ahmed 2026-12-09). ONLY approved items (drawing + motion + sound) live here; nothing is added without Ahmed's approval of its batch. Item id -> {word, lang, pic (library picture id the vocab word shows), art (parts folder id in data/motion/parts, default = pic), motion (type in js/wordmotion.js WMM), sfx [sound names in data/motion/sfx], still (file in animated/<id>/ = one still frame), replaces [German QUESTION picture ids to use the still instead], approved:true}. Words refer to an item by `anim:<id>` or by sharing its `pic`. See RULES.md.",
+ "items": {
+  "de-apple": {
+   "word": "der Apfel",
+   "lang": "de",
+   "pic": "de-apple",
+   "render": "svg",
+   "svg": "de",
+   "key": "apple",
+   "still": "still.png",
+   "crop": [
+    0.15,
+    0.1317,
+    0.85,
+    0.985
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "de-bite-crunch",
+    "de-yum"
+   ]
+  },
+  "de-pizza": {
+   "word": "die Pizza",
+   "lang": "de",
+   "pic": "de-pizza",
+   "render": "svg",
+   "svg": "de",
+   "key": "pizza",
+   "still": "still.png",
+   "crop": [
+    0.0867,
+    0.2722,
+    0.9133,
+    1.0
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "de-bite-crisp",
+    "de-yum",
+    "s-pop"
+   ]
+  },
+  "de-bread": {
+   "word": "das Brot",
+   "lang": "de",
+   "pic": "de-bread",
+   "render": "svg",
+   "svg": "de",
+   "key": "bread",
+   "still": "still.png",
+   "crop": [
+    0.0083,
+    0.3042,
+    0.75,
+    0.8396
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "s-pop",
+    "s-saw"
+   ]
+  },
+  "de-choco": {
+   "word": "Schokolade",
+   "lang": "de",
+   "pic": "de-chocolate",
+   "art": "own-chocolate",
+   "motion": "oChoco",
+   "still": "still.png",
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Opus drawing)",
+   "sfx": []
+  },
+  "de-cake": {
+   "word": "Kuchen",
+   "lang": "de",
+   "pic": "de-cake",
+   "art": "own-cake",
+   "motion": "oCake",
+   "still": "still.png",
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Opus drawing)",
+   "sfx": []
+  },
+  "de-orange": {
+   "word": "die Orange",
+   "lang": "de",
+   "pic": "de-orange",
+   "render": "svg",
+   "svg": "de",
+   "key": "orange",
+   "still": "still.png",
+   "crop": [
+    0.0833,
+    0.138,
+    0.65,
+    0.946
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "de-yum",
+    "s-pop",
+    "s-pour",
+    "s-slice",
+    "s-squirt"
+   ]
+  },
+  "de-joghurt": {
+   "word": "der Joghurt",
+   "lang": "de",
+   "pic": "de-joghurt",
+   "render": "svg",
+   "svg": "de",
+   "key": "joghurt",
+   "still": "still.png",
+   "crop": [
+    0.2117,
+    0.0,
+    0.925,
+    0.9252
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "de-yum",
+    "s-spoon"
+   ]
+  },
+  "de-dog": {
+   "word": "der Hund",
+   "lang": "de",
+   "pic": "de-dog",
+   "render": "svg",
+   "svg": "de",
+   "key": "dog",
+   "still": "still.png",
+   "crop": [
+    0.1133,
+    0.2682,
+    0.8633,
+    0.91
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "b-bark"
+   ]
+  },
+  "de-goose": {
+   "word": "die Gans",
+   "lang": "de",
+   "pic": "de-goose",
+   "render": "svg",
+   "svg": "de",
+   "key": "goose",
+   "still": "still.png",
+   "crop": [
+    0.1133,
+    0.1609,
+    0.83,
+    0.91
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "b-honk"
+   ]
+  },
+  "de-cat": {
+   "word": "die Katze",
+   "lang": "de",
+   "pic": "de-cat",
+   "render": "svg",
+   "svg": "de",
+   "key": "cat",
+   "still": "still.png",
+   "crop": [
+    0.09,
+    0.2395,
+    0.8,
+    0.91
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "b-meow"
+   ]
+  },
+  "de-mouse": {
+   "word": "die Maus",
+   "lang": "de",
+   "pic": "de-mouse",
+   "render": "svg",
+   "svg": "de",
+   "key": "mouse",
+   "still": "still.png",
+   "crop": [
+    0.0617,
+    0.3084,
+    0.8433,
+    0.8755
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "b-squeak"
+   ]
+  },
+  "de-hedgehog": {
+   "word": "der Igel",
+   "lang": "de",
+   "pic": "de-hedgehog",
+   "render": "svg",
+   "svg": "de",
+   "key": "hedgehog",
+   "still": "still.png",
+   "crop": [
+    0.12,
+    0.308,
+    0.8783,
+    0.91
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "b-sniff",
+    "b-whoosh"
+   ]
+  },
+  "de-fish": {
+   "word": "der Fisch",
+   "lang": "de",
+   "pic": "de-fish",
+   "render": "svg",
+   "svg": "de",
+   "key": "fish",
+   "still": "still.png",
+   "crop": [
+    0.095,
+    0.212,
+    0.7983,
+    0.766
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "b-bubble",
+    "b-fish"
+   ]
+  },
+  "de-zoo": {
+   "word": "der Zoo",
+   "lang": "de",
+   "pic": "de-zoo",
+   "render": "svg",
+   "svg": "de",
+   "key": "zoo",
+   "still": "still.png",
+   "crop": [
+    0.0,
+    0.03,
+    0.9667,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch)",
+   "sfx": [
+    "b-leaves",
+    "b-roar",
+    "b-trumpet",
+    "de-bite-soft",
+    "de-yum"
+   ]
+  },
+  "de-sun": {
+   "word": "Sonne",
+   "lang": "de",
+   "pic": "de-sun",
+   "render": "svg",
+   "svg": "de3",
+   "key": "sun",
+   "still": "still.png",
+   "crop": [
+    0.0773,
+    0.0773,
+    0.9227,
+    0.9227
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch 3)",
+   "sfx": [
+    "c-sparkle",
+    "c-sparkle2"
+   ]
+  },
+  "de-phone": {
+   "word": "Telefon",
+   "lang": "de",
+   "pic": "de-phone",
+   "render": "svg",
+   "svg": "de3",
+   "key": "phone",
+   "still": "still.png",
+   "crop": [
+    0.1045,
+    0.335,
+    0.8955,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch 3)",
+   "sfx": [
+    "c-boing",
+    "c-ring"
+   ]
+  },
+  "de-water": {
+   "word": "Wasser",
+   "lang": "de",
+   "pic": "de-water",
+   "render": "svg",
+   "svg": "de3",
+   "key": "water",
+   "still": "still.png",
+   "crop": [
+    0,
+    0,
+    0.7409,
+    1
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch 3)",
+   "sfx": [
+    "c-drop",
+    "c-sparkle2",
+    "c-water"
+   ]
+  },
+  "de-clown": {
+   "word": "Clown",
+   "lang": "de",
+   "pic": "de-clown",
+   "render": "svg",
+   "svg": "de3",
+   "key": "clown",
+   "still": "still.png",
+   "crop": [
+    0.15,
+    0.0767,
+    0.85,
+    1
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch 3)",
+   "sfx": [
+    "c-boing",
+    "c-horn",
+    "c-nose"
+   ]
+  },
+  "de-salad": {
+   "word": "Salat",
+   "lang": "de",
+   "pic": "de-salad",
+   "art": "own-salad",
+   "motion": "oSalad",
+   "still": "still.png",
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Opus drawing)",
+   "sfx": []
+  },
+  "de-lion": {
+   "word": "Löwe",
+   "lang": "de",
+   "pic": "de-lion",
+   "art": "own-lion",
+   "motion": "oLion",
+   "still": "still.png",
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Opus drawing)",
+   "sfx": []
+  },
+  "de-elephant": {
+   "word": "Elefant",
+   "lang": "de",
+   "pic": "de-elephant",
+   "art": "own-elephant",
+   "motion": "oElephant",
+   "still": "still.png",
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Opus drawing)",
+   "sfx": []
+  },
+  "de-quark": {
+   "word": "Quark",
+   "lang": "de",
+   "pic": "de-quark",
+   "art": "own-quark",
+   "motion": "oQuark",
+   "still": "still.png",
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Opus drawing)",
+   "sfx": []
+  }
+ }
+}

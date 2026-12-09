@@ -273,3 +273,9 @@
 .qlink.cols.tcols :is(.qlkw,.qlp .qlkp.tx){justify-self:stretch;align-self:center;width:auto;max-width:none;height:100%;max-height:8rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.3em .75em;box-sizing:border-box}
 .qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{display:block;white-space:normal;overflow-wrap:anywhere;font-size:var(--fs);line-height:1.15;text-align:center;max-width:100%}
 #lesson.ar .qlink.cols.tcols :is(.qlkw,.qlkp.tx) b{line-height:1.7}
+/* WORD ABOVE PICTURE in a row (landscape / tablet; Ahmed 2026-12-08): the word box takes the whole width of its column and a real height, the word wraps to 2 lines inside and the fit grows it big */
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw){justify-self:stretch;padding:.3em .5em}
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw) b{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.15;text-align:center}
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlw{align-items:stretch;align-self:start}
+.qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw){align-self:stretch}
+#lesson.ar .qlink.wrapw:not(.cols):has(.qlkp:not(.tx)) .qlkw:not(.pw) b{line-height:1.7}

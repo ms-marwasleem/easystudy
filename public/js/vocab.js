@@ -126,6 +126,7 @@ function vRender(fill){
   const v=LESSON.vocab[vs.i], img=$('.vimg');
   if(typeof wordMotionReset==='function') wordMotionReset(false);
   if(!img._fit){ img._fit=1; img.addEventListener('load',vFitImg); }
+  { const wr=img.parentElement; if(wr&&!wr._ro&&window.ResizeObserver){ wr._ro=1; let f=0; new ResizeObserver(()=>{ cancelAnimationFrame(f); f=requestAnimationFrame(vFitImg); }).observe(wr); } }   // the picture's room changes (keyboard layout): refit its frame
   if(v.img&&img.getAttribute('src')!==v.img){ img.src=v.img; if(anim){ G.set(img,{opacity:0}); const go=()=>G.to(img,{opacity:1,duration:.3}); img.decode?img.decode().then(go,go):go(); } }
   const boy=$('.vboy'); if(boy){ boy.hidden=!v.har; if(v.har) boy.src=LESSON.base+'../../pics/boy-'+v.har+'.png'; }
   img.alt=v.word; img.classList.toggle('cut',/\.png$/i.test(v.img||'')); if(vMode()&&v.rel) $('.vm-t').innerHTML=`<small>${v.rel.label}</small><span>${v.rel.text}</span>`; else $('.vm-t').textContent=v.ar||''; $('.vmeaning').hidden=!(v.ar||v.rel);   // library cut-outs are png
@@ -308,11 +309,13 @@ function vLayout(){
 // the picture's white frame hugs the picture (no empty strips): the box is cut to the picture's own proportions, as big as the room allows
 function vFitImg(){ const im=$('.vimg'), wrap=im&&im.parentElement; if(!im||!im.naturalWidth||!wrap||!wrap.clientWidth) return;
   const b=parseFloat(getComputedStyle(im).borderTopWidth)||0, pich=parseFloat($('#lesson').style.getPropertyValue('--pich'))||140, ar=im.naturalWidth/im.naturalHeight;
-  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, bw=wrap.clientWidth-.75*rem-2*b, bh=wrap.clientHeight-.625*rem-2*b;   /* same margins as the css max-width/max-height, so the box never gets clamped away from the picture's shape */ let h=Math.min(pich-2*b,bh), w=h*ar; if(w>bw){ w=bw; h=w/ar; }   // w x h = the PICTURE; the frame border is added round it
-  im.style.width=Math.max(20,w)+2*b+'px'; im.style.height=Math.max(20,h)+2*b+'px'; }
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, bw=wrap.clientWidth-.75*rem-2*b, bh=wrap.clientHeight-.625*rem-2*b;   /* same margins as the css max-width/max-height, so the box never gets clamped away from the picture's shape */ let h=document.body.classList.contains('kb-open')?bh:Math.min(pich-2*b,bh), w=h*ar;   // keyboard open: the picture takes ALL the room it has (Ahmed 2026-12-08)
+   if(w>bw){ w=bw; h=w/ar; }   // w x h = the PICTURE; the frame border is added round it
+  im.style.maxWidth='none'; im.style.maxHeight='none'; im.style.width=Math.max(20,w)+2*b+'px'; im.style.height=Math.max(20,h)+2*b+'px'; }   // inline size = the picture's own shape; css max-* must never clamp one side (it left white strips)
 // word buttons without pictures (vmode) in the landscape column: as many columns as it takes so every word shows whole (never cut at the bottom)
 function vPickFit(){ const pk=$('.vpick'); if(!pk) return; pk.style.gridTemplateColumns=''; if(!$('#lesson').classList.contains('vmode')||!$('#lesson').classList.contains('v-land')) return;
   for(let c=2;c<=4&&pk.scrollHeight>pk.clientHeight+1;c++) pk.style.gridTemplateColumns=`repeat(${c},auto)`; }
+if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ if(tab==='words'&&$('.vword')) setTimeout(()=>{ fitWord(); vFitImg(); },120); });   // keyboard opens/closes: the layout changes (css/vocab.css, picture left), so refit the word and the picture
 addEventListener('resize',()=>{ if(tab==='words'){ vLayout(); fitWord(); vPickFit(); setTimeout(vFitImg,60); } });
 // iPhone may slide the page under the keyboard: js/core.js (kbSync / kbPin) slides it back, for every screen
 

@@ -60,7 +60,10 @@ function alExplain(box,q,s,run){
   const all=async()=>{ const my=++tok; clearOn(); vStop(); const id=++allGen; setPl(true); try{ return await all0(my); } finally{ if(id===allGen) setPl(false); } };
   const all0=async my=>{ for(const r of rows){ if(my!==tok||qz.list[qz.i]!==q||!inQ()) return false; await r.play(); if(my!==tok) return false; await new Promise(z=>setTimeout(z,r.row.classList.contains('al-head')?300:450)); }
     for(const l of labs){ if(my!==tok||qz.list[qz.i]!==q||!inQ()) return false; l.b.classList.add('lit'); await qSound(alWordSrc(l.w),alClean(l.w)); l.b.classList.remove('lit'); heard(l.id); if(my!==tok) return false; await new Promise(z=>setTimeout(z,350)); } return my===tok; };
-  box._after=async()=>{ if(!q._done) await all(); };
+  box._after=async()=>{ if(!q._done){ const ok=await all(); next(ok); } };
+  // Ahmed 2026-12-08: a teaching page that was read to its end by itself goes on to the next teaching page; the child's own move or any tap / Stop ends the automatic run
+  function next(ok,again){ if(!ok||qz.manual) return; const run=qz.run, nx=qz.list[qz.i+1]; if(!nx||!nx.set||nx.set.type!=='explain'||qz.list[qz.i]!==q) return;
+    setTimeout(()=>{ if(run!==qz.run||qz.manual||!inQ()||qz.list[qz.i]!==q) return; qGo(qz.i+1); },again?1200:1000); }
 }
 
 /* ---------- fixed passage over a question (reading comprehension) ---------- */
@@ -180,6 +183,7 @@ function alCloze(box,q,s,run){
   let n=0; sentences.forEach(seg=>{ const m=/^\[\[(.+?)\]\]$/.exec(seg);
     if(m){ ans.push(m[1]); const b=el('button','alblank',`<i></i>`); ++n; b.dataset.n=n-1; txt.append(b); }
     else seg.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) return txt.append(' '); const sp=el('span','alw',t); sp.addEventListener('click',()=>{ hideHint(); vStop(); sp.classList.add('lit'); qSound(alWordSrc(t),alClean(t)).then(()=>sp.classList.remove('lit')); }); txt.append(sp); }); });
+  if(alIsDe()) deArLine(txt,String(q.text).split('\n'),{mode:'in',lab:1,cs:1,cls:'deal-c'});   // German dialog: the Arabic lines under the text (toggle), one speaker reads them all
   const bank=el('div','albank'); const one=ans.length===1&&String(q.text).replace(/\[\[|\]\]/g,'').length<=90;   // Marwa 2026-11-04: ONLY a passage keeps the word choices pinned on top (text slides under them)
   if(one){ w.classList.add('one'); $$('.alblank small',txt).forEach(x=>x.remove()); w.append(bank); } else w.prepend(bank); let cur=0; const blanks=$$('.alblank',txt);
   const filled=new Set(); const firstOpen=()=>blanks.findIndex((b,k)=>!filled.has(k));

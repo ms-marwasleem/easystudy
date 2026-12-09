@@ -301,22 +301,22 @@
    "items": [
     {
      "word": "Salat",
-     "pic": "../../pics/salad.png",
+     "pic": "../../pics/de-salad.png",
      "audio": "../../de-shared/q/salat.mp3"
     },
     {
      "word": "Eis",
-     "pic": "../../pics/ice-cream.png",
+     "pic": "../../pics/de-icecream.png",
      "audio": "../../de-shared/q/eis.mp3"
     },
     {
      "word": "Schokolade",
-     "pic": "../../pics/chocolate.png",
+     "pic": "../../pics/de-chocolate.png",
      "audio": "../../de-shared/q/schokolade.mp3"
     },
     {
      "word": "Käse",
-     "pic": "../../pics/cheese.png",
+     "pic": "../../pics/de-cheese.png",
      "audio": "../../de-shared/q/kaese.mp3"
     }
    ]
@@ -331,22 +331,22 @@
    "items": [
     {
      "word": "Pizza",
-     "pic": "../../pics/pizza.png",
+     "pic": "../../pics/de-pizza.png",
      "audio": "../../de-shared/q/pizza.mp3"
     },
     {
      "word": "Brot",
-     "pic": "../../pics/bread.png",
+     "pic": "../../pics/de-bread.png",
      "audio": "../../de-shared/q/brot.mp3"
     },
     {
      "word": "Joghurt",
-     "pic": "../../pics/yogurt.png",
+     "pic": "../../pics/joghurt.png",
      "audio": "../../de-shared/q/joghurt.mp3"
     },
     {
      "word": "Kuchen",
-     "pic": "../../pics/cake-u4l4.png",
+     "pic": "../../pics/de-cake.png",
      "audio": "../../de-shared/q/kuchen.mp3"
     }
    ]
@@ -367,7 +367,7 @@
      ],
      "answer": 0,
      "audio": "../../de-shared/q/salat.mp3",
-     "pic": "../../pics/salad.png",
+     "pic": "../../pics/de-salad.png",
      "askAudio": "../../de-shared/q/ask-b47f2a112c.mp3"
     },
     {
@@ -378,7 +378,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/eis.mp3",
-     "pic": "../../pics/ice-cream.png",
+     "pic": "../../pics/de-icecream.png",
      "askAudio": "../../de-shared/q/ask-af776477d1.mp3"
     },
     {
@@ -389,7 +389,7 @@
      ],
      "answer": 0,
      "audio": "../../de-shared/q/schokolade.mp3",
-     "pic": "../../pics/chocolate.png",
+     "pic": "../../pics/de-chocolate.png",
      "askAudio": "../../de-shared/q/ask-2e834aa5af.mp3"
     },
     {
@@ -400,7 +400,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/kaese.mp3",
-     "pic": "../../pics/cheese.png",
+     "pic": "../../pics/de-cheese.png",
      "askAudio": "../../de-shared/q/ask-b2c386ff80.mp3"
     },
     {
@@ -411,7 +411,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/pizza.mp3",
-     "pic": "../../pics/pizza.png",
+     "pic": "../../pics/de-pizza.png",
      "askAudio": "../../de-shared/q/ask-e8c6f109a5.mp3"
     },
     {
@@ -422,7 +422,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/kuchen.mp3",
-     "pic": "../../pics/cake-u4l4.png",
+     "pic": "../../pics/de-cake.png",
      "askAudio": "../../de-shared/q/ask-ee7898c1b0.mp3"
     },
     {
@@ -433,7 +433,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/joghurt.mp3",
-     "pic": "../../pics/yogurt.png",
+     "pic": "../../pics/joghurt.png",
      "askAudio": "../../de-shared/q/ask-c8cc2582d2.mp3"
     }
    ]
@@ -449,31 +449,31 @@
     {
      "word": "Ist das Pizza?",
      "audio": "../../de-shared/q/ist-das-pizza.mp3",
-     "pic": "../../pics/pizza.png",
+     "pic": "../../pics/de-pizza.png",
      "answer": true
     },
     {
      "word": "Ist das Eis?",
      "audio": "../../de-shared/q/ist-das-eis.mp3",
-     "pic": "../../pics/cheese.png",
+     "pic": "../../pics/de-cheese.png",
      "answer": false
     },
     {
      "word": "Ist das Brot?",
      "audio": "../../de-shared/q/ist-das-brot.mp3",
-     "pic": "../../pics/bread.png",
+     "pic": "../../pics/de-bread.png",
      "answer": true
     },
     {
      "word": "Ist das Salat?",
      "audio": "../../de-shared/q/ist-das-salat.mp3",
-     "pic": "../../pics/yogurt.png",
+     "pic": "../../pics/joghurt.png",
      "answer": false
     },
     {
      "word": "Ist das Kuchen?",
      "audio": "../../de-shared/q/ist-das-kuchen.mp3",
-     "pic": "../../pics/cake-u4l4.png",
+     "pic": "../../pics/de-cake.png",
      "answer": true
     }
    ]
@@ -492,7 +492,7 @@
       0
      ],
      "answer": "K",
-     "pic": "../../pics/cheese.png",
+     "pic": "../../pics/de-cheese.png",
      "audio": "../../de-shared/q/kaese.mp3"
     },
     {
@@ -501,7 +501,7 @@
       0
      ],
      "answer": "J",
-     "pic": "../../pics/yogurt.png",
+     "pic": "../../pics/joghurt.png",
      "audio": "../../de-shared/q/joghurt.mp3"
     },
     {
@@ -510,7 +510,7 @@
       0
      ],
      "answer": "P",
-     "pic": "../../pics/pizza.png",
+     "pic": "../../pics/de-pizza.png",
      "audio": "../../de-shared/q/pizza.mp3"
     },
     {
@@ -519,7 +519,7 @@
       0
      ],
      "answer": "K",
-     "pic": "../../pics/cake-u4l4.png",
+     "pic": "../../pics/de-cake.png",
      "audio": "../../de-shared/q/kuchen.mp3"
     },
     {
@@ -528,7 +528,7 @@
       0
      ],
      "answer": "S",
-     "pic": "../../pics/salad.png",
+     "pic": "../../pics/de-salad.png",
      "audio": "../../de-shared/q/salat.mp3"
     },
     {
@@ -537,7 +537,7 @@
       0
      ],
      "answer": "B",
-     "pic": "../../pics/bread.png",
+     "pic": "../../pics/de-bread.png",
      "audio": "../../de-shared/q/brot.mp3"
     }
    ]
@@ -561,7 +561,7 @@
      "answer": 1,
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-eis.mp3",
-     "pic": "../../pics/ice-cream.png",
+     "pic": "../../pics/de-icecream.png",
      "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
     },
     {
@@ -575,7 +575,7 @@
      "answer": 2,
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-brot.mp3",
-     "pic": "../../pics/bread.png",
+     "pic": "../../pics/de-bread.png",
      "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
     },
     {
@@ -589,7 +589,7 @@
      "answer": 0,
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-pizza.mp3",
-     "pic": "../../pics/pizza.png",
+     "pic": "../../pics/de-pizza.png",
      "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
     },
     {
@@ -603,7 +603,7 @@
      "answer": 2,
      "tail": "?",
      "audio": "../../de-shared/q/magst-du-schokolade.mp3",
-     "pic": "../../pics/chocolate.png",
+     "pic": "../../pics/de-chocolate.png",
      "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
     },
     {
@@ -617,7 +617,7 @@
      "answer": 0,
      "tail": "?",
      "audio": "../../de-shared/q/magst-du-salat.mp3",
-     "pic": "../../pics/salad.png",
+     "pic": "../../pics/de-salad.png",
      "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
     },
     {
@@ -631,7 +631,7 @@
      "answer": 1,
      "tail": "?",
      "audio": "../../de-shared/q/magst-du-kuchen.mp3",
-     "pic": "../../pics/cake-u4l4.png",
+     "pic": "../../pics/de-cake.png",
      "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
     }
    ]
@@ -1032,7 +1032,7 @@
      "answer": 2,
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-joghurt.mp3",
-     "pic": "../../pics/yogurt.png",
+     "pic": "../../pics/joghurt.png",
      "askAudio": "../../de-shared/q/ask-751d4ff7c8.mp3"
     },
     {
@@ -1046,7 +1046,7 @@
      "answer": 2,
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-joghurt.mp3",
-     "pic": "../../pics/yogurt.png",
+     "pic": "../../pics/joghurt.png",
      "askAudio": "../../de-shared/q/ask-94bc581098.mp3"
     },
     {
@@ -1060,7 +1060,7 @@
      "answer": 0,
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-eis.mp3",
-     "pic": "../../pics/ice-cream.png",
+     "pic": "../../pics/de-icecream.png",
      "askAudio": "../../de-shared/q/ask-c515143c1f.mp3"
     },
     {
@@ -1074,7 +1074,7 @@
      "answer": 0,
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-eis.mp3",
-     "pic": "../../pics/ice-cream.png",
+     "pic": "../../pics/de-icecream.png",
      "askAudio": "../../de-shared/q/ask-f4062ee7c7.mp3"
     },
     {
@@ -1088,7 +1088,7 @@
      "answer": 0,
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-kuchen.mp3",
-     "pic": "../../pics/cake-u4l4.png",
+     "pic": "../../pics/de-cake.png",
      "askAudio": "../../de-shared/q/ask-f648eea8b9.mp3"
     },
     {
@@ -1102,7 +1102,7 @@
      "answer": 0,
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-kuchen.mp3",
-     "pic": "../../pics/cake-u4l4.png",
+     "pic": "../../pics/de-cake.png",
      "askAudio": "../../de-shared/q/ask-5403b7cf7c.mp3"
     },
     {
@@ -1116,7 +1116,7 @@
      "answer": 0,
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-kaese.mp3",
-     "pic": "../../pics/cheese.png",
+     "pic": "../../pics/de-cheese.png",
      "askAudio": "../../de-shared/q/ask-1615e7ee09.mp3"
     },
     {
@@ -1130,7 +1130,7 @@
      "answer": 0,
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-kaese.mp3",
-     "pic": "../../pics/cheese.png",
+     "pic": "../../pics/de-cheese.png",
      "askAudio": "../../de-shared/q/ask-68b5ffb62e.mp3"
     }
    ]

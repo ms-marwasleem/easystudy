@@ -239,7 +239,18 @@
    "unit": 2,
    "lesson": 4,
    "folder": "sr1",
-   "planned": "Skills Review 1 and 2"
+   "title": "Skills Review 1 and 2",
+   "tabs": [
+    "read",
+    "quiz"
+   ],
+   "pages": {
+    "booklet": [],
+    "read": [
+     46,
+     47
+    ]
+   }
   },
   {
    "unit": 3,
@@ -447,7 +458,18 @@
    "unit": 4,
    "lesson": 4,
    "folder": "sr2",
-   "planned": "Skills Review 3 and 4"
+   "title": "Skills Review 3 and 4",
+   "tabs": [
+    "read",
+    "quiz"
+   ],
+   "pages": {
+    "read": [
+     92,
+     93
+    ],
+    "booklet": []
+   }
   },
   {
    "unit": 5,

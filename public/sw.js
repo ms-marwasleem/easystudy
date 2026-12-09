@@ -243,9 +243,10 @@ self.addEventListener('fetch', e => {
 // ---------- 3. notifications (2026-11-09): sent ONLY by hand from the admin page; the push carries no text, so the newest message is read from the server ----------
 self.addEventListener('push', e => e.waitUntil((async () => {
   let m = null;
-  try { const s = await (await fetch(new URL('/api/push/latest', self.location.origin).href, { cache: 'no-store' })).json(); m = s && s.msg; } catch (e) {}
+  try { let ep = ''; try { const sb = await self.registration.pushManager.getSubscription(); ep = sb ? sb.endpoint : ''; } catch (e) {}   // this device's address: a notice for ONE parent (report resolved) is read first
+    const s = await (await fetch(new URL('/api/push/latest', self.location.origin).href + (ep ? '?e=' + encodeURIComponent(ep) : ''), { cache: 'no-store' })).json(); m = s && s.msg; } catch (e) {}
   // a notification must always be shown (iOS drops the permission otherwise): if the text could not be read, a plain one
-  await self.registration.showNotification((m && m.title) || (WORDS ? 'Easy Words' : 'EasyStudy'), { body: (m && m.body) || '', icon: at_(WORDS ? 'words-icons/icon-192.png' : 'icon-192.png'), badge: at_(WORDS ? 'words-icons/icon-192.png' : 'icon-192.png'), data: { url: (m && m.url) || '' }, tag: 'es-msg' });
+  await self.registration.showNotification((m && m.title) || (WORDS ? 'Easy Words' : 'EasyStudy'), { body: (m && m.body) || '', icon: at_(WORDS ? 'words-icons/icon-192.png' : 'icon-192.png'), badge: at_(WORDS ? 'words-icons/icon-192.png' : 'icon-192.png'), data: { url: (m && m.url) || '' }, tag: 'es-msg', ...(m && m.img ? { image: new URL(m.img, self.location.origin).href } : {}) });
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();

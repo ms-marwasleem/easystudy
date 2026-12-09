@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" data-theme="words"><head><script>window.APP_V='652f4a1b7a3c'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<!doctype html><html lang="ar" data-theme="words"><head><script>window.APP_V='8b8126486c5b'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>EasyWords</title>
 <!-- EASY WORDS: a second, separate app (own look, users, subscriptions, credits, dashboard). It uses the curriculum app's code parts, design parts and data BY REFERENCE
      (tools/build-words.py joins them), so a change to a word, its syllables, picture or sound in the curriculum data shows in both apps. -->
@@ -17,9 +17,9 @@
 /* sizes the same as when the app design file arrives (its root size, border-box, base text size): the loading screen does not jump or resize a moment later. KEEP IN STEP with css/theme.css --fs-base-html / --fs-base-html-2 and css/base.css */
 html{font-size:clamp(8px,min(1.75vw,2.5vh),30px)}@media (max-aspect-ratio:1/1){html{font-size:clamp(8px,min(4.4vw,2.05vh),30px)}}
 #loading{font-size:.875rem}#loading,#loading *{box-sizing:border-box}
-/* NO LOADING PAGE AT START (2026-12-07, Ahmed): the app opens straight on the home screen. While it gets ready only the plain background colour shows (no logo, no bar, no text);
-   the logo + bar come back (a) for in-app waits, once the first screen has opened (html.ldlive) and (b) on the very FIRST open ever on a device, after 1 s of waiting (html.ldfirst), when nothing is kept yet. */
-#loading .ld{opacity:0;transition:opacity .25s}html.ldfirst #loading .ld,html.ldlive #loading .ld{opacity:1}
+/* ONE LOADING SCREEN, NEVER EMPTY (2026-12-08, Ahmed): what shows while the app opens is always the same screen: the app logo + name + loading bar on the app background, from the very first frame.
+   The iPhone start image (splash/*.jpg) is the SAME picture, so the start image -> page -> home screen show no other page, no blank page, no different font, no coloured strip. The screen goes away by itself when the home screen is ready. */
+#loading .ld{opacity:1}
 </style>
 <script>(function(){var n=0,done=0,go=function(){if(!done){done=1;clearInterval(t);if(document.body)document.body.classList.add("ldok")}},t=setInterval(function(){n++;if(n>12)return go();var l=document.querySelector('link[href*="googleapis"][rel="stylesheet"]');if(l){try{document.fonts.load('46px "Luckiest Guy"').then(go,go)}catch(e){go()}}},100)})();var cssReady=new Promise(function(r){window.cssDone=r});</script>
 <!-- gsap 3.12.5 kept on our own server: a slow or blocked cdnjs.cloudflare.com held the whole app (words-app.js runs after it) behind the loading screen -->

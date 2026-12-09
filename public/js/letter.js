@@ -34,7 +34,7 @@ function showLetter(){
   stage.innerHTML=''; rd.words=[]; rd.lineEls=[]; rd.spotEls=[]; lt.run++;
   const scene=el('div','scene pics letter p'+pg), grid=el('div','lgrid p'+pg); grid.dir='rtl';
   scene.append(el('p','task',STAR(true)+Lt.tasks[pg-1]),grid);
-  const card=(cls,k,html,fn)=>{ const b=el('button','lcard '+cls+(h[pg+':'+k]?' heard':''),html+`<span class="lst">${STAR(true)}</span>`); b.addEventListener('click',()=>fn(b)); b._play=()=>fn(b); grid.append(b); return b; };
+  const card=(cls,k,html,fn)=>{ const b=el('button','lcard '+cls+(h[pg+':'+k]?' heard':''),html+`<span class="lst">${STAR(true)}</span>`); b.addEventListener('click',()=>{ rd.slideAuto=false; fn(b); }); b._play=()=>fn(b); grid.append(b); return b; };
   if(pg===1){
     const say=el('button','lspk',SAY_LN); say.setAttribute('aria-label','Listen'); say.onclick=()=>lPlay(Lt.nameAudio,say);
     grid.append(el('div','lhead',`<img src="${Lt.pic}" alt="">`)); $('.lhead',grid).append(say,el('b','lbig',Lt.ch)); $('.lhead',grid).style.direction='ltr';
@@ -43,7 +43,7 @@ function showLetter(){
     Lt.sounds.forEach((s,k)=>card('snd',k,`<img src="${s.pic}" alt="">${s.t?`<span class="lglyph">${s.t}</span>`:''}<span class="llab">${s.label}</span>`,async b=>{ lMark(2,k,b); await lPlay(s.say,b); }));
   }
   readPager(scene); stage.append(scene);
-  setRail([{kind:'go',icon:'play',label:tr('Listen'),click:lAll}]);
+  setRail([{kind:'go',icon:'play',label:tr('Listen'),click:()=>{ rd.slideAuto=true; lAll(); }}]);
   if(typeof bookTag==='function') bookTag(); showHint($('#rail .dash.go .rb'),LESSON.hints&&LESSON.hints.read,1400,'read');
   letterAuto();   // every page plays by itself, card after card (Ahmed 2026-11-13)
 }
@@ -53,7 +53,7 @@ function letterAuto(fn){ const r=lt.run, g=rd.autoGen=(rd.autoGen||0)+1, id=LESS
 // the rail button: every card of the page in turn
 async function lAll(){ const cards=$$('.lgrid .lcard'); vStop(); let run=++lt.run, vr=vs.run; const dead=()=>run!==lt.run||vr!==vs.run||tab!=='read';
   for(const c of cards){ if(dead()) return; const r0=lt.run, v0=vs.run; await c._play(); if(lt.run===r0+1&&vs.run===v0+1){ run=lt.run; vr=vs.run; } if(dead()) return;   /* a card's own play = lPlay: it starts with vStop() and lt.run++ (exactly +1 each): take those over, or the list stopped after the first card; any other change (a tap, a tab) still stops it (Ahmed 2026-11-13) */ await nap(450); if(dead()) return; }   // card by card: each one to its END (places of the letter / harakat), then a short pause
-  if(!dead()&&rd.page<nPages()) readGo(1,true); }   // the Listen button reads the whole lesson: on to the next page, which reads by itself
+  if(!dead()&&rd.slideAuto!==false&&rd.page<nPages()) readGo(1,true); }   // the Listen button reads the whole lesson: on to the next page, which reads by itself
 
 /* CHANT page (lesson.json letter.chant = {pic, task, lines:[{t, audio}]}): the book's picture + the chant lines written big; the rail = the listening controls
    (Read / Stop (pause) / Continue, Restart, Slow / Normal). The audio is the library's recording of each line (an empty requested slot stays silent: the lines still light one by one). */
@@ -73,18 +73,18 @@ async function chRun(from){ const Lt=LESSON.letter.chant; vStop(); lt.run++; con
   const dead=()=>run!==lt.run||vr!==vs.run||tab!=='read';
   for(let i=from;i<Lt.lines.length;i++){ ch.i=i; chLit(i); try{ await chSay(Lt.lines[i].audio,i); }catch(e){} if(dead()) return; if(i<Lt.lines.length-1) await nap(350); if(dead()) return; }
   ch.on=false; ch.i=0; chLit(-1); chRail(); rd.done[1]=1; if(Object.keys(rd.done).length>=nPages()) award(LESSON.id,'read'); carFrac(1);
-  await nap(900); if(!dead()&&rd.page<nPages()) readGo(1,true); }   // then the next page (places of the letter) reads by itself
-function chPause(){ vStop(); lt.run++; ch.on=false; chWordsStop(); chRail(); }
+  await nap(900); if(!dead()&&rd.slideAuto!==false&&rd.page<nPages()) readGo(1,true); }   // then the next page (places of the letter) reads by itself
+function chPause(){ rd.slideAuto=false; vStop(); lt.run++; ch.on=false; chWordsStop(); chRail(); }
 function chRail(){ if(tab!=='read'||!$('.lchant')) return; const res=!ch.on&&ch.i>0;
-  setRail([ ch.on?{kind:'stop',icon:'stop',label:tr('Stop'),click:chPause}:{kind:'go',icon:'play',label:tr(res?'Continue':'Read'),click:()=>chRun(ch.i)},
-    {kind:'again',icon:'restart',label:tr('Restart'),click:()=>chRun(0)},
+  setRail([ ch.on?{kind:'stop',icon:'stop',label:tr('Stop'),click:chPause}:{kind:'go',icon:'play',label:tr(res?'Continue':'Read'),click:()=>{ rd.slideAuto=true; chRun(ch.i); }},
+    {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.slideAuto=true; chRun(0); }},
     {kind:'speed',icon:ch.slow?'slow':'fast',label:tr(ch.slow?'Slow':'Normal'),click:()=>{ ch.slow=!ch.slow; if(ch.on) chRun(ch.i); else chRail(); }} ]); }
 function showChant(){
   const C=LESSON.letter.chant; stage.innerHTML=''; lt.run++; ch.on=false; ch.i=0;
   const scene=el('div','scene pics letter chantp'), body=el('div','lchant');
   scene.append(el('p','task',STAR(true)+(C.task||'نشيد الحرف')),body);
   body.append(el('div','cpic fit-media',`<img src="${C.pic}" alt="">`)); const tx=el('div','ctx'); body.append(tx);
-  C.lines.forEach((l,i)=>{ const b=el('button','cl txt'); String(l.t).split(/\s+/).filter(Boolean).forEach((w,k,a)=>{ b.append(el('span','w',w)); if(k<a.length-1) b.append(' '); }); b.addEventListener('click',()=>{ chRun(i); }); tx.append(b); });
+  C.lines.forEach((l,i)=>{ const b=el('button','cl txt'); String(l.t).split(/\s+/).filter(Boolean).forEach((w,k,a)=>{ b.append(el('span','w',w)); if(k<a.length-1) b.append(' '); }); b.addEventListener('click',()=>{ rd.slideAuto=false; chRun(i); }); tx.append(b); });
   readPager(scene); stage.append(scene); carFrac(0); chRail(); letterAuto(()=>chRun(0));   // the nasheed of the letter plays by itself
   if(typeof bookTag==='function') bookTag(); showHint($('#rail .dash.go .rb'),LESSON.hints&&LESSON.hints.chant||LESSON.hints&&LESSON.hints.read,1400,'read');
 }

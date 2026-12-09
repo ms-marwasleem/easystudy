@@ -78,6 +78,7 @@
 .xrow.plates .xtext{display:flex;align-items:center;justify-content:space-between;gap:.5em;border:.14em dashed var(--blue);border-radius:var(--r-p9em);padding:.3em .5em;background:var(--exam-xtext-bg-2);margin:0}
 .xartbox.frame,.xfloat.frame{border:.16em solid var(--exam-frame-line);border-radius:var(--r-p8em);padding:.4em;background:var(--exam-frame-bg)}
 .xrow .xartbox svg{max-width:100%}
+.xartbox.fixh img.xart{height:var(--ah);width:auto;max-width:100%;object-fit:contain;display:block}
 .xpins{position:relative;margin:.4em auto;padding:3.2em 0}.xpins .xpimg{width:58%;margin:0 auto}.xpins .xpimg img{display:block;width:100%;height:auto}
 .xpin{position:absolute;transform:translate(-50%,-50%);z-index:2;white-space:nowrap}.xpin .xbl{margin:0}
 .xfloat{float:right;margin:.2em 0 .5em 1em;z-index:1}.xfloat.left{float:left}
@@ -201,3 +202,6 @@
 .xex{color:var(--exam-xex-text);font-weight:700}
 
 .xclr{clear:both;height:0}
+
+/* paper option "style":"bold" (German revision, Ahmed 2026-12-08: text bigger + thicker so it reads well) */
+.xpage.bold .xq,.xpage.bold .xtext,.xpage.bold .xo,.xpage.bold .xit,.xpage.bold .xin{font-weight:700}

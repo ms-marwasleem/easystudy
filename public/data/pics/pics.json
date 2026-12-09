@@ -2604,7 +2604,7 @@
   "backpack-pink": {
    "file": "backpack-pink.png",
    "tags": [],
-   "w": 344,
+   "w": 433,
    "h": 480,
    "kind": "cut",
    "cut": true
@@ -2647,7 +2647,7 @@
   "ball-red": {
    "file": "ball-red.png",
    "tags": [],
-   "w": 378,
+   "w": 480,
    "h": 480,
    "kind": "cut",
    "cut": true
@@ -2859,6 +2859,14 @@
    ],
    "from": "../../../tmp/claude-0/-home-claude/74035036-3ee2-5287-b979-dd80e572d7c6/scratchpad/src/b-028.png",
    "kind": "cut"
+  },
+  "bird-branch": {
+   "file": "bird-branch.png",
+   "tags": [],
+   "w": 470,
+   "h": 600,
+   "kind": "cut",
+   "cut": true
   },
   "bird-cage-u6l3": {
    "file": "bird-cage-u6l3.png",
@@ -3796,7 +3804,7 @@
   "cake-u4l4": {
    "file": "cake-u4l4.png",
    "w": 480,
-   "h": 466,
+   "h": 480,
    "cut": true,
    "tags": [
     "u4",
@@ -3882,7 +3890,7 @@
    "file": "car-black.png",
    "tags": [],
    "w": 480,
-   "h": 389,
+   "h": 222,
    "kind": "cut",
    "cut": true
   },
@@ -3961,6 +3969,14 @@
    ],
    "from": "../../../../tmp/w13n/n-22.png",
    "kind": "cut"
+  },
+  "cat-chair": {
+   "file": "cat-chair.png",
+   "tags": [],
+   "w": 456,
+   "h": 400,
+   "kind": "cut",
+   "cut": true
   },
   "cat-face": {
    "file": "cat-face.png",
@@ -4166,14 +4182,6 @@
    ],
    "from": "../../../../tmp/claude-0/-home-user/22cf5985-7f38-5f63-a7f8-ae3f8986de19/scratchpad/nat/p-000.jpg",
    "kind": "cut"
-  },
-  "chocolate": {
-   "file": "chocolate.png",
-   "tags": [],
-   "w": 480,
-   "h": 298,
-   "kind": "cut",
-   "cut": true
   },
   "circle-blue": {
    "file": "circle-blue.png",
@@ -4394,7 +4402,7 @@
    "file": "colour-cloud-blue.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4402,7 +4410,7 @@
    "file": "colour-cloud-green.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4410,7 +4418,7 @@
    "file": "colour-cloud-grey.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4418,7 +4426,7 @@
    "file": "colour-cloud-orange.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4426,7 +4434,7 @@
    "file": "colour-cloud-purple.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4434,7 +4442,7 @@
    "file": "colour-cloud-red.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4442,7 +4450,7 @@
    "file": "colour-cloud-white.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4450,7 +4458,7 @@
    "file": "colour-cloud-yellow.png",
    "tags": [],
    "w": 480,
-   "h": 332,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -4763,181 +4771,278 @@
    "from": "Ahmed Arabic picture sheets 2026-10-17 (deleted after cutting)",
    "kind": "cut"
   },
-  "de-comic-a": {
-   "file": "de-comic-a.jpg",
-   "tags": [],
-   "w": 419,
-   "h": 222,
-   "kind": "photo",
-   "cut": false
+  "de-apple": {
+   "file": "de-apple.png",
+   "w": 479,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-comic-b": {
-   "file": "de-comic-b.jpg",
-   "tags": [],
-   "w": 412,
-   "h": 215,
-   "kind": "photo",
-   "cut": false
+  "de-banana": {
+   "file": "de-banana.png",
+   "w": 479,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-comic-c": {
-   "file": "de-comic-c.jpg",
-   "tags": [],
-   "w": 439,
-   "h": 216,
-   "kind": "photo",
-   "cut": false
+  "de-boy": {
+   "file": "de-boy.png",
+   "w": 444,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-comic-d": {
-   "file": "de-comic-d.jpg",
-   "tags": [],
-   "w": 417,
-   "h": 207,
-   "kind": "photo",
-   "cut": false
+  "de-bread": {
+   "file": "de-bread.png",
+   "w": 480,
+   "h": 464,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-comic-e": {
-   "file": "de-comic-e.jpg",
-   "tags": [],
-   "w": 443,
-   "h": 224,
-   "kind": "photo",
-   "cut": false
+  "de-cake": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-cake.png",
+   "w": 480,
+   "h": 464,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-comic-f": {
-   "file": "de-comic-f.jpg",
-   "tags": [],
-   "w": 431,
-   "h": 226,
-   "kind": "photo",
-   "cut": false
+  "de-cat": {
+   "file": "de-cat.png",
+   "w": 480,
+   "h": 463,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-d2-a": {
-   "file": "de-d2-a.jpg",
-   "tags": [],
-   "w": 600,
-   "h": 246,
-   "kind": "photo",
-   "cut": false
+  "de-cheese": {
+   "file": "de-cheese.png",
+   "w": 430,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-d2-b": {
-   "file": "de-d2-b.jpg",
-   "tags": [],
-   "w": 600,
-   "h": 260,
-   "kind": "photo",
-   "cut": false
+  "de-chocolate": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-chocolate.png",
+   "w": 480,
+   "h": 480,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-d3-a": {
-   "file": "de-d3-a.jpg",
-   "tags": [],
-   "w": 600,
-   "h": 360,
-   "kind": "photo",
-   "cut": false
+  "de-clock": {
+   "file": "de-clock.png",
+   "w": 430,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-d3-b": {
-   "file": "de-d3-b.jpg",
-   "tags": [],
-   "w": 600,
-   "h": 344,
-   "kind": "photo",
-   "cut": false
+  "de-clown": {
+   "file": "de-clown.png",
+   "w": 480,
+   "h": 462,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-d3-c": {
-   "file": "de-d3-c.jpg",
-   "tags": [],
-   "w": 600,
-   "h": 339,
-   "kind": "photo",
-   "cut": false
+  "de-dog": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-dog.png",
+   "w": 480,
+   "h": 429,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-d3-d": {
-   "file": "de-d3-d.jpg",
-   "tags": [],
-   "w": 600,
-   "h": 347,
-   "kind": "photo",
-   "cut": false
-  },
-  "de-dialog1-a": {
-   "file": "de-dialog1-a.jpg",
-   "tags": [],
-   "w": 399,
-   "h": 246,
-   "kind": "photo",
-   "cut": false
-  },
-  "de-dialog1-b": {
-   "file": "de-dialog1-b.jpg",
-   "tags": [],
-   "w": 427,
-   "h": 315,
-   "kind": "photo",
-   "cut": false
-  },
-  "de-dialog1-c": {
-   "file": "de-dialog1-c.jpg",
-   "tags": [],
-   "w": 394,
-   "h": 297,
-   "kind": "photo",
-   "cut": false
+  "de-dolphin": {
+   "file": "de-dolphin.png",
+   "w": 380,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
   "de-du": {
-   "file": "de-du.jpg",
+   "file": "de-du.png",
    "tags": [],
-   "w": 97,
-   "h": 84,
-   "kind": "photo",
-   "cut": false
+   "w": 420,
+   "h": 350,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-elephant": {
+   "file": "de-elephant.png",
+   "w": 480,
+   "h": 401,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-father": {
+   "file": "de-father.png",
+   "w": 480,
+   "h": 352,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-fish": {
+   "file": "de-fish.png",
+   "w": 480,
+   "h": 419,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-goose": {
+   "file": "de-goose.png",
+   "w": 351,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
   "de-gute-nacht": {
    "file": "de-gute-nacht.jpg",
    "tags": [],
-   "w": 180,
-   "h": 136,
+   "w": 440,
+   "h": 400,
    "kind": "photo",
    "cut": false
   },
   "de-guten-abend": {
    "file": "de-guten-abend.jpg",
    "tags": [],
-   "w": 194,
-   "h": 169,
+   "w": 440,
+   "h": 400,
    "kind": "photo",
    "cut": false
   },
   "de-guten-morgen": {
    "file": "de-guten-morgen.jpg",
    "tags": [],
-   "w": 206,
-   "h": 174,
+   "w": 440,
+   "h": 400,
    "kind": "photo",
    "cut": false
   },
   "de-guten-tag": {
    "file": "de-guten-tag.jpg",
    "tags": [],
-   "w": 182,
-   "h": 168,
+   "w": 440,
+   "h": 400,
    "kind": "photo",
    "cut": false
   },
   "de-hallo": {
-   "file": "de-hallo.jpg",
+   "file": "de-hallo.png",
    "tags": [],
-   "w": 192,
-   "h": 164,
-   "kind": "photo",
-   "cut": false
+   "w": 221,
+   "h": 420,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-hedgehog": {
+   "file": "de-hedgehog.png",
+   "w": 480,
+   "h": 375,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-icecream": {
+   "file": "de-icecream.png",
+   "w": 352,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
   "de-ich": {
-   "file": "de-ich.jpg",
+   "file": "de-ich.png",
    "tags": [],
-   "w": 137,
-   "h": 99,
-   "kind": "photo",
-   "cut": false
+   "w": 171,
+   "h": 420,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-joghurt": {
+   "file": "de-joghurt.png",
+   "tags": [],
+   "w": 359,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-lion": {
+   "file": "de-lion.png",
+   "w": 480,
+   "h": 475,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
   "de-maze-a": {
    "file": "de-maze-a.jpg",
@@ -4947,85 +5052,190 @@
    "kind": "photo",
    "cut": false
   },
-  "de-o-bird-red": {
-   "file": "de-o-bird-red.png",
-   "tags": [],
+  "de-mouse": {
+   "file": "de-mouse.png",
    "w": 480,
-   "h": 339,
+   "h": 467,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
    "kind": "cut",
-   "cut": true
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
-  "de-o-nest-birds": {
-   "file": "de-o-nest-birds.png",
-   "tags": [],
-   "w": 480,
-   "h": 331,
+  "de-nose": {
+   "file": "de-nose.png",
+   "w": 448,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
    "kind": "cut",
-   "cut": true
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-orange": {
+   "file": "de-orange.png",
+   "w": 397,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-phone": {
+   "file": "de-phone.png",
+   "w": 480,
+   "h": 389,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-pizza": {
+   "file": "de-pizza.png",
+   "w": 426,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-quark": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-quark.png",
+   "w": 469,
+   "h": 480,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-salad": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-salad.png",
+   "w": 480,
+   "h": 458,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
   "de-scene-u2": {
    "file": "de-scene-u2.jpg",
    "tags": [],
-   "w": 600,
-   "h": 141,
+   "w": 1000,
+   "h": 200,
    "kind": "photo",
    "cut": false
   },
   "de-scene-u3": {
    "file": "de-scene-u3.jpg",
    "tags": [],
-   "w": 600,
-   "h": 570,
+   "w": 1000,
+   "h": 550,
    "kind": "photo",
    "cut": false
   },
   "de-scene-u4": {
    "file": "de-scene-u4.jpg",
    "tags": [],
-   "w": 600,
-   "h": 522,
+   "w": 1000,
+   "h": 783,
    "kind": "photo",
    "cut": false
   },
   "de-scene-u5": {
    "file": "de-scene-u5.jpg",
    "tags": [],
-   "w": 600,
-   "h": 113,
+   "w": 1000,
+   "h": 200,
    "kind": "photo",
    "cut": false
   },
+  "de-sun": {
+   "file": "de-sun.png",
+   "w": 462,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
   "de-tschuess": {
-   "file": "de-tschuess.jpg",
+   "file": "de-tschuess.png",
    "tags": [],
-   "w": 161,
-   "h": 140,
-   "kind": "photo",
-   "cut": false
+   "w": 217,
+   "h": 420,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-water": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-water.png",
+   "w": 410,
+   "h": 480,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
   "de-wo-a": {
    "file": "de-wo-a.jpg",
    "tags": [],
-   "w": 600,
-   "h": 296,
+   "w": 900,
+   "h": 444,
    "kind": "photo",
    "cut": false
   },
   "de-wo-b": {
    "file": "de-wo-b.jpg",
    "tags": [],
-   "w": 600,
-   "h": 308,
+   "w": 900,
+   "h": 462,
    "kind": "photo",
    "cut": false
   },
   "de-wo-c": {
    "file": "de-wo-c.jpg",
    "tags": [],
-   "w": 600,
-   "h": 321,
+   "w": 900,
+   "h": 482,
    "kind": "photo",
    "cut": false
+  },
+  "de-yacht": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-yacht.png",
+   "w": 480,
+   "h": 479,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
+  },
+  "de-zoo": {
+   "tags": [
+    "de"
+   ],
+   "file": "de-zoo.png",
+   "w": 480,
+   "h": 315,
+   "cut": true,
+   "kind": "cut",
+   "src": "Microsoft Fluent Emoji (MIT)"
   },
   "decor": {
    "file": "decor.png",
@@ -5134,7 +5344,7 @@
    "file": "dog-white.png",
    "tags": [],
    "w": 480,
-   "h": 407,
+   "h": 356,
    "kind": "cut",
    "cut": true
   },
@@ -5185,7 +5395,7 @@
   "door-brown": {
    "file": "door-brown.png",
    "tags": [],
-   "w": 242,
+   "w": 278,
    "h": 480,
    "kind": "cut",
    "cut": true
@@ -6274,7 +6484,7 @@
    "file": "germ-green.png",
    "tags": [],
    "w": 480,
-   "h": 277,
+   "h": 222,
    "kind": "cut",
    "cut": true
   },
@@ -7100,6 +7310,14 @@
    "kind": "photo",
    "cut": false
   },
+  "hw5-pens-v": {
+   "file": "hw5-pens-v.jpg",
+   "tags": [],
+   "w": 230,
+   "h": 380,
+   "kind": "photo",
+   "cut": false
+  },
   "hw5-spoons": {
    "file": "hw5-spoons.jpg",
    "tags": [],
@@ -7131,6 +7349,78 @@
    "h": 600,
    "kind": "photo",
    "cut": false
+  },
+  "hw7-count-a": {
+   "file": "hw7-count-a.jpg",
+   "tags": [],
+   "w": 557,
+   "h": 214,
+   "kind": "photo",
+   "cut": false
+  },
+  "hw7-count-b": {
+   "file": "hw7-count-b.jpg",
+   "tags": [],
+   "w": 539,
+   "h": 208,
+   "kind": "photo",
+   "cut": false
+  },
+  "hw7-count-c": {
+   "file": "hw7-count-c.jpg",
+   "tags": [],
+   "w": 546,
+   "h": 149,
+   "kind": "photo",
+   "cut": false
+  },
+  "hw7-line-a": {
+   "file": "hw7-line-a.png",
+   "tags": [],
+   "w": 1000,
+   "h": 218,
+   "kind": "cut",
+   "cut": true
+  },
+  "hw7-line-ar-a": {
+   "file": "hw7-line-ar-a.png",
+   "tags": [],
+   "w": 1000,
+   "h": 228,
+   "kind": "cut",
+   "cut": true
+  },
+  "hw7-line-ar-b": {
+   "file": "hw7-line-ar-b.png",
+   "tags": [],
+   "w": 1000,
+   "h": 228,
+   "kind": "cut",
+   "cut": true
+  },
+  "hw7-line-ar-c": {
+   "file": "hw7-line-ar-c.png",
+   "tags": [],
+   "w": 1000,
+   "h": 228,
+   "kind": "cut",
+   "cut": true
+  },
+  "hw7-line-b": {
+   "file": "hw7-line-b.png",
+   "tags": [],
+   "w": 1000,
+   "h": 218,
+   "kind": "cut",
+   "cut": true
+  },
+  "hw7-line-c": {
+   "file": "hw7-line-c.png",
+   "tags": [],
+   "w": 1000,
+   "h": 218,
+   "kind": "cut",
+   "cut": true
   },
   "hyena": {
    "file": "hyena.png",
@@ -7311,6 +7601,16 @@
     "book"
    ],
    "from": "b-23.png",
+   "kind": "cut"
+  },
+  "joghurt": {
+   "file": "joghurt.png",
+   "w": 425,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
    "kind": "cut"
   },
   "juice": {
@@ -9199,14 +9499,6 @@
    "kind": "photo",
    "cut": false
   },
-  "quark": {
-   "file": "quark.jpg",
-   "tags": [],
-   "w": 148,
-   "h": 155,
-   "kind": "photo",
-   "cut": false
-  },
   "quiet": {
    "file": "quiet.png",
    "tags": [],
@@ -9283,7 +9575,7 @@
    "file": "rainbow.png",
    "tags": [],
    "w": 480,
-   "h": 293,
+   "h": 243,
    "kind": "cut",
    "cut": true
   },
@@ -9584,14 +9876,6 @@
    ],
    "from": "../../../tmp/claude-0/s/big-13.png",
    "kind": "cut"
-  },
-  "salad": {
-   "file": "salad.png",
-   "tags": [],
-   "w": 480,
-   "h": 353,
-   "kind": "cut",
-   "cut": true
   },
   "salt": {
    "file": "salt.png",
@@ -11101,72 +11385,6 @@
    "kind": "cut",
    "cut": true
   },
-  "sc-math-ar-u7l1-story-1": {
-   "file": "sc-math-ar-u7l1-story-1.png",
-   "w": 480,
-   "h": 311,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l1/story-1.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l1-story-2": {
-   "file": "sc-math-ar-u7l1-story-2.png",
-   "w": 480,
-   "h": 312,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l1/story-2.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l1-story-3": {
-   "file": "sc-math-ar-u7l1-story-3.png",
-   "w": 480,
-   "h": 313,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l1/story-3.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l1-story-4": {
-   "file": "sc-math-ar-u7l1-story-4.png",
-   "w": 480,
-   "h": 312,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l1/story-4.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l1-story-5": {
-   "file": "sc-math-ar-u7l1-story-5.png",
-   "w": 480,
-   "h": 70,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l1/story-5.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l1-story-6": {
-   "file": "sc-math-ar-u7l1-story-6.png",
-   "w": 480,
-   "h": 75,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l1/story-6.png",
-   "kind": "cut"
-  },
   "sc-math-ar-u7l1-wb-line": {
    "file": "sc-math-ar-u7l1-wb-line.png",
    "tags": [],
@@ -11190,94 +11408,6 @@
    "h": 674,
    "kind": "photo",
    "cut": false
-  },
-  "sc-math-ar-u7l6-story-1": {
-   "file": "sc-math-ar-u7l6-story-1.png",
-   "w": 480,
-   "h": 299,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-1.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l6-story-2": {
-   "file": "sc-math-ar-u7l6-story-2.png",
-   "w": 480,
-   "h": 299,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-2.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l6-story-3": {
-   "file": "sc-math-ar-u7l6-story-3.png",
-   "w": 480,
-   "h": 311,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-3.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l6-story-4": {
-   "file": "sc-math-ar-u7l6-story-4.png",
-   "w": 480,
-   "h": 311,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-4.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l6-story-5": {
-   "file": "sc-math-ar-u7l6-story-5.png",
-   "w": 480,
-   "h": 308,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-5.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l6-story-6": {
-   "file": "sc-math-ar-u7l6-story-6.png",
-   "w": 480,
-   "h": 308,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-6.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l6-story-7": {
-   "file": "sc-math-ar-u7l6-story-7.png",
-   "w": 480,
-   "h": 294,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-7.png",
-   "kind": "cut"
-  },
-  "sc-math-ar-u7l6-story-8": {
-   "file": "sc-math-ar-u7l6-story-8.png",
-   "w": 480,
-   "h": 295,
-   "cut": true,
-   "tags": [
-    "scene"
-   ],
-   "from": "moved from data/math-ar/u7l6/story-8.png",
-   "kind": "cut"
   },
   "sc-math-ar-u7l6-wb-hw5": {
    "file": "sc-math-ar-u7l6-wb-hw5.png",
@@ -12217,16 +12347,16 @@
   "shirt-grey": {
    "file": "shirt-grey.png",
    "tags": [],
-   "w": 368,
-   "h": 480,
+   "w": 480,
+   "h": 450,
    "kind": "cut",
    "cut": true
   },
   "shirt-orange": {
    "file": "shirt-orange.png",
    "tags": [],
-   "w": 463,
-   "h": 480,
+   "w": 480,
+   "h": 450,
    "kind": "cut",
    "cut": true
   },
@@ -12364,7 +12494,7 @@
    "file": "skateboard-purple.png",
    "tags": [],
    "w": 480,
-   "h": 292,
+   "h": 149,
    "kind": "cut",
    "cut": true
   },
@@ -13034,6 +13164,14 @@
    ],
    "from": "originals/u1l2/lesson-2-full.jpg",
    "kind": "cut"
+  },
+  "table-ball": {
+   "file": "table-ball.png",
+   "tags": [],
+   "w": 431,
+   "h": 420,
+   "kind": "cut",
+   "cut": true
   },
   "tail": {
    "file": "tail.png",
@@ -13923,14 +14061,6 @@
    "from": "../../../../tmp/claude-0/s/b-1.png",
    "kind": "cut"
   },
-  "water": {
-   "file": "water.jpg",
-   "tags": [],
-   "w": 178,
-   "h": 97,
-   "kind": "photo",
-   "cut": false
-  },
   "watermelon": {
    "file": "watermelon.png",
    "tags": [],
@@ -14064,6 +14194,16 @@
    "kind": "cut",
    "cut": true
   },
+  "xylophon": {
+   "file": "xylophon.png",
+   "w": 480,
+   "h": 284,
+   "cut": true,
+   "tags": [
+    "de"
+   ],
+   "kind": "cut"
+  },
   "xylophone": {
    "file": "xylophone.png",
    "tags": [],
@@ -14133,14 +14273,6 @@
    "tags": [],
    "w": 365,
    "h": 361,
-   "kind": "cut",
-   "cut": true
-  },
-  "zoo-animals": {
-   "file": "zoo-animals.png",
-   "tags": [],
-   "w": 480,
-   "h": 403,
    "kind": "cut",
    "cut": true
   },

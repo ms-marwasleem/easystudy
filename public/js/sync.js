@@ -95,6 +95,9 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 setInterval(syPushProgress,120e3);
 
 /* ---------- on app open: refresh from the server (children, newer progress from another device) ---------- */
+// NO REFRESH IN FRONT OF THE CHILD (2026-12-08, Ahmed): data taken from the server (progress played on another device, school permission) never reloads the page while it is on screen
+// (it looked like the app jumped back to the home screen by itself). The page reloads only once the app is in the background, so the next look is already up to date.
+function syReloadHidden(){ if(document.hidden){ location.reload(); return; } if(window._syRel) return; window._syRel=1; document.addEventListener('visibilitychange',()=>{ if(document.hidden) location.reload(); }); }
 async function syBoot(){
   const s=sySession(); if(!s||!s.token) return;
   const r=await syCall('/me'); if(!r||!r.j.ok) return;
@@ -105,11 +108,11 @@ async function syBoot(){
   local.filter(k=>!ids.has(k.id)).forEach(k=>syCall('/kids/'+k.id,{name:k.name,grade:k.grade,curr:k.curr},'PUT').then(r=>{ if(r&&r.j&&r.j.deleted&&typeof kidDeleted==='function') kidDeleted(k.id); }));   // made offline (a student deleted on another device is dropped here)
   me.kids.filter(k=>!local.some(x=>x.id===k.id)).forEach(k=>{ local.push({id:k.id,name:k.name,grade:k.grade,curr:k.curr,created:k.created}); changed=true;
     try{ Object.entries(k.progress||{}).forEach(([x,v])=>localStorage.setItem(`es.kid.${k.id}.${x}`,v)); }catch(e){} wlSet('es.progAt.'+k.id,k.progressAt||0); });
-  if(changed){ wlSet('es.kids',local); kidPaint(); if(regrant){ const c=kidNow(); if(c){ currSave(c.curr); location.reload(); return; } } }
+  if(changed){ wlSet('es.kids',local); kidPaint(); if(regrant){ const c=kidNow(); if(c){ currSave(c.curr); syReloadHidden(); return; } } }
   // the active child played on another device later than this one sent: take that copy
   const cur=kidNow(), sk=cur&&me.kids.find(k=>k.id===cur.id);
   if(sk&&sk.progressAt>(wlGet('es.progAt.'+cur.id,0)||0)&&Object.keys(sk.progress||{}).length){
-    try{ Object.entries(sk.progress).forEach(([x,v])=>localStorage.setItem(x,v)); }catch(e){} wlSet('es.progAt.'+cur.id,sk.progressAt); location.reload(); }
+    try{ Object.entries(sk.progress).forEach(([x,v])=>localStorage.setItem(x,v)); }catch(e){} wlSet('es.progAt.'+cur.id,sk.progressAt); syReloadHidden(); }
 }
 syBoot();
 

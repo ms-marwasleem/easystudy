@@ -141,7 +141,7 @@ function line(it){
  if(it.sib&&!al){ const s=mk('div','sibs'); s.append(mk('span','how','نفس الشيء:')); it.sib.forEach(p=>{ const b=mk('button','sib','استخدم صورة '+esc(p.replace(/^pics\//,''))); b.onclick=()=>useOther(it,p); s.append(b); }); l.append(s); }
  return l;
 }
-const GROUPS=[['need','صور الوحدة المطلوبة منك: صورة واحدة بس (موزة واحدة، نحلة واحدة) والتطبيق بيكررها حسب العدد'],['obj','أشكال (Objects): خلفية شفافة، لكل المواد'],['scene','مشاهد وصور بخلفية'],['al','إنجليش AL: مقصوصة من الـPDF']];
+const GROUPS=[['need','صور الوحدة المطلوبة منك: صورة واحدة بس (موزة واحدة، نحلة واحدة) والتطبيق بيكررها حسب العدد'],['obj','أشكال (Objects): خلفية شفافة، لكل المواد'],['scene','مشاهد وصور بخلفية'],['al','إنجليش AL: مقصوصة من الـPDF'],['anim','صور متحركة (موافَق عليها فقط): رسم + حركة + صوت. بتتحرك بصوتها في تابات الكلمات بس، لما الولد يكتب الكلمة صح']];
 function reqLine(r){
  const id=idOf(r.path), m=pics[id], done=!!m;
  const l=mk('div','line'); l.dataset.q=(r.word+' '+r.path+' '+(r.lesson||'')).toLowerCase(); l.dataset.mine=done?'1':''; l.dataset.dup='';

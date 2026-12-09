@@ -1,0 +1,303 @@
+{
+ "title": "Weekly Assessment",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Model A",
+   "chip": "A",
+   "group": "A",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "First: Choose the correct answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/catch.png",
+     "w": 8,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "The position of the ball is to .......... of the student",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "right",
+        "left",
+        "back",
+        "top"
+       ],
+       "answer": 3,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/bird-branch.png",
+     "w": 8,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "The bird is on ........ the branch",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "top",
+        "bottom",
+        "front",
+        "back"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "section",
+     "text": "Second: Observe the picture then answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/kids-line.png",
+     "w": 24,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "The fourth student from the back is the ...... from the front (out of 10 students) [[7:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "The second student from the front is the ...... from the back (out of 10 students) [[9:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "The fifth student from the back is the ...... from the front (out of 10 students) [[6:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model B",
+   "chip": "B",
+   "group": "B",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "First: Choose the correct answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/cat-chair.png",
+     "w": 8,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "The cat is sitting ...... the chair",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "at the top of",
+        "at the bottom of",
+        "in the back of",
+        "in front of"
+       ],
+       "answer": 3,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/table-ball.png",
+     "w": 8,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "The ball is at the ......... of the table leg",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "top",
+        "bottom",
+        "right",
+        "left"
+       ],
+       "answer": 1,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "section",
+     "text": "Second: Observe the picture then answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/kids-line.png",
+     "w": 24,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "The sixth student from the front is the ...... from the back (out of 10 students) [[5:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "The seventh student from the back is the ...... from the front (out of 10 students) [[4:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "The third student from the front is the ...... from the back (out of 10 students) [[8:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model C",
+   "chip": "C",
+   "group": "C",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "First: Choose the correct answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/cat-chair.png",
+     "w": 8,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "The cat is sitting ...... the chair",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "at the top of",
+        "at the bottom of",
+        "in the back of",
+        "in front of"
+       ],
+       "answer": 3,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/bird-branch.png",
+     "w": 8,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "The bird is on the ........ of the branch",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "top",
+        "bottom",
+        "right",
+        "left"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "section",
+     "text": "Second: Observe the picture then answer:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/car.png#7",
+     "w": 24,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "The fifth car from the front is the ...... from the back (out of 7 cars) [[3:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "The third car from the back is the ...... from the front (out of 7 cars) [[5:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "The first car from the back is the ...... from the front (out of 7 cars) [[7:wide]]",
+     "body": []
+    }
+   ]
+  }
+ ]
+}

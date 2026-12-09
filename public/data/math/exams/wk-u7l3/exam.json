@@ -1,0 +1,159 @@
+{
+ "title": "Weekly Assessment",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Model A",
+   "chip": "A",
+   "group": "A",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Answer the following:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw7-line-a.png",
+     "w": 22,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "What is Sarah's position from the front? [[8:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Write the number that goes in the box: 10 , [[12]] , [[14]] , [[16]] , 18 , 20",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "16 is formed from ...... and 6 [[10:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Put the cards in order from the least to the greatest: 12 , 14 , 9 , 18 : 9 , [[12]] , [[14]] , 18",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "10 and 9 make ...... [[19:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model B",
+   "chip": "B",
+   "group": "B",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Answer the following:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw7-line-b.png",
+     "w": 22,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "What is Sarah's position from the front? [[12:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Write the number that goes in the box: 8 , [[10]] , 12 , [[14]] , 16 , [[18]] , 20",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "13 is formed from ...... and 3 [[10:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Put the cards in order from the least to the greatest: 11 , 13 , 8 , 17 : 8 , [[11]] , [[13]] , 17",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "10 and 4 make ...... [[14:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model C",
+   "chip": "C",
+   "group": "C",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Answer the following:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw7-line-c.png",
+     "w": 22,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "What is Sarah's position from the back? [[7:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Write the number that goes in the box: 10 , [[11]] , 12 , [[13]] , [[14]] , 15",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "15 is formed from ...... and 5 [[10:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Put the cards in order from the least to the greatest: 10 , 12 , 7 , 16 : 7 , [[10]] , [[12]] , 16",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "10 and 7 make ...... [[17:wide]]",
+     "body": []
+    }
+   ]
+  }
+ ]
+}

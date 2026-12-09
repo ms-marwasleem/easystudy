@@ -90,3 +90,14 @@
 #coinPop.pro .lkp{font-weight:800;font-size:1.15em;color:var(--pt)}
 #coinPop.pro .lkold{position:relative;display:inline-block;font-size:1.3em;font-weight:700;padding:0 .15em}
 #coinPop.pro .lkold::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.12em;background:#d33;border-radius:.1em;transform:rotate(-18deg)}
+
+/* the subscribe choice in the lock popup: monthly (right) | term (left), Ahmed 2026-12-08 */
+#coinPop.pro .lkcols{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-items:stretch}
+#coinPop.pro .lkcols.one{grid-template-columns:1fr}
+#coinPop.pro .lkcol{display:flex;flex-direction:column;gap:.45rem;align-items:stretch;text-align:center;padding:.7rem .55rem;border:1px solid var(--pb);border-radius:.75rem}
+#coinPop.pro .lkcol h3{margin:0;font-size:var(--fs-1p15rem);font-weight:800;color:var(--pt)}
+#coinPop.pro .lkcol .msg-text{margin:0;font-size:var(--fs-p95rem);flex:1}
+#coinPop.pro .lkcol .lkbtn{margin-top:auto}
+#coinPop.pro .lkcol .lkstu{margin:0;white-space:nowrap;display:block}
+#coinPop.pro .lkcol .lkbtn{white-space:nowrap;padding-inline:.4rem;font-size:var(--fs-p95rem)}
+#coinPop.pro .lkcol .msg-text{min-height:4.6em}

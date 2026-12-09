@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>window.APP_V='652f4a1b7a3c'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<!doctype html><html><head><script>window.APP_V='8b8126486c5b'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>EasyStudy</title>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);background:#FFA825}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 @keyframes ldb{to{transform:translateY(-6px)}}@keyframes ldw{to{transform:rotate(360deg)}}@keyframes ldr{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
@@ -24,9 +24,9 @@
 /* sizes the same as when the app design file arrives (its root size, border-box, base text size): the loading screen does not jump or resize a moment later. KEEP IN STEP with css/theme.css --fs-base-html / --fs-base-html-2 and css/base.css */
 html{font-size:clamp(8px,min(1.75vw,2.5vh),30px)}@media (max-aspect-ratio:1/1){html{font-size:clamp(8px,min(4.4vw,2.05vh),30px)}}
 #loading{font-size:.875rem}#loading,#loading *{box-sizing:border-box}
-/* NO LOADING PAGE AT START (2026-12-07, Ahmed): the app opens straight on the home screen. While it gets ready only the plain background colour shows (no logo, no bar, no text);
-   the logo + bar come back (a) for in-app waits, once the first screen has opened (html.ldlive) and (b) on the very FIRST open ever on a device, after 1 s of waiting (html.ldfirst), when nothing is kept yet. */
-#loading .ld{opacity:0;transition:opacity .25s}html.ldfirst #loading .ld,html.ldlive #loading .ld{opacity:1}
+/* ONE LOADING SCREEN, NEVER EMPTY (2026-12-08, Ahmed): what shows while the app opens is always the same screen: the app logo + name + loading bar on the app background, from the very first frame.
+   The iPhone start image (splash/*.jpg) is the SAME picture, so the start image -> page -> home screen show no other page, no blank page, no different font, no coloured strip. The screen goes away by itself when the home screen is ready. */
+#loading .ld{opacity:1}
 </style>
 <!-- everything below loads without stopping the page from drawing: the splash screen shows at once -->
 <script>var cssReady=new Promise(function(r){window.cssDone=r});</script>

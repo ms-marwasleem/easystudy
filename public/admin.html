@@ -4,6 +4,7 @@
      Always shows and saves the REAL settings on the server (no device copy, no file download/reset). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap">
+<link rel="manifest" href="admin.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="admin-favicon-48.png"><link rel="apple-touch-icon" href="admin-apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Admin"><meta name="theme-color" content="#f59e0b">
 <link rel="stylesheet" href="admin/admin.css">
 <script>/* one dashboard, two apps: ?app=words = Easy Words (blue), otherwise Easy Study (orange). Same admin code and password for both. */
 (function(){ var w=/[?&]app=words\b/.test(location.search); window.ADMIN_WORDS=w?1:0;
@@ -16,8 +17,8 @@
     <button data-p="stats" class="on">إحصائيات</button>
     <button data-p="settings">إعدادات التطبيق</button>
     <button data-p="lessons">الدروس</button>
-    <button data-p="users">المستخدمين</button>
-    <button data-p="subs">الاشتراكات</button>
+    <button data-p="users">المستخدمين <b id="usBadge" class="nbdg" hidden></b></button>
+    <button data-p="subs">الاشتراكات <b id="sbBadge" class="nbdg" hidden></b></button>
     <button data-p="shares">المشاركات</button>
     <button data-p="push">الإشعارات</button>
     <button data-p="editors">المحررين <b id="edBadge" hidden></b></button>
@@ -180,6 +181,19 @@
   </section>
 
   <section id="p-push" class="page" hidden>
+    <div class="card" id="ap-card">
+      <h2>إشعارات الأدمن على الموبايل</h2>
+      <p class="hint">تبعتلك إشعار لما مستخدم جديد يسجل أو حد يشترك (بإيصال أو ببرومو كود). على الآيفون: افتحي الداشبورد من Safari، دوسي مشاركة ثم «إضافة إلى الشاشة الرئيسية»، افتحيها من الأيقونة، وبعدين دوسي الزر هنا.</p>
+      <div id="ap-opts" class="ap-opts">
+        <label><input type="checkbox" id="ao-signup"> تسجيل مستخدم جديد</label>
+        <label><input type="checkbox" id="ao-sub"> اشتراك جديد (إيصال أو برومو كود)</label>
+        <label><input type="checkbox" id="ao-share"> عمليات الشير (ممكن تكون كتير)</label>
+        <label><input type="checkbox" id="ao-remind"> تذكير بالاشتراكات المنتظرة التفعيل، كل <select id="ao-hours"><option value="1">ساعة</option><option value="3">٣ ساعات</option><option value="6">٦ ساعات</option><option value="12">١٢ ساعة</option><option value="24">يوم</option><option value="72">٣ أيام</option></select></label>
+        <p class="hint">الاختيارات دي واحدة للتطبيقين، وبتتحفظ لوحدها. العدادات الحمراء مش بتتأثر بيها.</p>
+      </div>
+      <p class="legend" id="ap-st"></p>
+      <button type="button" class="pri" id="ap-btn">فعّلي إشعارات الأدمن</button>
+    </div>
     <div class="card">
       <h2>إشعارات للتطبيق</h2>
       <p class="hint">الإشعارات بتتبعت بإيدك بس من هنا، مفيش أي إشعار بيتبعت لوحده. بتوصل للأجهزة اللي ضغطت على الجرس في الصفحة الرئيسية للتطبيق. على الآيفون / الآيباد لازم التطبيق يكون مضاف للشاشة الرئيسية.</p>
@@ -192,6 +206,9 @@
         <select id="pu-u" hidden></select>
         <select id="pu-i" hidden></select>
         <select id="pu-t" hidden></select>
+        <div class="hint" style="margin:6px 0 0">صورة مع الإشعار (اختياري)</div>
+        <input type="file" id="pu-img" accept="image/*">
+        <div id="pu-imgprev" hidden style="display:flex;align-items:center;gap:10px"><img id="pu-imgthumb" alt="" style="max-width:160px;max-height:120px;border-radius:8px"><button type="button" id="pu-imgdel">شيل الصورة</button></div>
         <input type="text" id="pu-url" maxlength="200" placeholder="اللينك (بيتكتب لوحده من الاختيارات فوق)" dir="ltr" readonly>
         <button id="pu-send" class="pri">ابعت لكل الأجهزة</button>
       </div>

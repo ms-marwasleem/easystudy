@@ -1,0 +1,155 @@
+{
+ "sets": [
+  {
+   "type": "explain",
+   "task": "Listen and read. My Home",
+   "taskAudio": "../../en-shared/q/listen-and-read-my-home.mp3",
+   "book": "lesson",
+   "items": [
+    {
+     "pics": [
+      "img/s1.jpg"
+     ],
+     "lines": [
+      {
+       "t": "My Home",
+       "a": "../../en-shared/q/my-home.mp3",
+       "cls": "head"
+      },
+      {
+       "t": "My name is Jahawi Bertolli. My friends call me Jah. I'm a National Geographic Explorer. My mom is from Kenya, and my dad is from Italy. Kenya and Italy are different, but they are both nice! In Kenya, I live in Nairobi. It is loud.",
+       "a": "../../en-shared/q/my-name-is-jahawi-bertolli-my-friends-call-me-jah-4f70d013.mp3"
+      }
+     ]
+    }
+   ],
+   "page": 46
+  },
+  {
+   "type": "explain",
+   "task": "Listen and read.",
+   "taskAudio": "../../en-shared/q/listen-and-read.mp3",
+   "book": "lesson",
+   "items": [
+    {
+     "pics": [
+      "img/s2.jpg"
+     ],
+     "lines": [
+      {
+       "t": "It's a long time ago, and I am a child. We are in Kenya in a house near the beach. The house is quiet. It has many windows, and there are many big trees. I play with my friends all day. Friends are fun! I love the morning. The sun comes up, and I go to the beach. There are so many fish. The beach is a great place! I visit the beach every day. There are so many things I can learn!",
+       "a": "../../en-shared/q/it-s-a-long-time-ago-and-i-am-a-child-we-are-in-ke-52c5a8e9.mp3"
+      }
+     ]
+    }
+   ],
+   "page": 46
+  },
+  {
+   "type": "mcq",
+   "task": "Read and circle.",
+   "taskAudio": "../../en-shared/q/read-and-circle.mp3",
+   "book": "bq",
+   "items": [
+    {
+     "stem": "Jah's dad is from ____.",
+     "options": [
+      "Kenya",
+      "Italy"
+     ],
+     "answer": 1,
+     "word": "Jah's dad is from Italy.",
+     "audio": "../../en-shared/q/jah-s-dad-is-from-italy.mp3",
+     "parts": [
+      "../../en-shared/q/jah-s-dad-is-from.mp3"
+     ]
+    },
+    {
+     "stem": "Jah's house has many ____.",
+     "options": [
+      "windows",
+      "doors"
+     ],
+     "answer": 0,
+     "word": "Jah's house has many windows.",
+     "audio": "../../en-shared/q/jah-s-house-has-many-windows.mp3",
+     "parts": [
+      "../../en-shared/q/jah-s-house-has-many.mp3"
+     ]
+    },
+    {
+     "stem": "Jah loves the ____.",
+     "options": [
+      "morning",
+      "afternoon"
+     ],
+     "answer": 0,
+     "word": "Jah loves the morning.",
+     "audio": "../../en-shared/q/jah-loves-the-morning.mp3",
+     "parts": [
+      "../../en-shared/q/jah-loves-the.mp3"
+     ]
+    },
+    {
+     "stem": "The beach is a ____ place.",
+     "options": [
+      "boring",
+      "great"
+     ],
+     "answer": 1,
+     "word": "The beach is a great place.",
+     "audio": "../../en-shared/q/the-beach-is-a-great-place.mp3",
+     "parts": [
+      "../../en-shared/q/the-beach-is-a.mp3",
+      "../../en-shared/q/place.mp3"
+     ]
+    }
+   ],
+   "page": 46,
+   "ex": "C"
+  },
+  {
+   "type": "mcq",
+   "task": "Use Words to Identify Place. Read the lesson again. Circle the correct answer.",
+   "taskAudio": "../../en-shared/q/use-words-to-identify-place-read-the-lesson-again-a19474ba.mp3",
+   "book": "bq",
+   "items": [
+    {
+     "stem": "Nairobi is ____.",
+     "options": [
+      "quiet",
+      "loud",
+      "great"
+     ],
+     "answer": 1,
+     "word": "Nairobi is loud.",
+     "audio": "../../en-shared/q/nairobi-is-loud.mp3",
+     "parts": [
+      "../../en-shared/q/nairobi-is.mp3"
+     ]
+    }
+   ],
+   "page": 47,
+   "ex": "D"
+  },
+  {
+   "type": "cloze",
+   "task": "Use Words That Describe People. Read and answer. What does Jah say about friends?",
+   "taskAudio": "../../en-shared/q/use-words-that-describe-people-read-and-answer-wha-ac2f02d3.mp3",
+   "book": "bq",
+   "items": [
+    {
+     "text": "Friends are [[fun]].",
+     "bank": [
+      "fun",
+      "loud",
+      "quiet"
+     ],
+     "audio": "../../en-shared/q/friends-are-fun.mp3"
+    }
+   ],
+   "page": 47,
+   "ex": "F"
+  }
+ ]
+}

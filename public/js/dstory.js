@@ -119,10 +119,10 @@ function qxDStory(box,q,s,run){
     ex('back'); ['dog','dino','girl'].forEach(w=>{ if(d[w]) svg.append(dsChar(w,d[w])); }); ex('front'); const fg=document.createElementNS(DS_NS,'g'); fg.setAttribute('transform','translate(0,50)'); fg.innerHTML=DS_FG[d.bg](d.table); svg.append(fg);
     // the dinosaur's own props (held) after the foreground only for the room scenes where it holds food above the table
     el0.append(svg); const tails=document.createElementNS(DS_NS,'svg'); tails.setAttribute('class','dstails'); el0.append(tails);
-    const sc={el:el0,svg,tails,d:{girl:d.girl,dino:d.dino,dog:d.dog},bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); });
+    const sc={el:el0,svg,tails,d:{girl:d.girl,dino:d.dino,dog:d.dog},bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); { const gs=el('button','qsay dsgs'); gs.type='button'; gs.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; gs.onclick=e=>{ e.stopPropagation(); pause(); qSound(R_Q(b.a),b.t); }; p.append(gs); deArLine(bub,b.t,{mode:'in',before:()=>pause(),cls:'deal-b'}); } });
     return sc; }
   const showB=(sc,n,on)=>{ const b=sc.item.beats[n], bub=sc.bubs[n]; sc.item.beats.forEach((o,k)=>{ if(k!==n&&o.who===b.who&&k<n){ sc.bubs[k].hidden=true; if(sc.bubs[k]._tail){ sc.bubs[k]._tail.remove(); sc.bubs[k]._tail=null; } } });   // one speech bubble per speaker at a time (the new line replaces that speaker's old one)
-     bub.hidden=false; if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } if(!bub._tail) tail(sc,b,bub); };
+     bub.hidden=false; if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } if(!bub._tail) tail(sc,b,bub); setTimeout(()=>{ if(typeof retail==='function') retail(); },420); };
   function paintDots(){ $$('i',dots).forEach((x,k)=>x.classList.toggle('on',k===i)); }
   function show(k,full){ const old=cur; i=k; const sc=build(k); sc.el.classList.add('in'); stageEl.append(sc.el); cur=sc; if(old){ old.el.classList.add('out'); setTimeout(()=>old.el.remove(),420); } paintDots();
     if(full) sc.item.beats.forEach((_,n)=>showB(sc,n,false)); setTimeout(()=>sc.item.beats.forEach((b,n)=>{ const bb=sc.bubs[n]; if(!bb.hidden&&bb._tail) { bb._tail.remove(); bb._tail=null; tail(sc,b,bb); } }),60); lnavPaint&&lnavPaint(); }
@@ -139,7 +139,7 @@ function qxDStory(box,q,s,run){
     playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar(); }
   q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
   wrap.addEventListener('pointerdown',e=>{ if(e.target.closest('.alw')) return; },true);
-  new ResizeObserver(()=>{ if(cur) cur.bubs.forEach((bb,n)=>{ if(bb._tail){ bb._tail.remove(); bb._tail=null; tail(cur,cur.item.beats[n],bb); } }); }).observe(stageEl);
+  const retail=()=>{ if(cur) cur.bubs.forEach((bb,n)=>{ if(!bb.hidden){ bb.style.top=cur.item.beats[n].at[1]+'%'; const er=cur.el.getBoundingClientRect(), br=bb.getBoundingClientRect(); let dy=0; if(br.top<er.top+10) dy=er.top+10-br.top; else if(br.bottom>er.bottom-10) dy=er.bottom-10-br.bottom; if(dy) bb.style.top='calc('+cur.item.beats[n].at[1]+'% + '+Math.round(dy)+'px)'; } if(bb._tail){ bb._tail.remove(); bb._tail=null; tail(cur,cur.item.beats[n],bb); } }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
   $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>play(true);
 }
 QM.dstory={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxDStory};

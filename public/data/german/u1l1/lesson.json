@@ -9,7 +9,7 @@
   "booklet"
  ],
  "type": "al",
- "scene": "../../pics/de-hallo.jpg",
+ "scene": "../../pics/de-hallo.png",
  "hints": {
   "read": "Tap Read and listen!",
   "word": "Tap a word to hear it again.",
@@ -22,7 +22,7 @@
   {
    "word": "Hallo",
    "school": "nour-el-ilm",
-   "img": "../../pics/de-hallo.jpg",
+   "img": "../../pics/de-hallo.png",
    "parts": [
     {
      "t": "Hal",
@@ -36,8 +36,10 @@
     }
    ],
    "audio": {
-    "word": "words/hallo.mp3"
-   }
+    "word": "words/hallo.mp3",
+    "ar": "../../ar-meanings/de-118ad59a21.mp3"
+   },
+   "ar": "مرحبًا"
   },
   {
    "word": "Guten Tag",
@@ -61,8 +63,10 @@
     }
    ],
    "audio": {
-    "word": "words/guten-tag.mp3"
-   }
+    "word": "words/guten-tag.mp3",
+    "ar": "../../ar-meanings/de-f20bd8bc40.mp3"
+   },
+   "ar": "يوم سعيد"
   },
   {
    "word": "Guten Morgen",
@@ -91,8 +95,10 @@
     }
    ],
    "audio": {
-    "word": "words/guten-morgen.mp3"
-   }
+    "word": "words/guten-morgen.mp3",
+    "ar": "../../ar-meanings/de-0f7b3cbaa1.mp3"
+   },
+   "ar": "صباح الخير"
   },
   {
    "word": "Guten Abend",
@@ -121,13 +127,15 @@
     }
    ],
    "audio": {
-    "word": "words/guten-abend.mp3"
-   }
+    "word": "words/guten-abend.mp3",
+    "ar": "../../ar-meanings/de-953a641daa.mp3"
+   },
+   "ar": "مساء الخير"
   },
   {
    "word": "Tschüss",
    "school": "nour-el-ilm",
-   "img": "../../pics/de-tschuess.jpg",
+   "img": "../../pics/de-tschuess.png",
    "parts": [
     {
      "t": "Tschüss",
@@ -136,8 +144,10 @@
     }
    ],
    "audio": {
-    "word": "words/tschuess.mp3"
-   }
+    "word": "words/tschuess.mp3",
+    "ar": "../../ar-meanings/de-2be830dfac.mp3"
+   },
+   "ar": "مع السلامة"
   },
   {
    "word": "Gute Nacht",
@@ -161,13 +171,15 @@
     }
    ],
    "audio": {
-    "word": "words/gute-nacht.mp3"
-   }
+    "word": "words/gute-nacht.mp3",
+    "ar": "../../ar-meanings/de-8eff86be8f.mp3"
+   },
+   "ar": "تصبح على خير"
   },
   {
    "word": "Ich",
    "school": "nour-el-ilm",
-   "img": "../../pics/de-ich.jpg",
+   "img": "../../pics/de-ich.png",
    "parts": [
     {
      "t": "Ich",
@@ -176,13 +188,15 @@
     }
    ],
    "audio": {
-    "word": "words/ich.mp3"
-   }
+    "word": "words/ich.mp3",
+    "ar": "../../ar-meanings/de-b4b93e068e.mp3"
+   },
+   "ar": "أنا"
   },
   {
    "word": "Du",
    "school": "nour-el-ilm",
-   "img": "../../pics/de-du.jpg",
+   "img": "../../pics/de-du.png",
    "parts": [
     {
      "t": "Du",
@@ -191,8 +205,10 @@
     }
    ],
    "audio": {
-    "word": "words/du.mp3"
-   }
+    "word": "words/du.mp3",
+    "ar": "../../ar-meanings/de-07229c6da6.mp3"
+   },
+   "ar": "أنتَ"
   }
  ],
  "lines": [],

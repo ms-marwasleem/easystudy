@@ -7,6 +7,7 @@
    The red marker on the map: a lesson in subject.json gets "exams":[{"id":"models","title":"Models","file":"data/math/exams/models/exam.json"}].
    Drawings come from js/exam-art.js. Question audio: "audio" path on a question (recording) else the device voice reads the text (English only; Arabic never). */
 const X={base:location.href,qs:[],pages:[],run:0,links:[]};
+const xNoTts=()=>isAr()||(X.d&&X.d.lang==='de');   // no phone voice: Arabic never, German (paper "lang":"de") only its own Conrad clips
 const xNorm=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(new RegExp('['+AR_MARKS+'\\u0640]','g'),'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim().replace(/\s+/g,' ');
 
 // ---------- open / build ----------
@@ -14,7 +15,7 @@ async function openExam(lesson,ex,_ok){
   if(!_ok&&lockGuard(lesson,()=>openExam(lesson,ex,1))) return;   // js/coins.js
   stopAll(); vStop(); busy(true);
   let d; try{ X.base=new URL(ex.file,location.href).href; d=await get(ex.file); if(ex.only) d={...d,pages:(d.pages||[]).filter((_,i)=>ex.only.includes(i))}; }catch(e){ busy(false); message('Oops!','This paper did not load. Check the internet and try again.'); return; }
-  await vpLoad(isAr()?null:new URL('.',X.base).href);
+  await vpLoad(isAr()||d.lang==='de'?null:new URL('.',X.base).href);
   X.d=d; X.lesson=lesson; X.title=ex.title||d.title||'Exam'; X.qs=[]; X.pages=[]; X.links=[]; X.run++;
   const root=$('#xPages'); root.innerHTML='';
   (d.pages||[]).forEach((pg,i)=>root.append(xPage(pg,i,d)));
@@ -80,7 +81,8 @@ const xSpoken=raw=>String(raw).replace(/\{\{.*?\}\}/g,' ').replace(/\[\[.*?\]\]/
 async function xSay(Q){
   vStop(); stopAll(); const run=++X.run;
   const say=Q.say||xSpoken(Q.raw);
-  if(Q.audio){ try{ await playFile(new URL(Q.audio,X.base).href); return; }catch(e){ if(isAr()) return; } }
+  if(Q.audio){ try{ await playFile(new URL(Q.audio,X.base).href); return; }catch(e){ if(xNoTts()) return; } }
+  if(xNoTts()) return;   // German papers (exam.json "lang":"de"): only the Conrad clips, never the phone's English voice
   if(run===X.run) await tts(vpClip(say)?say:say.replace(/⌷/g,', '),isAr()?'ar':'en',.8);   // vocab.js plays it from the paper's voice pack (voice.mp3); only a text missing there falls to the device voice
 }
 function xHelp(Q){
@@ -94,7 +96,7 @@ function xAtom(a,Q){
   if(a.cls) e.classList.add(...a.cls.split(' ')); if(a.float) e.classList.add('xfl-'+a.float); return e;
 }
 function xTextAtom(a,Q){ const d=el('div','xtext '+(a.style||'')); xInline(a.text,Q,d);
-  if(a.listen){ const b=el('button','xwl',SAY_LN); b.setAttribute('aria-label','Listen'); b.onclick=async()=>{ vStop(); stopAll(); await tts(a.listen,'en',.8); }; d.append(b); }   // a small speaker that reads the whole word (the blanks hide its spelling)
+  if(a.listen){ const b=el('button','xwl',SAY_LN); b.setAttribute('aria-label','Listen'); b.onclick=async()=>{ vStop(); stopAll(); if(a.laudio){ try{ await playFile(new URL(a.laudio,X.base).href); }catch(e){} return; } if(xNoTts()) return; await tts(a.listen,'en',.8); }; d.append(b); }   // a small speaker that reads the whole word (the blanks hide its spelling)
   return d; }
 // reorder: tap the words one after another to build the sentence; tap a placed word to take it back. {t:"order",words:[..],answer:"Nice to meet you"|[..],end:"."}
 function xOrder(a,Q){
@@ -102,7 +104,7 @@ function xOrder(a,Q){
   const chips=a.words.map(w=>{ const b=el('button','xw'); b.textContent=w; return b; }), placed=[];
   const at={solved:false,el:d,help(){ if(at.solved) return null; line.dataset.ghost=[].concat(a.answer)[0]+end; d.classList.add('help'); return ()=>d.classList.remove('help'); }}; Q.atoms.push(at);
   const draw=()=>{ line.innerHTML=''; placed.forEach(c=>line.append(c)); if(end) line.append(el('i','xend',end)); pool.innerHTML=''; chips.filter(c=>!placed.includes(c)).forEach(c=>pool.append(c)); line.classList.toggle('has',placed.length>0); };
-  chips.forEach(c=>c.addEventListener('click',()=>{ if(at.solved) return; vStop(); stopAll(); if(!isAr()) tts(c.textContent,'en',.8);   // Arabic: never the device voice
+  chips.forEach(c=>c.addEventListener('click',()=>{ if(at.solved) return; vStop(); stopAll(); if(!xNoTts()) tts(c.textContent,'en',.8);   // Arabic: never the device voice
     if(placed.includes(c)){ placed.splice(placed.indexOf(c),1); draw(); return; }
     placed.push(c); draw();
     if(placed.length===chips.length){ const t=xNorm(placed.map(x=>x.textContent).join(' '));
@@ -116,9 +118,9 @@ function xClock(a,Q){ const d=el('div','xclk'), at={solved:false,el:d,help(){ re
   d.append(w); return d; }
 // a word to listen to (tap it): its recording, or (English only) the device voice
 function xSayAtom(a){ const b=el('button','xsay '+(a.style||''),`<span class="xsw"></span>${SAY_LN}`); $('.xsw',b).textContent=a.text;
-  b.onclick=async()=>{ vStop(); stopAll(); if(a.audio){ try{ await playFile(new URL(a.audio,X.base).href); return; }catch(e){} } if(!isAr()) await tts(a.text,'en',.8); }; return b; }
+  b.onclick=async()=>{ vStop(); stopAll(); if(a.audio){ try{ await playFile(new URL(a.audio,X.base).href); return; }catch(e){} } if(!xNoTts()) await tts(a.text,'en',.8); }; return b; }
 
-function xArtAtom(a){ const d=el('div','xartbox '+(a.frame?'frame':'')); if(a.w) d.style.width=a.w+'em'; d.innerHTML=xArt(a.art,X.base); return d; }
+function xArtAtom(a){ const d=el('div','xartbox '+(a.frame?'frame':'')+(a.h?' fixh':'')); if(a.h) d.style.setProperty('--ah',a.h+'em'); else if(a.w) d.style.width=a.w+'em'; d.innerHTML=xArt(a.art,X.base); return d; }
 // a picture with writing places around it (book "read the word and write it in the right place"): {t:"pins",art,w,pins:[{x,y,text:"[[أب:box,wide]]"}]} (x,y = % of the frame, the place's centre)
 function xPins(a,Q){ const d=el('div','xpins'); if(a.w) d.style.width=a.w+'em';
   const im=el('div','xpimg'); im.innerHTML=xArt(a.art,X.base); d.append(im);

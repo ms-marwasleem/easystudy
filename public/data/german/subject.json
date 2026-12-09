@@ -52,6 +52,14 @@
     "read",
     "words",
     "booklet"
+   ],
+   "exams": [
+    {
+     "id": "rev1",
+     "title": "Revision Unit 1",
+     "label": "Revision",
+     "file": "data/german/exams/rev1/exam.json"
+    }
    ]
   },
   {

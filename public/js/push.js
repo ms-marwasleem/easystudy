@@ -39,8 +39,19 @@ async function puInit(){
   const b=document.createElement('button'); b.id='pushBtn'; b.className='pushbtn rb'; b.type='button'; b.setAttribute('aria-label','الإشعارات');
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg>';
   b.addEventListener('click',()=>{ if(typeof notifsPage==='function') notifsPage(); }); $('#subjects').appendChild(b);
-  puBadge(); if(puCan()) PUSH.sub=await puCurrent();
+  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted') apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); }   // links an already-subscribed device to the signed-in account (targeted notices)
+  pmFetch();
 }
+/* THE MESSAGES in the notifications page (2026-12-08): the messages the admin sent (with their picture, if any) are listed in the app too, so a picture that the phone's
+   banner does not show (iPhone) is still seen here. Fetched when the page opens / the home page starts, kept on the device (es.pushMsgs), read marks in es.pushSeen. */
+function pmAll(){ try{ return JSON.parse(localStorage.getItem('es.pushMsgs')||'[]'); }catch(e){ return []; } }
+function pmSeen(){ try{ return JSON.parse(localStorage.getItem('es.pushSeen')||'[]'); }catch(e){ return []; } }
+function pmNotices(){ const S=new Set(pmSeen()); return pmAll().map(m=>({k:{id:'push',name:''},key:'m'+m.id,t:m.at,r:{st:'msg',seen:S.has(m.id),title:m.title,body:m.body,img:m.img,url:m.url,id:m.id}})); }
+function pmMark(keys){ const S=new Set(pmSeen()); pmNotices().forEach(x=>{ if(!keys||keys.includes('push|'+x.key)) S.add(x.r.id); }); try{ localStorage.setItem('es.pushSeen',JSON.stringify([...S].slice(-200))); }catch(e){} }
+async function pmFetch(){ try{ const r=await apiCall('/push/list'); if(r&&r.msgs){
+  // a device that never saw a message before: the old ones count as read (only newer ones show as new)
+  if(localStorage.getItem('es.pushMsgs')===null&&localStorage.getItem('es.pushSeen')===null) localStorage.setItem('es.pushSeen',JSON.stringify(r.msgs.map(m=>m.id)));
+  localStorage.setItem('es.pushMsgs',JSON.stringify(r.msgs.map(m=>({...m,img:m.img?new URL(m.img,API()).href:''})))); if(typeof puBadge==='function') puBadge(); } }catch(e){} }
 /* a tap on a device notification while the app is open: the service worker (sw.js notificationclick) sends the link here and the app goes there without a reload.
    The link is ?go=... (js/deeplink.js, EasyStudy) or another address of this app. It answers on the port so the worker knows it was handled. */
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data; if(!d||d.type!=='es-go') return;

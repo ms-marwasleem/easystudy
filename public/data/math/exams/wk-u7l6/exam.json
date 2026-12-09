@@ -1,0 +1,177 @@
+{
+ "title": "Weekly Assessment",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Model A",
+   "chip": "A",
+   "group": "A",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Answer the following:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Write the number: Twenty four [[24:wide]]",
+     "body": []
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw7-count-a.jpg",
+     "w": 20,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1b",
+     "text": "Write the number shown in the picture: [[34:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "What is the result of 17 plus 2? [[19:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "What is the result of 19 minus 8? [[11:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Add: 12 + 5 = [[17:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Subtract: 18 − 5 = [[13:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model B",
+   "chip": "B",
+   "group": "B",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Answer the following:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Write the number: Twenty seven [[27:wide]]",
+     "body": []
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw7-count-b.jpg",
+     "w": 20,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1b",
+     "text": "Write the number shown in the picture: [[29:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "What is the result of 14 plus 3? [[17:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "What is the result of 19 minus 7? [[12:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Add: 18 + 1 = [[19:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Subtract: 19 − 3 = [[16:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model C",
+   "chip": "C",
+   "group": "C",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Answer the following:"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Write the number: Twenty nine [[29:wide]]",
+     "body": []
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw7-count-c.jpg",
+     "w": 20,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1b",
+     "text": "Write the number shown in the picture: [[31:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "What is the result of 12 plus 5? [[17:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "What is the result of 19 minus 6? [[13:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Add: 13 + 5 = [[18:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Subtract: 18 − 6 = [[12:wide]]",
+     "body": []
+    }
+   ]
+  }
+ ]
+}

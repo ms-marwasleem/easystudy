@@ -42,7 +42,7 @@ function lnavModel(){
     const pg=[], sec=[], cp=cur.set.page, cg=qGrp(cur.set);
     qz.list.forEach((q,i)=>{ const p=q.set.page; if(p!=null&&!pg.some(x=>x.n===p)) pg.push({n:p,i}); });
     qz.list.forEach((q,i)=>{ if(q.set.page!==cp) return; const g=qGrp(q.set); if(!sec.some(x=>x.g===g)) sec.push({g,i,l:q.set.part||(q.set.ex!=null?num(q.set.ex):q.set.model||num(sec.length+1))}); });
-    const pi=pg.findIndex(x=>x.n===cp), jump=i=>{ hideHint(); blip(600); qz.busy=false; qGo(i); };
+    const pi=pg.findIndex(x=>x.n===cp), jump=i=>{ hideHint(); blip(600); qz.busy=false; qGo(i,true); };
     return {pages:pg.map(x=>({l:num(x.n),on:x.n===cp,go:()=>jump(x.i)})), secs:sec.length>1||(sec[0]&&pg.length>0)?sec.map(x=>({l:x.l,on:x.g===cg,go:()=>jump(x.i)})):[],
       pPrev:pi>0&&(()=>jump(pg[pi-1].i)), pNext:pi>=0&&pi<pg.length-1&&(()=>jump(pg[pi+1].i)),
       sPrev:cur.sl&&cur.sl.live()&&cur.sl.i()>0?()=>cur.sl.go(-1):qSetStart(-1)>=0&&(()=>qSet(-1)),   // Q&A slides (quiz-letters.js qxQAAll): a swipe moves the slides first
@@ -61,9 +61,9 @@ let LM={prev:null,next:null};
 function lnavPaint(){
   const d=$('#lmDots'); if(!d) return; const md=lnavModel(), q=inQ();
   // questions: ONE dot per QUESTION (a gap between exercise groups, lit once answered right), same look as Easy Words (Ahmed 2026-11-16: the stars above the question are gone)
-  const items=q?qz.list.map((x,i)=>{ const s=$(`.qdots i[data-i="${i}"]`); return {on:i===qz.i,gs:i>0&&qGrp(x.set)!==qGrp(qz.list[i-1].set),done:!!(s&&s.classList.contains('got')),go:()=>{ hideHint(); blip(600); qz.busy=false; qGo(i); }}; })
+  const items=q?qz.list.map((x,i)=>{ const s=$(`.qdots i[data-i="${i}"]`); return {on:i===qz.i,gs:i>0&&qGrp(x.set)!==qGrp(qz.list[i-1].set),done:!!(s&&s.classList.contains('got')),go:()=>{ hideHint(); blip(600); qz.busy=false; qGo(i,true); }}; })
     :(md.pages||[]);
-  if(q){ const cur=qz.list[qz.i], stepQ=k=>(k>0?qz.i<qz.list.length-1:qz.i>0)?()=>{ hideHint(); blip(600); qz.busy=false; qGo(qz.i+k); }:null;   // a swipe moves between single questions, never groups
+  if(q){ const cur=qz.list[qz.i], stepQ=k=>(k>0?qz.i<qz.list.length-1:qz.i>0)?()=>{ hideHint(); blip(600); qz.busy=false; qGo(qz.i+k,true); }:null;   // a swipe moves between single questions, never groups
     LM.prev=cur&&cur.sl&&cur.sl.live()&&cur.sl.i()>0?()=>cur.sl.go(-1):stepQ(-1); LM.next=cur&&cur.sl&&cur.sl.live()&&cur.sl.i()<cur.sl.n-1?()=>cur.sl.go(1):stepQ(1); }
   else { LM.prev=md.sPrev||md.pPrev||null; LM.next=md.sNext||md.pNext||null; }
   d.classList.toggle('qd',!!q);

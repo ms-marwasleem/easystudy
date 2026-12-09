@@ -405,6 +405,56 @@
      "link": "https://commons.wikimedia.org/wiki/File:100_Yen_Vorderseite.jpg"
     }
    ]
+  },
+  {
+   "id": "fluent-emoji",
+   "name": "Microsoft Fluent Emoji (Color)",
+   "url": "https://github.com/microsoft/fluentui-emoji",
+   "kinds": [
+    "pictures"
+   ],
+   "usedFor": {
+    "ar": "صور كلمات الألماني الجديدة وأجزاء حركتها.",
+    "en": "The new German vocabulary pictures and their motion parts."
+   },
+   "licence": {
+    "ar": "رخصة MIT: مجانية حتى للاستخدام التجاري، بشرط ذكر حقوق Microsoft ونص الرخصة.",
+    "en": "MIT licence: free, also commercially; keep the Microsoft copyright and licence notice."
+   },
+   "credit": "Fluent Emoji © Microsoft Corporation, MIT License",
+   "since": "2026-12-08",
+   "items": [
+    "de-apple",
+    "de-banana",
+    "de-boy",
+    "de-bread",
+    "de-cake",
+    "de-cat",
+    "de-cheese",
+    "de-chocolate",
+    "de-clock",
+    "de-clown",
+    "de-dog",
+    "de-dolphin",
+    "de-elephant",
+    "de-father",
+    "de-fish",
+    "de-goose",
+    "de-hedgehog",
+    "de-icecream",
+    "de-lion",
+    "de-mouse",
+    "de-nose",
+    "de-orange",
+    "de-phone",
+    "de-pizza",
+    "de-quark",
+    "de-salad",
+    "de-sun",
+    "de-water",
+    "de-yacht",
+    "de-zoo"
+   ]
   }
  ]
 }

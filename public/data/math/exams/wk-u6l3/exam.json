@@ -1,0 +1,261 @@
+{
+ "title": "Weekly Assessment",
+ "ratio": 0.707,
+ "pages": [
+  {
+   "title": "Model A",
+   "chip": "A",
+   "group": "A",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Count the favorite games for Ahmed and his friends, then color:"
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw6-toys.jpg",
+     "w": 24,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Which game is more favorable?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "Bear",
+        "Car",
+        "Robot",
+        "Ball"
+       ],
+       "answer": 3,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Which game is less favorable?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "Bear",
+        "Car",
+        "Robot",
+        "Ball"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "The number of balls = [[8:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "The number of cars = [[6:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Which is greater, the number of balls or the number of cars?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "The balls",
+        "The cars"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model B",
+   "chip": "B",
+   "group": "B",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "The graph shows the means of transportation used to get to school. Observe and answer."
+    },
+    {
+     "t": "art",
+     "art": "../../../pics/hw6-transport.jpg",
+     "w": 20,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Which transportation is commonly used?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "Bus",
+        "Bicycle",
+        "Car",
+        "On foot"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Which transportation is less used?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "Bus",
+        "Bicycle",
+        "Car",
+        "On foot"
+       ],
+       "answer": 1,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "How many students go to school on foot? [[6:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Which is more, going to school on foot or by car?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "On foot",
+        "By car"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "How many students go to school by bicycle? [[4:wide]]",
+     "body": []
+    }
+   ]
+  },
+  {
+   "title": "Model C",
+   "chip": "C",
+   "group": "C",
+   "blocks": [
+    {
+     "t": "section",
+     "text": "Observe the graph and answer."
+    },
+    {
+     "t": "art",
+     "art": "live:hw6-colors",
+     "w": 20,
+     "frame": true,
+     "float": "right"
+    },
+    {
+     "t": "clr"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Which colors are most preferred?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "Red",
+        "Yellow",
+        "Blue",
+        "Green"
+       ],
+       "answer": 1,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Which colors are least preferred?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "Red",
+        "Yellow",
+        "Blue",
+        "Green"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Number of yellow colors = [[7:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Number of green colors = [[6:wide]]",
+     "body": []
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Which is more, green colors or yellow colors?",
+     "body": [
+      {
+       "t": "mcq",
+       "opts": [
+        "Yellow",
+        "Green"
+       ],
+       "answer": 0,
+       "labels": "lower"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
