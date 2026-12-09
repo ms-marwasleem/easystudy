@@ -221,6 +221,7 @@ self.addEventListener('fetch', e => {
   if (!u.pathname.startsWith(SCOPE)) return;
   const rel = decodeURIComponent(u.pathname.slice(SCOPE.length));
   if (/^(version\.json|files\.json|media\.json|sw\.js)$/.test(rel)) return;   // always asked fresh
+  if (/^admin(-words)?\.html$/.test(rel)) return;   // the dashboards are never answered from the kept copy (a copy kept once showed the OLD home-screen icon and page for good)
   if (/^api\//.test(rel)) return;   // server answers (settings, accounts, stats...) are never kept: a kept copy showed OLD dashboard settings after a save + refresh
   const m = /^data\/(.+\.(?:png|jpe?g|webp))$/i.exec(rel);
   if (m) { e.respondWith(answer(r, m[1]).catch(gone)); return; }
