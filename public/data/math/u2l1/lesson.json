@@ -20,7 +20,8 @@
    "audio": {
     "word": "words/first.mp3"
    },
-   "ar": "first"
+   "ar": "first",
+   "anim": "g-pos1"
   },
   {
    "word": "2nd",
@@ -34,7 +35,8 @@
    "audio": {
     "word": "words/second.mp3"
    },
-   "ar": "second"
+   "ar": "second",
+   "anim": "g-pos2"
   },
   {
    "word": "3rd",
@@ -48,7 +50,8 @@
    "audio": {
     "word": "words/third.mp3"
    },
-   "ar": "third"
+   "ar": "third",
+   "anim": "g-pos3"
   },
   {
    "word": "4th",
@@ -62,7 +65,8 @@
    "audio": {
     "word": "words/fourth.mp3"
    },
-   "ar": "fourth"
+   "ar": "fourth",
+   "anim": "g-pos4"
   },
   {
    "word": "5th",
@@ -76,7 +80,8 @@
    "audio": {
     "word": "words/fifth.mp3"
    },
-   "ar": "fifth"
+   "ar": "fifth",
+   "anim": "g-pos5"
   },
   {
    "word": "6th",
@@ -90,7 +95,8 @@
    "audio": {
     "word": "words/sixth.mp3"
    },
-   "ar": "sixth"
+   "ar": "sixth",
+   "anim": "g-pos6"
   },
   {
    "word": "7th",
@@ -104,7 +110,8 @@
    "audio": {
     "word": "words/seventh.mp3"
    },
-   "ar": "seventh"
+   "ar": "seventh",
+   "anim": "g-pos7"
   },
   {
    "word": "8th",
@@ -118,7 +125,8 @@
    "audio": {
     "word": "words/eighth.mp3"
    },
-   "ar": "eighth"
+   "ar": "eighth",
+   "anim": "g-pos8"
   },
   {
    "word": "9th",
@@ -132,7 +140,8 @@
    "audio": {
     "word": "words/ninth.mp3"
    },
-   "ar": "ninth"
+   "ar": "ninth",
+   "anim": "g-pos9"
   },
   {
    "word": "10th",
@@ -146,7 +155,8 @@
    "audio": {
     "word": "words/tenth.mp3"
    },
-   "ar": "tenth"
+   "ar": "tenth",
+   "anim": "g-pos10"
   }
  ],
  "tabs": [

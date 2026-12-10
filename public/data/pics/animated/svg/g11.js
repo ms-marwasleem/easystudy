@@ -242,4 +242,19 @@ W.ink = {
       .call(() => A('b-write'), null, 2.0).to(ln, { attr: { 'stroke-dashoffset': 0 }, duration: 1.6, ease: 'none' }, 2.0).to(ql, { x: '+=96', y: '-=8', rotation: 14, duration: 1.6, ease: 'sine.inOut' }, 2.0)
       .to(ql, { x: qx, y: qy, rotation: 0, duration: .7 }, 3.8).to(ln, { opacity: 0, duration: .3 }, 4.6).set(ln, { attr: { 'stroke-dashoffset': 1 } }, 4.9).set(ln, { opacity: 1 }, 4.9); return tl; }
 };
+// ===== PLURAL wrapper (Ahmed 2026-12-10: plural/dual word => plural figures). PL(base, n): n copies of the base figure (3 = triangle, 2 = side by side), each copy runs the base motion with a small delay; every copy plays the sound at a slightly different pitch. =====
+const PL = (base, n) => {
+  const lay = n === 2 ? [[2, 26, .68], [112, 26, .68]] : [[60, 0, .56], [0, 52, .56], [118, 52, .56]], dl = [0, .14, .07], rt = [0, 1.07, .94];
+  return {
+    svg: () => { const s = base.svg().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return `<svg viewBox="0 0 230 200" overflow="visible">` + lay.map(([x, y, k], i) => `<g class="plc" transform="translate(${x} ${y}) scale(${k})">${s}</g>`).join('') + `</svg>`; },
+    build(root, A) {
+      const m = gsap.timeline({ paused: true });
+      root.querySelectorAll('.plc').forEach((g, i) => { const px = { querySelector: s => s === 'svg' ? g : g.querySelector(s), querySelectorAll: s => g.querySelectorAll(s) };
+        const c = base.build(px, (nm, r) => A(nm, i ? (r || 1) * rt[i] : r)); c.paused(false); m.add(c, dl[i]); });
+      return m;
+    }
+  };
+};
+W.hyenas = PL(W.hyena, 3);
+W.falcons = PL(W.falcon, 3);
 return W;})());

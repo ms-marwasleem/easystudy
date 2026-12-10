@@ -1,0 +1,321 @@
+{
+ "unit": 8,
+ "lesson": 1,
+ "title": "Robbe, Papagei und Känguru",
+ "sceneAlt": "Robbe, Papagei und Känguru",
+ "tabs": [
+  "read",
+  "words",
+  "quiz"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-k7-szene.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "Affe",
+   "school": "nour-el-ilm",
+   "img": "../../pics/monkey-u5l2.png",
+   "parts": [
+    {
+     "t": "Af",
+     "ph": "Af",
+     "audio": "../../de-shared/syl/af.mp3"
+    },
+    {
+     "t": "fe",
+     "ph": "fe",
+     "audio": "../../de-shared/syl/fe.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/affe.mp3",
+    "ar": "../../ar-meanings/de-c0c0afe9a8.mp3"
+   },
+   "ar": "قرد",
+   "anim": "g-monkey"
+  },
+  {
+   "word": "Papagei",
+   "school": "nour-el-ilm",
+   "img": "../../pics/parrot.png",
+   "parts": [
+    {
+     "t": "Pa",
+     "ph": "Pa",
+     "audio": "../../de-shared/syl/pa.mp3"
+    },
+    {
+     "t": "pa",
+     "ph": "pa",
+     "audio": "../../de-shared/syl/pa.mp3"
+    },
+    {
+     "t": "gei",
+     "ph": "gei",
+     "audio": "../../de-shared/syl/gei.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/papagei.mp3",
+    "ar": "../../ar-meanings/de-c6fcc2f419.mp3"
+   },
+   "ar": "ببغاء",
+   "anim": "g-parrot"
+  },
+  {
+   "word": "Bär",
+   "school": "nour-el-ilm",
+   "img": "../../pics/bear.png",
+   "parts": [
+    {
+     "t": "Bär",
+     "ph": "Bär",
+     "audio": "../../de-shared/syl/baer.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/baer.mp3",
+    "ar": "../../ar-meanings/de-3d582c738a.mp3"
+   },
+   "ar": "دب",
+   "anim": "g-bear"
+  },
+  {
+   "word": "Flamingo",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k7-v-flamingo.png",
+   "parts": [
+    {
+     "t": "Fla",
+     "ph": "Fla",
+     "audio": "../../de-shared/syl/fla.mp3"
+    },
+    {
+     "t": "min",
+     "ph": "min",
+     "audio": "../../de-shared/syl/min.mp3"
+    },
+    {
+     "t": "go",
+     "ph": "go",
+     "audio": "../../de-shared/syl/go.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/flamingo.mp3",
+    "ar": "../../ar-meanings/de-9bcc08c787.mp3"
+   },
+   "ar": "فلامنغو"
+  },
+  {
+   "word": "Zebra",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k7-v-zebra.png",
+   "parts": [
+    {
+     "t": "Ze",
+     "ph": "Ze",
+     "audio": "../../de-shared/syl/ze.mp3"
+    },
+    {
+     "t": "bra",
+     "ph": "bra",
+     "audio": "../../de-shared/syl/bra.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/zebra.mp3",
+    "ar": "../../ar-meanings/de-f5d10cf52b.mp3"
+   },
+   "ar": "حمار وحشي"
+  },
+  {
+   "word": "Känguru",
+   "school": "nour-el-ilm",
+   "img": "../../pics/kangaroo.png",
+   "parts": [
+    {
+     "t": "Kän",
+     "ph": "Kän",
+     "audio": "../../de-shared/syl/kaen.mp3"
+    },
+    {
+     "t": "gu",
+     "ph": "gu",
+     "audio": "../../de-shared/syl/gu.mp3"
+    },
+    {
+     "t": "ru",
+     "ph": "ru",
+     "audio": "../../de-shared/syl/ru.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/kaenguru.mp3",
+    "ar": "../../ar-meanings/de-2c50266dab.mp3"
+   },
+   "ar": "كنغر",
+   "anim": "g-kangaroo"
+  },
+  {
+   "word": "Robbe",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k7-v-robbe.png",
+   "parts": [
+    {
+     "t": "Rob",
+     "ph": "Rob",
+     "audio": "../../de-shared/syl/rob.mp3"
+    },
+    {
+     "t": "be",
+     "ph": "be",
+     "audio": "../../de-shared/syl/be.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/robbe.mp3",
+    "ar": "../../ar-meanings/de-f877e3a793.mp3"
+   },
+   "ar": "فقمة"
+  },
+  {
+   "word": "Schildkröte",
+   "school": "nour-el-ilm",
+   "img": "../../pics/turtle.png",
+   "parts": [
+    {
+     "t": "Schild",
+     "ph": "Schild",
+     "audio": "../../de-shared/syl/schild.mp3"
+    },
+    {
+     "t": "krö",
+     "ph": "krö",
+     "audio": "../../de-shared/syl/kroe.mp3"
+    },
+    {
+     "t": "te",
+     "ph": "te",
+     "audio": "../../de-shared/syl/te.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/schildkroete.mp3",
+    "ar": "../../ar-meanings/de-d4ce907562.mp3"
+   },
+   "ar": "سلحفاة",
+   "anim": "g-turtle"
+  },
+  {
+   "word": "singen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/bird-singing.png",
+   "parts": [
+    {
+     "t": "sin",
+     "ph": "sin",
+     "audio": "../../de-shared/syl/sin.mp3"
+    },
+    {
+     "t": "gen",
+     "ph": "gen",
+     "audio": "../../de-shared/syl/gen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/singen.mp3",
+    "ar": "../../ar-meanings/de-8afc299b18.mp3"
+   },
+   "ar": "يغني"
+  },
+  {
+   "word": "klatschen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/body-teacher-clap.jpg",
+   "parts": [
+    {
+     "t": "klat",
+     "ph": "klat",
+     "audio": "../../de-shared/syl/klat.mp3"
+    },
+    {
+     "t": "schen",
+     "ph": "schen",
+     "audio": "../../de-shared/syl/schen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/klatschen.mp3",
+    "ar": "../../ar-meanings/de-0f5c7f5308.mp3"
+   },
+   "ar": "يصفق"
+  },
+  {
+   "word": "braun",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-brown.png",
+   "parts": [
+    {
+     "t": "braun",
+     "ph": "braun",
+     "audio": "../../de-shared/syl/braun.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/braun.mp3",
+    "ar": "../../ar-meanings/de-66914017df.mp3"
+   },
+   "ar": "بني"
+  },
+  {
+   "word": "rosa",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-pink.png",
+   "parts": [
+    {
+     "t": "ro",
+     "ph": "ro",
+     "audio": "../../de-shared/syl/ro.mp3"
+    },
+    {
+     "t": "sa",
+     "ph": "sa",
+     "audio": "../../de-shared/syl/sa.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/rosa.mp3",
+    "ar": "../../ar-meanings/de-0b2b7dcd4b.mp3"
+   },
+   "ar": "وردي"
+  },
+  {
+   "word": "schwarz",
+   "school": "nour-el-ilm",
+   "img": "../../pics/colour-cloud-black.png",
+   "parts": [
+    {
+     "t": "schwarz",
+     "ph": "schwarz",
+     "audio": "../../de-shared/syl/schwarz.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/schwarz.mp3",
+    "ar": "../../ar-meanings/de-3754e81cb8.mp3"
+   },
+   "ar": "أسود"
+  }
+ ]
+}

@@ -20,6 +20,22 @@
   {
    "unit": 5,
    "title": "Das Alphabet"
+  },
+  {
+   "unit": 6,
+   "title": "Ich renne gern."
+  },
+  {
+   "unit": 7,
+   "title": "Das ist meine Mutter."
+  },
+  {
+   "unit": 8,
+   "title": "Robbe, Papagei und Känguru"
+  },
+  {
+   "unit": 9,
+   "title": "Mein Kopf tut weh."
   }
  ],
  "lessons": [
@@ -164,12 +180,21 @@
     ],
     "read": [
      16,
+     20,
      24
+    ],
+    "quiz": [
+     19,
+     20,
+     21,
+     22,
+     23
     ]
    },
    "tabs": [
     "read",
     "words",
+    "quiz",
     "booklet"
    ]
   },
@@ -193,12 +218,20 @@
      28
     ],
     "read": [
-     27
+     25,
+     27,
+     28,
+     29
+    ],
+    "quiz": [
+     25,
+     28
     ]
    },
    "tabs": [
     "read",
     "words",
+    "quiz",
     "booklet"
    ]
   },
@@ -237,6 +270,118 @@
     "read",
     "words",
     "booklet"
+   ]
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "folder": "u6l1",
+   "title": "Ich renne gern.",
+   "pages": {
+    "booklet": [],
+    "words": [
+     31
+    ],
+    "read": [
+     31,
+     32,
+     33,
+     34
+    ],
+    "quiz": [
+     31,
+     32,
+     35
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "quiz"
+   ]
+  },
+  {
+   "unit": 7,
+   "lesson": 1,
+   "folder": "u7l1",
+   "title": "Das ist meine Mutter.",
+   "pages": {
+    "booklet": [],
+    "words": [
+     37
+    ],
+    "read": [
+     37,
+     38,
+     40,
+     41
+    ],
+    "quiz": [
+     37,
+     40
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "quiz"
+   ]
+  },
+  {
+   "unit": 8,
+   "lesson": 1,
+   "folder": "u8l1",
+   "title": "Robbe, Papagei und Känguru",
+   "pages": {
+    "booklet": [],
+    "words": [
+     43
+    ],
+    "read": [
+     43,
+     46,
+     47
+    ],
+    "quiz": [
+     44,
+     45,
+     46,
+     47
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "quiz"
+   ]
+  },
+  {
+   "unit": 9,
+   "lesson": 1,
+   "folder": "u9l1",
+   "title": "Mein Kopf tut weh.",
+   "pages": {
+    "booklet": [],
+    "words": [
+     50
+    ],
+    "read": [
+     49,
+     50,
+     51,
+     52,
+     53
+    ],
+    "quiz": [
+     49,
+     50,
+     52
+    ]
+   },
+   "tabs": [
+    "read",
+    "words",
+    "quiz"
    ]
   }
  ]

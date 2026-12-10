@@ -333,7 +333,8 @@
    "audio": {
     "word": "words/shake-hands.mp3",
     "ar": "../../ar-meanings/942b204078.mp3"
-   }
+   },
+   "anim": "g-shakehands"
   },
   {
    "word": "play",
@@ -359,7 +360,8 @@
    "audio": {
     "word": "words/play.mp3",
     "ar": "../../ar-meanings/a5e32187d5.mp3"
-   }
+   },
+   "anim": "g-play"
   },
   {
    "word": "friends",

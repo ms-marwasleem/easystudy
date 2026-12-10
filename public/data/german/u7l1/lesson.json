@@ -1,0 +1,163 @@
+{
+ "unit": 7,
+ "lesson": 1,
+ "title": "Das ist meine Mutter.",
+ "sceneAlt": "Das ist meine Mutter.",
+ "tabs": [
+  "read",
+  "words",
+  "quiz"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-scene-u7.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "Oma",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k6-v-oma.jpg",
+   "parts": [
+    {
+     "t": "O",
+     "ph": "O",
+     "audio": "../../de-shared/syl/o.mp3"
+    },
+    {
+     "t": "ma",
+     "ph": "ma",
+     "audio": "../../de-shared/syl/ma.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/oma.mp3",
+    "ar": "../../ar-meanings/de-12d624f295.mp3"
+   },
+   "ar": "جدة",
+   "anim": "g-grandmother"
+  },
+  {
+   "word": "Opa",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k6-v-opa.jpg",
+   "parts": [
+    {
+     "t": "O",
+     "ph": "O",
+     "audio": "../../de-shared/syl/o.mp3"
+    },
+    {
+     "t": "pa",
+     "ph": "pa",
+     "audio": "../../de-shared/syl/pa.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/opa.mp3",
+    "ar": "../../ar-meanings/de-7dba9aa2c5.mp3"
+   },
+   "ar": "جد",
+   "anim": "g-grandfather"
+  },
+  {
+   "word": "Mutter",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k6-v-mutter.jpg",
+   "parts": [
+    {
+     "t": "Mut",
+     "ph": "Mut",
+     "audio": "../../de-shared/syl/mut.mp3"
+    },
+    {
+     "t": "ter",
+     "ph": "ter",
+     "audio": "../../de-shared/syl/ter.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/mutter.mp3",
+    "ar": "../../ar-meanings/de-5f9ccaed24.mp3"
+   },
+   "ar": "أم",
+   "anim": "g-mother"
+  },
+  {
+   "word": "Vater",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k6-v-vater.jpg",
+   "parts": [
+    {
+     "t": "Va",
+     "ph": "Va",
+     "audio": "../../de-shared/syl/va.mp3"
+    },
+    {
+     "t": "ter",
+     "ph": "ter",
+     "audio": "../../de-shared/syl/ter.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/vater.mp3",
+    "ar": "../../ar-meanings/de-a9cb8667ce.mp3"
+   },
+   "ar": "أب",
+   "anim": "de-father"
+  },
+  {
+   "word": "Schwester",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k6-v-schwester.jpg",
+   "parts": [
+    {
+     "t": "Schwes",
+     "ph": "Schwes",
+     "audio": "../../de-shared/syl/schwes.mp3"
+    },
+    {
+     "t": "ter",
+     "ph": "ter",
+     "audio": "../../de-shared/syl/ter.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/schwester.mp3",
+    "ar": "../../ar-meanings/de-21521359f5.mp3"
+   },
+   "ar": "أخت",
+   "anim": "g-sister"
+  },
+  {
+   "word": "Bruder",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k6-v-bruder.jpg",
+   "parts": [
+    {
+     "t": "Bru",
+     "ph": "Bru",
+     "audio": "../../de-shared/syl/bru.mp3"
+    },
+    {
+     "t": "der",
+     "ph": "der",
+     "audio": "../../de-shared/syl/der.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/bruder.mp3",
+    "ar": "../../ar-meanings/de-8190985bd4.mp3"
+   },
+   "ar": "أخ",
+   "anim": "g-brother"
+  }
+ ]
+}

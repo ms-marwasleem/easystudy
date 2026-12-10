@@ -56,7 +56,8 @@
    "audio": {
     "word": "words/up.mp3",
     "ar": "../../ar-meanings/cad8b8dd89.mp3"
-   }
+   },
+   "anim": "g-up"
   },
   {
    "word": "unlock",
@@ -92,7 +93,8 @@
    "audio": {
     "word": "words/unlock.mp3",
     "ar": "../../ar-meanings/089d2572b7.mp3"
-   }
+   },
+   "anim": "g-unlock"
   },
   {
    "word": "umbrella",
@@ -170,7 +172,8 @@
    "audio": {
     "word": "../u6l3/words/under.mp3",
     "ar": "../../ar-meanings/970d0d2a95.mp3"
-   }
+   },
+   "anim": "g-under"
   },
   {
    "word": "jam",

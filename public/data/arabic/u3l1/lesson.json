@@ -703,7 +703,7 @@
   },
   {
    "word": "أَنْف",
-   "img": "../../pics/nose-6.png",
+   "img": "../../pics/de-nose.png",
    "audio": {
     "word": "../u1l3/q/c6-0.mp3"
    },
@@ -716,8 +716,7 @@
      "t": "ف",
      "audio": "../../syl-ar/641-652.mp3"
     }
-   ],
-   "anim": "g-nose"
+   ]
   },
   {
    "word": "فَم",

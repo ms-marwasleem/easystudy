@@ -37,6 +37,15 @@ const wsLang=t=>/[؀-ۿ]/.test(String(t||''))?'ar':'en';
 function wsInput(inp,text,lang){ lang=lang||wsLang(text); inp.lang=lang; inp.setAttribute('lang',lang); inp.dir=lang==='ar'?'rtl':'ltr';
   inp.setAttribute('inputmode',/^\d+$/.test(String(text||''))?'numeric':'text');
   ['autocorrect','autocapitalize','autocomplete'].forEach(a=>inp.setAttribute(a,'off')); inp.spellcheck=false; return inp; }
+// German letter line while writing (Ahmed 2026-12-10): one small white line «a = ä   o = ö   u = ü   s = ß» (no background) above the word on a German write screen whose word has one of these letters (ä ö ü ß); a tap on a pair types its German letter as if pressed on the keyboard (goes through the input handler: same right/wrong rules). Typing a/o/u/s on the keyboard is accepted too (sameLetter).
+function wsUmlaut(inp,host,word){ if(!host||!inp||!(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='german')||!/[äöüßÄÖÜ]/.test(String(word||''))) return;   // only words that have one of these letters
+  const old=host.querySelector(':scope>.wsum'); if(old) old.remove(); if(getComputedStyle(host).position==='static') host.style.position='relative';
+  const bar=document.createElement('div'); bar.className='wsum';
+  [['a','ä'],['o','ö'],['u','ü'],['s','ß']].forEach(([l,c])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l+' = '+c; b.setAttribute('aria-label',c);
+    b.addEventListener('pointerdown',e=>e.preventDefault()); b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',e=>{ e.stopPropagation(); inp.value+=c; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.focus({preventScroll:true}); });
+    bar.append(b); });
+  host.append(bar); }
 // keyboard keeper (Ahmed 2026-11-20): a phone only opens the keyboard from a tap, and a typing box that is removed closes it. One off-screen box holds the keyboard open
 // while a question is replaced (or when the tap that ends a tile/link question is about to be followed by a typing question); the next typing box takes the focus from it.
 function kbKeep(){ let k=document.getElementById('kbkeep'); if(!k){ k=document.createElement('input'); k.id='kbkeep'; k.type='text'; k.setAttribute('aria-hidden','true'); k.tabIndex=-1;

@@ -233,7 +233,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-grains"
   },
   {
    "word": "حُفْرَة",
@@ -279,7 +280,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-bedroom"
   },
   {
    "word": "حِمَار",

@@ -94,7 +94,7 @@
   {
    "word": "smell",
    "ar": "يشم",
-   "img": "../../pics/nose-6.png",
+   "img": "../../pics/de-nose.png",
    "parts": [
     {
      "t": "s",
@@ -120,8 +120,7 @@
    "audio": {
     "word": "words/smell.mp3",
     "ar": "../../ar-meanings/9ef887e70b.mp3"
-   },
-   "anim": "g-nose"
+   }
   },
   {
    "word": "taste",

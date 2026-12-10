@@ -1,0 +1,285 @@
+{
+ "unit": 9,
+ "lesson": 1,
+ "title": "Mein Kopf tut weh.",
+ "sceneAlt": "Mein Kopf tut weh.",
+ "tabs": [
+  "read",
+  "words",
+  "quiz"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-k8-szene.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "Kopf",
+   "school": "nour-el-ilm",
+   "img": "../../pics/head-u4l1.png",
+   "parts": [
+    {
+     "t": "Kopf",
+     "ph": "Kopf",
+     "audio": "../../de-shared/syl/kopf.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/kopf.mp3"
+   },
+   "anim": "g-head"
+  },
+  {
+   "word": "Mund",
+   "school": "nour-el-ilm",
+   "img": "../../pics/mouth.png",
+   "parts": [
+    {
+     "t": "Mund",
+     "ph": "Mund",
+     "audio": "../../de-shared/syl/mund.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/mund.mp3"
+   },
+   "anim": "g-mouth"
+  },
+  {
+   "word": "Nase",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-nose.png",
+   "parts": [
+    {
+     "t": "Na",
+     "ph": "Na",
+     "audio": "../../de-shared/syl/na.mp3"
+    },
+    {
+     "t": "se",
+     "ph": "se",
+     "audio": "../../de-shared/syl/se.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/nase.mp3"
+   }
+  },
+  {
+   "word": "Auge",
+   "school": "nour-el-ilm",
+   "img": "../../pics/eye-u4l1.png",
+   "parts": [
+    {
+     "t": "Au",
+     "ph": "Au",
+     "audio": "../../de-shared/syl/au.mp3"
+    },
+    {
+     "t": "ge",
+     "ph": "ge",
+     "audio": "../../de-shared/syl/ge.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/auge.mp3"
+   },
+   "anim": "g-eye"
+  },
+  {
+   "word": "Augen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/eyes.png",
+   "parts": [
+    {
+     "t": "Au",
+     "ph": "Au",
+     "audio": "../../de-shared/syl/au.mp3"
+    },
+    {
+     "t": "gen",
+     "ph": "gen",
+     "audio": "../../de-shared/syl/gen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/augen.mp3"
+   },
+   "anim": "g-eyes"
+  },
+  {
+   "word": "Finger",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k8-v-finger.png",
+   "parts": [
+    {
+     "t": "Fin",
+     "ph": "Fin",
+     "audio": "../../de-shared/syl/fin.mp3"
+    },
+    {
+     "t": "ger",
+     "ph": "ger",
+     "audio": "../../de-shared/syl/ger.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/finger.mp3"
+   }
+  },
+  {
+   "word": "Arm",
+   "school": "nour-el-ilm",
+   "img": "../../pics/arm.png",
+   "parts": [
+    {
+     "t": "Arm",
+     "ph": "Arm",
+     "audio": "../../de-shared/syl/arm.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/arm.mp3"
+   },
+   "anim": "g-arm"
+  },
+  {
+   "word": "Arme",
+   "school": "nour-el-ilm",
+   "img": "../../pics/arms-u4l1.png",
+   "parts": [
+    {
+     "t": "Ar",
+     "ph": "Ar",
+     "audio": "../../de-shared/syl/ar.mp3"
+    },
+    {
+     "t": "me",
+     "ph": "me",
+     "audio": "../../de-shared/syl/me.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/arme.mp3"
+   },
+   "anim": "g-arms"
+  },
+  {
+   "word": "Ohr",
+   "school": "nour-el-ilm",
+   "img": "../../pics/ear.png",
+   "parts": [
+    {
+     "t": "Ohr",
+     "ph": "Ohr",
+     "audio": "../../de-shared/syl/ohr.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/ohr.mp3"
+   },
+   "anim": "g-ear"
+  },
+  {
+   "word": "Ohren",
+   "school": "nour-el-ilm",
+   "img": "../../pics/ears-pink-u4q.png",
+   "parts": [
+    {
+     "t": "Oh",
+     "ph": "Oh",
+     "audio": "../../de-shared/syl/oh.mp3"
+    },
+    {
+     "t": "ren",
+     "ph": "ren",
+     "audio": "../../de-shared/syl/ren.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/ohren.mp3"
+   }
+  },
+  {
+   "word": "Bein",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k8-v-bein.png",
+   "parts": [
+    {
+     "t": "Bein",
+     "ph": "Bein",
+     "audio": "../../de-shared/syl/bein.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/bein.mp3"
+   }
+  },
+  {
+   "word": "Beine",
+   "school": "nour-el-ilm",
+   "img": "../../pics/legs-u4l1.png",
+   "parts": [
+    {
+     "t": "Bei",
+     "ph": "Bei",
+     "audio": "../../de-shared/syl/bei.mp3"
+    },
+    {
+     "t": "ne",
+     "ph": "ne",
+     "audio": "../../de-shared/syl/ne.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/beine.mp3"
+   },
+   "anim": "g-legs"
+  },
+  {
+   "word": "Hand",
+   "school": "nour-el-ilm",
+   "img": "../../pics/hand.png",
+   "parts": [
+    {
+     "t": "Hand",
+     "ph": "Hand",
+     "audio": "../../de-shared/syl/hand.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/hand.mp3"
+   },
+   "anim": "g-hand"
+  },
+  {
+   "word": "Hände",
+   "school": "nour-el-ilm",
+   "img": "../../pics/hands-u3l4.png",
+   "parts": [
+    {
+     "t": "Hän",
+     "ph": "Hän",
+     "audio": "../../de-shared/syl/haen.mp3"
+    },
+    {
+     "t": "de",
+     "ph": "de",
+     "audio": "../../de-shared/syl/de.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/haende.mp3"
+   },
+   "anim": "g-hands"
+  }
+ ]
+}

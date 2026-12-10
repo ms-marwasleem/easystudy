@@ -322,7 +322,8 @@
    "audio": {
     "word": "words/kitchen.mp3",
     "ar": "../../arabic/u4l4/words/matbakh.mp3"
-   }
+   },
+   "anim": "g-kitchen"
   },
   {
    "word": "kite",

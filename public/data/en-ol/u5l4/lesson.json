@@ -103,7 +103,8 @@
    "audio": {
     "word": "words/on.mp3",
     "ar": "../../ar-meanings/452a5d58c4.mp3"
-   }
+   },
+   "anim": "g-on"
   },
   {
    "word": "ostrich",
@@ -208,7 +209,8 @@
    "audio": {
     "word": "words/fan.mp3",
     "ar": "../../ar-meanings/cad38e8b59.mp3"
-   }
+   },
+   "anim": "g-fan"
   },
   {
    "word": "fox",

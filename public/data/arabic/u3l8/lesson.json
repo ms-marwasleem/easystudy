@@ -116,7 +116,8 @@
      "audio": "../../syl-ar/644-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-tail"
   },
   {
    "word": "ذَهَب",
@@ -158,7 +159,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-chin"
   },
   {
    "word": "ذُرَة",
@@ -301,7 +303,8 @@
      "audio": "../../syl-ar/639-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-arm"
   },
   {
    "word": "جِذْر",
@@ -359,7 +362,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-trunk"
   }
  ],
  "vocabRepeats": 3

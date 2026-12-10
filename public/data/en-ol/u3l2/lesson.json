@@ -203,7 +203,7 @@
   {
    "word": "nose",
    "ar": "أنف",
-   "img": "../../pics/nose-6.png",
+   "img": "../../pics/de-nose.png",
    "parts": [
     {
      "t": "n",
@@ -229,8 +229,7 @@
    "audio": {
     "word": "words/nose.mp3",
     "ar": "../../arabic/u1l3/q/c6-0.mp3"
-   },
-   "anim": "g-nose"
+   }
   },
   {
    "word": "neck",
@@ -256,7 +255,8 @@
    "audio": {
     "word": "words/neck.mp3",
     "ar": "../../arabic/u2l6/words/raqaba.mp3"
-   }
+   },
+   "anim": "g-neck"
   },
   {
    "word": "net",
@@ -314,7 +314,8 @@
    "audio": {
     "word": "words/nurse.mp3",
     "ar": "../../ar-meanings/c6a915bbd7.mp3"
-   }
+   },
+   "anim": "g-nurse"
   },
   {
    "word": "nail",

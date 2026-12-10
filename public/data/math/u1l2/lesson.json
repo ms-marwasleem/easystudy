@@ -30,7 +30,8 @@
    ],
    "audio": {
     "word": "../u1l2/words/one.mp3"
-   }
+   },
+   "anim": "g-num1"
   },
   {
    "word": "two",
@@ -49,7 +50,8 @@
    ],
    "audio": {
     "word": "../u1l2/words/two.mp3"
-   }
+   },
+   "anim": "g-num2"
   },
   {
    "word": "three",
@@ -73,7 +75,8 @@
    ],
    "audio": {
     "word": "../u1l2/words/three.mp3"
-   }
+   },
+   "anim": "g-num3"
   },
   {
    "word": "four",
@@ -97,7 +100,8 @@
    ],
    "audio": {
     "word": "../u1l2/words/four.mp3"
-   }
+   },
+   "anim": "g-num4"
   },
   {
    "word": "five",
@@ -126,7 +130,8 @@
    ],
    "audio": {
     "word": "../u1l2/words/five.mp3"
-   }
+   },
+   "anim": "g-num5"
   }
  ],
  "tabs": [

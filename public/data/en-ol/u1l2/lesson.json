@@ -270,7 +270,8 @@
    "audio": {
     "word": "words/teacher.mp3",
     "ar": "../../ar-meanings/ef08f6d879.mp3"
-   }
+   },
+   "anim": "g-teacher"
   },
   {
    "word": "tree",

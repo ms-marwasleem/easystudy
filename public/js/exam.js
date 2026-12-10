@@ -23,7 +23,7 @@ async function openExam(lesson,ex,_ok){
   // one button per assessment, ONE assessment on screen at a time: pages that share a "group" (the assessment number) stack under its button; no group = a page is its own assessment
   // button text is short: the number if the assessment is numbered ("Model 2" -> 2, "تقييم نهائي ٣" -> ٣), else its name; "tab" on the page overrides
   X.groups=[]; (d.pages||[]).forEach((p,i)=>{ const g=p.group!=null?String(p.group):'p'+i, k=X.groups.find(x=>x.g===g); if(k) k.pages.push(i); else X.groups.push({g,label:xTabLabel(p),pages:[i]}); });
-  X.stack=X.groups.length>1&&/\/data\/math(-ar)?\/exams\/wk-/.test(X.base);   // Math / الرياضيات weekly assessments with several models (A, B, C): the models follow each other on the page, no buttons (Ahmed 2026-11-16)
+  X.stack=X.groups.length>1&&(!!d.pack||/\/data\/math(-ar)?\/exams\/wk-/.test(X.base));   // d.pack = a custom test (js/custom-test.js): one page per question in the data, packed onto sheets by what fits   // Math / الرياضيات weekly assessments with several models (A, B, C): the models follow each other on the page, no buttons (Ahmed 2026-11-16)
   $('#xChips').innerHTML=X.groups.length>1&&!X.stack?X.groups.map((g,i)=>`<button class="pill cream xchip" data-i="${i}">${g.label}</button>`).join(''):'';
   $$('.xchip').forEach(b=>b.onclick=()=>xShow(+b.dataset.i));
   $$('img',root).forEach(i=>{ if(!i.complete) i.addEventListener('load',()=>{ clearTimeout(xFit.t2); xFit.t2=setTimeout(xFit,60); },{once:true}); });

@@ -1,6 +1,987 @@
 {
  "sets": [
   {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 25,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "sit": 1,
+      "mood": "happy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Guten Morgen.",
+       "a": "../../de-shared/q/guten-morgen.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Guten Morgen, Jana.",
+       "a": "../../de-shared/q/guten-morgen-jana.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "sit": 1,
+      "mood": "wow"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "1, 2, 3, 4, 5, 6. Oh, wie süß!",
+       "a": "../../de-shared/q/1-2-3-4-5-6-oh-wie-suess.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "point"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu, sprich nach und klatsche mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-klatsche-mit.mp3",
+   "book": "lesson",
+   "page": 25,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 200,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums1",
+       "x": 18,
+       "y": 96,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "1",
+       "a": "../../de-shared/q/1.mp3",
+       "at": [
+        70,
+        13
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 200,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums2",
+       "x": 18,
+       "y": 96,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "2",
+       "a": "../../de-shared/q/2.mp3",
+       "at": [
+        70,
+        13
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 200,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums3",
+       "x": 18,
+       "y": 96,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "3",
+       "a": "../../de-shared/q/3.mp3",
+       "at": [
+        70,
+        13
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 200,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums4",
+       "x": 18,
+       "y": 96,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "4",
+       "a": "../../de-shared/q/4.mp3",
+       "at": [
+        70,
+        13
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 200,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums5",
+       "x": 18,
+       "y": 96,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "5",
+       "a": "../../de-shared/q/5.mp3",
+       "at": [
+        70,
+        13
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 200,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums6",
+       "x": 18,
+       "y": 96,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "6",
+       "a": "../../de-shared/q/6.mp3",
+       "at": [
+        70,
+        13
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 27,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "sit": 1,
+      "mood": "happy"
+     },
+     "extras": [
+      {
+       "k": "ctable34",
+       "x": 0,
+       "y": 212,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "3",
+       "a": "../../de-shared/q/3.mp3",
+       "at": [
+        22,
+        14
+       ],
+       "m": {
+        "dino": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "4! Gewonnen. Ich bin dran.",
+       "a": "../../de-shared/q/4-gewonnen-ich-bin-dran.mp3",
+       "at": [
+        68,
+        14
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "eek"
+     },
+     "dino": {
+      "x": 95,
+      "sit": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ctable61",
+       "x": 0,
+       "y": 212,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "1",
+       "a": "../../de-shared/q/1.mp3",
+       "at": [
+        68,
+        14
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "6! Gewonnen!",
+       "a": "../../de-shared/q/6-gewonnen.mp3",
+       "at": [
+        24,
+        14
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "eek"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ctable6",
+       "x": 0,
+       "y": 212,
+       "layer": "front"
+      },
+      {
+       "k": "cardsfly",
+       "x": 30,
+       "y": 150,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Gewonnen, gewonnen, gewonnen!",
+       "a": "../../de-shared/q/gewonnen-gewonnen-gewonnen.mp3",
+       "at": [
+        28,
+        14
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Dino. Du bist dran.",
+       "a": "../../de-shared/q/dino-du-bist-dran.mp3",
+       "at": [
+        68,
+        36
+       ],
+       "m": {
+        "girl": "happy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 28,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 335,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 62,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "hop9",
+       "x": 84,
+       "y": 240,
+       "s": 0.85,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Drei. Eins, zwei, drei. Du bist dran.",
+       "a": "../../de-shared/q/drei-eins-zwei-drei-du-bist-dran.mp3",
+       "at": [
+        62,
+        14
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Oh! Ah!",
+       "a": "../../de-shared/q/oh-ah.mp3",
+       "at": [
+        20,
+        38
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 335,
+      "flip": 1,
+      "look": "friend",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 62,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "hop9",
+       "x": 84,
+       "y": 240,
+       "s": 0.85,
+       "layer": "back"
+      },
+      {
+       "k": "stone",
+       "x": 262,
+       "y": 252,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Super! Toll! Neun!",
+       "a": "../../de-shared/q/super-toll-neun.mp3",
+       "at": [
+        60,
+        14
+       ],
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 335,
+      "flip": 1,
+      "look": "friend",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 62,
+      "mood": "happy"
+     },
+     "extras": [
+      {
+       "k": "hop9",
+       "x": 84,
+       "y": 240,
+       "s": 0.85,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "1, 2, 3, 4, 5, 6, 7, 8 und 9.",
+       "a": "../../de-shared/q/1-2-3-4-5-6-7-8-und-9.mp3",
+       "at": [
+        55,
+        14
+       ],
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": false,
+     "dino": {
+      "x": 322,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "extras": [
+      {
+       "k": "hopb10",
+       "x": 14,
+       "y": 240,
+       "s": 0.76,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "1, 2, 3, 4, 5, 6, 7, 8, 9 und 10.",
+       "a": "../../de-shared/q/1-2-3-4-5-6-7-8-9-und-10.mp3",
+       "at": [
+        42,
+        14
+       ],
+       "m": {
+        "dino": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": false,
+     "dino": {
+      "x": 322,
+      "flip": 1,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "hopb10x",
+       "x": 14,
+       "y": 240,
+       "s": 0.76,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Zehn? Nein! Neun.",
+       "a": "../../de-shared/q/zehn-nein-neun.mp3",
+       "at": [
+        50,
+        14
+       ],
+       "m": {
+        "dino": "wow"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": false,
+     "dino": {
+      "x": 322,
+      "flip": 1,
+      "mood": "eek"
+     },
+     "extras": [
+      {
+       "k": "hopb9",
+       "x": 14,
+       "y": 240,
+       "s": 0.76,
+       "layer": "back"
+      },
+      {
+       "k": "stone",
+       "x": 120,
+       "y": 215,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ach nein!",
+       "a": "../../de-shared/q/ach-nein.mp3",
+       "at": [
+        50,
+        14
+       ],
+       "m": {
+        "dino": "eek"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 70,
+      "mood": "eek"
+     },
+     "dino": {
+      "x": 322,
+      "flip": 1,
+      "mood": "sad"
+     },
+     "extras": [
+      {
+       "k": "hopb9",
+       "x": 14,
+       "y": 240,
+       "s": 0.76,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Dino! Oh nein!!",
+       "a": "../../de-shared/q/dino-oh-nein.mp3",
+       "at": [
+        30,
+        14
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Jana, du bist dran.",
+       "a": "../../de-shared/q/jana-du-bist-dran.mp3",
+       "at": [
+        66,
+        36
+       ],
+       "m": {
+        "dino": "sad",
+        "girl": "eek"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 29,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums6",
+       "x": 18,
+       "y": 122,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Eins, zwei, drei, vier, fünf, sechs.",
+       "a": "../../de-shared/q/eins-zwei-drei-vier-fuenf-sechs.mp3",
+       "at": [
+        50,
+        17
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums10",
+       "x": 18,
+       "y": 122,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Sieben, acht, neun, zehn – sieben, acht, neun, zehn.",
+       "a": "../../de-shared/q/sieben-acht-neun-zehn-sieben-acht-neun-zehn.mp3",
+       "at": [
+        50,
+        17
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich bin dran.",
+       "a": "../../de-shared/q/ich-bin-dran.mp3",
+       "at": [
+        66,
+        16
+       ],
+       "m": {
+        "girl": "happy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Du bist dran.",
+       "a": "../../de-shared/q/du-bist-dran.mp3",
+       "at": [
+        30,
+        16
+       ],
+       "m": {
+        "dino": "happy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Super, super – toll, toll, toll.",
+       "a": "../../de-shared/q/super-super-toll-toll-toll.mp3",
+       "at": [
+        50,
+        17
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "nums10",
+       "x": 18,
+       "y": 122,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Eins, zwei, drei – vier, fünf, sechs – sieben, acht, neun, zehn.",
+       "a": "../../de-shared/q/eins-zwei-drei-vier-fuenf-sechs-sieben-acht-neun-zehn.mp3",
+       "at": [
+        50,
+        17
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "type": "link",
    "task": "Verbinde!",
    "taskAudio": "../../de-shared/q/verbinde.mp3",
@@ -641,6 +1622,208 @@
      "audio": "../../de-shared/q/acht.mp3",
      "pic": "../../pics/eight.png",
      "askAudio": "../../de-shared/q/ask-1d21ad7c7b.mp3"
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 25,
+   "ex": 3,
+   "items": [
+    {
+     "word": "eins",
+     "ask": "Wo ist eins?",
+     "askAudio": "../../de-shared/q/ask-80401e40cd.mp3",
+     "scene": "../../pics/de-k4-zahlen.jpg",
+     "hot": [
+      [
+       0,
+       0,
+       10.5,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "zwei",
+     "ask": "Wo ist zwei?",
+     "askAudio": "../../de-shared/q/ask-d2793dae52.mp3",
+     "scene": "../../pics/de-k4-zahlen.jpg",
+     "hot": [
+      [
+       16.5,
+       0,
+       10,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "drei",
+     "ask": "Wo ist drei?",
+     "askAudio": "../../de-shared/q/ask-bf5559fc7d.mp3",
+     "scene": "../../pics/de-k4-zahlen.jpg",
+     "hot": [
+      [
+       34,
+       0,
+       9.5,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "vier",
+     "ask": "Wo ist vier?",
+     "askAudio": "../../de-shared/q/ask-a438bfb063.mp3",
+     "scene": "../../pics/de-k4-zahlen.jpg",
+     "hot": [
+      [
+       51,
+       0,
+       10.5,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "fünf",
+     "ask": "Wo ist fünf?",
+     "askAudio": "../../de-shared/q/ask-325e8f5632.mp3",
+     "scene": "../../pics/de-k4-zahlen.jpg",
+     "hot": [
+      [
+       71,
+       0,
+       10,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "sechs",
+     "ask": "Wo ist sechs?",
+     "askAudio": "../../de-shared/q/ask-993750ee02.mp3",
+     "scene": "../../pics/de-k4-zahlen.jpg",
+     "hot": [
+      [
+       88,
+       0,
+       11.5,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Welches Bild passt? Hör zu und zeig in 1 mit.",
+   "taskAudio": "../../de-shared/q/welches-bild-passt-hoer-zu-und-zeig-in-1-mit.mp3",
+   "book": "bq",
+   "page": 28,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Drei. Eins, zwei, drei. Du bist dran.",
+     "ask": "Wo hörst du: Drei. Eins, zwei, drei. Du bist dran?",
+     "askAudio": "../../de-shared/q/ask-78d14f10f8.mp3",
+     "scene": "../../pics/de-k4-spiel.jpg",
+     "hot": [
+      [
+       0,
+       0,
+       100,
+       22.5
+      ]
+     ]
+    },
+    {
+     "word": "Super! Toll! Neun!",
+     "ask": "Wo hörst du: Super! Toll! Neun!",
+     "askAudio": "../../de-shared/q/ask-9d34c50b5d.mp3",
+     "scene": "../../pics/de-k4-spiel.jpg",
+     "hot": [
+      [
+       0,
+       23.7,
+       49,
+       22.8
+      ]
+     ]
+    },
+    {
+     "word": "1, 2, 3, 4, 5, 6, 7, 8 und 9.",
+     "ask": "Wo hörst du: 1, 2, 3, 4, 5, 6, 7, 8 und 9?",
+     "askAudio": "../../de-shared/q/ask-568afc5a27.mp3",
+     "scene": "../../pics/de-k4-spiel.jpg",
+     "hot": [
+      [
+       51,
+       23.7,
+       49,
+       22.8
+      ]
+     ]
+    },
+    {
+     "word": "1, 2, 3, 4, 5, 6, 7, 8, 9 und 10.",
+     "ask": "Wo hörst du: 1, 2, 3, 4, 5, 6, 7, 8, 9 und 10?",
+     "askAudio": "../../de-shared/q/ask-aa53902c33.mp3",
+     "scene": "../../pics/de-k4-spiel.jpg",
+     "hot": [
+      [
+       0,
+       48,
+       49.5,
+       25.6
+      ]
+     ]
+    },
+    {
+     "word": "Zehn? Nein! Neun.",
+     "ask": "Wo hörst du: Zehn? Nein! Neun?",
+     "askAudio": "../../de-shared/q/ask-fb3849c0da.mp3",
+     "scene": "../../pics/de-k4-spiel.jpg",
+     "hot": [
+      [
+       51,
+       48,
+       49,
+       25.6
+      ]
+     ]
+    },
+    {
+     "word": "Ach nein!",
+     "ask": "Wo hörst du: Ach nein!",
+     "askAudio": "../../de-shared/q/ask-424df616ba.mp3",
+     "scene": "../../pics/de-k4-spiel.jpg",
+     "hot": [
+      [
+       0,
+       75.7,
+       49,
+       22.3
+      ]
+     ]
+    },
+    {
+     "word": "Dino! Oh nein!!",
+     "ask": "Wo hörst du: Dino! Oh nein!!",
+     "askAudio": "../../de-shared/q/ask-c31267f3b0.mp3",
+     "scene": "../../pics/de-k4-spiel.jpg",
+     "hot": [
+      [
+       51,
+       75.7,
+       49,
+       22.3
+      ]
+     ]
     }
    ]
   }

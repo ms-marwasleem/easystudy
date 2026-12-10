@@ -2,6 +2,695 @@
  "sets": [
   {
    "type": "dstory",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "lesson",
+   "page": 13,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 70,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws1",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Rot.",
+       "a": "../../de-shared/q/rot.mp3",
+       "at": [
+        25.5,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 108,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws2",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Gelb.",
+       "a": "../../de-shared/q/gelb.mp3",
+       "at": [
+        35.0,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 146,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws3",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Grün.",
+       "a": "../../de-shared/q/gruen.mp3",
+       "at": [
+        44.5,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 184,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws4",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Blau.",
+       "a": "../../de-shared/q/blau.mp3",
+       "at": [
+        54.0,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 222,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws5",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Weiß.",
+       "a": "../../de-shared/q/weiss.mp3",
+       "at": [
+        63.5,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 260,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws6",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Orange.",
+       "a": "../../de-shared/q/orange.mp3",
+       "at": [
+        73.0,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 298,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws7",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Lila.",
+       "a": "../../de-shared/q/lila.mp3",
+       "at": [
+        82.5,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": false,
+     "dino": {
+      "x": 336,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "paws8",
+       "x": 40,
+       "y": 214,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Grau.",
+       "a": "../../de-shared/q/grau.mp3",
+       "at": [
+        86,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 16,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "eek"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "eek"
+     },
+     "extras": [
+      {
+       "k": "storm",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Oh!",
+       "a": "../../de-shared/q/oh.mp3",
+       "at": [
+        26,
+        12
+       ],
+       "m": {
+        "dino": "eek",
+        "girl": "eek"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "rainbow",
+       "x": 185,
+       "y": 96,
+       "s": 0.3,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Oh! Ah!",
+       "a": "../../de-shared/q/oh-ah.mp3",
+       "at": [
+        26,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "rainbow",
+       "x": 200,
+       "y": 170,
+       "s": 1.1,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Rot, orange, gelb, grün, blau und lila.",
+       "a": "../../de-shared/q/rot-orange-gelb-gruen-blau-und-lila.mp3",
+       "at": [
+        66,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "point"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "rainbow",
+       "x": 200,
+       "y": 170,
+       "s": 1.1,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Oh! Rot! Ah! Orange!",
+       "a": "../../de-shared/q/oh-rot-ah-orange.mp3",
+       "at": [
+        26,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "point",
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "rainbow",
+       "x": 200,
+       "y": 170,
+       "s": 1.1,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Bin ich blau?",
+       "a": "../../de-shared/q/bin-ich-blau.mp3",
+       "at": [
+        26,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Nein. Du bist orange.",
+       "a": "../../de-shared/q/nein-du-bist-orange.mp3",
+       "at": [
+        66,
+        12
+       ],
+       "m": {
+        "girl": "happy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "point"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "meadow",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "rainbow",
+       "x": 200,
+       "y": 170,
+       "s": 1.1,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Juppie! Ich bin orange! Ich mag Orange.",
+       "a": "../../de-shared/q/juppie-ich-bin-orange-ich-mag-orange.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau das Bild an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-das-bild-an.mp3",
+   "book": "lesson",
+   "page": 17,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 100,
+      "pose": "hold",
+      "prop": "shirtyellow",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 305,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist gelb. Ich mag Gelb.",
+       "a": "../../de-shared/q/das-ist-gelb-ich-mag-gelb.mp3",
+       "at": [
+        26,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Das ist weiß. Ich mag Weiß.",
+       "a": "../../de-shared/q/das-ist-weiss-ich-mag-weiss.mp3",
+       "at": [
+        70,
+        12
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 100,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 305,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "shirtgreen",
+      "mood": "wow"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Magst du Grün?",
+       "a": "../../de-shared/q/magst-du-gruen.mp3",
+       "at": [
+        66,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "offer"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Ja.",
+       "a": "../../de-shared/q/ja.mp3",
+       "at": [
+        24,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": {
+      "x": 100,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 305,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "shirtgrey",
+      "mood": "wow"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Magst du Grau?",
+       "a": "../../de-shared/q/magst-du-grau.mp3",
+       "at": [
+        66,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "offer"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Nein.",
+       "a": "../../de-shared/q/nein.mp3",
+       "at": [
+        24,
+        12
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
    "task": "Dialog 2",
    "taskAudio": "../../de-shared/q/dialog-2.mp3",
    "book": "lesson",
@@ -100,6 +789,122 @@
        },
        "g": {
         "girl": "shake"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 18,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Rot, gelb, grün und blau.",
+       "a": "../../de-shared/q/rot-gelb-gruen-und-blau.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Weiß, orange, lila.",
+       "a": "../../de-shared/q/weiss-orange-lila.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "happy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich mag Rot. Ich mag Rot.",
+       "a": "../../de-shared/q/ich-mag-rot-ich-mag-rot.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "happy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Und ich mag Lila.",
+       "a": "../../de-shared/q/und-ich-mag-lila.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
        }
       }
      ]
@@ -248,6 +1053,186 @@
      "word": "lila",
      "pic": "../../pics/colour-cloud-purple.png",
      "audio": "../../de-shared/q/lila.mp3"
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 13,
+   "ex": 1,
+   "items": [
+    {
+     "word": "Rot",
+     "ask": "Wo ist Rot?",
+     "askAudio": "../../de-shared/q/ask-8d7adeb5b4.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       1.5,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    },
+    {
+     "word": "Gelb",
+     "ask": "Wo ist Gelb?",
+     "askAudio": "../../de-shared/q/ask-902ff15c3d.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       11.3,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    },
+    {
+     "word": "Grün",
+     "ask": "Wo ist Grün?",
+     "askAudio": "../../de-shared/q/ask-ef0d99f42a.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       21,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    },
+    {
+     "word": "Blau",
+     "ask": "Wo ist Blau?",
+     "askAudio": "../../de-shared/q/ask-2d651c7462.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       30.5,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    },
+    {
+     "word": "Weiß",
+     "ask": "Wo ist Weiß?",
+     "askAudio": "../../de-shared/q/ask-79c348b014.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       40.7,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    },
+    {
+     "word": "Orange",
+     "ask": "Wo ist Orange?",
+     "askAudio": "../../de-shared/q/ask-dba9602c71.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       49.7,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    },
+    {
+     "word": "Lila",
+     "ask": "Wo ist Lila?",
+     "askAudio": "../../de-shared/q/ask-2e294c195d.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       59,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    },
+    {
+     "word": "Grau",
+     "ask": "Wo ist Grau?",
+     "askAudio": "../../de-shared/q/ask-36461be4e5.mp3",
+     "scene": "../../pics/de-k2-pfoten.jpg",
+     "hot": [
+      [
+       69,
+       80,
+       9.5,
+       16
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Was mag Dino? Hör noch einmal und zeig.",
+   "taskAudio": "../../de-shared/q/was-mag-dino-hoer-noch-einmal-und-zeig.mp3",
+   "book": "bq",
+   "page": 16,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Orange",
+     "ask": "Welches T-Shirt mag Dino?",
+     "askAudio": "../../de-shared/q/ask-d0b884ff18.mp3",
+     "scene": "../../pics/de-k2-shirts.jpg",
+     "hot": [
+      [
+       15,
+       0,
+       15,
+       80
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Ja oder Nein? Hör zu und wähle.",
+   "taskAudio": "../../de-shared/q/ja-oder-nein-hoer-zu-und-waehle.mp3",
+   "book": "bq",
+   "page": 17,
+   "ex": 6,
+   "items": [
+    {
+     "word": "Ja",
+     "pic": "../../pics/de-k2-ja.jpg",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "answer": 0,
+     "ask": "Magst du Grün?",
+     "audio": "../../de-shared/q/ja.mp3",
+     "askAudio": "../../de-shared/q/ask-164a4bd8c2.mp3"
+    },
+    {
+     "word": "Nein",
+     "pic": "../../pics/de-k2-nein.jpg",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "answer": 1,
+     "ask": "Magst du Grau?",
+     "audio": "../../de-shared/q/nein.mp3",
+     "askAudio": "../../de-shared/q/ask-928ad98608.mp3"
     }
    ]
   }

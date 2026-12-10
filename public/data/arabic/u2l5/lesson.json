@@ -364,7 +364,8 @@
      "audio": "../../syl-ar/641-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-half"
   },
   {
    "word": "نِيل",
@@ -435,7 +436,7 @@
   },
   {
    "word": "أَنْف",
-   "img": "../../pics/nose-6.png",
+   "img": "../../pics/de-nose.png",
    "audio": {
     "word": "../u1l3/q/c6-0.mp3"
    },
@@ -450,8 +451,7 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm",
-   "anim": "g-nose"
+   "school": "nour-el-ilm"
   },
   {
    "word": "لَبَن",

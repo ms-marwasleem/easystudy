@@ -262,7 +262,8 @@
    "audio": {
     "word": "words/bag.mp3",
     "ar": "../../ar-meanings/da8bc0f65f.mp3"
-   }
+   },
+   "anim": "g-bag"
   },
   {
    "word": "pencil",
@@ -431,7 +432,8 @@
    "audio": {
     "word": "words/sit-down.mp3",
     "ar": "../../ar-meanings/7f495c8f0b.mp3"
-   }
+   },
+   "anim": "g-sitdown"
   },
   {
    "word": "stand up",
@@ -477,7 +479,8 @@
    "audio": {
     "word": "words/stand-up.mp3",
     "ar": "../../ar-meanings/5be42a4e55.mp3"
-   }
+   },
+   "anim": "g-standup"
   },
   {
    "word": "open",
@@ -534,7 +537,8 @@
    "audio": {
     "word": "words/your.mp3",
     "ar": "../../ar-meanings/afe18d6cf4.mp3"
-   }
+   },
+   "anim": "g-your"
   }
  ],
  "vocabRepeats": 3,

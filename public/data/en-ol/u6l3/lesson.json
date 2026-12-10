@@ -180,7 +180,8 @@
    "audio": {
     "word": "../u1l4/words/in.mp3",
     "ar": "../../ar-meanings/eca34af797.mp3"
-   }
+   },
+   "anim": "g-in"
   },
   {
    "word": "on",
@@ -201,7 +202,8 @@
    "audio": {
     "word": "../u5l4/words/on.mp3",
     "ar": "../../ar-meanings/452a5d58c4.mp3"
-   }
+   },
+   "anim": "g-on"
   },
   {
    "word": "under",
@@ -232,7 +234,8 @@
    "audio": {
     "word": "words/under.mp3",
     "ar": "../../ar-meanings/970d0d2a95.mp3"
-   }
+   },
+   "anim": "g-under"
   }
  ],
  "_note": "Book p113 dialog (Ali and Hana), p114 pets cat dog turtle bird and in / on / under.",

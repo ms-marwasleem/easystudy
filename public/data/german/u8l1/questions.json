@@ -1,0 +1,1088 @@
+{
+ "sets": [
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 43,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "zoo",
+     "girl": {
+      "x": 85,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 190,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "a_parrot",
+       "x": 318,
+       "y": 150,
+       "s": 1.25,
+       "layer": "back"
+      },
+      {
+       "k": "a_notes",
+       "x": 262,
+       "y": 62,
+       "s": 1,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Oh, der Papagei singt.",
+       "a": "../../de-shared/q/oh-der-papagei-singt.mp3",
+       "at": [
+        38,
+        12
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "zoo",
+     "girl": {
+      "x": 85,
+      "mood": "eek"
+     },
+     "dino": {
+      "x": 190,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "a_parrot",
+       "x": 318,
+       "y": 150,
+       "s": 1.25,
+       "layer": "back"
+      },
+      {
+       "k": "a_notes",
+       "x": 262,
+       "y": 62,
+       "s": 1,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich singe auch!",
+       "a": "../../de-shared/q/ich-singe-auch.mp3",
+       "at": [
+        40,
+        12
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "eek"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Oh nein, Dino!",
+       "a": "../../de-shared/q/oh-nein-dino.mp3",
+       "at": [
+        26,
+        32
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "pond",
+     "girl": {
+      "x": 85,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 190,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "a_seal",
+       "x": 310,
+       "y": 222,
+       "s": 1.3,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Uih, die Robbe klatscht.",
+       "a": "../../de-shared/q/uih-die-robbe-klatscht.mp3",
+       "at": [
+        40,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "pond",
+     "girl": {
+      "x": 252,
+      "mood": "joy",
+      "flip": 1
+     },
+     "dino": {
+      "x": 118,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "a_seal",
+       "x": 352,
+       "y": 200,
+       "s": 0.72,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Schau mal, Jana! Ich klatsche auch.",
+       "a": "../../de-shared/q/schau-mal-jana-ich-klatsche-auch.mp3",
+       "at": [
+        34,
+        12
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Super!",
+       "a": "../../de-shared/q/super.mp3",
+       "at": [
+        72,
+        32
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "zoo",
+     "girl": {
+      "x": 85,
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 190,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "a_kanga",
+       "x": 292,
+       "y": 212,
+       "s": 1,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Das Känguru hüpft. Wow! Ich auch.",
+       "a": "../../de-shared/q/das-kaenguru-huepft-wow-ich-auch.mp3",
+       "at": [
+        44,
+        12
+       ],
+       "w": 66,
+       "m": {
+        "dino": "wow",
+        "girl": "wow"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "zoo",
+     "girl": {
+      "x": 85,
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 240,
+      "mood": "joy"
+     },
+     "extras": [],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Oje, Dino!",
+       "a": "../../de-shared/q/oje-dino.mp3",
+       "at": [
+        28,
+        12
+       ],
+       "m": {
+        "girl": "wow",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Ich hüpfe.",
+       "a": "../../de-shared/q/ich-huepfe.mp3",
+       "at": [
+        68,
+        32
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "wow"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 46,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 82,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 318,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ph_flamingo",
+       "x": 190,
+       "y": 268,
+       "s": 1,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Schau mal, Dino, die Fotos!",
+       "a": "../../de-shared/q/schau-mal-dino-die-fotos.mp3",
+       "at": [
+        27,
+        10
+       ],
+       "w": 44,
+       "m": {
+        "girl": "happy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Rosa, rosa, rosa ... hm, das ist, das ist ...",
+       "a": "../../de-shared/q/rosa-rosa-rosa-hm-das-ist-das-ist.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 48,
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Das ist der Flamingo.",
+       "a": "../../de-shared/q/das-ist-der-flamingo.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 46,
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Ah, richtig!",
+       "a": "../../de-shared/q/ah-richtig.mp3",
+       "at": [
+        27,
+        34
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 82,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 318,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ph_bear",
+       "x": 190,
+       "y": 268,
+       "s": 1,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Das ist der Affe.",
+       "a": "../../de-shared/q/das-ist-der-affe.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 46,
+       "m": {
+        "dino": "happy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Nein, falsch. Das ist der Bär.",
+       "a": "../../de-shared/q/nein-falsch-das-ist-der-baer.mp3",
+       "at": [
+        27,
+        10
+       ],
+       "w": 46,
+       "m": {
+        "girl": "wow",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Richtig, der Bär ist auch braun.",
+       "a": "../../de-shared/q/richtig-der-baer-ist-auch-braun.mp3",
+       "at": [
+        72,
+        34
+       ],
+       "w": 48,
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 82,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 318,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ph_zebra",
+       "x": 190,
+       "y": 268,
+       "s": 1,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Schwarz und weiß. Klar, das ist das Zebra.",
+       "a": "../../de-shared/q/schwarz-und-weiss-klar-das-ist-das-zebra.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 50,
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Ja, richtig, Dino.",
+       "a": "../../de-shared/q/ja-richtig-dino.mp3",
+       "at": [
+        27,
+        10
+       ],
+       "w": 44,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 82,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 318,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ph_dino",
+       "x": 190,
+       "y": 268,
+       "s": 1,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Orange. Das bin ich.",
+       "a": "../../de-shared/q/orange-das-bin-ich.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 46,
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Ja, das bist du, Dino.",
+       "a": "../../de-shared/q/ja-das-bist-du-dino.mp3",
+       "at": [
+        27,
+        10
+       ],
+       "w": 44,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 47,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "zoo",
+     "girl": {
+      "x": 62,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 338,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "a_bear",
+       "x": 182,
+       "y": 290,
+       "s": 1.15,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Der, der, der – Das ist Bruno, der Bär.",
+       "a": "../../de-shared/q/der-der-der-das-ist-bruno-der-baer.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "w": 58,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Der Bär ist braun, der Bär ist braun. Der Bär ist braun, der Bär ist braun.",
+       "a": "../../de-shared/q/der-baer-ist-braun-der-baer-ist-braun-der-baer-ist-braun-der-baer-ist-braun.mp3",
+       "at": [
+        68,
+        36
+       ],
+       "w": 60,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Der, der, der – Das ist Bruno, der Bär.",
+       "a": "../../de-shared/q/der-der-der-das-ist-bruno-der-baer.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "w": 58,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "zoo",
+     "girl": {
+      "x": 62,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 338,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "a_zebra",
+       "x": 182,
+       "y": 290,
+       "s": 1.05,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das, das, das – Das ist Zotti, das Zebra.",
+       "a": "../../de-shared/q/das-das-das-das-ist-zotti-das-zebra.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "w": 58,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Das Zebra ist schwarz und weiß. Das Zebra ist schwarz und weiß.",
+       "a": "../../de-shared/q/das-zebra-ist-schwarz-und-weiss-das-zebra-ist-schwarz-und-weiss.mp3",
+       "at": [
+        68,
+        36
+       ],
+       "w": 60,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Das, das, das – Das ist Zotti, das Zebra.",
+       "a": "../../de-shared/q/das-das-das-das-ist-zotti-das-zebra.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "w": 58,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "zoo",
+     "girl": {
+      "x": 62,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 338,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "a_flamingo",
+       "x": 182,
+       "y": 290,
+       "s": 0.95,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Der, der, der – Das ist Finn, der Flamingo.",
+       "a": "../../de-shared/q/der-der-der-das-ist-finn-der-flamingo.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "w": 58,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Der Flamingo ist rosa. Der Flamingo ist rosa.",
+       "a": "../../de-shared/q/der-flamingo-ist-rosa-der-flamingo-ist-rosa.mp3",
+       "at": [
+        68,
+        36
+       ],
+       "w": 60,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Der, der, der – Das ist Finn, der Flamingo.",
+       "a": "../../de-shared/q/der-der-der-das-ist-finn-der-flamingo.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "w": 58,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu, sprich nach und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 44,
+   "ex": 2,
+   "items": [
+    {
+     "word": "der Papagei",
+     "ask": "Wo ist der Papagei?",
+     "askAudio": "../../de-shared/q/ask-1a021054ee.mp3",
+     "scene": "../../pics/de-k7-tiere.jpg",
+     "hot": [
+      [
+       5,
+       26,
+       9.3,
+       60
+      ]
+     ]
+    },
+    {
+     "word": "die Robbe",
+     "ask": "Wo ist die Robbe?",
+     "askAudio": "../../de-shared/q/ask-072f4b05b1.mp3",
+     "scene": "../../pics/de-k7-tiere.jpg",
+     "hot": [
+      [
+       17.5,
+       18,
+       18.2,
+       32
+      ]
+     ]
+    },
+    {
+     "word": "das Känguru",
+     "ask": "Wo ist das Känguru?",
+     "askAudio": "../../de-shared/q/ask-924c486474.mp3",
+     "scene": "../../pics/de-k7-tiere.jpg",
+     "hot": [
+      [
+       27.9,
+       32,
+       20.7,
+       65
+      ]
+     ]
+    },
+    {
+     "word": "der Affe",
+     "ask": "Wo ist der Affe?",
+     "askAudio": "../../de-shared/q/ask-48dcb13f80.mp3",
+     "scene": "../../pics/de-k7-tiere.jpg",
+     "hot": [
+      [
+       52.1,
+       14,
+       13.6,
+       57
+      ]
+     ]
+    },
+    {
+     "word": "die Schildkröte",
+     "ask": "Wo ist die Schildkröte?",
+     "askAudio": "../../de-shared/q/ask-e56fccdcb0.mp3",
+     "scene": "../../pics/de-k7-tiere.jpg",
+     "hot": [
+      [
+       64.3,
+       61,
+       20.7,
+       36
+      ]
+     ]
+    },
+    {
+     "word": "das Zebra",
+     "ask": "Wo ist das Zebra?",
+     "askAudio": "../../de-shared/q/ask-a396f11144.mp3",
+     "scene": "../../pics/de-k7-tiere.jpg",
+     "hot": [
+      [
+       86,
+       11,
+       11.4,
+       74
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Was machen die Tiere? Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/was-machen-die-tiere-hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 45,
+   "ex": 6,
+   "items": [
+    {
+     "word": "Der Affe rennt.",
+     "ask": "Wo hörst du: Der Affe rennt?",
+     "askAudio": "../../de-shared/q/ask-73f5adf8e5.mp3",
+     "scene": "../../pics/de-k7-szene.jpg",
+     "hot": [
+      [
+       48.8,
+       76.1,
+       14.4,
+       16.9
+      ]
+     ]
+    },
+    {
+     "word": "Das Känguru klettert.",
+     "ask": "Wo hörst du: Das Känguru klettert?",
+     "askAudio": "../../de-shared/q/ask-b6da817de4.mp3",
+     "scene": "../../pics/de-k7-szene.jpg",
+     "hot": [
+      [
+       77.6,
+       71.1,
+       11.2,
+       25.9
+      ]
+     ]
+    },
+    {
+     "word": "Die Robbe rutscht.",
+     "ask": "Wo hörst du: Die Robbe rutscht?",
+     "askAudio": "../../de-shared/q/ask-91f381c60a.mp3",
+     "scene": "../../pics/de-k7-szene.jpg",
+     "hot": [
+      [
+       68.8,
+       29.3,
+       19.2,
+       15.9
+      ]
+     ]
+    },
+    {
+     "word": "Das Zebra malt.",
+     "ask": "Wo hörst du: Das Zebra malt?",
+     "askAudio": "../../de-shared/q/ask-b7cfa5bd0c.mp3",
+     "scene": "../../pics/de-k7-szene.jpg",
+     "hot": [
+      [
+       65.6,
+       50.2,
+       12,
+       26.9
+      ]
+     ]
+    },
+    {
+     "word": "Der Papagei hüpft.",
+     "ask": "Wo hörst du: Der Papagei hüpft?",
+     "askAudio": "../../de-shared/q/ask-b130a646ad.mp3",
+     "scene": "../../pics/de-k7-szene.jpg",
+     "hot": [
+      [
+       10,
+       60.2,
+       8,
+       15.9
+      ]
+     ]
+    },
+    {
+     "word": "Die Schildkröte wippt.",
+     "ask": "Wo hörst du: Die Schildkröte wippt?",
+     "askAudio": "../../de-shared/q/ask-17bded51fd.mp3",
+     "scene": "../../pics/de-k7-szene.jpg",
+     "hot": [
+      [
+       23.5,
+       42.8,
+       9.6,
+       10
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Welche Farbe passt? Hör zu und verbinde.",
+   "taskAudio": "../../de-shared/q/welche-farbe-passt-hoer-zu-und-verbinde.mp3",
+   "book": "bq",
+   "page": 46,
+   "ex": 2,
+   "items": [
+    {
+     "word": "rosa",
+     "wpic": "../../pics/colour-cloud-pink.png",
+     "pic": "../../pics/de-k7-l-flamingo.jpg"
+    },
+    {
+     "word": "orange",
+     "wpic": "../../pics/colour-cloud-orange.png",
+     "pic": "../../pics/de-k7-l-dino.jpg"
+    },
+    {
+     "word": "schwarz und weiß",
+     "wpic": "../../pics/de-k7-c-schwarzweiss.png",
+     "pic": "../../pics/de-k7-l-zebra.jpg"
+    },
+    {
+     "word": "braun",
+     "wpic": "../../pics/colour-cloud-brown.png",
+     "pic": "../../pics/de-k7-l-baer.jpg"
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 47,
+   "ex": 4,
+   "items": [
+    {
+     "word": "der Bär",
+     "ask": "Wo ist der Bär?",
+     "askAudio": "../../de-shared/q/ask-ab17ca5e4b.mp3",
+     "scene": "../../pics/de-k7-fotos.jpg",
+     "hot": [
+      [
+       1.6,
+       5.9,
+       33.5,
+       88.2
+      ]
+     ]
+    },
+    {
+     "word": "das Zebra",
+     "ask": "Wo ist das Zebra?",
+     "askAudio": "../../de-shared/q/ask-a396f11144.mp3",
+     "scene": "../../pics/de-k7-fotos.jpg",
+     "hot": [
+      [
+       36.8,
+       5.9,
+       27.6,
+       88.2
+      ]
+     ]
+    },
+    {
+     "word": "der Flamingo",
+     "ask": "Wo ist der Flamingo?",
+     "askAudio": "../../de-shared/q/ask-c65f81bde4.mp3",
+     "scene": "../../pics/de-k7-fotos.jpg",
+     "hot": [
+      [
+       66,
+       5.9,
+       32.3,
+       88.2
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

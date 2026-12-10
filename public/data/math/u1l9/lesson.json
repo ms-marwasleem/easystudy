@@ -35,7 +35,8 @@
    ],
    "audio": {
     "word": "words/bigger.mp3"
-   }
+   },
+   "anim": "g-cmpbig"
   },
   {
    "word": "smaller",
@@ -69,7 +70,8 @@
    ],
    "audio": {
     "word": "words/smaller.mp3"
-   }
+   },
+   "anim": "g-cmpsmall"
   }
  ],
  "tabs": [

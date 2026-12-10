@@ -1,0 +1,1258 @@
+{
+ "sets": [
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 49,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "eek"
+     },
+     "extras": [
+      {
+       "k": "mirror",
+       "x": 205,
+       "y": 268,
+       "s": 0.95,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Aaaah! Jana, wer ist das?",
+       "a": "../../de-shared/q/aaaah-jana-wer-ist-das.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "w": 50,
+       "m": {
+        "dino": "eek",
+        "girl": "wow"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "mirror",
+       "x": 205,
+       "y": 268,
+       "s": 0.95,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das bist du, Dino.",
+       "a": "../../de-shared/q/das-bist-du-dino.mp3",
+       "at": [
+        76,
+        10
+       ],
+       "w": 40,
+       "m": {
+        "girl": "happy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Ah! Wo ist mein Arm? Wo ist mein Bein?",
+       "a": "../../de-shared/q/ah-wo-ist-mein-arm-wo-ist-mein-bein.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "wow",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "mirror",
+       "x": 205,
+       "y": 268,
+       "s": 0.95,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Hier ist dein Arm. Und hier ist dein Bein.",
+       "a": "../../de-shared/q/hier-ist-dein-arm-und-hier-ist-dein-bein.mp3",
+       "at": [
+        68,
+        12
+       ],
+       "w": 50,
+       "m": {
+        "girl": "joy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "point"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "mirror",
+       "x": 205,
+       "y": 268,
+       "s": 0.95,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Juppie! Mein Arm und mein Bein.",
+       "a": "../../de-shared/q/juppie-mein-arm-und-mein-bein.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "w": 54,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "eek"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "sad",
+      "sit": 1
+     },
+     "extras": [
+      {
+       "k": "mirror",
+       "x": 205,
+       "y": 268,
+       "s": 0.95,
+       "layer": "back"
+      },
+      {
+       "k": "hurt",
+       "x": 118,
+       "y": 140,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Aua! Mein Kopf!",
+       "a": "../../de-shared/q/aua-mein-kopf.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "w": 40,
+       "m": {
+        "dino": "sad",
+        "girl": "eek"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Oje!",
+       "a": "../../de-shared/q/oje.mp3",
+       "at": [
+        70,
+        32
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 50,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "plaster",
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "sad"
+     },
+     "extras": [
+      {
+       "k": "hurt",
+       "x": 104,
+       "y": 190,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Was tut dir weh?",
+       "a": "../../de-shared/q/was-tut-dir-weh.mp3",
+       "at": [
+        68,
+        12
+       ],
+       "w": 40,
+       "m": {
+        "girl": "happy",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Mein Kopf tut weh. Aua, aua.",
+       "a": "../../de-shared/q/mein-kopf-tut-weh-aua-aua.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "w": 50,
+       "m": {
+        "dino": "sad",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Oje!",
+       "a": "../../de-shared/q/oje.mp3",
+       "at": [
+        70,
+        34
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "plaster",
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "sad"
+     },
+     "extras": [
+      {
+       "k": "plaster",
+       "x": 88,
+       "y": 200,
+       "s": 0.9,
+       "layer": "front"
+      },
+      {
+       "k": "hurt",
+       "x": 112,
+       "y": 200,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Was tut dir noch weh?",
+       "a": "../../de-shared/q/was-tut-dir-noch-weh.mp3",
+       "at": [
+        68,
+        12
+       ],
+       "w": 41,
+       "m": {
+        "girl": "happy",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Meine Nase tut weh. Aua, aua.",
+       "a": "../../de-shared/q/meine-nase-tut-weh-aua-aua.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "w": 50,
+       "m": {
+        "dino": "sad",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Oje, Dino!",
+       "a": "../../de-shared/q/oje-dino.mp3",
+       "at": [
+        70,
+        34
+       ],
+       "m": {
+        "girl": "eek",
+        "dino": "sad"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 51,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Wo ist mein Mund? Wo ist mein Mund?",
+       "a": "../../de-shared/q/wo-ist-mein-mund-wo-ist-mein-mund.mp3",
+       "at": [
+        76,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Hier ist dein Mund.",
+       "a": "../../de-shared/q/hier-ist-dein-mund.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Alle zeigen hier – hier – hier.",
+       "a": "../../de-shared/q/alle-zeigen-hier-hier-hier.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Wo ist meine Nase? Wo ist meine Nase?",
+       "a": "../../de-shared/q/wo-ist-meine-nase-wo-ist-meine-nase.mp3",
+       "at": [
+        76,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Hier ist deine Nase.",
+       "a": "../../de-shared/q/hier-ist-deine-nase.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Alle zeigen hier – hier – hier.",
+       "a": "../../de-shared/q/alle-zeigen-hier-hier-hier.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 52,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "wow"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Oh!",
+       "a": "../../de-shared/q/oh.mp3",
+       "at": [
+        24,
+        12
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "wow"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Was ist los?",
+       "a": "../../de-shared/q/was-ist-los.mp3",
+       "at": [
+        68,
+        12
+       ],
+       "m": {
+        "girl": "wow",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "1, 2, 3. Das sind meine Finger.",
+       "a": "../../de-shared/q/1-2-3-das-sind-meine-finger.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "w": 50,
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "1, 2, 3, 4, 5.",
+       "a": "../../de-shared/q/1-2-3-4-5.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Und das sind deine Finger.",
+       "a": "../../de-shared/q/und-das-sind-deine-finger.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist doch gut.",
+       "a": "../../de-shared/q/das-ist-doch-gut.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 50,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Ich bin Jana und du bist Dino.",
+       "a": "../../de-shared/q/ich-bin-jana-und-du-bist-dino.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 50,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 53,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Hallo – Das ist meine Hand.",
+       "a": "../../de-shared/q/hallo-das-ist-meine-hand.mp3",
+       "at": [
+        76,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Eins und zwei – Das sind deine Hände.",
+       "a": "../../de-shared/q/eins-und-zwei-das-sind-deine-haende.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Hallo – Das ist mein Bein.",
+       "a": "../../de-shared/q/hallo-das-ist-mein-bein.mp3",
+       "at": [
+        76,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Eins und zwei – Das sind deine Beine.",
+       "a": "../../de-shared/q/eins-und-zwei-das-sind-deine-beine.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 325,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 92,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Hallo – Das ist mein Finger.",
+       "a": "../../de-shared/q/hallo-das-ist-mein-finger.mp3",
+       "at": [
+        76,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10 – Das sind deine Finger.",
+       "a": "../../de-shared/q/1-2-3-4-5-6-7-8-9-10-das-sind-deine-finger.mp3",
+       "at": [
+        25,
+        10
+       ],
+       "w": 41,
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Was tut Dino weh? Hör noch einmal und zeig.",
+   "taskAudio": "../../de-shared/q/was-tut-dino-weh-hoer-noch-einmal-und-zeig.mp3",
+   "book": "bq",
+   "page": 49,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Mein Kopf tut weh.",
+     "ask": "Was tut Dino weh?",
+     "askAudio": "../../de-shared/q/ask-4ff08c5836.mp3",
+     "scene": "../../pics/de-k8-dino.jpg",
+     "hot": [
+      [
+       12,
+       0,
+       42,
+       36
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 50,
+   "ex": 1,
+   "items": [
+    {
+     "word": "das Auge",
+     "ask": "Wo ist das Auge?",
+     "askAudio": "../../de-shared/q/ask-c9b16187bf.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       0,
+       0,
+       24,
+       47.5
+      ]
+     ]
+    },
+    {
+     "word": "der Mund",
+     "ask": "Wo ist der Mund?",
+     "askAudio": "../../de-shared/q/ask-dbd7b47c9c.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       25.5,
+       0,
+       24,
+       47.5
+      ]
+     ]
+    },
+    {
+     "word": "das Bein",
+     "ask": "Wo ist das Bein?",
+     "askAudio": "../../de-shared/q/ask-078943eba6.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       50.7,
+       0,
+       24,
+       47.5
+      ]
+     ]
+    },
+    {
+     "word": "der Kopf",
+     "ask": "Wo ist der Kopf?",
+     "askAudio": "../../de-shared/q/ask-d1e8a08f20.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       76,
+       0,
+       24,
+       47.5
+      ]
+     ]
+    },
+    {
+     "word": "der Finger",
+     "ask": "Wo ist der Finger?",
+     "askAudio": "../../de-shared/q/ask-d55f47c2bd.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       0,
+       52,
+       24,
+       47.5
+      ]
+     ]
+    },
+    {
+     "word": "das Ohr",
+     "ask": "Wo ist das Ohr?",
+     "askAudio": "../../de-shared/q/ask-1622d5a775.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       25.5,
+       52,
+       24,
+       47.5
+      ]
+     ]
+    },
+    {
+     "word": "die Nase",
+     "ask": "Wo ist die Nase?",
+     "askAudio": "../../de-shared/q/ask-6ec353f3a9.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       50.7,
+       52,
+       24,
+       47.5
+      ]
+     ]
+    },
+    {
+     "word": "die Hand",
+     "ask": "Wo ist die Hand?",
+     "askAudio": "../../de-shared/q/ask-4de478c1b0.mp3",
+     "scene": "../../pics/de-k8-koerper.jpg",
+     "hot": [
+      [
+       76,
+       52,
+       24,
+       47.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Welches Bild passt? Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/welches-bild-passt-hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 52,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Oh! Was ist los?",
+     "ask": "Wo hörst du: Oh! Was ist los?",
+     "askAudio": "../../de-shared/q/ask-65a1b21ff8.mp3",
+     "scene": "../../pics/de-k8-finger3.jpg",
+     "hot": [
+      [
+       0,
+       0,
+       33.2,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "1, 2, 3. Das sind meine Finger.",
+     "ask": "Wo hörst du: 1, 2, 3. Das sind meine Finger?",
+     "askAudio": "../../de-shared/q/ask-13fdb39a42.mp3",
+     "scene": "../../pics/de-k8-finger3.jpg",
+     "hot": [
+      [
+       34.3,
+       0,
+       31.8,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "1, 2, 3, 4, 5. Und das sind deine Finger.",
+     "ask": "Wo hörst du: 1, 2, 3, 4, 5. Und das sind deine Finger?",
+     "askAudio": "../../de-shared/q/ask-80447f31b6.mp3",
+     "scene": "../../pics/de-k8-finger3.jpg",
+     "hot": [
+      [
+       67.7,
+       0,
+       32,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 52,
+   "ex": 3,
+   "items": [
+    {
+     "word": "das Auge",
+     "ask": "Wo ist das Auge?",
+     "askAudio": "../../de-shared/q/ask-c9b16187bf.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       0,
+       0,
+       15.8,
+       45.5
+      ]
+     ]
+    },
+    {
+     "word": "die Augen",
+     "ask": "Wo sind die Augen?",
+     "askAudio": "../../de-shared/q/ask-f09d846a2b.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       16,
+       0,
+       15.5,
+       45.5
+      ]
+     ]
+    },
+    {
+     "word": "der Finger",
+     "ask": "Wo ist der Finger?",
+     "askAudio": "../../de-shared/q/ask-d55f47c2bd.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       34,
+       0,
+       15.7,
+       45.5
+      ]
+     ]
+    },
+    {
+     "word": "das Ohr",
+     "ask": "Wo ist das Ohr?",
+     "askAudio": "../../de-shared/q/ask-1622d5a775.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       68.2,
+       0,
+       15.4,
+       45.5
+      ]
+     ]
+    },
+    {
+     "word": "die Ohren",
+     "ask": "Wo sind die Ohren?",
+     "askAudio": "../../de-shared/q/ask-2a2f6d2dea.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       84,
+       0,
+       15.4,
+       45.5
+      ]
+     ]
+    },
+    {
+     "word": "die Hand",
+     "ask": "Wo ist die Hand?",
+     "askAudio": "../../de-shared/q/ask-4de478c1b0.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       0,
+       56,
+       14.9,
+       43
+      ]
+     ]
+    },
+    {
+     "word": "die Hände",
+     "ask": "Wo sind die Hände?",
+     "askAudio": "../../de-shared/q/ask-1907e24732.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       15.2,
+       56,
+       14.9,
+       43
+      ]
+     ]
+    },
+    {
+     "word": "das Bein",
+     "ask": "Wo ist das Bein?",
+     "askAudio": "../../de-shared/q/ask-078943eba6.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       32.6,
+       56,
+       15,
+       43
+      ]
+     ]
+    },
+    {
+     "word": "die Beine",
+     "ask": "Wo sind die Beine?",
+     "askAudio": "../../de-shared/q/ask-bd675af916.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       47.9,
+       56,
+       15,
+       43
+      ]
+     ]
+    },
+    {
+     "word": "der Arm",
+     "ask": "Wo ist der Arm?",
+     "askAudio": "../../de-shared/q/ask-9795675b38.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       65.2,
+       56,
+       14.8,
+       43
+      ]
+     ]
+    },
+    {
+     "word": "die Arme",
+     "ask": "Wo sind die Arme?",
+     "askAudio": "../../de-shared/q/ask-0147d380fc.mp3",
+     "scene": "../../pics/de-k8-paare.jpg",
+     "hot": [
+      [
+       80.3,
+       56,
+       15,
+       43
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

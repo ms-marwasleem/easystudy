@@ -40,7 +40,7 @@
   {
    "word": "red",
    "ar": "احمر",
-   "img": "../../pics/red-u4l2.png",
+   "img": "../../pics/colour-cloud-red.png",
    "parts": [
     {
      "t": "r",
@@ -351,7 +351,8 @@
    "audio": {
     "word": "words/enter.mp3",
     "ar": "../../ar-meanings/e54828fc0d.mp3"
-   }
+   },
+   "anim": "g-enter"
   },
   {
    "word": "elbow",
@@ -382,7 +383,8 @@
    "audio": {
     "word": "words/elbow.mp3",
     "ar": "../../ar-meanings/b62aed87fa.mp3"
-   }
+   },
+   "anim": "g-elbow"
   }
  ],
  "_note": "Book p70 (Rr: red ring rabbit robot rocket) and p72 (Ee: eggplant egg elephant enter elbow). Tracing skipped. Pictures = round badges from the book (*-u4l2).",

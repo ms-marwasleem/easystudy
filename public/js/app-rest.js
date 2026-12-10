@@ -679,6 +679,15 @@ const wsLang=t=>/[؀-ۿ]/.test(String(t||''))?'ar':'en';
 function wsInput(inp,text,lang){ lang=lang||wsLang(text); inp.lang=lang; inp.setAttribute('lang',lang); inp.dir=lang==='ar'?'rtl':'ltr';
   inp.setAttribute('inputmode',/^\d+$/.test(String(text||''))?'numeric':'text');
   ['autocorrect','autocapitalize','autocomplete'].forEach(a=>inp.setAttribute(a,'off')); inp.spellcheck=false; return inp; }
+// German letter line while writing (Ahmed 2026-12-10): one small white line «a = ä   o = ö   u = ü   s = ß» (no background) above the word on a German write screen whose word has one of these letters (ä ö ü ß); a tap on a pair types its German letter as if pressed on the keyboard (goes through the input handler: same right/wrong rules). Typing a/o/u/s on the keyboard is accepted too (sameLetter).
+function wsUmlaut(inp,host,word){ if(!host||!inp||!(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='german')||!/[äöüßÄÖÜ]/.test(String(word||''))) return;   // only words that have one of these letters
+  const old=host.querySelector(':scope>.wsum'); if(old) old.remove(); if(getComputedStyle(host).position==='static') host.style.position='relative';
+  const bar=document.createElement('div'); bar.className='wsum';
+  [['a','ä'],['o','ö'],['u','ü'],['s','ß']].forEach(([l,c])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l+' = '+c; b.setAttribute('aria-label',c);
+    b.addEventListener('pointerdown',e=>e.preventDefault()); b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',e=>{ e.stopPropagation(); inp.value+=c; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.focus({preventScroll:true}); });
+    bar.append(b); });
+  host.append(bar); }
 // keyboard keeper (Ahmed 2026-11-20): a phone only opens the keyboard from a tap, and a typing box that is removed closes it. One off-screen box holds the keyboard open
 // while a question is replaced (or when the tap that ends a tile/link question is about to be followed by a typing question); the next typing box takes the focus from it.
 function kbKeep(){ let k=document.getElementById('kbkeep'); if(!k){ k=document.createElement('input'); k.id='kbkeep'; k.type='text'; k.setAttribute('aria-hidden','true'); k.tabIndex=-1;
@@ -966,6 +975,7 @@ function vWrite(){
   inp.addEventListener('blur',()=>{ const w=$('.vword'); if(w) w.classList.remove('focus'); });
   const cur=()=>boxes.forEach((b,i)=>b.classList.toggle('cur',i===vs.pos));
   cur(); fitWord(); inp.focus({preventScroll:true});   // open the keyboard straight away (an iPhone/iPad only allows it right after a tap, e.g. on Write)
+  setTimeout(()=>{ if(vs.mode==='write'&&run===vs.run) wsUmlaut(inp,$('.vword'),v.word); },0);   // after fitWord, so the line never counts in the word's width
   showHint($('.vword .lt.hid.cur')||$('.vword .lt.hid')||$('.vword'),LESSON.hints&&LESSON.hints.vocabWrite,600,'vocabWrite');
   inp.addEventListener('input',()=>{
     hideHint(); const val=inp.value.replace(/\s/g,'');
@@ -1818,14 +1828,10 @@ function qAnsPlace(q,to){   // move the right choice to position "to"; the other
   q.options=mv(o); if(sy) q.optSay=mv(sy); q.answer=to;
 }
 
-async function qLoad(){
-  const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id); if(!m) return false;
-  const file=m.file.replace(/lesson\.json$/,'questions.json');
-  if(qz.file===file&&qz.sets) return true;
-  const base=file.slice(0,file.lastIndexOf('/')+1), R=p=>p&&!/^(https?:|\/|data:)/.test(p)?base+p:p;
-  if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
-  try{ const d=await get(file); qz.sets=currSets(d.sets); qz.file=file; }catch(e){ qz.sets=null; qz.file=null; return false; }
-  qz.all=[]; qz.sets.forEach((s,si)=>{ s.taskSrc=Array.isArray(s.taskAudio)?s.taskAudio.map(R):R(s.taskAudioShort&&qBank(s).words.length?s.taskAudioShort:s.taskAudio);   // taskAudio: one file, or a list played in order (prompt + letter name)
+/* Builds the question entries (one per item / per answer of a board) of a lesson's loaded sets. Shared by the lesson's own load (qLoad) and by the custom test (js/custom-test.js). */
+function qBuildAll(sets,file){
+  const out=[], base=file.slice(0,file.lastIndexOf('/')+1), R=p=>p&&!/^(https?:|\/|data:)/.test(p)?base+p:p;
+  sets.forEach((s,si)=>{ s.taskSrc=Array.isArray(s.taskAudio)?s.taskAudio.map(R):R(s.taskAudioShort&&qBank(s).words.length?s.taskAudioShort:s.taskAudio);   // taskAudio: one file, or a list played in order (prompt + letter name)
    
     if(s.type==='link') s.items.forEach(it=>{ it.answer=true; it.fullSrc=[].concat(it.full||[]).map(R); });
     if((QM[s.type]||{}).sheet==='board'){ s.centerSrc=R(s.centerAudio); s.items.forEach(it=>{ it.src=Array.isArray(it.audio)?it.audio.map(R):R(it.audio); it.src2=it.audio2?R(it.audio2):it.src; it.psrc=it.paudio?R(it.paudio):''; it.picSrc=R(it.pic); it.wpicSrc=it.wpic?R(it.wpic):''; if(it.dots&&typeof mDots==='function') it.picSrc=mDots(it.dots); });
@@ -1834,16 +1840,26 @@ async function qLoad(){
       if(s.type==='circle'&&s.center&&!s.centerAt&&s.items.length>=7&&s.items.every(it=>!it.pos)){ const T=s.items.length+1, rows=Math.ceil(T/3), mr=Math.floor(rows/2), mid=mr*3+1; let cell=0; s.items.forEach(it=>{ if(cell===mid) cell++; it.pos=[(cell%3+.5)*100/3,(Math.floor(cell/3)+.5)*100/rows]; cell++; }); s._cAt=[50,(mr+.5)*100/rows]; }   // a letter in the middle of 7+ pictures with no "pos": the letter takes the middle cell of the grid, the pictures the other cells (never on the letter)
       if(s.type==='circle') s.items.forEach((it,k)=>{ if(!it.pos){ const n=s.items.length, cols=3, rows=Math.ceil(n/cols), r=Math.floor(k/cols), c=k%cols, inRow=Math.min(cols,n-r*cols);
         it.pos=[(c+.5+(cols-inRow)/2)*100/cols,(r+.5)*100/rows]; } });   // no "pos": spread them in rows of 3
-      s.items.filter(it=>it.answer).forEach((it,k)=>qz.all.push({set:s,si,k,word:s.center||''})); return; }
-    if(s.type==='colour'&&s.table){ qz.all.push({set:s,si,k:0,table:1,items:s.items}); return; }   // "table": ONE question, the whole table to colour
-    if(s.type==='sound'){ qz.all.push({set:s,si,k:0,items:s.items}); return; }
-    if(s.type==='dstory'){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it,beats:(it.beats||[]).map(b=>({...b,a:b.a}))}))}); return; }   // German dialog story: ALL scenes on ONE page (js/dstory.js)   // "sound": all the pictures of the exercise on ONE page
-    if((QM[s.type]||{}).onePage&&s.scene){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it})),askTask:1,word:' '}); return; }   // a model with onePage:1 (shade): ALL the things of the exercise (the book's side-by-side boxes, or one scene + table rows) on ONE page (Ahmed 2026-11-22)
-    if(s.type==='qa'&&s.together){ qz.all.push({set:s,si,k:0,together:1,items:s.items.map(it=>({...it,audio:R(it.audio),ansAudio:it.ansAudio,pic:R(it.pic)}))}); return; }   // "together": all the question+answer pairs on one page
+      s.items.filter(it=>it.answer).forEach((it,k)=>out.push({set:s,si,k,word:s.center||''})); return; }
+    if(s.type==='colour'&&s.table){ out.push({set:s,si,k:0,table:1,items:s.items}); return; }   // "table": ONE question, the whole table to colour
+    if(s.type==='sound'){ out.push({set:s,si,k:0,items:s.items}); return; }
+    if(s.type==='dstory'){ out.push({set:s,si,k:0,items:s.items.map(it=>({...it,beats:(it.beats||[]).map(b=>({...b,a:b.a}))}))}); return; }   // German dialog story: ALL scenes on ONE page (js/dstory.js)   // "sound": all the pictures of the exercise on ONE page
+    if((QM[s.type]||{}).onePage&&s.scene){ out.push({set:s,si,k:0,items:s.items.map(it=>({...it})),askTask:1,word:' '}); return; }   // a model with onePage:1 (shade): ALL the things of the exercise (the book's side-by-side boxes, or one scene + table rows) on ONE page (Ahmed 2026-11-22)
+    if(s.type==='qa'&&s.together){ out.push({set:s,si,k:0,together:1,items:s.items.map(it=>({...it,audio:R(it.audio),ansAudio:it.ansAudio,pic:R(it.pic)}))}); return; }   // "together": all the question+answer pairs on one page
     const posPlan=qAnsPlan(s,file);   // Ahmed 2026-12-05: the right answer must not always sit in the middle (see qAnsPlan)
     s.items.forEach((it,k)=>{
-    const q={...it,set:s,si,k,audio:R(it.audio)}; if(posPlan) qAnsPlace(q,posPlan[k]); if(it.pics) q.pics=it.pics.map(R); if(it.picsTall) q.picsTall=it.picsTall.map(R); if(it.pic) q.pic=R(it.pic); qz.all.push(q); }); });
-  preloadImgs(qz.sets.flatMap(s=>[s.centerPic&&R(s.centerPic),...(s.items||[]).flatMap(it=>[...(it.pics||[]).map(R),it.pic&&R(it.pic)])]));
+    const q={...it,set:s,si,k,audio:R(it.audio)}; if(posPlan) qAnsPlace(q,posPlan[k]); if(it.pics) q.pics=it.pics.map(R); if(it.picsTall) q.picsTall=it.picsTall.map(R); if(it.pic) q.pic=R(it.pic); out.push(q); }); });
+  preloadImgs(sets.flatMap(s=>[s.centerPic&&R(s.centerPic),...(s.items||[]).flatMap(it=>[...(it.pics||[]).map(R),it.pic&&R(it.pic)])]));
+  return out;
+}
+async function qLoad(){
+  if(qz.virtual){ if(LESSON&&LESSON.virtual&&qz.sets) return true; qz.virtual=false; qz.file=null; qz.sets=null; }   // the custom test (js/custom-test.js) keeps its own list of questions
+  const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id); if(!m) return false;
+  const file=m.file.replace(/lesson\.json$/,'questions.json');
+  if(qz.file===file&&qz.sets) return true;
+  if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
+  try{ const d=await get(file); qz.sets=currSets(d.sets); qz.file=file; }catch(e){ qz.sets=null; qz.file=null; return false; }
+  qz.all=qBuildAll(qz.sets,file);
   qPick(qz.src); return true;
 }
 async function showQuiz(start){
@@ -1867,7 +1883,7 @@ async function showQuiz(start){
   qStart(start!=null?start:0);
 }
 // the questions of one book (Book or Workbook)
-function qPick(src){ qz.src=src; qz.list=qz.all.filter(q=>qSrcOf(q.set)===src); }
+function qPick(src){ if(qz.virtual){ qz.src='ct'; qz.list=qz.all; return; } qz.src=src; qz.list=qz.all.filter(q=>qSrcOf(q.set)===src); }   // custom test: the list is the picked questions of any books/lessons
 function qStart(i){ const w=$('.quiz'); if(!w) return;
   $('.qdots',w).innerHTML=qz.list.map((q,k)=>`${k&&qGrp(q.set)!==qGrp(qz.list[k-1].set)?'<span class="qsep"></span>':''}<i data-i="${k}">${STAR(false)}</i>`).join('');
   $('.qdots',w).style.setProperty('--n',qz.list.length+$$('.qsep',w).length*2);
@@ -1890,13 +1906,14 @@ function qFirstOnPage(p,src){ const f=qz.all.find(q=>q.set.page===p&&(!src||qSrc
 function qGo(i,manual){   // manual = the child's own move (swipe, dot, star, arrows): it ends the automatic run of teaching pages
   qz.manual=!!manual; stopVoice(); $$('#lmeta .qxhelp').forEach(x=>x.remove()); hideHint(); setTimeout(qHelpShow,60); const run=++qz.run; qz.i=i; qz.busy=false;
   const q=qz.list[i], s=q.set, w=$('.quiz'); if(!w) return;
+  if(q._file) qz.file=q._file;   // custom test: each question keeps the folder of its own lesson (paths, German voice)
   q.solved=false;   // every visit draws the question unsolved, so its speaker reads the question again (never the answer)
   w.dataset.type=s.type;
   { const old=$('.qmodel',w); if(old) old.remove(); }   // the paper's heading (Classroom / Homework / Weekly C) is no longer shown on any question
-  $('.qex',w).textContent=s.ex?num(s.ex):'?'; $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
+  $('.qex',w).textContent=qz.virtual?num(qz.list.slice(0,i+1).filter((x,k)=>!k||qGrp(x.set)!==qGrp(qz.list[k-1].set)).length):s.ex?num(s.ex):'?'; /* custom test: the exercise number is its place in the test, not the book's number */ $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
     if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask(); $$('.deal-h',w).forEach(x=>x.parentNode.removeChild(x)); if(alIsDe()) deArLine($('.qhead',w),qBank(s).task,{mode:'in',cls:'deal-h'});   // the question head's Arabic translation (toggle ع, Ahmed 2026-12-10)
   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
-  footPage(s.page); lnavPaint();
+  footPage(qz.virtual?null:s.page); lnavPaint();
   qCur(i);
   if($('#lesson').classList.contains('qrail')){ $('#lesson').classList.remove('qrail'); window.mxQrail=null; setRail([]); }   // the side Listen / Stop button belongs to the 'together' page only
   const a0=$('.qans',w); if(a0.parentElement!==w) w.append(a0);   // back in its own place before the pictures are cleared (qLayout moves it beside the picture)
@@ -3322,6 +3339,17 @@ const dsPaw=(n)=>()=>`<g stroke="#4a3a2a" stroke-width="1.6">`+DS_PAWC.slice(0,n
 for(let n=1;n<=8;n++) DS_EX['paws'+n]=dsPaw(n);
 DS_EX.rainbow=()=>['#d9363e','#f08a2c','#f2d33a','#3f9a45','#2f7fc4','#7a45a8'].map((c,i)=>`<path d="M${-120+i*10},0 A${120-i*10},${120-i*10} 0 0 1 ${120-i*10},0" fill="none" stroke="${c}" stroke-width="10.5"/>`).join('');
 DS_EX.storm=()=>`<g><rect x="150" y="16" width="70" height="80" fill="#3d4478"/><path d="M185,16 v80" stroke="#e8e0cf" stroke-width="3"/><path d="M194,22 l-16,34 h13 l-9,32 l24,-42 h-14 l10,-24z" fill="#f6dc4a"/></g>`;
+
+// Kursbuch Modul 4 (numbers): coloured numbers 1..n on the wall, hopscotch (chalk outdoors / blue pen indoors), card table, stone
+const DS_NUMC=['#0d4a73','#f59a4a','#6bb37a','#0d8a96','#6bbfdc','#f26b6b','#f59a4a','#6bb37a','#f6b24a','#1b8fc0'];
+const dsNums=(n)=>()=>DS_NUMC.slice(0,n).map((c,i)=>`<text x="${i*36}" y="0" font-family="'Arial Rounded MT Bold',Arial,sans-serif" font-weight="800" font-size="40" fill="${c}">${i+1}</text>`).join('');
+for(let n=1;n<=10;n++) DS_EX['nums'+n]=dsNums(n);
+const dsHop=(n,ink,fill,cross)=>()=>{ let o=`<g stroke="${ink}" stroke-width="2.4" fill="${fill}" stroke-linejoin="round">`; for(let i=0;i<n;i++){ const x=i*32; o+=i===9?`<ellipse cx="${x+16}" cy="12" rx="17" ry="13"/>`:`<rect x="${x}" y="0" width="30" height="24" rx="3"/>`; o+=`<text x="${x+15}" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" stroke="none" fill="${ink}">${i+1}</text>`; } o+='</g>'; if(cross) o+=`<path d="M${9*32+4},2 L${9*32+28},22 M${9*32+28},2 L${9*32+4},22" stroke="#d9363e" stroke-width="3.2" stroke-linecap="round"/>`; return o; };
+DS_EX.hop9=dsHop(9,'#ffffff','none'); DS_EX.hopb10=dsHop(10,'#2f5fa8','none'); DS_EX.hopb10x=dsHop(10,'#2f5fa8','none',1); DS_EX.hopb9=dsHop(9,'#2f5fa8','none');
+DS_EX.stone=()=>`<ellipse rx="7" ry="4.5" fill="#c9c3b6" stroke="#7d776a" stroke-width="1.6"/>`;
+const dsCtable=(a,b)=>()=>`<g><rect x="186" y="34" width="28" height="30" fill="#8a5a2c"/><ellipse cx="200" cy="22" rx="98" ry="22" fill="#e2c14a" stroke="#a88a22" stroke-width="3"/>`+[a,b].map((n,i)=>n==null?'':`<g transform="translate(${i?206:158},16) rotate(${i?10:-8})"><rect width="34" height="24" rx="3" fill="#fff" stroke="#9aa" stroke-width="1.6"/><text x="17" y="19" text-anchor="middle" font-family="'Arial Rounded MT Bold',Arial,sans-serif" font-weight="800" font-size="18" fill="${n==='6'?'#0d8a96':'#1b8fc0'}">${n}</text></g>`).join('')+`</g>`;
+DS_EX.ctable34=dsCtable('3','4'); DS_EX.ctable61=dsCtable('6','1'); DS_EX.ctable6=dsCtable('6',null); DS_EX.ctable0=dsCtable(null,null);
+DS_EX.cardsfly=()=>`<g fill="#e8636e" stroke="#9c2f3a" stroke-width="1.6"><rect x="-6" y="0" width="22" height="30" rx="3" transform="rotate(-24)"/><rect x="40" y="-30" width="22" height="30" rx="3" transform="rotate(18 50 -15)"/><rect x="110" y="-8" width="22" height="30" rx="3" transform="rotate(-10 120 7)"/></g>`;
 const DS_PROP={
  shirtyellow:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#f2c82e" stroke="#b8921a" stroke-width="2" stroke-linejoin="round"/></g>`,
  shirtwhite:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#ffffff" stroke="#8a8f96" stroke-width="2" stroke-linejoin="round"/></g>`,
@@ -3336,9 +3364,86 @@ const DS_PROP={
  choc:()=>`<g transform="rotate(-18)"><rect x="-17" y="-12" width="34" height="24" rx="3" fill="#6a3b25"/><path d="M-17,-2 h34" stroke="#4a2616" stroke-width="2"/><path d="M-17,6 h34 M-6,-12 v24 M5,-12 v24" stroke="#4a2616" stroke-width="1.6"/><path d="M-17,0 L-8,12 L-17,12Z" fill="#f08a2c"/></g>`,
  pizza:()=>`<g transform="rotate(-20)"><path d="M-18,-14 L22,-8 L-6,24Z" fill="#f5c344" stroke="#d98f3a" stroke-width="3" stroke-linejoin="round"/><circle cx="2" cy="-3" r="3.4" fill="#d9442e"/><circle cx="-6" cy="8" r="3" fill="#d9442e"/><circle cx="9" cy="6" r="2.6" fill="#4d8a2c"/></g>`,
  bowl:()=>`<g><path d="M-18,0 h36 q-3,18 -18,18 q-15,0 -18,-18z" fill="#e0a82e"/><path d="M-4,18 h8 v7 h-8z" fill="#c98f22"/><path d="M-18,25 h36" stroke="#c98f22" stroke-width="3"/><path d="M-14,0 q14,-22 28,0z" fill="#8dbf4f"/></g>`,
+ bread:()=>`<g transform="rotate(-12)"><path d="M-22,6 Q-26,-12 -8,-14 H8 Q26,-12 22,6 Q0,14 -22,6Z" fill="#d89a4a" stroke="#a8692a" stroke-width="2.2" stroke-linejoin="round"/><path d="M-10,-12 l5,14 M2,-13 l5,14 M13,-10 l4,12" stroke="#f1c27a" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>`,
+ cake:()=>`<g><path d="M-20,12 Q-22,-6 -10,-12 Q0,-18 10,-12 Q22,-6 20,12Z" fill="#8a5232" stroke="#5e3319" stroke-width="2"/><ellipse cx="0" cy="-12" rx="7" ry="3" fill="#5e3319"/><g fill="#fff" opacity=".9"><circle cx="-10" cy="-6" r="2.2"/><circle cx="2" cy="-9" r="2"/><circle cx="12" cy="-4" r="2.2"/><circle cx="-4" cy="2" r="2"/></g></g>`,
  chocbit:()=>`<g><rect x="-8" y="-7" width="16" height="14" rx="2" fill="#5a3320"/></g>`
 };
+// Kursbuch Modul 5 (playground): equipment drawn big (origin = ground, centre; up = negative); the girl/dino stand ON it (their fy is set in the scene)
+DS_EX.swing=()=>`<g><path d="M-74,0 L-40,-205 M74,0 L40,-205" stroke="#b84a78" stroke-width="9" stroke-linecap="round"/><path d="M-46,-205 H46" stroke="#b84a78" stroke-width="10" stroke-linecap="round"/><path d="M-32,-203 V-96 M32,-203 V-96" stroke="#7a6a60" stroke-width="2.4"/></g>`;
+DS_EX.swingseat=()=>`<g><path d="M-33,-100 H33 V-90 H-33Z" fill="#35a0a8" stroke="#1f6e74" stroke-width="2"/><path d="M-32,-203 V-100 M32,-203 V-100" stroke="#7a6a60" stroke-width="2.4"/></g>`;
+DS_EX.swingtwo=()=>`<g><path d="M-74,0 L-40,-205 M74,0 L40,-205" stroke="#b84a78" stroke-width="9" stroke-linecap="round"/><path d="M-46,-205 H46" stroke="#b84a78" stroke-width="10" stroke-linecap="round"/><path d="M-20,-203 V-70 M20,-203 V-70" stroke="#7a6a60" stroke-width="2.4"/><path d="M-30,-72 H30 V-63 H-30Z" fill="#35a0a8" stroke="#1f6e74" stroke-width="2"/></g>`;
+DS_EX.seesaw=()=>`<g><path d="M-13,0 L0,-34 L13,0Z" fill="#b84a78"/><g transform="translate(0,-34) rotate(13)"><rect x="-108" y="-6" width="216" height="12" rx="4" fill="#d89a3a" stroke="#9c6a1e" stroke-width="2"/><rect x="-88" y="-18" width="8" height="13" rx="2" fill="#35a0a8"/><rect x="80" y="-18" width="8" height="13" rx="2" fill="#35a0a8"/></g></g>`;
+DS_EX.slide=()=>`<g><path d="M-100,0 L-78,-136 M-86,0 L-68,-136" stroke="#3b8fc4" stroke-width="5" stroke-linecap="round"/><path d="M-95,-30 L-82,-28 M-92,-55 L-80,-53 M-90,-80 L-77,-78 M-87,-105 L-74,-103" stroke="#3b8fc4" stroke-width="4"/><rect x="-76" y="-140" width="52" height="8" fill="#b84a78"/><rect x="-72" y="-140" width="6" height="140" fill="#b84a78"/><rect x="-32" y="-140" width="6" height="140" fill="#b84a78"/><path d="M-24,-138 C30,-134 66,-62 118,-12" stroke="#c43a6c" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M-24,-138 C30,-134 66,-62 118,-12" stroke="#f2d65a" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
+DS_EX.frame=()=>`<g><rect x="-70" y="-170" width="140" height="170" fill="#f6efe0" fill-opacity=".35" stroke="#a8691f" stroke-width="8"/><rect x="42" y="-166" width="24" height="162" fill="#3b9a8a"/><g stroke="#c4457a" stroke-width="4.5"><path d="M-66,-45 H42 M-66,-90 H42 M-66,-135 H42"/></g><path d="M-30,-166 V-30" stroke="#b86a8a" stroke-width="3"/></g>`;
+DS_EX.table=()=>`<g><rect x="-80" y="-78" width="160" height="10" rx="3" fill="#7a9a3a" stroke="#56701f" stroke-width="2"/><rect x="-72" y="-68" width="8" height="68" fill="#56701f"/><rect x="64" y="-68" width="8" height="68" fill="#56701f"/><path d="M-36,-80 H38 L46,-86 H-28Z" fill="#fff" stroke="#bbb"/><path d="M-12,-83 q8,-6 16,0 t16,-1" stroke="#e86a8a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+
+// Kursbuch Modul 6 (family): flat family members in the book's look (origin = ground, centre; up = negative), the family photo held by Jana, the dino poster
+const dsPer=(o)=>{ const sk=o.skin||'#f6cfa6', hr=o.hair, top=o.top, bt=o.bottom, sh=o.shoe||'#3a2e2e', y0=-90;
+  let g=`<g>`;
+  if(o.cane) g+=`<path d="M52,-110 V-4" stroke="#6a4a2a" stroke-width="5" stroke-linecap="round"/><path d="M52,-110 q-9,-8 -16,2" fill="none" stroke="#6a4a2a" stroke-width="5" stroke-linecap="round"/>`;
+  if(o.skirt) g+=`<rect x="-14" y="-92" width="11" height="84" rx="4" fill="${sk}"/><rect x="3" y="-92" width="11" height="84" rx="4" fill="${sk}"/><path d="M-26,-96 H26 L32,-46 H-32Z" fill="${bt}"/>`;
+  else g+=`<rect x="-21" y="-94" width="19" height="88" rx="5" fill="${bt}"/><rect x="2" y="-94" width="19" height="88" rx="5" fill="${bt}"/>`;
+  g+=`<ellipse cx="-12" cy="-4" rx="14" ry="6" fill="${sh}"/><ellipse cx="13" cy="-4" rx="14" ry="6" fill="${sh}"/>`;
+  g+=`<path d="M-27,-148 Q0,-160 27,-148 L24,-86 H-24Z" fill="${top}"/>`;
+  if(o.plaid) g+=`<g stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M-14,-152 V-88 M0,-154 V-88 M14,-152 V-88 M-26,-134 H26 M-26,-114 H26 M-25,-96 H25"/></g>`;
+  if(o.vest) g+=`<path d="M-27,-148 L-6,-152 L0,-100 L-24,-86Z M27,-148 L6,-152 L0,-100 L24,-86Z" fill="${o.vest}"/>`;
+  g+=o.hips?`<path d="M-26,-142 Q-48,-120 -30,-92 M26,-142 Q48,-120 30,-92" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="-30" cy="-90" r="6.5" fill="${sk}"/><circle cx="30" cy="-90" r="6.5" fill="${sk}"/>`
+     :o.crossed?`<path d="M-26,-142 Q-36,-120 -14,-112 M26,-142 Q36,-120 14,-112" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-112" r="6.5" fill="${sk}"/><circle cx="12" cy="-112" r="6.5" fill="${sk}"/>`
+     :`<path d="M-26,-142 Q-34,-118 -30,-96 M26,-142 Q34,-118 30,-96" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="-30" cy="-92" r="6.5" fill="${sk}"/><circle cx="30" cy="-92" r="6.5" fill="${sk}"/>`;
+  g+=`<rect x="-7" y="-160" width="14" height="14" rx="5" fill="${sk}"/>`;
+  if(o.pig) g+=`<path d="M-24,-178 Q-40,-170 -38,-148" stroke="${hr}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M24,-178 Q40,-170 38,-148" stroke="${hr}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  if(o.bun) g+=`<circle cx="0" cy="-206" r="14" fill="${hr}"/><circle cx="-20" cy="-188" r="11" fill="${hr}"/><circle cx="20" cy="-188" r="11" fill="${hr}"/>`;
+  g+=`<circle cx="0" cy="-178" r="22" fill="${sk}"/>`;
+  g+=o.cap?`<path d="M-24,-182 Q-22,-204 2,-204 Q24,-204 25,-182 Z" fill="${o.cap}"/><path d="M12,-184 H34 Q30,-178 12,-178Z" fill="${o.cap}"/><path d="M-24,-182 Q-30,-176 -24,-170" stroke="${hr}" stroke-width="6" fill="none"/>`
+    :o.spiky?`<path d="M-23,-178 Q-26,-203 -8,-200 L-4,-212 L4,-201 L14,-210 L18,-198 Q28,-196 23,-178 Q16,-188 0,-190 Q-14,-188 -23,-178Z" fill="${hr}"/>`
+    :`<path d="M-24,-176 Q-28,-203 0,-202 Q28,-203 24,-176 Q18,-192 0,-192 Q-16,-192 -24,-176Z" fill="${hr}"/>`;
+  if(o.bob) g+=`<path d="M-24,-180 Q-26,-158 -20,-156 L-18,-176Z M24,-180 Q26,-158 20,-156 L18,-176Z" fill="${hr}"/>`;
+  g+=`<circle cx="-8" cy="-178" r="2.6" fill="#2a1d1d"/><circle cx="8" cy="-178" r="2.6" fill="#2a1d1d"/><path d="M-7,-168 Q0,-162 7,-168" stroke="#a5382f" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-14" cy="-170" r="3.4" fill="#f19a96" opacity=".5"/><circle cx="14" cy="-170" r="3.4" fill="#f19a96" opacity=".5"/>`;
+  if(o.glasses) g+=`<g fill="none" stroke="#3a2e2e" stroke-width="2"><circle cx="-8" cy="-178" r="6.5"/><circle cx="8" cy="-178" r="6.5"/><path d="M-1.5,-178 H1.5"/></g>`;
+  return g+`</g>`; };
+const DS_PER={
+ mutter:()=>dsPer({hair:'#f0d067',top:'#b867ad',bottom:'#2d6ea0',bob:1,hips:1}),
+ vater:()=>dsPer({hair:'#6a3b25',top:'#d9566a',plaid:1,bottom:'#2b86b4',glasses:1,shoe:'#26262c'}),
+ opa:()=>dsPer({hair:'#cfcfd2',top:'#e8e1d2',vest:'#4a4c58',bottom:'#8d929c',cap:'#7b7668',cane:1,shoe:'#3a2e2e'}),
+ oma:()=>dsPer({hair:'#d9d5cd',top:'#f2c94c',bottom:'#6c6f7e',skirt:1,bun:1,glasses:1,shoe:'#4a3a3a'}),
+ bruder:()=>dsPer({hair:'#4a2f22',top:'#f08a2c',bottom:'#2f5f8f',spiky:1,crossed:1,shoe:'#c9667a'}),
+ schwester:()=>dsPer({hair:'#f0d067',top:'#ffffff',bottom:'#e69ab8',skirt:1,pig:1,shoe:'#c9667a'})
+};
+Object.keys(DS_PER).forEach(k=>{ DS_EX['p_'+k]=DS_PER[k]; });
+const dsPhoto=(n)=>()=>{ const hl=n?[[-52,-52,30,98],[0,-52,24,98],[52,-52,30,98]][n-1]:null;
+  return `<g><rect x="-86" y="-134" width="172" height="134" rx="4" fill="#9fd0ee" stroke="#a8691f" stroke-width="9"/><rect x="-82" y="-50" width="164" height="46" fill="#9bd16a"/>`
+   +`<g transform="translate(-50,-2) scale(.46)">${DS_PER.opa()}</g><g transform="translate(0,-2) scale(.34)"><g>${dsGirl()}</g></g><g transform="translate(50,-2) scale(.46)">${DS_PER.oma()}</g>`
+   +(hl?`<ellipse cx="${hl[0]}" cy="${hl[1]}" rx="${hl[2]}" ry="${hl[3]/2+8}" fill="none" stroke="#e8453c" stroke-width="3.5" stroke-dasharray="7 5"/>`:'')+`</g>`; };
+DS_EX.photo=dsPhoto(0); DS_EX.photo1=dsPhoto(1); DS_EX.photo2=dsPhoto(2); DS_EX.photo3=dsPhoto(3);
+DS_EX.dposter=()=>{ const dn=(x,y,c,s)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="-10" rx="11" ry="14" fill="${c}"/><circle cx="7" cy="-28" r="8" fill="${c}"/><path d="M-10,-6 L-24,-2 L-10,-14Z" fill="${c}"/><circle cx="10" cy="-30" r="1.6" fill="#222"/></g>`;
+  return `<g transform="rotate(-7)"><rect x="-70" y="-168" width="140" height="170" fill="#fff" stroke="#c9c2b4" stroke-width="3"/>`
+   +dn(-40,-112,'#8a5cb0',1.5)+dn(-4,-118,'#e86b8a',1.6)+dn(36,-110,'#3a9ad0',1.7)+dn(-50,-60,'#3f9a45',1.3)
+   +[[-46,-22],[-22,-30],[2,-24],[24,-30],[48,-22],[-30,-70],[10,-74],[40,-64]].map(([x,y])=>dn(x,y,'#f08a2c',.95)).join('')+`</g>`; };
+// Kursbuch Modul 7 (zoo animals): drawn in the book's cartoon look (origin = ground/perch, centre; up = negative); phones for the photo dialog (p46)
+const DS_AN='stroke="#3d2e24" stroke-width="2" stroke-linejoin="round"';
+DS_EX.a_parrot=()=>`<g ${DS_AN}><path d="M-78,-4 Q0,8 78,-6" stroke="#7a4a22" stroke-width="7" fill="none" stroke-linecap="round"/><g class="dsx-bob"><path d="M2,-22 Q6,22 20,44 Q-6,40 -10,-18Z" fill="#2a9bd6"/><path d="M-4,-20 Q-2,20 8,40" stroke="#3f9a45" stroke-width="3" fill="none"/><path d="M-5,-10 L-6,0 M5,-10 L6,0" stroke="#d98a2c" stroke-width="3"/><ellipse cx="2" cy="-40" rx="17" ry="28" fill="#d9363e"/><ellipse cx="7" cy="-36" rx="9" ry="21" fill="#2f7fc4"/><path d="M3,-46 Q6,-36 4,-26" stroke="#f2c94c" stroke-width="4" fill="none"/><path d="M10,-46 Q13,-36 11,-26" stroke="#3f9a45" stroke-width="3" fill="none"/><circle cx="-4" cy="-76" r="14" fill="#d9363e"/><ellipse cx="-9" cy="-73" rx="7" ry="6" fill="#f4eedd"/><circle cx="-10" cy="-77" r="3" fill="#fff"/><circle cx="-10.5" cy="-77" r="1.7" fill="#222" stroke="none"/><path d="M-15,-84 Q-34,-82 -29,-64 Q-24,-72 -17,-69Z" fill="#f2c94c"/></g></g>`;
+DS_EX.a_notes=()=>`<g font-family="Arial,sans-serif" font-weight="800" fill="#3d2e24"><text class="dsx-note" x="0" y="0" font-size="30">♪</text><text class="dsx-note" style="animation-delay:.5s" x="26" y="-14" font-size="34">♫</text><text class="dsx-note" style="animation-delay:1s" x="54" y="4" font-size="28">♪</text></g>`;
+DS_EX.a_seal=()=>`<g ${DS_AN}><ellipse cx="0" cy="2" rx="52" ry="13" fill="#8d86a6"/><path d="M36,-14 Q54,-18 60,-34 Q58,-20 62,-6 Q46,-6 34,-8Z" fill="#6f757d"/><path d="M-34,-8 Q-38,-44 -26,-62 Q-12,-80 4,-62 Q26,-34 40,-14 Q30,-2 -34,-8Z" fill="#858b94"/><ellipse cx="-22" cy="-34" rx="10" ry="22" fill="#c9ccd1" stroke="none"/><circle cx="-22" cy="-70" r="15" fill="#858b94"/><ellipse cx="-34" cy="-66" rx="9" ry="7" fill="#c9ccd1"/><ellipse cx="-42" cy="-68" rx="3.6" ry="2.8" fill="#222" stroke="none"/><circle cx="-27" cy="-75" r="2.8" fill="#222" stroke="none"/><path d="M-40,-62 Q-34,-58 -28,-62" fill="none" stroke-width="1.6"/><path d="M-44,-66 l-14,-3 M-44,-64 l-14,2" stroke-width="1.2"/><g class="dsx-clap"><ellipse cx="-12" cy="-36" rx="6" ry="14" transform="rotate(-25 -12 -36)" fill="#6f757d"/></g><ellipse cx="-30" cy="-36" rx="6" ry="14" transform="rotate(25 -30 -36)" fill="#6f757d"/></g>`;
+DS_EX.a_kanga=()=>`<g ${DS_AN}><g class="dsx-hop"><path d="M26,-24 Q60,-18 78,6 Q50,6 20,-8Z" fill="#d8873a"/><ellipse cx="10" cy="-14" rx="13" ry="18" fill="#d8873a"/><ellipse cx="-6" cy="-2" rx="15" ry="4.5" fill="#c9772c"/><ellipse cx="6" cy="-46" rx="16" ry="30" transform="rotate(-12 6 -46)" fill="#e39a45"/><ellipse cx="-3" cy="-42" rx="8" ry="18" fill="#f4d3a0" stroke="none"/><ellipse cx="-12" cy="-54" rx="4" ry="9" transform="rotate(30 -12 -54)" fill="#d8873a"/><ellipse cx="-14" cy="-86" rx="11" ry="12" fill="#e39a45"/><ellipse cx="-25" cy="-81" rx="8" ry="6" fill="#f4d3a0"/><circle cx="-31" cy="-83" r="2.2" fill="#222" stroke="none"/><circle cx="-16" cy="-90" r="2.4" fill="#222" stroke="none"/><ellipse cx="-6" cy="-104" rx="4" ry="11" transform="rotate(-12 -6 -104)" fill="#e39a45"/><ellipse cx="-17" cy="-103" rx="4" ry="11" transform="rotate(-20 -17 -103)" fill="#e39a45"/></g></g>`;
+DS_EX.a_flamingo=()=>`<g ${DS_AN}><path d="M-2,-60 L-2,0 M6,-60 L14,-40 L4,-34" stroke="#e8789a" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M24,-76 Q42,-76 46,-62 Q30,-62 18,-66Z" fill="#d9739a"/><ellipse cx="4" cy="-74" rx="24" ry="15" transform="rotate(-8 4 -74)" fill="#f28fb0"/><path d="M-8,-70 Q6,-60 22,-72" fill="none" stroke="#d9739a"/><path d="M-14,-78 Q-36,-92 -24,-112 Q-14,-128 -24,-140" stroke="#3d2e24" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-14,-78 Q-36,-92 -24,-112 Q-14,-128 -24,-140" stroke="#f28fb0" stroke-width="6.4" fill="none" stroke-linecap="round"/><circle cx="-24" cy="-143" r="7.4" fill="#f28fb0"/><path d="M-30,-146 q-9,1 -10,9 q8,0 13,-4z" fill="#f4e6d8"/><path d="M-37,-142 q-3,3 -3,6 q3,0 5,-2z" fill="#3d2e24"/><circle cx="-26" cy="-146" r="1.8" fill="#222" stroke="none"/></g>`;
+DS_EX.a_bear=()=>`<g ${DS_AN}><ellipse cx="-20" cy="-7" rx="15" ry="8" fill="#7a4c26"/><ellipse cx="20" cy="-7" rx="15" ry="8" fill="#7a4c26"/><ellipse cx="0" cy="-34" rx="30" ry="34" fill="#8a5a30"/><ellipse cx="0" cy="-32" rx="16" ry="22" fill="#b57e4a" stroke="none"/><ellipse cx="-33" cy="-40" rx="9" ry="18" transform="rotate(14 -33 -40)" fill="#8a5a30"/><ellipse cx="33" cy="-40" rx="9" ry="18" transform="rotate(-14 33 -40)" fill="#8a5a30"/><circle cx="-19" cy="-102" r="8" fill="#8a5a30"/><circle cx="19" cy="-102" r="8" fill="#8a5a30"/><circle cx="-19" cy="-102" r="4" fill="#d9a07a" stroke="none"/><circle cx="19" cy="-102" r="4" fill="#d9a07a" stroke="none"/><circle cx="0" cy="-82" r="24" fill="#8a5a30"/><ellipse cx="0" cy="-74" rx="12" ry="9" fill="#d9b07a"/><ellipse cx="0" cy="-79" rx="4.6" ry="3.2" fill="#222" stroke="none"/><circle cx="-9" cy="-87" r="2.6" fill="#222" stroke="none"/><circle cx="9" cy="-87" r="2.6" fill="#222" stroke="none"/><path d="M-5,-70 Q0,-66 5,-70" fill="none" stroke-width="1.8"/></g>`;
+DS_EX.a_zebra=()=>`<g ${DS_AN}><clipPath id="dszc"><ellipse cx="0" cy="-62" rx="34" ry="22"/></clipPath><path d="M-34,-70 Q-48,-62 -42,-40" stroke="#333" stroke-width="4" fill="none"/><g fill="#fff"><rect x="-27" y="-48" width="8" height="46" rx="2"/><rect x="-13" y="-48" width="8" height="46" rx="2"/><rect x="9" y="-48" width="8" height="46" rx="2"/><rect x="22" y="-48" width="8" height="46" rx="2"/></g><g fill="#333" stroke="none"><rect x="-27" y="-6" width="8" height="5"/><rect x="-13" y="-6" width="8" height="5"/><rect x="9" y="-6" width="8" height="5"/><rect x="22" y="-6" width="8" height="5"/></g><path d="M-27,-30 h8 M-27,-18 h8 M-13,-30 h8 M-13,-18 h8 M9,-30 h8 M9,-18 h8 M22,-30 h8 M22,-18 h8" stroke="#333" stroke-width="3.4"/><path d="M10,-66 Q22,-94 33,-108 L55,-99 Q46,-84 42,-58Z" fill="#fff"/><ellipse cx="0" cy="-62" rx="34" ry="22" fill="#fff"/><g clip-path="url(#dszc)" stroke="#333" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M-26,-90 Q-22,-62 -28,-38 M-14,-90 Q-10,-62 -16,-38 M-2,-90 Q2,-62 -4,-38 M10,-90 Q14,-62 8,-38 M22,-90 Q26,-62 20,-38"/></g><path d="M26,-92 q9,7 19,3 M21,-80 q10,7 21,3 M17,-68 q11,6 22,3" stroke="#333" stroke-width="3.6" fill="none"/><path d="M33,-108 Q22,-90 10,-66" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="54" cy="-100" rx="15" ry="9" transform="rotate(24 54 -100)" fill="#fff"/><ellipse cx="65" cy="-94" rx="6.4" ry="5.4" fill="#4a4048"/><circle cx="52" cy="-103" r="2.2" fill="#222" stroke="none"/><ellipse cx="42" cy="-112" rx="4" ry="8" transform="rotate(-20 42 -112)" fill="#fff"/><ellipse cx="42" cy="-111" rx="1.8" ry="4.5" transform="rotate(-20 42 -111)" fill="#333" stroke="none"/></g>`;
+const dsPhone=(inner,bg)=>()=>`<g><clipPath id="dsphc"><rect x="-54" y="-146" width="108" height="128"/></clipPath><rect x="-62" y="-162" width="124" height="162" rx="12" fill="#eef1f4" stroke="#8a929c" stroke-width="3"/><rect x="-54" y="-146" width="108" height="128" fill="${bg}"/><g clip-path="url(#dsphc)"><rect x="-54" y="-50" width="108" height="32" fill="#8fcf60"/>${inner}</g><circle cx="0" cy="-154" r="2.5" fill="#8a929c"/><rect x="-12" y="-11" width="24" height="4" rx="2" fill="#b9c0c8"/></g>`;
+DS_EX.ph_flamingo=dsPhone(`<g transform="translate(6,-20) scale(.74)">${DS_EX.a_flamingo()}</g>`,'#bfe6f5');
+DS_EX.ph_bear=dsPhone(`<g transform="translate(0,-18) scale(.98)">${DS_EX.a_bear()}</g>`,'#bfe6f5');
+DS_EX.ph_zebra=dsPhone(`<g transform="translate(-6,-20) scale(1.1)">${DS_EX.a_zebra()}</g>`,'#bfe6f5');
+DS_EX.ph_dino=dsPhone(`<ellipse cx="0" cy="-70" rx="60" ry="84" fill="#f5a03a"/><ellipse cx="6" cy="-60" rx="32" ry="62" fill="#fbc65a"/><g fill="#e8892a"><circle cx="-34" cy="-98" r="4.5"/><circle cx="-24" cy="-62" r="4.5"/><circle cx="-38" cy="-36" r="4.5"/><circle cx="-14" cy="-120" r="4"/></g>`,'#bfe6f5');
+// Kursbuch Modul 8 (Mein Kopf tut weh): mirror with the dinosaur's reflection, plaster, pain marks
+DS_EX.mirror=()=>`<g><rect x="-52" y="-176" width="104" height="176" rx="8" fill="#e0587a" stroke="#a83655" stroke-width="3"/><clipPath id="dsmc"><rect x="-44" y="-168" width="88" height="160" rx="4"/></clipPath><rect x="-44" y="-168" width="88" height="160" rx="4" fill="#cfeaf4"/><g clip-path="url(#dsmc)"><g class="dsch dsc-dino pose-down m-wow" transform="translate(0,-10) scale(-.6,.6)">${dsDino()}</g><path d="M-34,-164 L-12,-164 L-44,-118Z M-6,-164 L6,-164 L-44,-96Z" fill="#fff" opacity=".5"/></g></g>`;
+DS_EX.plaster=()=>`<g transform="rotate(-18)"><rect x="-17" y="-7" width="34" height="14" rx="6" fill="#f2cfa4" stroke="#c99a6a" stroke-width="2"/><rect x="-6" y="-7" width="12" height="14" fill="#f8e3c4" stroke="#c99a6a" stroke-width="1.4"/></g>`;
+DS_EX.hurt=()=>`<g stroke="#e8453c" stroke-width="3.4" stroke-linecap="round" fill="none"><path class="dsx-note" d="M-26,-18 l-12,-8 M-22,-4 l-15,0 M-26,10 l-12,8"/><path class="dsx-note" style="animation-delay:.6s" d="M26,-18 l12,-8 M22,-4 l15,0 M26,10 l12,8"/></g>`;
+DS_PROP.plaster=()=>`<g transform="rotate(-18) scale(1.15)"><rect x="-17" y="-7" width="34" height="14" rx="6" fill="#f2cfa4" stroke="#c99a6a" stroke-width="2"/><rect x="-6" y="-7" width="12" height="14" fill="#f8e3c4" stroke="#c99a6a" stroke-width="1.4"/></g>`;
 const DS_BG={
+
+ yard:()=>`<rect width="400" height="240" fill="#bfe6f5"/><rect x="30" y="20" width="130" height="80" fill="#3f8fc4"/><path d="M20,24 L95,-4 L170,24Z" fill="#c0503a"/><rect x="62" y="40" width="26" height="30" fill="#f4f8fb"/><ellipse cx="320" cy="36" rx="44" ry="34" fill="#4d9a3a"/><rect x="316" y="56" width="9" height="44" fill="#7a4a22"/>
+  <rect y="86" width="400" height="36" fill="#f2d65a"/><g fill="#e0bc3e"><rect x="12" y="86" width="5" height="36"/><rect x="62" y="86" width="5" height="36"/><rect x="112" y="86" width="5" height="36"/><rect x="162" y="86" width="5" height="36"/><rect x="212" y="86" width="5" height="36"/><rect x="262" y="86" width="5" height="36"/><rect x="312" y="86" width="5" height="36"/><rect x="362" y="86" width="5" height="36"/></g><rect y="122" width="400" height="118" fill="#cfc7b7"/>`,
+ playroom:()=>`<rect width="400" height="240" fill="#f6e3b8"/><rect x="40" y="18" width="150" height="92" fill="#f09a3a"/><rect x="48" y="26" width="64" height="38" fill="#4a9ad0"/><rect x="120" y="26" width="62" height="38" fill="#f6d65a"/><rect x="48" y="70" width="134" height="32" fill="#e8823a"/><circle cx="80" cy="86" r="3" fill="#fff"/><circle cx="150" cy="86" r="3" fill="#fff"/><rect x="340" y="22" width="40" height="50" fill="#a9d8f0" stroke="#e8e0cf" stroke-width="4"/>
+  <rect y="132" width="400" height="108" fill="#d9c0a2"/><rect y="128" width="400" height="6" fill="#c0a483"/>`,
  bedroom:()=>`<rect width="400" height="240" fill="#bfe3ee"/><rect y="150" width="400" height="90" fill="#e6a85a"/><rect y="146" width="400" height="6" fill="#c98842"/>
   <rect x="150" y="16" width="70" height="80" fill="#a9d8f0" stroke="#e8e0cf" stroke-width="5"/><path d="M185,16 v80" stroke="#e8e0cf" stroke-width="3"/><path d="M128,10 h26 v92 h-26z M216,10 h26 v92 h-26z" fill="#7fbf4a"/><g fill="#a8dd75"><circle cx="141" cy="30" r="5"/><circle cx="141" cy="62" r="5"/><circle cx="229" cy="40" r="5"/><circle cx="229" cy="76" r="5"/></g>
   <rect x="2" y="104" width="130" height="86" rx="6" fill="#2f6fc0"/><rect x="2" y="88" width="130" height="38" rx="8" fill="#b02838"/><ellipse cx="30" cy="84" rx="26" ry="10" fill="#f2c94c"/>
@@ -3358,12 +3463,15 @@ const DS_BG={
   <rect x="352" y="0" width="48" height="150" fill="#a9cde8"/><rect x="362" y="28" width="22" height="26" fill="#f6efe0"/><circle cx="373" cy="41" r="5" fill="#b85fa8"/>
   <g fill="#a33f3f"><rect x="10" y="108" width="48" height="60" rx="5"/><rect x="342" y="108" width="48" height="60" rx="5"/></g>`
 };
-const DS_FG={ bedroom:()=>'', meadow:()=>'', plain:()=>'', room:(t)=>`<path d="M-4,166 H404 L414,190 H-14Z" fill="#dc8e9e"/><rect x="-6" y="190" width="412" height="20" fill="#b9505a"/><rect x="14" y="208" width="14" height="34" fill="#a53e4a"/><rect x="372" y="208" width="14" height="34" fill="#a53e4a"/>`+(t&&t.pizza?`<ellipse cx="200" cy="184" rx="68" ry="12" fill="#f5f2ea"/><ellipse cx="200" cy="182" rx="56" ry="9" fill="#f2bf46"/><path d="M200,182 l-40,-3 M200,182 l30,-8 M200,182 l-10,8 M200,182 l40,6" stroke="#d98f3a" stroke-width="1.5"/><circle cx="178" cy="182" r="3" fill="#d9442e"/><circle cx="214" cy="180" r="3" fill="#d9442e"/><circle cx="226" cy="185" r="3" fill="#d9442e"/>`:''), fridge:()=>'' };
+DS_BG.zoo=()=>`<rect width="400" height="240" fill="#bfe6f5"/><ellipse cx="60" cy="104" rx="170" ry="34" fill="#a6d878"/><rect y="104" width="400" height="136" fill="#8fcf60"/><path d="M110,240 Q190,160 250,104 L290,104 Q250,170 240,240Z" fill="#e9d79a"/><ellipse cx="330" cy="30" rx="40" ry="12" fill="#fff"/><g stroke="#7f8a96" stroke-width="2.2" fill="none"><path d="M0,34 H236 M0,70 H236 M0,106 H236"/><path d="M0,34 V106 M24,34 V106 M48,34 V106 M72,34 V106 M96,34 V106 M120,34 V106 M144,34 V106 M168,34 V106 M192,34 V106 M216,34 V106 M236,34 V106"/></g><rect x="300" y="56" width="10" height="52" fill="#7a4a22"/><ellipse cx="305" cy="46" rx="44" ry="36" fill="#4d9a3a"/>`;
+DS_BG.pond=()=>`<rect width="400" height="240" fill="#bfe6f5"/><ellipse cx="80" cy="104" rx="190" ry="34" fill="#a6d878"/><rect y="104" width="400" height="136" fill="#8fcf60"/><ellipse cx="290" cy="168" rx="140" ry="62" fill="#4aa8e0"/><ellipse cx="290" cy="164" rx="112" ry="46" fill="#6fc0ec"/><path d="M200,150 q14,-6 28,0 M330,184 q14,-6 28,0" stroke="#fff" stroke-width="3" fill="none"/><g stroke="#7f8a96" stroke-width="2.2" fill="none"><path d="M0,60 H170 M0,92 H170"/><path d="M0,60 V92 M24,60 V92 M48,60 V92 M72,60 V92 M96,60 V92 M120,60 V92 M144,60 V92 M170,60 V92"/></g><rect x="60" y="30" width="10" height="76" fill="#7a4a22"/><ellipse cx="65" cy="26" rx="46" ry="34" fill="#4d9a3a"/>`;
+const DS_FG={ zoo:()=>'', pond:()=>'', yard:()=>'', playroom:()=>'', bedroom:()=>'', meadow:()=>'', plain:()=>'', room:(t)=>`<path d="M-4,166 H404 L414,190 H-14Z" fill="#dc8e9e"/><rect x="-6" y="190" width="412" height="20" fill="#b9505a"/><rect x="14" y="208" width="14" height="34" fill="#a53e4a"/><rect x="372" y="208" width="14" height="34" fill="#a53e4a"/>`+(t&&t.pizza?`<ellipse cx="200" cy="184" rx="68" ry="12" fill="#f5f2ea"/><ellipse cx="200" cy="182" rx="56" ry="9" fill="#f2bf46"/><path d="M200,182 l-40,-3 M200,182 l30,-8 M200,182 l-10,8 M200,182 l40,6" stroke="#d98f3a" stroke-width="1.5"/><circle cx="178" cy="182" r="3" fill="#d9442e"/><circle cx="214" cy="180" r="3" fill="#d9442e"/><circle cx="226" cy="185" r="3" fill="#d9442e"/>`:''), fridge:()=>'' };
 // a character's mouth in scene units (for the bubble's tail)
-const dsMouth=(who,c)=>{ const sc=c.s||(who==='girl'?.9:who==='dog'?1.1:1.05), fx=c.flip?-1:1, lm=who==='girl'?[0,-163]:who==='dog'?[52,-46]:[40,-90]; return [c.x+fx*lm[0]*sc, c.fy+lm[1]*sc]; };
+const dsMouth=(who,c)=>{ const sc=c.s||(who==='girl'||c.kid?.9:who==='dog'?1.1:1.05), fx=c.flip?-1:1, lm=(who==='girl'||c.kid)?[0,-163]:who==='dog'?[52,-46]:[40,-90]; return [c.x+fx*lm[0]*sc, c.fy+lm[1]*sc]; };
 function dsChar(who,c){ const sc=c.s||(who==='girl'?.9:who==='dog'?1.1:1.05); c.fy=c.fy||(c.sit?274:290);
   const g=document.createElementNS(DS_NS,'g'); g.setAttribute('class','dsch dsc-'+who+' pose-'+(c.pose||'down')+' m-'+(c.mood||'happy'));
-  g.setAttribute('transform',`translate(${c.x},${c.fy}) scale(${(c.flip?-1:1)*sc},${sc})`); g.innerHTML=who==='girl'?dsGirl():who==='dog'?dsDog():dsDino();
+  g.setAttribute('transform',`translate(${c.x},${c.fy}) scale(${(c.flip?-1:1)*sc},${sc})`); g.innerHTML=who==='girl'?dsGirl():who==='dog'?dsDog():dsDino(); if(who==='girl'&&c.look==='boy') g.innerHTML=g.innerHTML.replace(/<ellipse cx="-38" cy="-198"[^>]*>(<\/ellipse>)?/,'').replace(/<rect x="-36" y="-214"[^>]*>(<\/rect>)?/,'').replaceAll('#2a1d1d','#8a4b2a').replaceAll('#86bd45','#e8793a').replaceAll('#5f9a2d','#c45f22').replaceAll('#2f6f6c','#2f4f9a').replaceAll('#2a6461','#27458a');   // Kursbuch Modul 5: Ben (orange shirt, blue trousers, short hair)
+  if(who==='girl'&&c.look==='friend') g.innerHTML=g.innerHTML.replaceAll('#2a1d1d','#8a5a35').replaceAll('#86bd45','#e56d7e').replaceAll('#5f9a2d','#c8505f').replaceAll('#2f6f6c','#2f7a76').replaceAll('#2a6461','#2a6c68');   // Kursbuch Modul 4: the friend in the pink sweater
   const body=g.querySelector('.dsbody');
   if(c.prop&&DS_PROP[c.prop]){ const p=document.createElementNS(DS_NS,'g'); const at=c.propAt||(who==='girl'?[72,-124]:[62,-84]); p.setAttribute('transform',`translate(${at[0]},${at[1]}) scale(.78)`); p.innerHTML=DS_PROP[c.prop](); (body.querySelector('.dsarmF')||body).append(p); }   // the held thing moves with the arm
   return g; }
@@ -3381,13 +3489,13 @@ function qxDStory(box,q,s,run){
   function build(k){ const d=items[k], el0=el('div','dsc'), svg=document.createElementNS(DS_NS,'svg'); svg.setAttribute('viewBox','0 0 400 290'); svg.setAttribute('class','dsvg'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
     svg.innerHTML=`<rect y="-10" width="400" height="80" fill="${d.bg==='fridge'?'#f4d778':'#f6d97e'}"/><g transform="translate(0,50)">${DS_BG[d.bg]()}</g>`; if(d.girl===undefined) d.girl={x:100}; if(d.dino===undefined) d.dino={x:300};
     const ex=(layer)=>(d.extras||[]).filter(e=>(e.layer||'front')===layer).forEach(e=>{ const x=document.createElementNS(DS_NS,'g'); x.setAttribute('transform',`translate(${e.x},${e.y}) scale(${e.s||1})`); x.innerHTML=DS_EX[e.k](); svg.append(x); });
-    ex('back'); ['dog','dino','girl'].forEach(w=>{ if(d[w]) svg.append(dsChar(w,d[w])); }); ex('front'); const fg=document.createElementNS(DS_NS,'g'); fg.setAttribute('transform','translate(0,50)'); fg.innerHTML=DS_FG[d.bg](d.table); svg.append(fg);
+    ex('back'); ['dog','dino','girl'].forEach(w=>{ if(d[w]) svg.append(dsChar(w,d[w])); }); Object.keys(d.kids||{}).forEach(id=>{ const c=d.kids[id]; c.kid=1; const g=dsChar('girl',c); g.setAttribute('class',g.getAttribute('class').replace('dsc-girl','dsc-kid dsc-'+id)); svg.append(g); }); ex('front');   // Kursbuch Modul 5: more children (Ben, Tina ...) as d.kids:{id:{x,fy,s,flip,look,pose,mood}} const fg=document.createElementNS(DS_NS,'g'); fg.setAttribute('transform','translate(0,50)'); fg.innerHTML=DS_FG[d.bg](d.table); svg.append(fg);
     // the dinosaur's own props (held) after the foreground only for the room scenes where it holds food above the table
     el0.append(svg); const tails=document.createElementNS(DS_NS,'svg'); tails.setAttribute('class','dstails'); el0.append(tails);
-    const sc={el:el0,svg,tails,d:{girl:d.girl,dino:d.dino,dog:d.dog},bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); { const gs=el('button','qsay dsgs'); gs.type='button'; gs.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; gs.onclick=e=>{ e.stopPropagation(); pause(); qSound(R_Q(b.a),b.t); }; p.append(gs); deArLine(bub,b.t,{mode:'in',before:()=>pause(),cls:'deal-b'}); } });
+    const sc={el:el0,svg,tails,d:Object.assign({girl:d.girl,dino:d.dino,dog:d.dog},d.kids||{}),bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); { const gs=el('button','qsay dsgs'); gs.type='button'; gs.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; gs.onclick=e=>{ e.stopPropagation(); pause(); qSound(R_Q(b.a),b.t); }; p.append(gs); deArLine(bub,b.t,{mode:'in',before:()=>pause(),cls:'deal-b'}); } });
     return sc; }
   const showB=(sc,n,on)=>{ const b=sc.item.beats[n], bub=sc.bubs[n]; sc.item.beats.forEach((o,k)=>{ if(k!==n&&o.who===b.who&&k<n){ sc.bubs[k].hidden=true; if(sc.bubs[k]._tail){ sc.bubs[k]._tail.remove(); sc.bubs[k]._tail=null; } } });   // one speech bubble per speaker at a time (the new line replaces that speaker's old one)
-     bub.hidden=false; retail(); if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } };
+     bub.hidden=false; retail(); setTimeout(retail,150); setTimeout(retail,600); if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } };
   function paintDots(){ $$('i',dots).forEach((x,k)=>x.classList.toggle('on',k===i)); }
   function show(k,full){ const old=cur; i=k; const sc=build(k); sc.el.classList.add('in'); stageEl.append(sc.el); cur=sc; if(old){ old.el.classList.add('out'); setTimeout(()=>old.el.remove(),420); } paintDots();
     if(full) sc.item.beats.forEach((_,n)=>showB(sc,n,false)); setTimeout(()=>sc.item.beats.forEach((b,n)=>{ const bb=sc.bubs[n]; if(!bb.hidden&&bb._tail) { bb._tail.remove(); bb._tail=null; tail(sc,b,bb); } }),60); lnavPaint&&lnavPaint(); }
@@ -4059,6 +4167,176 @@ $$('#map .navbtns, #lesson .navbtns').forEach(nb=>{
   const after=$('[data-go="map"]',nb)||$('[data-go="subjects"]',nb); after.after(b);
 });
 ;
+/* ===== js/custom-test.js ===== */
+/* CUSTOM TEST / REVIEW — the round «?» button on the map header (Ahmed 2026-12-10, every subject of Easy Study; Easy Words has its own words test).
+   The child chooses: how many questions, which units / lessons, the way (Play = the normal question templates, QM in quiz.js; Exam paper = the exam paper
+   template, exam.js) and the kinds of questions. NOTHING NEW IS WRITTEN: every question is an existing question of the chosen lessons (questions.json), built by
+   the lessons' own loader (qBuildAll in quiz.js).
+   Play  : the picked questions run through the quiz engine as ONE virtual lesson (qz.virtual, LESSON.virtual): same templates, same frame, same speakers. No stars, no coins, no
+           progress is saved (award() calls ctAward, which only says well done).
+   Paper : every picked question is turned into an exam block (CT_PAPER below = ONE converter per question type) and the paper is opened by openExam with the data in memory (ex.data).
+   Kinds (CT_GROUP): choose / link / write / order. Teaching pages (explain, story, sound, dialog story, Q&A, drawing, colouring ...) are never part of a test (CT_SKIP).
+   A new question type must be added to CT_GROUP (and, to appear on the paper, to CT_PAPER). Look = the shared chips (pill cream wl-chip), THE green pill, theme tokens (css/custom-test.css). */
+const CTX={ id:'ct:run', mode:'play', n:10, types:new Set(['choose','link','write','order']), sel:new Set(), loaded:false };
+try{ const s=JSON.parse(localStorage.getItem('es.ct')||'null'); if(s){ if(s.mode==='paper') CTX.mode='paper'; if([5,10,15,20].includes(s.n)) CTX.n=s.n; if(Array.isArray(s.types)&&s.types.length) CTX.types=new Set(s.types.filter(t=>['choose','link','write','order'].includes(t))); } }catch(e){}
+const ctSave=()=>{ try{ localStorage.setItem('es.ct',JSON.stringify({mode:CTX.mode,n:CTX.n,types:[...CTX.types]})); }catch(e){} };
+const CT_KINDS=['choose','link','write','order'];
+const CT_GROUP={ choice:'choose', mcq:'choose', pick:'choose', yesno:'choose', bigger:'choose', circle:'choose', match:'choose', letter:'choose', vowel:'choose', check:'choose', count:'choose', position:'choose', ring:'choose', ringword:'choose', mistake:'choose', underline:'choose', line:'choose',
+  link:'link',
+  type:'write', write:'write', cloze:'write', bond:'write', mwrite:'write', numline:'write', nline:'write', calendar:'write', clock:'write', first:'write', common:'write', build:'write', mad:'write',
+  order:'order', arrange:'order', split:'order', puzzle:'order', nlorder:'order' };
+const CT_SKIP=new Set(['explain','mxlearn','story','sound','dstory','qa','draw','paint','tap','colour','face','shade','shadebond']);
+const ctGroupOf=q=>q.set.type==='count'&&!q.options?'write':(CT_GROUP[q.set.type]||'choose');
+const ctT=(ar,en)=>isAr()?ar:en;
+const ctShuffle=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
+
+/* ---------- the map button ---------- */
+{ const nb=$('#map .navbtns'); if(nb&&!$('.ctbtn',nb)){ const b=el('button','rb ctbtn',ICON.quiz); b.id='ctBtn'; b.setAttribute('aria-label',ctT('اختبار / مراجعة','Test / Review')); b.addEventListener('click',()=>{ hideHint(); blip(600); ctOpen(); }); const after=$('.bookbtn',nb)||$('[data-go="subjects"]',nb); after.after(b); } }
+$('#ctBack').addEventListener('click',()=>openMap());
+
+/* ---------- the builder screen ---------- */
+// the units and lessons of the open subject, with who may open them now (the same rules as the map: free trial, locked units, coins)
+function ctTree(){
+  const units=SUBJECT.units||[{unit:1}], lessons=SUBJECT.lessons.filter(l=>!l.hidden&&l.file), openOf=u=>!!u.exams||lessons.some(l=>l.unit===u.unit&&l.file);
+  return units.map(u=>{ const ust=accessOf(u,openOf(u),'u:'+SUBJECT.id+':'+u.unit,units.indexOf(u),'unit').st;
+    const ls=lessons.filter(l=>l.unit===u.unit).map(m=>{ const la=accessOf(m,!!m.file,'l:'+m.id), byUnit=la.st==='open'&&ust==='locked'&&!(ESET.items['l:'+m.id]||{}).st&&!coinUnlocked('l:'+m.id); return {m,open:la.st==='open'&&!byUnit}; });
+    return {u,ls}; }).filter(x=>x.ls.length);
+}
+function ctOpen(){
+  if(!SUBJECT) return; stopVoice(); show('ctest'); CTX.sel=new Set();
+  const cur=curLessonOf(SUBJECT.lessons.filter(l=>!l.hidden&&l.file)); if(cur&&ctTree().some(x=>x.ls.some(l=>l.m===cur&&l.open))) CTX.sel.add(cur.id);
+  ctDraw();
+}
+function ctDraw(){
+  const ar=isAr(), body=$('#ctBody'), tree=ctTree(); $('#ctTitle').textContent=ctT('اختبار / مراجعة','Test / Review'); body.scrollTop=0;
+  const chip=(grp,val,label,on,extra)=>`<button type="button" class="pill cream wl-chip ct-chip${on?' on':''}" data-g="${grp}" data-v="${val}"${extra||''}>${label}</button>`;
+  const kindName={ choose:ctT('اختيار','Choose'), link:ctT('توصيل','Match'), write:ctT('كتابة','Write'), order:ctT('ترتيب','Order') };
+  body.innerHTML=`<div class="ct-wrap" dir="${ar?'rtl':'ltr'}">
+    <section class="ct-grp"><b>${ctT('الطريقة','Way')}</b><div class="ct-chips">${chip('mode','play',ctT('لعب','Play'),CTX.mode==='play')}${chip('mode','paper',ctT('ورقة اختبار','Exam paper'),CTX.mode==='paper')}</div></section>
+    <section class="ct-grp"><b>${ctT('عدد الأسئلة','Number of questions')}</b><div class="ct-chips">${[5,10,15,20].map(n=>chip('n',n,num(n),CTX.n===n)).join('')}</div></section>
+    <section class="ct-grp"><b>${ctT('نوع الأسئلة','Kinds of questions')}</b><div class="ct-chips">${CT_KINDS.map(k=>chip('kind',k,kindName[k],CTX.types.has(k))).join('')}</div></section>
+    <section class="ct-grp"><b>${ctT('الدروس','Lessons')}</b><p class="ct-help">${ctT('اختر الوحدات أو الدروس التي تريد أن تراجعها','Pick the units or lessons you want to practise')}</p>
+      <div class="ct-tree">${tree.map(({u,ls})=>`<div class="ct-unit"><button type="button" class="pill yellow wl-chip ct-chip ct-u" data-u="${u.unit}">${u.label?u.label:`${tr('Unit')} ${num(u.unit)}`}</button><div class="ct-chips">${ls.map(({m,open})=>`<button type="button" class="pill cream wl-chip ct-chip ct-l${CTX.sel.has(m.id)?' on':''}" data-l="${m.id}" data-u="${u.unit}"${open?'':' disabled'}><b>${/review|revision|مراجعة/i.test(m.title||'')?'R':num(m.lesson)}</b><span>${mapLabel(m.title||'')}</span></button>`).join('')}</div></div>`).join('')}</div></section>
+    <div class="ct-go"><button type="button" class="pill green ct-start"><b>${ctT('ابدأ','Start')}</b><small class="ct-sum"></small></button></div></div>`;
+  ctPaint();
+}
+function ctPaint(){
+  const body=$('#ctBody'); $$('.ct-l',body).forEach(b=>b.classList.toggle('on',CTX.sel.has(b.dataset.l)));
+  $$('.ct-u',body).forEach(b=>{ const L=$$(`.ct-l:not([disabled])[data-u="${b.dataset.u}"]`,body); b.classList.toggle('on',L.length>0&&L.every(x=>CTX.sel.has(x.dataset.l))); });
+  const n=CTX.sel.size, go=$('.ct-start',body); $('.ct-sum',body).textContent=n?(isAr()?`${num(n)} ${n>2&&n<11?'دروس':'درس'}`:`${n} lesson${n>1?'s':''}`):ctT('اختر درسًا','Pick a lesson'); go.disabled=!n||!CTX.types.size;
+}
+$('#ctBody').addEventListener('click',e=>{
+  const c=e.target.closest('.ct-chip'), go=e.target.closest('.ct-start'), body=$('#ctBody');
+  if(go){ if(!go.disabled){ blip(600); ctStart(); } return; }
+  if(!c||c.disabled) return; blip(600);
+  if(c.dataset.g==='mode'){ CTX.mode=c.dataset.v; $$('[data-g="mode"]',body).forEach(x=>x.classList.toggle('on',x===c)); ctSave(); return; }
+  if(c.dataset.g==='n'){ CTX.n=+c.dataset.v; $$('[data-g="n"]',body).forEach(x=>x.classList.toggle('on',x===c)); ctSave(); return; }
+  if(c.dataset.g==='kind'){ const k=c.dataset.v; if(CTX.types.has(k)&&CTX.types.size>1) CTX.types.delete(k); else CTX.types.add(k); c.classList.toggle('on',CTX.types.has(k)); ctSave(); ctPaint(); return; }
+  if(c.classList.contains('ct-u')){ const L=$$(`.ct-l:not([disabled])[data-u="${c.dataset.u}"]`,body), all=L.every(x=>CTX.sel.has(x.dataset.l)); L.forEach(x=>all?CTX.sel.delete(x.dataset.l):CTX.sel.add(x.dataset.l)); ctPaint(); return; }
+  if(c.classList.contains('ct-l')){ const id=c.dataset.l; CTX.sel.has(id)?CTX.sel.delete(id):CTX.sel.add(id); ctPaint(); }
+});
+
+/* ---------- making the test ---------- */
+// a "unit" = what counts as ONE question: one item, or a whole board / link set (all its answers go together)
+function ctUnits(entries){
+  const out=[]; let cur=null;
+  entries.forEach((q,ord)=>{ const t=q.set.type; if(CT_SKIP.has(t)||!QM[t]||q.table||q.together) return;
+    if((QM[t]||{}).sheet==='board'){ if(cur&&cur.set===q.set) cur.list.push(q); else{ cur={set:q.set,list:[q],g:ctGroupOf(q),ord}; out.push(cur); } }
+    else{ cur=null; out.push({set:q.set,list:[q],g:ctGroupOf(q),ord}); } });
+  return out;
+}
+// n units shared out between the chosen kinds (one of each kind in turn), then shown in the lessons' own order, kind by kind
+function ctPick(units,n,kinds){
+  const seen=new Set(), key=u=>{ const q=u.list[0]; return u.set.type+'|'+(u.list.length>1?(u.set.task||'')+(u.set.center||'')+u.list.length:String(q.word||q.stem||q.text||q.ask||(q.chunks||[]).join(' ')||q.pic||q.img||q.nums||q.n||u.ord)); };   // the same question twice (it is in two lessons) is asked once
+  const by={}; kinds.forEach(k=>by[k]=ctShuffle(units.filter(u=>u.g===k)).filter(u=>{ const kk=key(u); if(seen.has(kk)) return false; seen.add(kk); return true; })); const ks=kinds.filter(k=>by[k].length), out=[];
+  while(out.length<n&&ks.some(k=>by[k].length)) ks.forEach(k=>{ if(out.length<n&&by[k].length) out.push(by[k].pop()); });
+  return ks.flatMap(k=>out.filter(u=>u.g===k).sort((a,b)=>a.ord-b.ord));
+}
+async function ctStart(){
+  const ls=ctShuffle(ctTree().flatMap(x=>x.ls).filter(l=>l.open&&CTX.sel.has(l.m.id))).slice(0,10).map(l=>l.m);   // at most 10 lessons are read per test (fast on a phone)
+  if(!ls.length) return; busy(true);
+  try{
+    if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
+    const all=[]; let base=0;
+    await Promise.all(ls.map(async(m,i)=>{ const file=m.file.replace(/lesson\.json$/,'questions.json'); try{ const d=await get(file), sets=currSets(d.sets);
+      sets.forEach(s=>{ s.grp='ct'+i+'-'+s.type+'-'+(s.page||0)+'-'+(s.ex==null?'':s.ex)+'-'+(s.grp||''); });   // one exercise per set of each lesson (the dots / the header are per exercise)
+      const es=qBuildAll(sets,file); es.forEach(q=>{ q._file=file; }); all[i]=es; }catch(e){ all[i]=[]; } }));
+    let units=[]; all.forEach(es=>{ const u=ctUnits(es||[]); u.forEach(x=>x.ord+=base); base+=1e5; units.push(...u); });
+    units=units.filter(u=>CTX.types.has(u.g));
+    let picked;
+    if(CTX.mode==='paper'){ const ok=units.filter(u=>CT_PAPER[u.set.type]), blocks=[];
+      picked=ctPick(ok,CTX.n,[...CTX.types]).map(u=>({u,b:(()=>{ try{ return ctBlock(u); }catch(e){ return null; } })()})).filter(x=>x.b);
+      if(picked.length<CTX.n){ const have=new Set(picked.map(x=>x.u)), more=ctPick(ok.filter(u=>!have.has(u)),CTX.n-picked.length*1,[...CTX.types]).map(u=>({u,b:(()=>{ try{ return ctBlock(u); }catch(e){ return null; } })()})).filter(x=>x.b); picked=picked.concat(more).slice(0,CTX.n); }
+    } else picked=ctPick(units,CTX.n,[...CTX.types]);
+    busy(false);
+    if(!picked.length){ message(ctT('ما فيش أسئلة','No questions'),ctT('لا توجد أسئلة من هذه الأنواع في الدروس المختارة. جرّب دروسًا أو أنواعًا أخرى.','There are no questions of these kinds in the chosen lessons. Try other lessons or kinds.'),`<span class="car">${CAR('sad')}</span>`); return; }
+    CTX.mode==='paper'?ctPaper(picked.map(x=>x.b),/(^|\/)german\//.test(picked[0].u.list[0]._file)):ctPlay(picked);
+  }catch(e){ busy(false); message('Oops!',ctT('تعذّر تجهيز الاختبار. تحقق من الإنترنت وحاول مرة أخرى.','The test did not load. Check the internet and try again.')); }
+}
+
+/* ---------- PLAY: the quiz engine on a virtual lesson ---------- */
+function ctPlay(units){
+  const entries=units.flatMap(u=>u.list);
+  CTX.n_run=units.length; qz.virtual=true; qz.sets=[...new Set(entries.map(q=>q.set))]; qz.all=entries; qz.list=entries; qz.file=entries[0]._file; qz.src='ct'; qz.i=0; qz.busy=false; qz.manual=false;
+  LESSON={ id:CTX.id, virtual:1, tabs:['quiz'], tabLabels:{quiz:ctT('اختبار','Test')}, title:ctT('اختبار / مراجعة','Test / Review'), unit:'', lesson:'', scene:'', tool:null, toolN:5, lines:[], vocab:[] };
+  stopVoice(); rd.halted=false; rd.hold=false; rd.done={}; player.bufs={}; player.ready=null; show('lesson');
+  $('#lessonMeta').textContent=`${SUBJECT.name} · ${tr(COURSE.grade)} · ${tr(COURSE.term)}`; $('#lessonTitle').textContent=LESSON.title; $('#stage').style.setProperty('--scene','none');
+  switchTab('quiz'); fitTitle();
+}
+// award(LESSON.id,...) is called when the last question is done: a test earns nothing, it says well done
+function ctAward(id){
+  if(id!==CTX.id||!LESSON||!LESSON.virtual) return false;
+  qz.busy=false; honk(); setTimeout(()=>{ if(LESSON&&LESSON.virtual) message(tr('Great!'),ctT(`أنهيت ${num(CTX.n_run)} من الأسئلة! اضغط زر الاختبار في الخريطة لتبدأ اختبارًا جديدًا.`,`You finished ${CTX.n_run} questions! Tap the test button on the map to start a new one.`),`<span class="car">${CAR('happy')}</span>`); },450);
+  return true;
+}
+
+/* ---------- EXAM PAPER: every question type -> one exam block (docs/EXAMS.md atoms) ---------- */
+const ctRes=(q,p)=>{ if(!p||/^(https?:|\/|data:)/.test(p)) return p; const d=q._file.slice(0,q._file.lastIndexOf('/')+1); return p.startsWith(d)?p:d+p; };
+const ctArt=(src,h)=>({t:'art',art:src,h:h||6});
+const ctBl=(a,f)=>`[[${String(a)}${f?':'+f:''}]]`;
+const ctLab=()=>isAr()?'none':'upper';   // Arabic papers do not letter the choices (A. B.)
+// the hidden places of a "type" / "letter" word (the same rule as qGapWord)
+function ctGaps(q){ const lw=q.letters&&q.letters[q.answer]!=null?String(q.letters[q.answer]):''; return q.gaps||(q.missing==null&&[...lw].length>1&&String(q.word).startsWith(lw)?[...lw].map((_,i)=>i):[q.missing||0]); }
+const ctWordWith=(w,gaps,mk)=>glyphs(String(w)).map((g,i)=>gaps.includes(i)?mk(g):g).join('');
+const CT_PAPER={
+  choice(u){ const q=u.list[0]; if(!q.options||q.answer==null) return null; const body=[]; if(q.pic) body.push(ctArt(q.pic,5)); body.push({t:'mcq',opts:q.options,answer:q.answer,labels:'none',style:q.options.every(o=>[...String(o)].length<=2)?'letters':'words'}); return {ask:q.lead||'',body}; },
+  mcq(u){ const q=u.list[0]; if(!q.options||q.answer==null) return null; const num_=q.options.every(o=>/^\s*[\d٠-٩]+\s*$/.test(String(o))); return {ask:q.stem||q.ask||'',body:[{t:'mcq',opts:q.options.map(String),answer:q.answer,labels:num_?'none':'upper',style:num_?'big':'words'}]}; },
+  pick(u){ const q=u.list[0]; if(!q.pics||q.answer==null) return null; return {ask:q.word||'',body:[{t:'mcq',opts:q.pics.map(p=>({art:p,h:5})),answer:q.answer,labels:ctLab()}]}; },
+  yesno(u){ const q=u.list[0], f=q.faces||(q.set&&q.set.faces), body=[]; if(q.pic) body.push(ctArt(q.pic,5)); body.push({t:'mcq',opts:f?['☺','☹']:['✔','✘'],answer:q.answer?0:1,labels:'none',style:'big'}); return {ask:q.word||'',body}; },
+  bigger(u){ const q=u.list[0]; if(!q.nums) return null; const t=q.find==='smaller'?Math.min(...q.nums):Math.max(...q.nums); return {body:[{t:'mcq',opts:q.nums.map(String),answer:q.nums.indexOf(t),labels:'none',style:'big'}]}; },
+  count(u){ const q=u.list[0]; if(!q.img||q.n==null) return null; const body=[ctArt(q.img,5)]; if(q.options) body.push({t:'mcq',opts:q.options.map(String),answer:q.options.map(Number).indexOf(+q.n),labels:'none',style:'big'}); else body.push({t:'text',text:ctBl(q.n,'box')}); return {body}; },
+  letter(u){ const q=u.list[0]; if(!q.letters||q.answer==null||!q.word) return null; const body=[]; if(q.pic) body.push(ctArt(q.pic,5)); body.push({t:'text',text:ctWordWith(q.word,ctGaps(q),()=>'＿'),style:'xbigtxt'},{t:'mcq',opts:q.letters,answer:q.answer,labels:'none',style:'letters'}); return {body}; },
+  vowel(u){ const q=u.list[0], ch=q.choices||(q.set&&q.set.choices); if(!ch||!q.pic||q.answer==null||ch.indexOf(q.answer)<0) return null; return {body:[ctArt(q.pic,5),{t:'mcq',opts:ch,answer:ch.indexOf(q.answer),labels:'none',style:'letters'}]}; },
+  check(u){ const q=u.list[0]; if(!q.words||!q.ok) return null; return {body:[{t:'mcq',opts:q.words,answer:q.ok,labels:ctLab(),stack:true}]}; },
+  type(u){ const q=u.list[0]; if(!q.word) return null; const body=[]; if(q.pic) body.push(ctArt(q.pic,5)); body.push({t:'text',text:ctWordWith(q.word,ctGaps(q),g=>ctBl(g,'box')),style:'xbigtxt'}); return {body,listen:!q.pic}; },
+  write(u){ const q=u.list[0]; if(!q.word) return null; const body=[]; if(q.pic) body.push(ctArt(q.pic,5)); if(q.chips&&q.chips.length) body.push({t:'text',text:'( '+q.chips.join(' - ')+' )',style:'xbigtxt'}); body.push({t:'text',text:ctBl(q.word,'wide')}); return {body,listen:!q.pic}; },
+  arrange(u){ const q=u.list[0]; if(!q.word||!q.scr) return null; const body=[]; if(q.pic) body.push(ctArt(q.pic,5)); body.push({t:'text',text:'( '+String(q.scr).split('').join(' - ')+' )',style:'xbigtxt'},{t:'text',text:ctBl(q.word,'wide')}); return {body}; },
+  cloze(u){ const q=u.list[0]; if(!q.text) return null; const body=[]; if(q.bank&&q.bank.length) body.push({t:'text',text:'( '+q.bank.join(' - ')+' )',style:'xbigtxt'}); body.push({t:'text',text:String(q.text).replace(/\n/g,'<br>')}); return {body}; },
+  bond(u){ const q=u.list[0]; if(q.whole==null||!q.parts||q.parts.length<2) return null; const [a,b]=q.parts; if(a==null&&b==null) return null; return {body:[{t:'bond',top:String(q.whole),l:a==null?ctBl(q.whole-b,'box'):String(a),r:b==null?ctBl(q.whole-a,'box'):String(b)}]}; },
+  mwrite(u){ const q=u.list[0]; if(!q.word) return null; const w=String(q.word), alt=w.replace(/\s+/g,''), body=[]; if(q.pics&&q.pics[0]) body.push(ctArt(q.pics[0],5)); body.push({t:'text',text:ctBl(w===alt?w:w+'|'+alt,'wide')}); return {ask:[q.ask,q.lead].filter(Boolean).join(' '),body}; },
+  order(u){ const q=u.list[0]; if(!q.chunks||q.chunks.length<2) return null; let w=ctShuffle(q.chunks); for(let k=0;k<6&&w.join('\u0001')===q.chunks.join('\u0001');k++) w=ctShuffle(q.chunks); const body=[]; if(q.img) body.push(ctArt(ctRes(q,q.img),5)); body.push({t:'order',words:w,answer:q.chunks.join(' '),end:q.end==null?'.':q.end}); return {body}; },
+  link(u){ const s=u.set, its=u.list.map(q=>s.items[q.k]).filter(Boolean); if(its.length<2) return null;
+    const A=its.map(it=>it.wpicSrc?{art:it.wpicSrc,w:6}:String(it.word)), B=its.map(it=>it.text2?String(it.text2):it.picSrc?{art:it.picSrc,w:6}:null); if(B.some(x=>!x)) return null;
+    let perm=its.map((_,i)=>i); for(let k=0;k<8;k++){ perm=ctShuffle(perm); if(perm.some((p,i)=>p!==i)) break; }
+    return {body:[{t:'link',dir:'v',a:A,b:perm.map(i=>B[i]),pairs:its.map((_,i)=>[i,perm.indexOf(i)])}]}; },
+  circle(u){ return ctBoard(u); }, match(u){ return ctBoard(u); }
+};
+function ctBoard(u){ const s=u.set, its=s.items, opts=its.map(it=>it.picSrc?{art:it.picSrc,h:4.5}:it.word?String(it.word):null); if(its.length<2||opts.some(o=>!o)) return null;
+  const ans=its.map((it,i)=>it.answer?i:-1).filter(i=>i>=0); if(!ans.length) return null;
+  return {ask:s.center?`( ${s.center} )`:'',body:[{t:'mcq',opts,answer:ans,labels:ctLab(),cols:Math.min(its.length,4)}]}; }
+// one exam block: the exercise's own header text + the question's own words, the picture, the answer place
+function ctBlock(u){
+  const f=CT_PAPER[u.set.type]; if(!f) return null; const b=f(u); if(!b||!b.body||!b.body.length) return null; const q=u.list[0], s=u.set;
+  let audio=null; const ak=q.askAudio&&!Array.isArray(q.askAudio)?ctRes(q,q.askAudio):null;
+  if(ak) audio=ak; else if((qListenQ(q)||b.listen)&&typeof q.audio==='string') audio=q.audio; else { const t=Array.isArray(s.taskSrc)?s.taskSrc[0]:s.taskSrc; if(t) audio=t; }
+  return {t:'q',text:[s.task,b.ask].filter(Boolean).join(' '),audio,body:b.body};
+}
+function ctPaper(blocks,de){
+  const arabicBar=isAr(), title=ctT('اختبار / مراجعة','Test / Review');
+  const pages=blocks.map((b,i)=>({title:i?'':title+' · '+SUBJECT.name,group:i+1,foot:1,style:arabicBar?'bar':'',blocks:[{...b,n:isAr()?num(i+1):String(i+1)}]}));   // one page per question: openExam (d.pack) packs them onto sheets by what fits
+  openExam({id:'ct:paper'},{title,data:{title,ratio:.707,virtual:true,pack:true,lang:de?'de':undefined,pages}},1);
+}
+;
 /* ===== js/exam-art.js ===== */
 /* EXAM PAPER ART — the little drawings printed on the exam papers (stars, apples, birds, ten-frames ...), drawn as SVG so they stay sharp and clean.
    An exam question uses one by name: "art":"apples:6" (name:param,param). Another file (.svg/.png/.jpg/.webp, path relative to the exam.json) works too.
@@ -4150,8 +4428,8 @@ const xNorm=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0
 async function openExam(lesson,ex,_ok){
   if(!_ok&&lockGuard(lesson,()=>openExam(lesson,ex,1))) return;   // js/coins.js
   stopAll(); vStop(); busy(true);
-  let d; try{ X.base=new URL(ex.file,location.href).href; d=await get(ex.file); if(ex.only) d={...d,pages:(d.pages||[]).filter((_,i)=>ex.only.includes(i))}; }catch(e){ busy(false); message('Oops!','This paper did not load. Check the internet and try again.'); return; }
-  await vpLoad(isAr()||d.lang==='de'?null:new URL('.',X.base).href);
+  let d; try{ X.base=new URL(ex.file||'',location.href).href; d=ex.data||await get(ex.file); if(ex.only&&!ex.data) d={...d,pages:(d.pages||[]).filter((_,i)=>ex.only.includes(i))}; }catch(e){ busy(false); message('Oops!','This paper did not load. Check the internet and try again.'); return; }
+  await vpLoad(isAr()||d.lang==='de'||d.virtual?null:new URL('.',X.base).href);   // a custom test (d.virtual, js/custom-test.js) has no voice pack: its recorded clips are on each question
   X.d=d; X.lesson=lesson; X.title=ex.title||d.title||'Exam'; X.qs=[]; X.pages=[]; X.links=[]; X.run++;
   const root=$('#xPages'); root.innerHTML='';
   (d.pages||[]).forEach((pg,i)=>root.append(xPage(pg,i,d)));
@@ -4159,7 +4437,7 @@ async function openExam(lesson,ex,_ok){
   // one button per assessment, ONE assessment on screen at a time: pages that share a "group" (the assessment number) stack under its button; no group = a page is its own assessment
   // button text is short: the number if the assessment is numbered ("Model 2" -> 2, "تقييم نهائي ٣" -> ٣), else its name; "tab" on the page overrides
   X.groups=[]; (d.pages||[]).forEach((p,i)=>{ const g=p.group!=null?String(p.group):'p'+i, k=X.groups.find(x=>x.g===g); if(k) k.pages.push(i); else X.groups.push({g,label:xTabLabel(p),pages:[i]}); });
-  X.stack=X.groups.length>1&&/\/data\/math(-ar)?\/exams\/wk-/.test(X.base);   // Math / الرياضيات weekly assessments with several models (A, B, C): the models follow each other on the page, no buttons (Ahmed 2026-11-16)
+  X.stack=X.groups.length>1&&(!!d.pack||/\/data\/math(-ar)?\/exams\/wk-/.test(X.base));   // d.pack = a custom test (js/custom-test.js): one page per question in the data, packed onto sheets by what fits   // Math / الرياضيات weekly assessments with several models (A, B, C): the models follow each other on the page, no buttons (Ahmed 2026-11-16)
   $('#xChips').innerHTML=X.groups.length>1&&!X.stack?X.groups.map((g,i)=>`<button class="pill cream xchip" data-i="${i}">${g.label}</button>`).join(''):'';
   $$('.xchip').forEach(b=>b.onclick=()=>xShow(+b.dataset.i));
   $$('img',root).forEach(i=>{ if(!i.complete) i.addEventListener('load',()=>{ clearTimeout(xFit.t2); xFit.t2=setTimeout(xFit,60); },{once:true}); });

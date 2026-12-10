@@ -745,6 +745,213 @@
   },
   {
    "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 20,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "choc",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich mag Schokolade. La, la, la, la, la.",
+       "a": "../../de-shared/q/ich-mag-schokolade-la-la-la-la-la.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Magst du Schokolade? Ja, ja, ja, ja, ja.",
+       "a": "../../de-shared/q/magst-du-schokolade-ja-ja-ja-ja-ja.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "ice",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich mag Eis und Pizza. La, la, la, la, la.",
+       "a": "../../de-shared/q/ich-mag-eis-und-pizza-la-la-la-la-la.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Magst du Eis und Pizza? Ja, ja, ja, ja, ja.",
+       "a": "../../de-shared/q/magst-du-eis-und-pizza-ja-ja-ja-ja-ja.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ],
+     "table": {
+      "pizza": 1
+     }
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "salad",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich mag Salat. La, la, la, la, la.",
+       "a": "../../de-shared/q/ich-mag-salat-la-la-la-la-la.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Magst du Salat? Ja, ja, ja, ja, ja.",
+       "a": "../../de-shared/q/magst-du-salat-ja-ja-ja-ja-ja.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "bread",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "pose": "hold",
+      "prop": "cake",
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich mag Brot und Kuchen. La, la, la, la, la.",
+       "a": "../../de-shared/q/ich-mag-brot-und-kuchen-la-la-la-la-la.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Magst du Brot und Kuchen? Ja, ja, ja, ja, ja.",
+       "a": "../../de-shared/q/magst-du-brot-und-kuchen-ja-ja-ja-ja-ja.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
    "task": "Dialog 3",
    "taskAudio": "../../de-shared/q/dialog-3.mp3",
    "book": "lesson",
@@ -1132,6 +1339,356 @@
      "audio": "../../de-shared/q/ich-mag-kaese.mp3",
      "pic": "../../pics/de-cheese.png",
      "askAudio": "../../de-shared/q/ask-68b5ffb62e.mp3"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Was mag Jana? Was mag Dino? Hör noch einmal und wähle.",
+   "taskAudio": "../../de-shared/q/was-mag-jana-was-mag-dino-hoer-noch-einmal-und-waehle.mp3",
+   "book": "bq",
+   "page": 19,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Jana",
+     "pic": "../../pics/de-icecream.png",
+     "options": [
+      "Jana",
+      "Dino",
+      "Jana und Dino"
+     ],
+     "answer": 0,
+     "ask": "Wer mag das?",
+     "audio": "../../de-shared/q/jana.mp3",
+     "askAudio": "../../de-shared/q/ask-314cf5cfd3.mp3"
+    },
+    {
+     "word": "Jana",
+     "pic": "../../pics/de-chocolate.png",
+     "options": [
+      "Jana",
+      "Dino",
+      "Jana und Dino"
+     ],
+     "answer": 0,
+     "ask": "Wer mag das?",
+     "audio": "../../de-shared/q/jana.mp3",
+     "askAudio": "../../de-shared/q/ask-314cf5cfd3.mp3"
+    },
+    {
+     "word": "Dino",
+     "pic": "../../pics/de-salad.png",
+     "options": [
+      "Jana",
+      "Dino",
+      "Jana und Dino"
+     ],
+     "answer": 1,
+     "ask": "Wer mag das?",
+     "audio": "../../de-shared/q/dino.mp3",
+     "askAudio": "../../de-shared/q/ask-314cf5cfd3.mp3"
+    },
+    {
+     "word": "Jana und Dino",
+     "pic": "../../pics/de-pizza.png",
+     "options": [
+      "Jana",
+      "Dino",
+      "Jana und Dino"
+     ],
+     "answer": 2,
+     "ask": "Wer mag das?",
+     "audio": "../../de-shared/q/jana-und-dino.mp3",
+     "askAudio": "../../de-shared/q/ask-314cf5cfd3.mp3"
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 20,
+   "ex": 1,
+   "items": [
+    {
+     "word": "Brot",
+     "ask": "Wo ist Brot?",
+     "askAudio": "../../de-shared/q/ask-fea189c41a.mp3",
+     "scene": "../../pics/de-k3-tisch.jpg",
+     "hot": [
+      [
+       18,
+       6,
+       18,
+       26
+      ]
+     ]
+    },
+    {
+     "word": "Salat",
+     "ask": "Wo ist Salat?",
+     "askAudio": "../../de-shared/q/ask-dbe60cb439.mp3",
+     "scene": "../../pics/de-k3-tisch.jpg",
+     "hot": [
+      [
+       43,
+       0,
+       13,
+       24
+      ]
+     ]
+    },
+    {
+     "word": "Pizza",
+     "ask": "Wo ist Pizza?",
+     "askAudio": "../../de-shared/q/ask-9b457b5e96.mp3",
+     "scene": "../../pics/de-k3-tisch.jpg",
+     "hot": [
+      [
+       61,
+       10,
+       26,
+       34
+      ]
+     ]
+    },
+    {
+     "word": "Kuchen",
+     "ask": "Wo ist Kuchen?",
+     "askAudio": "../../de-shared/q/ask-2d4c54999b.mp3",
+     "scene": "../../pics/de-k3-tisch.jpg",
+     "hot": [
+      [
+       8,
+       38,
+       26,
+       44
+      ]
+     ]
+    },
+    {
+     "word": "Eis",
+     "ask": "Wo ist Eis?",
+     "askAudio": "../../de-shared/q/ask-293b5e2a9e.mp3",
+     "scene": "../../pics/de-k3-tisch.jpg",
+     "hot": [
+      [
+       43,
+       66,
+       14,
+       22
+      ]
+     ]
+    },
+    {
+     "word": "Schokolade",
+     "ask": "Wo ist Schokolade?",
+     "askAudio": "../../de-shared/q/ask-a7e295a642.mp3",
+     "scene": "../../pics/de-k3-tisch.jpg",
+     "hot": [
+      [
+       63,
+       64,
+       19,
+       28
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Was passt? Hör zu und verbinde.",
+   "taskAudio": "../../de-shared/q/was-passt-hoer-zu-und-verbinde.mp3",
+   "book": "bq",
+   "page": 21,
+   "ex": 7,
+   "items": [
+    {
+     "word": "Ich auch.",
+     "wpic": "../../pics/de-k3-hund-kuchen.jpg",
+     "pic": "../../pics/de-k3-dino-auch.jpg"
+    },
+    {
+     "word": "Ich nicht.",
+     "wpic": "../../pics/de-k3-hund-brot.jpg",
+     "pic": "../../pics/de-k3-dino-nicht.jpg"
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu, sprich nach und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 22,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Käse",
+     "ask": "Wo ist Käse?",
+     "askAudio": "../../de-shared/q/ask-d2ce56bcf0.mp3",
+     "scene": "../../pics/de-k3-kuehlschrank.jpg",
+     "hot": [
+      [
+       0,
+       0,
+       49,
+       49
+      ]
+     ]
+    },
+    {
+     "word": "Joghurt",
+     "ask": "Wo ist Joghurt?",
+     "askAudio": "../../de-shared/q/ask-2d1bc6f0d2.mp3",
+     "scene": "../../pics/de-k3-kuehlschrank.jpg",
+     "hot": [
+      [
+       51,
+       0,
+       49,
+       49
+      ]
+     ]
+    },
+    {
+     "word": "Spinnen",
+     "ask": "Wo sind die Spinnen?",
+     "askAudio": "../../de-shared/q/ask-9448611f59.mp3",
+     "scene": "../../pics/de-k3-kuehlschrank.jpg",
+     "hot": [
+      [
+       0,
+       52,
+       100,
+       48
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 23,
+   "ex": 7,
+   "items": [
+    {
+     "word": "Salat",
+     "ask": "Wo ist Salat?",
+     "askAudio": "../../de-shared/q/ask-dbe60cb439.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       1,
+       1,
+       23,
+       47
+      ]
+     ]
+    },
+    {
+     "word": "Pizza",
+     "ask": "Wo ist Pizza?",
+     "askAudio": "../../de-shared/q/ask-9b457b5e96.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       26,
+       1,
+       23,
+       47
+      ]
+     ]
+    },
+    {
+     "word": "Schokolade",
+     "ask": "Wo ist Schokolade?",
+     "askAudio": "../../de-shared/q/ask-a7e295a642.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       51,
+       1,
+       23,
+       47
+      ]
+     ]
+    },
+    {
+     "word": "Eis",
+     "ask": "Wo ist Eis?",
+     "askAudio": "../../de-shared/q/ask-293b5e2a9e.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       76,
+       1,
+       23,
+       47
+      ]
+     ]
+    },
+    {
+     "word": "Kuchen",
+     "ask": "Wo ist Kuchen?",
+     "askAudio": "../../de-shared/q/ask-2d4c54999b.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       1,
+       51,
+       23,
+       47
+      ]
+     ]
+    },
+    {
+     "word": "Brot",
+     "ask": "Wo ist Brot?",
+     "askAudio": "../../de-shared/q/ask-fea189c41a.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       26,
+       51,
+       23,
+       47
+      ]
+     ]
+    },
+    {
+     "word": "Joghurt",
+     "ask": "Wo ist Joghurt?",
+     "askAudio": "../../de-shared/q/ask-2d1bc6f0d2.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       51,
+       51,
+       23,
+       47
+      ]
+     ]
+    },
+    {
+     "word": "Käse",
+     "ask": "Wo ist Käse?",
+     "askAudio": "../../de-shared/q/ask-d2ce56bcf0.mp3",
+     "scene": "../../pics/de-k3-raten.jpg",
+     "hot": [
+      [
+       76,
+       51,
+       23,
+       47
+      ]
+     ]
     }
    ]
   }

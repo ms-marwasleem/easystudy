@@ -40,7 +40,8 @@
    ],
    "audio": {
     "word": "../u5l1/words/longer.mp3"
-   }
+   },
+   "anim": "g-cmplong"
   },
   {
    "word": "shorter",

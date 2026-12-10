@@ -162,7 +162,8 @@
    "audio": {
     "word": "words/hands.mp3",
     "ar": "../../ar-meanings/ea0121e0c7.mp3"
-   }
+   },
+   "anim": "g-hands"
   },
   {
    "word": "house",
@@ -193,7 +194,8 @@
    "audio": {
     "word": "../u1l3/words/house.mp3",
     "ar": "../../arabic/u2l3/words/bayt.mp3"
-   }
+   },
+   "anim": "g-house"
   },
   {
    "word": "door",

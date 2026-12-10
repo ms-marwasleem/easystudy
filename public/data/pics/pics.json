@@ -4377,11 +4377,27 @@
    "kind": "cut",
    "cut": true
   },
+  "colour-cloud-black": {
+   "file": "colour-cloud-black.png",
+   "tags": [],
+   "w": 480,
+   "h": 355,
+   "kind": "cut",
+   "cut": true
+  },
   "colour-cloud-blue": {
    "file": "colour-cloud-blue.png",
    "tags": [],
    "w": 480,
    "h": 356,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-brown": {
+   "file": "colour-cloud-brown.png",
+   "tags": [],
+   "w": 480,
+   "h": 355,
    "kind": "cut",
    "cut": true
   },
@@ -4406,6 +4422,14 @@
    "tags": [],
    "w": 480,
    "h": 356,
+   "kind": "cut",
+   "cut": true
+  },
+  "colour-cloud-pink": {
+   "file": "colour-cloud-pink.png",
+   "tags": [],
+   "w": 480,
+   "h": 355,
    "kind": "cut",
    "cut": true
   },
@@ -5156,6 +5180,390 @@
    "kind": "photo",
    "cut": false
   },
+  "de-k3-dino-auch": {
+   "file": "de-k3-dino-auch.jpg",
+   "tags": [],
+   "w": 509,
+   "h": 440,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-dino-nicht": {
+   "file": "de-k3-dino-nicht.jpg",
+   "tags": [],
+   "w": 509,
+   "h": 432,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-hund-brot": {
+   "file": "de-k3-hund-brot.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 401,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-hund-kuchen": {
+   "file": "de-k3-hund-kuchen.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 403,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-kuehlschrank": {
+   "file": "de-k3-kuehlschrank.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 415,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-raten": {
+   "file": "de-k3-raten.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 285,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-tisch": {
+   "file": "de-k3-tisch.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 245,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k4-spiel": {
+   "file": "de-k4-spiel.jpg",
+   "tags": [],
+   "w": 489,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k4-zahlen": {
+   "file": "de-k4-zahlen.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 107,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k5-lied": {
+   "file": "de-k5-lied.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 290,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k5-seesaw": {
+   "file": "de-k5-seesaw.png",
+   "tags": [],
+   "w": 480,
+   "h": 249,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-slide": {
+   "file": "de-k5-slide.png",
+   "tags": [],
+   "w": 480,
+   "h": 459,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-spielplatz": {
+   "file": "de-k5-spielplatz.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 255,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k5-sport": {
+   "file": "de-k5-sport.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 144,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k5-swing": {
+   "file": "de-k5-swing.png",
+   "tags": [],
+   "w": 480,
+   "h": 335,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-v-huepfe": {
+   "file": "de-k5-v-huepfe.png",
+   "tags": [],
+   "w": 264,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-v-klettere": {
+   "file": "de-k5-v-klettere.png",
+   "tags": [],
+   "w": 480,
+   "h": 400,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-v-male": {
+   "file": "de-k5-v-male.png",
+   "tags": [],
+   "w": 394,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-v-renne": {
+   "file": "de-k5-v-renne.png",
+   "tags": [],
+   "w": 289,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-v-rutsche": {
+   "file": "de-k5-v-rutsche.png",
+   "tags": [],
+   "w": 453,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-v-schaukle": {
+   "file": "de-k5-v-schaukle.png",
+   "tags": [],
+   "w": 276,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k5-v-wippe": {
+   "file": "de-k5-v-wippe.png",
+   "tags": [],
+   "w": 384,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k6-geschichte": {
+   "file": "de-k6-geschichte.jpg",
+   "tags": [],
+   "w": 477,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k6-personen": {
+   "file": "de-k6-personen.jpg",
+   "tags": [],
+   "w": 563,
+   "h": 226,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k6-v-bruder": {
+   "file": "de-k6-v-bruder.jpg",
+   "tags": [],
+   "w": 126,
+   "h": 222,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k6-v-mutter": {
+   "file": "de-k6-v-mutter.jpg",
+   "tags": [],
+   "w": 130,
+   "h": 222,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k6-v-oma": {
+   "file": "de-k6-v-oma.jpg",
+   "tags": [],
+   "w": 336,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k6-v-opa": {
+   "file": "de-k6-v-opa.jpg",
+   "tags": [],
+   "w": 336,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k6-v-schwester": {
+   "file": "de-k6-v-schwester.jpg",
+   "tags": [],
+   "w": 134,
+   "h": 228,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k6-v-vater": {
+   "file": "de-k6-v-vater.jpg",
+   "tags": [],
+   "w": 128,
+   "h": 222,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-c-schwarzweiss": {
+   "file": "de-k7-c-schwarzweiss.png",
+   "tags": [],
+   "w": 480,
+   "h": 222,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k7-fotos": {
+   "file": "de-k7-fotos.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 165,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-l-baer": {
+   "file": "de-k7-l-baer.jpg",
+   "tags": [],
+   "w": 320,
+   "h": 240,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-l-dino": {
+   "file": "de-k7-l-dino.jpg",
+   "tags": [],
+   "w": 235,
+   "h": 252,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-l-flamingo": {
+   "file": "de-k7-l-flamingo.jpg",
+   "tags": [],
+   "w": 200,
+   "h": 267,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-l-zebra": {
+   "file": "de-k7-l-zebra.jpg",
+   "tags": [],
+   "w": 295,
+   "h": 235,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-szene": {
+   "file": "de-k7-szene.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 482,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-tiere": {
+   "file": "de-k7-tiere.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 154,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k7-v-flamingo": {
+   "file": "de-k7-v-flamingo.png",
+   "tags": [],
+   "w": 275,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k7-v-robbe": {
+   "file": "de-k7-v-robbe.png",
+   "tags": [],
+   "w": 480,
+   "h": 321,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k7-v-zebra": {
+   "file": "de-k7-v-zebra.png",
+   "tags": [],
+   "w": 478,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k8-dino": {
+   "file": "de-k8-dino.jpg",
+   "tags": [],
+   "w": 490,
+   "h": 450,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k8-finger3": {
+   "file": "de-k8-finger3.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 228,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k8-koerper": {
+   "file": "de-k8-koerper.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 200,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k8-paare": {
+   "file": "de-k8-paare.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 184,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k8-szene": {
+   "file": "de-k8-szene.jpg",
+   "tags": [],
+   "w": 420,
+   "h": 312,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k8-v-bein": {
+   "file": "de-k8-v-bein.png",
+   "tags": [],
+   "w": 115,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "de-k8-v-finger": {
+   "file": "de-k8-v-finger.png",
+   "tags": [],
+   "w": 238,
+   "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
   "de-lion": {
    "file": "de-lion.png",
    "w": 480,
@@ -5281,6 +5689,22 @@
    "tags": [],
    "w": 1000,
    "h": 200,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-scene-u6": {
+   "file": "de-scene-u6.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 188,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-scene-u7": {
+   "file": "de-scene-u7.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 175,
    "kind": "photo",
    "cut": false
   },
@@ -6056,6 +6480,14 @@
    "kind": "cut",
    "cut": true
   },
+  "falcons": {
+   "file": "falcons.png",
+   "tags": [],
+   "w": 480,
+   "h": 309,
+   "kind": "cut",
+   "cut": true
+  },
   "fam-amira": {
    "file": "fam-amira.jpg",
    "tags": [],
@@ -6183,7 +6615,7 @@
   },
   "father": {
    "file": "father.png",
-   "w": 376,
+   "w": 397,
    "h": 480,
    "cut": true,
    "tags": [
@@ -6192,14 +6624,6 @@
    ],
    "from": "../../../../tmp/claude-0/-home-claude/b9e30832-4798-5b04-88b6-949e2106e7e5/scratchpad/src/b-044.png",
    "kind": "cut"
-  },
-  "father-daughter": {
-   "file": "father-daughter.png",
-   "tags": [],
-   "w": 397,
-   "h": 480,
-   "kind": "cut",
-   "cut": true
   },
   "fatman": {
    "file": "fatman.png",
@@ -6977,7 +7401,7 @@
   },
   "grandfather": {
    "file": "grandfather.png",
-   "w": 308,
+   "w": 302,
    "h": 480,
    "cut": true,
    "tags": [
@@ -7529,6 +7953,14 @@
    "tags": [],
    "w": 473,
    "h": 480,
+   "kind": "cut",
+   "cut": true
+  },
+  "hyenas": {
+   "file": "hyenas.png",
+   "tags": [],
+   "w": 480,
+   "h": 292,
    "kind": "cut",
    "cut": true
   },
@@ -12433,6 +12865,14 @@
    ],
    "from": "../../../tmp/nat/n-000.jpg",
    "kind": "cut"
+  },
+  "ships-3": {
+   "file": "ships-3.png",
+   "tags": [],
+   "w": 480,
+   "h": 207,
+   "kind": "cut",
+   "cut": true
   },
   "shirt": {
    "file": "shirt.png",

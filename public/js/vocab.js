@@ -214,6 +214,7 @@ function vWrite(){
   inp.addEventListener('blur',()=>{ const w=$('.vword'); if(w) w.classList.remove('focus'); });
   const cur=()=>boxes.forEach((b,i)=>b.classList.toggle('cur',i===vs.pos));
   cur(); fitWord(); inp.focus({preventScroll:true});   // open the keyboard straight away (an iPhone/iPad only allows it right after a tap, e.g. on Write)
+  setTimeout(()=>{ if(vs.mode==='write'&&run===vs.run) wsUmlaut(inp,$('.vword'),v.word); },0);   // after fitWord, so the line never counts in the word's width
   showHint($('.vword .lt.hid.cur')||$('.vword .lt.hid')||$('.vword'),LESSON.hints&&LESSON.hints.vocabWrite,600,'vocabWrite');
   inp.addEventListener('input',()=>{
     hideHint(); const val=inp.value.replace(/\s/g,'');

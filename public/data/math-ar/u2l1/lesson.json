@@ -31,7 +31,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/e7af6ad9e8.mp3"
-   }
+   },
+   "anim": "g-pos1"
   },
   {
    "word": "الثاني",
@@ -48,7 +49,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/39321e817f.mp3"
-   }
+   },
+   "anim": "g-pos2"
   },
   {
    "word": "الثالث",
@@ -69,7 +71,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/c3e1b4edd4.mp3"
-   }
+   },
+   "anim": "g-pos3"
   },
   {
    "word": "الرابع",
@@ -90,7 +93,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/50ed003430.mp3"
-   }
+   },
+   "anim": "g-pos4"
   },
   {
    "word": "الخامس",
@@ -111,7 +115,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/5fad8aa224.mp3"
-   }
+   },
+   "anim": "g-pos5"
   },
   {
    "word": "السادس",
@@ -132,7 +137,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/45d8094bf9.mp3"
-   }
+   },
+   "anim": "g-pos6"
   },
   {
    "word": "السابع",
@@ -153,7 +159,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/ef114d4296.mp3"
-   }
+   },
+   "anim": "g-pos7"
   },
   {
    "word": "الثامن",
@@ -174,7 +181,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/2db27d05d3.mp3"
-   }
+   },
+   "anim": "g-pos8"
   },
   {
    "word": "التاسع",
@@ -195,7 +203,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/3bcce3aeea.mp3"
-   }
+   },
+   "anim": "g-pos9"
   },
   {
    "word": "العاشر",
@@ -216,7 +225,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/20024c5464.mp3"
-   }
+   },
+   "anim": "g-pos10"
   }
  ],
  "tabs": [

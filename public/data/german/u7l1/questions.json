@@ -1,0 +1,998 @@
+{
+ "sets": [
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 37,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 170,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 330,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "photo1",
+       "x": 170,
+       "y": 298,
+       "s": 0.98,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist mein Opa.",
+       "a": "../../de-shared/q/das-ist-mein-opa.mp3",
+       "at": [
+        42,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 170,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 330,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "photo2",
+       "x": 170,
+       "y": 298,
+       "s": 0.98,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist meine Oma.",
+       "a": "../../de-shared/q/das-ist-meine-oma.mp3",
+       "at": [
+        42,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 170,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 330,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "photo3",
+       "x": 170,
+       "y": 298,
+       "s": 0.98,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Und das bin ich.",
+       "a": "../../de-shared/q/und-das-bin-ich.mp3",
+       "at": [
+        42,
+        10
+       ],
+       "m": {
+        "girl": "happy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 38,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 320,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 80,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "p_mutter",
+       "x": 170,
+       "y": 292,
+       "s": 0.62,
+       "layer": "back"
+      },
+      {
+       "k": "p_vater",
+       "x": 235,
+       "y": 292,
+       "s": 0.62,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist meine Mutter und das ist mein Vater.",
+       "a": "../../de-shared/q/das-ist-meine-mutter-und-das-ist-mein-vater.mp3",
+       "at": [
+        56,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Und wer ist das?",
+       "a": "../../de-shared/q/und-wer-ist-das.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 320,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 80,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "p_oma",
+       "x": 170,
+       "y": 292,
+       "s": 0.62,
+       "layer": "back"
+      },
+      {
+       "k": "p_opa",
+       "x": 235,
+       "y": 292,
+       "s": 0.62,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist meine Oma und das ist mein Opa.",
+       "a": "../../de-shared/q/das-ist-meine-oma-und-das-ist-mein-opa.mp3",
+       "at": [
+        56,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Und wer ist das?",
+       "a": "../../de-shared/q/und-wer-ist-das.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 320,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 80,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "p_schwester",
+       "x": 170,
+       "y": 292,
+       "s": 0.62,
+       "layer": "back"
+      },
+      {
+       "k": "p_bruder",
+       "x": 235,
+       "y": 292,
+       "s": 0.62,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist meine Schwester und das ist mein Bruder.",
+       "a": "../../de-shared/q/das-ist-meine-schwester-und-das-ist-mein-bruder.mp3",
+       "at": [
+        56,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Und wer ist das?",
+       "a": "../../de-shared/q/und-wer-ist-das.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 40,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 90,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 332,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "extras": [
+      {
+       "k": "dposter",
+       "x": 215,
+       "y": 292,
+       "s": 1.05,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Wer ist das, Dino?",
+       "a": "../../de-shared/q/wer-ist-das-dino.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Das ist mein Bruder.",
+       "a": "../../de-shared/q/das-ist-mein-bruder.mp3",
+       "at": [
+        72,
+        40
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 90,
+      "pose": "point",
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 332,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "extras": [
+      {
+       "k": "dposter",
+       "x": 215,
+       "y": 292,
+       "s": 1.05,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Aha. Und das? Wer ist das?",
+       "a": "../../de-shared/q/aha-und-das-wer-ist-das.mp3",
+       "at": [
+        34,
+        10
+       ],
+       "m": {
+        "girl": "wow",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Das ist auch mein Bruder.",
+       "a": "../../de-shared/q/das-ist-auch-mein-bruder.mp3",
+       "at": [
+        72,
+        40
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "wow"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 90,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 332,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "dposter",
+       "x": 215,
+       "y": 292,
+       "s": 1.05,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Und das ist meine Schwester.",
+       "a": "../../de-shared/q/und-das-ist-meine-schwester.mp3",
+       "at": [
+        66,
+        14
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 90,
+      "pose": "point",
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 332,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "extras": [
+      {
+       "k": "dposter",
+       "x": 215,
+       "y": 292,
+       "s": 1.05,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Und wie heißt dein Bruder?",
+       "a": "../../de-shared/q/und-wie-heisst-dein-bruder.mp3",
+       "at": [
+        32,
+        10
+       ],
+       "m": {
+        "girl": "happy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Er heißt Dino. Und er heißt Dino. Er heißt Dino. Er heißt Dino. Er heißt Dino. Und er heißt auch Dino.",
+       "a": "../../de-shared/q/er-heisst-dino-und-er-heisst-dino-er-heisst-dino-er-heisst-dino-er-heisst-dino-und-er-heisst-auch-dino.mp3",
+       "at": [
+        62,
+        40
+       ],
+       "w": 72,
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 200,
+      "mood": "eek"
+     },
+     "dino": false,
+     "beats": []
+    },
+    {
+     "bg": "playroom",
+     "girl": {
+      "x": 90,
+      "pose": "point",
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 332,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "dposter",
+       "x": 215,
+       "y": 292,
+       "s": 1.05,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Und wie heißt deine Schwester? Auch Dino?",
+       "a": "../../de-shared/q/und-wie-heisst-deine-schwester-auch-dino.mp3",
+       "at": [
+        40,
+        10
+       ],
+       "m": {
+        "girl": "wow",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Nein, meine Schwester heißt Dina.",
+       "a": "../../de-shared/q/nein-meine-schwester-heisst-dina.mp3",
+       "at": [
+        68,
+        44
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "wow"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 41,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 330,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 80,
+      "mood": "joy"
+     },
+     "kids": {
+      "ben": {
+       "look": "boy",
+       "s": 0.62,
+       "x": 165,
+       "fy": 240,
+       "mood": "joy"
+      },
+      "tina": {
+       "look": "friend",
+       "s": 0.8,
+       "x": 222,
+       "mood": "joy"
+      }
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "1 und 2 und 3.",
+       "a": "../../de-shared/q/1-und-2-und-3.mp3",
+       "at": [
+        60,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Meine Mutter heißt Danai.",
+       "a": "../../de-shared/q/meine-mutter-heisst-danai.mp3",
+       "at": [
+        60,
+        28
+       ],
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 330,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 80,
+      "mood": "joy"
+     },
+     "kids": {
+      "ben": {
+       "look": "boy",
+       "s": 0.62,
+       "x": 165,
+       "fy": 240,
+       "mood": "joy"
+      },
+      "tina": {
+       "look": "friend",
+       "s": 0.8,
+       "x": 222,
+       "mood": "joy"
+      }
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Deine Mutter heißt Marlen.",
+       "a": "../../de-shared/q/deine-mutter-heisst-marlen.mp3",
+       "at": [
+        30,
+        10
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 330,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 80,
+      "mood": "joy"
+     },
+     "kids": {
+      "ben": {
+       "look": "boy",
+       "s": 0.62,
+       "x": 165,
+       "fy": 240,
+       "mood": "joy"
+      },
+      "tina": {
+       "look": "friend",
+       "s": 0.8,
+       "x": 222,
+       "mood": "joy"
+      }
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Und du musst gehen.",
+       "a": "../../de-shared/q/und-du-musst-gehen.mp3",
+       "at": [
+        62,
+        10
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Oh!",
+       "a": "../../de-shared/q/oh.mp3",
+       "at": [
+        24,
+        30
+       ],
+       "m": {
+        "dino": "wow"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Was sagt Jana? Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/was-sagt-jana-hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 37,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Das ist mein Vater.",
+     "ask": "Wo hörst du: Das ist mein Vater?",
+     "askAudio": "../../de-shared/q/ask-91e0f76645.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       1.5,
+       0,
+       21,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Das ist meine Mutter.",
+     "ask": "Wo hörst du: Das ist meine Mutter?",
+     "askAudio": "../../de-shared/q/ask-75155b1ace.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       25,
+       0,
+       22,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Das ist mein Bruder.",
+     "ask": "Wo hörst du: Das ist mein Bruder?",
+     "askAudio": "../../de-shared/q/ask-991879a0f1.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       50,
+       0,
+       22,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Das ist meine Schwester.",
+     "ask": "Wo hörst du: Das ist meine Schwester?",
+     "askAudio": "../../de-shared/q/ask-076f4d8b3f.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       76,
+       0,
+       22,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu, sprich nach und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 37,
+   "ex": 3,
+   "items": [
+    {
+     "word": "Vater",
+     "ask": "Wo ist Vater?",
+     "askAudio": "../../de-shared/q/ask-6d165b002b.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       1.5,
+       0,
+       21,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Mutter",
+     "ask": "Wo ist Mutter?",
+     "askAudio": "../../de-shared/q/ask-a7d8456d04.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       25,
+       0,
+       22,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Bruder",
+     "ask": "Wo ist Bruder?",
+     "askAudio": "../../de-shared/q/ask-cd72235e8c.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       50,
+       0,
+       22,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Schwester",
+     "ask": "Wo ist Schwester?",
+     "askAudio": "../../de-shared/q/ask-1518843dfa.mp3",
+     "scene": "../../pics/de-k6-personen.jpg",
+     "hot": [
+      [
+       76,
+       0,
+       22,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Welches Bild passt? Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/welches-bild-passt-hoer-zu-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 40,
+   "ex": 1,
+   "items": [
+    {
+     "word": "Das ist mein Bruder.",
+     "ask": "Wo hörst du: Das ist mein Bruder?",
+     "askAudio": "../../de-shared/q/ask-991879a0f1.mp3",
+     "scene": "../../pics/de-k6-geschichte.jpg",
+     "hot": [
+      [
+       1,
+       0,
+       48,
+       32.5
+      ]
+     ]
+    },
+    {
+     "word": "Das ist auch mein Bruder.",
+     "ask": "Wo hörst du: Das ist auch mein Bruder?",
+     "askAudio": "../../de-shared/q/ask-75e20d867b.mp3",
+     "scene": "../../pics/de-k6-geschichte.jpg",
+     "hot": [
+      [
+       51,
+       0,
+       48,
+       32.5
+      ]
+     ]
+    },
+    {
+     "word": "Und das ist meine Schwester.",
+     "ask": "Wo hörst du: Und das ist meine Schwester?",
+     "askAudio": "../../de-shared/q/ask-d43d7aa0bc.mp3",
+     "scene": "../../pics/de-k6-geschichte.jpg",
+     "hot": [
+      [
+       1,
+       33.8,
+       48,
+       32.5
+      ]
+     ]
+    },
+    {
+     "word": "Und wie heißt dein Bruder?",
+     "ask": "Wo hörst du: Und wie heißt dein Bruder?",
+     "askAudio": "../../de-shared/q/ask-6512f60e5c.mp3",
+     "scene": "../../pics/de-k6-geschichte.jpg",
+     "hot": [
+      [
+       51,
+       33.8,
+       48,
+       32.5
+      ]
+     ]
+    },
+    {
+     "word": "Nein, meine Schwester heißt Dina.",
+     "ask": "Wo hörst du: Nein, meine Schwester heißt Dina?",
+     "askAudio": "../../de-shared/q/ask-642626212b.mp3",
+     "scene": "../../pics/de-k6-geschichte.jpg",
+     "hot": [
+      [
+       51,
+       67.2,
+       48,
+       32.8
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

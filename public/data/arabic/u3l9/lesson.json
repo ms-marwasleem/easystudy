@@ -227,7 +227,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-zufr"
   },
   {
    "word": "ظُرُوف",
@@ -274,7 +275,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-looker"
   },
   {
    "word": "ظِلّ",
@@ -293,7 +295,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-shadow"
   },
   {
    "word": "حَظِيرَة",
@@ -367,7 +370,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-bone"
   },
   {
    "word": "مُظْلِم",
@@ -390,7 +394,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-dark"
   },
   {
    "word": "عَظْم",

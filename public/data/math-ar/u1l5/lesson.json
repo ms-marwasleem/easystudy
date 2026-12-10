@@ -27,7 +27,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/aa58e3f451.mp3"
-   }
+   },
+   "anim": "g-num6"
   },
   {
    "word": "سبعة",
@@ -48,7 +49,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/af472ea0bb.mp3"
-   }
+   },
+   "anim": "g-num7"
   },
   {
    "word": "ثمانية",
@@ -77,7 +79,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/9aa73bb6e5.mp3"
-   }
+   },
+   "anim": "g-num8"
   },
   {
    "word": "تسعة",
@@ -98,7 +101,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/9ac1436afd.mp3"
-   }
+   },
+   "anim": "g-num9"
   },
   {
    "word": "عشرة",
@@ -123,7 +127,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/00aaa8ea55.mp3"
-   }
+   },
+   "anim": "g-num10"
   }
  ],
  "tabs": [

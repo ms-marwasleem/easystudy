@@ -398,7 +398,7 @@ const HORSE_INNER = `<g id="shAll"><ellipse cx="104" cy="176" rx="72" ry="6" fil
     <path id="shSmile" d="M190 83Q198 86 205 80" stroke="#6b3412" stroke-width="2" fill="none" stroke-linecap="round"/>
     <g id="shMouth" opacity="0"><path d="M188 80L206 68L212 80L198 92Z" fill="#7d1f2a"/><path d="M190 80L206 70L208 74L194 84Z" fill="#fff"/><ellipse cx="203" cy="82" rx="6" ry="3" transform="rotate(-30 203 82)" fill="#ff8fa0"/></g>`)}
   </g>`;
-const KN = id => part(id, 115, 0, `<rect x="106" y="-134" width="18" height="40" rx="6" fill="#8a5226" stroke="#4a2a0a" stroke-width="3"/><path d="M104 -96H126L124 -4Q115 8 106 -4Z" fill="#e8f0fa" stroke="#6b7686" stroke-width="3" stroke-linejoin="round"/><path d="M112 -90V-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`);
+const KN = id => part(id, 115, 0, `<rect x="106" y="-134" width="18" height="40" rx="6" fill="#8a5226" stroke="#4a2a0a" stroke-width="3"/><path d="M104 -96H126L124 -4Q115 8 106 -4Z" fill="#e8f0fa" stroke="#6b7686" stroke-width="3" stroke-linejoin="round"/><path d="M112 -90V-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`).replace('class="pt"', 'class="pt" opacity="0"');
 // knife chops down the middle of fruit/veg `x`, from tip y0 to y1; returns the end time
 function chop(root, tl, kn, line, t, y0, y1, A) {
   tl.set(kn, { opacity: 1, y: y0 }, t).call(() => A('s-slice'), null, t).to(kn, { y: y1, duration: .45, ease: 'power2.in' }, t).set(line, { opacity: 1 }, t + .05).to(line, { scaleY: 1, duration: .45, ease: 'power2.in' }, t + .05)
@@ -693,7 +693,7 @@ W.potato = {
   svg: () => `<svg viewBox="0 0 230 200" overflow="visible"><defs><clipPath id="ptCl"><rect id="ptCr" x="40" y="60" width="150" height="130"/></clipPath></defs>${SHW(78)}
   <path d="M42 120Q40 76 100 72Q168 66 188 112Q196 160 140 176Q70 188 42 120Z" fill="#f4dc7a" stroke="#c8a22a" stroke-width="3.5"/>
   <g clip-path="url(#ptCl)"><path d="M42 120Q40 76 100 72Q168 66 188 112Q196 160 140 176Q70 188 42 120Z" fill="#b87a3a" stroke="#7a4a1a" stroke-width="3.5"/><g fill="#7a4a1a"><circle cx="86" cy="108" r="4"/><circle cx="130" cy="94" r="3.5"/><circle cx="150" cy="140" r="4"/><circle cx="96" cy="150" r="3.5"/></g></g>
-  <g id="ptPl"><rect x="-4" y="-34" width="10" height="38" rx="3" fill="#7a4a24"/><path d="M-12 4H14V16H-12Z" fill="#cfd8e4" stroke="#6a7a8e" stroke-width="2.5"/></g></svg>`,
+  <g id="ptPl" opacity="0"><rect x="-4" y="-34" width="10" height="38" rx="3" fill="#7a4a24"/><path d="M-12 4H14V16H-12Z" fill="#cfd8e4" stroke="#6a7a8e" stroke-width="2.5"/></g></svg>`,
   build(root, A) {
     const tl = gsap.timeline({ paused: true }), $ = s => root.querySelector(s); const cr = $('#ptCr'), pl = $('#ptPl'); gsap.set(pl, { x: 36, y: 86, opacity: 0 });
     tl.set(pl, { opacity: 1 }, .3).call(() => A('s-slice'), null, .4).to(pl, { x: 190, duration: 2, ease: 'none' }, .4).to(cr, { attr: { x: 190, width: 0 }, duration: 2, ease: 'none' }, .4).to(pl, { opacity: 0, duration: .2 }, 2.5);
@@ -770,7 +770,7 @@ W.fly = {
 W.shield = {
   svg: () => `<svg viewBox="0 0 230 200" overflow="visible">${SHW(60)}
   <g id="shdAll"><path d="M115 30Q150 46 176 44Q176 120 115 176Q54 120 54 44Q80 46 115 30Z" fill="#3a6fd8" stroke="#1f3f8a" stroke-width="4" stroke-linejoin="round"/><path d="M115 30V176" stroke="#1f3f8a" stroke-width="3"/><path d="M115 30Q150 46 176 44Q176 80 160 110H115Z" fill="#e8483a" opacity=".9"/><path d="M115 30Q80 46 54 44Q54 80 70 110H115Z" fill="#ffd23f" opacity=".95"/><path d="M115 110H160Q146 140 115 176Z" fill="#ffd23f" opacity=".95"/><path d="M115 110H70Q84 140 115 176Z" fill="#e8483a" opacity=".9"/><path d="M115 30Q150 46 176 44Q176 120 115 176Q54 120 54 44Q80 46 115 30Z" fill="none" stroke="#1f3f8a" stroke-width="4"/><circle cx="115" cy="108" r="14" fill="#c8d0dc" stroke="#6a7a8e" stroke-width="3.5"/></g>
-  <g id="shdSw"><rect x="-4" y="-120" width="8" height="90" fill="#e9eff6" stroke="#6a7a8e" stroke-width="2.5"/><rect x="-16" y="-30" width="32" height="8" rx="3" fill="#ffd23f" stroke="#a8700a" stroke-width="2.5"/><rect x="-4" y="-22" width="8" height="26" fill="#7a4a24"/></g></svg>`,
+  <g id="shdSw" opacity="0"><rect x="-4" y="-120" width="8" height="90" fill="#e9eff6" stroke="#6a7a8e" stroke-width="2.5"/><rect x="-16" y="-30" width="32" height="8" rx="3" fill="#ffd23f" stroke="#a8700a" stroke-width="2.5"/><rect x="-4" y="-22" width="8" height="26" fill="#7a4a24"/></g></svg>`,
   build(root, A) {
     const tl = gsap.timeline({ paused: true }), $ = s => root.querySelector(s); const all = $('#shdAll'), sw = $('#shdSw'); gsap.set(all, { svgOrigin: '115 176' }); gsap.set(sw, { x: 30, y: 60, rotation: 70, opacity: 0, svgOrigin: '30 60' });
     [0, 1].forEach(i => { const t = .4 + i * 1.3; tl.set(sw, { opacity: 1, rotation: 70 + 0, x: 30, y: 60 }, t - .05).to(sw, { rotation: 120, x: 76, y: 80, duration: .15, ease: 'power3.in' }, t).call(() => A('c-clang'), null, t + .14).to(all, { x: 6, rotation: 4, duration: .06, repeat: 3, yoyo: true }, t + .15).to(sw, { rotation: 30, x: 20, y: 40, opacity: 0, duration: .35 }, t + .3); sparkles(root, tl, t + .14, 74, 80, 5, '#fff3a0', 18); });

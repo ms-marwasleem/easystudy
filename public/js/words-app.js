@@ -1,4 +1,4 @@
-const EW_BUILD='4692aaccba';
+const EW_BUILD='406829b67d';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -379,7 +379,8 @@ const PARTS=Object.entries(TABDEF).map(([k,d])=>[k,d.part||d.bar]);   // names g
 
 // the star waits until the last sound of the lesson / question has finished (no overlap), at most 6 s
 const _awP={};
-function award(id,part){ if(part==='read'&&typeof SUBJECT!=='undefined'&&SUBJECT&&/^math/.test(SUBJECT.id)){ if((STARS[id]&&STARS[id][part])||_awP[id]) return; _awP[id]=1; setTimeout(()=>{ delete _awP[id]; },20000); }   // Math listening lesson: ONE star, once; replaying the audio never gives it again
+function award(id,part){ if(typeof ctAward==='function'&&ctAward(id)) return;   // the custom test (js/custom-test.js) earns no stars: it only says well done
+  if(part==='read'&&typeof SUBJECT!=='undefined'&&SUBJECT&&/^math/.test(SUBJECT.id)){ if((STARS[id]&&STARS[id][part])||_awP[id]) return; _awP[id]=1; setTimeout(()=>{ delete _awP[id]; },20000); }   // Math listening lesson: ONE star, once; replaying the audio never gives it again
   const t0=Date.now(), busyNow=()=>{ try{ return !!(vs.src||(player&&player.run)||speechSynthesis.speaking); }catch(e){ return false; } };
   const wait=()=>{ if(busyNow()&&Date.now()-t0<6000) return setTimeout(wait,150); setTimeout(()=>awardNow(id,part),Date.now()-t0>400?250:0); }; setTimeout(wait,250); }   // short first pause: a sound that was only just started is not playing yet
 function awardNow(id,part){
@@ -441,9 +442,9 @@ const sameLetter=(a,b)=>{ const n=c=>arBase(c).replace(/[أإآٱ]/g,'ا').repla
 const num=n=>isAr()?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
 // the direction of the subject's screens is set ONCE, here: languages left-to-right, Arabic right-to-left (course.json "rtl").
 // Everything inside follows it (logical css: inline-start/end); only parts that must keep their place say direction:ltr themselves (page/question arrows, the lesson road).
-function subjDir(){ const ar=isAr(); ['map','lesson','exam'].forEach(s=>{ const e=$('#'+s); e.dir='ltr'; e.lang=ar?'ar':'en'; e.classList.toggle('ar',ar); }); }
+function subjDir(){ const ar=isAr(); ['map','lesson','exam','ctest'].forEach(s=>{ const e=$('#'+s); if(!e) return; e.dir='ltr'; e.lang=ar?'ar':'en'; e.classList.toggle('ar',ar); }); }   // (#ctest = the custom test builder, Easy Study only)
 function setLook(t){ const sj=(typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; const k=(t==='booklet'||t==='workbook')?'booklet':'school'; const v=sj?sj+'-'+k:''; if(v) document.documentElement.dataset.look=v; else delete document.documentElement.dataset.look; }   // book look = subject + which printed book the tab belongs to (theme.css BOOK LOOKS)
-function show(id){ if(id!=='lesson') setLook(''); stopVoice(); if(id!=='subjects') subjDir(); { const sj=(id!=='subjects'&&id!=='welcome'&&typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; [document.documentElement,document.body].forEach(e=>{ e.dataset.view=id; e.dataset.subj=sj; }); } ['welcome','subjects','map','lesson','exam'].forEach(s=>$('#'+s).hidden=s!==id); hideHint(); if(typeof appNav==='function') appNav(id); fadeIn('#'+id); }
+function show(id){ if(id!=='lesson') setLook(''); stopVoice(); if(id!=='subjects') subjDir(); { const sj=(id!=='subjects'&&id!=='welcome'&&typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; [document.documentElement,document.body].forEach(e=>{ e.dataset.view=id; e.dataset.subj=sj; }); } ['welcome','subjects','map','lesson','exam','ctest'].forEach(s=>{ const e=$('#'+s); if(e) e.hidden=s!==id; }); hideHint(); if(typeof appNav==='function') appNav(id); fadeIn('#'+id); }
 $$('[data-icon]').forEach(b=>b.innerHTML=ICON[b.dataset.icon]);
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>b.dataset.go==='map'?openMap():openSubjects()));
 
@@ -757,7 +758,8 @@ function currApply(p){
   COURSE.subjects=order.map(id=>CURR_ALL.find(s=>s.id===id)).filter(Boolean).map(s0=>{
     const s={...s0}; if(!s0.lessons) return s;
     s.lessons=s0.lessons.map(l=>currLesson(s.id,l)).filter(Boolean);
-    s.units=(s0.units||[]).map(u=>u.exams?{...u,exams:currExams(s.id,u.exams)}:u);
+    s.units=(s0.units||[]).map(u=>u.exams?{...u,exams:currExams(s.id,u.exams)}:u)
+      .filter(u=>!(s0.lessons.some(l=>l.unit===u.unit)&&!u.exams&&!s.lessons.some(l=>l.unit===u.unit)));   // a unit whose lessons all belong to hidden books (English OL «Revision» = booklet only) is not on the map at all (Ahmed 2026-12-10)
     return s;
   });
   if(typeof SUBJECT!=='undefined'&&SUBJECT) SUBJECT=COURSE.subjects.find(s=>s.id===SUBJECT.id)||null;
@@ -2460,6 +2462,15 @@ const wsLang=t=>/[؀-ۿ]/.test(String(t||''))?'ar':'en';
 function wsInput(inp,text,lang){ lang=lang||wsLang(text); inp.lang=lang; inp.setAttribute('lang',lang); inp.dir=lang==='ar'?'rtl':'ltr';
   inp.setAttribute('inputmode',/^\d+$/.test(String(text||''))?'numeric':'text');
   ['autocorrect','autocapitalize','autocomplete'].forEach(a=>inp.setAttribute(a,'off')); inp.spellcheck=false; return inp; }
+// German letter line while writing (Ahmed 2026-12-10): one small white line «a = ä   o = ö   u = ü   s = ß» (no background) above the word on a German write screen whose word has one of these letters (ä ö ü ß); a tap on a pair types its German letter as if pressed on the keyboard (goes through the input handler: same right/wrong rules). Typing a/o/u/s on the keyboard is accepted too (sameLetter).
+function wsUmlaut(inp,host,word){ if(!host||!inp||!(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id==='german')||!/[äöüßÄÖÜ]/.test(String(word||''))) return;   // only words that have one of these letters
+  const old=host.querySelector(':scope>.wsum'); if(old) old.remove(); if(getComputedStyle(host).position==='static') host.style.position='relative';
+  const bar=document.createElement('div'); bar.className='wsum';
+  [['a','ä'],['o','ö'],['u','ü'],['s','ß']].forEach(([l,c])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l+' = '+c; b.setAttribute('aria-label',c);
+    b.addEventListener('pointerdown',e=>e.preventDefault()); b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',e=>{ e.stopPropagation(); inp.value+=c; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.focus({preventScroll:true}); });
+    bar.append(b); });
+  host.append(bar); }
 // keyboard keeper (Ahmed 2026-11-20): a phone only opens the keyboard from a tap, and a typing box that is removed closes it. One off-screen box holds the keyboard open
 // while a question is replaced (or when the tap that ends a tile/link question is about to be followed by a typing question); the next typing box takes the focus from it.
 function kbKeep(){ let k=document.getElementById('kbkeep'); if(!k){ k=document.createElement('input'); k.id='kbkeep'; k.type='text'; k.setAttribute('aria-hidden','true'); k.tabIndex=-1;
@@ -2747,6 +2758,7 @@ function vWrite(){
   inp.addEventListener('blur',()=>{ const w=$('.vword'); if(w) w.classList.remove('focus'); });
   const cur=()=>boxes.forEach((b,i)=>b.classList.toggle('cur',i===vs.pos));
   cur(); fitWord(); inp.focus({preventScroll:true});   // open the keyboard straight away (an iPhone/iPad only allows it right after a tap, e.g. on Write)
+  setTimeout(()=>{ if(vs.mode==='write'&&run===vs.run) wsUmlaut(inp,$('.vword'),v.word); },0);   // after fitWord, so the line never counts in the word's width
   showHint($('.vword .lt.hid.cur')||$('.vword .lt.hid')||$('.vword'),LESSON.hints&&LESSON.hints.vocabWrite,600,'vocabWrite');
   inp.addEventListener('input',()=>{
     hideHint(); const val=inp.value.replace(/\s/g,'');
@@ -3599,14 +3611,10 @@ function qAnsPlace(q,to){   // move the right choice to position "to"; the other
   q.options=mv(o); if(sy) q.optSay=mv(sy); q.answer=to;
 }
 
-async function qLoad(){
-  const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id); if(!m) return false;
-  const file=m.file.replace(/lesson\.json$/,'questions.json');
-  if(qz.file===file&&qz.sets) return true;
-  const base=file.slice(0,file.lastIndexOf('/')+1), R=p=>p&&!/^(https?:|\/|data:)/.test(p)?base+p:p;
-  if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
-  try{ const d=await get(file); qz.sets=currSets(d.sets); qz.file=file; }catch(e){ qz.sets=null; qz.file=null; return false; }
-  qz.all=[]; qz.sets.forEach((s,si)=>{ s.taskSrc=Array.isArray(s.taskAudio)?s.taskAudio.map(R):R(s.taskAudioShort&&qBank(s).words.length?s.taskAudioShort:s.taskAudio);   // taskAudio: one file, or a list played in order (prompt + letter name)
+/* Builds the question entries (one per item / per answer of a board) of a lesson's loaded sets. Shared by the lesson's own load (qLoad) and by the custom test (js/custom-test.js). */
+function qBuildAll(sets,file){
+  const out=[], base=file.slice(0,file.lastIndexOf('/')+1), R=p=>p&&!/^(https?:|\/|data:)/.test(p)?base+p:p;
+  sets.forEach((s,si)=>{ s.taskSrc=Array.isArray(s.taskAudio)?s.taskAudio.map(R):R(s.taskAudioShort&&qBank(s).words.length?s.taskAudioShort:s.taskAudio);   // taskAudio: one file, or a list played in order (prompt + letter name)
    
     if(s.type==='link') s.items.forEach(it=>{ it.answer=true; it.fullSrc=[].concat(it.full||[]).map(R); });
     if((QM[s.type]||{}).sheet==='board'){ s.centerSrc=R(s.centerAudio); s.items.forEach(it=>{ it.src=Array.isArray(it.audio)?it.audio.map(R):R(it.audio); it.src2=it.audio2?R(it.audio2):it.src; it.psrc=it.paudio?R(it.paudio):''; it.picSrc=R(it.pic); it.wpicSrc=it.wpic?R(it.wpic):''; if(it.dots&&typeof mDots==='function') it.picSrc=mDots(it.dots); });
@@ -3615,16 +3623,26 @@ async function qLoad(){
       if(s.type==='circle'&&s.center&&!s.centerAt&&s.items.length>=7&&s.items.every(it=>!it.pos)){ const T=s.items.length+1, rows=Math.ceil(T/3), mr=Math.floor(rows/2), mid=mr*3+1; let cell=0; s.items.forEach(it=>{ if(cell===mid) cell++; it.pos=[(cell%3+.5)*100/3,(Math.floor(cell/3)+.5)*100/rows]; cell++; }); s._cAt=[50,(mr+.5)*100/rows]; }   // a letter in the middle of 7+ pictures with no "pos": the letter takes the middle cell of the grid, the pictures the other cells (never on the letter)
       if(s.type==='circle') s.items.forEach((it,k)=>{ if(!it.pos){ const n=s.items.length, cols=3, rows=Math.ceil(n/cols), r=Math.floor(k/cols), c=k%cols, inRow=Math.min(cols,n-r*cols);
         it.pos=[(c+.5+(cols-inRow)/2)*100/cols,(r+.5)*100/rows]; } });   // no "pos": spread them in rows of 3
-      s.items.filter(it=>it.answer).forEach((it,k)=>qz.all.push({set:s,si,k,word:s.center||''})); return; }
-    if(s.type==='colour'&&s.table){ qz.all.push({set:s,si,k:0,table:1,items:s.items}); return; }   // "table": ONE question, the whole table to colour
-    if(s.type==='sound'){ qz.all.push({set:s,si,k:0,items:s.items}); return; }
-    if(s.type==='dstory'){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it,beats:(it.beats||[]).map(b=>({...b,a:b.a}))}))}); return; }   // German dialog story: ALL scenes on ONE page (js/dstory.js)   // "sound": all the pictures of the exercise on ONE page
-    if((QM[s.type]||{}).onePage&&s.scene){ qz.all.push({set:s,si,k:0,items:s.items.map(it=>({...it})),askTask:1,word:' '}); return; }   // a model with onePage:1 (shade): ALL the things of the exercise (the book's side-by-side boxes, or one scene + table rows) on ONE page (Ahmed 2026-11-22)
-    if(s.type==='qa'&&s.together){ qz.all.push({set:s,si,k:0,together:1,items:s.items.map(it=>({...it,audio:R(it.audio),ansAudio:it.ansAudio,pic:R(it.pic)}))}); return; }   // "together": all the question+answer pairs on one page
+      s.items.filter(it=>it.answer).forEach((it,k)=>out.push({set:s,si,k,word:s.center||''})); return; }
+    if(s.type==='colour'&&s.table){ out.push({set:s,si,k:0,table:1,items:s.items}); return; }   // "table": ONE question, the whole table to colour
+    if(s.type==='sound'){ out.push({set:s,si,k:0,items:s.items}); return; }
+    if(s.type==='dstory'){ out.push({set:s,si,k:0,items:s.items.map(it=>({...it,beats:(it.beats||[]).map(b=>({...b,a:b.a}))}))}); return; }   // German dialog story: ALL scenes on ONE page (js/dstory.js)   // "sound": all the pictures of the exercise on ONE page
+    if((QM[s.type]||{}).onePage&&s.scene){ out.push({set:s,si,k:0,items:s.items.map(it=>({...it})),askTask:1,word:' '}); return; }   // a model with onePage:1 (shade): ALL the things of the exercise (the book's side-by-side boxes, or one scene + table rows) on ONE page (Ahmed 2026-11-22)
+    if(s.type==='qa'&&s.together){ out.push({set:s,si,k:0,together:1,items:s.items.map(it=>({...it,audio:R(it.audio),ansAudio:it.ansAudio,pic:R(it.pic)}))}); return; }   // "together": all the question+answer pairs on one page
     const posPlan=qAnsPlan(s,file);   // Ahmed 2026-12-05: the right answer must not always sit in the middle (see qAnsPlan)
     s.items.forEach((it,k)=>{
-    const q={...it,set:s,si,k,audio:R(it.audio)}; if(posPlan) qAnsPlace(q,posPlan[k]); if(it.pics) q.pics=it.pics.map(R); if(it.picsTall) q.picsTall=it.picsTall.map(R); if(it.pic) q.pic=R(it.pic); qz.all.push(q); }); });
-  preloadImgs(qz.sets.flatMap(s=>[s.centerPic&&R(s.centerPic),...(s.items||[]).flatMap(it=>[...(it.pics||[]).map(R),it.pic&&R(it.pic)])]));
+    const q={...it,set:s,si,k,audio:R(it.audio)}; if(posPlan) qAnsPlace(q,posPlan[k]); if(it.pics) q.pics=it.pics.map(R); if(it.picsTall) q.picsTall=it.picsTall.map(R); if(it.pic) q.pic=R(it.pic); out.push(q); }); });
+  preloadImgs(sets.flatMap(s=>[s.centerPic&&R(s.centerPic),...(s.items||[]).flatMap(it=>[...(it.pics||[]).map(R),it.pic&&R(it.pic)])]));
+  return out;
+}
+async function qLoad(){
+  if(qz.virtual){ if(LESSON&&LESSON.virtual&&qz.sets) return true; qz.virtual=false; qz.file=null; qz.sets=null; }   // the custom test (js/custom-test.js) keeps its own list of questions
+  const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id); if(!m) return false;
+  const file=m.file.replace(/lesson\.json$/,'questions.json');
+  if(qz.file===file&&qz.sets) return true;
+  if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
+  try{ const d=await get(file); qz.sets=currSets(d.sets); qz.file=file; }catch(e){ qz.sets=null; qz.file=null; return false; }
+  qz.all=qBuildAll(qz.sets,file);
   qPick(qz.src); return true;
 }
 async function showQuiz(start){
@@ -3648,7 +3666,7 @@ async function showQuiz(start){
   qStart(start!=null?start:0);
 }
 // the questions of one book (Book or Workbook)
-function qPick(src){ qz.src=src; qz.list=qz.all.filter(q=>qSrcOf(q.set)===src); }
+function qPick(src){ if(qz.virtual){ qz.src='ct'; qz.list=qz.all; return; } qz.src=src; qz.list=qz.all.filter(q=>qSrcOf(q.set)===src); }   // custom test: the list is the picked questions of any books/lessons
 function qStart(i){ const w=$('.quiz'); if(!w) return;
   $('.qdots',w).innerHTML=qz.list.map((q,k)=>`${k&&qGrp(q.set)!==qGrp(qz.list[k-1].set)?'<span class="qsep"></span>':''}<i data-i="${k}">${STAR(false)}</i>`).join('');
   $('.qdots',w).style.setProperty('--n',qz.list.length+$$('.qsep',w).length*2);
@@ -3671,13 +3689,14 @@ function qFirstOnPage(p,src){ const f=qz.all.find(q=>q.set.page===p&&(!src||qSrc
 function qGo(i,manual){   // manual = the child's own move (swipe, dot, star, arrows): it ends the automatic run of teaching pages
   qz.manual=!!manual; stopVoice(); $$('#lmeta .qxhelp').forEach(x=>x.remove()); hideHint(); setTimeout(qHelpShow,60); const run=++qz.run; qz.i=i; qz.busy=false;
   const q=qz.list[i], s=q.set, w=$('.quiz'); if(!w) return;
+  if(q._file) qz.file=q._file;   // custom test: each question keeps the folder of its own lesson (paths, German voice)
   q.solved=false;   // every visit draws the question unsolved, so its speaker reads the question again (never the answer)
   w.dataset.type=s.type;
   { const old=$('.qmodel',w); if(old) old.remove(); }   // the paper's heading (Classroom / Homework / Weekly C) is no longer shown on any question
-  $('.qex',w).textContent=s.ex?num(s.ex):'?'; $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
+  $('.qex',w).textContent=qz.virtual?num(qz.list.slice(0,i+1).filter((x,k)=>!k||qGrp(x.set)!==qGrp(qz.list[k-1].set)).length):s.ex?num(s.ex):'?'; /* custom test: the exercise number is its place in the test, not the book's number */ $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
     if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask(); $$('.deal-h',w).forEach(x=>x.parentNode.removeChild(x)); if(alIsDe()) deArLine($('.qhead',w),qBank(s).task,{mode:'in',cls:'deal-h'});   // the question head's Arabic translation (toggle ع, Ahmed 2026-12-10)
   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
-  footPage(s.page); lnavPaint();
+  footPage(qz.virtual?null:s.page); lnavPaint();
   qCur(i);
   if($('#lesson').classList.contains('qrail')){ $('#lesson').classList.remove('qrail'); window.mxQrail=null; setRail([]); }   // the side Listen / Stop button belongs to the 'together' page only
   const a0=$('.qans',w); if(a0.parentElement!==w) w.append(a0);   // back in its own place before the pictures are cleared (qLayout moves it beside the picture)
@@ -4477,6 +4496,7 @@ function epTyper(q,w,hide,run){
   const box=$('.qword b',w), gl=epGl(q.v.word), ar=!!(SUBJECT&&SUBJECT.rtl), inp=el('input','qin'); let k=0, typed='';
   wsFill(box,q.v.word,{hide,ltr:!ar}); wsCur(box);
   Object.assign(inp,{type:'text',id:'qin',autocomplete:'off',spellcheck:false}); wsInput(inp,q.v.word,ar?'ar':'en'); inp.setAttribute('enterkeyhint','done'); $('.qword',w).append(inp);
+  wsUmlaut(inp,$('.qword',w),q.v.word);
   const lt=i=>$(`.lt[data-i="${i}"]`,box);
   inp.addEventListener('input',()=>{
     if(ep.busy||run!==ep.run) return; hideHint(); const val=inp.value.replace(/\s/g,'');

@@ -569,7 +569,8 @@
    "audio": {
     "word": "words/sky.mp3",
     "ar": "../../ar-meanings/0bbf39c023.mp3"
-   }
+   },
+   "anim": "g-sky"
   },
   {
    "word": "tree",

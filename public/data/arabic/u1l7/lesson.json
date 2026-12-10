@@ -222,7 +222,7 @@
   },
   {
    "word": "جُبْن",
-   "img": "../../pics/cheese.png",
+   "img": "../../pics/de-cheese.png",
    "audio": {
     "word": "words/jubn.mp3"
    },
@@ -369,7 +369,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-body"
   },
   {
    "word": "جِمَال",
@@ -449,7 +450,8 @@
      "audio": "../../syl-ar/647-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-face"
   },
   {
    "word": "ثَلْج",

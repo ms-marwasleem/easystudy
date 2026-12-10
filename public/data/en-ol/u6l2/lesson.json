@@ -88,7 +88,8 @@
    "audio": {
     "word": "words/boy.mp3",
     "ar": "../../arabic/u3l6/words/walad.mp3"
-   }
+   },
+   "anim": "de-boy"
   },
   {
    "word": "ball",
@@ -120,7 +121,7 @@
   {
    "word": "banana",
    "ar": "موز",
-   "img": "../../pics/banana-single.png",
+   "img": "../../pics/de-banana.png",
    "parts": [
     {
      "t": "b",
@@ -347,7 +348,8 @@
    "audio": {
     "word": "words/lunch.mp3",
     "ar": "../../ar-meanings/2b4a51ef02.mp3"
-   }
+   },
+   "anim": "g-lunch"
   }
  ],
  "_note": "Book p108 (Bb: bird boy ball banana bike) and p110 (Ll: lamp lion lemon leaf lunch). Tracing skipped.",

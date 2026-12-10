@@ -869,4 +869,5 @@ W.clothes = {
     ['clS', 'clP', 'clD'].forEach((id, i) => tl.to($('#' + id), { rotation: i % 2 ? -12 : 12, duration: .35, yoyo: true, repeat: 5, ease: 'sine.inOut' }, .3 + i * .25).to($('#' + id), { rotation: 0, duration: .3 }, 2.9));
     tl.to($('#clLn'), { attr: { d: 'M10 38Q115 54 220 38' }, duration: .4, yoyo: true, repeat: 3 }, .4); waves(root, tl, .4, 20, 100, 1, '#9aa8bc', 1, 3); waves(root, tl, 1.4, 20, 140, 1, '#9aa8bc', 1, 3); return tl; }
 };
+W.ships = PL(W.ship, 3);
 return W;})());

@@ -1,0 +1,179 @@
+{
+ "unit": 6,
+ "lesson": 1,
+ "title": "Ich renne gern.",
+ "sceneAlt": "Ich renne gern.",
+ "tabs": [
+  "read",
+  "words",
+  "quiz"
+ ],
+ "type": "al",
+ "scene": "../../pics/de-scene-u6.jpg",
+ "hints": {
+  "read": "Tap Read and listen!",
+  "word": "Tap a word to hear it again.",
+  "vocabPick": "Pick a picture!",
+  "vocabTeach": "Watch and listen!",
+  "vocabWrite": "Now you write it!"
+ },
+ "vocabRepeats": 3,
+ "lines": [],
+ "end": 1,
+ "vocab": [
+  {
+   "word": "rennen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k5-v-renne.png",
+   "parts": [
+    {
+     "t": "ren",
+     "ph": "ren",
+     "audio": "../../de-shared/syl/ren.mp3"
+    },
+    {
+     "t": "nen",
+     "ph": "nen",
+     "audio": "../../de-shared/syl/nen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/rennen.mp3",
+    "ar": "../../ar-meanings/de-6286f31321.mp3"
+   },
+   "ar": "يركض"
+  },
+  {
+   "word": "malen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k5-v-male.png",
+   "parts": [
+    {
+     "t": "ma",
+     "ph": "ma",
+     "audio": "../../de-shared/syl/ma.mp3"
+    },
+    {
+     "t": "len",
+     "ph": "len",
+     "audio": "../../de-shared/syl/len.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/malen.mp3",
+    "ar": "../../ar-meanings/de-47970fb74a.mp3"
+   },
+   "ar": "يرسم"
+  },
+  {
+   "word": "schaukeln",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k5-v-schaukle.png",
+   "parts": [
+    {
+     "t": "schau",
+     "ph": "schau",
+     "audio": "../../de-shared/syl/schau.mp3"
+    },
+    {
+     "t": "keln",
+     "ph": "keln",
+     "audio": "../../de-shared/syl/keln.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/schaukeln.mp3",
+    "ar": "../../ar-meanings/de-01538f8f2b.mp3"
+   },
+   "ar": "يتأرجح"
+  },
+  {
+   "word": "wippen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k5-v-wippe.png",
+   "parts": [
+    {
+     "t": "wip",
+     "ph": "wip",
+     "audio": "../../de-shared/syl/wip.mp3"
+    },
+    {
+     "t": "pen",
+     "ph": "pen",
+     "audio": "../../de-shared/syl/pen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/wippen.mp3",
+    "ar": "../../ar-meanings/de-be884fa14e.mp3"
+   },
+   "ar": "يتمايل صعودًا وهبوطًا"
+  },
+  {
+   "word": "rutschen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k5-v-rutsche.png",
+   "parts": [
+    {
+     "t": "rut",
+     "ph": "rut",
+     "audio": "../../de-shared/syl/rut.mp3"
+    },
+    {
+     "t": "schen",
+     "ph": "schen",
+     "audio": "../../de-shared/syl/schen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/rutschen.mp3",
+    "ar": "../../ar-meanings/de-080b5949ca.mp3"
+   },
+   "ar": "يتزحلق"
+  },
+  {
+   "word": "klettern",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k5-v-klettere.png",
+   "parts": [
+    {
+     "t": "klet",
+     "ph": "klet",
+     "audio": "../../de-shared/syl/klet.mp3"
+    },
+    {
+     "t": "tern",
+     "ph": "tern",
+     "audio": "../../de-shared/syl/tern.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/klettern.mp3",
+    "ar": "../../ar-meanings/de-a9f5230d57.mp3"
+   },
+   "ar": "يتسلق"
+  },
+  {
+   "word": "hüpfen",
+   "school": "nour-el-ilm",
+   "img": "../../pics/de-k5-v-huepfe.png",
+   "parts": [
+    {
+     "t": "hüp",
+     "ph": "hüp",
+     "audio": "../../de-shared/syl/huep.mp3"
+    },
+    {
+     "t": "fen",
+     "ph": "fen",
+     "audio": "../../de-shared/syl/fen.mp3"
+    }
+   ],
+   "audio": {
+    "word": "words/huepfen.mp3",
+    "ar": "../../ar-meanings/de-319f170931.mp3"
+   },
+   "ar": "يقفز"
+  }
+ ]
+}

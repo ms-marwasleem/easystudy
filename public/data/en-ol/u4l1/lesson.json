@@ -117,7 +117,7 @@
   {
    "word": "nose",
    "ar": "انف",
-   "img": "../../pics/nose-6.png",
+   "img": "../../pics/de-nose.png",
    "parts": [
     {
      "t": "n",
@@ -143,8 +143,7 @@
    "audio": {
     "word": "../u3l2/words/nose.mp3",
     "ar": "../../arabic/u1l3/q/c6-0.mp3"
-   },
-   "anim": "g-nose"
+   }
   },
   {
    "word": "mouth",
@@ -239,7 +238,8 @@
    "audio": {
     "word": "words/arms.mp3",
     "ar": "../../ar-meanings/6462bc3a85.mp3"
-   }
+   },
+   "anim": "g-arms"
   },
   {
    "word": "hand",
@@ -302,7 +302,8 @@
    "audio": {
     "word": "words/legs.mp3",
     "ar": "../../ar-meanings/074c0fd129.mp3"
-   }
+   },
+   "anim": "g-legs"
   },
   {
    "word": "feet",
@@ -328,7 +329,8 @@
    "audio": {
     "word": "words/feet.mp3",
     "ar": "../../ar-meanings/32de956dc9.mp3"
-   }
+   },
+   "anim": "g-feet"
   },
   {
    "word": "toes",
@@ -354,7 +356,8 @@
    "audio": {
     "word": "words/toes.mp3",
     "ar": "../../ar-meanings/48a2393e4b.mp3"
-   }
+   },
+   "anim": "g-toes"
   }
  ],
  "_note": "Book p66 (vocabulary pictures + I have 2 eyes / 2 ears / 1 mouth). Pictures cut from the book as round badges (*-u4l1). Splits from vocab-review.md.",

@@ -157,6 +157,7 @@
   --q-star:0.65rem;          /* RULE: every progress star in every question is this one size (one third of the old 1.9rem, 2026-11-02); more stars than fit = next line */
   /* FIXED ZONES of the shade question page (Ahmed 2026-11-22): fixed rem sizes, never tied to the container. picture box / its circles / the scene / the table icon */
   --z-pic:9rem; --z-circ:1.7rem; --z-scene:11rem; --z-icon:2.4rem; --z-box:3.2rem; --z-gap:2.5rem; --z-key:3.4rem;
+  --q-obj-h:clamp(9rem,34vh,17rem);  /* RULE: a single object picture in a question never grows past this height; MUST be defined (an undefined var() makes the whole width rule void and wide pictures spill out of the zone and get cut) */
   --q-choice:clamp(2.75rem,min(6.5vh,12vw),3.4rem);  /* RULE: every round choice button (letters, numbers) is this one size */
   --de-ar-size:.8rem; --de-ar-weight:400; --de-ar-icon:1.05rem; --de-ar-gap:.3rem; --de-ar-lift:.15rem;   /* Arabic translation lines (German + any translated subject): ONE size, thin, small speaker, tight (Ahmed 2026-12-10) */
   --icon-speaker:var(--spk-icon);    /* RULE (Marwa 2026-11-04): EVERY speaker icon in the app is this one size (end of hug.css applies it) */
@@ -277,29 +278,29 @@
   --account-ac-card-bg:#fff;
   --account-ac-del-bg:#fff;
   --account-ac-del-shadow:rgba(16,24,40,.25);
-  --account-ac-del-text:var(--t-bad);
+  --account-ac-del-text:#B42318;
   --account-ac-pen-shadow:rgba(16,24,40,.25);
   --account-acctpage-bg:#fff;
   --account-acctpage-line:#D5DAE3;
-  --account-acctpage-text:var(--t-light);
+  --account-acctpage-text:#fff;
   --account-bad-bg:#FEF2F1;
   --account-bad-line:#D64535;
   --account-bad-shadow:rgba(214,69,53,.15);
-  --account-clow-text:var(--t-bad);
+  --account-clow-text:#B42318;
   --account-coinbig-bg:#E9ECF2;
   --account-cr-cta-line:#CDEBD9;
-  --account-cr-cta-text:var(--t-good);
-  --account-cr-cta-text-2:var(--t-good);
+  --account-cr-cta-text:#11663A;
+  --account-cr-cta-text-2:#2E6B4B;
   --account-gate-k-line:#D5DAE3;
-  --account-inv-steps-text:var(--t-light);
+  --account-inv-steps-text:#fff;
   --account-inv-url-line:#D5DAE3;
   --account-nf-seg-bg:#E8EBF1;
   --account-none-bg:#F3F5F9;
-  --account-off-text:var(--t-muted);
+  --account-off-text:#9AA3B2;
   --account-offback-bg:rgba(17,24,39,.45);
   --account-on-bg:#fff;
   --account-on-shadow:rgba(16,24,40,.15);
-  --account-on-text:var(--t-light);
+  --account-on-text:#fff;
   --account-pa-dk-val:#D96F06;
   --account-pa-dk-val-2:#1C58B8;
   --account-pa-soft-val:#FFF1E0;
@@ -322,12 +323,12 @@
   --account-rb-bg:#fff;
   --account-rb-shadow:rgba(16,24,40,.15);
   --account-rp-kid-line:#D5DAE3;
-  --account-shbtn-text:var(--t-light);
-  --account-shmini-text:var(--t-light);
+  --account-shbtn-text:#fff;
+  --account-shmini-text:#fff;
   --account-sp-tabs-bg:#fff;
   --account-subf-bg:#fff;
   --account-subf-line:#D5DAE3;
-  --account-subst-n-text:var(--t-light);
+  --account-subst-n-text:#fff;
   --account-wl-av-shadow:rgba(16,24,40,.18);
   --account-wl-back-bg:#fff;
   --account-wl-back-shadow:rgba(16,24,40,.15);
@@ -335,7 +336,7 @@
   --account-wl-dd-shadow:rgba(16,24,40,.18);
   --account-wl-ddbar-bg:#fff;
   --account-wl-err-bg:#FDECEA;
-  --account-wl-err-text:var(--t-bad);
+  --account-wl-err-text:#B42318;
   --account-wl-form-bg:#fff;
   --account-wl-form-line:#D5DAE3;
   --account-wl-plus-bg:#fff;
@@ -348,7 +349,7 @@
   --base-great-bg-3:#F08A1C;
   --base-great-col:#7A3E12;
   --base-great-shadow:#7A3E12;
-  --base-great-text:var(--t-brown);
+  --base-great-text:#7A3E12;
   --base-hint-text-bg:rgba(255,251,240,.95);
   --base-hint-text-shadow:rgba(90,52,24,.3);
   --base-overlay-bg:rgba(70,38,14,.62);
@@ -376,44 +377,44 @@
   --coins-bad-shadow:rgba(200,38,26,.35);
   --coins-chist-bg:#fff;
   --coins-cinfo-bg:#E6F5EC;
-  --coins-cinfo-text:var(--t-good);
+  --coins-cinfo-text:#1E6B45;
   --coins-clow-text:#FFE1DA;
-  --coins-cn-text:var(--t-muted);
+  --coins-cn-text:#8A7A6A;
   --coins-coingate-bg:#fff;
   --coins-cpick-i-bg:#fff;
   --coins-cpick-s-bg:#fff;
   --coins-cpromoerr-text:#FFE1DA;
   --coins-cpromoin-bg:#fff;
-  --coins-cpromoin-text:var(--t-muted);
+  --coins-cpromoin-text:#B5A593;
   --coins-crow-line:#EEE6D8;
   --coins-cshare-bg:#fff;
   --coins-cstats-bg:#fff;
   --coins-cstats-line:#E6DCCB;
-  --coins-cstats-text:var(--t-muted);
-  --coins-done-text:var(--t-good);
-  --coins-g-text:var(--t-good);
+  --coins-cstats-text:#7A6A5A;
+  --coins-done-text:#38AE2A;
+  --coins-g-text:#38AE2A;
   --coins-m-bg:#FDE7E5;
-  --coins-m-text:var(--t-bad);
+  --coins-m-text:#D64535;
   --coins-on-bg:#FFD84A;
   --coins-p-bg:#E3F4EA;
-  --coins-p-text:var(--t-good);
-  --coins-sc-text:var(--t-gold);
-  --coins-sc-text-2:var(--t-hint);
+  --coins-p-text:#38AE2A;
+  --coins-sc-text:#B57A0C;
+  --coins-sc-text-2:#FFE27A;
   --coins-shbtn-bg:#fff;
-  --coins-shbtn-text:var(--t-light);
+  --coins-shbtn-text:#fff;
   --coins-si-bg:#777;
   --coins-si-bg-2:#25D366;
   --coins-si-bg-3:#1877F2;
-  --coins-si-text:var(--t-light);
-  --coins-subpct-text:var(--t-good);
-  --coins-y-text:var(--t-gold);
+  --coins-si-text:#fff;
+  --coins-subpct-text:#2E9A1F;
+  --coins-y-text:#E0A419;
   --en-al-al-blue2-bg:#DCEBFA;
   --en-al-al-green-bg:#E2F2C8;
   --en-al-al-yellow-bg:#FFF1B0;
-  --en-al-alask-text:var(--t-bad);
+  --en-al-alask-text:#C0392B;
   --en-al-alblank-bg:rgba(42,127,216,.1);
   --en-al-alcap-shadow:rgba(90,52,24,.4);
-  --en-al-alcap-text:var(--t-purple);
+  --en-al-alcap-text:#7A3C8F;
   --en-al-alck-shadow:rgba(90,52,24,.4);
   --en-al-aldrag-shadow:rgba(0,0,0,.3);
   --en-al-alfig-shadow:rgba(90,52,24,.3);
@@ -421,43 +422,43 @@
   --en-al-algcard-shadow:rgba(90,52,24,.3);
   --en-al-algn-text:#E8F4EA;
   --en-al-allabel-shadow:rgba(90,52,24,.4);
-  --en-al-allabel-text:var(--t-purple);
+  --en-al-allabel-text:#7A3C8F;
   --en-al-alline-bg:rgba(255,255,255,.55);
   --en-al-almdrag-bg:#fff;
-  --en-al-almdrag-text:var(--t-dark);
+  --en-al-almdrag-text:#3a2410;
   --en-al-almgo-bg:#7ED957;
   --en-al-almgo-line:#5A3418;
-  --en-al-almgo-text:var(--t-good);
-  --en-al-almhint-text:var(--t-hint);
+  --en-al-almgo-text:#2a5a10;
+  --en-al-almhint-text:#FFE08A;
   --en-al-almin-line:#fff;
-  --en-al-almin-text:var(--t-light);
-  --en-al-almsent-text:var(--t-light);
+  --en-al-almin-text:#fff;
+  --en-al-almsent-text:#fff;
   --en-al-almslot-bg:rgba(255,255,255,.2);
   --en-al-almslot-bg-2:#6B3FC4;
   --en-al-almslot-line:rgba(255,255,255,.8);
-  --en-al-almslot-text:var(--t-hint);
-  --en-al-almval-text:var(--t-light);
+  --en-al-almslot-text:#FFE08A;
+  --en-al-almval-text:#fff;
   --en-al-alpassage-bg:rgba(255,255,255,.92);
-  --en-al-alpassage-text:var(--t-dark);
-  --en-al-alph-text:var(--t-muted);
-  --en-al-alphead-text:var(--t-gold);
-  --en-al-alptext-text:var(--t-dark);
+  --en-al-alpassage-text:#3a2410;
+  --en-al-alph-text:#BFA67A;
+  --en-al-alphead-text:#b34a00;
+  --en-al-alptext-text:#3a2410;
   --en-al-alsent-line:#BFA67A;
   --en-al-alspellpic-shadow:rgba(90,52,24,.3);
   --en-al-altable-bg:#2F6B4A;
   --en-al-altx-shadow:rgba(60,20,90,.45);
-  --en-al-altx-text:var(--t-dark);
-  --en-al-altx-text-2:var(--t-bad);
-  --en-al-altx-text-3:var(--t-brown);
-  --en-al-altx-text-4:var(--t-dark);
+  --en-al-altx-text:#3A2A1C;
+  --en-al-altx-text-2:#C0392B;
+  --en-al-altx-text-3:#5A4630;
+  --en-al-altx-text-4:#3a2410;
   --en-al-alw-hover-bg:rgba(255,226,120,.55);
   --en-al-chipghost-shadow:rgba(60,25,0,.35);
   --en-al-cur-bg:rgba(255,226,120,.6);
   --en-al-cur-line:#E8A91A;
-  --en-al-fixed-text:var(--t-good);
+  --en-al-fixed-text:#1D6B12;
   --en-al-good-text:#D7FFC4;
   --en-al-got-line:#7ED957;
-  --en-al-got-text:var(--t-good);
+  --en-al-got-text:#1D6B12;
   --en-al-help-shadow:rgba(42,127,216,.45);
   --en-al-help-shadow-2:rgba(255,226,120,.8);
   --en-al-on-bg:#FFF3B8;
@@ -483,7 +484,7 @@
   --exam-ink-val:#243F5C;
   --exam-ok-bg:#2F7F5A;
   --exam-ok-line:#1F5A3E;
-  --exam-ok-text:var(--t-bad);
+  --exam-ok-text:#D9473A;
   --exam-on-bg:#3F8FDD;
   --exam-on-line:#1F5DA8;
   --exam-sel-line:#3D8FD4;
@@ -494,19 +495,19 @@
   --exam-xcol-bg:#fff;
   --exam-xcol-line:#2F4A6B;
   --exam-xdot-fill:#3D8FD4;
-  --exam-xex-text:var(--t-pink);
-  --exam-xgh-text:var(--t-muted);
+  --exam-xex-text:#D6218B;
+  --exam-xgh-text:#7B8A99;
   --exam-xgrp-bg:#FFF6FB;
   --exam-xgrp-line:#F1B4D4;
   --exam-xin-focus-bg:rgba(122,179,220,.18);
-  --exam-xin-text:var(--t-blue-dk);
-  --exam-xin-text-2:var(--t-good);
+  --exam-xin-text:#1F57B5;
+  --exam-xin-text-2:#1E7F3A;
   --exam-xit-bg:#FFFEFA;
-  --exam-xlead-text:var(--t-blue-dk);
+  --exam-xlead-text:#4D6479;
   --exam-xlrub-fill:#3D8FD4;
   --exam-xmodel-bg:#FFE8AE;
   --exam-xmodel-line:#F3C463;
-  --exam-xmodel-text:var(--t-blue-dk);
+  --exam-xmodel-text:#2E4A6B;
   --exam-xn-bg:#3A8FD0;
   --exam-xo-bg:#fff;
   --exam-xo-line:#7B8A99;
@@ -516,20 +517,20 @@
   --exam-xpage-shadow-2:rgba(90,52,24,.25);
   --exam-xqt-bg:#E3F1FB;
   --exam-xqt-line:#A9D2EE;
-  --exam-xqt-text:var(--t-blue-dk);
+  --exam-xqt-text:#1F3C58;
   --exam-xsec-bg:#D5E9F7;
   --exam-xsec-line:#8DBFE0;
   --exam-xsec-shadow:rgba(36,63,92,.15);
   --exam-xtext-bg:#FFFAF2;
   --exam-xtext-bg-2:#fff;
   --exam-xtext-line:#F0C79A;
-  --exam-xtr-text:var(--t-blue-dk);
-  --exam-xw-text:var(--t-good);
+  --exam-xtr-text:#3A6C93;
+  --exam-xw-text:#1E7F3A;
   --explainer-dim-fill:rgba(255,255,255,.55);
   --explainer-lit-fill:#fff;
   --explainer-lit-fill-2:rgba(0,0,0,.25);
-  --explainer-no-text:var(--t-light);
-  --explainer-on-fill:var(--t-dark);
+  --explainer-no-text:#fff;
+  --explainer-on-fill:#fff;
   --explainer-op-fill:#fff;
   --explainer-xbadge-fill:#fff;
   --explainer-xcard-bg:#FFF7E8;
@@ -537,11 +538,11 @@
   --explainer-xhead-fill:#fff;
   --explainer-xkind-bg:#c0561b;
   --explainer-xkind-shadow:rgba(0,0,0,.2);
-  --explainer-xkind-text:var(--t-light);
-  --explainer-xl-end-fill:var(--t-dark);
+  --explainer-xkind-text:#fff;
+  --explainer-xl-end-fill:rgba(255,255,255,.8);
   --explainer-xpl-opt-shadow:rgba(110,37,9,.45);
   --explainer-yes-line:#fff;
-  --explainer-yes-text:var(--t-light);
+  --explainer-yes-text:#fff;
   --frame-done-shadow:rgba(42,127,216,.7);
   --fs-0p6875rem:0.6875rem;
   --fs-0p75rem:0.75rem;
@@ -803,7 +804,6 @@
   --fs-welcome-wl-tag:clamp(1.25rem,min(5.4vw,4.4vh),1.9rem);
   --fs-welcome-wl-tag-2:clamp(1rem,min(4.2vw,3.2vh),1.3rem);
   --fs-words-epm-b:clamp(1.3rem,3.4vh,2rem);
-  --fs-qlink-cols:clamp(1.7rem,7.4cqw,2.8rem);
   --fs-words-ew-title:clamp(1.5rem,4.2vw,2.5rem);
   --fs-words-ew-title-2:clamp(.95rem,3vw,1.3rem);
   --fs-words-outline:clamp(.9rem,3.1vw,1.25rem);
@@ -813,8 +813,8 @@
   --game-cur-shadow:rgba(255,255,255,.9);
   --game-dash-last-child-shadow:rgba(0,0,0,.65);
   --game-dash-last-child-shadow-2:rgba(0,0,0,.6);
-  --game-dash-last-child-text:var(--t-light);
-  --game-lit-text:var(--t-orange);
+  --game-dash-last-child-text:#fff;
+  --game-lit-text:#D9560B;
   --game-note-bg:rgba(255,251,240,.9);
   --game-note-shadow:rgba(20,40,40,.28);
   --game-note-shadow-2:rgba(40,30,10,.22);
@@ -823,7 +823,7 @@
   --game-pbox-bg:#fff;
   --game-pbox-shadow:rgba(20,40,40,.28);
   --game-pbox-shadow-2:rgba(20,40,40,.3);
-  --game-ph-text:var(--t-dark);
+  --game-ph-text:#1b1b1b;
   --game-qopt-bg:rgba(10,45,110,.28);
   --game-qtask-shadow:rgba(60,16,40,.35);
   --game-root-line:rgba(255,228,92,0);
@@ -832,7 +832,7 @@
   --game-root-text-2:#FFE45C;
   --game-sbadge-line:#fff;
   --game-sbadge-shadow:rgba(0,0,0,.25);
-  --game-sbadge-text:var(--t-light);
+  --game-sbadge-text:#fff;
   --game-sbg-bg:rgba(0,0,0,.15);
   --game-sbg-shadow:rgba(20,40,40,.3);
   --game-scene-shadow:rgba(20,40,90,.35);
@@ -845,46 +845,46 @@
   --gramanim-gan-box-shadow:rgba(90,52,24,.3);
   --gramanim-gan-dot-line:#fff;
   --gramanim-gm-ans-text:#E8F4EA;
-  --gramanim-gm-ap-text:var(--t-bad);
-  --gramanim-gm-w-text:var(--t-light);
-  --gramanim-gp-w-text:var(--t-light);
-  --gramanim-gr-hl-text:var(--t-bad);
-  --gramanim-gr-t-text:var(--t-light);
+  --gramanim-gm-ap-text:#FF6A5C;
+  --gramanim-gm-w-text:#fff;
+  --gramanim-gp-w-text:#fff;
+  --gramanim-gr-hl-text:#E5352B;
+  --gramanim-gr-t-text:#fff;
   --gramanim-gs-chip-bg:rgba(255,255,255,.22);
   --gramanim-gs-chip-line:#fff;
-  --gramanim-gs-chip-text:var(--t-light);
+  --gramanim-gs-chip-text:#fff;
   --gramanim-gs-h-shadow:rgba(0,0,0,.25);
-  --gramanim-gs-h-text:var(--t-light);
+  --gramanim-gs-h-text:#fff;
   --gramanim-gt-list-bg:rgba(255,255,255,.9);
-  --gramanim-gt-list-text:var(--t-dark);
+  --gramanim-gt-list-text:#3a2410;
   --gramanim-ok-bg:rgba(255,255,255,.55);
   --gramanim-on-bg:#FFE08A;
   --install-cream-bg:#fff;
   --install-cream-line:#D5DAE3;
-  --install-cream-text:var(--t-dark);
+  --install-cream-text:#1F2937;
   --install-inst-back-bg:rgba(17,24,39,.5);
   --install-inst-card-bg:#fff;
   --install-inst-card-bg-2:#F3F5F9;
   --install-inst-card-shadow:rgba(16,24,40,.3);
-  --install-inst-card-text:var(--t-dark);
-  --install-inst-close-text:var(--t-muted);
+  --install-inst-card-text:#1F2937;
+  --install-inst-close-text:#6B7280;
   --install-inst-i-bg:#fff;
   --install-inst-i-line:#E6E9EF;
-  --install-inst-i-text:var(--t-gold);
+  --install-inst-i-text:#D96F06;
   --install-inst-ic-bg:#FFF1E0;
-  --install-inst-ic-text:var(--t-gold);
+  --install-inst-ic-text:#D96F06;
   --install-inst-n-bg:#F28A1E;
-  --install-inst-n-text:var(--t-light);
+  --install-inst-n-text:#fff;
   --install-inst-open-bg:#F28A1E;
-  --install-inst-open-text:var(--t-light);
-  --install-inst-sub-text:var(--t-muted);
+  --install-inst-open-text:#fff;
+  --install-inst-sub-text:#6B7280;
   --install-inst-x-bg:#F3F5F9;
-  --install-inst-x-text:var(--t-muted);
+  --install-inst-x-text:#6B7280;
   --install-instbtn-bg:#fff;
   --install-instbtn-line:#E6E9EF;
   --install-instbtn-shadow:rgba(16,24,40,.22);
-  --install-pill-text:var(--t-light);
-  --lesson-act-text:var(--t-brown);
+  --install-pill-text:#fff;
+  --lesson-act-text:#8A5A32;
   --lesson-b-val:#F1D9A8;
   --lesson-bfit-shadow:rgba(90,52,24,.35);
   --lesson-bkb-bg:#8FD0F0;
@@ -910,7 +910,7 @@
   --letter-lbig-shadow:rgba(90,52,24,.35);
   --letter-lcard-shadow:rgba(90,52,24,.4);
   --letter-lchip-bg:rgba(42,127,216,.12);
-  --letter-lesson-text:var(--t-light);
+  --letter-lesson-text:#fff;
   --letter-lhead-shadow:rgba(90,52,24,.25);
   --letter-lit-bg:rgba(255,200,60,.35);
   --letter-on-bg:rgba(255,200,60,.18);
@@ -927,9 +927,9 @@
   --letter-qxc-line:#4F8FD4;
   --letter-qxchips-bg:rgba(42,127,216,.12);
   --letter-qxhelp-shadow:rgba(90,52,24,.4);
-  --letter-qxhelp-text:var(--t-gold);
+  --letter-qxhelp-text:#C98A00;
   --letter-qxpic-shadow:rgba(90,52,24,.3);
-  --letter-qxqq-text:var(--t-bad);
+  --letter-qxqq-text:#C2362B;
   --letter-qxsent-bg:rgba(255,255,255,.14);
   --letter-qxtile-shadow:rgba(90,52,24,.4);
   --letter-right-bg:#E4F5D2;
@@ -937,7 +937,7 @@
   --letter-stop-bg-2:#D8402F;
   --map-gname-shadow:rgba(0,0,0,.35);
   --map-gt-shadow:rgba(0,0,0,.35);
-  --map-gt-text:var(--t-light);
+  --map-gt-text:#fff;
   --map-jcard-bg:rgba(255,255,255,.8);
   --map-jcard-bg-2:rgba(255,255,255,.1);
   --map-jcard-line:rgba(255,225,200,.5);
@@ -948,31 +948,30 @@
   --map-jl-line:#7d6a5c;
   --map-jpm-shadow:rgba(90,52,24,.3);
   --map-js-shadow:rgba(90,52,24,.3);
-  --map-jsoon-text:var(--t-light);
-  --map-mt-tl-text:var(--t-light);
+  --map-jsoon-text:#fff;
+  --map-mt-tl-text:#fff;
   --map-mtab-bg:rgba(255,255,255,.25);
   --map-mtab-shadow:rgba(30,10,0,.7);
-  --map-mtab-text:var(--t-light);
+  --map-mtab-text:#fff;
   --map-mtitle-shadow:rgba(0,0,0,.35);
-  --map-top-safe:3.5rem; --map-meadow:#74D45A; --map-title-ink:#1F3B14; --map-title-glow:rgba(255,255,255,.85);
   --map-mview-shadow:rgba(0,0,0,.35);
   --map-on-bg:#fff;
   --map-rdash-fill:#fff;
   --map-ubox-shadow:rgba(80,35,0,.28);
-  --map-usoon-text:var(--t-light);
+  --map-usoon-text:#fff;
   --math-alcell-bg:#ff8a1f;
   --math-alcell-line:#fff;
   --math-alcell-shadow:rgba(90,52,24,.35);
-  --math-alcell-text:var(--t-light);
+  --math-alcell-text:#fff;
   --math-clkchip-bg:#fff8e8;
   --math-clkchip-line:#8a4a1a;
-  --math-clkchip-text:var(--t-dark);
-  --math-cnt-text:var(--t-light);
+  --math-clkchip-text:#3a2a1a;
+  --math-cnt-text:#fff;
   --math-got-bg:#fff;
-  --math-got-text:var(--t-orange);
+  --math-got-text:#E8560C;
   --math-mark-line:#2E8FEA;
   --math-mlend-shadow:rgba(0,0,0,.2);
-  --math-mlend-text:var(--t-dark);
+  --math-mlend-text:#fff;
   --math-mlframe-line:#FF8A1F;
   --math-mlthings-bg:#fff;
   --math-mwcard-bg:#FFF7E8;
@@ -994,33 +993,33 @@
   --math-qcirc-bg:#fff;
   --math-qcirc-line:#5a3b1a;
   --math-qmcd-bg:#FFD9B8;
-  --math-qmcell-last-child-text:var(--t-muted);
-  --math-qmch-text:var(--t-light);
+  --math-qmcell-last-child-text:#888;
+  --math-qmch-text:#fff;
   --math-qmline-bg:#2A7FD8;
   --math-qmnl-bg:#fff;
   --math-qmnl-shadow:rgba(90,52,24,.25);
   --math-root-shadow:rgba(42,127,216,.25);
   --nahw-lit-shadow:rgba(0,0,0,.3);
-  --nahw-nh-b-text:var(--t-light);
+  --nahw-nh-b-text:#fff;
   --nahw-nh-capt-shadow:rgba(90,52,24,.4);
   --nahw-nh-line-shadow:rgba(90,52,24,.45);
-  --nahw-nh-line-text:var(--t-light);
-  --nahw-nh-m-text:var(--t-bad);
+  --nahw-nh-line-text:#fff;
+  --nahw-nh-m-text:#E8443A;
   --nahw-nh-suk-bg:#fff;
   --nahw-nh-suk-line:#E8443A;
   --nahw-nh-tag-shadow:rgba(0,0,0,.25);
-  --nahw-nh-tag-text:var(--t-light);
+  --nahw-nh-tag-text:#fff;
   --nahw-nh-tile-bg:#fff;
   --nahw-nh-tile-shadow:rgba(90,52,24,.3);
   --nahw-nh-title-shadow:rgba(90,52,24,.45);
-  --nahw-nh-title-text:var(--t-light);
+  --nahw-nh-title-text:#fff;
   --nahw-nh-x-col:#fff;
-  --nahw-nh-x-text:var(--t-bad);
+  --nahw-nh-x-text:#E8443A;
   --nahw-word-shadow:rgba(90,52,24,.45);
-  --nahw-word-text:var(--t-light);
+  --nahw-word-text:#fff;
   --push-pushdot-bg:#D8432F;
   --push-pushdot-shadow:rgba(0,0,0,.35);
-  --push-pushdot-text:var(--t-light);
+  --push-pushdot-text:#fff;
   --qlayout-on-bg:#E4F5D2;
   --qlayout-tx-bg:rgba(255,255,255,.96);
   --qlayout-tx-shadow:rgba(90,52,24,.3);
@@ -1036,10 +1035,10 @@
   --quiz-on-workbook-bg:#FFB347;
   --quiz-on-workbook-bg-2:#F08A1C;
   --quiz-pic-shadow:rgba(90,52,24,.3);
-  --quiz-pp-pg-text:var(--t-light);
+  --quiz-pp-pg-text:#fff;
   --quiz-pw-shadow:rgba(90,52,24,.3);
   --quiz-qarr-shadow:rgba(90,52,24,.3);
-  --quiz-qask-text:var(--t-bad);
+  --quiz-qask-text:#C2362B;
   --quiz-qbtn-shadow:rgba(0,0,0,.25);
   --quiz-qbw-bg:rgba(255,255,255,.18);
   --quiz-qbw-line:rgba(255,255,255,.55);
@@ -1059,19 +1058,19 @@
   --quiz-qsdp-shadow:rgba(90,52,24,.25);
   --quiz-qsdp-shadow-2:rgba(255,200,60,.8);
   --quiz-qtmp-fill:#6AA9E8;
-  --quiz-qtxt-text:var(--t-dark);
+  --quiz-qtxt-text:#2E1B0C;
   --quiz-quiz-bg:rgba(255,251,240,.92);
   --quiz-quiz-shadow:rgba(90,52,24,.25);
-  --quiz-qxcn-text:var(--t-pink);
+  --quiz-qxcn-text:#D93D78;
   --quiz-qxcp-bg:#fff;
   --quiz-qxcp-line:#c9b9a8;
   --quiz-qxmk-line:#fff;
-  --quiz-qxmk-text:var(--t-light);
-  --quiz-qxpp-text:var(--t-dark);
+  --quiz-qxmk-text:#fff;
+  --quiz-qxpp-text:#2b2b2b;
   --quiz-qxpw-bg:#fff;
   --quiz-qxpw-line:#4a4a4a;
   --quiz-qxsc-shadow:rgba(40,30,10,.3);
-  --quiz-qxstask-text:var(--t-bad);
+  --quiz-qxstask-text:#C2362B;
   --quiz-qxstory-shadow:rgba(90,52,24,.3);
   --quiz-qxstory-shadow-2:#E8D3AE;
   --quiz-qxtb-bg:rgba(255,255,255,.14);
@@ -1082,8 +1081,8 @@
   --quiz-qxtc-line-2:#4a4a4a;
   --quiz-qxtcell-line:rgba(255,255,255,.55);
   --quiz-qxtcell-line-2:#6a6a6a;
-  --quiz-qxtl-text:var(--t-light);
-  --quiz-qxtl-text-2:var(--t-dark);
+  --quiz-qxtl-text:#fff;
+  --quiz-qxtl-text-2:#333;
   --quiz-rb-ink-val:#fff;
   --quiz-root-line:rgba(255,176,0,0);
   --quiz-root-line-2:rgba(255,176,0,.55);
@@ -1180,33 +1179,33 @@
   --report-on-line:#fff;
   --report-rp-txt-bg:#fff;
   --report-rp-txt-focus-shadow:rgba(255,255,255,.7);
-  --report-rp-txt-text:var(--t-dark);
-  --report-rp-where-text:var(--t-light);
-  --report-rpbtn-text:var(--t-light);
+  --report-rp-txt-text:#000;
+  --report-rp-where-text:#fff;
+  --report-rpbtn-text:#fff;
   --report-t-val:#FFD64A;
   --subs-active-line:#2E9E4F;
   --subs-bad-bg:#FFD0C8;
   --subs-bad-bg-2:#D8432F;
   --subs-bad-line:#D32F2F;
   --subs-bad-line-2:#B23422;
-  --subs-bad-text:var(--t-light);
+  --subs-bad-text:#fff;
   --subs-closed-line:#9A8B6E;
   --subs-none-bg:#F1E7D0;
   --subs-none-line:#D9C7A0;
-  --subs-none-text:var(--t-dark);
+  --subs-none-text:#4A3B22;
   --subs-on-bg:#CFF2C8;
   --subs-on-bg-2:#FFB21F;
   --subs-on-bg-3:#2E9E4F;
   --subs-on-line:#23803E;
   --subs-on-shadow:rgba(0,0,0,.15);
-  --subs-on-text:var(--t-light);
+  --subs-on-text:#fff;
   --subs-pending-line:#E0A21A;
   --subs-pf-sw-bg:#C9B89B;
   --subs-pf-sw-bg-2:#fff;
   --subs-pf-sw-checked-bg:#3FA650;
   --subs-rejected-line:#D8432F;
   --subs-sp-dot-bg:#D8432F;
-  --subs-sp-dot-text:var(--t-light);
+  --subs-sp-dot-text:#fff;
   --subs-sp-ic-bg:rgba(255,255,255,.3);
   --subs-sp-ic-bg-2:rgba(0,0,0,.12);
   --subs-sp-nh-bg:#D8432F;
@@ -1214,27 +1213,27 @@
   --subs-sp-tabs-bg:#fff;
   --subs-sp-tabs-line:#F2C27A;
   --subs-sp-why-bg:#FFE9E4;
-  --subs-sp-why-text:var(--t-bad);
+  --subs-sp-why-text:#B23422;
   --subs-subf-bg:#fff;
-  --subs-subimg-text:var(--t-good);
+  --subs-subimg-text:#2E7D32;
   --subs-unread-shadow:#FFB21F;
   --subs-wait-bg:#FFE9A8;
   --subs-wait-bg-2:#FFC94D;
   --subs-wait-line:#E0A21A;
-  --subs-wait-text:var(--t-dark);
-  --tool-m-text:var(--t-purple);
+  --subs-wait-text:#4A3300;
+  --tool-m-text:#6A4DA5;
   --tool-now-bg:rgba(255,224,102,.6);
   --tool-qtool-bg:#FFE066;
   --tool-qtool-line:#D99A0B;
   --tool-qtool-line-2:#8A5CC9;
-  --tool-qtool-text:var(--t-gold);
+  --tool-qtool-text:#8A5A0B;
   --tool-tlarr-fill:#F2A31B;
   --tool-tlcard-shadow:rgba(90,52,24,.35);
   --tool-tlhint-bg:rgba(255,251,240,.95);
   --tool-tlhint-shadow:rgba(90,52,24,.3);
   --tool-tllist-line:#C9A56B;
   --tool-tllist-line-2:#9B7BD4;
-  --tool-tls-text:var(--t-purple);
+  --tool-tls-text:#6A4DA5;
   --tool-tlt-shadow:rgba(90,52,24,.25);
   --vocab-cut-shadow:rgba(90,52,24,.3);
   --vocab-on-line:#FFCB2E;
@@ -1244,7 +1243,7 @@
   --vocab-vthumb-shadow:rgba(90,52,24,.25);
   --vocab-wpn-shadow:#2a0f46;
   --vocab-wpn-shadow-2:rgba(40,15,70,.6);
-  --vocab-wpn-text:var(--t-light);
+  --vocab-wpn-text:#fff;
   --welcome-ac-card-bg:#fff;
   --welcome-ac-card-line:#F2C27A;
   --welcome-ac-pen-bg:#fff;
@@ -1266,28 +1265,28 @@
   --welcome-bg-patp-val-2:rgba(242,122,12,.2);
   --welcome-gate-k-active-bg:#FFE15A;
   --welcome-gate-k-bg:#FFF8E6;
-  --welcome-inv-how-text:var(--t-good);
+  --welcome-inv-how-text:#2E8B3F;
   --welcome-inv-ic-bg:#FFB21F;
   --welcome-inv-ic-shadow:rgba(0,0,0,.15);
   --welcome-inv-url-bg:#FFF8EC;
   --welcome-inv-url-line:#F2C27A;
-  --welcome-inv-wait-text:var(--t-muted);
+  --welcome-inv-wait-text:#7A6A5A;
   --welcome-nf-seg-bg:#F1E4CB;
   --welcome-offback-bg:rgba(74,42,12,.45);
   --welcome-on-bg:rgba(0,0,0,.08);
   --welcome-on-bg-2:#FFB21F;
   --welcome-on-shadow:rgba(0,0,0,.15);
-  --welcome-pf-ok-text:var(--t-good);
+  --welcome-pf-ok-text:#2E8B3F;
   --welcome-pf-sw-bg:#C9B89B;
   --welcome-pf-sw-bg-2:#fff;
   --welcome-pf-sw-checked-bg:#3FA650;
   --welcome-wl-av-shadow:rgba(0,0,0,.18);
-  --welcome-wl-av-text:var(--t-light);
+  --welcome-wl-av-text:#fff;
   --welcome-wl-card-bg:#fff;
   --welcome-wl-card-shadow:rgba(110,37,9,.25);
   --welcome-wl-dd-bg:#fff;
   --welcome-wl-dd-shadow:rgba(0,0,0,.25);
-  --welcome-wl-ddi-text:var(--t-dark);
+  --welcome-wl-ddi-text:#333;
   --welcome-wl-err-bg:rgba(184,40,20,.85);
   --welcome-wl-form-bg:#FFF8E6;
   --welcome-wl-form-focus-shadow:rgba(255,255,255,.7);
@@ -1301,7 +1300,7 @@
   --words-all-line:#fff;
   --words-all-shadow:rgba(0,0,0,.25);
   --words-all-shadow-2:#3cbf62;
-  --words-all-text:var(--t-light);
+  --words-all-text:#fff;
   --words-b-val:#2b74dc;
   --words-b-val-2:#2fb04e;
   --words-b-val-3:#f5b61c;
@@ -1352,7 +1351,7 @@
   --words-ew-bar-line-2:#fff;
   --words-ew-bar-shadow:#000;
   --words-ew-bar-shadow-2:rgba(22,52,107,.3);
-  --words-ew-bar-text:var(--t-light);
+  --words-ew-bar-text:#fff;
   --words-ew-card-val:rgba(22,52,107,.22);
   --words-ew-card-val-2:rgba(22,52,107,.12);
   --words-ew-chip-bg:#fff;
@@ -1366,18 +1365,18 @@
   --words-ew-foldall-shadow:rgba(22,52,107,.6);
   --words-ew-foldall-shadow-2:#1f8238;
   --words-ew-foldall-shadow-3:rgba(22,52,107,.22);
-  --words-ew-foldall-text:var(--t-light);
+  --words-ew-foldall-text:#fff;
   --words-ew-glass-rim-val:rgba(255,255,255,.9);
   --words-ew-glass-val:rgba(255,255,255,.62);
   --words-ew-gloss-val:rgba(255,255,255,.75);
   --words-ew-gloss-val-2:rgba(255,255,255,.08);
   --words-ew-gold-val:#ffc83a;
   --words-ew-grade-bg:rgba(255,255,255,.7);
-  --words-ew-grade-text:var(--t-words-blue);
+  --words-ew-grade-text:#16346b;
   --words-ew-green-val:#3cbf62;
   --words-ew-h-col:#2b6bd2;
   --words-ew-h-shadow:#1c4fa8;
-  --words-ew-h-text:var(--t-light);
+  --words-ew-h-text:#fff;
   --words-ew-hatch-bg:rgba(28,88,184,.7);
   --words-ew-icon-bg:rgba(255,255,255,.85);
   --words-ew-icon-bg-2:#7fd0f8;
@@ -1393,17 +1392,17 @@
   --words-ew-learnpick-shadow:rgba(22,52,107,.6);
   --words-ew-learnpick-shadow-2:#b07d0a;
   --words-ew-learnpick-shadow-3:rgba(22,52,107,.22);
-  --words-ew-learnpick-text:var(--t-light);
+  --words-ew-learnpick-text:#fff;
   --words-ew-lfold-bg:#ffe680;
   --words-ew-lfold-bg-2:#f5b61c;
   --words-ew-lfold-line:#fff;
   --words-ew-lfold-shadow:rgba(22,52,107,.3);
   --words-ew-line-val:#d5e6f7;
-  --words-ew-lname-text:var(--t-light);
+  --words-ew-lname-text:#fff;
   --words-ew-lname-text-2:#46608a;
   --words-ew-lnum-col:rgba(22,52,107,.85);
   --words-ew-lnum-col-2:#7f98b8;
-  --words-ew-lnum-text:var(--t-light);
+  --words-ew-lnum-text:#fff;
   --words-ew-logo-shadow:rgba(22,52,107,.3);
   --words-ew-lsq-bg:rgba(28,88,184,.7);
   --words-ew-lsq-bg-2:#fff;
@@ -1412,9 +1411,9 @@
   --words-ew-lsq-shadow:rgba(22,52,107,.22);
   --words-ew-lsq-shadow-2:rgba(22,52,107,.25);
   --words-ew-lsq-shadow-3:rgba(0,0,0,.12);
-  --words-ew-lsq-text:var(--t-light);
+  --words-ew-lsq-text:#fff;
   --words-ew-meta-shadow:rgba(255,255,255,.7);
-  --words-ew-meta-text:var(--t-words-blue);
+  --words-ew-meta-text:#16346b;
   --words-ew-navy-val:#27306b;
   --words-ew-orange-val:#ff9a3c;
   --words-ew-paper-val:#fbfaf6;
@@ -1439,7 +1438,7 @@
   --words-ew-pop-shadow-2:rgba(0,0,0,.3);
   --words-ew-purple-val:#a057e6;
   --words-ew-q-shadow:rgba(130,80,0,.7);
-  --words-ew-q-text:var(--t-light);
+  --words-ew-q-text:#fff;
   --words-ew-red-val:#f2584a;
   --words-ew-ribbon-bg:#b8e0fb;
   --words-ew-ribbon-bg-2:#79bdf5;
@@ -1449,7 +1448,7 @@
   --words-ew-ribbon-bg-6:#1f63c7;
   --words-ew-ribbon-line:#fff;
   --words-ew-ribbon-shadow:rgba(22,52,107,.3);
-  --words-ew-ribbon-text:var(--t-light);
+  --words-ew-ribbon-text:#fff;
   --words-ew-rsec-bg:rgba(255,255,255,.85);
   --words-ew-rsum-bg:#fff;
   --words-ew-sheet-val:rgba(255,255,255,.82);
@@ -1460,7 +1459,7 @@
   --words-ew-title-rtl-col:#2b6bd2;
   --words-ew-title-shadow:#1c4fa8;
   --words-ew-title-shadow-2:rgba(255,255,255,.75);
-  --words-ew-title-text:var(--t-light);
+  --words-ew-title-text:#fff;
   --words-ew-ubody-bg:rgba(255,255,255,.82);
   --words-ew-ubody-shadow:rgba(255,255,255,.7);
   --words-ew-utab-bg:rgba(28,88,184,.7);
@@ -1469,7 +1468,7 @@
   --words-ew-utab-line:#fff;
   --words-ew-utab-shadow:rgba(22,52,107,.18);
   --words-ew-utab-shadow-2:rgba(22,52,107,.6);
-  --words-ew-utab-text:var(--t-light);
+  --words-ew-utab-text:#fff;
   --words-ew-wsq-bg:#fff;
   --words-ew-wsq-bg-2:#eaf5ff;
   --words-ew-wsq-line:#fff;
@@ -1478,7 +1477,7 @@
   --words-ew-wsq-shadow-3:rgba(22,52,107,.2);
   --words-ewlock-fill:#f5b61c;
   --words-ewlock-fill-2:#8a5a00;
-  --words-ewt-chev-text:var(--t-light);
+  --words-ewt-chev-text:#fff;
   --words-ewt-chip-bg:#fff;
   --words-ewt-chip-bg-2:#e6f2ff;
   --words-ewt-chip-line:#fff;
@@ -1487,13 +1486,13 @@
   --words-ewt-chk-bg-2:#cfe9d7;
   --words-ewt-chk-line:#fff;
   --words-ewt-chk-line-2:#8fc6f4;
-  --words-ewt-name-text:var(--t-light);
+  --words-ewt-name-text:#fff;
   --words-ewt-node-bg:rgba(255,255,255,.85);
   --words-ewt-node-bg-2:#fff;
   --words-ewt-node-bg-3:rgba(255,255,255,.7);
   --words-ewt-row-bg:#7fd0ff;
   --words-ewt-row-bg-2:#2b74dc;
-  --words-ewt-row-text:var(--t-light);
+  --words-ewt-row-text:#fff;
   --words-ewt-weak-bg:#fff;
   --words-ewt-weak-bg-2:#e6f2ff;
   --words-ewt-weak-line:#fff;
@@ -1516,7 +1515,7 @@
   --words-hud-line:rgba(255,255,255,.7);
   --words-hud-shadow:rgba(0,0,0,.4);
   --words-hud-shadow-2:rgba(22,52,107,.2);
-  --words-hud-text:var(--t-light);
+  --words-hud-text:#fff;
   --words-hud-val:rgba(22,52,107,.12);
   --words-hud-val-2:rgba(39,48,107,.78);
   --words-kraft-lt-val:#79bdf5;
@@ -1532,7 +1531,7 @@
   --words-on-shadow:rgba(22,52,107,.5);
   --words-on-shadow-2:rgba(120,20,10,.5);
   --words-on-shadow-3:#a8281f;
-  --words-on-text:var(--t-light);
+  --words-on-text:#fff;
   --words-page-tint-val:#fff;
   --words-pill-line:rgba(255,255,255,.55);
   --words-pill-line-2:rgba(255,255,255,.2);
@@ -1550,7 +1549,7 @@
   --words-review-line:#E0A21A;
   --words-rp-kid-bg:#fff;
   --words-rp-kid-line:#F2C27A;
-  --words-rpbtn-text:var(--t-words-blue);
+  --words-rpbtn-text:#16346b;
   --words-sel-bg:#fff3c4;
   --words-sel-bg-2:#fff6c8;
   --words-sel-bg-3:#ffe27a;
@@ -1573,7 +1572,7 @@
   --words-tab-shadow:rgba(0,0,0,.28);
   --words-tab-shadow-2:rgba(0,0,0,.25);
   --words-tab-shadow-3:rgba(22,52,107,.28);
-  --words-tab-text:var(--t-light);
+  --words-tab-text:#fff;
   --words-tabs-bg:#27306b;
   --words-tabs-shadow:rgba(22,52,107,.25);
   --words-tabs-shadow-2:rgba(255,255,255,.18);
@@ -1583,30 +1582,16 @@
   --words-tt-val:#a07be8;
   --words-tt-val-2:#ffd860;
   --words-weak-line:#D8432F;
-  --words-wl-form-text:var(--t-words-blue);
-  --words-wl-h-text:var(--t-words-blue);
+  --words-wl-form-text:#16346b;
+  --words-wl-h-text:#16346b;
   --words-wl-tag-shadow:rgba(22,52,107,.35);
-  --words-wl-tag-text:var(--t-light);
-  --words-wl-tag-text-2:var(--t-words-blue);
+  --words-wl-tag-text:#fff;
+  --words-wl-tag-text-2:#16346b;
   --words-yellow1-val:#ffe680;
   --words-yellow2-val:#f5b61c;
   --wordslots-bad-text:#ffb3b3;
 }
-/* lesson part labels = the book's colours, ONE set for question pages (.qkind) and explanation pages (.xkind) (Ahmed 2026-12-03) */
-:root{--kind-learn:#f57c00;--kind-warm:#c2185b;--kind-try:#2e9e4f;--kind-text:#fff}
-/* lesson tabs (Easy Words look). Colours of Book / Assessments / Booklet tabs = the MAP tab tokens (--tab-bk0 / --tab-pts / --tab-bk, ONE source, Ahmed 2026-12-10); only Lesson / Vocabulary / Grammar have their own here; Words + Questions reuse the Easy Words purple / yellow (Ahmed 2026-12-03) */
-:root{--tab-read-1:#ff8a5c;--tab-read-2:#e2541f;--tab-gr-1:#4fd6c8;--tab-gr-2:#14958a;--tab-shadow:rgba(60,30,0,.28);--tab-text-shadow:rgba(0,0,0,.35);--fs-tab:max(1.15rem,16px);--fs-kind:.85rem}
-/* ONE ink on the lesson page (Ahmed 2026-12-03): title, page number, flag, pencils, speakers and words on the coloured page are all dark like the
-   question text. Easy Words (data-theme="words") keeps its own look. */
-:root:not([data-theme="words"]) #lesson{--c-on-bg:var(--c-text);--icon-on-color:var(--c-text);--ws-ink:var(--c-text);--ws-now:var(--c-text);--ws-line:var(--q-line-color);--vocab-wpn-text:var(--c-text)}
-/* ONE dark ink for everything written / drawn straight on the coloured page (Ahmed 2026-12-04: the dots, the rail labels, the word choices and some speaker icons were still white) */
-:root:not([data-theme="words"]) #lesson{--pk-word-color:var(--c-text);--dot-off:rgba(46,27,12,.28);--dot-on:var(--c-text);--game-dash-last-child-text:var(--c-text);--quiz-tx-shadow:transparent}
-:root{--q-obj-h:clamp(7rem,32vh,17rem)}   /* ONE max height for a single object picture in any question (Ahmed 2026-12-03: the cat was big in one place, small in another) */
 /* ==== END PART TOKENS ==== */
-
-@media (min-width:700px){:root{--z-pic:12rem;--z-circ:2.2rem;--z-scene:14rem;--z-icon:3rem;--z-box:4rem;--z-gap:3rem;--z-key:4rem}}
-@media (min-width:700px) and (max-height:760px){:root{--z-pic:10rem;--z-circ:2rem;--z-scene:11rem;--z-gap:2.2rem}}
-:root:not([data-theme="words"]) #lesson{--nahw-nh-title-text:var(--c-text);--nahw-nh-title-shadow:transparent;--nahw-word-text:var(--c-text);--nahw-word-shadow:transparent;--nahw-nh-line-text:var(--c-text);--nahw-nh-line-shadow:transparent;--nahw-nh-capt-shadow:transparent}   /* grammar-scene words, titles and lines on the green: dark ink (Ahmed 2026-12-04) */
 /* ===== css/base.css ===== */
 /* =====================================================================
    BASE — element resets, text effects, buttons, pills (colours/fonts: css/theme.css).
@@ -4521,6 +4506,15 @@ body[data-subj=german] .vmeaning .vm-say svg{width:100%;height:100%}
 .quiz .qword:has(>.deal)>b{flex:0 1 auto;width:auto;min-width:0;max-width:calc(100% - 3.5rem)}
 
 body.dear-on .dsb{max-width:68%}
+
+/* Kursbuch Modul 5: extra children (d.kids) look and move like the girl */
+.dsc-kid .dsarmD,.dsc-kid .dsarmF{display:none}.dsc-kid.pose-down .dsarmD{display:inline}.dsc-kid.pose-hold .dsarmF,.dsc-kid.pose-point .dsarmF{display:inline}
+
+/* Kursbuch Modul 7: little motions of the drawn zoo animals */
+.dsx-bob{transform-box:fill-box;animation:dsxbob .9s ease-in-out infinite alternate}@keyframes dsxbob{to{transform:translateY(-4px)}}
+.dsx-hop{transform-box:fill-box;transform-origin:50% 100%;animation:dsxhop 1s ease-in-out infinite}@keyframes dsxhop{50%{transform:translateY(-22px) rotate(-5deg)}}
+.dsx-clap{transform-box:fill-box;animation:dsxclap .5s ease-in-out infinite alternate}@keyframes dsxclap{to{transform:translateX(-16px)}}
+.dsx-note{animation:dsxnote 1.8s ease-in infinite}@keyframes dsxnote{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -4756,6 +4750,9 @@ body:is(.ws-typing,.kb-open) #lesson .ws .lt.hid.cur::before{display:none}
 @media (orientation:landscape) and (max-height:620px){
   :root,:root[data-theme="words"]{--ws-size:clamp(3.4rem,min(10vw,19vh),5.4rem)}
 }
+/* German letter keys under the word while writing: small white letters, no background (Ahmed 2026-12-10) */
+.wsum{position:absolute;left:0;right:0;bottom:100%;display:flex;justify-content:center;gap:.5rem;direction:ltr;pointer-events:none;z-index:2}
+.wsum button{pointer-events:auto;background:none;border:0;padding:.1rem .7rem;margin:0;color:var(--c-white,#fff);font:inherit;font-size:1.05rem;font-weight:700;line-height:1.2;opacity:.9;cursor:pointer;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 /* ===== css/welcome.css ===== */
 /* ---------- WELCOME (first launch: curriculum, parent account, child profile) + the child button on the home page ----------
    Look = the game's settings screen: orange/yellow swirl, big glossy orange buttons (.pill), white words with a dark outline. rem / vh / vw only. */
@@ -5289,6 +5286,27 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
   /* the choices of a vowel question: bigger round buttons, still one row beside the picture */
   #lesson.q-land .quiz[data-type="vowel"] .qxchoices{--q-choice:clamp(3rem,min(26cqh,9.5cqw),5.6rem)}
 }
+/* ===== css/custom-test.css ===== */
+/* CUSTOM TEST / REVIEW builder (js/custom-test.js; Ahmed 2026-12-10). Chips = the shared pill chips (.pill.wl-chip, welcome.css), start = THE green pill; this file only lays them out. */
+#ctest{grid-template-rows:auto minmax(0,1fr);gap:.5rem}
+.rb.ctbtn{--t:var(--btn1);--b:var(--btn2)}
+.ct-title{font-size:var(--fs-1p5rem);text-align:center;flex:1;min-width:0}
+.ct-scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;min-height:0;padding:.2rem .6rem 1rem}
+.ct-wrap{max-width:44rem;margin-inline:auto;display:grid;gap:1rem}
+.ct-grp{display:grid;gap:.45rem}
+.ct-grp>b{font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p15rem);color:var(--t-light);text-shadow:0 .1rem 0 var(--ol)}
+.ct-help{margin:0;font-family:var(--f-ui);font-weight:600;color:var(--t-light);opacity:.9}
+.ct-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.ct-tree{display:grid;gap:.8rem}
+.ct-unit{display:grid;gap:.4rem;justify-items:start}
+.pill.ct-chip b{font-family:var(--f-title);font-weight:400;margin-inline-end:.35em}
+.pill.ct-chip span{font-family:var(--f-ui);font-weight:800}
+.pill.ct-chip[disabled]{opacity:.4;pointer-events:none}
+.pill.ct-chip.ct-l{opacity:.75}.pill.ct-chip.ct-l.on{opacity:1}
+.ct-go{position:sticky;bottom:0;display:flex;justify-content:center;padding:.6rem 0 .2rem}
+.ct-start{flex-direction:column;gap:0;min-width:12rem;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p4rem);line-height:1.1;padding:.35em 1.4em .45em}
+.ct-start small{font-family:var(--f-ui);font-weight:700;font-size:var(--fs-p8rem);opacity:.95}
+.ct-start:disabled{opacity:.5}
 /* ===== css/coins.css ===== */
 /* COINS — the coin chip beside the star counter, the share sheet and the unlock popup (js/coins.js). Same popup look as the app's messages. */
 .coinhud{position:relative;display:flex;align-items:center;height:2.2rem;padding:0 .9rem 0 2.3rem;margin-left:1.6rem;border-radius:var(--r-62p4375rem);border:0;cursor:pointer;
@@ -5793,4 +5811,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"58fec02302"}
+:root{--app-build:"38a571c4e8"}

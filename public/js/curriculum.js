@@ -48,7 +48,8 @@ function currApply(p){
   COURSE.subjects=order.map(id=>CURR_ALL.find(s=>s.id===id)).filter(Boolean).map(s0=>{
     const s={...s0}; if(!s0.lessons) return s;
     s.lessons=s0.lessons.map(l=>currLesson(s.id,l)).filter(Boolean);
-    s.units=(s0.units||[]).map(u=>u.exams?{...u,exams:currExams(s.id,u.exams)}:u);
+    s.units=(s0.units||[]).map(u=>u.exams?{...u,exams:currExams(s.id,u.exams)}:u)
+      .filter(u=>!(s0.lessons.some(l=>l.unit===u.unit)&&!u.exams&&!s.lessons.some(l=>l.unit===u.unit)));   // a unit whose lessons all belong to hidden books (English OL «Revision» = booklet only) is not on the map at all (Ahmed 2026-12-10)
     return s;
   });
   if(typeof SUBJECT!=='undefined'&&SUBJECT) SUBJECT=COURSE.subjects.find(s=>s.id===SUBJECT.id)||null;

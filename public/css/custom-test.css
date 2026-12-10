@@ -1,0 +1,20 @@
+/* CUSTOM TEST / REVIEW builder (js/custom-test.js; Ahmed 2026-12-10). Chips = the shared pill chips (.pill.wl-chip, welcome.css), start = THE green pill; this file only lays them out. */
+#ctest{grid-template-rows:auto minmax(0,1fr);gap:.5rem}
+.rb.ctbtn{--t:var(--btn1);--b:var(--btn2)}
+.ct-title{font-size:var(--fs-1p5rem);text-align:center;flex:1;min-width:0}
+.ct-scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;min-height:0;padding:.2rem .6rem 1rem}
+.ct-wrap{max-width:44rem;margin-inline:auto;display:grid;gap:1rem}
+.ct-grp{display:grid;gap:.45rem}
+.ct-grp>b{font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p15rem);color:var(--t-light);text-shadow:0 .1rem 0 var(--ol)}
+.ct-help{margin:0;font-family:var(--f-ui);font-weight:600;color:var(--t-light);opacity:.9}
+.ct-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.ct-tree{display:grid;gap:.8rem}
+.ct-unit{display:grid;gap:.4rem;justify-items:start}
+.pill.ct-chip b{font-family:var(--f-title);font-weight:400;margin-inline-end:.35em}
+.pill.ct-chip span{font-family:var(--f-ui);font-weight:800}
+.pill.ct-chip[disabled]{opacity:.4;pointer-events:none}
+.pill.ct-chip.ct-l{opacity:.75}.pill.ct-chip.ct-l.on{opacity:1}
+.ct-go{position:sticky;bottom:0;display:flex;justify-content:center;padding:.6rem 0 .2rem}
+.ct-start{flex-direction:column;gap:0;min-width:12rem;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p4rem);line-height:1.1;padding:.35em 1.4em .45em}
+.ct-start small{font-family:var(--f-ui);font-weight:700;font-size:var(--fs-p8rem);opacity:.95}
+.ct-start:disabled{opacity:.5}

@@ -45,7 +45,7 @@ function hearts(root, tl, t, x, y, n = 3, col = '#ff4f7b') { // little hearts fl
     tl.set(h, { opacity: 1, scale: 0, svgOrigin: `${x + (i - (n - 1) / 2) * 16} ${y}` }, t + i * .12).to(h, { scale: 1.1, y: -26 - i * 4, duration: .5, ease: 'back.out(2)' }, t + i * .12).to(h, { opacity: 0, y: -44 - i * 4, duration: .35 }, t + i * .12 + .5); }
 }
 const SHW = (rx = 70) => `<ellipse cx="115" cy="188" rx="${rx}" ry="5" fill="#000" opacity=".12"/>`;
-const KN = id => part(id, 115, 0, `<rect x="106" y="-134" width="18" height="40" rx="6" fill="#8a5226" stroke="#4a2a0a" stroke-width="3"/><path d="M104 -96H126L124 -4Q115 8 106 -4Z" fill="#e8f0fa" stroke="#6b7686" stroke-width="3" stroke-linejoin="round"/><path d="M112 -90V-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`);
+const KN = id => part(id, 115, 0, `<rect x="106" y="-134" width="18" height="40" rx="6" fill="#8a5226" stroke="#4a2a0a" stroke-width="3"/><path d="M104 -96H126L124 -4Q115 8 106 -4Z" fill="#e8f0fa" stroke="#6b7686" stroke-width="3" stroke-linejoin="round"/><path d="M112 -90V-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`).replace('class="pt"', 'class="pt" opacity="0"');
 // knife chops down the middle of fruit/veg `x`, from tip y0 to y1; returns the end time
 function chop(root, tl, kn, line, t, y0, y1, A) {
   tl.set(kn, { opacity: 1, y: y0 }, t).call(() => A('s-slice'), null, t).to(kn, { y: y1, duration: .45, ease: 'power2.in' }, t).set(line, { opacity: 1 }, t + .05).to(line, { scaleY: 1, duration: .45, ease: 'power2.in' }, t + .05)

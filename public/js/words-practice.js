@@ -95,6 +95,7 @@ function epTyper(q,w,hide,run){
   const box=$('.qword b',w), gl=epGl(q.v.word), ar=!!(SUBJECT&&SUBJECT.rtl), inp=el('input','qin'); let k=0, typed='';
   wsFill(box,q.v.word,{hide,ltr:!ar}); wsCur(box);
   Object.assign(inp,{type:'text',id:'qin',autocomplete:'off',spellcheck:false}); wsInput(inp,q.v.word,ar?'ar':'en'); inp.setAttribute('enterkeyhint','done'); $('.qword',w).append(inp);
+  wsUmlaut(inp,$('.qword',w),q.v.word);
   const lt=i=>$(`.lt[data-i="${i}"]`,box);
   inp.addEventListener('input',()=>{
     if(ep.busy||run!==ep.run) return; hideHint(); const val=inp.value.replace(/\s/g,'');

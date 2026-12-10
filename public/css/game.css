@@ -346,7 +346,7 @@
 #lesson .foot .tabs .tab span{font:inherit;color:inherit}
 #lesson .foot .tabs .tab svg{width:1.05em;height:1.05em;stroke:var(--words-tab-fill);filter:drop-shadow(0 .06rem 0 var(--words-tab-shadow-2))}
 #lesson .foot .tabs .tab[data-tab="words"]{--tt:var(--words-tt-val);--tb:var(--words-tb-val)}
-#lesson .foot .tabs .tab[data-tab="quiz"]{--tt:var(--words-tt-val-2);--tb:var(--words-tb-val-2)}
-#lesson .foot .tabs .tab[data-tab="workbook"]{--tt:var(--tab-wb-1);--tb:var(--tab-wb-2)}
-#lesson .foot .tabs .tab[data-tab="booklet"]{--tt:var(--tab-bk-1);--tb:var(--tab-bk-2)}
+#lesson .foot .tabs .tab[data-tab="quiz"]{--tt:var(--tab-bk0);--tb:var(--tab-bk0-dk)}
+#lesson .foot .tabs .tab[data-tab="workbook"]{--tt:var(--tab-pts);--tb:var(--tab-pts-dk)}
+#lesson .foot .tabs .tab[data-tab="booklet"]{--tt:var(--tab-bk);--tb:var(--tab-bk-dk)}
 #lesson .foot .tabs .tab[data-tab="grammar"]{--tt:var(--tab-gr-1);--tb:var(--tab-gr-2)}

@@ -107,7 +107,8 @@
    "audio": {
     "word": "words/in.mp3",
     "ar": "../../ar-meanings/eca34af797.mp3"
-   }
+   },
+   "anim": "g-in"
   },
   {
    "word": "ill",
@@ -128,7 +129,8 @@
    "audio": {
     "word": "words/ill.mp3",
     "ar": "../../arabic/u4l6/words/mareed.mp3"
-   }
+   },
+   "anim": "g-ill"
   },
   {
    "word": "insect",
@@ -169,7 +171,8 @@
    "audio": {
     "word": "words/insect.mp3",
     "ar": "../../ar-meanings/1b4c6cd291.mp3"
-   }
+   },
+   "anim": "g-insect"
   },
   {
    "word": "ink",
