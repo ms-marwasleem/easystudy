@@ -407,6 +407,5298 @@
    "approved": true,
    "by": "Ahmed 2026-12-09 (Opus drawing)",
    "sfx": []
+  },
+  "de-boy": {
+   "word": "Junge",
+   "lang": "de",
+   "pic": "de-boy",
+   "render": "svg",
+   "svg": "de3",
+   "key": "boy",
+   "still": "still.png",
+   "crop": [
+    0.2425,
+    0.1364,
+    0.7575,
+    0.9659
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch 3, German only)",
+   "sfx": [
+    "c-laugh"
+   ]
+  },
+  "de-father": {
+   "word": "Vater",
+   "lang": "de",
+   "pic": "de-father",
+   "render": "svg",
+   "svg": "de3",
+   "key": "father",
+   "still": "still.png",
+   "crop": [
+    0.15,
+    0.1261,
+    0.785,
+    0.9596
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet batch 3, German only)",
+   "sfx": [
+    "c-laugh",
+    "c-kiss"
+   ]
+  },
+  "g-horse": {
+   "word": "حصان / horse",
+   "lang": "multi",
+   "pic": "horse",
+   "render": "svg",
+   "svg": "g1",
+   "key": "horse",
+   "still": "still.png",
+   "crop": [
+    0.1007,
+    0.015,
+    0.9242,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-neigh",
+    "b-hooves"
+   ]
+  },
+  "g-rabbit": {
+   "word": "أرنب / rabbit",
+   "lang": "multi",
+   "pic": "rabbit",
+   "render": "svg",
+   "svg": "g1",
+   "key": "rabbit",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    -0.0412,
+    1.0217,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-bite-crunch",
+    "boing"
+   ]
+  },
+  "g-bird": {
+   "word": "عصفور / bird",
+   "lang": "multi",
+   "pic": "bird",
+   "render": "svg",
+   "svg": "g1",
+   "key": "bird",
+   "still": "still.png",
+   "crop": [
+    0.0826,
+    0.295,
+    0.9435,
+    0.8675
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-chirp",
+    "b-whoosh"
+   ]
+  },
+  "g-tiger": {
+   "word": "نمر / tiger",
+   "lang": "multi",
+   "pic": "tiger",
+   "render": "svg",
+   "svg": "g1",
+   "key": "tiger",
+   "still": "still.png",
+   "crop": [
+    0.0435,
+    0.22,
+    0.8391,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-tiger"
+   ]
+  },
+  "g-monkey": {
+   "word": "قرد / monkey",
+   "lang": "multi",
+   "pic": "monkey-u5l2",
+   "render": "svg",
+   "svg": "g1",
+   "key": "monkey",
+   "still": "still.png",
+   "crop": [
+    0.2174,
+    0.14,
+    0.8335,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-monkey",
+    "b-whoosh"
+   ]
+  },
+  "g-fox": {
+   "word": "ثعلب / fox",
+   "lang": "multi",
+   "pic": "fox",
+   "render": "svg",
+   "svg": "g1",
+   "key": "fox",
+   "still": "still.png",
+   "crop": [
+    0.0428,
+    0.155,
+    0.9191,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-fox"
+   ]
+  },
+  "g-snake": {
+   "word": "ثعبان / snake",
+   "lang": "multi",
+   "pic": "snake",
+   "render": "svg",
+   "svg": "g1",
+   "key": "snake",
+   "still": "still.png",
+   "crop": [
+    0.1435,
+    0.2,
+    0.8304,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hiss",
+    "b-whoosh"
+   ]
+  },
+  "g-cow": {
+   "word": "بقرة / cow",
+   "lang": "multi",
+   "pic": "cow",
+   "render": "svg",
+   "svg": "g1",
+   "key": "cow",
+   "still": "still.png",
+   "crop": [
+    0.0826,
+    0.195,
+    0.9328,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-moo"
+   ]
+  },
+  "g-tree": {
+   "word": "شجرة / tree",
+   "lang": "multi",
+   "pic": "tree",
+   "render": "svg",
+   "svg": "g2",
+   "key": "tree",
+   "still": "still.png",
+   "crop": [
+    0.1435,
+    0.075,
+    0.8565,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-breeze",
+    "b-leaves",
+    "de-fall",
+    "thud"
+   ]
+  },
+  "g-foot": {
+   "word": "قدم / foot",
+   "lang": "multi",
+   "pic": "foot",
+   "render": "svg",
+   "svg": "g2",
+   "key": "foot",
+   "still": "still.png",
+   "crop": [
+    0.2826,
+    0.1125,
+    0.8087,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "b-stomp"
+   ]
+  },
+  "g-nose": {
+   "word": "أنف / nose",
+   "lang": "multi",
+   "pic": "nose-6",
+   "render": "svg",
+   "svg": "g2",
+   "key": "nose",
+   "still": "still.png",
+   "crop": [
+    0.2435,
+    0.185,
+    0.7565,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-sniff",
+    "de-sneeze"
+   ]
+  },
+  "g-pencil": {
+   "word": "قلم / pencil",
+   "lang": "multi",
+   "pic": "pencil",
+   "render": "svg",
+   "svg": "g2",
+   "key": "pencil",
+   "still": "still.png",
+   "crop": [
+    -0.0863,
+    0.2847,
+    0.7696,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-write",
+    "de-magic"
+   ]
+  },
+  "g-ear": {
+   "word": "أذن / ear",
+   "lang": "multi",
+   "pic": "ear",
+   "render": "svg",
+   "svg": "g2",
+   "key": "ear",
+   "still": "still.png",
+   "crop": [
+    0.3435,
+    0.1758,
+    0.787,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "ring",
+    "chime",
+    "de-magic"
+   ]
+  },
+  "g-eye": {
+   "word": "عين / eye",
+   "lang": "multi",
+   "pic": "eye-u4l1",
+   "render": "svg",
+   "svg": "g2",
+   "key": "eye",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.1472,
+    0.9261,
+    0.89
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "de-magic"
+   ]
+  },
+  "g-chair": {
+   "word": "كرسي / chair",
+   "lang": "multi",
+   "pic": "chair",
+   "render": "svg",
+   "svg": "g2",
+   "key": "chair",
+   "still": "still.png",
+   "crop": [
+    0.0565,
+    0.035,
+    0.813,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "boing",
+    "b-chair"
+   ]
+  },
+  "g-girl": {
+   "word": "بنت / girl",
+   "lang": "multi",
+   "pic": "girl",
+   "render": "svg",
+   "svg": "g2",
+   "key": "girl",
+   "still": "still.png",
+   "crop": [
+    0.2067,
+    0.085,
+    0.7991,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-giggle",
+    "c-kiss"
+   ]
+  },
+  "g-hand": {
+   "word": "يد / hand",
+   "lang": "multi",
+   "pic": "hand",
+   "render": "svg",
+   "svg": "g3",
+   "key": "hand",
+   "still": "still.png",
+   "crop": [
+    0.2391,
+    0.205,
+    0.7304,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "flutter",
+    "b-clap"
+   ]
+  },
+  "g-heart": {
+   "word": "قلب / heart",
+   "lang": "multi",
+   "pic": "heart",
+   "render": "svg",
+   "svg": "g3",
+   "key": "heart",
+   "still": "still.png",
+   "crop": [
+    0.18,
+    0.221,
+    0.82,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-heart"
+   ]
+  },
+  "g-head": {
+   "word": "رأس / head",
+   "lang": "multi",
+   "pic": "head-u4l1",
+   "render": "svg",
+   "svg": "g3",
+   "key": "head",
+   "still": "still.png",
+   "crop": [
+    0.2391,
+    0.1889,
+    0.7609,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "chime"
+   ]
+  },
+  "g-dates": {
+   "word": "تمر / dates",
+   "lang": "multi",
+   "pic": "dates",
+   "render": "svg",
+   "svg": "g3",
+   "key": "dates",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.0401,
+    0.9261,
+    0.78
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-fall",
+    "thud",
+    "de-yum"
+   ]
+  },
+  "g-eagle": {
+   "word": "نسر / eagle",
+   "lang": "multi",
+   "pic": "eagle",
+   "render": "svg",
+   "svg": "g3",
+   "key": "eagle",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.175,
+    0.8739,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-eagle",
+    "flap"
+   ]
+  },
+  "g-gazelle": {
+   "word": "غزال / gazelle",
+   "lang": "multi",
+   "pic": "gazelle-f",
+   "render": "svg",
+   "svg": "g3",
+   "key": "gazelle",
+   "still": "still.png",
+   "crop": [
+    0.15,
+    0.015,
+    0.8913,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "boing",
+    "b-hooves"
+   ]
+  },
+  "g-engineer": {
+   "word": "مهندس / engineer",
+   "lang": "multi",
+   "pic": "engineer",
+   "render": "svg",
+   "svg": "g3",
+   "key": "engineer",
+   "still": "still.png",
+   "crop": [
+    0.2435,
+    0.135,
+    0.7974,
+    0.95
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "de-unwrap",
+    "chime"
+   ]
+  },
+  "g-school": {
+   "word": "مدرسة / school",
+   "lang": "multi",
+   "pic": "school",
+   "render": "svg",
+   "svg": "g3",
+   "key": "school",
+   "still": "still.png",
+   "crop": [
+    0.113,
+    0.015,
+    0.887,
+    0.955
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-schoolbell",
+    "de-door-open",
+    "boing",
+    "de-kid-cheer"
+   ]
+  },
+  "g-teacher": {
+   "word": "معلمة / teacher",
+   "lang": "multi",
+   "pic": "teacher-woman",
+   "render": "svg",
+   "svg": "g4",
+   "key": "teacher",
+   "still": "still.png",
+   "crop": [
+    0.0217,
+    0.14,
+    0.7217,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "chime"
+   ]
+  },
+  "g-tongue": {
+   "word": "لسان / tongue",
+   "lang": "multi",
+   "pic": "tongue",
+   "render": "svg",
+   "svg": "g4",
+   "key": "tongue",
+   "still": "still.png",
+   "crop": [
+    0.2,
+    0.315,
+    0.8,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-slurp",
+    "de-yum"
+   ]
+  },
+  "g-axe": {
+   "word": "فأس / axe",
+   "lang": "multi",
+   "pic": "axe",
+   "render": "svg",
+   "svg": "g4",
+   "key": "axe",
+   "still": "still.png",
+   "crop": [
+    0.1522,
+    0.315,
+    0.8913,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-chop2"
+   ]
+  },
+  "g-bag": {
+   "word": "حقيبة / bag",
+   "lang": "multi",
+   "pic": "bag-brown",
+   "render": "svg",
+   "svg": "g4",
+   "key": "bag",
+   "still": "still.png",
+   "crop": [
+    0.287,
+    0.185,
+    0.713,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-unwrap",
+    "de-snap",
+    "thud"
+   ]
+  },
+  "g-bones": {
+   "word": "عظام / bones",
+   "lang": "multi",
+   "pic": "bones",
+   "render": "svg",
+   "svg": "g4",
+   "key": "bones",
+   "still": "still.png",
+   "crop": [
+    0.1913,
+    0.4717,
+    0.8087,
+    0.9283
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "thud"
+   ]
+  },
+  "g-book": {
+   "word": "كتاب / book",
+   "lang": "multi",
+   "pic": "book",
+   "render": "svg",
+   "svg": "g4",
+   "key": "book",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.255,
+    0.8,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-cloth",
+    "flutter",
+    "de-sparkle"
+   ]
+  },
+  "g-bridge": {
+   "word": "جسر / bridge",
+   "lang": "multi",
+   "pic": "bridge",
+   "render": "svg",
+   "svg": "g4",
+   "key": "bridge",
+   "still": "still.png",
+   "crop": [
+    0,
+    0.435,
+    1.0,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "vroom",
+    "de-car-horn"
+   ]
+  },
+  "g-bucket": {
+   "word": "دلو / bucket",
+   "lang": "multi",
+   "pic": "bucket",
+   "render": "svg",
+   "svg": "g4",
+   "key": "bucket",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.33,
+    0.6,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-splash",
+    "de-drip"
+   ]
+  },
+  "g-bulb": {
+   "word": "مصباح / bulb",
+   "lang": "multi",
+   "pic": "bulb",
+   "render": "svg",
+   "svg": "g4",
+   "key": "bulb",
+   "still": "still.png",
+   "crop": [
+    0.2652,
+    0.175,
+    0.7348,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "chime"
+   ]
+  },
+  "g-ant": {
+   "word": "نملة / ant",
+   "lang": "multi",
+   "pic": "ant",
+   "render": "svg",
+   "svg": "g5",
+   "key": "ant",
+   "still": "still.png",
+   "crop": [
+    0.1435,
+    0.505,
+    0.8304,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-bite-crunch",
+    "de-yum",
+    "tiptap"
+   ]
+  },
+  "g-butterfly": {
+   "word": "فراشة / butterfly",
+   "lang": "multi",
+   "pic": "butterfly",
+   "render": "svg",
+   "svg": "g5",
+   "key": "butterfly",
+   "still": "still.png",
+   "crop": [
+    0.1301,
+    0.2325,
+    0.8699,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-wings",
+    "c-sparkle"
+   ]
+  },
+  "g-carrot": {
+   "word": "جزر / carrot",
+   "lang": "multi",
+   "pic": "carrot",
+   "render": "svg",
+   "svg": "g5",
+   "key": "carrot",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    -0.005,
+    0.8391,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-leaves",
+    "de-bite-crunch",
+    "de-yum"
+   ]
+  },
+  "g-desk": {
+   "word": "مكتب / desk",
+   "lang": "multi",
+   "pic": "desk",
+   "render": "svg",
+   "svg": "g5",
+   "key": "desk",
+   "still": "still.png",
+   "crop": [
+    0.1217,
+    0.125,
+    0.8783,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-knock",
+    "de-cloth",
+    "thud"
+   ]
+  },
+  "g-duck": {
+   "word": "بطة / duck",
+   "lang": "multi",
+   "pic": "duck",
+   "render": "svg",
+   "svg": "g5",
+   "key": "duck",
+   "still": "still.png",
+   "crop": [
+    0.1417,
+    0.22,
+    0.8826,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-quack",
+    "tiptap"
+   ]
+  },
+  "g-eggs": {
+   "word": "بيض / eggs",
+   "lang": "multi",
+   "pic": "eggs",
+   "render": "svg",
+   "svg": "g5",
+   "key": "eggs",
+   "still": "still.png",
+   "crop": [
+    0.087,
+    0.365,
+    0.913,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-snap",
+    "de-chirp"
+   ]
+  },
+  "g-camel": {
+   "word": "جمل / camel",
+   "lang": "multi",
+   "pic": "fa-camel2",
+   "render": "svg",
+   "svg": "g5",
+   "key": "camel",
+   "still": "still.png",
+   "crop": [
+    0.1478,
+    0.0953,
+    0.8809,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-heavystep"
+   ]
+  },
+  "g-flag": {
+   "word": "علم / flag",
+   "lang": "multi",
+   "pic": "flag",
+   "render": "svg",
+   "svg": "g5",
+   "key": "flag",
+   "still": "still.png",
+   "crop": [
+    0.1783,
+    0.015,
+    0.7304,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-breeze",
+    "c-sparkle2"
+   ]
+  },
+  "g-flower": {
+   "word": "وردة / flower",
+   "lang": "multi",
+   "pic": "flower",
+   "render": "svg",
+   "svg": "g5",
+   "key": "flower",
+   "still": "still.png",
+   "crop": [
+    0.2043,
+    0.175,
+    0.7957,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-leaves",
+    "s-pop",
+    "c-sparkle2"
+   ]
+  },
+  "g-grandfather": {
+   "word": "جدّ / grandfather",
+   "lang": "multi",
+   "pic": "grandfather",
+   "render": "svg",
+   "svg": "g5",
+   "key": "grandfather",
+   "still": "still.png",
+   "crop": [
+    0.2565,
+    0.015,
+    0.7891,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-yum",
+    "b-whoosh",
+    "c-sparkle"
+   ]
+  },
+  "g-key": {
+   "word": "مفتاح / key",
+   "lang": "multi",
+   "pic": "key",
+   "render": "svg",
+   "svg": "g5",
+   "key": "key",
+   "still": "still.png",
+   "crop": [
+    0.0435,
+    0.2542,
+    0.8913,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-clink",
+    "b-lock",
+    "c-sparkle"
+   ]
+  },
+  "g-milk": {
+   "word": "لبن / milk",
+   "lang": "multi",
+   "pic": "milk",
+   "render": "svg",
+   "svg": "g5",
+   "key": "milk",
+   "still": "still.png",
+   "crop": [
+    0.1304,
+    0.275,
+    0.8391,
+    0.9275
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-sparkle2",
+    "s-pour",
+    "de-clink"
+   ]
+  },
+  "g-frog": {
+   "word": "ضفدع / frog",
+   "lang": "multi",
+   "pic": "frog",
+   "render": "svg",
+   "svg": "g6",
+   "key": "frog",
+   "still": "still.png",
+   "crop": [
+    0.1312,
+    0.285,
+    0.8688,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-croak",
+    "c-boing",
+    "thud"
+   ]
+  },
+  "g-grass": {
+   "word": "عشب / grass",
+   "lang": "multi",
+   "pic": "grass",
+   "render": "svg",
+   "svg": "g6",
+   "key": "grass",
+   "still": "still.png",
+   "crop": [
+    0.1348,
+    0.175,
+    0.8739,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-leaves",
+    "b-breeze"
+   ]
+  },
+  "g-meat": {
+   "word": "لحم / meat",
+   "lang": "multi",
+   "pic": "meat",
+   "render": "svg",
+   "svg": "g6",
+   "key": "meat",
+   "still": "still.png",
+   "crop": [
+    0.0652,
+    0.4489,
+    0.9087,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hiss",
+    "s-slice",
+    "de-yum"
+   ]
+  },
+  "g-mouth": {
+   "word": "فم / mouth",
+   "lang": "multi",
+   "pic": "mouth",
+   "render": "svg",
+   "svg": "g6",
+   "key": "mouth",
+   "still": "still.png",
+   "crop": [
+    0.1696,
+    0.3442,
+    0.8304,
+    0.765
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-yum",
+    "c-kiss"
+   ]
+  },
+  "g-necklace": {
+   "word": "عقد / necklace",
+   "lang": "multi",
+   "pic": "necklace",
+   "render": "svg",
+   "svg": "g6",
+   "key": "necklace",
+   "still": "still.png",
+   "crop": [
+    0.2109,
+    0.025,
+    0.7891,
+    0.845
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-glitter",
+    "c-sparkle2"
+   ]
+  },
+  "g-octopus": {
+   "word": "أخطبوط / octopus",
+   "lang": "multi",
+   "pic": "octopus",
+   "render": "svg",
+   "svg": "g6",
+   "key": "octopus",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.185,
+    0.9609,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-bubble"
+   ]
+  },
+  "g-pyramid": {
+   "word": "هرم / pyramid",
+   "lang": "multi",
+   "pic": "pyramid",
+   "render": "svg",
+   "svg": "g6",
+   "key": "pyramid",
+   "still": "still.png",
+   "crop": [
+    0.0696,
+    0.155,
+    0.9304,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "thud",
+    "c-sparkle2"
+   ]
+  },
+  "g-scissors": {
+   "word": "مقص / scissors",
+   "lang": "multi",
+   "pic": "scissors",
+   "render": "svg",
+   "svg": "g6",
+   "key": "scissors",
+   "still": "still.png",
+   "crop": [
+    0.0043,
+    0.215,
+    0.993,
+    0.785
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-paper",
+    "de-snap"
+   ]
+  },
+  "g-mother": {
+   "word": "أم / mother",
+   "lang": "multi",
+   "pic": "mother",
+   "render": "svg",
+   "svg": "g6",
+   "key": "mother",
+   "still": "still.png",
+   "crop": [
+    0.2326,
+    0.025,
+    0.7683,
+    0.875
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (real picture cut into layers)",
+   "sfx": [
+    "de-lullaby",
+    "c-kiss",
+    "b-giggle"
+   ]
+  },
+  "g-hair": {
+   "word": "شعر / hair",
+   "lang": "multi",
+   "pic": "hair",
+   "render": "svg",
+   "svg": "g6",
+   "key": "hair",
+   "still": "still.png",
+   "crop": [
+    0.2391,
+    0.035,
+    0.7609,
+    1.025
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "c-sparkle2"
+   ]
+  },
+  "g-ice": {
+   "word": "ثلج / ice",
+   "lang": "multi",
+   "pic": "ice",
+   "render": "svg",
+   "svg": "g6",
+   "key": "ice",
+   "still": "still.png",
+   "crop": [
+    0.213,
+    0.315,
+    0.7957,
+    0.92
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-clink",
+    "click",
+    "c-sparkle"
+   ]
+  },
+  "g-police": {
+   "word": "شرطي / police",
+   "lang": "multi",
+   "pic": "police",
+   "render": "svg",
+   "svg": "g6",
+   "key": "police",
+   "still": "still.png",
+   "crop": [
+    0.2522,
+    0.065,
+    0.7478,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-police",
+    "b-car",
+    "b-carhorn"
+   ]
+  },
+  "g-rope": {
+   "word": "حبل / rope",
+   "lang": "multi",
+   "pic": "rope",
+   "render": "svg",
+   "svg": "g6",
+   "key": "rope",
+   "still": "still.png",
+   "crop": [
+    0.1826,
+    0.025,
+    0.8174,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "thud"
+   ]
+  },
+  "g-hat": {
+   "word": "قبعة / hat",
+   "lang": "multi",
+   "pic": "hat",
+   "render": "svg",
+   "svg": "g7",
+   "key": "hat",
+   "still": "still.png",
+   "crop": [
+    0.087,
+    0.295,
+    0.913,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-cloth",
+    "b-whoosh",
+    "thud"
+   ]
+  },
+  "g-owl": {
+   "word": "بومة / owl",
+   "lang": "multi",
+   "pic": "owl",
+   "render": "svg",
+   "svg": "g7",
+   "key": "owl",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.085,
+    0.8391,
+    0.9275
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-owl"
+   ]
+  },
+  "g-sheep": {
+   "word": "خروف / sheep",
+   "lang": "multi",
+   "pic": "sheep",
+   "render": "svg",
+   "svg": "g7",
+   "key": "sheep",
+   "still": "still.png",
+   "crop": [
+    0.1052,
+    0.275,
+    0.8087,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-sheep",
+    "thud"
+   ]
+  },
+  "g-star": {
+   "word": "نجم / star",
+   "lang": "multi",
+   "pic": "star",
+   "render": "svg",
+   "svg": "g7",
+   "key": "star",
+   "still": "still.png",
+   "crop": [
+    0.1043,
+    0.035,
+    0.8957,
+    0.945
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "chime",
+    "c-sparkle",
+    "c-sparkle2"
+   ]
+  },
+  "g-torch": {
+   "word": "شعلة / torch",
+   "lang": "multi",
+   "pic": "torch",
+   "render": "svg",
+   "svg": "g7",
+   "key": "torch",
+   "still": "still.png",
+   "crop": [
+    0.2957,
+    0.125,
+    0.7043,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "b-hiss"
+   ]
+  },
+  "g-trafficlight": {
+   "word": "إشارة مرور / traffic light",
+   "lang": "multi",
+   "pic": "traffic-light",
+   "render": "svg",
+   "svg": "g7",
+   "key": "trafficlight",
+   "still": "still.png",
+   "crop": [
+    0.2609,
+    0.075,
+    0.7391,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-sparkle"
+   ]
+  },
+  "g-trophy": {
+   "word": "كأس / trophy",
+   "lang": "multi",
+   "pic": "trophy",
+   "render": "svg",
+   "svg": "g7",
+   "key": "trophy",
+   "still": "still.png",
+   "crop": [
+    0.2017,
+    0.185,
+    0.7983,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "chime",
+    "b-clap",
+    "c-sparkle",
+    "c-sparkle2"
+   ]
+  },
+  "g-umbrella": {
+   "word": "مظلة / umbrella",
+   "lang": "multi",
+   "pic": "umbrella-u6l4",
+   "render": "svg",
+   "svg": "g7",
+   "key": "umbrella",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.115,
+    0.8826,
+    0.9275
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "pop",
+    "c-drop"
+   ]
+  },
+  "g-kite": {
+   "word": "طائرة ورقية / kite",
+   "lang": "multi",
+   "pic": "kite-u4l4",
+   "render": "svg",
+   "svg": "g7",
+   "key": "kite",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.145,
+    0.7957,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh"
+   ]
+  },
+  "g-lemon": {
+   "word": "ليمون / lemon",
+   "lang": "multi",
+   "pic": "lemon",
+   "render": "svg",
+   "svg": "g7",
+   "key": "lemon",
+   "still": "still.png",
+   "crop": [
+    0.0565,
+    0.1337,
+    0.9435,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-chop",
+    "b-whoosh",
+    "b-squeak",
+    "c-drop",
+    "c-sparkle",
+    "de-sip"
+   ]
+  },
+  "g-turtle": {
+   "word": "سلحفاة / turtle",
+   "lang": "multi",
+   "pic": "turtle",
+   "render": "svg",
+   "svg": "g7",
+   "key": "turtle",
+   "still": "still.png",
+   "crop": [
+    0.0391,
+    0.345,
+    0.8826,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "tiptap",
+    "pop",
+    "thud"
+   ]
+  },
+  "g-watermelon": {
+   "word": "بطيخ / watermelon",
+   "lang": "multi",
+   "pic": "watermelon",
+   "render": "svg",
+   "svg": "g7",
+   "key": "watermelon",
+   "still": "still.png",
+   "crop": [
+    0.1565,
+    0.305,
+    0.8435,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-chop",
+    "pop",
+    "b-whoosh",
+    "de-bite-crunch",
+    "de-yum"
+   ]
+  },
+  "g-chef": {
+   "word": "طباخ / chef",
+   "lang": "multi",
+   "pic": "chef",
+   "render": "svg",
+   "svg": "g8",
+   "key": "chef",
+   "still": "still.png",
+   "crop": [
+    0.1478,
+    0.03,
+    0.8522,
+    0.9539
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-stir",
+    "de-sip",
+    "de-yum"
+   ]
+  },
+  "g-chick": {
+   "word": "كتكوت / chick",
+   "lang": "multi",
+   "pic": "chick",
+   "render": "svg",
+   "svg": "g8",
+   "key": "chick",
+   "still": "still.png",
+   "crop": [
+    0.2109,
+    0.35,
+    0.7891,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-chirp",
+    "thud"
+   ]
+  },
+  "g-drum": {
+   "word": "طبل / drum",
+   "lang": "multi",
+   "pic": "drum-u3l4",
+   "render": "svg",
+   "svg": "g8",
+   "key": "drum",
+   "still": "still.png",
+   "crop": [
+    0.1826,
+    0.135,
+    0.8174,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": []
+  },
+  "g-fire": {
+   "word": "نار / fire",
+   "lang": "multi",
+   "pic": "fire",
+   "render": "svg",
+   "svg": "g8",
+   "key": "fire",
+   "still": "still.png",
+   "crop": [
+    0.2087,
+    0.265,
+    0.7913,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-fire"
+   ]
+  },
+  "g-fullmoon": {
+   "word": "بدر / full moon",
+   "lang": "multi",
+   "pic": "full-moon",
+   "render": "svg",
+   "svg": "g8",
+   "key": "fullmoon",
+   "still": "still.png",
+   "crop": [
+    0.0957,
+    0.015,
+    0.9043,
+    0.945
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "chime",
+    "b-breeze",
+    "c-sparkle2"
+   ]
+  },
+  "g-giraffe": {
+   "word": "زرافة / giraffe",
+   "lang": "multi",
+   "pic": "giraffe-u6l1",
+   "render": "svg",
+   "svg": "g8",
+   "key": "giraffe",
+   "still": "still.png",
+   "crop": [
+    0.1522,
+    -0.015,
+    0.787,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-squeak",
+    "de-bite-crunch",
+    "de-yum"
+   ]
+  },
+  "g-hoopoe": {
+   "word": "هدهد / hoopoe",
+   "lang": "multi",
+   "pic": "hoopoe",
+   "render": "svg",
+   "svg": "g8",
+   "key": "hoopoe",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.155,
+    0.9174,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-chirp",
+    "tiptap"
+   ]
+  },
+  "g-perfume": {
+   "word": "عطر / perfume",
+   "lang": "multi",
+   "pic": "perfume",
+   "render": "svg",
+   "svg": "g8",
+   "key": "perfume",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.215,
+    0.687,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hiss",
+    "c-sparkle"
+   ]
+  },
+  "g-soldier": {
+   "word": "جندي / soldier",
+   "lang": "multi",
+   "pic": "soldier",
+   "render": "svg",
+   "svg": "g8",
+   "key": "soldier",
+   "still": "still.png",
+   "crop": [
+    0.2717,
+    0.095,
+    0.7217,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "thud",
+    "c-sparkle"
+   ]
+  },
+  "g-castle": {
+   "word": "قصر / palace",
+   "lang": "multi",
+   "pic": "castle",
+   "render": "svg",
+   "svg": "g9",
+   "key": "castle",
+   "still": "still.png",
+   "crop": [
+    0.0348,
+    0.045,
+    0.9652,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-breeze",
+    "click",
+    "chime",
+    "b-whoosh",
+    "c-sparkle"
+   ]
+  },
+  "g-grapes": {
+   "word": "عنب / grapes",
+   "lang": "multi",
+   "pic": "grapes",
+   "render": "svg",
+   "svg": "g9",
+   "key": "grapes",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    -0.0207,
+    0.9783,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "de-snap",
+    "plop",
+    "c-sparkle",
+    "de-yum"
+   ]
+  },
+  "g-needle": {
+   "word": "إبرة / needle",
+   "lang": "multi",
+   "pic": "needle",
+   "render": "svg",
+   "svg": "g9",
+   "key": "needle",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.135,
+    0.8522,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "tiptap",
+    "pop",
+    "c-sparkle"
+   ]
+  },
+  "g-pear": {
+   "word": "كمثرى / pear",
+   "lang": "multi",
+   "pic": "pear",
+   "render": "svg",
+   "svg": "g9",
+   "key": "pear",
+   "still": "still.png",
+   "crop": [
+    0.2609,
+    0.1123,
+    0.7391,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-bite-crunch",
+    "de-yum"
+   ]
+  },
+  "g-eggplant": {
+   "word": "باذنجان / eggplant",
+   "lang": "multi",
+   "pic": "eggplant",
+   "render": "svg",
+   "svg": "g9",
+   "key": "eggplant",
+   "still": "still.png",
+   "crop": [
+    0.2174,
+    0.115,
+    0.7826,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-chop",
+    "pop",
+    "c-sparkle"
+   ]
+  },
+  "g-dress": {
+   "word": "فستان / dress",
+   "lang": "multi",
+   "pic": "dress",
+   "render": "svg",
+   "svg": "g9",
+   "key": "dress",
+   "still": "still.png",
+   "crop": [
+    0.2435,
+    0.015,
+    0.7565,
+    0.95
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-cloth",
+    "chime",
+    "c-sparkle"
+   ]
+  },
+  "g-gloves": {
+   "word": "قفاز / gloves",
+   "lang": "multi",
+   "pic": "gloves",
+   "render": "svg",
+   "svg": "g9",
+   "key": "gloves",
+   "still": "still.png",
+   "crop": [
+    0.1196,
+    0.315,
+    0.8804,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-clap",
+    "de-cloth"
+   ]
+  },
+  "g-window": {
+   "word": "شباك / window",
+   "lang": "multi",
+   "pic": "window",
+   "render": "svg",
+   "svg": "g9",
+   "key": "window",
+   "still": "still.png",
+   "crop": [
+    0.113,
+    0.095,
+    0.887,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-lock",
+    "b-breeze",
+    "b-chirp"
+   ]
+  },
+  "g-cup": {
+   "word": "فنجان / cup",
+   "lang": "multi",
+   "pic": "cup-u4l4",
+   "render": "svg",
+   "svg": "g9",
+   "key": "cup",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.43,
+    0.8609,
+    0.95
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-sparkle",
+    "de-sip",
+    "click"
+   ]
+  },
+  "g-coin": {
+   "word": "جنيه / pound coin",
+   "lang": "multi",
+   "pic": "coin-pound",
+   "render": "svg",
+   "svg": "g9",
+   "key": "coin",
+   "still": "still.png",
+   "crop": [
+    0.2522,
+    0.305,
+    0.7478,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "de-clink",
+    "chime"
+   ]
+  },
+  "g-sink": {
+   "word": "حوض / sink",
+   "lang": "multi",
+   "pic": "sink",
+   "render": "svg",
+   "svg": "g9",
+   "key": "sink",
+   "still": "still.png",
+   "crop": [
+    0.113,
+    0.055,
+    0.887,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-squeak",
+    "c-water",
+    "c-sparkle"
+   ]
+  },
+  "g-ruler": {
+   "word": "مسطرة / ruler",
+   "lang": "multi",
+   "pic": "ruler",
+   "render": "svg",
+   "svg": "g9",
+   "key": "ruler",
+   "still": "still.png",
+   "crop": [
+    0.0565,
+    0.265,
+    0.9435,
+    0.93
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-write",
+    "c-sparkle"
+   ]
+  },
+  "g-toyrings": {
+   "word": "لعبة / toy rings",
+   "lang": "multi",
+   "pic": "toy-rings",
+   "render": "svg",
+   "svg": "g9",
+   "key": "toyrings",
+   "still": "still.png",
+   "crop": [
+    0.1826,
+    0.13,
+    0.8174,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "plop",
+    "chime"
+   ]
+  },
+  "g-drawer": {
+   "word": "درج / drawer",
+   "lang": "multi",
+   "pic": "drawer",
+   "render": "svg",
+   "svg": "g9",
+   "key": "drawer",
+   "still": "still.png",
+   "crop": [
+    0.1348,
+    0.185,
+    0.8652,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-knock",
+    "b-whoosh",
+    "c-sparkle",
+    "thud"
+   ]
+  },
+  "g-iron": {
+   "word": "مكواة / iron",
+   "lang": "multi",
+   "pic": "iron",
+   "render": "svg",
+   "svg": "g9",
+   "key": "iron",
+   "still": "still.png",
+   "crop": [
+    0.0478,
+    0.225,
+    0.9522,
+    0.97
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hiss",
+    "c-sparkle"
+   ]
+  },
+  "g-brother": {
+   "word": "أخ / brother",
+   "lang": "multi",
+   "pic": "brothers",
+   "render": "svg",
+   "svg": "g10",
+   "key": "brother",
+   "still": "still.png",
+   "crop": [
+    0.1535,
+    0.025,
+    0.8465,
+    0.877
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-10 (real picture cut into layers)",
+   "sfx": [
+    "c-boing"
+   ]
+  },
+  "g-sister": {
+   "word": "أخت / sister",
+   "lang": "multi",
+   "pic": "sisters",
+   "render": "svg",
+   "svg": "g10",
+   "key": "sister",
+   "still": "still.png",
+   "crop": [
+    0.1689,
+    0.025,
+    0.8311,
+    0.877
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-10 (real picture cut into layers)",
+   "sfx": [
+    "chime",
+    "c-sparkle2"
+   ]
+  },
+  "g-grandmother": {
+   "word": "جدة / grandmother",
+   "lang": "multi",
+   "pic": "grandmother",
+   "render": "svg",
+   "svg": "g10",
+   "key": "grandmother",
+   "still": "still.png",
+   "crop": [
+    0.2152,
+    0.025,
+    0.7848,
+    0.877
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-10 (real picture cut into layers)",
+   "sfx": [
+    "c-sparkle"
+   ]
+  },
+  "g-parents": {
+   "word": "والدان / parents",
+   "lang": "multi",
+   "pic": "parents",
+   "render": "svg",
+   "svg": "g10",
+   "key": "parents",
+   "still": "still.png",
+   "crop": [
+    0.1458,
+    0.025,
+    0.8542,
+    0.877
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-10 (real picture cut into layers)",
+   "sfx": [
+    "c-kiss",
+    "b-babylaugh"
+   ]
+  },
+  "g-bed": {
+   "word": "سرير / bed",
+   "lang": "multi",
+   "pic": "bed",
+   "render": "svg",
+   "svg": "g11",
+   "key": "bed",
+   "still": "still.png",
+   "crop": [
+    0.0478,
+    0.23,
+    0.9522,
+    0.97
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-spring",
+    "b-breeze"
+   ]
+  },
+  "g-tower": {
+   "word": "برج / tower",
+   "lang": "multi",
+   "pic": "tower",
+   "render": "svg",
+   "svg": "g11",
+   "key": "tower",
+   "still": "still.png",
+   "crop": [
+    0.1652,
+    0.005,
+    0.8348,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-glitter",
+    "chime"
+   ]
+  },
+  "g-bike": {
+   "word": "دراجة / bike",
+   "lang": "multi",
+   "pic": "bike",
+   "render": "svg",
+   "svg": "g11",
+   "key": "bike",
+   "still": "still.png",
+   "crop": [
+    0.0348,
+    0.265,
+    0.9652,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-skate",
+    "de-squeak2"
+   ]
+  },
+  "g-box": {
+   "word": "صندوق / box",
+   "lang": "multi",
+   "pic": "box",
+   "render": "svg",
+   "svg": "g11",
+   "key": "box",
+   "still": "still.png",
+   "crop": [
+    0.1306,
+    0.2494,
+    0.8694,
+    0.97
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "thud",
+    "de-spring",
+    "pop",
+    "chime"
+   ]
+  },
+  "g-bee": {
+   "word": "نحلة / bee",
+   "lang": "multi",
+   "pic": "bee",
+   "render": "svg",
+   "svg": "g11",
+   "key": "bee",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.0807,
+    0.8478,
+    0.9775
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-buzz"
+   ]
+  },
+  "g-bear": {
+   "word": "دب / bear",
+   "lang": "multi",
+   "pic": "bear",
+   "render": "svg",
+   "svg": "g11",
+   "key": "bear",
+   "still": "still.png",
+   "crop": [
+    0.1565,
+    0.16,
+    0.8435,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-growl"
+   ]
+  },
+  "g-hyena": {
+   "word": "ضبع / hyena",
+   "lang": "multi",
+   "pic": "hyena",
+   "render": "svg",
+   "svg": "g11",
+   "key": "hyena",
+   "still": "still.png",
+   "crop": [
+    0.0761,
+    0.215,
+    0.8826,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hyena"
+   ]
+  },
+  "g-falcon": {
+   "word": "صقر / falcon",
+   "lang": "multi",
+   "pic": "falcon",
+   "render": "svg",
+   "svg": "g11",
+   "key": "falcon",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.095,
+    0.9261,
+    0.9775
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-flap",
+    "b-eagle"
+   ]
+  },
+  "g-bulbul": {
+   "word": "بلبل / bulbul",
+   "lang": "multi",
+   "pic": "bulbul",
+   "render": "svg",
+   "svg": "g11",
+   "key": "bulbul",
+   "still": "still.png",
+   "crop": [
+    0.1,
+    0.1243,
+    0.9563,
+    0.9775
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-bulbul"
+   ]
+  },
+  "g-ink": {
+   "word": "حبر / ink",
+   "lang": "multi",
+   "pic": "ink",
+   "render": "svg",
+   "svg": "g11",
+   "key": "ink",
+   "still": "still.png",
+   "crop": [
+    0.0696,
+    0.095,
+    0.9304,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-drip",
+    "b-write"
+   ]
+  },
+  "g-stadium": {
+   "word": "ملعب / stadium",
+   "lang": "multi",
+   "pic": "stadium",
+   "render": "svg",
+   "svg": "g12",
+   "key": "stadium",
+   "still": "still.png",
+   "crop": [
+    0.0522,
+    0.345,
+    0.9478,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "thud",
+    "de-bday-cheer",
+    "b-write",
+    "chime"
+   ]
+  },
+  "g-roots": {
+   "word": "جذر / roots",
+   "lang": "multi",
+   "pic": "roots",
+   "render": "svg",
+   "svg": "g12",
+   "key": "roots",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.075,
+    0.9696,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "sprout",
+    "c-sparkle"
+   ]
+  },
+  "g-lettuce": {
+   "word": "خس / lettuce",
+   "lang": "multi",
+   "pic": "lettuce",
+   "render": "svg",
+   "svg": "g12",
+   "key": "lettuce",
+   "still": "still.png",
+   "crop": [
+    0.1783,
+    0.135,
+    0.8217,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-peel",
+    "de-bite-crunch"
+   ]
+  },
+  "g-sugar": {
+   "word": "سكر / sugar",
+   "lang": "multi",
+   "pic": "sugar",
+   "render": "svg",
+   "svg": "g12",
+   "key": "sugar",
+   "still": "still.png",
+   "crop": [
+    0.1565,
+    0.325,
+    0.8435,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "plop",
+    "chime"
+   ]
+  },
+  "g-turnip": {
+   "word": "لفت / turnip",
+   "lang": "multi",
+   "pic": "turnip",
+   "render": "svg",
+   "svg": "g12",
+   "key": "turnip",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.085,
+    0.9435,
+    1.005
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-peel",
+    "pop"
+   ]
+  },
+  "g-nile": {
+   "word": "نيل / nile",
+   "lang": "multi",
+   "pic": "nile",
+   "render": "svg",
+   "svg": "g12",
+   "key": "nile",
+   "still": "still.png",
+   "crop": [
+    -0.1435,
+    0.135,
+    0.9696,
+    0.965
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-waves"
+   ]
+  },
+  "g-cotton": {
+   "word": "قطن / cotton",
+   "lang": "multi",
+   "pic": "cotton",
+   "render": "svg",
+   "svg": "g12",
+   "key": "cotton",
+   "still": "still.png",
+   "crop": [
+    0.0997,
+    0.1731,
+    0.909,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "sprout",
+    "b-breeze"
+   ]
+  },
+  "g-olives": {
+   "word": "زيتون / olives",
+   "lang": "multi",
+   "pic": "olives",
+   "render": "svg",
+   "svg": "g12",
+   "key": "olives",
+   "still": "still.png",
+   "crop": [
+    0.077,
+    0.1208,
+    0.8652,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "plop",
+    "de-drip"
+   ]
+  },
+  "g-flowers": {
+   "word": "زهور / flowers",
+   "lang": "multi",
+   "pic": "flowers",
+   "render": "svg",
+   "svg": "g12",
+   "key": "flowers",
+   "still": "still.png",
+   "crop": [
+    0.1598,
+    0.2538,
+    0.8482,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "sprout",
+    "c-sparkle"
+   ]
+  },
+  "g-crown": {
+   "word": "تاج / crown",
+   "lang": "multi",
+   "pic": "crown",
+   "render": "svg",
+   "svg": "g12",
+   "key": "crown",
+   "still": "still.png",
+   "crop": [
+    0.1087,
+    0.2,
+    0.8913,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "thud",
+    "chime"
+   ]
+  },
+  "g-mulberry": {
+   "word": "توت / mulberry",
+   "lang": "multi",
+   "pic": "mulberry",
+   "render": "svg",
+   "svg": "g12",
+   "key": "mulberry",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.085,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "plop",
+    "de-drip"
+   ]
+  },
+  "g-tuna": {
+   "word": "تونة / tuna",
+   "lang": "multi",
+   "pic": "tuna",
+   "render": "svg",
+   "svg": "g12",
+   "key": "tuna",
+   "still": "still.png",
+   "crop": [
+    0.1478,
+    0.245,
+    0.8522,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "de-unwrap"
+   ]
+  },
+  "g-light": {
+   "word": "ضوء / light",
+   "lang": "multi",
+   "pic": "light",
+   "render": "svg",
+   "svg": "g12",
+   "key": "light",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.015,
+    0.8826,
+    0.955
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "de-sparkle"
+   ]
+  },
+  "g-triangle-ruler": {
+   "word": "مثلث / triangle ruler",
+   "lang": "multi",
+   "pic": "triangle-ruler",
+   "render": "svg",
+   "svg": "g12",
+   "key": "triangle-ruler",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.105,
+    0.8609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-write",
+    "chime"
+   ]
+  },
+  "g-ball": {
+   "word": "كرة / ball",
+   "lang": "multi",
+   "pic": "ball-blue",
+   "render": "svg",
+   "svg": "g13",
+   "key": "ball",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.435,
+    0.9261,
+    0.965
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-bounce"
+   ]
+  },
+  "g-bat": {
+   "word": "خفاش / bat",
+   "lang": "multi",
+   "pic": "bat",
+   "render": "svg",
+   "svg": "g13",
+   "key": "bat",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.075,
+    0.9261,
+    0.615
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-mouse-squeak",
+    "b-wings"
+   ]
+  },
+  "g-bell": {
+   "word": "جرس / bell",
+   "lang": "multi",
+   "pic": "bell-r2",
+   "render": "svg",
+   "svg": "g13",
+   "key": "bell",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.105,
+    0.8391,
+    0.925
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-ring"
+   ]
+  },
+  "g-branch": {
+   "word": "غصن / branch",
+   "lang": "multi",
+   "pic": "branch",
+   "render": "svg",
+   "svg": "g13",
+   "key": "branch",
+   "still": "still.png",
+   "crop": [
+    -0.0043,
+    -0.0063,
+    1.015,
+    0.995
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "sprout",
+    "b-leaves"
+   ]
+  },
+  "g-crocodile": {
+   "word": "تمساح / crocodile",
+   "lang": "multi",
+   "pic": "crocodile",
+   "render": "svg",
+   "svg": "g13",
+   "key": "crocodile",
+   "still": "still.png",
+   "crop": [
+    -0.0565,
+    0.41,
+    1.187,
+    1.065
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hiss",
+    "chomp"
+   ]
+  },
+  "g-message": {
+   "word": "رسالة / message",
+   "lang": "multi",
+   "pic": "message",
+   "render": "svg",
+   "svg": "g13",
+   "key": "message",
+   "still": "still.png",
+   "crop": [
+    0.1,
+    0.095,
+    0.9,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-unwrap",
+    "b-paper",
+    "pop"
+   ]
+  },
+  "g-net": {
+   "word": "شبكة / net",
+   "lang": "multi",
+   "pic": "net",
+   "render": "svg",
+   "svg": "g13",
+   "key": "net",
+   "still": "still.png",
+   "crop": [
+    -0.013,
+    0.015,
+    1.0565,
+    1.015
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "de-splash",
+    "de-fish-move"
+   ]
+  },
+  "g-parrot": {
+   "word": "ببغاء / parrot",
+   "lang": "multi",
+   "pic": "parrot",
+   "render": "svg",
+   "svg": "g13",
+   "key": "parrot",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.1406,
+    0.8826,
+    0.995
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-parrot"
+   ]
+  },
+  "g-penguin": {
+   "word": "بطريق / penguin",
+   "lang": "multi",
+   "pic": "penguin",
+   "render": "svg",
+   "svg": "g13",
+   "key": "penguin",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.095,
+    0.8391,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-quack",
+    "tiptap"
+   ]
+  },
+  "g-pillow": {
+   "word": "وسادة / pillow",
+   "lang": "multi",
+   "pic": "pillow",
+   "render": "svg",
+   "svg": "g13",
+   "key": "pillow",
+   "still": "still.png",
+   "crop": [
+    0.1043,
+    0.29,
+    0.8957,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-pillow"
+   ]
+  },
+  "g-robot": {
+   "word": "روبوت / robot",
+   "lang": "multi",
+   "pic": "robot-u4l2",
+   "render": "svg",
+   "svg": "g13",
+   "key": "robot",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.105,
+    0.9087,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-robot"
+   ]
+  },
+  "g-rocket": {
+   "word": "صاروخ / rocket",
+   "lang": "multi",
+   "pic": "rocket",
+   "render": "svg",
+   "svg": "g13",
+   "key": "rocket",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.075,
+    0.8391,
+    0.995
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-rumble"
+   ]
+  },
+  "g-rooster": {
+   "word": "ديك / rooster",
+   "lang": "multi",
+   "pic": "rooster",
+   "render": "svg",
+   "svg": "g13",
+   "key": "rooster",
+   "still": "still.png",
+   "crop": [
+    -0.013,
+    0.1223,
+    1.1087,
+    1.055
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-crow"
+   ]
+  },
+  "g-shoes": {
+   "word": "حذاء / shoes",
+   "lang": "multi",
+   "pic": "shoes",
+   "render": "svg",
+   "svg": "g13",
+   "key": "shoes",
+   "still": "still.png",
+   "crop": [
+    0.0522,
+    0.565,
+    0.9478,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "step",
+    "chime"
+   ]
+  },
+  "g-squirrel": {
+   "word": "سنجاب / squirrel",
+   "lang": "multi",
+   "pic": "squirrel",
+   "render": "svg",
+   "svg": "g13",
+   "key": "squirrel",
+   "still": "still.png",
+   "crop": [
+    0.1082,
+    0.145,
+    0.7696,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-bite-crunch"
+   ]
+  },
+  "g-strawberry": {
+   "word": "فراولة / strawberry",
+   "lang": "multi",
+   "pic": "strawberry-u4l3",
+   "render": "svg",
+   "svg": "g13",
+   "key": "strawberry",
+   "still": "still.png",
+   "crop": [
+    0.2522,
+    0.255,
+    0.7478,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-bite-soft"
+   ]
+  },
+  "g-teapot": {
+   "word": "إبريق / teapot",
+   "lang": "multi",
+   "pic": "teapot",
+   "render": "svg",
+   "svg": "g13",
+   "key": "teapot",
+   "still": "still.png",
+   "crop": [
+    0.0522,
+    0.31,
+    0.9478,
+    0.97
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-kettle",
+    "s-pour"
+   ]
+  },
+  "g-tooth": {
+   "word": "ضرس / tooth",
+   "lang": "multi",
+   "pic": "tooth",
+   "render": "svg",
+   "svg": "g13",
+   "key": "tooth",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.125,
+    0.8652,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-comb",
+    "chime"
+   ]
+  },
+  "g-train": {
+   "word": "قطار / train",
+   "lang": "multi",
+   "pic": "train",
+   "render": "svg",
+   "svg": "g13",
+   "key": "train",
+   "still": "still.png",
+   "crop": [
+    -0.0565,
+    0.325,
+    1.4739,
+    0.965
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-trainhorn",
+    "c-chuff"
+   ]
+  },
+  "g-whale": {
+   "word": "حوت / whale",
+   "lang": "multi",
+   "pic": "whale",
+   "render": "svg",
+   "svg": "g13",
+   "key": "whale",
+   "still": "still.png",
+   "crop": [
+    -0.0565,
+    0.165,
+    1.187,
+    1.065
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-whale",
+    "b-whoosh"
+   ]
+  },
+  "g-wolf": {
+   "word": "ذئب / wolf",
+   "lang": "multi",
+   "pic": "wolf",
+   "render": "svg",
+   "svg": "g13",
+   "key": "wolf",
+   "still": "still.png",
+   "crop": [
+    -0.013,
+    -0.015,
+    1.013,
+    1.015
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-howl"
+   ]
+  },
+  "g-cactus": {
+   "word": "cactus",
+   "lang": "multi",
+   "pic": "cactus",
+   "render": "svg",
+   "svg": "g14",
+   "key": "cactus",
+   "still": "still.png",
+   "crop": [
+    0.2,
+    0.07,
+    0.8,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-sparkle"
+   ]
+  },
+  "g-candle": {
+   "word": "candle",
+   "lang": "multi",
+   "pic": "candle",
+   "render": "svg",
+   "svg": "g14",
+   "key": "candle",
+   "still": "still.png",
+   "crop": [
+    0.2087,
+    -0.025,
+    0.7913,
+    0.97
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-sparkle",
+    "de-blow"
+   ]
+  },
+  "g-comb": {
+   "word": "comb",
+   "lang": "multi",
+   "pic": "comb",
+   "render": "svg",
+   "svg": "g14",
+   "key": "comb",
+   "still": "still.png",
+   "crop": [
+    0.2304,
+    0.045,
+    0.9783,
+    0.915
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-comb",
+    "chime"
+   ]
+  },
+  "g-fig": {
+   "word": "fig",
+   "lang": "multi",
+   "pic": "fig",
+   "render": "svg",
+   "svg": "g14",
+   "key": "fig",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    -0.685,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "c-sparkle"
+   ]
+  },
+  "g-fly": {
+   "word": "fly",
+   "lang": "multi",
+   "pic": "fly",
+   "render": "svg",
+   "svg": "g14",
+   "key": "fly",
+   "still": "still.png",
+   "crop": [
+    0.3334,
+    0.2117,
+    0.7014,
+    0.615
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-buzz"
+   ]
+  },
+  "g-hammer": {
+   "word": "hammer",
+   "lang": "multi",
+   "pic": "hammer",
+   "render": "svg",
+   "svg": "g14",
+   "key": "hammer",
+   "still": "still.png",
+   "crop": [
+    -0.0652,
+    0.155,
+    0.9261,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-clang"
+   ]
+  },
+  "g-kangaroo": {
+   "word": "kangaroo",
+   "lang": "multi",
+   "pic": "kangaroo",
+   "render": "svg",
+   "svg": "g14",
+   "key": "kangaroo",
+   "still": "still.png",
+   "crop": [
+    0.0748,
+    -0.025,
+    0.8087,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-boing"
+   ]
+  },
+  "g-mountain": {
+   "word": "mountain",
+   "lang": "multi",
+   "pic": "mountain",
+   "render": "svg",
+   "svg": "g14",
+   "key": "mountain",
+   "still": "still.png",
+   "crop": [
+    -0.013,
+    -0.035,
+    0.9957,
+    0.945
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-eagle"
+   ]
+  },
+  "g-panda": {
+   "word": "panda",
+   "lang": "multi",
+   "pic": "panda",
+   "render": "svg",
+   "svg": "g14",
+   "key": "panda",
+   "still": "still.png",
+   "crop": [
+    0.1826,
+    0.12,
+    0.8174,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "crunch"
+   ]
+  },
+  "g-pineapple": {
+   "word": "pineapple",
+   "lang": "multi",
+   "pic": "pineapple",
+   "render": "svg",
+   "svg": "g14",
+   "key": "pineapple",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.025,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-boing",
+    "c-sparkle"
+   ]
+  },
+  "g-pomegranate": {
+   "word": "pomegranate",
+   "lang": "multi",
+   "pic": "pomegranate",
+   "render": "svg",
+   "svg": "g14",
+   "key": "pomegranate",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.305,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "c-sparkle",
+    "c-rain"
+   ]
+  },
+  "g-potato": {
+   "word": "potato",
+   "lang": "multi",
+   "pic": "potato",
+   "render": "svg",
+   "svg": "g14",
+   "key": "potato",
+   "still": "still.png",
+   "crop": [
+    -0.0652,
+    -0.185,
+    0.8522,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "s-slice",
+    "c-sparkle2"
+   ]
+  },
+  "g-pumpkin": {
+   "word": "pumpkin",
+   "lang": "multi",
+   "pic": "pumpkin",
+   "render": "svg",
+   "svg": "g14",
+   "key": "pumpkin",
+   "still": "still.png",
+   "crop": [
+    0.0664,
+    0.125,
+    0.9336,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-sparkle"
+   ]
+  },
+  "g-rain-cloud": {
+   "word": "rain-cloud",
+   "lang": "multi",
+   "pic": "rain-cloud",
+   "render": "svg",
+   "svg": "g14",
+   "key": "rain-cloud",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.0723,
+    0.9261,
+    0.985
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-rain",
+    "pop"
+   ]
+  },
+  "g-saddle": {
+   "word": "saddle",
+   "lang": "multi",
+   "pic": "saddle",
+   "render": "svg",
+   "svg": "g14",
+   "key": "saddle",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.2618,
+    0.8609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hooves",
+    "pop"
+   ]
+  },
+  "g-shark": {
+   "word": "shark",
+   "lang": "multi",
+   "pic": "shark",
+   "render": "svg",
+   "svg": "g14",
+   "key": "shark",
+   "still": "still.png",
+   "crop": [
+    -0.0565,
+    0.16,
+    1.187,
+    1.065
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "chomp",
+    "gulp"
+   ]
+  },
+  "g-shield": {
+   "word": "shield",
+   "lang": "multi",
+   "pic": "shield",
+   "render": "svg",
+   "svg": "g14",
+   "key": "shield",
+   "still": "still.png",
+   "crop": [
+    -0.0826,
+    -0.615,
+    0.7783,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-clang"
+   ]
+  },
+  "g-sword": {
+   "word": "sword",
+   "lang": "multi",
+   "pic": "sword",
+   "render": "svg",
+   "svg": "g14",
+   "key": "sword",
+   "still": "still.png",
+   "crop": [
+    -0.0015,
+    0.286,
+    0.9376,
+    0.7935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-shing",
+    "chime"
+   ]
+  },
+  "g-tap": {
+   "word": "tap",
+   "lang": "multi",
+   "pic": "tap",
+   "render": "svg",
+   "svg": "g14",
+   "key": "tap",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.105,
+    0.8391,
+    1.265
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-water"
+   ]
+  },
+  "g-tent": {
+   "word": "tent",
+   "lang": "multi",
+   "pic": "tent",
+   "render": "svg",
+   "svg": "g14",
+   "key": "tent",
+   "still": "still.png",
+   "crop": [
+    0.0522,
+    0.065,
+    0.9478,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "c-sparkle"
+   ]
+  },
+  "g-tomato": {
+   "word": "tomato",
+   "lang": "multi",
+   "pic": "tomato",
+   "render": "svg",
+   "svg": "g14",
+   "key": "tomato",
+   "still": "still.png",
+   "crop": [
+    0.2157,
+    -0.685,
+    0.7843,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-splat"
+   ]
+  },
+  "g-worm": {
+   "word": "worm",
+   "lang": "multi",
+   "pic": "worm",
+   "render": "svg",
+   "svg": "g14",
+   "key": "worm",
+   "still": "still.png",
+   "crop": [
+    0.0278,
+    0.59,
+    0.9696,
+    0.965
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "rub"
+   ]
+  },
+  "g-cucumber": {
+   "word": "cucumber",
+   "lang": "multi",
+   "pic": "cucumber",
+   "render": "svg",
+   "svg": "g15",
+   "key": "cucumber",
+   "still": "still.png",
+   "crop": [
+    0.0391,
+    0.595,
+    0.9783,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "s-slice",
+    "c-sparkle2"
+   ]
+  },
+  "g-donkey": {
+   "word": "donkey",
+   "lang": "multi",
+   "pic": "donkey",
+   "render": "svg",
+   "svg": "g15",
+   "key": "donkey",
+   "still": "still.png",
+   "crop": [
+    0.1348,
+    0.105,
+    0.9087,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-donkey"
+   ]
+  },
+  "g-dove": {
+   "word": "dove",
+   "lang": "multi",
+   "pic": "dove",
+   "render": "svg",
+   "svg": "g15",
+   "key": "dove",
+   "still": "still.png",
+   "crop": [
+    0.1087,
+    0.155,
+    0.9338,
+    0.745
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-wings"
+   ]
+  },
+  "g-guitar": {
+   "word": "guitar",
+   "lang": "multi",
+   "pic": "guitar-u5l2",
+   "render": "svg",
+   "svg": "g15",
+   "key": "guitar",
+   "still": "still.png",
+   "crop": [
+    -0.0195,
+    -0.115,
+    0.931,
+    1.0696
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-guitar"
+   ]
+  },
+  "g-onion": {
+   "word": "onion",
+   "lang": "multi",
+   "pic": "onion",
+   "render": "svg",
+   "svg": "g15",
+   "key": "onion",
+   "still": "still.png",
+   "crop": [
+    0.213,
+    -0.685,
+    0.787,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "s-slice",
+    "de-sniff",
+    "b-squeak",
+    "chime"
+   ]
+  },
+  "g-pearl": {
+   "word": "pearl",
+   "lang": "multi",
+   "pic": "pearl",
+   "render": "svg",
+   "svg": "g15",
+   "key": "pearl",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.365,
+    0.8391,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-bubble",
+    "c-sparkle"
+   ]
+  },
+  "g-sail": {
+   "word": "sail",
+   "lang": "multi",
+   "pic": "sail",
+   "render": "svg",
+   "svg": "g15",
+   "key": "sail",
+   "still": "still.png",
+   "crop": [
+    -0.1,
+    0.005,
+    1.1,
+    1.065
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-breeze"
+   ]
+  },
+  "g-spider": {
+   "word": "spider",
+   "lang": "multi",
+   "pic": "spider-exrev2",
+   "render": "svg",
+   "svg": "g15",
+   "key": "spider",
+   "still": "still.png",
+   "crop": [
+    0.2565,
+    -0.015,
+    0.7435,
+    0.75
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-squeak"
+   ]
+  },
+  "g-blender": {
+   "word": "blender",
+   "lang": "multi",
+   "pic": "blender",
+   "render": "svg",
+   "svg": "g16",
+   "key": "blender",
+   "still": "still.png",
+   "crop": [
+    0.2,
+    0.115,
+    0.8,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "c-blend",
+    "de-yum"
+   ]
+  },
+  "g-cage": {
+   "word": "cage",
+   "lang": "multi",
+   "pic": "cage",
+   "render": "svg",
+   "svg": "g16",
+   "key": "cage",
+   "still": "still.png",
+   "crop": [
+    0.2087,
+    -0.065,
+    0.7913,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-bulbul"
+   ]
+  },
+  "g-cave": {
+   "word": "cave",
+   "lang": "multi",
+   "pic": "cave",
+   "render": "svg",
+   "svg": "g16",
+   "key": "cave",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.1903,
+    0.9696,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-drip",
+    "b-wings"
+   ]
+  },
+  "g-chicken": {
+   "word": "chicken",
+   "lang": "multi",
+   "pic": "chicken-u5l1",
+   "render": "svg",
+   "svg": "g16",
+   "key": "chicken",
+   "still": "still.png",
+   "crop": [
+    0.1348,
+    0.2161,
+    0.8539,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "thud",
+    "c-cluck"
+   ]
+  },
+  "g-curtain": {
+   "word": "curtain",
+   "lang": "multi",
+   "pic": "curtain",
+   "render": "svg",
+   "svg": "g16",
+   "key": "curtain",
+   "still": "still.png",
+   "crop": [
+    0.0652,
+    0.135,
+    0.9348,
+    0.945
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-cloth"
+   ]
+  },
+  "g-doll": {
+   "word": "doll",
+   "lang": "multi",
+   "pic": "doll",
+   "render": "svg",
+   "svg": "g16",
+   "key": "doll",
+   "still": "still.png",
+   "crop": [
+    0.1435,
+    0.135,
+    0.8565,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-squeak2"
+   ]
+  },
+  "g-feather": {
+   "word": "feather",
+   "lang": "multi",
+   "pic": "feather",
+   "render": "svg",
+   "svg": "g16",
+   "key": "feather",
+   "still": "still.png",
+   "crop": [
+    0.152,
+    0.4008,
+    0.9714,
+    1.0652
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-breeze"
+   ]
+  },
+  "g-flute": {
+   "word": "flute",
+   "lang": "multi",
+   "pic": "flute",
+   "render": "svg",
+   "svg": "g16",
+   "key": "flute",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.085,
+    0.9174,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-flute"
+   ]
+  },
+  "g-guava": {
+   "word": "guava",
+   "lang": "multi",
+   "pic": "guava",
+   "render": "svg",
+   "svg": "g16",
+   "key": "guava",
+   "still": "still.png",
+   "crop": [
+    0.2174,
+    0.0053,
+    0.7826,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-bite-crunch",
+    "de-yum",
+    "c-sparkle"
+   ]
+  },
+  "g-honey": {
+   "word": "honey",
+   "lang": "multi",
+   "pic": "honey",
+   "render": "svg",
+   "svg": "g16",
+   "key": "honey",
+   "still": "still.png",
+   "crop": [
+    0.2,
+    0.335,
+    0.8,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "de-drip"
+   ]
+  },
+  "g-jacket": {
+   "word": "jacket",
+   "lang": "multi",
+   "pic": "jacket-u6l4",
+   "render": "svg",
+   "svg": "g16",
+   "key": "jacket",
+   "still": "still.png",
+   "crop": [
+    0.1398,
+    0.275,
+    0.8602,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "zip"
+   ]
+  },
+  "g-jasmine": {
+   "word": "jasmine",
+   "lang": "multi",
+   "pic": "jasmine",
+   "render": "svg",
+   "svg": "g16",
+   "key": "jasmine",
+   "still": "still.png",
+   "crop": [
+    0.0786,
+    0.1469,
+    0.8174,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "sprout",
+    "c-sparkle"
+   ]
+  },
+  "g-jellyfish": {
+   "word": "jellyfish",
+   "lang": "multi",
+   "pic": "jellyfish-u6l4",
+   "render": "svg",
+   "svg": "g16",
+   "key": "jellyfish",
+   "still": "still.png",
+   "crop": [
+    0.013,
+    0.105,
+    0.9783,
+    0.956
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-bubble"
+   ]
+  },
+  "g-juice": {
+   "word": "juice",
+   "lang": "multi",
+   "pic": "juice",
+   "render": "svg",
+   "svg": "g16",
+   "key": "juice",
+   "still": "still.png",
+   "crop": [
+    0.2435,
+    0.155,
+    0.7609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-squeeze",
+    "s-pour",
+    "de-sip"
+   ]
+  },
+  "g-kiwi": {
+   "word": "kiwi",
+   "lang": "multi",
+   "pic": "kiwi",
+   "render": "svg",
+   "svg": "g16",
+   "key": "kiwi",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.26,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-sparkle",
+    "s-spoon",
+    "de-yum"
+   ]
+  },
+  "g-lantern": {
+   "word": "lantern",
+   "lang": "multi",
+   "pic": "lantern",
+   "render": "svg",
+   "svg": "g16",
+   "key": "lantern",
+   "still": "still.png",
+   "crop": [
+    0.1826,
+    -0.085,
+    0.8174,
+    1.0025
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-sparkle",
+    "chime"
+   ]
+  },
+  "g-mango": {
+   "word": "mango",
+   "lang": "multi",
+   "pic": "mango-u5l2",
+   "render": "svg",
+   "svg": "g16",
+   "key": "mango",
+   "still": "still.png",
+   "crop": [
+    0.1826,
+    0.0724,
+    0.8174,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "de-yum"
+   ]
+  },
+  "g-moon": {
+   "word": "moon",
+   "lang": "multi",
+   "pic": "moon",
+   "render": "svg",
+   "svg": "g16",
+   "key": "moon",
+   "still": "still.png",
+   "crop": [
+    0.06,
+    0.025,
+    0.9478,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-owl",
+    "c-sparkle2"
+   ]
+  },
+  "g-mosque": {
+   "word": "mosque",
+   "lang": "multi",
+   "pic": "mosque",
+   "render": "svg",
+   "svg": "g16",
+   "key": "mosque",
+   "still": "still.png",
+   "crop": [
+    0.0461,
+    0.047,
+    0.9217,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "chime",
+    "b-wings"
+   ]
+  },
+  "g-ostrich": {
+   "word": "ostrich",
+   "lang": "multi",
+   "pic": "ostrich-u4l2",
+   "render": "svg",
+   "svg": "g16",
+   "key": "ostrich",
+   "still": "still.png",
+   "crop": [
+    0.122,
+    0.067,
+    0.8391,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "thud",
+    "de-heavystep"
+   ]
+  },
+  "g-peacock": {
+   "word": "peacock",
+   "lang": "multi",
+   "pic": "peacockw",
+   "render": "svg",
+   "svg": "g16",
+   "key": "peacock",
+   "still": "still.png",
+   "crop": [
+    0.0294,
+    0.2426,
+    0.8316,
+    0.9163
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-sparkle-whoosh"
+   ]
+  },
+  "g-safe": {
+   "word": "safe",
+   "lang": "multi",
+   "pic": "safe",
+   "render": "svg",
+   "svg": "g16",
+   "key": "safe",
+   "still": "still.png",
+   "crop": [
+    0.1696,
+    0.125,
+    0.8304,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-tick",
+    "click",
+    "de-door-open",
+    "de-coin",
+    "de-door-close"
+   ]
+  },
+  "g-sea": {
+   "word": "sea",
+   "lang": "multi",
+   "pic": "sea",
+   "render": "svg",
+   "svg": "g16",
+   "key": "sea",
+   "still": "still.png",
+   "crop": [
+    -0.5348,
+    0.29,
+    1.5783,
+    1.065
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-waves",
+    "de-splash"
+   ]
+  },
+  "g-submarine": {
+   "word": "submarine",
+   "lang": "multi",
+   "pic": "submarine",
+   "render": "svg",
+   "svg": "g16",
+   "key": "submarine",
+   "still": "still.png",
+   "crop": [
+    0.013,
+    0.115,
+    0.9783,
+    0.915
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-sonar",
+    "bubble"
+   ]
+  },
+  "g-tangerine": {
+   "word": "tangerine",
+   "lang": "multi",
+   "pic": "tangerine",
+   "render": "svg",
+   "svg": "g16",
+   "key": "tangerine",
+   "still": "still.png",
+   "crop": [
+    0.1913,
+    0.1593,
+    0.8087,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-peel",
+    "s-squirt",
+    "de-yum"
+   ]
+  },
+  "g-trumpet": {
+   "word": "trumpet",
+   "lang": "multi",
+   "pic": "trumpet",
+   "render": "svg",
+   "svg": "g16",
+   "key": "trumpet",
+   "still": "still.png",
+   "crop": [
+    0.0182,
+    0.2354,
+    0.985,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-trumpet"
+   ]
+  },
+  "g-tv": {
+   "word": "tv",
+   "lang": "multi",
+   "pic": "tv",
+   "render": "svg",
+   "svg": "g16",
+   "key": "tv",
+   "still": "still.png",
+   "crop": [
+    0.0826,
+    0.03,
+    0.8522,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "c-tv",
+    "de-ballbounce"
+   ]
+  },
+  "g-washer": {
+   "word": "washer",
+   "lang": "multi",
+   "pic": "washer",
+   "render": "svg",
+   "svg": "g16",
+   "key": "washer",
+   "still": "still.png",
+   "crop": [
+    0.1522,
+    0.155,
+    0.8478,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-wash",
+    "chime"
+   ]
+  },
+  "g-hearts": {
+   "word": "قلب / heart (جمع)",
+   "lang": "multi",
+   "pic": "hearts",
+   "render": "svg",
+   "svg": "g3",
+   "key": "hearts",
+   "still": "still.png",
+   "crop": [
+    0.0951,
+    0.1171,
+    0.978,
+    0.7818
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-heart"
+   ]
+  },
+  "g-eagles": {
+   "word": "نسر / eagle (جمع)",
+   "lang": "multi",
+   "pic": "eagles",
+   "render": "svg",
+   "svg": "g3",
+   "key": "eagles",
+   "still": "still.png",
+   "crop": [
+    0.0843,
+    0.0914,
+    1.0082,
+    0.793
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-eagle",
+    "flap"
+   ]
+  },
+  "g-gazelles": {
+   "word": "غزال / gazelle (جمع)",
+   "lang": "multi",
+   "pic": "gazelles",
+   "render": "svg",
+   "svg": "g3",
+   "key": "gazelles",
+   "still": "still.png",
+   "crop": [
+    0.0783,
+    0.0018,
+    1.0179,
+    0.7874
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "boing",
+    "b-hooves"
+   ]
+  },
+  "g-sheeps": {
+   "word": "خروف / sheep (جمع)",
+   "lang": "multi",
+   "pic": "sheeps",
+   "render": "svg",
+   "svg": "g7",
+   "key": "sheeps",
+   "still": "still.png",
+   "crop": [
+    0.0532,
+    0.1474,
+    0.9717,
+    0.7846
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-sheep",
+    "thud"
+   ]
+  },
+  "g-drums": {
+   "word": "طبل / drum (جمع)",
+   "lang": "multi",
+   "pic": "drums",
+   "render": "svg",
+   "svg": "g8",
+   "key": "drums",
+   "still": "still.png",
+   "crop": [
+    0.0965,
+    0.069,
+    0.9765,
+    0.7874
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": []
+  },
+  "g-perfumes": {
+   "word": "عطر / perfume (جمع)",
+   "lang": "multi",
+   "pic": "perfumes",
+   "render": "svg",
+   "svg": "g8",
+   "key": "perfumes",
+   "still": "still.png",
+   "crop": [
+    0.1209,
+    0.1138,
+    0.9035,
+    0.7874
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-hiss",
+    "c-sparkle"
+   ]
+  },
+  "g-eyes": {
+   "word": "عين / eye (جمع)",
+   "lang": "multi",
+   "pic": "eyes",
+   "render": "svg",
+   "svg": "g2",
+   "key": "eyes",
+   "still": "still.png",
+   "crop": [
+    0.0548,
+    -0.191,
+    1.1209,
+    0.74
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "de-magic"
+   ]
+  },
+  "g-apricot": {
+   "word": "apricot",
+   "lang": "multi",
+   "pic": "apricot",
+   "render": "svg",
+   "svg": "g17",
+   "key": "apricot",
+   "still": "still.png",
+   "crop": [
+    0.2256,
+    0.0418,
+    0.7744,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-peel",
+    "b-juicy",
+    "pop",
+    "thud"
+   ]
+  },
+  "g-bottle": {
+   "word": "bottle",
+   "lang": "multi",
+   "pic": "bottle",
+   "render": "svg",
+   "svg": "g17",
+   "key": "bottle",
+   "still": "still.png",
+   "crop": [
+    0.2478,
+    0.265,
+    0.687,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "b-glug",
+    "de-clink"
+   ]
+  },
+  "g-bow": {
+   "word": "bow",
+   "lang": "multi",
+   "pic": "bow",
+   "render": "svg",
+   "svg": "g17",
+   "key": "bow",
+   "still": "still.png",
+   "crop": [
+    0.1522,
+    0.085,
+    0.9435,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-chair",
+    "twang",
+    "b-whoosh"
+   ]
+  },
+  "g-corn": {
+   "word": "corn",
+   "lang": "multi",
+   "pic": "corn-cob",
+   "render": "svg",
+   "svg": "g17",
+   "key": "corn",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    -0.045,
+    0.7739,
+    0.985
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-crinkle",
+    "c-sparkle"
+   ]
+  },
+  "g-crow": {
+   "word": "crow",
+   "lang": "multi",
+   "pic": "crow",
+   "render": "svg",
+   "svg": "g17",
+   "key": "crow",
+   "still": "still.png",
+   "crop": [
+    0.0478,
+    0.365,
+    0.9522,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-raven"
+   ]
+  },
+  "g-crows": {
+   "word": "crows",
+   "lang": "multi",
+   "pic": "crows",
+   "render": "svg",
+   "svg": "g17",
+   "key": "crows",
+   "still": "still.png",
+   "crop": [
+    0.021,
+    0.1978,
+    1.052,
+    0.8154
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-raven"
+   ]
+  },
+  "g-dagger": {
+   "word": "dagger",
+   "lang": "multi",
+   "pic": "dagger",
+   "render": "svg",
+   "svg": "g17",
+   "key": "dagger",
+   "still": "still.png",
+   "crop": [
+    0.0698,
+    0.3326,
+    0.8435,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-shing",
+    "c-sparkle",
+    "de-snap"
+   ]
+  },
+  "g-egg": {
+   "word": "egg",
+   "lang": "multi",
+   "pic": "egg-u4l2",
+   "render": "svg",
+   "svg": "g17",
+   "key": "egg",
+   "still": "still.png",
+   "crop": [
+    0.3043,
+    0.295,
+    0.6957,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-eggcrack",
+    "b-fry"
+   ]
+  },
+  "g-garlic": {
+   "word": "garlic",
+   "lang": "multi",
+   "pic": "garlic",
+   "render": "svg",
+   "svg": "g17",
+   "key": "garlic",
+   "still": "still.png",
+   "crop": [
+    0.213,
+    0.155,
+    0.787,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-chop2",
+    "de-crinkle"
+   ]
+  },
+  "g-goat": {
+   "word": "goat",
+   "lang": "multi",
+   "pic": "goat-u5l2",
+   "render": "svg",
+   "svg": "g17",
+   "key": "goat",
+   "still": "still.png",
+   "crop": [
+    0.1723,
+    0.1264,
+    0.9196,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-goat",
+    "thud"
+   ]
+  },
+  "g-gorilla": {
+   "word": "gorilla",
+   "lang": "multi",
+   "pic": "gorilla",
+   "render": "svg",
+   "svg": "g17",
+   "key": "gorilla",
+   "still": "still.png",
+   "crop": [
+    0.113,
+    0.145,
+    0.887,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-monkey",
+    "b-roar"
+   ]
+  },
+  "g-hazelnut": {
+   "word": "hazelnut",
+   "lang": "multi",
+   "pic": "hazelnut",
+   "render": "svg",
+   "svg": "g17",
+   "key": "hazelnut",
+   "still": "still.png",
+   "crop": [
+    0.287,
+    0.43,
+    0.713,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-nutcrack",
+    "de-yum"
+   ]
+  },
+  "g-king": {
+   "word": "king",
+   "lang": "multi",
+   "pic": "king",
+   "render": "svg",
+   "svg": "g17",
+   "key": "king",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.063,
+    0.7957,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-king"
+   ]
+  },
+  "g-oil": {
+   "word": "oil",
+   "lang": "multi",
+   "pic": "oil",
+   "render": "svg",
+   "svg": "g17",
+   "key": "oil",
+   "still": "still.png",
+   "crop": [
+    0.2565,
+    0.245,
+    0.687,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-glug",
+    "b-fry"
+   ]
+  },
+  "g-pie": {
+   "word": "pie",
+   "lang": "multi",
+   "pic": "pie",
+   "render": "svg",
+   "svg": "g17",
+   "key": "pie",
+   "still": "still.png",
+   "crop": [
+    -0.013,
+    0.185,
+    1.013,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-cutlery",
+    "b-flaky",
+    "de-yum"
+   ]
+  },
+  "g-pigeon": {
+   "word": "pigeon",
+   "lang": "multi",
+   "pic": "pigeon",
+   "render": "svg",
+   "svg": "g17",
+   "key": "pigeon",
+   "still": "still.png",
+   "crop": [
+    0.0652,
+    0.3535,
+    0.8565,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "coo",
+    "b-wings"
+   ]
+  },
+  "g-pot": {
+   "word": "pot",
+   "lang": "multi",
+   "pic": "pot",
+   "render": "svg",
+   "svg": "g17",
+   "key": "pot",
+   "still": "still.png",
+   "crop": [
+    0.0565,
+    0.225,
+    0.9435,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-boil",
+    "b-lid"
+   ]
+  },
+  "g-radish": {
+   "word": "radish",
+   "lang": "multi",
+   "pic": "fa-radish",
+   "render": "svg",
+   "svg": "g17",
+   "key": "radish",
+   "still": "still.png",
+   "crop": [
+    0.2208,
+    -0.0478,
+    0.7792,
+    0.995
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-yum",
+    "c-sparkle"
+   ]
+  },
+  "g-salt": {
+   "word": "salt",
+   "lang": "multi",
+   "pic": "salt",
+   "render": "svg",
+   "svg": "g17",
+   "key": "salt",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.265,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-jar",
+    "c-sprinkle",
+    "c-sparkle"
+   ]
+  },
+  "g-wallet": {
+   "word": "wallet",
+   "lang": "multi",
+   "pic": "wallet",
+   "render": "svg",
+   "svg": "g17",
+   "key": "wallet",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.2233,
+    0.8826,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "de-crinkle",
+    "de-coin"
+   ]
+  },
+  "g-beans": {
+   "word": "beans",
+   "lang": "multi",
+   "pic": "beans",
+   "render": "svg",
+   "svg": "g18",
+   "key": "beans",
+   "still": "still.png",
+   "crop": [
+    -0.0043,
+    0.375,
+    0.987,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-paper",
+    "b-stir",
+    "plop",
+    "de-bite-soft",
+    "de-yum"
+   ]
+  },
+  "g-board": {
+   "word": "board",
+   "lang": "multi",
+   "pic": "board",
+   "render": "svg",
+   "svg": "g18",
+   "key": "board",
+   "still": "still.png",
+   "crop": [
+    -0.0566,
+    -0.0706,
+    0.9609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-write",
+    "rub"
+   ]
+  },
+  "g-bowl": {
+   "word": "bowl",
+   "lang": "multi",
+   "pic": "bowl",
+   "render": "svg",
+   "svg": "g18",
+   "key": "bowl",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.365,
+    0.8826,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "whoosh",
+    "s-pour",
+    "bubble",
+    "de-splash"
+   ]
+  },
+  "g-brain": {
+   "word": "brain",
+   "lang": "multi",
+   "pic": "brain",
+   "render": "svg",
+   "svg": "g18",
+   "key": "brain",
+   "still": "still.png",
+   "crop": [
+    0.1681,
+    0.1542,
+    0.8467,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "zip",
+    "c-sparkle2",
+    "chime"
+   ]
+  },
+  "g-butter": {
+   "word": "butter",
+   "lang": "multi",
+   "pic": "butter",
+   "render": "svg",
+   "svg": "g18",
+   "key": "butter",
+   "still": "still.png",
+   "crop": [
+    0.0304,
+    0.575,
+    0.8522,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "whoosh",
+    "de-bite-soft",
+    "rub",
+    "c-sparkle"
+   ]
+  },
+  "g-button": {
+   "word": "button",
+   "lang": "multi",
+   "pic": "button",
+   "render": "svg",
+   "svg": "g18",
+   "key": "button",
+   "still": "still.png",
+   "crop": [
+    0.2174,
+    0.215,
+    0.7826,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-cloth",
+    "zip",
+    "pop"
+   ]
+  },
+  "g-dumbbell": {
+   "word": "dumbbell",
+   "lang": "multi",
+   "pic": "dumbbell",
+   "render": "svg",
+   "svg": "g18",
+   "key": "dumbbell",
+   "still": "still.png",
+   "crop": [
+    0.113,
+    0.555,
+    0.887,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "flex",
+    "c-clang",
+    "thud"
+   ]
+  },
+  "g-ladder": {
+   "word": "ladder",
+   "lang": "multi",
+   "pic": "ladder",
+   "render": "svg",
+   "svg": "g18",
+   "key": "ladder",
+   "still": "still.png",
+   "crop": [
+    0.1826,
+    0.0875,
+    0.8174,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "tiptap",
+    "b-chirp",
+    "flap"
+   ]
+  },
+  "g-ladle": {
+   "word": "ladle",
+   "lang": "multi",
+   "pic": "ladle",
+   "render": "svg",
+   "svg": "g18",
+   "key": "ladle",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.1373,
+    0.9261,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-stir",
+    "s-pour",
+    "de-clink"
+   ]
+  },
+  "g-medicine": {
+   "word": "medicine",
+   "lang": "multi",
+   "pic": "medicine",
+   "render": "svg",
+   "svg": "g18",
+   "key": "medicine",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.155,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-jar",
+    "b-lid",
+    "pop",
+    "de-clink"
+   ]
+  },
+  "g-plate": {
+   "word": "plate",
+   "lang": "multi",
+   "pic": "plate",
+   "render": "svg",
+   "svg": "g18",
+   "key": "plate",
+   "still": "still.png",
+   "crop": [
+    0.0957,
+    0.425,
+    0.9043,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-yum"
+   ]
+  },
+  "g-rod": {
+   "word": "rod",
+   "lang": "multi",
+   "pic": "rod",
+   "render": "svg",
+   "svg": "g18",
+   "key": "rod",
+   "still": "still.png",
+   "crop": [
+    0.0952,
+    0.142,
+    0.7087,
+    0.8845
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "de-splash",
+    "bubble",
+    "de-fish-jump",
+    "c-sparkle"
+   ]
+  },
+  "g-shelf": {
+   "word": "shelf",
+   "lang": "multi",
+   "pic": "shelf",
+   "render": "svg",
+   "svg": "g18",
+   "key": "shelf",
+   "still": "still.png",
+   "crop": [
+    0.0913,
+    0.205,
+    0.9087,
+    0.99
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "thud",
+    "click",
+    "c-sparkle"
+   ]
+  },
+  "g-shirt": {
+   "word": "shirt",
+   "lang": "multi",
+   "pic": "shirt",
+   "render": "svg",
+   "svg": "g18",
+   "key": "shirt",
+   "still": "still.png",
+   "crop": [
+    0.0478,
+    0.145,
+    0.9522,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "de-cloth",
+    "c-sparkle"
+   ]
+  },
+  "g-spear": {
+   "word": "spear",
+   "lang": "multi",
+   "pic": "spear",
+   "render": "svg",
+   "svg": "g18",
+   "key": "spear",
+   "still": "still.png",
+   "crop": [
+    0.0645,
+    0.045,
+    1.0776,
+    1.0367
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh",
+    "thud"
+   ]
+  },
+  "g-stamp": {
+   "word": "stamp",
+   "lang": "multi",
+   "pic": "stamp",
+   "render": "svg",
+   "svg": "g18",
+   "key": "stamp",
+   "still": "still.png",
+   "crop": [
+    0.2261,
+    0.055,
+    0.7739,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "thud",
+    "c-sparkle"
+   ]
+  },
+  "g-table": {
+   "word": "table",
+   "lang": "multi",
+   "pic": "table",
+   "render": "svg",
+   "svg": "g18",
+   "key": "table",
+   "still": "still.png",
+   "crop": [
+    0.087,
+    0.315,
+    0.913,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-whoosh"
+   ]
+  },
+  "g-tape": {
+   "word": "tape",
+   "lang": "multi",
+   "pic": "tape",
+   "render": "svg",
+   "svg": "g18",
+   "key": "tape",
+   "still": "still.png",
+   "crop": [
+    0.0826,
+    0.185,
+    1.0391,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "click",
+    "de-snap",
+    "c-sparkle",
+    "zip"
+   ]
+  },
+  "g-tray": {
+   "word": "tray",
+   "lang": "multi",
+   "pic": "tray",
+   "render": "svg",
+   "svg": "g18",
+   "key": "tray",
+   "still": "still.png",
+   "crop": [
+    0.0237,
+    0.395,
+    0.9763,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "pop",
+    "de-clink",
+    "step"
+   ]
+  },
+  "g-zeer": {
+   "word": "zeer",
+   "lang": "multi",
+   "pic": "zeer",
+   "render": "svg",
+   "svg": "g18",
+   "key": "zeer",
+   "still": "still.png",
+   "crop": [
+    0.1565,
+    0.215,
+    0.9435,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "de-drip",
+    "de-dive",
+    "chime"
+   ]
   }
  }
 }

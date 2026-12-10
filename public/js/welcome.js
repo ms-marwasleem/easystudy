@@ -90,14 +90,15 @@ function wlPicker(b){ const K=kids();
   $('.wl-newkid',b).addEventListener('click',()=>{ WL.adding=true; WL.fromPick=true; WL.edit=null; WL.draft=null; WL.grade=null; WL.pick=null; WL.step='main'; wlDraw(); }); }
 // the student form (stage 2, add a child, edit a child): name, grade, curriculum; لغات -> the school list
 function wlSchoolName(id){ const s=id&&CURR&&CURR.schools.find(x=>x.id===id); return s?s.ar:''; }
-// "اختر مدرسة": one button -> a popup list of the schools; "إضافة مدرسة" at the end only at registration (canAdd)
-function wlSchoolList(btn,canAdd){
+// "اختر مدرسة": one button -> a popup list of the schools; "إضافة مدرسة" + "دعوة مدرسة" buttons at the end (registration AND edit child)
+function wlSchoolList(btn){
   const host=btn.parentNode; host.classList.add('wl-ddhost');
-  let d=$('.wl-dd',host); if(d){ d.hidden=!d.hidden; return; }
+  const rev=()=>setTimeout(()=>{ try{ btn.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },30);   // the list opens fully in view: the page scrolls so the school button sits at the top
+  let d=$('.wl-dd',host); if(d){ d.hidden=!d.hidden; if(!d.hidden) rev(); return; }
   const C=CURR||{schools:[]}, cur=(WL.pick||{}).school;
   const WAI='<svg viewBox="0 0 24 24"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm4.200 11.500c-.2-.1-1.400-.7-1.600-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-1.300-.6-2.200-1.200-3-2.600-.2-.4.200-.4.600-1.200.1-.1 0-.3 0-.4l-.7-1.700c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.300-.9 2.100 0 .9.4 1.800 1 2.500 1.100 1.500 2.500 2.600 4.300 3.300 1.600.6 2.200.5 3 .4.6-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200-.1-.1-.2-.2-.5-.3z"/></svg>';
-  d=el('div','wl-dd',`${C.schools.map(s=>`<button type="button" class="wl-ddi${cur===s.id?' on':''}" data-school="${s.id}">${s.ar}</button>`).join('')}${canAdd?`<div class="wl-ddbar"><button type="button" class="pill green wl-addsch">${ICON.plus} إضافة مدرسة</button><button type="button" class="pill yellow wl-invsch">${WAI} دعوة مدرسة للاشتراك</button></div>`:''}`);
-  host.append(d);
+  d=el('div','wl-dd',`${C.schools.map(s=>`<button type="button" class="wl-ddi${cur===s.id?' on':''}" data-school="${s.id}">${s.ar}</button>`).join('')}<div class="wl-ddbar"><button type="button" class="wl-sbtn wl-addsch">${ICON.plus}<span>إضافة مدرسة</span></button><button type="button" class="wl-sbtn wl-invsch">${WAI}<span>دعوة مدرسة</span></button></div>`);
+  host.append(d); rev();
   document.addEventListener('click',e=>{ if(!d.contains(e.target)&&e.target!==btn) d.hidden=true; });
   $$('[data-school]',d).forEach(x=>x.addEventListener('click',()=>{ WL.pick={type:'private',school:x.dataset.school}; btn.textContent=wlSchoolName(x.dataset.school); btn.classList.add('on'); $$('.wl-ddi',d).forEach(y=>y.classList.toggle('on',y===x)); d.hidden=true;
     const ek=WL.edit&&kids().find(k=>k.id===WL.edit), granted=!!(ek&&ek.curr&&ek.curr.school===x.dataset.school&&ek.curr.grant);
@@ -132,7 +133,7 @@ function wlStudentBind(b,ed){
   $('input[name=kid]',b).addEventListener('input',e=>WL.draft=e.target.value);
   $$('[data-grade]',b).forEach(x=>x.addEventListener('click',()=>{ WL.grade=x.dataset.grade; $$('[data-grade]',b).forEach(y=>y.classList.toggle('on',y===x)); }));
   $$('[data-type]',b).forEach(x=>x.addEventListener('click',()=>{ WL.pick={type:x.dataset.type}; WL.draft=f.kid.value; wlDraw(); }));
-  const ps=$('.wl-pickschool',b); if(ps) ps.addEventListener('click',()=>wlSchoolList(ps,!ed));
+  const ps=$('.wl-pickschool',b); if(ps) ps.addEventListener('click',()=>wlSchoolList(ps));
   f.addEventListener('submit',e=>{ e.preventDefault(); const n=f.kid.value.trim(), pk=WL.pick;
     if(!n) return wlBad(f,'kid','اكتب اسم الطالب');
     if(!pk) return wlBad(f,null,'اختار المنهج');
@@ -156,23 +157,23 @@ function wlStudentBind(b,ed){
 }
 // "إضافة مدرسة": 4 fields -> a WhatsApp message to the administration (settings "whatsapp" = their number, set in admin.html; none = the parent picks the contact)
 function wlSchoolPop(){
-  let o=$('#schPop'); if(!o){ o=el('div','overlay','<div class="rays"></div><div class="popup kidpop" role="dialog" aria-label="Add school"></div>'); o.id='schPop'; document.body.append(o); o.addEventListener('click',e=>{ if(e.target===o) o.hidden=true; }); }
-  const p=$('.kidpop',o);
-  p.innerHTML=`<button class="rb popx" aria-label="Close">${ICON.close}</button>${wlHead('إضافة مدرسة','Add a school')}<form class="wl-form" novalidate>
+  let o=$('#schPop'); if(!o){ o=el('div','offback',''); o.id='schPop'; o.setAttribute('role','dialog'); document.body.append(o); o.addEventListener('click',e=>{ if(e.target===o) o.hidden=true; }); }
+  // the parent-facing popup: the same white professional card as the account pages (css/account.css .offpop), never the game popup
+  o.innerHTML=`<section class="ac-card offpop schpop"><button type="button" class="offx" aria-label="Close">${ICON.close}</button><h3>إضافة مدرسة</h3><form class="wl-form" novalidate>
     <label><span>اسم المدرسة</span><input name="school" autocomplete="off" required></label>
     <label><span>اسم المسؤول</span><input name="who" autocomplete="off" required></label>
     <label><span>وظيفة المسؤول</span><input name="job" autocomplete="off" required></label>
     <label><span>رقم المسؤول</span><input name="tel" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" required></label>
     <p class="wl-err" hidden></p>
-    <button class="pill wl-big wl-go green" type="submit"><span class="wl-ar">إرسال على واتساب</span><small>Send on WhatsApp</small></button></form>`;
-  $('.popx',p).addEventListener('click',()=>o.hidden=true);
-  const f=$('form',p); f.addEventListener('submit',e=>{ e.preventDefault(); const v=n=>f[n].value.trim();
+    <button class="pill green off-wa" type="submit">${typeof SHAPPS!=='undefined'?SHAPPS[0][4]:''}<span>إرسال على واتساب</span></button></form></section>`;
+  $('.offx',o).addEventListener('click',()=>o.hidden=true);
+  const f=$('form',o); f.addEventListener('submit',e=>{ e.preventDefault(); const v=n=>f[n].value.trim();
     const bad=!v('school')?['school','اكتب اسم المدرسة']:!v('who')?['who','اكتب اسم المسؤول']:!v('job')?['job','اكتب وظيفة المسؤول']:!v('tel')?['tel','اكتب رقم المسؤول']:null;
     if(bad) return wlBad(f,...bad);
     const msg='طلب إضافة مدرسة لتطبيق easy study\n\nاسم المدرسة: '+v('school')+'\nاسم المسؤول: '+v('who')+'\nوظيفة المسؤول: '+v('job')+'\nرقم المسؤول: '+v('tel'),
       num=wlDigits((typeof ESET!=='undefined'&&ESET&&ESET.whatsapp)||'');
     window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); o.hidden=true; });
-  o.hidden=false; if(typeof spinRays==='function') spinRays(o); wlFocus(f);
+  o.hidden=false; wlFocus(f);
 }
 $('#wlBack').addEventListener('click',()=>{ if(WL.fromPick&&WL.adding){ WL.fromPick=false; WL.adding=false; WL.edit=null; wlGo('pick'); } else if(WL.step==='code'){ WL.stage=1; wlGo('main'); } else if(WL.adding){ WL.adding=false; WL.edit=null; openSubjects(); } });
 function openWelcome(adding){ WL.fromPick=false; WL.adding=!!adding; WL.edit=null; WL.draft=null; WL.grade=null; WL.stage=1; WL.login=null; WL.pending=false; WL.newAcct=false; WL.pick=null; WL.step='main'; show('welcome'); wlDraw(); }

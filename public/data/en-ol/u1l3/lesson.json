@@ -235,7 +235,8 @@
    "audio": {
     "word": "words/book.mp3",
     "ar": "../../arabic/u2l8/words/kitab.mp3"
-   }
+   },
+   "anim": "g-book"
   },
   {
    "word": "bag",
@@ -302,7 +303,8 @@
    "audio": {
     "word": "words/pencil.mp3",
     "ar": "../../ar-meanings/c732a7fd65.mp3"
-   }
+   },
+   "anim": "g-pencil"
   },
   {
    "word": "chair",
@@ -323,7 +325,8 @@
    "audio": {
     "word": "words/chair.mp3",
     "ar": "../../arabic/u2l4/words/kursi.mp3"
-   }
+   },
+   "anim": "g-chair"
   },
   {
    "word": "desk",
@@ -354,7 +357,8 @@
    "audio": {
     "word": "words/desk.mp3",
     "ar": "../../arabic/u2l8/words/maktab.mp3"
-   }
+   },
+   "anim": "g-desk"
   },
   {
    "word": "board",
@@ -385,7 +389,8 @@
    "audio": {
     "word": "words/board.mp3",
     "ar": "../../ar-meanings/c842b5f5b0.mp3"
-   }
+   },
+   "anim": "g-board"
   },
   {
    "word": "sit down",

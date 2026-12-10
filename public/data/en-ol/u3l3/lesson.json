@@ -722,7 +722,8 @@
    "audio": {
     "word": "words/one.mp3",
     "ar": "../../math-ar-audio/91bd5660dc.mp3"
-   }
+   },
+   "anim": "g-butterfly"
   },
   {
    "word": "two",

@@ -972,7 +972,7 @@ function vWrite(){
         if(vs.pos>=vs.letters.length) break;
         const want=vs.letters[vs.pos];
         if(isAr()&&new RegExp('['+AR_MARKS+']').test(ch)){ typed+=ch; continue; }   // a vowel mark typed on its own is ignored
-        if(isAr()?sameLetter(ch,want):ch.toLowerCase()===want.toLowerCase()){ const b=boxes[vs.pos]; b.classList.remove('hid','peek'); b.classList.add('got'); typed+=ch; blip(560+vs.pos*40,.05);
+        if(sameLetter(ch,want)){ const b=boxes[vs.pos]; b.classList.remove('hid','peek'); b.classList.add('got'); typed+=ch; blip(560+vs.pos*40,.05);
           if(ltAnim()) G.fromTo(b,{scale:1.3},{scale:1,duration:.35,ease:'back.out(3)'}); vs.pos++; }
         else { tone(170,'square',.06,.18); wsBad(boxes[vs.pos]); break; }   // never written, the place shakes
       }
@@ -1306,7 +1306,7 @@ const WMM={
   ichTap(el,tl,A,X,id){ const pre=X.part(id,'pre'), a1=X.part(id,'a1'), a2=X.part(id,'a2'), post=X.part(id,'post');
     for(let i=0;i<3;i++){ const at=i*.55; tl.call(()=>A('pop'),null,at+.12).to(a1,{rotation:-12,x:X.W*.04,duration:.12,ease:'power2.out'},at).to(a1,{rotation:0,x:0,duration:.18},at+.12).to(post,{rotation:i%2?-5:5,y:X.H*.01,duration:.15,yoyo:true,repeat:1},at).to([pre,a1,a2,post],{y:-X.H*.025,duration:.12,yoyo:true,repeat:1},at+.28); } },
   // "Du": the first boy points at the second, who hops with joy
-  duPoint(el,tl,A,X,id){ const L=['b0pre','b0a1','b0a2','b0post','b1pre','b1a1','b1a2','b1post'].map(n=>X.part(id,n)); const [,a1,,p0,b1pre,b1a1,b1a2,b1post]=L;
+  duPoint(el,tl,A,X,id){ const L=['b0pre','b0a1','b0a2','b0post','b1pre','b1a1','b1a2','b1post'].map(n=>X.part(id,n)); const [,,a1,p0,b1pre,b1a1,b1a2,b1post]=L;
     for(let i=0;i<3;i++){ const at=i*.6; tl.call(()=>A('pop'),null,at).to(a1,{x:X.W*.05,duration:.15,ease:'power2.out'},at).to(a1,{x:0,duration:.25},at+.15).to(p0,{rotation:3,duration:.2,yoyo:true,repeat:1},at); }
     tl.call(()=>A('boing'),null,.7).to([b1pre,b1a1,b1a2,b1post],{y:-X.H*.1,duration:.22,ease:'power2.out',yoyo:true,repeat:1},.7).call(()=>A('boing'),null,1.3).to([b1pre,b1a1,b1a2,b1post],{y:-X.H*.1,duration:.22,ease:'power2.out',yoyo:true,repeat:1},1.3); },
   // greeting scenes: each shows the time of day, the little clock's hour hand moves to the time
@@ -1417,21 +1417,24 @@ const WMM={
   rockBoat(el,tl,A){ G.set(el,{transformOrigin:'50% 90%'}); tl.call(()=>A('de-waves'),null,0).to(el,{rotation:6,y:4,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},0).call(()=>A('whoosh'),null,2.6).to(el,{x:innerWidth*.9,rotation:3,duration:1.3,ease:'power2.in'},2.6); }
 };
 // put the picture back (after the motion, once the word has been said): a picture that left the screen fades back in
-function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; } if(WM.hid){ WM.hid.style.visibility=''; WM.hid=null; }
+// NEVER CLIP A MOVING PICTURE (Ahmed 2026-12-10): while a motion plays, every ancestor of the picture that clips (overflow hidden/clip/auto, e.g. the keyboard-open picture box) is set to overflow:visible, and put back afterwards. The picture's own size/layout is unchanged. Guard: tools/check/anim_noclip.py
+function wmUnclip(el){ wmReclip(); const L=[]; for(let n=el&&el.parentElement;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){ if(n.id==='lesson'||n.id==='app') break; const cs=getComputedStyle(n); if(/hidden|clip/.test(cs.overflowX+cs.overflowY)){ L.push([n,n.style.overflow,n.style.overflowX,n.style.overflowY,n.style.contain]); n.style.setProperty('overflow','visible','important'); } } WM.clip=L; }
+function wmReclip(){ (WM.clip||[]).forEach(([n,o,x,y])=>{ n.style.removeProperty('overflow'); if(o) n.style.overflow=o; }); WM.clip=null; }
+function wordMotionReset(fade){ wmReclip(); const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; } if(WM.hid){ WM.hid.style.visibility=''; WM.hid=null; }
   if(!el) return; WM.el=null; G.killTweensOf(el); G.set(el,{clearProps:'transform,opacity,clipPath,visibility'}); el.style.webkitMaskImage=el.style.maskImage=''; el.style.webkitMaskComposite=el.style.maskComposite='';
   if(fade&&anim) G.fromTo(el,{opacity:0},{opacity:1,duration:.35}); }
 const WM_PARTS=new Set(['iceLick','bananaPeel','clownHonk','dolphinJump','elephantTrumpet','fishSwim','gooseWaddle','hedgeCurl','boyCheer','catMeow','lionRoar','mouseSniff','noseSniff','sunRise','phoneRing','clockAlarm','fatherWave','paintDrop','eatYogurt','cakeSlice','xyloMallets','yachtSail','handWave','ichTap','duPoint','greetMorning','greetDay','greetEvening','greetNight','numBurst','xyloPlay','packOpen','carDrive','chocoEat','dogBark','doorOpen','bushRustle','quarkStir','rainbowDraw','saladChop','foldShirt','waterDrink','zooPlay','fingers','crawl','flex','flex2','bowShot','byeBye','reachArms','rubBack','bagBook','bagFill']);
 // run motion type t on element el (the picture <img>, or a stage <div> with data-src); id = the picture id (some motions differ per picture). Resolves when over (never longer than 5 s)
 // iPhone silent switch mutes WebAudio unless the page audio session is "playback" and a silent <audio> is playing (same logic as de-motion/sonnet/src/audio.js); done once, inside the tap that starts a motion
 let WM_UNL=false; function wmUnlock(){ if(WM_UNL) return; WM_UNL=true; try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} try{ const a=document.createElement('audio'); a.setAttribute('playsinline',''); a.loop=true; a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(()=>{}); window._wmKeep=a; }catch(e){} }
-async function wmRun(t,el,id,xs){ wmUnlock(); if(!WMM[t]) return; wordMotionReset(false);
+async function wmRun(t,el,id,xs){ wmUnlock(); if(!WMM[t]) return; wordMotionReset(false); wmUnclip(el);
   await Promise.all((WM_SFX[t]||[]).concat(xs||[]).map(wmBuf)); WM.el=el; let X=null;
   if(WM_PARTS.has(t)){ const nat=await wmNat(el); if(!nat) return; WM.pjv=await wmPJ(); const pj=WM.pjv[id]; if(pj) await Promise.all(['base',...Object.keys(pj.parts)].map(n=>new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=ok; i.src=`data/motion/parts/${id}/${n}.png`; }))); X=wmParts(el,nat); if(t==='bagFill'||t==='bagBook') await Promise.all([...X.ov.querySelectorAll('img')].map(i=>i.decode&&i.decode().catch(()=>0))); }
   return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](el,tl,wmPlay,X,id); }catch(e){ console.warn('motion',e); ok(); } setTimeout(ok,5000); }); }
 // ---- animated items drawn as own SVG parts + GSAP (render:'svg', data/pics/animated/svg/<file>.js builds window.ANIM_SVG[key]={svg(),build(root,A)}); the item's still frame is the picture on screen, the SVG is laid exactly over it ----
 const WM_SVGJS={};
 const wmSvgLoad=n=>WM_SVGJS[n]||(WM_SVGJS[n]=new Promise(ok=>{ const s=document.createElement('script'); s.src='data/pics/animated/svg/'+n+'.js'; s.onload=()=>ok(window.ANIM_SVG); s.onerror=()=>ok(null); document.head.appendChild(s); }));
-async function wmSvgRun(it,el){ wmUnlock(); const [lib]=await Promise.all([wmSvgLoad(it.svg),Promise.all((it.sfx||[]).map(wmBuf))]); const d=lib&&lib[it.key]; if(!d) return; wordMotionReset(false); WM.el=el;
+async function wmSvgRun(it,el){ wmUnlock(); const [lib]=await Promise.all([wmSvgLoad(it.svg),Promise.all((it.sfx||[]).map(wmBuf))]); const d=lib&&lib[it.key]; if(!d) return; wordMotionReset(false); wmUnclip(el); WM.el=el;
   const nat=await wmNat(el); if(!nat) return; const X=wmParts(el,nat), c=it.crop||[0,0,1,1];
   const root=document.createElement('div'); root.style.cssText='position:absolute;inset:0;overflow:visible;pointer-events:none'; X.ov.appendChild(root); root.innerHTML=d.svg();
   const s=root.querySelector('svg'), fw=X.W/(c[2]-c[0]), fh=X.H/(c[3]-c[1]); s.setAttribute('width',fw); s.setAttribute('height',fh); s.style.cssText=`position:absolute;left:${-c[0]*fw}px;top:${-c[1]*fh}px;overflow:visible`;
@@ -4108,7 +4111,7 @@ function xArt(spec,base){ if(!spec) return ''; if(/^data:image\//.test(spec)) re
    Drawings come from js/exam-art.js. Question audio: "audio" path on a question (recording) else the device voice reads the text (English only; Arabic never). */
 const X={base:location.href,qs:[],pages:[],run:0,links:[]};
 const xNoTts=()=>isAr()||(X.d&&X.d.lang==='de');   // no phone voice: Arabic never, German (paper "lang":"de") only its own Conrad clips
-const xNorm=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(new RegExp('['+AR_MARKS+'\\u0640]','g'),'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim().replace(/\s+/g,' ');
+const xNorm=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(new RegExp('['+AR_MARKS+'\\u0640]','g'),'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ');
 
 // ---------- open / build ----------
 async function openExam(lesson,ex,_ok){

@@ -67,7 +67,8 @@
    "audio": {
     "word": "../u1l4/words/cat.mp3",
     "ar": "../../arabic/u2l9/words/qitta.mp3"
-   }
+   },
+   "anim": "de-cat"
   },
   {
    "word": "dog",
@@ -93,7 +94,8 @@
    "audio": {
     "word": "../u1l4/words/dog.mp3",
     "ar": "../../arabic/u2l3/words/kalb.mp3"
-   }
+   },
+   "anim": "de-dog"
   },
   {
    "word": "turtle",
@@ -129,7 +131,8 @@
    "audio": {
     "word": "../u5l1/words/turtle.mp3",
     "ar": "../../arabic/u1l6/words/sulahfa.mp3"
-   }
+   },
+   "anim": "g-turtle"
   },
   {
    "word": "bird",
@@ -155,7 +158,8 @@
    "audio": {
     "word": "../u2l1/words/bird.mp3",
     "ar": "../../ar-meanings/c23d2efde5.mp3"
-   }
+   },
+   "anim": "g-bird"
   },
   {
    "word": "in",

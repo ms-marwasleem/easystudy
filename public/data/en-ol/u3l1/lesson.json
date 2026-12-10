@@ -451,7 +451,8 @@
    "audio": {
     "word": "words/parents.mp3",
     "ar": "../../ar-meanings/985ef7174d.mp3"
-   }
+   },
+   "anim": "g-parents"
   },
   {
    "word": "father",
@@ -482,7 +483,8 @@
    "audio": {
     "word": "words/father.mp3",
     "ar": "../../arabic/u1l4/words/ab.mp3"
-   }
+   },
+   "anim": "de-father"
   },
   {
    "word": "mother",
@@ -513,7 +515,8 @@
    "audio": {
     "word": "words/mother.mp3",
     "ar": "../../arabic/u1l3/words/umm.mp3"
-   }
+   },
+   "anim": "g-mother"
   },
   {
    "word": "brother",
@@ -549,7 +552,8 @@
    "audio": {
     "word": "words/brother.mp3",
     "ar": "../../arabic/u1l4/words/akh.mp3"
-   }
+   },
+   "anim": "g-brother"
   },
   {
    "word": "sister",
@@ -585,7 +589,8 @@
    "audio": {
     "word": "words/sister.mp3",
     "ar": "../../arabic/u1l10/words/ukht.mp3"
-   }
+   },
+   "anim": "g-sister"
   },
   {
    "word": "grandmother",
@@ -641,7 +646,8 @@
    "audio": {
     "word": "words/grandmother.mp3",
     "ar": "../../arabic/u1l3/q/c5-jadda.mp3"
-   }
+   },
+   "anim": "g-grandmother"
   },
   {
    "word": "grandfather",
@@ -697,7 +703,8 @@
    "audio": {
     "word": "words/grandfather.mp3",
     "ar": "../../ar-meanings/0d5333617d.mp3"
-   }
+   },
+   "anim": "g-grandfather"
   }
  ],
  "_note": "Reading = book p43 (dialog on the scene, Maya and Sara) and p44 lower part (family picture with the speech bubbles Who's this? / This is my father.); the words-with-pictures page was removed (they are in the Vocabulary tab). Page 1 dialog = Ahmed's own recording (2026-10-16, original in originals/u3l1), word times from silence gaps + syllable weights; page 2/3 clips still Kokoro am_michael 0.85. slow.mp3 = normal time-stretched x0.75. WORDS thread fills vocab parts/audio; skeleton vocab has word, ar, img only. Pictures cut from the book page into data/pics (book quality).",

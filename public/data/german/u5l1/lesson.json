@@ -236,7 +236,8 @@
     "word": "words/junge.mp3",
     "ar": "../../ar-meanings/de-39541b675a.mp3"
    },
-   "ar": "ولد"
+   "ar": "ولد",
+   "anim": "de-boy"
   },
   {
    "word": "Katze",
@@ -498,7 +499,8 @@
     "word": "words/vater.mp3",
     "ar": "../../ar-meanings/de-a9cb8667ce.mp3"
    },
-   "ar": "أب"
+   "ar": "أب",
+   "anim": "de-father"
   },
   {
    "word": "Wasser",

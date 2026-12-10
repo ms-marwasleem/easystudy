@@ -5655,15 +5655,18 @@ html[data-view="welcome"] body{background:var(--pbg)}
 /* parent gate: the number grid sits in the middle of the popup */
 .gate-pad{margin-inline:auto}
 #coinPop .gate-dots,#coinPop .gate-pad{align-self:center;margin-inline:auto}
-/* school list: slim buttons at the bottom, with icons */
-.wl-dd .wl-ddbar{display:flex;gap:.5rem;padding-top:.4rem;margin-top:.1rem;border-top:1px solid var(--pb);background:var(--account-wl-ddbar-bg)}
-.wl-dd .wl-ddbar .pill{flex:1 1 0;width:auto;min-width:0;align-self:auto;padding:.3rem .3rem;min-height:0;font-size:var(--fs-account-pill);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:.25em;white-space:nowrap;border-radius:var(--r-1rem);background:var(--account-pill-bg);color:var(--pt);border:1px solid var(--pb);box-shadow:none;text-shadow:none;-webkit-text-stroke:0;transform:none}
-.wl-dd .wl-ddbar .pill svg{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.wl-dd .wl-ddbar .pill.wl-invsch svg{fill:currentColor;stroke:none}
+/* school list (registration + edit child): compact; two equal outlined buttons at the bottom, WhatsApp-green border + text + icon, same light-outline style as the «اختر مدرسة» button (Ahmed 2026-12-09) */
+.wl-dd .wl-ddbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding-top:.5rem;margin-top:.1rem;border-top:1px solid var(--pb);background:var(--account-wl-ddbar-bg)}
+.wl-dd .wl-sbtn,.wl-dd .wl-addsch.wl-sbtn{width:100%;align-self:stretch;white-space:normal;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.35em;padding:.55rem .4rem;font-family:var(--f-ui);font-weight:700;font-size:var(--fs-account-pill);line-height:1.2;text-align:center;border-radius:var(--r-1rem);background:var(--account-wl-form-bg);color:var(--pg-dk);border:1.5px solid var(--pg);box-shadow:none;cursor:pointer}
+.wl-dd .wl-sbtn span{min-width:0}
+.wl-dd .wl-sbtn:active{background:var(--pg-soft)}
+.wl-dd .wl-sbtn svg{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wl-dd .wl-sbtn.wl-invsch svg{fill:currentColor;stroke:none}
+.wl-dd .wl-ddi{font-size:var(--fs-1rem);padding:.55rem .8rem}
 
 /* school list stays in the page flow (the page grows and scrolls) so the floating install button never covers the add/invite buttons */
 #welcome .wl-ddhost{padding-bottom:.2rem}
-#welcome .wl-dd{position:static;max-height:none;overflow:visible;margin-bottom:5rem}
+#welcome .wl-dd{position:static;max-height:none;overflow:visible;margin-bottom:1rem}
 
 /* ---- Ahmed 2026-11-20 (subscriptions / credits / invite polish) ---- */
 /* the active subscription is a status, not a button: thin green outline, green text, no fill; the reason (paid / promo code) sits beside it */
@@ -5684,6 +5687,18 @@ html[data-view="welcome"] body{background:var(--pbg)}
 /* the page title bar and the login page keep clear of the notch / Dynamic Island (viewport-fit=cover) */
 .ac-top{padding-top:calc(.8rem + env(safe-area-inset-top,0px))}
 #welcome{padding-top:max(calc(1.2rem + env(safe-area-inset-top,0px)),4vh)}
+
+/* ---- «إضافة مدرسة» popup (Ahmed 2026-12-09): a parent popup = the professional white card, form inputs like the account pages, small flat close button ---- */
+.offback .wl-form{gap:.8rem;text-align:start}
+.offback .wl-form label{display:flex;flex-direction:column;gap:.25rem}
+.offback .wl-form label > span{font-family:var(--f-ui);font-weight:700;font-size:var(--fs-p95rem);color:var(--pt);-webkit-text-stroke:0;text-shadow:none;paint-order:normal}
+.offback .wl-form input{width:100%;background:var(--account-wl-form-bg);border:1px solid var(--account-wl-form-line);border-radius:var(--r-p8rem);box-shadow:none;font-family:var(--f-ui);font-weight:500;font-size:var(--fs-1p1rem);padding:.7rem .9rem;color:var(--pt)}
+.offback .wl-form input:focus{border-color:var(--pa);box-shadow:0 0 0 3px var(--pa-soft);outline:none}
+.offback .wl-form input.bad{border-color:var(--account-bad-line);background:var(--account-bad-bg);box-shadow:0 0 0 3px var(--account-bad-shadow)}
+.offback .wl-err{background:var(--account-wl-err-bg);color:var(--account-wl-err-text);border-radius:var(--r-p7rem);font-weight:700;font-size:var(--fs-p95rem);padding:.6rem .9rem;margin:0}
+.offpop.schpop{position:relative;max-height:92vh;overflow-y:auto;padding-top:2.6rem}
+.offpop .offx{position:absolute;top:.6rem;left:.6rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-50pc);background:var(--pbg);color:var(--pm);cursor:pointer}
+.offpop .offx svg{width:50%;height:50%;stroke:currentColor;stroke-width:3;filter:none}
 /* ===== css/install.css ===== */
 /* INSTALL-APP button + popup (js/install.js). Parent-area look: white card, soft shadow, flat buttons; accent --pa (orange / blue in Easy Words). */
 #instBtn{position:fixed;left:50%;bottom:max(.9rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:0;max-width:calc(100vw - 1.6rem);background:var(--install-instbtn-bg);border:1px solid var(--pb,var(--install-instbtn-line));border-radius:var(--r-2rem);box-shadow:0 6px 22px var(--install-instbtn-shadow);font-family:var(--f-ui,inherit);direction:rtl}
@@ -5708,4 +5723,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"a98eaefcb4"}
+:root{--app-build:"96447815ff"}

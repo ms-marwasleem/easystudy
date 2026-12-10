@@ -53,7 +53,10 @@ function ewHome(){
 
 const EW_LOCK='<svg class="ewlock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 // ---- subject map ----
+const ewPos=()=>{ try{ return JSON.parse(localStorage.getItem('ew.mappos')||'{}')||{}; }catch(e){ return {}; } };
+const ewPosSet=(sid,lid,i)=>{ const P=ewPos(); P[sid]={lid,i:i||0}; try{ localStorage.setItem('ew.mappos',JSON.stringify(P)); }catch(e){} };
 async function openMap(){
+  try{ if(LESSON&&!LESSON.virtual&&LESSON.id&&SUBJECT&&EW.les&&EW.les[LESSON.id]&&!$('#lesson').hidden) ewPosSet(SUBJECT.id,LESSON.id,vs.i); }catch(e){}   // leaving a lesson: remember the word she stood on
   const s=EW.cur; if(!s||!EW_SUBJ[s.id]) return openSubjects();
   SUBJECT=s; busy(true);
   try{ await ewPreload(s); }catch(e){}
@@ -61,7 +64,7 @@ async function openMap(){
 }
 function ewDrawMap(s){
   $('#ewMapTitle').textContent=EW_SUBJ[s.id].name; $('#ewMapTitle').dir=EW_SUBJ[s.id].lang==='ar'?'rtl':'ltr'; paintHud();
-  const ar=EW_SUBJ[s.id].lang==='ar', body=$('#ewMapBody'); body.scrollTop=0; body.classList.toggle('ew-ar',ar);
+  const ar=EW_SUBJ[s.id].lang==='ar', body=$('#ewMapBody'), prevTop=body.dataset.subj===s.id?body.scrollTop:0; body.dataset.subj=s.id; body.classList.toggle('ew-ar',ar);
   const F=EW.fold||(EW.fold={}), CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   body.innerHTML=`<div class="ew-mapbar"><button class="ew-learnpick" id="ewLearnPick" type="button">اختر مجموعة كلمات لتحفظها</button><button class="ew-foldall" id="ewFoldAll" type="button"></button></div>`+ewUnits(s).map(u=>`<section class="ew-unit${F['u'+s.id+u.unit]?' closed':''}" data-k="u${s.id}${u.unit}"><div class="ew-utab" role="button" tabindex="0" aria-expanded="${F['u'+s.id+u.unit]?'false':'true'}" dir="${ar?'rtl':'ltr'}"><span>${u.name}</span><i class="ew-chev">${CHEV}</i></div><div class="ew-ubody">`+u.lessons.map(l=>{
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson, fk='l'+l.id;
@@ -79,10 +82,10 @@ function ewDrawMap(s){
   $$('#ewMapBody .ew-lsq:not(.soon)').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,0); }));
   $$('#ewMapBody .ew-lsq.locked').forEach(b=>b.addEventListener('click',()=>{ blip(600); const l=ewUnits(s).flatMap(u=>u.lessons).find(x=>x.id===b.dataset.id); if(l) lockTap('lesson',l,coinAccess(l,true,'l:'+l.id,0,'lesson').coins,`<span class="jlockbig">${EW_LOCK}</span>`,()=>openMap()); }));   // js/coins.js: open with credits or a subscription
   $$('#ewMapBody .ew-wsq').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,+b.dataset.i,true); }));
-  // coming back from a lesson (review item 18): scroll to where the child stopped: the next lesson if this one is finished, else its first undone word
-  if(EW.lastLid){ const id=EW.lastLid; EW.lastLid=null; let t=null;
-    const row=body.querySelector(`.ew-lrow[data-k="l${id}"]`); if(row){
-      const done=VDONE[id]||[], ws=[...row.querySelectorAll('.ew-wsq')], left=ws.find(b=>!done.includes(b.getAttribute('aria-label')));
-      if(!left&&ws.length){ const rows=[...body.querySelectorAll('.ew-lrow')], nx=rows[rows.indexOf(row)+1]; t=nx||row; } else t=left&&!row.classList.contains('closed')?left:row; }
-    if(t) requestAnimationFrame(()=>{ body.scrollTop=Math.max(0,t.offsetTop-body.offsetTop-body.clientHeight*.25); }); }
+  // MAP POSITION (Ahmed 2026-12-09, firm; guard tools/check/map_return.js): the map ALWAYS stands on the lesson / word the child last opened or left,
+  // from every way back (back arrow, stars popup, test back, locked popup, reopening the app). It is stored per subject (ew.mappos), never used up, never reset to the top.
+  const P=ewPos()[s.id]; let t=null;
+  if(P){ const row=body.querySelector(`.ew-lrow[data-k="l${P.lid}"]`); if(row){ t=row; if(!row.classList.contains('closed')&&!row.closest('.ew-unit.closed')){ const w=row.querySelectorAll('.ew-wsq')[P.i||0]; if(w) t=w; } if(t===row&&row.closest('.ew-unit.closed')) t=row.closest('.ew-unit'); } }
+  const go=()=>{ if(t){ const br=body.getBoundingClientRect(), tr=t.getBoundingClientRect(); body.scrollTop=Math.max(0,body.scrollTop+tr.top-br.top-body.clientHeight*.25); } else body.scrollTop=prevTop; };
+  go(); requestAnimationFrame(()=>{ go(); setTimeout(go,250); });
 }

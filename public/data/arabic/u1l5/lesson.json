@@ -120,7 +120,7 @@
   },
   {
    "word": "مَرْكَب",
-   "img": "../../pics/boat.png",
+   "img": "../../pics/de-yacht.png",
    "audio": {
     "word": "words/markab.mp3"
    },
@@ -161,7 +161,8 @@
      "audio": "../../syl-ar/628-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-stadium"
   },
   {
    "word": "مَطَر",
@@ -183,7 +184,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-rain-cloud"
   },
   {
    "word": "مُعَلِّمَة",
@@ -213,7 +215,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-teacher"
   },
   {
    "word": "مُشْمُش",
@@ -236,7 +239,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-apricot"
   },
   {
    "word": "مُهَنْدِس",
@@ -262,7 +266,8 @@
      "audio": "../../syl-ar/633-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-engineer"
   },
   {
    "word": "مُثَلَّث",
@@ -288,7 +293,8 @@
      "audio": "../../syl-ar/62b-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-triangle-ruler"
   },
   {
    "word": "مِقَصّ",
@@ -310,7 +316,8 @@
      "audio": "../../syl-ar/635-651.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-scissors"
   },
   {
    "word": "مِكْوَاة",
@@ -332,7 +339,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-iron"
   },
   {
    "word": "مِفْتَاح",
@@ -355,7 +363,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-key"
   },
   {
    "word": "تَمْر",
@@ -374,7 +383,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-dates"
   },
   {
    "word": "رَمْل",
@@ -411,7 +421,8 @@
      "audio": "../../syl-ar/633-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "de-sun"
   },
   {
    "word": "لَحْم",
@@ -429,7 +440,8 @@
      "audio": "../../syl-ar/645-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-meat"
   },
   {
    "word": "شَمْعَة",
@@ -451,7 +463,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-candle"
   },
   {
    "word": "هَرَم",
@@ -473,7 +486,8 @@
      "audio": "../../syl-ar/645-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-pyramid"
   },
   {
    "word": "عَلَم",
@@ -495,7 +509,8 @@
      "audio": "../../syl-ar/645-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-flag"
   }
  ],
  "vocabRepeats": 3

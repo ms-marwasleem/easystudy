@@ -69,7 +69,8 @@
    "audio": {
     "word": "words/lion.mp3",
     "ar": "../../arabic/u1l3/q/c9-3.mp3"
-   }
+   },
+   "anim": "de-lion"
   },
   {
    "word": "tiger",
@@ -100,7 +101,8 @@
    "audio": {
     "word": "../u1l2/words/tiger.mp3",
     "ar": "../../arabic/u2l5/words/nimr.mp3"
-   }
+   },
+   "anim": "g-tiger"
   },
   {
    "word": "monkey",
@@ -136,7 +138,8 @@
    "audio": {
     "word": "../u5l2/words/monkey.mp3",
     "ar": "../../arabic/u2l6/words/qird.mp3"
-   }
+   },
+   "anim": "g-monkey"
   },
   {
    "word": "elephant",
@@ -182,7 +185,8 @@
    "audio": {
     "word": "../u4l2/words/elephant.mp3",
     "ar": "../../arabic/u1l3/q/c5-fil.mp3"
-   }
+   },
+   "anim": "de-elephant"
   },
   {
    "word": "giraffe",
@@ -218,7 +222,8 @@
    "audio": {
     "word": "words/giraffe.mp3",
     "ar": "../../arabic/u4l3/words/zarafa.mp3"
-   }
+   },
+   "anim": "g-giraffe"
   },
   {
    "word": "snake",
@@ -254,7 +259,8 @@
    "audio": {
     "word": "../u2l2/words/snake.mp3",
     "ar": "../../arabic/u3l4/words/thuban.mp3"
-   }
+   },
+   "anim": "g-snake"
   }
  ],
  "_note": "Book p104 dialog (Omar and Leila), p105 vocabulary (lion tiger monkey elephant giraffe snake).",

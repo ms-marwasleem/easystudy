@@ -115,7 +115,8 @@
    "audio": {
     "word": "words/ant.mp3",
     "ar": "../../arabic/u2l1/words/namla.mp3"
-   }
+   },
+   "anim": "g-ant"
   },
   {
    "word": "axe",
@@ -141,7 +142,8 @@
    "audio": {
     "word": "words/axe.mp3",
     "ar": "../../arabic/u1l3/q/c6-1.mp3"
-   }
+   },
+   "anim": "g-axe"
   },
   {
    "word": "apple",
@@ -172,7 +174,8 @@
    "audio": {
     "word": "../u2l3/words/apple.mp3",
     "ar": "../../arabic/u1l10/words/tuffaha.mp3"
-   }
+   },
+   "anim": "de-apple"
   },
   {
    "word": "arrow",

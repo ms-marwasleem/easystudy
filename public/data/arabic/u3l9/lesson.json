@@ -116,7 +116,8 @@
      "audio": "../../syl-ar/64a-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-gazelle"
   },
   {
    "word": "ظَهْر",
@@ -153,7 +154,8 @@
      "audio": "../../syl-ar/641-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-message"
   },
   {
    "word": "مِظَلَّة",
@@ -179,7 +181,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-umbrella"
   },
   {
    "word": "مَحْفَظَة",
@@ -205,7 +208,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-wallet"
   },
   {
    "word": "ظُفْر",
@@ -338,7 +342,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-gazelles"
   },
   {
    "word": "عَظْمَة",
@@ -401,7 +406,8 @@
      "audio": "../../syl-ar/645-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-bones"
   }
  ],
  "vocabRepeats": 3

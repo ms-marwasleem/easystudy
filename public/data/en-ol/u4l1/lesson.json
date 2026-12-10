@@ -62,7 +62,8 @@
    "audio": {
     "word": "words/head.mp3",
     "ar": "../../arabic/u1l3/words/ras.mp3"
-   }
+   },
+   "anim": "g-head"
   },
   {
    "word": "eye",
@@ -88,7 +89,8 @@
    "audio": {
     "word": "words/eye.mp3",
     "ar": "../../arabic/words/ayn.mp3"
-   }
+   },
+   "anim": "g-eye"
   },
   {
    "word": "ear",
@@ -109,7 +111,8 @@
    "audio": {
     "word": "words/ear.mp3",
     "ar": "../../ar-meanings/16a4663cf7.mp3"
-   }
+   },
+   "anim": "g-ear"
   },
   {
    "word": "nose",
@@ -140,7 +143,8 @@
    "audio": {
     "word": "../u3l2/words/nose.mp3",
     "ar": "../../arabic/u1l3/q/c6-0.mp3"
-   }
+   },
+   "anim": "g-nose"
   },
   {
    "word": "mouth",
@@ -166,7 +170,8 @@
    "audio": {
     "word": "words/mouth.mp3",
     "ar": "../../arabic/u2l7/words/fam.mp3"
-   }
+   },
+   "anim": "g-mouth"
   },
   {
    "word": "tongue",
@@ -202,7 +207,8 @@
    "audio": {
     "word": "words/tongue.mp3",
     "ar": "../../arabic/u2l3/words/lisan.mp3"
-   }
+   },
+   "anim": "g-tongue"
   },
   {
    "word": "arms",
@@ -264,7 +270,8 @@
    "audio": {
     "word": "words/hand.mp3",
     "ar": "../../ar-meanings/bd6fe363d9.mp3"
-   }
+   },
+   "anim": "g-hand"
   },
   {
    "word": "legs",

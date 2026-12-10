@@ -138,7 +138,8 @@
    "audio": {
     "word": "words/umbrella.mp3",
     "ar": "../../ar-meanings/10d55cd892.mp3"
-   }
+   },
+   "anim": "g-umbrella"
   },
   {
    "word": "under",
@@ -257,7 +258,8 @@
    "audio": {
     "word": "words/jacket.mp3",
     "ar": "../../ar-meanings/4f67a1c32f.mp3"
-   }
+   },
+   "anim": "g-jacket"
   },
   {
    "word": "jellyfish",
@@ -303,7 +305,8 @@
    "audio": {
     "word": "words/jellyfish.mp3",
     "ar": "../../ar-meanings/f3084d4a90.mp3"
-   }
+   },
+   "anim": "g-jellyfish"
   },
   {
    "word": "jeans",

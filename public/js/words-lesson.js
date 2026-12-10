@@ -37,7 +37,7 @@ async function ewOpenLesson(id,at,_w,_ok){
   if(!_ok){ const sj=ewSubjOf(id), l=sj&&sj.lessons.find(x=>x.id===id); if(l&&lockGuard(l,()=>ewOpenLesson(id,at,_w,1),true)) return; }   // js/coins.js: a word of a locked lesson shows the locked popup
   stopVoice(); busy(true); let L=null; try{ L=await ewLesson(id); }catch(e){} busy(false);
   if(!L) return message('أوبس!','الدرس ما اتفتحش. اتأكد من النت وجرب تاني.');
-  SUBJECT=ewSubjOf(id); EW.cur=SUBJECT; L.virtual=false; EW.lastLid=id; ewEnter(L,at);
+  SUBJECT=ewSubjOf(id); EW.cur=SUBJECT; L.virtual=false; ewPosSet(SUBJECT.id,id,at||0); ewEnter(L,at);
 }
 // a lesson made of chosen words (weak words, a test): same lesson screen, same two tabs
 function ewVirtual(id,title,vocab,extra){

@@ -61,7 +61,8 @@
    "audio": {
     "word": "words/hat.mp3",
     "ar": "../../arabic/u2l9/words/qubbaa.mp3"
-   }
+   },
+   "anim": "g-hat"
   },
   {
    "word": "hair",
@@ -87,7 +88,8 @@
    "audio": {
     "word": "words/hair.mp3",
     "ar": "../../arabic/u3l4/words/shaar.mp3"
-   }
+   },
+   "anim": "g-hair"
   },
   {
    "word": "horse",
@@ -123,7 +125,8 @@
    "audio": {
     "word": "../u2l3/words/horse.mp3",
     "ar": "../../arabic/u1l6/words/hisan.mp3"
-   }
+   },
+   "anim": "g-horse"
   },
   {
    "word": "hands",
@@ -242,7 +245,8 @@
    "audio": {
     "word": "../u1l4/words/dog.mp3",
     "ar": "../../arabic/u2l3/words/kalb.mp3"
-   }
+   },
+   "anim": "de-dog"
   },
   {
    "word": "drum",
@@ -273,7 +277,8 @@
    "audio": {
     "word": "words/drum.mp3",
     "ar": "../../ar-meanings/fc3509e965.mp3"
-   }
+   },
+   "anim": "g-drum"
   },
   {
    "word": "doll",
@@ -299,7 +304,8 @@
    "audio": {
     "word": "words/doll.mp3",
     "ar": "../../ar-meanings/1388b272ef.mp3"
-   }
+   },
+   "anim": "g-doll"
   },
   {
    "word": "duck",
@@ -325,7 +331,8 @@
    "audio": {
     "word": "../u2l3/words/duck.mp3",
     "ar": "../../arabic/u1l3/q/c5-batta.mp3"
-   }
+   },
+   "anim": "g-duck"
   }
  ],
  "_note": "Book p56 ex1 (hat, hair, hands, horse, house) and p58 ex5 (door, doll, dog, duck, drum). Tracing / colouring exercises skipped (Marwa 2026-11-02). Reading = Kokoro am_michael 0.85. Pictures cut from the book as round badges (pics *-u3l4). Splits from vocab-review.md (suggested, Marwa can change them in the sound library).",

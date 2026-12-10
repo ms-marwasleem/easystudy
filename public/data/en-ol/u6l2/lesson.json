@@ -61,7 +61,8 @@
    "audio": {
     "word": "../u2l1/words/bird.mp3",
     "ar": "../../ar-meanings/c23d2efde5.mp3"
-   }
+   },
+   "anim": "g-bird"
   },
   {
    "word": "boy",
@@ -113,7 +114,8 @@
    "audio": {
     "word": "../u2l1/words/ball.mp3",
     "ar": "../../arabic/u2l8/words/kura.mp3"
-   }
+   },
+   "anim": "g-ball"
   },
   {
    "word": "banana",
@@ -185,7 +187,8 @@
    "audio": {
     "word": "words/bike.mp3",
     "ar": "../../arabic/u1l8/words/darraja.mp3"
-   }
+   },
+   "anim": "g-bike"
   },
   {
    "word": "lamp",
@@ -216,7 +219,8 @@
    "audio": {
     "word": "words/lamp.mp3",
     "ar": "../../arabic/u4l5/words/misbah.mp3"
-   }
+   },
+   "anim": "g-bulb"
   },
   {
    "word": "lion",
@@ -247,7 +251,8 @@
    "audio": {
     "word": "../u6l1/words/lion.mp3",
     "ar": "../../arabic/u1l3/q/c9-3.mp3"
-   }
+   },
+   "anim": "de-lion"
   },
   {
    "word": "lemon",
@@ -283,7 +288,8 @@
    "audio": {
     "word": "words/lemon.mp3",
     "ar": "../../arabic/u2l3/words/laymun.mp3"
-   }
+   },
+   "anim": "g-lemon"
   },
   {
    "word": "leaf",

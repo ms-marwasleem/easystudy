@@ -120,7 +120,8 @@
      "audio": "../../syl-ar/645-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-pyramid"
   },
   {
    "word": "هَدِيَّة",
@@ -168,7 +169,8 @@
      "audio": "../../syl-ar/641-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "de-phone"
   },
   {
    "word": "مُهَنْدِس",
@@ -194,7 +196,8 @@
      "audio": "../../syl-ar/633-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-engineer"
   },
   {
    "word": "هُدْهُد",
@@ -216,7 +219,8 @@
      "audio": "../../syl-ar/62f-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-hoopoe"
   },
   {
    "word": "فُهُود",
@@ -262,7 +266,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-flowers"
   },
   {
    "word": "هِلَال",
@@ -307,7 +312,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "de-cat"
   },
   {
    "word": "لَهِيب",
@@ -330,7 +336,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-fire"
   },
   {
    "word": "فَهْد",
@@ -366,7 +373,8 @@
      "audio": "../../syl-ar/641-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-cave"
   },
   {
    "word": "سَهْم",
@@ -406,7 +414,8 @@
      "audio": "../../syl-ar/647-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-coin"
   },
   {
    "word": "وَجْه",
@@ -442,7 +451,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-nile"
   }
  ],
  "vocabRepeats": 3

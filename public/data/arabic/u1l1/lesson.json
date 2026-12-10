@@ -735,7 +735,8 @@
      "t": "ب",
      "audio": "../../syl-ar/628-652.mp3"
     }
-   ]
+   ],
+   "anim": "de-father"
   },
   {
    "word": "أُمّ",
@@ -752,7 +753,8 @@
      "t": "مّ",
      "audio": "../../syl-ar/645-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-mother"
   }
  ],
  "vocabRepeats": 3,

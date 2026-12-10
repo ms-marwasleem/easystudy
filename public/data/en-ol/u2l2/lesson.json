@@ -131,7 +131,8 @@
    "audio": {
     "word": "../u2l1/words/sun.mp3",
     "ar": "../../arabic/u1l5/words/shams.mp3"
-   }
+   },
+   "anim": "de-sun"
   },
   {
    "word": "star",
@@ -162,7 +163,8 @@
    "audio": {
     "word": "words/star.mp3",
     "ar": "../../ar-meanings/2d32866339.mp3"
-   }
+   },
+   "anim": "g-star"
   },
   {
    "word": "snake",
@@ -198,7 +200,8 @@
    "audio": {
     "word": "words/snake.mp3",
     "ar": "../../arabic/u3l4/words/thuban.mp3"
-   }
+   },
+   "anim": "g-snake"
   },
   {
    "word": "spider",
@@ -234,7 +237,8 @@
    "audio": {
     "word": "words/spider.mp3",
     "ar": "../../ar-meanings/4470051bd9.mp3"
-   }
+   },
+   "anim": "g-spider"
   }
  ],
  "_note": "Book p30 ex1 (spider, sun, spoon, snake, star). Vocab = sun, star, snake, spider (the 3 starred words + spider); spoon only in reading and questions. Tracing/colouring exercises (2,3,4,6,7,8,9) skipped."

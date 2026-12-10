@@ -595,7 +595,8 @@
    "audio": {
     "word": "../u1l2/words/tree.mp3",
     "ar": "../../arabic/u2l6/words/shajara.mp3"
-   }
+   },
+   "anim": "g-tree"
   },
   {
    "word": "bird",
@@ -621,7 +622,8 @@
    "audio": {
     "word": "words/bird.mp3",
     "ar": "../../arabic/u3l3/words/usfur.mp3"
-   }
+   },
+   "anim": "g-bird"
   },
   {
    "word": "butterfly",
@@ -667,7 +669,8 @@
    "audio": {
     "word": "words/butterfly.mp3",
     "ar": "../../arabic/u2l7/words/farasha.mp3"
-   }
+   },
+   "anim": "g-butterfly"
   },
   {
    "word": "grass",
@@ -698,7 +701,8 @@
    "audio": {
     "word": "words/grass.mp3",
     "ar": "../../arabic/u3l4/words/ushb.mp3"
-   }
+   },
+   "anim": "g-grass"
   },
   {
    "word": "flower",
@@ -729,7 +733,8 @@
    "audio": {
     "word": "words/flower.mp3",
     "ar": "../../arabic/u3l7/words/zahra.mp3"
-   }
+   },
+   "anim": "g-flower"
   },
   {
    "word": "sun",
@@ -755,7 +760,8 @@
    "audio": {
     "word": "words/sun.mp3",
     "ar": "../../arabic/u1l5/words/shams.mp3"
-   }
+   },
+   "anim": "de-sun"
   }
  ],
  "_note": "Reading tab = book p26 (dialog on the scene) and the lower part of p27, the girls with speech bubbles (page 2; the words are in the Vocabulary tab). Page 1 = the whole scene picture beside the words. Page 2 sentences = Kokoro am_michael. Page 1 voice = Ahmed's own recording (2026-10-16), word times from the sound (silence gaps + syllable weights); page 2 word-naming clips are still Kokoro am_michael. slow.mp3 = normal time-stretched x0.75. Vocab splits = Ahmed's vocab-review.md.",

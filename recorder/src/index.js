@@ -116,6 +116,7 @@ async function handleNew(req, env, url, p, me, ctx) {
   const kv = env.REC, m = req.method, seg = p.split('/').filter(Boolean); // api, x, ...
   const can = (lib, store) => me.admin || (me.libs.includes(lib) && me.modes.includes(STORES[store]));
   if (p === '/api/me') return J(me);
+  if (p === '/api/logout' && m === 'POST') { const t = req.headers.get('x-token') || ''; if (t) await kv.delete('tok:' + (await sha(t))); return J({ ok: true }); } // sign-out ends the session on the server too
   if (p === '/api/users' || p.startsWith('/api/users/')) {
     if (!me.admin) return J({ error: 'forbidden' }, 403);
     if (p === '/api/users' && m === 'GET') return J({ users: Object.values((await kv.get('idx:u', 'json')) || {}) });

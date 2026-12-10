@@ -195,7 +195,8 @@
    "audio": {
     "word": "words/ink.mp3",
     "ar": "../../arabic/u1l6/words/hibr.mp3"
-   }
+   },
+   "anim": "g-ink"
   },
   {
    "word": "ruler",
@@ -227,7 +228,8 @@
     "word": "../../en-shared/q/ruler.mp3",
     "ar": "../../arabic/u2l4/words/mistara.mp3"
    },
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-ruler"
   }
  ]
 }

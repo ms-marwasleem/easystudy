@@ -124,7 +124,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-giraffe"
   },
   {
    "word": "زَيْت",
@@ -142,7 +143,8 @@
      "audio": "../../syl-ar/62a-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-oil"
   },
   {
    "word": "زَيْتُون",
@@ -164,7 +166,8 @@
      "audio": "../../syl-ar/646-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-olives"
   },
   {
    "word": "زَبَادِي",
@@ -186,7 +189,8 @@
      "audio": "../../syl-ar/62f-650-64a.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "de-joghurt"
   },
   {
    "word": "جَزَر",
@@ -208,7 +212,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-carrot"
   },
   {
    "word": "زُجَاجَة",
@@ -234,7 +239,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-bottle"
   },
   {
    "word": "زُهُور",
@@ -257,7 +263,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-flowers"
   },
   {
    "word": "زُبْد",
@@ -276,7 +283,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-butter"
   },
   {
    "word": "زِرّ",
@@ -295,7 +303,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-button"
   },
   {
    "word": "زِير",
@@ -314,7 +323,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-zeer"
   },
   {
    "word": "زِينَة",
@@ -426,7 +436,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-flute"
   }
  ],
  "vocabRepeats": 3

@@ -1,4 +1,4 @@
-/* ANIMATED PICTURES, German batch 3 (Sonnet's own drawings, approved by Ahmed 2026-12-09): phone, sun, water, clown. Source: /mnt/project-files/de-motion/sonnet/src/sonnet4.js */
+/* ANIMATED PICTURES, German batch 3 (Sonnet's own drawings, approved by Ahmed 2026-12-09): phone, sun, water, clown, boy, father. Source: /mnt/project-files/de-motion/sonnet/src/sonnet4.js */
 window.ANIM_SVG=Object.assign(window.ANIM_SVG||{},(function(){
 const W = {};
 const f1 = n => Math.round(n * 10) / 10;
@@ -121,5 +121,37 @@ W.clown = {
       .to(all, { rotation: 1.5, svgOrigin: '110 236', duration: .3, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 1.3);
     // 3) finish: toot + bow
     tl.call(() => A('c-horn'), null, 4.7).to(nose, { scale: 1.3, duration: .1, yoyo: true, repeat: 1 }, 4.7).to(all, { rotation: 8, svgOrigin: '110 236', duration: .35, ease: 'power2.inOut' }, 4.9).to(all, { rotation: 0, duration: .35 }, 5.5); hearts(root, tl, 4.8, 110, 40, 3, '#ffd23c'); return tl; }
+};
+W.boy = {
+  svg: () => `<svg viewBox="0 0 200 220" overflow="visible"><g id="boAll">${boyG('bo')}</g></svg>`,
+  build(root, A) {
+    const tl = gsap.timeline({ paused: true }), $ = s => root.querySelector(s); pv(root, ['boArmR', 'boArmL', 'boHead']); const arm = $('#boArmR'), head = $('#boHead'), mo = $('#boMo'), sm = $('#boSm'), eo = $('#boEyO'), ec = $('#boEyC'), all = $('#boAll');
+    // laughing starts the instant the first giggle sound starts
+    tl.call(() => A('c-laugh'), null, 0).set(mo, { opacity: 1 }, 0).set(sm, { opacity: 0 }, 0).set(ec, { opacity: 1 }, 0).set(eo, { opacity: 0 }, 0).to(head, { rotation: -4, duration: .1, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 0).to(all, { scaleY: .985, svgOrigin: '100 205', duration: .1, yoyo: true, repeat: 7 }, 0);
+    tl.to(arm, { rotation: 128, duration: .35, ease: 'back.out(1.5)' }, 0).to(arm, { rotation: 150, duration: .22, yoyo: true, repeat: 9, ease: 'sine.inOut' }, .35)
+      .to(head, { rotation: 4, duration: .1, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 1.0)
+      .set(mo, { opacity: 0 }, 2.2).set(sm, { opacity: 1 }, 2.2).set(ec, { opacity: 0 }, 2.2).set(eo, { opacity: 1 }, 2.2).to(arm, { rotation: 0, duration: .4, ease: 'power2.inOut' }, 2.3).to(head, { rotation: 0, duration: .2 }, 2.2); return tl; }
+};
+// =====================================================================================================================
+// VATER: bends down to the boy, kisses his head (kiss sound exactly on touch), a big heart rises and the boy giggles
+W.father = {
+  svg: () => `<svg viewBox="0 0 260 230" overflow="visible"><defs><linearGradient id="faS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46b574"/><stop offset="1" stop-color="#2f8f58"/></linearGradient></defs><ellipse cx="90" cy="210" rx="44" ry="6" fill="#000" opacity=".12"/>
+  <g id="faDad"><rect x="72" y="150" width="14" height="52" rx="6" fill="#33405f"/><rect x="94" y="150" width="14" height="52" rx="6" fill="#33405f"/><ellipse cx="78" cy="205" rx="13" ry="7" fill="#2a2a33"/><ellipse cx="102" cy="205" rx="13" ry="7" fill="#2a2a33"/><rect x="68" y="136" width="44" height="26" rx="6" fill="#3d4b70"/>
+  ${part('faTop', 90, 146, `<path d="M112 100C128 104 136 124 138 142" stroke="url(#faS)" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="139" cy="148" r="8" fill="${SKIN}"/><rect x="64" y="94" width="52" height="58" rx="16" fill="url(#faS)"/><path d="M90 96L90 152" stroke="#2a7a4a" stroke-width="2"/><path d="M84 96L90 106L96 96Z" fill="#fff"/>
+    <path d="M66 100C54 104 48 124 50 142" stroke="url(#faS)" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="50" cy="148" r="8" fill="${SKIN}"/>
+    ${part('faHead', 90, 98, `<rect x="82" y="86" width="16" height="14" fill="${SKIN}"/><circle cx="64" cy="62" r="6" fill="${SKIN}"/><circle cx="116" cy="62" r="6" fill="${SKIN}"/><circle cx="90" cy="60" r="28" fill="${SKIN}"/><path d="M62 56C60 28 120 28 118 56C112 44 100 40 90 44C80 40 68 44 62 56Z" fill="#3a2414"/>
+      <g id="faEyO"><ellipse cx="79" cy="62" rx="3.4" ry="4.4" fill="#2a1d18"/><ellipse cx="101" cy="62" rx="3.4" ry="4.4" fill="#2a1d18"/><circle cx="80.2" cy="60.4" r="1.2" fill="#fff"/><circle cx="102.2" cy="60.4" r="1.2" fill="#fff"/></g>
+      <g id="faEyC" opacity="0" stroke="#2a1d18" stroke-width="2.8" fill="none" stroke-linecap="round"><path d="M74 64Q79 57 84 64"/><path d="M96 64Q101 57 106 64"/></g>
+      <path d="M71 54Q78 46 86 49M94 49Q102 46 109 54" stroke="#3a2414" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M89 66Q86 73 91 73" stroke="#d9996f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M80 77Q85 72 90 75Q95 72 100 77Q95 79.5 90 77.5Q85 79.5 80 77Z" fill="#3a2414"/>
+      <path id="faSm" d="M77 82Q90 94 103 82" stroke="#7a3a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/><g id="faLips" opacity="0"><path d="M84 81Q90 76 96 81Q90 90 84 81Z" fill="#e6455a"/></g><ellipse cx="72" cy="74" rx="5.5" ry="3.6" fill="#ff8a8a" opacity=".5"/><ellipse cx="108" cy="74" rx="5.5" ry="3.6" fill="#ff8a8a" opacity=".5"/>`)}`)}</g>
+  <g id="faBoy" transform="translate(112 92) scale(.6)">${boyG('fb')}</g></svg>`,
+  build(root, A) {
+    const tl = gsap.timeline({ paused: true }), $ = s => root.querySelector(s); pv(root, ['faTop', 'faHead', 'fbArmL', 'fbArmR', 'fbHead']); const top = $('#faTop'), hd = $('#faHead'), sm = $('#faSm'), lips = $('#faLips'), bh = $('#fbHead'), bmo = $('#fbMo'), bsm = $('#fbSm'), bec = $('#fbEyC'), beo = $('#fbEyO'), eo = $('#faEyO'), ec = $('#faEyC');
+    // father leans over (head follows), eyes close, lips pucker; boy lifts his face; touch at 0.9 s
+    tl.to(top, { rotation: 62, y: '+=6', duration: .8, ease: 'power2.inOut' }, 0).to(hd, { rotation: 8, duration: .8 }, 0).set(sm, { opacity: 0 }, .5).set(lips, { opacity: 1 }, .5).set(eo, { opacity: 0 }, .6).set(ec, { opacity: 1 }, .6).to(bh, { rotation: 10, duration: .6 }, .2);
+    tl.call(() => A('c-kiss'), null, .85); hearts(root, tl, .85, 160, 96, 3, '#ff3d6e'); tl.to(top, { rotation: 58, duration: .12, yoyo: true, repeat: 1 }, .85)
+      .set(bmo, { opacity: 1 }, 1.0).set(bsm, { opacity: 0 }, 1.0).set(bec, { opacity: 1 }, 1.0).set(beo, { opacity: 0 }, 1.0).call(() => A('c-laugh'), null, 1.0).to(bh, { rotation: 4, duration: .1, yoyo: true, repeat: 7 }, 1.0)
+      .to(top, { rotation: 0, y: '-=6', duration: .7, ease: 'power2.inOut' }, 2.0).to(hd, { rotation: 0, duration: .5 }, 2.0).set(lips, { opacity: 0 }, 2.0).set(sm, { opacity: 1 }, 2.0).set(eo, { opacity: 1 }, 2.4).set(ec, { opacity: 0 }, 2.4)
+      .set(bmo, { opacity: 0 }, 2.3).set(bsm, { opacity: 1 }, 2.3).set(bec, { opacity: 0 }, 2.3).set(beo, { opacity: 1 }, 2.3).to(bh, { rotation: 0, duration: .3 }, 2.3); return tl; }
 };
 return W;})());

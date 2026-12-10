@@ -81,7 +81,8 @@
    "audio": {
     "word": "words/octopus.mp3",
     "ar": "../../arabic/u1l3/words/ukhtubut.mp3"
-   }
+   },
+   "anim": "g-octopus"
   },
   {
    "word": "on",
@@ -143,7 +144,8 @@
    "audio": {
     "word": "../u4l2/words/ostrich.mp3",
     "ar": "../../ar-meanings/c6f7182b7b.mp3"
-   }
+   },
+   "anim": "g-ostrich"
   },
   {
    "word": "olive",
@@ -179,7 +181,8 @@
    "audio": {
     "word": "words/olive.mp3",
     "ar": "../../arabic/u4l3/words/zaytun.mp3"
-   }
+   },
+   "anim": "g-olives"
   },
   {
    "word": "fan",
@@ -231,7 +234,8 @@
    "audio": {
     "word": "../u4l2/words/fox.mp3",
     "ar": "../../arabic/u4l7/words/tha3lab.mp3"
-   }
+   },
+   "anim": "g-fox"
   },
   {
    "word": "fish",
@@ -257,7 +261,8 @@
    "audio": {
     "word": "../u4l2/words/fish.mp3",
     "ar": "../../arabic/u1l3/q/c5-samaka.mp3"
-   }
+   },
+   "anim": "de-fish"
   },
   {
    "word": "fork",
@@ -319,7 +324,8 @@
    "audio": {
     "word": "../u2l3/words/frog.mp3",
     "ar": "../../arabic/u4l6/words/difda3.mp3"
-   }
+   },
+   "anim": "g-frog"
   }
  ],
  "_note": "Book p98 (Oo: octopus on ostrich olive) and p100 (Ff: fan fox fish fork frog). Tracing and colouring skipped.",

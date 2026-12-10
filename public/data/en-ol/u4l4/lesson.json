@@ -71,7 +71,8 @@
    "audio": {
     "word": "words/carrot.mp3",
     "ar": "../../ar-meanings/ad1a1d9f30.mp3"
-   }
+   },
+   "anim": "g-carrot"
   },
   {
    "word": "cake",
@@ -102,7 +103,8 @@
    "audio": {
     "word": "words/cake.mp3",
     "ar": "../../ar-meanings/9aee0be4ff.mp3"
-   }
+   },
+   "anim": "de-cake"
   },
   {
    "word": "cat",
@@ -128,7 +130,8 @@
    "audio": {
     "word": "../u1l4/words/cat.mp3",
     "ar": "../../arabic/u2l9/words/qitta.mp3"
-   }
+   },
+   "anim": "de-cat"
   },
   {
    "word": "cup",
@@ -154,7 +157,8 @@
    "audio": {
     "word": "words/cup.mp3",
     "ar": "../../arabic/u2l8/words/kub.mp3"
-   }
+   },
+   "anim": "g-cup"
   },
   {
    "word": "car",
@@ -201,7 +205,8 @@
    "audio": {
     "word": "words/key.mp3",
     "ar": "../../arabic/u1l5/words/miftah.mp3"
-   }
+   },
+   "anim": "g-key"
   },
   {
    "word": "kangaroo",
@@ -247,7 +252,8 @@
    "audio": {
     "word": "words/kangaroo.mp3",
     "ar": "../../ar-meanings/eb4ef25c19.mp3"
-   }
+   },
+   "anim": "g-kangaroo"
   },
   {
    "word": "king",
@@ -278,7 +284,8 @@
    "audio": {
     "word": "words/king.mp3",
     "ar": "../../arabic/u1l9/words/malik.mp3"
-   }
+   },
+   "anim": "g-king"
   },
   {
    "word": "kitchen",
@@ -345,7 +352,8 @@
    "audio": {
     "word": "words/kite.mp3",
     "ar": "../../ar-meanings/7b1a81c98a.mp3"
-   }
+   },
+   "anim": "g-kite"
   }
  ],
  "_note": "Book p79 (Cc: carrot cake cat cup car) and p81 (Kk: key kangaroo king kitchen kite). Tracing/colouring skipped.",

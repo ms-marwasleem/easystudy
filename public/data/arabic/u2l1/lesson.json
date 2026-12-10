@@ -504,7 +504,8 @@
      "t": "د",
      "audio": "../../syl-ar/62f-652.mp3"
     }
-   ]
+   ],
+   "anim": "de-lion"
   },
   {
    "word": "أَرْنَب",
@@ -525,7 +526,8 @@
      "t": "ب",
      "audio": "../../syl-ar/628-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-rabbit"
   },
   {
    "word": "نَمْلَة",
@@ -546,7 +548,8 @@
      "t": "ة",
      "audio": "../../syl-ar/629.mp3"
     }
-   ]
+   ],
+   "anim": "g-ant"
   },
   {
    "word": "شَجَرَة",
@@ -571,7 +574,8 @@
      "t": "ة",
      "audio": "../../syl-ar/629.mp3"
     }
-   ]
+   ],
+   "anim": "g-tree"
   },
   {
    "word": "بُلْبُل",
@@ -599,7 +603,8 @@
     "text": "بَلَابِلُ",
     "labelAudio": "../u1l2/words/lbl-plural.mp3",
     "audio": "../u2l2/words/m-bulbul.mp3"
-   }
+   },
+   "anim": "g-bulbul"
   }
  ]
 }

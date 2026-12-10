@@ -173,7 +173,8 @@
     "labelAudio": "words/lbl-plural.mp3",
     "audio": "words/m-qalb.mp3"
    },
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-heart"
   },
   {
    "word": "نُورٌ",
@@ -198,7 +199,8 @@
     "labelAudio": "words/lbl-plural-f.mp3",
     "audio": "words/m-nur.mp3"
    },
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-bulb"
   },
   {
    "word": "أُمِّي",
@@ -249,7 +251,8 @@
      "t": "خِي",
      "audio": "../../syl-ar/62e-650-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-brother"
   }
  ],
  "vocabRepeats": 3,

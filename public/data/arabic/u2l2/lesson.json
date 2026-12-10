@@ -172,7 +172,8 @@
     "text": "الْأَسَدُ",
     "labelAudio": "words/lbl-singular.mp3",
     "audio": "words/m-usud.mp3"
-   }
+   },
+   "anim": "de-lion"
   },
   {
    "word": "فِيل",
@@ -196,7 +197,8 @@
     "text": "أَفْيَالٌ",
     "labelAudio": "../u1l2/words/lbl-plural.mp3",
     "audio": "words/m-fil.mp3"
-   }
+   },
+   "anim": "de-elephant"
   },
   {
    "word": "الْقُرُود",
@@ -249,7 +251,8 @@
      "t": "ب",
      "audio": "../../syl-ar/628-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-fox"
   },
   {
    "word": "بُلْبُل",
@@ -277,7 +280,8 @@
     "text": "بَلَابِلُ",
     "labelAudio": "../u1l2/words/lbl-plural.mp3",
     "audio": "words/m-bulbul.mp3"
-   }
+   },
+   "anim": "g-bulbul"
   },
   {
    "word": "نَسْر",
@@ -301,7 +305,8 @@
     "text": "نُسُورٌ",
     "labelAudio": "../u1l2/words/lbl-plural.mp3",
     "audio": "words/m-nasr.mp3"
-   }
+   },
+   "anim": "g-eagle"
   },
   {
    "word": "بُومَة",
@@ -322,7 +327,8 @@
      "t": "ة",
      "audio": "../../syl-ar/629.mp3"
     }
-   ]
+   ],
+   "anim": "g-owl"
   },
   {
    "word": "صَقْر",
@@ -339,7 +345,8 @@
      "t": "ر",
      "audio": "../../syl-ar/631-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-falcon"
   },
   {
    "word": "سَعِيدَةٌ",

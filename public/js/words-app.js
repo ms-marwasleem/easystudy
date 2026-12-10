@@ -1,4 +1,4 @@
-const EW_BUILD='6c65039418';
+const EW_BUILD='517b6bfcc6';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -434,7 +434,7 @@ const tr=s=>(s==='PTS'?tabName('workbook'):s==='Booklet'?tabName('booklet'):null
 const AR_MARKS='\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED';
 function glyphs(s){ if(!/[\u0600-\u06FF]/.test(s)) return [...s]; const out=[]; for(const ch of s){ if(new RegExp('['+AR_MARKS+']').test(ch)&&out.length) out[out.length-1]+=ch; else out.push(ch); } return out; }
 const arBase=g=>g.replace(new RegExp('['+AR_MARKS+'\\u0640\\u200d]','g'),'');
-const sameLetter=(a,b)=>{ const n=c=>arBase(c).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase(); return n(a)===n(b); };
+const sameLetter=(a,b)=>{ const n=c=>arBase(c).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().replace(/ß/g,'s').normalize('NFD').replace(/[\u0300-\u036f]/g,''); return n(a)===n(b); };   // Latin accents/umlauts fold too (German: a=ä, o=ö, u=ü, s=ß; Ahmed 2026-12-09)
 const num=n=>isAr()?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
 // the direction of the subject's screens is set ONCE, here: languages left-to-right, Arabic right-to-left (course.json "rtl").
 // Everything inside follows it (logical css: inline-start/end); only parts that must keep their place say direction:ltr themselves (page/question arrows, the lesson road).
@@ -1317,14 +1317,15 @@ function wlPicker(b){ const K=kids();
   $('.wl-newkid',b).addEventListener('click',()=>{ WL.adding=true; WL.fromPick=true; WL.edit=null; WL.draft=null; WL.grade=null; WL.pick=null; WL.step='main'; wlDraw(); }); }
 // the student form (stage 2, add a child, edit a child): name, grade, curriculum; لغات -> the school list
 function wlSchoolName(id){ const s=id&&CURR&&CURR.schools.find(x=>x.id===id); return s?s.ar:''; }
-// "اختر مدرسة": one button -> a popup list of the schools; "إضافة مدرسة" at the end only at registration (canAdd)
-function wlSchoolList(btn,canAdd){
+// "اختر مدرسة": one button -> a popup list of the schools; "إضافة مدرسة" + "دعوة مدرسة" buttons at the end (registration AND edit child)
+function wlSchoolList(btn){
   const host=btn.parentNode; host.classList.add('wl-ddhost');
-  let d=$('.wl-dd',host); if(d){ d.hidden=!d.hidden; return; }
+  const rev=()=>setTimeout(()=>{ try{ btn.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },30);   // the list opens fully in view: the page scrolls so the school button sits at the top
+  let d=$('.wl-dd',host); if(d){ d.hidden=!d.hidden; if(!d.hidden) rev(); return; }
   const C=CURR||{schools:[]}, cur=(WL.pick||{}).school;
   const WAI='<svg viewBox="0 0 24 24"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm4.200 11.500c-.2-.1-1.400-.7-1.600-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-1.300-.6-2.200-1.200-3-2.600-.2-.4.200-.4.600-1.200.1-.1 0-.3 0-.4l-.7-1.700c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.300-.9 2.100 0 .9.4 1.800 1 2.500 1.100 1.500 2.500 2.600 4.300 3.300 1.600.6 2.200.5 3 .4.6-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200-.1-.1-.2-.2-.5-.3z"/></svg>';
-  d=el('div','wl-dd',`${C.schools.map(s=>`<button type="button" class="wl-ddi${cur===s.id?' on':''}" data-school="${s.id}">${s.ar}</button>`).join('')}${canAdd?`<div class="wl-ddbar"><button type="button" class="pill green wl-addsch">${ICON.plus} إضافة مدرسة</button><button type="button" class="pill yellow wl-invsch">${WAI} دعوة مدرسة للاشتراك</button></div>`:''}`);
-  host.append(d);
+  d=el('div','wl-dd',`${C.schools.map(s=>`<button type="button" class="wl-ddi${cur===s.id?' on':''}" data-school="${s.id}">${s.ar}</button>`).join('')}<div class="wl-ddbar"><button type="button" class="wl-sbtn wl-addsch">${ICON.plus}<span>إضافة مدرسة</span></button><button type="button" class="wl-sbtn wl-invsch">${WAI}<span>دعوة مدرسة</span></button></div>`);
+  host.append(d); rev();
   document.addEventListener('click',e=>{ if(!d.contains(e.target)&&e.target!==btn) d.hidden=true; });
   $$('[data-school]',d).forEach(x=>x.addEventListener('click',()=>{ WL.pick={type:'private',school:x.dataset.school}; btn.textContent=wlSchoolName(x.dataset.school); btn.classList.add('on'); $$('.wl-ddi',d).forEach(y=>y.classList.toggle('on',y===x)); d.hidden=true;
     const ek=WL.edit&&kids().find(k=>k.id===WL.edit), granted=!!(ek&&ek.curr&&ek.curr.school===x.dataset.school&&ek.curr.grant);
@@ -1359,7 +1360,7 @@ function wlStudentBind(b,ed){
   $('input[name=kid]',b).addEventListener('input',e=>WL.draft=e.target.value);
   $$('[data-grade]',b).forEach(x=>x.addEventListener('click',()=>{ WL.grade=x.dataset.grade; $$('[data-grade]',b).forEach(y=>y.classList.toggle('on',y===x)); }));
   $$('[data-type]',b).forEach(x=>x.addEventListener('click',()=>{ WL.pick={type:x.dataset.type}; WL.draft=f.kid.value; wlDraw(); }));
-  const ps=$('.wl-pickschool',b); if(ps) ps.addEventListener('click',()=>wlSchoolList(ps,!ed));
+  const ps=$('.wl-pickschool',b); if(ps) ps.addEventListener('click',()=>wlSchoolList(ps));
   f.addEventListener('submit',e=>{ e.preventDefault(); const n=f.kid.value.trim(), pk=WL.pick;
     if(!n) return wlBad(f,'kid','اكتب اسم الطالب');
     if(!pk) return wlBad(f,null,'اختار المنهج');
@@ -1383,23 +1384,23 @@ function wlStudentBind(b,ed){
 }
 // "إضافة مدرسة": 4 fields -> a WhatsApp message to the administration (settings "whatsapp" = their number, set in admin.html; none = the parent picks the contact)
 function wlSchoolPop(){
-  let o=$('#schPop'); if(!o){ o=el('div','overlay','<div class="rays"></div><div class="popup kidpop" role="dialog" aria-label="Add school"></div>'); o.id='schPop'; document.body.append(o); o.addEventListener('click',e=>{ if(e.target===o) o.hidden=true; }); }
-  const p=$('.kidpop',o);
-  p.innerHTML=`<button class="rb popx" aria-label="Close">${ICON.close}</button>${wlHead('إضافة مدرسة','Add a school')}<form class="wl-form" novalidate>
+  let o=$('#schPop'); if(!o){ o=el('div','offback',''); o.id='schPop'; o.setAttribute('role','dialog'); document.body.append(o); o.addEventListener('click',e=>{ if(e.target===o) o.hidden=true; }); }
+  // the parent-facing popup: the same white professional card as the account pages (css/account.css .offpop), never the game popup
+  o.innerHTML=`<section class="ac-card offpop schpop"><button type="button" class="offx" aria-label="Close">${ICON.close}</button><h3>إضافة مدرسة</h3><form class="wl-form" novalidate>
     <label><span>اسم المدرسة</span><input name="school" autocomplete="off" required></label>
     <label><span>اسم المسؤول</span><input name="who" autocomplete="off" required></label>
     <label><span>وظيفة المسؤول</span><input name="job" autocomplete="off" required></label>
     <label><span>رقم المسؤول</span><input name="tel" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" required></label>
     <p class="wl-err" hidden></p>
-    <button class="pill wl-big wl-go green" type="submit"><span class="wl-ar">إرسال على واتساب</span><small>Send on WhatsApp</small></button></form>`;
-  $('.popx',p).addEventListener('click',()=>o.hidden=true);
-  const f=$('form',p); f.addEventListener('submit',e=>{ e.preventDefault(); const v=n=>f[n].value.trim();
+    <button class="pill green off-wa" type="submit">${typeof SHAPPS!=='undefined'?SHAPPS[0][4]:''}<span>إرسال على واتساب</span></button></form></section>`;
+  $('.offx',o).addEventListener('click',()=>o.hidden=true);
+  const f=$('form',o); f.addEventListener('submit',e=>{ e.preventDefault(); const v=n=>f[n].value.trim();
     const bad=!v('school')?['school','اكتب اسم المدرسة']:!v('who')?['who','اكتب اسم المسؤول']:!v('job')?['job','اكتب وظيفة المسؤول']:!v('tel')?['tel','اكتب رقم المسؤول']:null;
     if(bad) return wlBad(f,...bad);
     const msg='طلب إضافة مدرسة لتطبيق easy study\n\nاسم المدرسة: '+v('school')+'\nاسم المسؤول: '+v('who')+'\nوظيفة المسؤول: '+v('job')+'\nرقم المسؤول: '+v('tel'),
       num=wlDigits((typeof ESET!=='undefined'&&ESET&&ESET.whatsapp)||'');
     window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); o.hidden=true; });
-  o.hidden=false; if(typeof spinRays==='function') spinRays(o); wlFocus(f);
+  o.hidden=false; wlFocus(f);
 }
 $('#wlBack').addEventListener('click',()=>{ if(WL.fromPick&&WL.adding){ WL.fromPick=false; WL.adding=false; WL.edit=null; wlGo('pick'); } else if(WL.step==='code'){ WL.stage=1; wlGo('main'); } else if(WL.adding){ WL.adding=false; WL.edit=null; openSubjects(); } });
 function openWelcome(adding){ WL.fromPick=false; WL.adding=!!adding; WL.edit=null; WL.draft=null; WL.grade=null; WL.stage=1; WL.login=null; WL.pending=false; WL.newAcct=false; WL.pick=null; WL.step='main'; show('welcome'); wlDraw(); }
@@ -2741,7 +2742,7 @@ function vWrite(){
         if(vs.pos>=vs.letters.length) break;
         const want=vs.letters[vs.pos];
         if(isAr()&&new RegExp('['+AR_MARKS+']').test(ch)){ typed+=ch; continue; }   // a vowel mark typed on its own is ignored
-        if(isAr()?sameLetter(ch,want):ch.toLowerCase()===want.toLowerCase()){ const b=boxes[vs.pos]; b.classList.remove('hid','peek'); b.classList.add('got'); typed+=ch; blip(560+vs.pos*40,.05);
+        if(sameLetter(ch,want)){ const b=boxes[vs.pos]; b.classList.remove('hid','peek'); b.classList.add('got'); typed+=ch; blip(560+vs.pos*40,.05);
           if(ltAnim()) G.fromTo(b,{scale:1.3},{scale:1,duration:.35,ease:'back.out(3)'}); vs.pos++; }
         else { tone(170,'square',.06,.18); wsBad(boxes[vs.pos]); break; }   // never written, the place shakes
       }
@@ -3075,7 +3076,7 @@ const WMM={
   ichTap(el,tl,A,X,id){ const pre=X.part(id,'pre'), a1=X.part(id,'a1'), a2=X.part(id,'a2'), post=X.part(id,'post');
     for(let i=0;i<3;i++){ const at=i*.55; tl.call(()=>A('pop'),null,at+.12).to(a1,{rotation:-12,x:X.W*.04,duration:.12,ease:'power2.out'},at).to(a1,{rotation:0,x:0,duration:.18},at+.12).to(post,{rotation:i%2?-5:5,y:X.H*.01,duration:.15,yoyo:true,repeat:1},at).to([pre,a1,a2,post],{y:-X.H*.025,duration:.12,yoyo:true,repeat:1},at+.28); } },
   // "Du": the first boy points at the second, who hops with joy
-  duPoint(el,tl,A,X,id){ const L=['b0pre','b0a1','b0a2','b0post','b1pre','b1a1','b1a2','b1post'].map(n=>X.part(id,n)); const [,a1,,p0,b1pre,b1a1,b1a2,b1post]=L;
+  duPoint(el,tl,A,X,id){ const L=['b0pre','b0a1','b0a2','b0post','b1pre','b1a1','b1a2','b1post'].map(n=>X.part(id,n)); const [,,a1,p0,b1pre,b1a1,b1a2,b1post]=L;
     for(let i=0;i<3;i++){ const at=i*.6; tl.call(()=>A('pop'),null,at).to(a1,{x:X.W*.05,duration:.15,ease:'power2.out'},at).to(a1,{x:0,duration:.25},at+.15).to(p0,{rotation:3,duration:.2,yoyo:true,repeat:1},at); }
     tl.call(()=>A('boing'),null,.7).to([b1pre,b1a1,b1a2,b1post],{y:-X.H*.1,duration:.22,ease:'power2.out',yoyo:true,repeat:1},.7).call(()=>A('boing'),null,1.3).to([b1pre,b1a1,b1a2,b1post],{y:-X.H*.1,duration:.22,ease:'power2.out',yoyo:true,repeat:1},1.3); },
   // greeting scenes: each shows the time of day, the little clock's hour hand moves to the time
@@ -3186,21 +3187,24 @@ const WMM={
   rockBoat(el,tl,A){ G.set(el,{transformOrigin:'50% 90%'}); tl.call(()=>A('de-waves'),null,0).to(el,{rotation:6,y:4,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},0).call(()=>A('whoosh'),null,2.6).to(el,{x:innerWidth*.9,rotation:3,duration:1.3,ease:'power2.in'},2.6); }
 };
 // put the picture back (after the motion, once the word has been said): a picture that left the screen fades back in
-function wordMotionReset(fade){ const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; } if(WM.hid){ WM.hid.style.visibility=''; WM.hid=null; }
+// NEVER CLIP A MOVING PICTURE (Ahmed 2026-12-10): while a motion plays, every ancestor of the picture that clips (overflow hidden/clip/auto, e.g. the keyboard-open picture box) is set to overflow:visible, and put back afterwards. The picture's own size/layout is unchanged. Guard: tools/check/anim_noclip.py
+function wmUnclip(el){ wmReclip(); const L=[]; for(let n=el&&el.parentElement;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){ if(n.id==='lesson'||n.id==='app') break; const cs=getComputedStyle(n); if(/hidden|clip/.test(cs.overflowX+cs.overflowY)){ L.push([n,n.style.overflow,n.style.overflowX,n.style.overflowY,n.style.contain]); n.style.setProperty('overflow','visible','important'); } } WM.clip=L; }
+function wmReclip(){ (WM.clip||[]).forEach(([n,o,x,y])=>{ n.style.removeProperty('overflow'); if(o) n.style.overflow=o; }); WM.clip=null; }
+function wordMotionReset(fade){ wmReclip(); const el=WM.el; if(WM.tl){ WM.tl.kill(); WM.tl=null; } if(WM.ov){ WM.ov.remove(); WM.ov=null; } if(WM.hid){ WM.hid.style.visibility=''; WM.hid=null; }
   if(!el) return; WM.el=null; G.killTweensOf(el); G.set(el,{clearProps:'transform,opacity,clipPath,visibility'}); el.style.webkitMaskImage=el.style.maskImage=''; el.style.webkitMaskComposite=el.style.maskComposite='';
   if(fade&&anim) G.fromTo(el,{opacity:0},{opacity:1,duration:.35}); }
 const WM_PARTS=new Set(['iceLick','bananaPeel','clownHonk','dolphinJump','elephantTrumpet','fishSwim','gooseWaddle','hedgeCurl','boyCheer','catMeow','lionRoar','mouseSniff','noseSniff','sunRise','phoneRing','clockAlarm','fatherWave','paintDrop','eatYogurt','cakeSlice','xyloMallets','yachtSail','handWave','ichTap','duPoint','greetMorning','greetDay','greetEvening','greetNight','numBurst','xyloPlay','packOpen','carDrive','chocoEat','dogBark','doorOpen','bushRustle','quarkStir','rainbowDraw','saladChop','foldShirt','waterDrink','zooPlay','fingers','crawl','flex','flex2','bowShot','byeBye','reachArms','rubBack','bagBook','bagFill']);
 // run motion type t on element el (the picture <img>, or a stage <div> with data-src); id = the picture id (some motions differ per picture). Resolves when over (never longer than 5 s)
 // iPhone silent switch mutes WebAudio unless the page audio session is "playback" and a silent <audio> is playing (same logic as de-motion/sonnet/src/audio.js); done once, inside the tap that starts a motion
 let WM_UNL=false; function wmUnlock(){ if(WM_UNL) return; WM_UNL=true; try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} try{ const a=document.createElement('audio'); a.setAttribute('playsinline',''); a.loop=true; a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(()=>{}); window._wmKeep=a; }catch(e){} }
-async function wmRun(t,el,id,xs){ wmUnlock(); if(!WMM[t]) return; wordMotionReset(false);
+async function wmRun(t,el,id,xs){ wmUnlock(); if(!WMM[t]) return; wordMotionReset(false); wmUnclip(el);
   await Promise.all((WM_SFX[t]||[]).concat(xs||[]).map(wmBuf)); WM.el=el; let X=null;
   if(WM_PARTS.has(t)){ const nat=await wmNat(el); if(!nat) return; WM.pjv=await wmPJ(); const pj=WM.pjv[id]; if(pj) await Promise.all(['base',...Object.keys(pj.parts)].map(n=>new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=ok; i.src=`data/motion/parts/${id}/${n}.png`; }))); X=wmParts(el,nat); if(t==='bagFill'||t==='bagBook') await Promise.all([...X.ov.querySelectorAll('img')].map(i=>i.decode&&i.decode().catch(()=>0))); }
   return new Promise(ok=>{ const tl=G.timeline({onComplete:ok}); WM.tl=tl; try{ WMM[t](el,tl,wmPlay,X,id); }catch(e){ console.warn('motion',e); ok(); } setTimeout(ok,5000); }); }
 // ---- animated items drawn as own SVG parts + GSAP (render:'svg', data/pics/animated/svg/<file>.js builds window.ANIM_SVG[key]={svg(),build(root,A)}); the item's still frame is the picture on screen, the SVG is laid exactly over it ----
 const WM_SVGJS={};
 const wmSvgLoad=n=>WM_SVGJS[n]||(WM_SVGJS[n]=new Promise(ok=>{ const s=document.createElement('script'); s.src='data/pics/animated/svg/'+n+'.js'; s.onload=()=>ok(window.ANIM_SVG); s.onerror=()=>ok(null); document.head.appendChild(s); }));
-async function wmSvgRun(it,el){ wmUnlock(); const [lib]=await Promise.all([wmSvgLoad(it.svg),Promise.all((it.sfx||[]).map(wmBuf))]); const d=lib&&lib[it.key]; if(!d) return; wordMotionReset(false); WM.el=el;
+async function wmSvgRun(it,el){ wmUnlock(); const [lib]=await Promise.all([wmSvgLoad(it.svg),Promise.all((it.sfx||[]).map(wmBuf))]); const d=lib&&lib[it.key]; if(!d) return; wordMotionReset(false); wmUnclip(el); WM.el=el;
   const nat=await wmNat(el); if(!nat) return; const X=wmParts(el,nat), c=it.crop||[0,0,1,1];
   const root=document.createElement('div'); root.style.cssText='position:absolute;inset:0;overflow:visible;pointer-events:none'; X.ov.appendChild(root); root.innerHTML=d.svg();
   const s=root.querySelector('svg'), fw=X.W/(c[2]-c[0]), fh=X.H/(c[3]-c[1]); s.setAttribute('width',fw); s.setAttribute('height',fh); s.style.cssText=`position:absolute;left:${-c[0]*fw}px;top:${-c[1]*fh}px;overflow:visible`;
@@ -4139,7 +4143,7 @@ const EW_SUBJ={
 };
 // the curriculum is the child's (set in the account / student settings, js/welcome.js); nothing here picks it any more
 try{ const k=kidNow(); EW.curr=k&&k.curr?currEff(k.curr):null; }catch(e){}
-KID_KEYS.push('ew.stats','ew.log');   // each child keeps their own word statistics (switching child reloads the page, js/welcome.js)
+KID_KEYS.push('ew.stats','ew.log','ew.mappos');   // each child keeps their own word statistics (switching child reloads the page, js/welcome.js)
 try{ EW.stats=JSON.parse(localStorage.getItem('ew.stats')||'{}')||{}; EW.log=JSON.parse(localStorage.getItem('ew.log')||'[]')||[]; }catch(e){}
 const ewSave=()=>{ try{ localStorage.setItem('ew.stats',JSON.stringify(EW.stats)); localStorage.setItem('ew.log',JSON.stringify(EW.log.slice(-200))); }catch(e){} };
 const ewN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);   // the words app speaks Arabic to the parent and child: numbers in Arabic digits
@@ -4268,7 +4272,10 @@ function ewHome(){
 
 const EW_LOCK='<svg class="ewlock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 // ---- subject map ----
+const ewPos=()=>{ try{ return JSON.parse(localStorage.getItem('ew.mappos')||'{}')||{}; }catch(e){ return {}; } };
+const ewPosSet=(sid,lid,i)=>{ const P=ewPos(); P[sid]={lid,i:i||0}; try{ localStorage.setItem('ew.mappos',JSON.stringify(P)); }catch(e){} };
 async function openMap(){
+  try{ if(LESSON&&!LESSON.virtual&&LESSON.id&&SUBJECT&&EW.les&&EW.les[LESSON.id]&&!$('#lesson').hidden) ewPosSet(SUBJECT.id,LESSON.id,vs.i); }catch(e){}   // leaving a lesson: remember the word she stood on
   const s=EW.cur; if(!s||!EW_SUBJ[s.id]) return openSubjects();
   SUBJECT=s; busy(true);
   try{ await ewPreload(s); }catch(e){}
@@ -4276,7 +4283,7 @@ async function openMap(){
 }
 function ewDrawMap(s){
   $('#ewMapTitle').textContent=EW_SUBJ[s.id].name; $('#ewMapTitle').dir=EW_SUBJ[s.id].lang==='ar'?'rtl':'ltr'; paintHud();
-  const ar=EW_SUBJ[s.id].lang==='ar', body=$('#ewMapBody'); body.scrollTop=0; body.classList.toggle('ew-ar',ar);
+  const ar=EW_SUBJ[s.id].lang==='ar', body=$('#ewMapBody'), prevTop=body.dataset.subj===s.id?body.scrollTop:0; body.dataset.subj=s.id; body.classList.toggle('ew-ar',ar);
   const F=EW.fold||(EW.fold={}), CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   body.innerHTML=`<div class="ew-mapbar"><button class="ew-learnpick" id="ewLearnPick" type="button">اختر مجموعة كلمات لتحفظها</button><button class="ew-foldall" id="ewFoldAll" type="button"></button></div>`+ewUnits(s).map(u=>`<section class="ew-unit${F['u'+s.id+u.unit]?' closed':''}" data-k="u${s.id}${u.unit}"><div class="ew-utab" role="button" tabindex="0" aria-expanded="${F['u'+s.id+u.unit]?'false':'true'}" dir="${ar?'rtl':'ltr'}"><span>${u.name}</span><i class="ew-chev">${CHEV}</i></div><div class="ew-ubody">`+u.lessons.map(l=>{
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson, fk='l'+l.id;
@@ -4294,12 +4301,12 @@ function ewDrawMap(s){
   $$('#ewMapBody .ew-lsq:not(.soon)').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,0); }));
   $$('#ewMapBody .ew-lsq.locked').forEach(b=>b.addEventListener('click',()=>{ blip(600); const l=ewUnits(s).flatMap(u=>u.lessons).find(x=>x.id===b.dataset.id); if(l) lockTap('lesson',l,coinAccess(l,true,'l:'+l.id,0,'lesson').coins,`<span class="jlockbig">${EW_LOCK}</span>`,()=>openMap()); }));   // js/coins.js: open with credits or a subscription
   $$('#ewMapBody .ew-wsq').forEach(b=>b.addEventListener('click',()=>{ blip(600); ewOpenLesson(b.dataset.id,+b.dataset.i,true); }));
-  // coming back from a lesson (review item 18): scroll to where the child stopped: the next lesson if this one is finished, else its first undone word
-  if(EW.lastLid){ const id=EW.lastLid; EW.lastLid=null; let t=null;
-    const row=body.querySelector(`.ew-lrow[data-k="l${id}"]`); if(row){
-      const done=VDONE[id]||[], ws=[...row.querySelectorAll('.ew-wsq')], left=ws.find(b=>!done.includes(b.getAttribute('aria-label')));
-      if(!left&&ws.length){ const rows=[...body.querySelectorAll('.ew-lrow')], nx=rows[rows.indexOf(row)+1]; t=nx||row; } else t=left&&!row.classList.contains('closed')?left:row; }
-    if(t) requestAnimationFrame(()=>{ body.scrollTop=Math.max(0,t.offsetTop-body.offsetTop-body.clientHeight*.25); }); }
+  // MAP POSITION (Ahmed 2026-12-09, firm; guard tools/check/map_return.js): the map ALWAYS stands on the lesson / word the child last opened or left,
+  // from every way back (back arrow, stars popup, test back, locked popup, reopening the app). It is stored per subject (ew.mappos), never used up, never reset to the top.
+  const P=ewPos()[s.id]; let t=null;
+  if(P){ const row=body.querySelector(`.ew-lrow[data-k="l${P.lid}"]`); if(row){ t=row; if(!row.classList.contains('closed')&&!row.closest('.ew-unit.closed')){ const w=row.querySelectorAll('.ew-wsq')[P.i||0]; if(w) t=w; } if(t===row&&row.closest('.ew-unit.closed')) t=row.closest('.ew-unit'); } }
+  const go=()=>{ if(t){ const br=body.getBoundingClientRect(), tr=t.getBoundingClientRect(); body.scrollTop=Math.max(0,body.scrollTop+tr.top-br.top-body.clientHeight*.25); } else body.scrollTop=prevTop; };
+  go(); requestAnimationFrame(()=>{ go(); setTimeout(go,250); });
 }
 ;
 /* ===== js/words-lesson.js ===== */
@@ -4342,7 +4349,7 @@ async function ewOpenLesson(id,at,_w,_ok){
   if(!_ok){ const sj=ewSubjOf(id), l=sj&&sj.lessons.find(x=>x.id===id); if(l&&lockGuard(l,()=>ewOpenLesson(id,at,_w,1),true)) return; }   // js/coins.js: a word of a locked lesson shows the locked popup
   stopVoice(); busy(true); let L=null; try{ L=await ewLesson(id); }catch(e){} busy(false);
   if(!L) return message('أوبس!','الدرس ما اتفتحش. اتأكد من النت وجرب تاني.');
-  SUBJECT=ewSubjOf(id); EW.cur=SUBJECT; L.virtual=false; EW.lastLid=id; ewEnter(L,at);
+  SUBJECT=ewSubjOf(id); EW.cur=SUBJECT; L.virtual=false; ewPosSet(SUBJECT.id,id,at||0); ewEnter(L,at);
 }
 // a lesson made of chosen words (weak words, a test): same lesson screen, same two tabs
 function ewVirtual(id,title,vocab,extra){
@@ -4457,7 +4464,7 @@ function epTyper(q,w,hide,run){
       for(const ch of val.slice(typed.length)){
         if(k>=hide.length) break; const want=gl[hide[k]];
         if(ar&&epMark.test(ch)){ typed+=ch; continue; }
-        if(ar?sameLetter(ch,want):ch.toLowerCase()===want.toLowerCase()){ const b=lt(hide[k]); b.classList.remove('hid','peek'); b.classList.add('got'); typed+=ch; blip(560+k*40,.05); if(anim&&!ar) G.fromTo(b,{scale:1.3},{scale:1,duration:.35,ease:'back.out(3)'}); k++; wsCur(box); }
+        if(sameLetter(ch,want)){ const b=lt(hide[k]); b.classList.remove('hid','peek'); b.classList.add('got'); typed+=ch; blip(560+k*40,.05); if(anim&&!ar) G.fromTo(b,{scale:1.3},{scale:1,duration:.35,ease:'back.out(3)'}); k++; wsCur(box); }
         else { tone(170,'square',.06,.18); wsBad(lt(hide[k])||box); q.bad=1; break; }
       }
     }
@@ -4481,10 +4488,10 @@ function epOrder(q,w,run){
   const ans=$('.qans',w); ans.classList.add('ep-tiles'); ans.dir=ar?'rtl':'ltr'; let k=0;
   tiles.forEach(t=>{ const b=el('button','eptile',`<span class="${/[؀-ۿ]/.test(t.g)?'ewa':''}">${t.g}</span>`); b.dataset.i=t.i;
     b.addEventListener('click',()=>{ if(ep.busy||run!==ep.run||b.disabled) return; const want=gl[ix[k]];
-      if(ar?sameLetter(t.g,want):t.g.toLowerCase()===want.toLowerCase()){ const l=$(`.lt[data-i="${ix[k]}"]`,box); l.classList.remove('hid','peek'); l.classList.add('got'); b.disabled=true; b.classList.add('used'); blip(560+k*40,.05); k++; wsCur(box); if(k>=ix.length) epRight(q,w,run); }
+      if(sameLetter(t.g,want)){ const l=$(`.lt[data-i="${ix[k]}"]`,box); l.classList.remove('hid','peek'); l.classList.add('got'); b.disabled=true; b.classList.add('used'); blip(560+k*40,.05); k++; wsCur(box); if(k>=ix.length) epRight(q,w,run); }
       else { tone(170,'square',.06,.18); q.bad=1; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),450); } });
     ans.append(b); });
-  epHelpBtn(()=>{ const want=gl[ix[k]]; const hit=$$('.eptile:not(.used)',ans).find(b=>{ const g=gl[+b.dataset.i]; return ar?sameLetter(g,want):g.toLowerCase()===want.toLowerCase(); }); if(hit){ hit.classList.add('glow'); setTimeout(()=>hit.classList.remove('glow'),tokMs('--help-pick-ms',2000)); } });
+  epHelpBtn(()=>{ const want=gl[ix[k]]; const hit=$$('.eptile:not(.used)',ans).find(b=>{ const g=gl[+b.dataset.i]; return sameLetter(g,want); }); if(hit){ hit.classList.add('glow'); setTimeout(()=>hit.classList.remove('glow'),tokMs('--help-pick-ms',2000)); } });
 }
 // 5) puzzle: the picture on top, an empty frame with one place per syllable, the pieces to drag in (the curriculum app's own merge puzzle board, js/puzzle.js); the whole word is said as ONE clip when it is complete
 function epPuzzle(q,w,run){

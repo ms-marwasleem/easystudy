@@ -4907,7 +4907,7 @@
    "file": "de-du.png",
    "tags": [],
    "w": 420,
-   "h": 350,
+   "h": 335,
    "kind": "cut",
    "cut": true
   },
@@ -4990,7 +4990,7 @@
   "de-hallo": {
    "file": "de-hallo.png",
    "tags": [],
-   "w": 221,
+   "w": 229,
    "h": 420,
    "kind": "cut",
    "cut": true
@@ -5020,7 +5020,7 @@
   "de-ich": {
    "file": "de-ich.png",
    "tags": [],
-   "w": 171,
+   "w": 179,
    "h": 420,
    "kind": "cut",
    "cut": true
@@ -5175,7 +5175,7 @@
   "de-tschuess": {
    "file": "de-tschuess.png",
    "tags": [],
-   "w": 217,
+   "w": 225,
    "h": 420,
    "kind": "cut",
    "cut": true
@@ -5495,6 +5495,14 @@
    ],
    "from": "hi58-26.png",
    "kind": "cut"
+  },
+  "drums": {
+   "file": "drums.png",
+   "tags": [],
+   "w": 480,
+   "h": 342,
+   "kind": "cut",
+   "cut": true
   },
   "duck": {
    "file": "duck.png",
@@ -9196,6 +9204,14 @@
    "from": "../../../tmp/claude-0/u3l4/pg-09.png",
    "kind": "cut"
   },
+  "perfumes": {
+   "file": "perfumes.png",
+   "tags": [],
+   "w": 480,
+   "h": 357,
+   "kind": "cut",
+   "cut": true
+  },
   "phone": {
    "file": "phone.png",
    "w": 480,
@@ -12283,6 +12299,14 @@
    ],
    "from": "Ahmed Arabic picture sheets 2026-10-17 (deleted after cutting)",
    "kind": "cut"
+  },
+  "sheeps": {
+   "file": "sheeps.png",
+   "tags": [],
+   "w": 480,
+   "h": 287,
+   "kind": "cut",
+   "cut": true
   },
   "sheet": {
    "file": "sheet.png",

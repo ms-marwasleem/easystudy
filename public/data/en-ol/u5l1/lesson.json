@@ -58,7 +58,8 @@
    "audio": {
     "word": "words/cow.mp3",
     "ar": "../../arabic/u1l4/words/baqara.mp3"
-   }
+   },
+   "anim": "g-cow"
   },
   {
    "word": "duck",
@@ -84,7 +85,8 @@
    "audio": {
     "word": "../u2l3/words/duck.mp3",
     "ar": "../../arabic/u1l3/q/c5-batta.mp3"
-   }
+   },
+   "anim": "g-duck"
   },
   {
    "word": "horse",
@@ -120,7 +122,8 @@
    "audio": {
     "word": "../u2l3/words/horse.mp3",
     "ar": "../../arabic/u1l6/words/hisan.mp3"
-   }
+   },
+   "anim": "g-horse"
   },
   {
    "word": "chicken",
@@ -156,7 +159,8 @@
    "audio": {
     "word": "words/chicken.mp3",
     "ar": "../../ar-meanings/5aa6e9235f.mp3"
-   }
+   },
+   "anim": "g-chicken"
   }
  ],
  "_note": "Book p85 dialog (Noor and Ziad), p86 (cow duck horse chicken: big / small).",

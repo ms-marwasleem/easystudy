@@ -676,7 +676,8 @@
      "t": "ن",
      "audio": "../../syl-ar/646-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-eye"
   },
   {
    "word": "أُذُن",
@@ -697,7 +698,8 @@
      "t": "ن",
      "audio": "../../syl-ar/646-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-ear"
   },
   {
    "word": "أَنْف",
@@ -714,7 +716,8 @@
      "t": "ف",
      "audio": "../../syl-ar/641-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-nose"
   },
   {
    "word": "فَم",
@@ -731,7 +734,8 @@
      "t": "م",
      "audio": "../../syl-ar/645-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-mouth"
   },
   {
    "word": "يَد",
@@ -748,7 +752,8 @@
      "t": "د",
      "audio": "../../syl-ar/62f-652.mp3"
     }
-   ]
+   ],
+   "anim": "g-hand"
   },
   {
    "word": "قَدَم",
@@ -776,7 +781,8 @@
     "text": "أَقْدَامٌ",
     "labelAudio": "../u1l2/words/lbl-plural.mp3",
     "audio": "../u3l2/words/m-qadam.mp3"
-   }
+   },
+   "anim": "g-foot"
   }
  ],
  "vocabRepeats": 3,

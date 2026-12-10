@@ -121,7 +121,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-carrot"
   },
   {
    "word": "جَمَل",
@@ -143,7 +144,8 @@
      "audio": "../../syl-ar/644-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-camel"
   },
   {
    "word": "جَرَس",
@@ -165,7 +167,8 @@
      "audio": "../../syl-ar/633-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-bell"
   },
   {
    "word": "شَجَرَة",
@@ -191,7 +194,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-tree"
   },
   {
    "word": "جَبَل",
@@ -213,7 +217,8 @@
      "audio": "../../syl-ar/644-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-mountain"
   },
   {
    "word": "جُبْن",
@@ -254,7 +259,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-soldier"
   },
   {
    "word": "جُوَافَة",
@@ -281,7 +287,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-guava"
   },
   {
    "word": "جُنَيْه",
@@ -303,7 +310,8 @@
      "audio": "../../syl-ar/647-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-coin"
   },
   {
    "word": "جِسْر",
@@ -321,7 +329,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-bridge"
   },
   {
    "word": "جِذْر",
@@ -340,7 +349,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-roots"
   },
   {
    "word": "جِسْم",
@@ -400,7 +410,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-foot"
   },
   {
    "word": "نَجْم",
@@ -418,7 +429,8 @@
      "audio": "../../syl-ar/645-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-star"
   },
   {
    "word": "وَجْه",
@@ -454,7 +466,8 @@
      "audio": "../../syl-ar/62c-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-ice"
   },
   {
    "word": "بُرْج",
@@ -472,7 +485,8 @@
      "audio": "../../syl-ar/62c-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-tower"
   },
   {
    "word": "فُجْل",
@@ -490,7 +504,8 @@
      "audio": "../../syl-ar/644-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-radish"
   }
  ],
  "vocabRepeats": 3

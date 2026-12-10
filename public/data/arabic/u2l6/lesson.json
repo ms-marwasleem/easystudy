@@ -117,7 +117,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-head"
   },
   {
    "word": "رَجُل",
@@ -158,7 +159,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-shelf"
   },
   {
    "word": "شَجَرَة",
@@ -184,7 +186,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-tree"
   },
   {
    "word": "هَرَم",
@@ -206,7 +209,8 @@
      "audio": "../../syl-ar/645-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-pyramid"
   },
   {
    "word": "رُمَّان",
@@ -228,7 +232,8 @@
      "audio": "../../syl-ar/646-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-pomegranate"
   },
   {
    "word": "رُمْح",
@@ -247,7 +252,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-spear"
   },
   {
    "word": "رُكْبَة",
@@ -287,7 +293,8 @@
      "audio": "../../syl-ar/644-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-foot"
   },
   {
    "word": "رِيشَة",
@@ -309,7 +316,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-feather"
   },
   {
    "word": "رِسَالَة",
@@ -336,7 +344,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-message"
   },
   {
    "word": "رِجَال",
@@ -380,7 +389,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-bed"
   },
   {
    "word": "ضِرْس",
@@ -418,7 +428,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-tower"
   },
   {
    "word": "قِرْد",
@@ -437,7 +448,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-monkey"
   },
   {
    "word": "كُرْسِيّ",
@@ -459,7 +471,8 @@
      "audio": "../../syl-ar/64a-651.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-chair"
   },
   {
    "word": "أَرْنَب",
@@ -481,7 +494,8 @@
      "audio": "../../syl-ar/628-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-rabbit"
   },
   {
    "word": "دُرْج",
@@ -499,7 +513,8 @@
      "audio": "../../syl-ar/62c-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-drawer"
   },
   {
    "word": "بَدْر",
@@ -517,7 +532,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-fullmoon"
   },
   {
    "word": "جِسْر",
@@ -535,7 +551,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-bridge"
   },
   {
    "word": "بُرْتُقَال",
@@ -579,11 +596,12 @@
      "audio": "../../syl-ar/62c-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-saddle"
   },
   {
    "word": "مَرْكَب",
-   "img": "../../pics/boat.png",
+   "img": "../../pics/de-yacht.png",
    "audio": {
     "word": "../u1l5/words/markab.mp3"
    },

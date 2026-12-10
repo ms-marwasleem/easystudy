@@ -61,7 +61,8 @@
    "audio": {
     "word": "words/moon.mp3",
     "ar": "../../arabic/u4l4/words/qamar.mp3"
-   }
+   },
+   "anim": "g-moon"
   },
   {
    "word": "milk",
@@ -92,7 +93,8 @@
    "audio": {
     "word": "words/milk.mp3",
     "ar": "../../arabic/u2l3/words/laban.mp3"
-   }
+   },
+   "anim": "g-milk"
   },
   {
    "word": "monkey",
@@ -128,7 +130,8 @@
    "audio": {
     "word": "words/monkey.mp3",
     "ar": "../../arabic/u2l6/words/qird.mp3"
-   }
+   },
+   "anim": "g-monkey"
   },
   {
    "word": "mango",
@@ -164,7 +167,8 @@
    "audio": {
     "word": "words/mango.mp3",
     "ar": "../../ar-meanings/797776b769.mp3"
-   }
+   },
+   "anim": "g-mango"
   },
   {
    "word": "mouse",
@@ -195,7 +199,8 @@
    "audio": {
     "word": "../u5l1/words/mouse.mp3",
     "ar": "../../arabic/u1l3/words/fa_r.mp3"
-   }
+   },
+   "anim": "de-mouse"
   },
   {
    "word": "goat",
@@ -221,7 +226,8 @@
    "audio": {
     "word": "words/goat.mp3",
     "ar": "../../arabic/u4l3/words/maez.mp3"
-   }
+   },
+   "anim": "g-goat"
   },
   {
    "word": "girl",
@@ -247,7 +253,8 @@
    "audio": {
     "word": "words/girl.mp3",
     "ar": "../../arabic/u1l4/words/bint.mp3"
-   }
+   },
+   "anim": "g-girl"
   },
   {
    "word": "grapes",
@@ -288,7 +295,8 @@
    "audio": {
     "word": "words/grapes.mp3",
     "ar": "../../arabic/u3l4/words/inab.mp3"
-   }
+   },
+   "anim": "g-grapes"
   },
   {
    "word": "guitar",
@@ -324,7 +332,8 @@
    "audio": {
     "word": "words/guitar.mp3",
     "ar": "../../ar-meanings/3f1e866ead.mp3"
-   }
+   },
+   "anim": "g-guitar"
   },
   {
    "word": "gloves",
@@ -360,7 +369,8 @@
    "audio": {
     "word": "words/gloves.mp3",
     "ar": "../../ar-meanings/f9b5827a21.mp3"
-   }
+   },
+   "anim": "g-gloves"
   }
  ],
  "_note": "Book p89 (Mm: moon milk monkey mango mouse) and p91 (Gg: grapes goat guitar girl gloves). Tracing skipped. Pictures = round badges (*-u5l2).",

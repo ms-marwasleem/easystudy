@@ -117,7 +117,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-lettuce"
   },
   {
    "word": "خَرُوف",
@@ -184,7 +185,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-tent"
   },
   {
    "word": "خَلَّاط",
@@ -206,7 +208,8 @@
      "audio": "../../syl-ar/637-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-blender"
   },
   {
    "word": "خُبْز",
@@ -224,7 +227,8 @@
      "audio": "../../syl-ar/632-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "de-bread"
   },
   {
    "word": "خُفَّاش",
@@ -247,7 +251,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-bat"
   },
   {
    "word": "خُيُوط",
@@ -292,7 +297,8 @@
      "audio": "../../syl-ar/631-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-cucumber"
   },
   {
    "word": "خِنْجَر",
@@ -315,7 +321,8 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-dagger"
   },
   {
    "word": "خِزَانَة",
@@ -342,11 +349,12 @@
     }
    ],
    "har": "kasra",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-safe"
   },
   {
    "word": "خِرَاف",
-   "img": "../../pics/sheep.png",
+   "img": "../../pics/sheeps.png",
    "audio": {
     "word": "words/khiraf.mp3"
    },
@@ -364,7 +372,8 @@
      "audio": "../../syl-ar/641-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-sheeps"
   },
   {
    "word": "نَخْل",
@@ -409,7 +418,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-octopus"
   },
   {
    "word": "صَخْرَة",
@@ -453,11 +463,12 @@
      "audio": "../../syl-ar/62e-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-watermelon"
   },
   {
    "word": "أَخْضَر",
-   "img": "../../pics/paint-green.png",
+   "img": "../../pics/colour-cloud-green.png",
    "audio": {
     "word": "words/akhdar.mp3"
    },
@@ -515,7 +526,8 @@
      "audio": "../../syl-ar/62e-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-chef"
   },
   {
    "word": "نَخْلَة",

@@ -229,7 +229,8 @@
    "audio": {
     "word": "words/nose.mp3",
     "ar": "../../arabic/u1l3/q/c6-0.mp3"
-   }
+   },
+   "anim": "g-nose"
   },
   {
    "word": "neck",
@@ -281,7 +282,8 @@
    "audio": {
     "word": "words/net.mp3",
     "ar": "../../ar-meanings/7419be87f8.mp3"
-   }
+   },
+   "anim": "g-net"
   },
   {
    "word": "nurse",
@@ -379,7 +381,8 @@
    "audio": {
     "word": "words/pencil.mp3",
     "ar": "../../ar-meanings/c732a7fd65.mp3"
-   }
+   },
+   "anim": "g-pencil"
   },
   {
    "word": "pizza",
@@ -410,7 +413,8 @@
    "audio": {
     "word": "words/pizza.mp3",
     "ar": "../../ar-meanings/fa3dab659f.mp3"
-   }
+   },
+   "anim": "de-pizza"
   },
   {
    "word": "panda",
@@ -446,7 +450,8 @@
    "audio": {
     "word": "words/panda.mp3",
     "ar": "../../ar-meanings/cacd44aa5a.mp3"
-   }
+   },
+   "anim": "g-panda"
   },
   {
    "word": "parrot",
@@ -482,7 +487,8 @@
    "audio": {
     "word": "words/parrot.mp3",
     "ar": "../../ar-meanings/7e9dcab1d0.mp3"
-   }
+   },
+   "anim": "g-parrot"
   },
   {
    "word": "potato",
@@ -523,7 +529,8 @@
    "audio": {
     "word": "words/potato.mp3",
     "ar": "../../ar-meanings/73145c927a.mp3"
-   }
+   },
+   "anim": "g-potato"
   }
  ],
  "_note": "Book p47 ex1 (nurse, nail, nose, neck, net) and p49 ex1 (panda, parrot, pencil, pizza, potato). Tracing/circle-colour exercises skipped. Reading = Kokoro am_michael 0.85, words 1.1 s apart; slow = x0.75. Pictures cut from the book (book quality, data/pics *-photo.jpg). WORDS thread fills vocab parts/audio from vocab-review.md; QUESTIONS thread owns questions.json and q/."

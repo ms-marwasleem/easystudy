@@ -121,7 +121,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-candle"
   },
   {
    "word": "شَمْس",
@@ -139,7 +140,8 @@
      "audio": "../../syl-ar/633-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "de-sun"
   },
   {
    "word": "شَجَرَة",
@@ -166,7 +168,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-tree"
   },
   {
    "word": "شَوْكَة",
@@ -210,7 +213,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-torch"
   },
   {
    "word": "شُبَّاك",
@@ -232,7 +236,8 @@
      "audio": "../../syl-ar/643-652.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-window"
   },
   {
    "word": "شُمُوع",
@@ -276,7 +281,8 @@
      "audio": "../../syl-ar/64a-651.mp3"
     }
    ],
-   "har": "damma"
+   "har": "damma",
+   "anim": "g-police"
   },
   {
    "word": "شِرَاع",
@@ -298,7 +304,8 @@
      "audio": "../../syl-ar/639-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-sail"
   },
   {
    "word": "شِبَاك",
@@ -320,7 +327,8 @@
      "audio": "../../syl-ar/643-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-net"
   },
   {
    "word": "شِبْل",
@@ -379,7 +387,8 @@
      "audio": "../../syl-ar/628-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-grass"
   },
   {
    "word": "مُشْمُش",
@@ -401,7 +410,8 @@
      "audio": "../../syl-ar/634-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-apricot"
   },
   {
    "word": "مِشْط",
@@ -419,7 +429,8 @@
      "audio": "../../syl-ar/637-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-comb"
   },
   {
    "word": "مِشْبَك",
