@@ -113,7 +113,10 @@ const get = url => fetch(url).then(r=>{ if(!r.ok) throw new Error(url); return r
 let gid=0;
 /* the game lettering for big names: letters wrapped one by one so css can tilt / resize them (Arabic stays joined: no wrapping) */
 /* ONE title renderer for both apps' lesson maps: «حرف ن» -> small thin raised word + the letter big beside it (drawing only, data titles unchanged) */
-const lessonTitleHTML=t=>{ const m=/^حرف\s+(\S+)$/.exec(String(t||'').trim()); return m?`<small class="lt-w">حرف</small><b class="lt-l">${m[1]}</b>`:null; };
+// map label of a lesson (Ahmed 2026-12-10): letter lessons show ONLY the letters ("Phonics Uu Jj" -> "Uu Jj"), number lessons ONLY the numbers ("Numbers From 6 to 10" -> "6 - 10"); lesson pages/headers keep the full title. One function for both apps + road + grid.
+const LETTER_NAMES={'الباء':'ب','اللام':'ل','السين':'س','النون':'ن','الراء':'ر','الفاء':'ف','الكاف':'ك','القاف':'ق','الياء':'ي','العين':'ع','الشين':'ش','الواو':'و','الهاء':'ه','الذال':'ذ','الظاء':'ظ','الزاي':'ز','الطاء':'ط','الصاد':'ص','الضاد':'ض','الثاء':'ث','الغين':'غ'};
+const mapLabel=t=>{ t=String(t||'').trim(); let m=/^Phonics\s+(.+)$/i.exec(t); if(m) return m[1]; m=/^حرف\s+(\S+)$/.exec(t); if(m) return LETTER_NAMES[m[1]]||m[1]; m=/^Numbers\s+(?:From\s+)?(\d+)\s+to\s+(\d+)$/i.exec(t); return m?`${m[1]} - ${m[2]}`:t; };
+const lessonTitleHTML=t=>{ const l=mapLabel(t); return l!==String(t||'').trim()?`<b class="lt-l lt-big">${l}</b>`:null; };
 const GT=s=>/[\u0600-\u06FF]/.test(s)?s:String(s).split(' ').map(w=>`<span class="w">${[...w].map(ch=>`<i>${ch}</i>`).join('')}</span>`).join(' ');
 const STAR_PATH = (()=>{ const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?21:44; p.push((50+r*Math.cos(a)).toFixed(1)+' '+(54+r*Math.sin(a)).toFixed(1)); } return 'M'+p.join('L')+'Z'; })();
 function STAR(on=true){
@@ -229,9 +232,9 @@ function blink(svg){
   G.delayedCall(1+Math.random()*2,go);
 }
 function putCar(node,mood){ node.innerHTML=CAR(mood); blink(node.querySelector('svg')); return node; }
-document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.pill,.rb,.box'); if(!b) return; blip(520,.05); hideHint();
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.pill:not(.tab),.rb,.box'); if(!b) return; blip(520,.05); hideHint();   // tabs never squash: their height is fixed (RULES tabs), a touch-scroll sends pointercancel, not pointerup
   if(anim){ G.killTweensOf(b,'scaleX,scaleY'); G.to(b,{scaleX:1.1,scaleY:.88,duration:.08}); } });
-document.addEventListener('pointerup',()=>{ if(anim) $$('.pill,.rb,.box').forEach(b=>{ if(b._gsap&&b._gsap.scaleX!==1) G.to(b,{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.35)'}); }); });
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{ if(anim) $$('.pill:not(.tab),.rb,.box').forEach(b=>{ if(b._gsap&&b._gsap.scaleX!==1) G.to(b,{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.35)'}); }); }));
 
 /* ---------- Sounds ---------- */
 /* ONE speaker (Web Audio) for every sound in the app: effects, letters, words, reading, celebrations.
@@ -368,7 +371,8 @@ const PARTS=Object.entries(TABDEF).map(([k,d])=>[k,d.part||d.bar]);   // names g
 
 // the star waits until the last sound of the lesson / question has finished (no overlap), at most 6 s
 const _awP={};
-function award(id,part){ if(part==='read'&&typeof SUBJECT!=='undefined'&&SUBJECT&&/^math/.test(SUBJECT.id)){ if((STARS[id]&&STARS[id][part])||_awP[id]) return; _awP[id]=1; setTimeout(()=>{ delete _awP[id]; },20000); }   // Math listening lesson: ONE star, once; replaying the audio never gives it again
+function award(id,part){ if(typeof ctAward==='function'&&ctAward(id)) return;   // the custom test (js/custom-test.js) earns no stars: it only says well done
+  if(part==='read'&&typeof SUBJECT!=='undefined'&&SUBJECT&&/^math/.test(SUBJECT.id)){ if((STARS[id]&&STARS[id][part])||_awP[id]) return; _awP[id]=1; setTimeout(()=>{ delete _awP[id]; },20000); }   // Math listening lesson: ONE star, once; replaying the audio never gives it again
   const t0=Date.now(), busyNow=()=>{ try{ return !!(vs.src||(player&&player.run)||speechSynthesis.speaking); }catch(e){ return false; } };
   const wait=()=>{ if(busyNow()&&Date.now()-t0<6000) return setTimeout(wait,150); setTimeout(()=>awardNow(id,part),Date.now()-t0>400?250:0); }; setTimeout(wait,250); }   // short first pause: a sound that was only just started is not playing yet
 function awardNow(id,part){
@@ -430,9 +434,9 @@ const sameLetter=(a,b)=>{ const n=c=>arBase(c).replace(/[أإآٱ]/g,'ا').repla
 const num=n=>isAr()?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
 // the direction of the subject's screens is set ONCE, here: languages left-to-right, Arabic right-to-left (course.json "rtl").
 // Everything inside follows it (logical css: inline-start/end); only parts that must keep their place say direction:ltr themselves (page/question arrows, the lesson road).
-function subjDir(){ const ar=isAr(); ['map','lesson','exam'].forEach(s=>{ const e=$('#'+s); e.dir='ltr'; e.lang=ar?'ar':'en'; e.classList.toggle('ar',ar); }); }
+function subjDir(){ const ar=isAr(); ['map','lesson','exam','ctest'].forEach(s=>{ const e=$('#'+s); e.dir='ltr'; e.lang=ar?'ar':'en'; e.classList.toggle('ar',ar); }); }
 function setLook(t){ const sj=(typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; const k=(t==='booklet'||t==='workbook')?'booklet':'school'; const v=sj?sj+'-'+k:''; if(v) document.documentElement.dataset.look=v; else delete document.documentElement.dataset.look; }   // book look = subject + which printed book the tab belongs to (theme.css BOOK LOOKS)
-function show(id){ if(id!=='lesson') setLook(''); stopVoice(); if(id!=='subjects') subjDir(); { const sj=(id!=='subjects'&&id!=='welcome'&&typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; [document.documentElement,document.body].forEach(e=>{ e.dataset.view=id; e.dataset.subj=sj; }); } ['welcome','subjects','map','lesson','exam'].forEach(s=>$('#'+s).hidden=s!==id); hideHint(); if(typeof appNav==='function') appNav(id); fadeIn('#'+id); }
+function show(id){ if(id!=='lesson') setLook(''); stopVoice(); if(id!=='subjects') subjDir(); { const sj=(id!=='subjects'&&id!=='welcome'&&typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; [document.documentElement,document.body].forEach(e=>{ e.dataset.view=id; e.dataset.subj=sj; }); } ['welcome','subjects','map','lesson','exam','ctest'].forEach(s=>$('#'+s).hidden=s!==id); hideHint(); if(typeof appNav==='function') appNav(id); fadeIn('#'+id); }
 $$('[data-icon]').forEach(b=>b.innerHTML=ICON[b.dataset.icon]);
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>b.dataset.go==='map'?openMap():openSubjects()));
 

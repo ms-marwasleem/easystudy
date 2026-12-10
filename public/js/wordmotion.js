@@ -442,11 +442,11 @@ Object.assign(WMM,{
     tl.call(()=>A('de-roar'),null,1.6).to(l,{scale:1.25,duration:.15,ease:'back.out(3)'},1.6).to(l,{x:3,duration:.05,yoyo:true,repeat:9},1.75).to(l,{scale:1,duration:.3},2.25); warcs(X,tl,1.65,.98,.6,1,2,'#fff',.09);
     [e,g,l].forEach((p,i)=>wjump(tl,p,2.6+i*.12,X.H*.15)); wcf(X,tl,2.8,.5,.3,14); },
 });
-['fApple','fBanana','fPizza','fCheese','fBread','fChoco','fIce','fCake','fClown','fDolphin','fElephant','fFish','fGoose','fDog','fHedge','fBoy','fCat','fLion','fMouse','fNose','fOrange','fSun','fPhone','fClock','fFather','fYacht','fSalad','fQuark','fWater','fZoo'].forEach(t=>WM_PARTS.add(t));
+['fApple','fBanana','fPizza','fCheese','fBread','fChoco','fIce','fCake','fClown','fDolphin','fElephant','fFish','fGoose','fDog','fHedge','fBoy','fCat','fLion','fMouse','fNose','fOrange','fSun','fPhone','fClock','fYacht','fSalad','fQuark','fWater','fZoo'].forEach(t=>WM_PARTS.add(t));
 Object.assign(WM_SFX,{fApple:['de-bite-crunch','de-yum'],fBanana:['de-bite-soft','de-yum'],fPizza:['de-bite-crisp','de-yum'],fCheese:['de-bite-soft','de-yum'],fBread:['de-bite-crisp','de-yum'],fChoco:['de-snap','de-bite-choc','de-yum'],fIce:['de-bite-soft','de-yum'],
   fCake:['de-blow','de-partyhorn','de-bday-cheer'],fClown:['de-clown-nose','de-clown-horns'],fDolphin:['de-fish-jump','de-dolphin-whistle','de-splash'],fElephant:['de-elephant-horn','de-splash','thud'],fFish:['de-fish-move','bubble'],fGoose:['step','de-goose'],fDog:['de-bark'],
   fHedge:['de-sniff','de-rustle','de-spring'],fBoy:['de-kid-cheer','boing'],fCat:['de-meow'],fLion:['de-roar'],fMouse:['de-mouse-squeak','whoosh'],fNose:['de-sniff','de-sneeze'],fOrange:['thud','de-drip','de-wand'],fSun:['de-sparkle-whoosh','de-chirp'],
-  fPhone:['de-toyphone','pop','click'],fClock:['de-tick','de-alarm-bell'],fFather:['flutter','de-wand'],fYacht:['de-waves','de-ship'],fSalad:['de-rustle','plop','de-yum'],fQuark:['de-stir','pop','de-yum'],fWater:['gulp','chime'],fZoo:['de-elephant-horn','boing','de-roar']});
+  fPhone:['de-toyphone','pop','click'],fClock:['de-tick','de-alarm-bell'],fYacht:['de-waves','de-ship'],fSalad:['de-rustle','plop','de-yum'],fQuark:['de-stir','pop','de-yum'],fWater:['gulp','chime'],fZoo:['de-elephant-horn','boing','de-roar']});
 
 // ===== German vocab batch 6 (2026-12-09, Ahmed's notes on batch 5): eat only the inside (peel/wrapper stay), lick+melt, knife salad, stir in the bowl, animals call first then walk off the screen on moving legs (no jumping), lion opens its mouth, clock hands turn then ring, orange wedge cut + squeezed, boy waves bye-bye and laughs, father kisses the boy (heart), yogurt spoonfuls lower the level
 Object.assign(WFX,{
@@ -562,13 +562,6 @@ Object.assign(WMM,{
       for(let k=0;k<3;k++){ const d=wfx(X,'heart','#ff7ab8',.17,.5,.05,5), tk=t+k*.08; tl.set(d,{opacity:.9,scale:.6},tk).to(d,{x:X.W*.12,y:X.H*.3,scale:.2,opacity:0,duration:.4,ease:'power1.in'},tk); } }
     tl.to(P,{rotation:-6,scaleY:1.06,duration:.35,ease:'power2.out'},1.9).call(()=>A('de-sneeze'),null,2.2).to(P,{rotation:6,scaleY:.92,duration:.08},2.25).to(P,{rotation:0,scaleY:1,duration:.4,ease:'elastic.out(1,.4)'},2.35)
       .to(fw,{rotation:-20,x:-X.W*.05,duration:.1,yoyo:true,repeat:3},2.25); wburst(X,tl,2.27,'drop',['#bfe6ff','#e6f6ff'],.3,.9,10,{a0:180,a1:300,sp:.4,s:.05,g:.2,dur:.7}); },
-  // father: leans to his son and kisses him: a kiss mark on the boy's cheek, a big heart rises
-  fFather(el,tl,A,X,id){ const ma=X.part(id,'ma',1), by=X.part(id,'by',2); wPivot(ma,wPv(id,'ma')); wPivot(by,wPv(id,'by'));
-    const ks=X.prop('../motion/parts/de-father/kiss.png',.72,.6,.12,'z-index:5'), ht=X.prop('../motion/parts/de-father/heart.png',.5,.25,.2,'z-index:6'); G.set([ks,ht],{opacity:0,scale:.2});
-    tl.to(ma,{rotation:14,x:X.W*.06,duration:.5,ease:'power2.inOut'},.1).to(by,{rotation:-5,duration:.5,ease:'power2.inOut'},.1).call(()=>A('de-kiss'),null,.55)
-      .to(ks,{opacity:1,scale:1,rotation:-15,duration:.25,ease:'back.out(3)'},.65).to(ma,{rotation:0,x:0,duration:.45,ease:'power2.inOut'},.9).to(by,{rotation:0,duration:.4},.9)
-      .call(()=>A('de-wand'),null,1.1).to(ht,{opacity:1,scale:1,y:-X.H*.15,duration:.6,ease:'back.out(2)'},1.1).to(ht,{scale:1.15,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},1.7).to([ht,ks],{opacity:0,duration:.4},2.8);
-    wrise(X,tl,1.3,'heart',['#ff6b8b','#ff9ab0'],.5,.3,4,{s:.07,h:.4,gap:.25,w:.4}); },
   // yogurt: the lid pops off, the spoon takes three spoonfuls (the yogurt level goes down each time), yum
   fJoghurt(el,tl,A,X,id){ const b=X.part(id,'base',1), y=X.part(id,'yog',2), ld=X.part(id,'lid',4); G.set(y,{clipPath:'ellipse(47.6% 9.2% at 50% 27.4%)'});
     const sp=X.prop('../motion/parts/de-joghurt/spoon.png',.4,-.45,.42,'z-index:6;transform-origin:20% 20%'), bl=wfx(X,'blob',null,.5,.25,.12,7); G.set(sp,{opacity:0,rotation:-30});
@@ -581,7 +574,7 @@ Object.assign(WMM,{
 WM_PARTS.add('fJoghurt');
 Object.assign(WM_SFX,{fBanana:['de-peel','de-bite-soft','de-yum'],fChoco:['de-unwrap','de-bite-choc','de-yum'],fIce:['de-slurp','de-yum'],fSalad:['de-chop2','de-rustle','plop','de-yum'],fQuark:['de-stir','de-yum'],
   fBoy:['flutter','de-kid-laugh'],fLion:['de-roar'],fClock:['de-tick','de-alarm-bell'],fElephant:['de-elephant','de-heavystep'],fGoose:['de-goose-honk','step'],fDog:['de-bark','step'],fOrange:['de-chop2','de-squeeze','de-yum'],
-  fNose:['de-sniff','de-sneeze'],fFather:['de-kiss','de-wand'],fJoghurt:['pop','de-clink','de-yum']});
+  fNose:['de-sniff','de-sneeze'],fJoghurt:['pop','de-clink','de-yum']});
 
 // ===== Opus own drawings approved by Ahmed 2026-12-09 (cake, chocolate, salad, lion, elephant, quark): motions on their own parts (data/motion/parts/own-*), picture = animated/<id>/still.png =====
 const oMk=(id,n)=>WM.pjv[id].marks[n];

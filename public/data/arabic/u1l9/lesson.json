@@ -140,7 +140,8 @@
      "audio": "../../syl-ar/641-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-ram"
   },
   {
    "word": "خَشَب",
@@ -163,7 +164,8 @@
     }
    ],
    "har": "fatha",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-wood"
   },
   {
    "word": "خَيْمَة",
@@ -275,7 +277,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-thread"
   },
   {
    "word": "خِيَار",
@@ -391,7 +394,8 @@
      "audio": "../../syl-ar/644-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-palms"
   },
   {
    "word": "أُخْطُبُوط",
@@ -441,7 +445,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-rock"
   },
   {
    "word": "بِطِّيخ",
@@ -549,7 +554,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-palm"
   }
  ],
  "vocabRepeats": 3

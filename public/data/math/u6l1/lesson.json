@@ -253,7 +253,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "4 melons",
@@ -288,7 +289,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "7 oranges",
@@ -323,7 +325,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "7 grapes",
@@ -358,7 +361,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "7 circles",
@@ -528,7 +532,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "5 triangles",
@@ -563,7 +568,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "5 squares",
@@ -598,7 +604,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "2 stars",
@@ -633,7 +640,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

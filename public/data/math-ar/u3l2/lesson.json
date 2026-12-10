@@ -230,7 +230,8 @@
       ],
       "audio": "../../math-ar-audio/793ea0e011.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "الجملة والإجابة",
@@ -321,7 +322,8 @@
       ],
       "audio": "../../math-ar-audio/85fde01023.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "استعدوا: أقلام الرصاص",
@@ -556,7 +558,8 @@
       ],
       "audio": "../../math-ar-audio/79d049ce53.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "استعدوا: القطط",
@@ -835,7 +838,8 @@
       ],
       "audio": "../../math-ar-audio/d627ccdd82.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: الأسماك",
@@ -957,7 +961,8 @@
       ],
       "audio": "../../math-ar-audio/fe096e72cb.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: السيارات",
@@ -1091,7 +1096,8 @@
       ],
       "audio": "../../math-ar-audio/ebdaa0688f.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

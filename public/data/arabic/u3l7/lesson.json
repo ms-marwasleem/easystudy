@@ -147,7 +147,8 @@
      "audio": "../../syl-ar/629.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-gift"
   },
   {
    "word": "هَاتِف",
@@ -243,7 +244,8 @@
     }
    ],
    "har": "damma",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-leopards"
   },
   {
    "word": "زُهُور",
@@ -289,7 +291,8 @@
      "audio": "../../syl-ar/644-652.mp3"
     }
    ],
-   "har": "kasra"
+   "har": "kasra",
+   "anim": "g-crescent"
   },
   {
    "word": "هِرَّة",
@@ -355,7 +358,8 @@
      "audio": "../../syl-ar/62f-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-cheetah"
   },
   {
    "word": "كَهْف",

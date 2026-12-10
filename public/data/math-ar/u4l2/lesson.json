@@ -255,7 +255,8 @@
       ],
       "audio": "../../math-ar-audio/27f3d74777.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "الجملة والإجابة",
@@ -367,7 +368,8 @@
       ],
       "audio": "../../math-ar-audio/22edb4060a.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "استعدوا: أقلام الرصاص",
@@ -621,7 +623,8 @@
       ],
       "audio": "../../math-ar-audio/c06fe4b195.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "استعدوا: الفراشات",
@@ -887,7 +890,8 @@
       ],
       "audio": "../../math-ar-audio/c5a4d9b496.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: الطماطم",
@@ -1007,7 +1011,8 @@
       ],
       "audio": "../../math-ar-audio/51d3ef761f.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: السيارات",
@@ -1131,7 +1136,8 @@
       ],
       "audio": "../../math-ar-audio/54a2cc5a85.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

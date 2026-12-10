@@ -180,7 +180,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "melons: 5 vs 6",
@@ -310,7 +311,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "same: oranges",
@@ -364,7 +366,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "stars: 8 vs 5",
@@ -502,7 +505,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "same: squares",
@@ -556,7 +560,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "hearts: 4 vs 5",
@@ -678,7 +683,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "triangles: 6 vs 5",
@@ -808,7 +814,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

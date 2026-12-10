@@ -294,7 +294,8 @@
       "audio": "explain/v5-d55dcdafbe.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Warm Up: cats",
@@ -534,7 +535,8 @@
       "audio": "explain/v5-fe8071d16e.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: 10 − 3 + 1",
@@ -613,7 +615,8 @@
       "audio": "explain/v5-21561aa072.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: 3 + 5 − 7",
@@ -692,7 +695,8 @@
       "audio": "explain/v5-636c9ea6ae.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: 1 + 1 + 1 + 1",
@@ -800,7 +804,8 @@
       "audio": "explain/v5-564b82e39d.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try: cookies",
@@ -1066,7 +1071,8 @@
       "audio": "explain/v5-bcd2d4267c.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 9 − 1 + 2",
@@ -1189,7 +1195,8 @@
       "audio": "explain/v5-937510740e.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 10 − 7 + 2",
@@ -1312,7 +1319,8 @@
       "audio": "explain/v5-4c92e21336.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 1 + 8 − 4",
@@ -1435,7 +1443,8 @@
       "audio": "explain/v5-9e45b72ab7.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 5 + 5 − 3",
@@ -1558,7 +1567,8 @@
       "audio": "explain/v5-0a595f15e9.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 6 + 4 − 5",
@@ -1681,7 +1691,8 @@
       "audio": "explain/v5-dc27451f16.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 8 − 2 − 2 − 2",
@@ -1855,7 +1866,8 @@
       "audio": "explain/v5-df120a93af.mp3",
       "gap": 900
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

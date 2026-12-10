@@ -55,7 +55,7 @@ function alExplain(box,q,s,run){
         it.play=async()=>{ cell.classList.add('on'); await qSound(it.src,c.t); cell.classList.remove('on'); heard(id); }; rw.append(cell); }); grid.append(rw); }); tb.append(grid); tx.append(tb); }
   labs.forEach(l=>need.add(l.id));
   let playing=false, allGen=0; const setPl=on=>{ playing=on; const b=$('#rail .dash.go')||rail.firstElementChild; if(b){ const r=$('.rb',b), t=b.lastElementChild; if(r) r.innerHTML=on?ICON.stop:ICON.play; if(t) t.textContent=on?tr('Stop'):tr('Listen'); } };   // the Listen button is also Pause/Stop while the page is read (Ahmed 2026-11-15)
-  setRail([{kind:'go',icon:'play',label:tr('Listen'),click:()=>{ hideHint(); if(playing){ tok++; vStop(); clearOn(); setPl(false); } else all(); }}]); $('#lesson').classList.add('qrail');   // the shared Listen button, top right with the help buttons; the stars under the title move on
+  listenRail({on:false,play:()=>{ hideHint(); all(); },again:()=>{ hideHint(); all(); },stop:()=>{ tok++; vStop(); clearOn(); setPl(false); }}); $('#lesson').classList.add('qrail');   // the shared Listen button, top right with the help buttons; the stars under the title move on
   function done(){ if(q._done) return; q._done=1; alStar(); }
   const all=async()=>{ const my=++tok; clearOn(); vStop(); const id=++allGen; setPl(true); try{ return await all0(my); } finally{ if(id===allGen) setPl(false); } };
   const all0=async my=>{ for(const r of rows){ if(my!==tok||qz.list[qz.i]!==q||!inQ()) return false; await r.play(); if(my!==tok) return false; await new Promise(z=>setTimeout(z,r.row.classList.contains('al-head')?300:450)); }

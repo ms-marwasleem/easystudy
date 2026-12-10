@@ -1,4 +1,4 @@
-const EW_BUILD='517b6bfcc6';
+const EW_BUILD='4692aaccba';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -121,7 +121,10 @@ const get = url => fetch(url).then(r=>{ if(!r.ok) throw new Error(url); return r
 let gid=0;
 /* the game lettering for big names: letters wrapped one by one so css can tilt / resize them (Arabic stays joined: no wrapping) */
 /* ONE title renderer for both apps' lesson maps: «حرف ن» -> small thin raised word + the letter big beside it (drawing only, data titles unchanged) */
-const lessonTitleHTML=t=>{ const m=/^حرف\s+(\S+)$/.exec(String(t||'').trim()); return m?`<small class="lt-w">حرف</small><b class="lt-l">${m[1]}</b>`:null; };
+// map label of a lesson (Ahmed 2026-12-10): letter lessons show ONLY the letters ("Phonics Uu Jj" -> "Uu Jj"), number lessons ONLY the numbers ("Numbers From 6 to 10" -> "6 - 10"); lesson pages/headers keep the full title. One function for both apps + road + grid.
+const LETTER_NAMES={'الباء':'ب','اللام':'ل','السين':'س','النون':'ن','الراء':'ر','الفاء':'ف','الكاف':'ك','القاف':'ق','الياء':'ي','العين':'ع','الشين':'ش','الواو':'و','الهاء':'ه','الذال':'ذ','الظاء':'ظ','الزاي':'ز','الطاء':'ط','الصاد':'ص','الضاد':'ض','الثاء':'ث','الغين':'غ'};
+const mapLabel=t=>{ t=String(t||'').trim(); let m=/^Phonics\s+(.+)$/i.exec(t); if(m) return m[1]; m=/^حرف\s+(\S+)$/.exec(t); if(m) return LETTER_NAMES[m[1]]||m[1]; m=/^Numbers\s+(?:From\s+)?(\d+)\s+to\s+(\d+)$/i.exec(t); return m?`${m[1]} - ${m[2]}`:t; };
+const lessonTitleHTML=t=>{ const l=mapLabel(t); return l!==String(t||'').trim()?`<b class="lt-l lt-big">${l}</b>`:null; };
 const GT=s=>/[\u0600-\u06FF]/.test(s)?s:String(s).split(' ').map(w=>`<span class="w">${[...w].map(ch=>`<i>${ch}</i>`).join('')}</span>`).join(' ');
 const STAR_PATH = (()=>{ const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?21:44; p.push((50+r*Math.cos(a)).toFixed(1)+' '+(54+r*Math.sin(a)).toFixed(1)); } return 'M'+p.join('L')+'Z'; })();
 function STAR(on=true){
@@ -237,9 +240,9 @@ function blink(svg){
   G.delayedCall(1+Math.random()*2,go);
 }
 function putCar(node,mood){ node.innerHTML=CAR(mood); blink(node.querySelector('svg')); return node; }
-document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.pill,.rb,.box'); if(!b) return; blip(520,.05); hideHint();
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.pill:not(.tab),.rb,.box'); if(!b) return; blip(520,.05); hideHint();   // tabs never squash: their height is fixed (RULES tabs), a touch-scroll sends pointercancel, not pointerup
   if(anim){ G.killTweensOf(b,'scaleX,scaleY'); G.to(b,{scaleX:1.1,scaleY:.88,duration:.08}); } });
-document.addEventListener('pointerup',()=>{ if(anim) $$('.pill,.rb,.box').forEach(b=>{ if(b._gsap&&b._gsap.scaleX!==1) G.to(b,{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.35)'}); }); });
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{ if(anim) $$('.pill:not(.tab),.rb,.box').forEach(b=>{ if(b._gsap&&b._gsap.scaleX!==1) G.to(b,{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.35)'}); }); }));
 
 /* ---------- Sounds ---------- */
 /* ONE speaker (Web Audio) for every sound in the app: effects, letters, words, reading, celebrations.
@@ -770,6 +773,13 @@ let ESET={coins:{enabled:false,shares:[]},items:{},access:{}};
 const coinParent=()=>(window.ACCOUNT&&ACCOUNT.id)||'local';
 const coinChild=()=>(window.CHILD&&CHILD.id)||'';
 const CS=()=>ESET.coins||{};
+/* WHATSAPP TEXTS (Ahmed 2026-12-10): every text the app pre-fills into a WhatsApp message is editable in the dashboard (التواصل > رسائل الواتساب, settings waTexts{perm,invite,school});
+   the default below is used when the dashboard has nothing. {app} {link} {school} {who} {job} {tel} are replaced at the moment of sending; a text without {link} gets the link added at the end. */
+const WA_DEF={perm:'برجاء السماح لى باستخدام المدرسة على {app} :\n{link}', invite:'اشتركوا لنا في التطبيق ده عشان الأولاد تستفيد\n{link}',
+  school:'طلب إضافة مدرسة لتطبيق easy study\n\nاسم المدرسة: {school}\nاسم المسؤول: {who}\nوظيفة المسؤول: {job}\nرقم المسؤول: {tel}'};
+function waText(key,v){ v=v||{}; const W=(typeof ESET!=='undefined'&&ESET&&ESET.waTexts)||{}; let t=typeof W[key]==='string'&&W[key].trim()?W[key]:WA_DEF[key];
+  if(v.link!=null&&!/\{link\}/.test(t)) t=t.replace(/\s+$/,'')+'\n{link}';
+  return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m); }
 // the ONE place of fallback values for the dashboard settings (settings.json / admin dashboard always win, even 0): used only when a setting was never saved. Defaults = data/settings.json (Ahmed 2026-11-21 inventory).
 const CDEF={lessonCost:3,dailyCap:20,shareCoins:1,shareMinSec:8,freeCount:1};
 const CV=k=>CS()[k]!=null?+CS()[k]:CDEF[k];
@@ -1331,7 +1341,7 @@ function wlSchoolList(btn){
     const ek=WL.edit&&kids().find(k=>k.id===WL.edit), granted=!!(ek&&ek.curr&&ek.curr.school===x.dataset.school&&ek.curr.grant);
     if(typeof schoolNeedsPerm==='function'&&schoolNeedsPerm(x.dataset.school)&&!granted) wlPermPop(x.dataset.school); }));
   const iv=$('.wl-invsch',d); if(iv) iv.addEventListener('click',()=>{ const S=typeof CS==='function'?CS():{}, link=S.shareUrl||location.origin+location.pathname.replace(/[^/]*$/,'');
-    location.href='https://wa.me/?text='+encodeURIComponent('اشتركوا لنا في التطبيق ده عشان الأولاد تستفيد\n'+link); });
+    location.href='https://wa.me/?text='+encodeURIComponent(waText('invite',{link})); });
   const ad=$('.wl-addsch',d); if(ad) ad.addEventListener('click',()=>{ d.hidden=true; wlSchoolPop(); });
 }
 /* a school that needs the school's permission (dashboard: المناهج والمدارس > محتاجة سماح): an OFFICIAL popup (a white card like the account pages, not the game popup) with one button that opens the parent's own
@@ -1339,7 +1349,7 @@ function wlSchoolList(btn){
 function wlPermPop(id){
   let o=$('#permPop'); if(!o){ o=el('div','offback',''); o.id='permPop'; o.setAttribute('role','dialog'); document.body.append(o); o.addEventListener('click',e=>{ if(e.target===o) o.hidden=true; }); }
   const S=typeof CS==='function'?CS():{}, link=S.shareUrl||location.origin+location.pathname.replace(/[^/]*$/,''), name=S.appName||'EasyStudy';
-  const msg='برجاء السماح لى باستخدام المدرسة على '+name+' :\n'+link;
+  const msg=waText('perm',{app:name,link,school:wlSchoolName(id)});
   o.innerHTML=`<section class="ac-card offpop"><h3>${wlEsc(wlSchoolName(id))}</h3><p class="offt">اطلب من المدرسة السماح لك</p>
     <button type="button" class="pill green off-wa">${typeof SHAPPS!=='undefined'?SHAPPS[0][4]:''}<span>إرسال على واتساب</span></button><button type="button" class="pill cream off-x">تمام</button></section>`;
   $('.off-x',o).addEventListener('click',()=>o.hidden=true);
@@ -1397,7 +1407,7 @@ function wlSchoolPop(){
   const f=$('form',o); f.addEventListener('submit',e=>{ e.preventDefault(); const v=n=>f[n].value.trim();
     const bad=!v('school')?['school','اكتب اسم المدرسة']:!v('who')?['who','اكتب اسم المسؤول']:!v('job')?['job','اكتب وظيفة المسؤول']:!v('tel')?['tel','اكتب رقم المسؤول']:null;
     if(bad) return wlBad(f,...bad);
-    const msg='طلب إضافة مدرسة لتطبيق easy study\n\nاسم المدرسة: '+v('school')+'\nاسم المسؤول: '+v('who')+'\nوظيفة المسؤول: '+v('job')+'\nرقم المسؤول: '+v('tel'),
+    const msg=waText('school',{school:v('school'),who:v('who'),job:v('job'),tel:v('tel')}),
       num=wlDigits((typeof ESET!=='undefined'&&ESET&&ESET.whatsapp)||'');
     window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); o.hidden=true; });
   o.hidden=false; wlFocus(f);
@@ -2105,6 +2115,10 @@ function paintTabs(){ $$('.tab').forEach(b=>{ const [l0,ic]=TABS[b.dataset.tab],
 // a default lesson shows Booklet / PTS only when it has that book (its pages in subject.json, or questions of that book)
 function hasBook(k){ const m=SUBJECT&&LESSON&&SUBJECT.lessons.find(l=>l.id===LESSON.id); return !!(m&&m.pages&&[].concat(m.pages[k]||[]).length)||!!(qz.sets&&qz.file&&LESSON&&qz.file.includes('/'+(m&&m.folder)+'/')&&qz.all.some(q=>qSrcOf(q.set)===k)); }
 function setRail(items){ rail.innerHTML=''; items.forEach(it=>{ const b=el('button','dash '+it.kind+(it.on?' on':'')+(it.icon==='restart'?' ln':''),`<span class="rb${it.kind==='tool'?' tgear':''}">${it.kind==='tool'?toolLabel(LESSON.tool):ICON[it.icon]}</span><span>${it.label}</span>`); b.addEventListener('click',it.click); rail.append(b); }); }
+/* ONE listening control for every page (Ahmed 2026-12-10): a single toggle (Listen/Read while quiet, Stop while it plays) + Restart, same two round rail buttons everywhere.
+   o={on, label:'Listen'|'Read'|'Continue', play, stop, again, extra:[rail items, e.g. speed / tool]}. Never build these two buttons by hand. */
+function listenRail(o){ setRail([ o.on?{kind:'stop',icon:'stop',label:tr('Stop'),click:o.stop}:{kind:'go',icon:'play',label:tr(o.label||'Listen'),click:o.play},
+  {kind:'again',icon:'restart',label:tr('Restart'),click:o.again||o.play}, ...(o.extra||[])]); }
 function switchTab(t,at){ if(t==='read') rd.slideAuto=true; setLook(t); if(typeof WP!=='undefined'&&WP.saved) wpClose(); stopVoice(); { const r=$('#lmeta .lm-r'); if(r) r.innerHTML=''; } hideHint(); $('#lesson').classList.remove('vtab','qtab','story','poem'); document.body.classList.remove('typing','kb'); tab=t; paintTabs(); lnavPaint(); carAt(0); (t==='booklet'||t==='workbook'||(t==='read'&&rq())||(t==='quiz'&&isAL()))?showQuiz(at):t==='grammar'?showGrammar():t==='read'?showRead():t==='words'&&LESSON.vocab?showWords():t==='quiz'&&typeof showQuiz==='function'?showQuiz(at):showGarage(); if(typeof bookTag==='function') bookTag(); pop('#stage > *',{scale:.85,y:10}); pop('#rail .dash',{x:30,y:0}); if(t==='read') readAuto(); }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 
@@ -2367,12 +2381,11 @@ addEventListener('resize',()=>setTimeout(railH,60));
 function readRail(){ setTimeout(railH,0); 
   if(tab!=='read') return; const [ps,pe]=pageSpan(), res=!player.run&&player.pos>ps+.2, part=()=>rd.stopAt!=null&&!rd.full;
   const on=rd.playing||player.run;   // ONE button: Read while it is quiet, Stop while it reads; a tap toggles
-  setRail([
-    on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ if(part()){ stopAll(); clearMarks(); } else pausePlay(); rd.halted=true; readRail(); }}
-      :{kind:'go',icon:'play',label:tr(res?'Continue':'Read'),click:()=>playFrom(res?player.pos:ps,pe,true,rd.page<nPages())},
-    {kind:'again',icon:'restart',label:tr('Restart'),click:()=>playFrom(ps,pe,true,rd.page<nPages())},
-    {kind:'speed',icon:rd.slow?'slow':'fast',label:tr(rd.slow?'Slow':'Normal'),click:()=>{ const was=player.run&&!part(), t=now(); if(was){ halt(); player.run=false; } rd.slow=!rd.slow; rd.pick[LESSON.id+':'+rd.page]=rd.slow; if(was) playFrom(t,pe,true); else readRail(); }}
-  ]);
+  listenRail({on,label:res?'Continue':'Read',
+    stop:()=>{ if(part()){ stopAll(); clearMarks(); } else pausePlay(); rd.halted=true; readRail(); },
+    play:()=>playFrom(res?player.pos:ps,pe,true,rd.page<nPages()),
+    again:()=>playFrom(ps,pe,true,rd.page<nPages()),
+    extra:[{kind:'speed',icon:rd.slow?'slow':'fast',label:tr(rd.slow?'Slow':'Normal'),click:()=>{ const was=player.run&&!part(), t=now(); if(was){ halt(); player.run=false; } rd.slow=!rd.slow; rd.pick[LESSON.id+':'+rd.page]=rd.slow; if(was) playFrom(t,pe,true); else readRail(); }}]});
 }
 
 function showGarage(){
@@ -3326,11 +3339,11 @@ Object.assign(WMM,{
     tl.call(()=>A('de-roar'),null,1.6).to(l,{scale:1.25,duration:.15,ease:'back.out(3)'},1.6).to(l,{x:3,duration:.05,yoyo:true,repeat:9},1.75).to(l,{scale:1,duration:.3},2.25); warcs(X,tl,1.65,.98,.6,1,2,'#fff',.09);
     [e,g,l].forEach((p,i)=>wjump(tl,p,2.6+i*.12,X.H*.15)); wcf(X,tl,2.8,.5,.3,14); },
 });
-['fApple','fBanana','fPizza','fCheese','fBread','fChoco','fIce','fCake','fClown','fDolphin','fElephant','fFish','fGoose','fDog','fHedge','fBoy','fCat','fLion','fMouse','fNose','fOrange','fSun','fPhone','fClock','fFather','fYacht','fSalad','fQuark','fWater','fZoo'].forEach(t=>WM_PARTS.add(t));
+['fApple','fBanana','fPizza','fCheese','fBread','fChoco','fIce','fCake','fClown','fDolphin','fElephant','fFish','fGoose','fDog','fHedge','fBoy','fCat','fLion','fMouse','fNose','fOrange','fSun','fPhone','fClock','fYacht','fSalad','fQuark','fWater','fZoo'].forEach(t=>WM_PARTS.add(t));
 Object.assign(WM_SFX,{fApple:['de-bite-crunch','de-yum'],fBanana:['de-bite-soft','de-yum'],fPizza:['de-bite-crisp','de-yum'],fCheese:['de-bite-soft','de-yum'],fBread:['de-bite-crisp','de-yum'],fChoco:['de-snap','de-bite-choc','de-yum'],fIce:['de-bite-soft','de-yum'],
   fCake:['de-blow','de-partyhorn','de-bday-cheer'],fClown:['de-clown-nose','de-clown-horns'],fDolphin:['de-fish-jump','de-dolphin-whistle','de-splash'],fElephant:['de-elephant-horn','de-splash','thud'],fFish:['de-fish-move','bubble'],fGoose:['step','de-goose'],fDog:['de-bark'],
   fHedge:['de-sniff','de-rustle','de-spring'],fBoy:['de-kid-cheer','boing'],fCat:['de-meow'],fLion:['de-roar'],fMouse:['de-mouse-squeak','whoosh'],fNose:['de-sniff','de-sneeze'],fOrange:['thud','de-drip','de-wand'],fSun:['de-sparkle-whoosh','de-chirp'],
-  fPhone:['de-toyphone','pop','click'],fClock:['de-tick','de-alarm-bell'],fFather:['flutter','de-wand'],fYacht:['de-waves','de-ship'],fSalad:['de-rustle','plop','de-yum'],fQuark:['de-stir','pop','de-yum'],fWater:['gulp','chime'],fZoo:['de-elephant-horn','boing','de-roar']});
+  fPhone:['de-toyphone','pop','click'],fClock:['de-tick','de-alarm-bell'],fYacht:['de-waves','de-ship'],fSalad:['de-rustle','plop','de-yum'],fQuark:['de-stir','pop','de-yum'],fWater:['gulp','chime'],fZoo:['de-elephant-horn','boing','de-roar']});
 
 // ===== German vocab batch 6 (2026-12-09, Ahmed's notes on batch 5): eat only the inside (peel/wrapper stay), lick+melt, knife salad, stir in the bowl, animals call first then walk off the screen on moving legs (no jumping), lion opens its mouth, clock hands turn then ring, orange wedge cut + squeezed, boy waves bye-bye and laughs, father kisses the boy (heart), yogurt spoonfuls lower the level
 Object.assign(WFX,{
@@ -3446,13 +3459,6 @@ Object.assign(WMM,{
       for(let k=0;k<3;k++){ const d=wfx(X,'heart','#ff7ab8',.17,.5,.05,5), tk=t+k*.08; tl.set(d,{opacity:.9,scale:.6},tk).to(d,{x:X.W*.12,y:X.H*.3,scale:.2,opacity:0,duration:.4,ease:'power1.in'},tk); } }
     tl.to(P,{rotation:-6,scaleY:1.06,duration:.35,ease:'power2.out'},1.9).call(()=>A('de-sneeze'),null,2.2).to(P,{rotation:6,scaleY:.92,duration:.08},2.25).to(P,{rotation:0,scaleY:1,duration:.4,ease:'elastic.out(1,.4)'},2.35)
       .to(fw,{rotation:-20,x:-X.W*.05,duration:.1,yoyo:true,repeat:3},2.25); wburst(X,tl,2.27,'drop',['#bfe6ff','#e6f6ff'],.3,.9,10,{a0:180,a1:300,sp:.4,s:.05,g:.2,dur:.7}); },
-  // father: leans to his son and kisses him: a kiss mark on the boy's cheek, a big heart rises
-  fFather(el,tl,A,X,id){ const ma=X.part(id,'ma',1), by=X.part(id,'by',2); wPivot(ma,wPv(id,'ma')); wPivot(by,wPv(id,'by'));
-    const ks=X.prop('../motion/parts/de-father/kiss.png',.72,.6,.12,'z-index:5'), ht=X.prop('../motion/parts/de-father/heart.png',.5,.25,.2,'z-index:6'); G.set([ks,ht],{opacity:0,scale:.2});
-    tl.to(ma,{rotation:14,x:X.W*.06,duration:.5,ease:'power2.inOut'},.1).to(by,{rotation:-5,duration:.5,ease:'power2.inOut'},.1).call(()=>A('de-kiss'),null,.55)
-      .to(ks,{opacity:1,scale:1,rotation:-15,duration:.25,ease:'back.out(3)'},.65).to(ma,{rotation:0,x:0,duration:.45,ease:'power2.inOut'},.9).to(by,{rotation:0,duration:.4},.9)
-      .call(()=>A('de-wand'),null,1.1).to(ht,{opacity:1,scale:1,y:-X.H*.15,duration:.6,ease:'back.out(2)'},1.1).to(ht,{scale:1.15,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},1.7).to([ht,ks],{opacity:0,duration:.4},2.8);
-    wrise(X,tl,1.3,'heart',['#ff6b8b','#ff9ab0'],.5,.3,4,{s:.07,h:.4,gap:.25,w:.4}); },
   // yogurt: the lid pops off, the spoon takes three spoonfuls (the yogurt level goes down each time), yum
   fJoghurt(el,tl,A,X,id){ const b=X.part(id,'base',1), y=X.part(id,'yog',2), ld=X.part(id,'lid',4); G.set(y,{clipPath:'ellipse(47.6% 9.2% at 50% 27.4%)'});
     const sp=X.prop('../motion/parts/de-joghurt/spoon.png',.4,-.45,.42,'z-index:6;transform-origin:20% 20%'), bl=wfx(X,'blob',null,.5,.25,.12,7); G.set(sp,{opacity:0,rotation:-30});
@@ -3465,7 +3471,7 @@ Object.assign(WMM,{
 WM_PARTS.add('fJoghurt');
 Object.assign(WM_SFX,{fBanana:['de-peel','de-bite-soft','de-yum'],fChoco:['de-unwrap','de-bite-choc','de-yum'],fIce:['de-slurp','de-yum'],fSalad:['de-chop2','de-rustle','plop','de-yum'],fQuark:['de-stir','de-yum'],
   fBoy:['flutter','de-kid-laugh'],fLion:['de-roar'],fClock:['de-tick','de-alarm-bell'],fElephant:['de-elephant','de-heavystep'],fGoose:['de-goose-honk','step'],fDog:['de-bark','step'],fOrange:['de-chop2','de-squeeze','de-yum'],
-  fNose:['de-sniff','de-sneeze'],fFather:['de-kiss','de-wand'],fJoghurt:['pop','de-clink','de-yum']});
+  fNose:['de-sniff','de-sneeze'],fJoghurt:['pop','de-clink','de-yum']});
 
 // ===== Opus own drawings approved by Ahmed 2026-12-09 (cake, chocolate, salad, lion, elephant, quark): motions on their own parts (data/motion/parts/own-*), picture = animated/<id>/still.png =====
 const oMk=(id,n)=>WM.pjv[id].marks[n];
@@ -3669,7 +3675,8 @@ function qGo(i,manual){   // manual = the child's own move (swipe, dot, star, ar
   w.dataset.type=s.type;
   { const old=$('.qmodel',w); if(old) old.remove(); }   // the paper's heading (Classroom / Homework / Weekly C) is no longer shown on any question
   $('.qex',w).textContent=s.ex?num(s.ex):'?'; $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
-    if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask();   // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
+    if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask(); $$('.deal-h',w).forEach(x=>x.parentNode.removeChild(x)); if(alIsDe()) deArLine($('.qhead',w),qBank(s).task,{mode:'in',cls:'deal-h'});   // the question head's Arabic translation (toggle ع, Ahmed 2026-12-10)
+  // RULE (Marwa 2026-11-05): every question header shows its number, or '?' when the book has none
   footPage(s.page); lnavPaint();
   qCur(i);
   if($('#lesson').classList.contains('qrail')){ $('#lesson').classList.remove('qrail'); window.mxQrail=null; setRail([]); }   // the side Listen / Stop button belongs to the 'together' page only
@@ -3712,13 +3719,13 @@ function deArTopInit(){ const sg=$('#lesson .sign'); if(!sg) return; let b=$('.d
   if(!b){ b=el('button','deain-top','ع'); b.type='button'; b.setAttribute('aria-label','Arabic translation'); b.onclick=()=>{ try{ localStorage.setItem('es.dear',deArOn()?'0':'1'); }catch(e){} deArPaint(); }; const f=$('.rpbtn',sg); if(f) sg.insertBefore(b,f); else sg.append(b); }
   b.hidden=!de; b.classList.toggle('on',deArOn()); document.body.classList.toggle('dear-on',de&&deArOn()); }
 { const m=$('#lessonMeta'); if(m) new MutationObserver(()=>setTimeout(deArTopInit,0)).observe(m,{childList:true,characterData:true,subtree:true}); setTimeout(deArTopInit,800); }
-function deArClear(root){ $$('.deal',root||document).forEach(x=>x.parentNode&&x.parentNode.removeChild(x)); }
+function deArClear(root){ $$('.deal:not(.deal-h)',root||document).forEach(x=>x.parentNode&&x.parentNode.removeChild(x)); }
 // an Arabic line (kept hidden by css until the toggle is on) with its own speaker; mode 'after' = a block after `host`, 'in' = appended inside `host`
 async function deArLine(host,texts,o){ o=o||{}; if(!alIsDe()) return null; const m=await deArLoad(), src=[].concat(texts).filter(x=>m[deArKey(x)]), list=src.map(x=>m[deArKey(x)]); if(!list.length||!host.isConnected) return null;
   const lab=o.lab?src.map(x=>({A:'أ:',B:'ب:'})[(String(x).match(/^([AB]):/)||[])[1]]||''):[];
   const d=el('div','deal'+(o.cls?' '+o.cls:'')); d.dir='rtl'; const p=el('p','deal-t'); p.textContent=list.map((x,k)=>(lab[k]?lab[k]+' ':'')+x.ar).join(' '); const s=el('button','qsay deal-s'); s.type='button'; s.setAttribute('aria-label','Arabic'); s.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; d.append(p,s);
   let tk=0; s.addEventListener('click',async e=>{ e.stopPropagation(); if(o.before) o.before(); const t=++tk; vStop(); s.classList.add('on'); for(const x of list){ if(t!==tk) break; await playFile('data/'+x.a).catch(()=>{}); } s.classList.remove('on'); });
-  if(o.cs){ const cs=getComputedStyle(host); d.style.fontSize=cs.fontSize; }
+  if(o.cls==='deal-h'){ d.dir='ltr'; p.dir='rtl'; }
   if(o.mode==='in') host.append(d); else host.after(d); return d; }
 const alDeSlug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const alWordSrc=w=>alIsDe()?`data/de-shared/q/${alDeSlug(String(w).replace(/^[^A-Za-zÄÖÜäöüß0-9']+|[^A-Za-zÄÖÜäöüß0-9']+$/g,''))}.mp3`:`data/en-shared/q/${alSlug(alClean(w))}.mp3`;
@@ -3995,10 +4002,24 @@ function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._s
 function qLinkUnify(bd){ const cards=$$('.qlkp:not(.tx),.qlkw.pw',bd), ims=cards.map(c=>$('img',c)).filter(Boolean), pad=16; if(!ims.length) return;
   if(ims.some(i=>!i.naturalWidth)){ Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>0):0)).then(()=>{ if(bd.isConnected){ qLinkUnify(bd); qLinkLines(); } }); return; }
   ims.forEach(i=>{ i.style.width=i.style.height=''; });
-  if(!ims.some(i=>/cpic=1/.test(i.src))) return;
+  if(!ims.some(i=>/cpic=1/.test(i.src))){ qLinkHug(bd,cards); return; }
   const sc=i=>/cpic=1/.test(i.src)?1:Math.min(1,260/Math.max(i.naturalWidth,i.naturalHeight));   // a plain picture = one unit, scaled like cpicMake scales a unit
-  let k=1; cards.forEach(c=>{ const i=$('img',c); if(i) k=Math.min(k,(c.clientWidth-pad)/(i.naturalWidth*sc(i)),(c.clientHeight-pad)/(i.naturalHeight*sc(i))); });
-  ims.forEach(i=>{ i.style.width=Math.floor(i.naturalWidth*sc(i)*k)+'px'; i.style.height=Math.floor(i.naturalHeight*sc(i)*k)+'px'; }); }
+  let k=2.5; cards.forEach(c=>{ const i=$('img',c), cl=qLinkCell(bd,c); if(i&&cl) k=Math.min(k,(cl.cw-6)/(i.naturalWidth*sc(i)),(cl.ch-6)/(i.naturalHeight*sc(i))); });   /* the unit may grow up to 2.5x (count pictures are small); the fullest card decides */
+  ims.forEach(i=>{ i.style.width=Math.floor(i.naturalWidth*sc(i)*k)+'px'; i.style.height=Math.floor(i.naturalHeight*sc(i)*k)+'px'; }); qLinkHug(bd,cards); }
+/* FRAMES HUG THE PICTURE (Ahmed 2026-12-10): every picture card of a connect board (pictures row/column AND picture-words) is exactly as big as its picture
+   (same border all round, no white gaps), the picture undistorted, sitting flush at the card's start (bottom row at the bottom, top row at the top, columns at their side).
+   The card's grid cell gives the room; the picture takes the biggest size of its own shape inside it. Called by qLinkUnify (every refresh / resize). */
+/* the room a picture card's grid cell gives (its row container minus gaps), before the card is sized */
+function qLinkCell(bd,c){ const row=c.parentElement, cols=bd.classList.contains('cols'), rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; if(!row) return null;
+  const R=row.getBoundingClientRect(), rs=getComputedStyle(row), n=row.children.length||1, gx=parseFloat(rs.columnGap)||0, gy=parseFloat(rs.rowGap)||0, pw=(parseFloat(rs.paddingLeft)||0)+(parseFloat(rs.paddingRight)||0), ph=(parseFloat(rs.paddingTop)||0)+(parseFloat(rs.paddingBottom)||0);
+  let cw=cols?R.width-pw:(R.width-pw-(n-1)*gx)/n-.75*rem, ch=cols?(R.height-ph-(n-1)*gy)/n:R.height-ph; return {cw:Math.min(cw,cols?cw:14*rem), ch:Math.min(ch,cols?9.5*rem:14*rem)}; }
+function qLinkHug(bd,cards){ cards.forEach(c=>{ c.style.width=c.style.height=''; c.classList.remove('hug'); delete c.dataset.hw; });
+  cards.forEach(c=>{ const i=$('img',c), cl=qLinkCell(bd,c); if(!i||!i.naturalWidth||!cl) return; const bw=parseFloat(getComputedStyle(c).borderTopWidth)||0, e=2*bw, {cw,ch}=cl;
+    const ex=/px/.test(i.style.width)?[parseFloat(i.style.width),parseFloat(i.style.height)]:null, a=ex?ex[0]/ex[1]:i.naturalWidth/i.naturalHeight;
+    let w=Math.max(8,cw-e), h=w/a; if(h>ch-e){ h=Math.max(8,ch-e); w=h*a; }
+    if(ex&&ex[0]<w){ w=ex[0]; h=ex[1]; }
+    c.dataset.hw=Math.round(w+e); c.dataset.hh=Math.round(h+e); });
+  cards.forEach(c=>{ if(!c.dataset.hw) return; c.style.width=c.dataset.hw+'px'; c.style.height=c.dataset.hh+'px'; c.style.maxHeight='none'; c.style.maxWidth='none'; c.classList.add('hug'); const i=$('img',c); i.style.width=i.style.height=''; }); }
 /* what a joined pair says: "full" (whole phrase) if given; else, when the partner has its own recording ("audio2"), the word then the partner; else the word */
 async function qLinkSay(it){ vStop(); const vr=vs.run; if(it.psrc){ for(const f of [it.src,it.psrc]){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; }   /* "paudio" = the picture's own word: a right join says the letter (with its harakah) then that word */ if(it.fullSrc&&it.fullSrc.length){ for(const f of it.fullSrc){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; } if(it.text2&&it.audio2&&it.src2&&it.src2!==it.src){ for(const f of [it.src,it.src2]){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; } return qSound(it.src,it.word); }
 async function qLinkTry(bd,s,a,b){
@@ -4169,9 +4190,8 @@ function ewSubjects(){
   return Object.keys(EW_SUBJ).filter(id=>ids.includes(id)).map(id=>COURSE.subjects.find(s=>s.id===id)).filter(s=>s&&s.lessons);
 }
 // the units of a subject as the words app shows them: only lessons that have a Words tab; unit name from the book's own unit names
-// a letter lesson shows the letter itself ("حرف ل" instead of "حرف اللام"), same as the curriculum app's map (js/map.js mapName)
-const EW_LETTERS={'الباء':'ب','اللام':'ل','السين':'س','النون':'ن','الراء':'ر','الفاء':'ف','الكاف':'ك','القاف':'ق','الياء':'ي','العين':'ع','الشين':'ش','الواو':'و','الهاء':'ه','الذال':'ذ','الظاء':'ظ','الزاي':'ز','الطاء':'ط','الصاد':'ص','الضاد':'ض','الثاء':'ث','الغين':'غ'};
-function ewLetterName(t){ const m=/^حرف\s+(\S+)$/.exec((t||'').trim()); return m?'حرف '+(EW_LETTERS[m[1]]||m[1]):t; }
+// letter-lesson map label = mapLabel() in core.js (letters only)
+function ewLetterName(t){ return t; }
 function ewUnits(s){
   const by={}; (s.lessons||[]).forEach(l=>{ if(l.tabs&&!l.tabs.includes('words')) return; if(/^(test|تقييم|اختبار)/i.test(l.title||l.planned||'')) return; (by[l.unit]=by[l.unit]||[]).push(l); });
   // display filter only (no lesson data is touched): a lesson with no word for this child is not shown, and a unit left empty goes with it
@@ -4572,7 +4592,7 @@ function ewtDraw(s){
   <button class="ewt-weak">الكلمات الضعيفة فقط</button>
   <div class="ewt-tree">${units.map(u=>`<section class="ew-unit ewt-unit" data-k="u${u.unit}"><div class="ew-utab ewt-pick" data-k="u${u.unit}" dir="${dir}"><span>${u.name}</span></div><div class="ew-ubody">`+u.lessons.map(l=>{
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson;
-    return `<div class="ew-lrow${L?'':' solo'}"><button class="ew-lsq ewt-pick${L?'':' soon'}" data-k="l${l.id}" ${L?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${dir}">${l.name}</span>${L?'':'<i>قريبًا</i>'}</button>`+
+    return `<div class="ew-lrow${L?'':' solo'}"><button class="ew-lsq ewt-pick${L?'':' soon'}" data-k="l${l.id}" ${L?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${dir}">${lessonTitleHTML(l.name)||l.name}</span>${L?'':'<i>قريبًا</i>'}</button>`+
       (L?`<div class="ew-words">${L.vocab.map(v=>`<button class="ew-wsq ewt-pick" data-k="w${v.key}" aria-label="${v.word}"><span class="ew-wimg">${v.img?`<img src="${v.img}" alt=""${/\.png$/i.test(v.img)?' class="cut"':''}>`:''}</span><b dir="${dir}">${v.word}</b></button>`).join('')}</div>`:'')+`</div>`; }).join('')+`</div></section>`).join('')}</div>
   <div class="ewt-go"><button class="ewt-start pill green"><b class="ewt-lbl">${learn?'ابدأ التعلم':'ابدأ الاختبار'}</b><small class="ewt-sum"></small></button></div>`;
   body.classList.toggle('ewt-ar',ar);

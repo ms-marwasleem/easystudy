@@ -71,7 +71,7 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 .ew-lsq,.ew-wsq{--sq:clamp(7rem,15vw,10.5rem);position:relative;width:var(--sq);height:var(--sq);flex:none;border-radius:var(--r-p9rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.4rem;box-sizing:border-box;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
 .ew-lsq{border:.19rem solid var(--words-ew-lsq-line);box-shadow:0 .18rem 0 var(--ew-teal-dk),0 .5rem .8rem var(--words-ew-lsq-shadow);color:var(--words-ew-lsq-text);background:var(--ew-teal) repeating-linear-gradient(-35deg,transparent 0 .32rem,var(--words-ew-lsq-bg) .32rem .46rem)}
 .ew-lnum{font-family:var(--f-title);font-weight:400;font-size:var(--fs-2p6rem);line-height:1;color:var(--words-ew-lnum-text);-webkit-text-stroke:.14rem var(--ew-ink);paint-order:stroke fill}
-.ew-lname{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-p95rem);line-height:1.1;color:var(--words-ew-lname-text);text-shadow:0 .08rem 0 var(--ew-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.ew-lname{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.12rem;line-height:1.1;color:var(--words-ew-lname-text);text-shadow:0 .08rem 0 var(--ew-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 .ew-lsq i{position:absolute;inset-inline:.3rem;bottom:.3rem;font-style:normal;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:var(--fs-p85rem);background:var(--words-ew-lsq-bg-2);color:var(--ew-ink);border-radius:var(--r-62rem);padding:0 .4rem}
 .ew-lsq.soon{opacity:.55;filter:saturate(.7);cursor:default}
 .ew-lsq:not(.soon):active,.ew-wsq:active{transform:translateY(.15rem)}
@@ -469,8 +469,9 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 }
 
 /* floating start button (Ahmed 2026-12-06): fixed to the bottom of the picking screen, the count lives inside it in small light grey, the label is bolder; the page keeps a safe space at the end so the last content is never covered */
-#ewTestBody{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
-#ewTestBody .ewt-go{position:sticky;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:20;margin:1rem auto 0;pointer-events:none}
-#ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(78%,18rem);padding-block:.45rem}
+/* (2026-12-10) a sticky bottom offset is measured from the scroller's CONTENT edge, so any padding-bottom on the scroller lifts the button off the bottom and leaves an empty band: the scroller keeps NO bottom padding, the button is the last item in the flow (so nothing is ever hidden under it) and sticks at the true bottom */
+#ewTestBody{padding-bottom:0}
+#ewTestBody .ewt-go{position:sticky;bottom:calc(.5rem + env(safe-area-inset-bottom));z-index:20;margin:.8rem auto 0;pointer-events:none}
+#ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(70%,16rem);min-height:0;padding-block:.2rem;line-height:1.1}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}

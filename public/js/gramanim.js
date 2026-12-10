@@ -109,9 +109,7 @@ window.gramAnim=function(cards){
   }
   const KINDS={sort:kSort,morph:kMorph,reveal:kReveal,pair:kPair,text:kText};
 
-  const rail=on=>{ if(!wrap.isConnected||tab!=='grammar') return; setRail([
-    on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ ++gen; vStop(); playing=false; rail(false); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>run(cur,true)},
-    {kind:'again',icon:'restart',label:tr('Restart'),click:()=>run(cur,true)}]); };
+  const rail=on=>{ if(!wrap.isConnected||tab!=='grammar') return; listenRail({on,label:'Read',stop:()=>{ ++gen; vStop(); playing=false; rail(false); },play:()=>run(cur,true)}); };
   const paint=()=>{ dots.innerHTML=''; cards.forEach((c,k)=>{ const d=el('button','gan-dot'+(k===cur?' on':'')+(done.has(k)?' ok':'')); d.setAttribute('aria-label',String(k+1)); d.addEventListener('click',()=>run(k,true)); dots.append(d); }); title.textContent=cards[cur].title||''; };
   async function run(i,auto){
     const g=++gen; vStop(); cur=i; box.className='gan-box'+(cards[i].anim.kind==='text'?' gt':''); paint(); playing=true; rail(true); carFrac(i/cards.length);

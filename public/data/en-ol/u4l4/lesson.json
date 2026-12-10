@@ -184,7 +184,8 @@
    "audio": {
     "word": "words/car.mp3",
     "ar": "../../ar-meanings/6fa36d1d11.mp3"
-   }
+   },
+   "anim": "g-car"
   },
   {
    "word": "key",

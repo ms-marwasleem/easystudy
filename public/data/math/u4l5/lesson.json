@@ -222,7 +222,8 @@
       ],
       "audio": "explain/s1-3.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Cats",
@@ -604,7 +605,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Birds",
@@ -994,7 +996,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "People",
@@ -1376,7 +1379,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try: ducks",
@@ -1561,7 +1565,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: red birds",
@@ -1779,7 +1784,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: flowers",
@@ -1990,7 +1996,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  },

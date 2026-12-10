@@ -305,7 +305,8 @@
       ],
       "audio": "../../math-ar-audio/74bc434f1d.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "الجملة والإجابة",
@@ -422,7 +423,8 @@
       ],
       "audio": "../../math-ar-audio/81e52f7496.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "استعدوا: البطاطس",
@@ -746,7 +748,8 @@
       ],
       "audio": "../../math-ar-audio/82f96bf350.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "استعدوا: الفراشات",
@@ -1064,7 +1067,8 @@
       ],
       "audio": "../../math-ar-audio/690877cfa4.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: السيارات",
@@ -1243,7 +1247,8 @@
       ],
       "audio": "../../math-ar-audio/6d3cb4da5d.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الزهور",
@@ -1402,7 +1407,8 @@
       ],
       "audio": "../../math-ar-audio/6d3cb4da5d.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

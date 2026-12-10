@@ -113,10 +113,50 @@
    ],
    "exams": [
     {
-     "id": "rev1",
-     "title": "Test",
-     "label": "Test",
-     "file": "data/en-al/exams/rev1/exam.json"
+     "id": "rev1-1",
+     "title": "Revision on Unit 1",
+     "label": "Revision",
+     "file": "data/en-al/exams/rev1/exam.json",
+     "only": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "rev1-2",
+     "title": "Model 1",
+     "label": "Model 1",
+     "file": "data/en-al/exams/rev1/exam.json",
+     "only": [
+      2
+     ]
+    },
+    {
+     "id": "rev1-3",
+     "title": "Model 2",
+     "label": "Model 2",
+     "file": "data/en-al/exams/rev1/exam.json",
+     "only": [
+      3
+     ]
+    },
+    {
+     "id": "rev1-4",
+     "title": "Model 3",
+     "label": "Model 3",
+     "file": "data/en-al/exams/rev1/exam.json",
+     "only": [
+      4
+     ]
+    },
+    {
+     "id": "rev1-5",
+     "title": "Model 4",
+     "label": "Model 4",
+     "file": "data/en-al/exams/rev1/exam.json",
+     "only": [
+      5
+     ]
     }
    ]
   },

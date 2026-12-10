@@ -227,7 +227,8 @@
       ],
       "audio": "explain/s1-4.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Warm Up: strings",
@@ -312,7 +313,8 @@
       ],
       "audio": "explain/s2-2.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: pencils",
@@ -397,7 +399,8 @@
       ],
       "audio": "explain/s3-2.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try: toothbrushes",
@@ -487,7 +490,8 @@
       ],
       "audio": "explain/s4-2.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: umbrellas",
@@ -577,7 +581,8 @@
       ],
       "audio": "explain/s5-2.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  },

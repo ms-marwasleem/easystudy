@@ -280,4 +280,5 @@ const PL = (base, n) => {
   };
 };
 W.eyes = PL(W.eye, 2);
+W.pencils = PL(W.pencil, 3);
 return W;})());

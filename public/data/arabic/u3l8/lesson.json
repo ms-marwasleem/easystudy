@@ -138,7 +138,8 @@
      "audio": "../../syl-ar/628-652.mp3"
     }
    ],
-   "har": "fatha"
+   "har": "fatha",
+   "anim": "g-gold"
   },
   {
    "word": "ذَقْن",
@@ -338,7 +339,8 @@
     }
    ],
    "har": "sukoon",
-   "school": "nour-el-ilm"
+   "school": "nour-el-ilm",
+   "anim": "g-seeds"
   },
   {
    "word": "جِذْع",

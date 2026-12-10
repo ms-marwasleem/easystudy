@@ -373,4 +373,19 @@ W.ant = {
     tl.to(sh, { x: 36, duration: 1.4, ease: 'power1.in' }, 2.5); for (let i = 0; i < 5; i++) tl.call(() => A('tiptap'), null, 2.55 + i * .28);
     return tl; }
 };
+// ===== PLURAL wrapper (Ahmed 2026-12-10: plural/dual word => plural figures). PL(base, n): n copies of the base figure (3 = triangle, 2 = side by side), each copy runs the base motion with a small delay; every copy plays the sound at a slightly different pitch. =====
+const PL = (base, n) => {
+  const lay = n === 2 ? [[2, 26, .68], [112, 26, .68]] : [[60, 0, .56], [0, 52, .56], [118, 52, .56]], dl = [0, .14, .07], rt = [0, 1.07, .94];
+  return {
+    svg: () => { const s = base.svg().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return `<svg viewBox="0 0 230 200" overflow="visible">` + lay.map(([x, y, k], i) => `<g class="plc" transform="translate(${x} ${y}) scale(${k})">${s}</g>`).join('') + `</svg>`; },
+    build(root, A) {
+      const m = gsap.timeline({ paused: true });
+      root.querySelectorAll('.plc').forEach((g, i) => { const px = { querySelector: s => s === 'svg' ? g : g.querySelector(s), querySelectorAll: s => g.querySelectorAll(s) };
+        const c = base.build(px, (nm, r) => A(nm, i ? (r || 1) * rt[i] : r)); c.paused(false); m.add(c, dl[i]); });
+      return m;
+    }
+  };
+};
+W.camels = PL(W.camel, 3);
+W.ants = PL(W.ant, 3);
 return W;})());

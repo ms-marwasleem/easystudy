@@ -146,7 +146,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "rabbit 2nd from the bottom",
@@ -244,7 +245,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "banana 2nd from the top",
@@ -342,7 +344,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "orange 1st from the bottom",
@@ -436,7 +439,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "tomato 3rd from the right",
@@ -541,7 +545,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "tomato 2nd from the top",
@@ -639,7 +644,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "corn 1st from the bottom",
@@ -733,7 +739,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "frog 3rd from the right",
@@ -838,7 +845,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

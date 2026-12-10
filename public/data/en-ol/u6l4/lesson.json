@@ -196,7 +196,8 @@
    "audio": {
     "word": "words/jam.mp3",
     "ar": "../../ar-meanings/051d8b79b7.mp3"
-   }
+   },
+   "anim": "g-jam"
   },
   {
    "word": "jar",
@@ -222,7 +223,8 @@
    "audio": {
     "word": "words/jar.mp3",
     "ar": "../../ar-meanings/6d352b0243.mp3"
-   }
+   },
+   "anim": "g-jar"
   },
   {
    "word": "jacket",
@@ -337,7 +339,8 @@
    "audio": {
     "word": "words/jeans.mp3",
     "ar": "../../ar-meanings/0caf8cd8e4.mp3"
-   }
+   },
+   "anim": "g-jeans"
   }
  ],
  "_note": "Book p117 (Uu: up unlock umbrella under) and p119 (Jj: jam jar jacket jellyfish jeans). Tracing and colouring skipped.",

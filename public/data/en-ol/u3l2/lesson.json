@@ -340,7 +340,8 @@
    "audio": {
     "word": "words/nail.mp3",
     "ar": "../../arabic/u2l4/words/mismar.mp3"
-   }
+   },
+   "anim": "g-nail"
   },
   {
    "word": "pencil",

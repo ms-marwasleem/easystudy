@@ -230,7 +230,8 @@
     "text": "الْقِرْدُ",
     "labelAudio": "words/lbl-singular.mp3",
     "audio": "words/m-qurud.mp3"
-   }
+   },
+   "anim": "g-monkeys"
   },
   {
    "word": "ثَعْلَب",

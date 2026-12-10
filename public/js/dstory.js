@@ -58,10 +58,22 @@ const dsDog=()=>`<g class="dsdg"><g class="dsbody">
   <circle cx="60" cy="-50" r="3.4" fill="#26211f"/><circle cx="40" cy="-60" r="5.5" fill="#fff"/><circle cx="41" cy="-60" r="3" fill="#26211f"/><ellipse class="mo" cx="55" cy="-38" rx="5" ry="6" fill="#e8776f"/></g></g>`;
 const DS_EX={
  egg:()=>`<g><path d="M-38,-4 Q-44,-40 -22,-50 L-14,-36 L-4,-52 L6,-36 L16,-52 Q40,-40 38,-4 Q0,14 -38,-4Z" fill="#f3efe6" stroke="#b9ad98" stroke-width="2"/><circle cx="-20" cy="-14" r="5" fill="#e98b32"/><circle cx="10" cy="-8" r="5" fill="#e98b32"/><circle cx="26" cy="-24" r="4" fill="#e98b32"/></g>`,
+ eggcrack:()=>`<g><path d="M-38,-4 Q-44,-40 -22,-50 L-14,-36 L-4,-52 L6,-36 L16,-52 Q40,-40 38,-4 Q0,14 -38,-4Z" fill="#f3efe6" stroke="#b9ad98" stroke-width="2"/><path d="M-12,-46 L-4,-32 L-14,-24 L-2,-12 L-10,-2" fill="none" stroke="#8a7a60" stroke-width="2.4" stroke-linejoin="round"/><circle cx="-24" cy="-14" r="5" fill="#e98b32"/><circle cx="16" cy="-8" r="5" fill="#e98b32"/><circle cx="28" cy="-24" r="4" fill="#e98b32"/></g>`,
+ eggbot:()=>`<g><path d="M-40,-6 Q-46,-22 -32,-28 L-22,-14 L-12,-30 L0,-14 L12,-30 L22,-14 L32,-28 Q46,-22 40,-6 Q0,16 -40,-6Z" fill="#f3efe6" stroke="#b9ad98" stroke-width="2"/><circle cx="-22" cy="-8" r="4.5" fill="#e98b32"/><circle cx="14" cy="-4" r="4.5" fill="#e98b32"/></g>`,
  shells:()=>`<g fill="#f3efe6" stroke="#b9ad98" stroke-width="1.5"><path d="M0,0 l16,-5 l8,7 l-14,5z"/><path d="M60,6 l14,-4 l6,6 l-12,4z"/><path d="M-40,8 l12,-6 l8,6 l-12,4z"/></g>`,
  spider:()=>`<g class="dsspi"><path d="M0,-60 V0" stroke="#555" stroke-width="1.5"/><circle r="5" fill="#222"/><path d="M-4,-2 l-9,-6 M-4,0 l-11,0 M-4,2 l-9,6 M4,-2 l9,-6 M4,0 l11,0 M4,2 l9,6" stroke="#222" stroke-width="1.6" fill="none"/></g>`
 };
+// Kursbuch Modul 2 (colours): footprint trail (first n paws), rainbow, storm window
+const DS_PAWC=['#d9363e','#f2d33a','#3f9a45','#2f7fc4','#ffffff','#f08a2c','#7a45a8','#9aa0a6'];
+const dsPaw=(n)=>()=>`<g stroke="#4a3a2a" stroke-width="1.6">`+DS_PAWC.slice(0,n).map((c,i)=>`<g transform="translate(${i*38},${i%2?6:-4})"><ellipse rx="17" ry="7.5" fill="${c}"/><path d="M14,-5 l7,-2 M16,0 l8,0 M14,5 l7,2" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/></g>`).join('')+`</g>`;
+for(let n=1;n<=8;n++) DS_EX['paws'+n]=dsPaw(n);
+DS_EX.rainbow=()=>['#d9363e','#f08a2c','#f2d33a','#3f9a45','#2f7fc4','#7a45a8'].map((c,i)=>`<path d="M${-120+i*10},0 A${120-i*10},${120-i*10} 0 0 1 ${120-i*10},0" fill="none" stroke="${c}" stroke-width="10.5"/>`).join('');
+DS_EX.storm=()=>`<g><rect x="150" y="16" width="70" height="80" fill="#3d4478"/><path d="M185,16 v80" stroke="#e8e0cf" stroke-width="3"/><path d="M194,22 l-16,34 h13 l-9,32 l24,-42 h-14 l10,-24z" fill="#f6dc4a"/></g>`;
 const DS_PROP={
+ shirtyellow:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#f2c82e" stroke="#b8921a" stroke-width="2" stroke-linejoin="round"/></g>`,
+ shirtwhite:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#ffffff" stroke="#8a8f96" stroke-width="2" stroke-linejoin="round"/></g>`,
+ shirtgrey:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#a7adb3" stroke="#6c7279" stroke-width="2" stroke-linejoin="round"/></g>`,
+ shirtorange:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#f08a2c" stroke="#b5601a" stroke-width="2" stroke-linejoin="round"/></g>`,
  shirtred:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#d9363e" stroke="#9c1f26" stroke-width="2" stroke-linejoin="round"/></g>`,
  shirtgreen:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#3f9a45" stroke="#276b2c" stroke-width="2" stroke-linejoin="round"/></g>`,
  yogurt:()=>`<g><path d="M-13,-8 h26 l-3,24 h-20z" fill="#fff" stroke="#9aa" stroke-width="2"/><rect x="-14" y="-12" width="28" height="6" rx="2" fill="#3b7fc4"/><circle cx="0" cy="5" r="5" fill="#f2c94c"/></g>`,
@@ -122,12 +134,12 @@ function qxDStory(box,q,s,run){
     const sc={el:el0,svg,tails,d:{girl:d.girl,dino:d.dino,dog:d.dog},bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); { const gs=el('button','qsay dsgs'); gs.type='button'; gs.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; gs.onclick=e=>{ e.stopPropagation(); pause(); qSound(R_Q(b.a),b.t); }; p.append(gs); deArLine(bub,b.t,{mode:'in',before:()=>pause(),cls:'deal-b'}); } });
     return sc; }
   const showB=(sc,n,on)=>{ const b=sc.item.beats[n], bub=sc.bubs[n]; sc.item.beats.forEach((o,k)=>{ if(k!==n&&o.who===b.who&&k<n){ sc.bubs[k].hidden=true; if(sc.bubs[k]._tail){ sc.bubs[k]._tail.remove(); sc.bubs[k]._tail=null; } } });   // one speech bubble per speaker at a time (the new line replaces that speaker's old one)
-     bub.hidden=false; if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } if(!bub._tail) tail(sc,b,bub); setTimeout(()=>{ if(typeof retail==='function') retail(); },420); };
+     bub.hidden=false; retail(); if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } };
   function paintDots(){ $$('i',dots).forEach((x,k)=>x.classList.toggle('on',k===i)); }
   function show(k,full){ const old=cur; i=k; const sc=build(k); sc.el.classList.add('in'); stageEl.append(sc.el); cur=sc; if(old){ old.el.classList.add('out'); setTimeout(()=>old.el.remove(),420); } paintDots();
     if(full) sc.item.beats.forEach((_,n)=>showB(sc,n,false)); setTimeout(()=>sc.item.beats.forEach((b,n)=>{ const bb=sc.bubs[n]; if(!bb.hidden&&bb._tail) { bb._tail.remove(); bb._tail=null; tail(sc,b,bb); } }),60); lnavPaint&&lnavPaint(); }
   const talk=(who,on)=>{ if(!cur) return; const g=$('.dsc-'+who,cur.svg); if(g) g.classList.toggle('talk',on); const o=who==='girl'?'dino':'girl', og=$('.dsc-'+o,cur.svg); if(og) og.classList.remove('talk'); };
-  const paintRail=()=>{ if(!wrap.isConnected) return; setRail([playing?{kind:'stop',icon:'stop',label:tr('Pause'),click:pause}:{kind:'go',icon:'play',label:tr('Listen'),click:()=>play()},{kind:'again',icon:'restart',label:tr('Again'),click:again}]); };
+  const paintRail=()=>{ if(!wrap.isConnected) return; listenRail({on:playing,stop:pause,play:()=>play(),again}); };
   function pause(){ ++tok; vStop(); playing=false; talk('girl',false); talk('dino',false); paintRail(); }
   function again(){ ++tok; vStop(); done=false; bi=0; show(0,false); play(true); }
   async function play(fresh){ const t=++tok; vStop(); playing=true; paintRail(); if(done){ done=false; i=0; bi=0; show(0,false); }
@@ -139,7 +151,13 @@ function qxDStory(box,q,s,run){
     playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar(); }
   q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
   wrap.addEventListener('pointerdown',e=>{ if(e.target.closest('.alw')) return; },true);
-  const retail=()=>{ if(cur) cur.bubs.forEach((bb,n)=>{ if(!bb.hidden){ bb.style.top=cur.item.beats[n].at[1]+'%'; const er=cur.el.getBoundingClientRect(), br=bb.getBoundingClientRect(); let dy=0; if(br.top<er.top+10) dy=er.top+10-br.top; else if(br.bottom>er.bottom-10) dy=er.bottom-10-br.bottom; if(dy) bb.style.top='calc('+cur.item.beats[n].at[1]+'% + '+Math.round(dy)+'px)'; } if(bb._tail){ bb._tail.remove(); bb._tail=null; tail(cur,cur.item.beats[n],bb); } }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
+  const retail=()=>{ if(!cur) return; const W=cur.el.clientWidth,H=cur.el.clientHeight; if(!W) return; const M=6;   // ONE layout for every bubble: inside the picture from the first frame, never overlapping (Arabic lines make them taller; if they cannot fit, the text shrinks a little)
+    const place=()=>{ const placed=[]; cur.bubs.forEach((bb,n)=>{ if(bb.hidden) return; const a=cur.item.beats[n].at, w=bb.offsetWidth, h=bb.offsetHeight; let cx=a[0]/100*W, cy=a[1]/100*H; const clamp=()=>{ cx=Math.min(Math.max(cx,w/2+M),W-w/2-M); cy=Math.min(Math.max(cy,h/2+M),H-h/2-M); }; clamp();
+        for(let g=0;g<4;g++) placed.forEach(p=>{ const dx=(w+p.w)/2+M-Math.abs(cx-p.cx), dy=(h+p.h)/2+M-Math.abs(cy-p.cy); if(dx>0&&dy>0){ const ny=cy>=p.cy?p.cy+(p.h+h)/2+M:p.cy-(p.h+h)/2-M, nx=cx>=p.cx?p.cx+(p.w+w)/2+M:p.cx-(p.w+w)/2-M, okY=ny-h/2>=M&&ny+h/2<=H-M, okX=nx-w/2>=M&&nx+w/2<=W-M; if(okY&&(!okX||dy<=dx)) cy=ny; else if(okX) cx=nx; else cy=cy>=p.cy?H-h/2-M:h/2+M; } });
+        clamp(); placed.push({cx,cy,w,h}); bb.style.left=cx+'px'; bb.style.top=cy+'px'; bb.style.maxWidth=''; });
+      return placed.some((p,i)=>placed.some((o,j)=>j<i&&Math.abs(p.cx-o.cx)<(p.w+o.w)/2&&Math.abs(p.cy-o.cy)<(p.h+o.h)/2)); };
+    for(const k of [1,.92,.84,.76,.68,.6]){ cur.el.style.setProperty('--dsk',k); if(!place()) break; }
+    cur.bubs.forEach((bb,n)=>{ if(bb._tail){ bb._tail.remove(); bb._tail=null; } if(!bb.hidden) tail(cur,cur.item.beats[n],bb); }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
   $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>play(true);
 }
 QM.dstory={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxDStory};

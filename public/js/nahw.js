@@ -150,9 +150,7 @@ window.showNahw=function(){
   $('#lesson').classList.remove('story');
   const host=el('div','scene xhost nhhost'); stage.append(host);
   const i=rd.page-1, np=nPages(), done=np_done[LESSON.id]=np_done[LESSON.id]||{}; let playing=false;
-  const rail=on=>{ playing=on; if(!host.isConnected||tab!=='read') return; setRail([
-      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; rd.slideAuto=false; x.stop(); rail(false); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; rd.slideAuto=true; go(rd.page-1); }},
-      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; rd.slideAuto=true; go(rd.page-1); }}]); };
+  const rail=on=>{ playing=on; if(!host.isConnected||tab!=='read') return; listenRail({on,label:'Read',stop:()=>{ rd.auto=false; rd.slideAuto=false; x.stop(); rail(false); },play:()=>{ rd.auto=true; rd.slideAuto=true; go(rd.page-1); }}); };
   if(typeof vStop==='function') vStop();
   const x=Nahw.mount(host,LESSON.nahw,{base:LESSON.base,play:u=>{ if(typeof vStop==='function') vStop(); return playFile(u); },stop:()=>{ if(typeof vStop==='function') vStop(); },
     onDone:k=>{ rail(false); done[k]=1; carFrac((k+1)/np); if(Object.keys(done).length>=np) award(LESSON.id,'read');

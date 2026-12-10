@@ -79,7 +79,8 @@
       ],
       "audio": "explain/n0-2.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Tools",
@@ -172,7 +173,8 @@
       ],
       "audio": "explain/n1-4.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Fold the paper",
@@ -246,7 +248,8 @@
       ],
       "audio": "explain/n2-3.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "5 pencils",
@@ -474,7 +477,8 @@
       ],
       "gap": 1300
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "3 pencils",
@@ -632,7 +636,8 @@
       ],
       "gap": 1300
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "5 > 3",
@@ -811,7 +816,8 @@
       ],
       "audio": "explain/n5-4.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Tapes",
@@ -1110,7 +1116,8 @@
       ],
       "audio": "explain/n6-8.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

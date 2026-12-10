@@ -39,9 +39,8 @@ function ewSubjects(){
   return Object.keys(EW_SUBJ).filter(id=>ids.includes(id)).map(id=>COURSE.subjects.find(s=>s.id===id)).filter(s=>s&&s.lessons);
 }
 // the units of a subject as the words app shows them: only lessons that have a Words tab; unit name from the book's own unit names
-// a letter lesson shows the letter itself ("حرف ل" instead of "حرف اللام"), same as the curriculum app's map (js/map.js mapName)
-const EW_LETTERS={'الباء':'ب','اللام':'ل','السين':'س','النون':'ن','الراء':'ر','الفاء':'ف','الكاف':'ك','القاف':'ق','الياء':'ي','العين':'ع','الشين':'ش','الواو':'و','الهاء':'ه','الذال':'ذ','الظاء':'ظ','الزاي':'ز','الطاء':'ط','الصاد':'ص','الضاد':'ض','الثاء':'ث','الغين':'غ'};
-function ewLetterName(t){ const m=/^حرف\s+(\S+)$/.exec((t||'').trim()); return m?'حرف '+(EW_LETTERS[m[1]]||m[1]):t; }
+// letter-lesson map label = mapLabel() in core.js (letters only)
+function ewLetterName(t){ return t; }
 function ewUnits(s){
   const by={}; (s.lessons||[]).forEach(l=>{ if(l.tabs&&!l.tabs.includes('words')) return; if(/^(test|تقييم|اختبار)/i.test(l.title||l.planned||'')) return; (by[l.unit]=by[l.unit]||[]).push(l); });
   // display filter only (no lesson data is touched): a lesson with no word for this child is not shown, and a unit left empty goes with it

@@ -204,7 +204,7 @@
   },
   {
    "word": "أُمِّي",
-   "img": "../../pics/fam-mum.jpg",
+   "img": "../../pics/mother.png",
    "audio": {
     "word": "../u1l1/words/ummi-h.mp3"
    },
@@ -217,11 +217,12 @@
      "t": "مِّي",
      "audio": "../../syl-ar/645-650-651-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-mother"
   },
   {
    "word": "أَبِي",
-   "img": "../../pics/fam-dad.jpg",
+   "img": "../../pics/father.png",
    "audio": {
     "word": "../u4l1/q/h-abi.mp3"
    },
@@ -234,7 +235,8 @@
      "t": "بِي",
      "audio": "../../syl-ar/628-650-64a.mp3"
     }
-   ]
+   ],
+   "anim": "de-father"
   },
   {
    "word": "أَخِي",

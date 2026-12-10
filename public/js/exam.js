@@ -14,8 +14,8 @@ const xNorm=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0
 async function openExam(lesson,ex,_ok){
   if(!_ok&&lockGuard(lesson,()=>openExam(lesson,ex,1))) return;   // js/coins.js
   stopAll(); vStop(); busy(true);
-  let d; try{ X.base=new URL(ex.file,location.href).href; d=await get(ex.file); if(ex.only) d={...d,pages:(d.pages||[]).filter((_,i)=>ex.only.includes(i))}; }catch(e){ busy(false); message('Oops!','This paper did not load. Check the internet and try again.'); return; }
-  await vpLoad(isAr()||d.lang==='de'?null:new URL('.',X.base).href);
+  let d; try{ X.base=new URL(ex.file||'',location.href).href; d=ex.data||await get(ex.file); if(ex.only&&!ex.data) d={...d,pages:(d.pages||[]).filter((_,i)=>ex.only.includes(i))}; }catch(e){ busy(false); message('Oops!','This paper did not load. Check the internet and try again.'); return; }
+  await vpLoad(isAr()||d.lang==='de'||d.virtual?null:new URL('.',X.base).href);   // a custom test (d.virtual, js/custom-test.js) has no voice pack: its recorded clips are on each question
   X.d=d; X.lesson=lesson; X.title=ex.title||d.title||'Exam'; X.qs=[]; X.pages=[]; X.links=[]; X.run++;
   const root=$('#xPages'); root.innerHTML='';
   (d.pages||[]).forEach((pg,i)=>root.append(xPage(pg,i,d)));

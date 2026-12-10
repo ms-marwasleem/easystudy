@@ -62,7 +62,7 @@ function drawSettings(){ $('#u-grade').innerHTML=GRADES.map(g=>`<option value="$
   $('#c-wa').value=S.whatsapp||''; $('#c-email').value=S.adminEmail||''; $('#s-name').value=B.name||''; $('#s-link').value=B.link||'';
   $('#c-shareText').value=C.shareText||''; $('#c-shareUrl').value=C.shareUrl||'';
   $('#s-on').checked=!!B.on; $('#p-on').checked=S.promoOn!==false;
-  $('#f-count').value=S.access.free.count; drawPrices(); drawFreePer(); drawCurr(); drawSchools();
+  $('#f-count').value=S.access.free.count; drawPrices(); drawFreePer(); drawCurr(); drawSchools(); drawWa();
 }
 // curricula on/off (S.currOff[id]=true = closed in the signup / student step)
 function drawCurr(){ const box=$('#curr-on'); box.innerHTML=CTYPES.map(t=>`<div class="row" data-t="${t.id}"><b class="nm">${esc(t.id==='private'?'لغات':t.ar)}</b><label class="sw"><input type="checkbox"${S.currOff[t.id]?'':' checked'}><span></span> متاح</label></div>`).join('');
@@ -97,6 +97,14 @@ $('#c-wa').addEventListener('input',e=>{ S.whatsapp=e.target.value.trim(); mark(
 $('#c-email').addEventListener('input',e=>{ S.adminEmail=e.target.value.trim(); mark(); });
 $('#s-name').addEventListener('input',e=>{ S.subs.name=e.target.value; mark(); });
 $('#s-link').addEventListener('input',e=>{ S.subs.link=e.target.value.trim(); mark(); });
+/* WhatsApp texts (2026-12-10): S.waTexts {perm,invite,school}; empty/missing = the app's own default (WA_DEF in js/coins.js, copied here) */
+const WA_FIELDS=[['perm','طلب السماح من المدرسة','برجاء السماح لى باستخدام المدرسة على {app} :\n{link}','{app} اسم التطبيق · {link} لينك التطبيق · {school} اسم المدرسة'],
+ ['invite','دعوة مدرسة','اشتركوا لنا في التطبيق ده عشان الأولاد تستفيد\n{link}','{link} لينك التطبيق'],
+ ['school','طلب إضافة مدرسة (بيوصل لواتساب الإدارة)','طلب إضافة مدرسة لتطبيق easy study\n\nاسم المدرسة: {school}\nاسم المسؤول: {who}\nوظيفة المسؤول: {job}\nرقم المسؤول: {tel}','{school} اسم المدرسة · {who} اسم المسؤول · {job} الوظيفة · {tel} الرقم']];
+function drawWa(){ const box=$('#wa-list'); if(!box) return; S.waTexts=S.waTexts||{};
+  box.innerHTML=WA_FIELDS.map(([k,t,d,h])=>`<label class="wide">${esc(t)} <small dir="auto">(${esc(h)})</small><textarea rows="${k==='school'?6:3}" data-wa="${k}">${esc(S.waTexts[k]!=null&&S.waTexts[k]!==''?S.waTexts[k]:d)}</textarea><button type="button" class="ghost" data-war="${k}">الرجوع للأصلي</button></label>`).join('');
+  $$('[data-wa]',box).forEach(x=>x.addEventListener('input',()=>{ const d=WA_FIELDS.find(f=>f[0]===x.dataset.wa)[2]; if(x.value.trim()===''||x.value===d) delete S.waTexts[x.dataset.wa]; else S.waTexts[x.dataset.wa]=x.value; mark(); }));
+  $$('[data-war]',box).forEach(b=>b.addEventListener('click',()=>{ delete S.waTexts[b.dataset.war]; mark(); drawWa(); })); }
 $('#c-shareText').addEventListener('input',e=>{ S.coins.shareText=e.target.value; mark(); });
 $('#c-shareUrl').addEventListener('input',e=>{ S.coins.shareUrl=e.target.value; mark(); });
 $('#f-count').addEventListener('input',e=>{ S.access.free.count=+e.target.value||0; mark(); drawFreePer(); });

@@ -278,7 +278,8 @@
       ],
       "audio": "../../math-ar-audio/90e5ca0247.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "4 − 1 = 3",
@@ -482,7 +483,8 @@
       ],
       "audio": "../../math-ar-audio/2fce33f001.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "أي صورة؟",
@@ -894,7 +896,8 @@
       ],
       "audio": "../../math-ar-audio/b8355f9d1c.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "4 − 3",
@@ -1080,7 +1083,8 @@
       ],
       "audio": "../../math-ar-audio/5306da28f4.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "5 − 2",
@@ -1277,7 +1281,8 @@
       ],
       "audio": "../../math-ar-audio/2317a98995.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "10 − 1",
@@ -1533,7 +1538,8 @@
       ],
       "audio": "../../math-ar-audio/44fb1e1601.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: أي صورة؟",
@@ -1742,7 +1748,8 @@
       ],
       "audio": "../../math-ar-audio/90200a24cb.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 2 − 1",
@@ -1832,7 +1839,8 @@
       ],
       "audio": "../../math-ar-audio/d340de92d3.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 5 − 3",
@@ -1948,7 +1956,8 @@
       ],
       "audio": "../../math-ar-audio/d13ce2ea59.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 7 − 2",
@@ -2079,7 +2088,8 @@
       ],
       "audio": "../../math-ar-audio/dbb2001730.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 8 − 4",
@@ -2220,7 +2230,8 @@
       ],
       "audio": "../../math-ar-audio/aee8a6366b.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 10 − 2",
@@ -2375,7 +2386,8 @@
       ],
       "audio": "../../math-ar-audio/a6b9bf469f.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 10 − 8",
@@ -2536,7 +2548,8 @@
       ],
       "audio": "../../math-ar-audio/62dc020d2f.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

@@ -416,6 +416,194 @@
   },
   {
    "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 7,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "happy"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "egg",
+       "x": 95,
+       "y": 262,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Lalalalala.",
+       "a": "../../de-shared/q/lalalalala.mp3",
+       "at": [
+        56,
+        12
+       ],
+       "m": {
+        "girl": "happy"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "wow"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "eggcrack",
+       "x": 95,
+       "y": 262,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Oh!",
+       "a": "../../de-shared/q/oh.mp3",
+       "at": [
+        56,
+        12
+       ],
+       "m": {
+        "girl": "wow"
+       },
+       "g": {
+        "girl": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "sit": 1,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "eggbot",
+       "x": 95,
+       "y": 266,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Hallo.",
+       "a": "../../de-shared/q/hallo.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Hallo.",
+       "a": "../../de-shared/q/hallo.mp3",
+       "at": [
+        62,
+        11
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "bedroom",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 100,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "shells",
+       "x": 60,
+       "y": 272,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Hallo.",
+       "a": "../../de-shared/q/hallo.mp3",
+       "at": [
+        62,
+        11
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Hallo.",
+       "a": "../../de-shared/q/hallo.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
    "task": "Dialog 1",
    "taskAudio": "../../de-shared/q/dialog-1.mp3",
    "book": "lesson",
@@ -570,6 +758,407 @@
         "girl": "offer"
        }
       }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu.",
+   "taskAudio": "../../de-shared/q/hoer-zu.mp3",
+   "book": "lesson",
+   "page": 11,
+   "grp": "lied",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Guten Morgen.",
+       "a": "../../de-shared/q/guten-morgen.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Guten Morgen.",
+       "a": "../../de-shared/q/guten-morgen.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "wow"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Wer bist du?",
+       "a": "../../de-shared/q/wer-bist-du.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "wow",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Wer bist du?",
+       "a": "../../de-shared/q/wer-bist-du.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "wow",
+        "girl": "wow"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "happy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich bin Jana.",
+       "a": "../../de-shared/q/ich-bin-jana.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 300,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 95,
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Hallo. Hallo.",
+       "a": "../../de-shared/q/hallo-hallo.mp3",
+       "at": [
+        62,
+        12
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "wave"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Hallo. Hallo.",
+       "a": "../../de-shared/q/hallo-hallo.mp3",
+       "at": [
+        30,
+        13
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Wer spricht? Hör zu und zeig in 1.",
+   "taskAudio": "../../de-shared/q/wer-spricht-hoer-zu-und-zeig-in-1.mp3",
+   "book": "bq",
+   "page": 8,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Wer bist du?",
+     "ask": "Wer sagt: Wer bist du?",
+     "askAudio": "../../de-shared/q/ask-da050a662d.mp3",
+     "scene": "../../pics/de-k1-sp-a.jpg",
+     "hot": [
+      [
+       51,
+       0,
+       32,
+       95
+      ]
+     ]
+    },
+    {
+     "word": "Ich bin Dino.",
+     "ask": "Wer sagt: Ich bin Dino?",
+     "askAudio": "../../de-shared/q/ask-3f8ce85390.mp3",
+     "scene": "../../pics/de-k1-sp-a.jpg",
+     "hot": [
+      [
+       6,
+       34,
+       31,
+       52
+      ]
+     ]
+    },
+    {
+     "word": "Und du?",
+     "ask": "Wer sagt: Und du?",
+     "askAudio": "../../de-shared/q/ask-f4d410e28a.mp3",
+     "scene": "../../pics/de-k1-sp-b.jpg",
+     "hot": [
+      [
+       19,
+       14,
+       22,
+       42
+      ]
+     ]
+    },
+    {
+     "word": "Ich bin Jana.",
+     "ask": "Wer sagt: Ich bin Jana?",
+     "askAudio": "../../de-shared/q/ask-dbb28d15f6.mp3",
+     "scene": "../../pics/de-k1-sp-b.jpg",
+     "hot": [
+      [
+       66,
+       6,
+       33,
+       84
+      ]
+     ]
+    },
+    {
+     "word": "Hallo, Jana.",
+     "ask": "Wer sagt: Hallo, Jana?",
+     "askAudio": "../../de-shared/q/ask-0ae10db675.mp3",
+     "scene": "../../pics/de-k1-sp-c.jpg",
+     "hot": [
+      [
+       12,
+       40,
+       29,
+       54
+      ]
+     ]
+    },
+    {
+     "word": "Hallo, Dino.",
+     "ask": "Wer sagt: Hallo, Dino?",
+     "askAudio": "../../de-shared/q/ask-e41d0d24f7.mp3",
+     "scene": "../../pics/de-k1-sp-d.jpg",
+     "hot": [
+      [
+       45,
+       0,
+       50,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "task": "Wer spricht miteinander? Hör zu und verbinde.",
+   "taskAudio": "../../de-shared/q/wer-spricht-miteinander-hoer-zu-und-verbinde.mp3",
+   "book": "bq",
+   "page": 8,
+   "ex": 3,
+   "items": [
+    {
+     "word": "Ritter und Dino",
+     "wpic": "../../pics/de-k1-v-ritter.jpg",
+     "pic": "../../pics/de-k1-v-dino-tor.jpg"
+    },
+    {
+     "word": "Jana und Dino",
+     "wpic": "../../pics/de-k1-v-jana.jpg",
+     "pic": "../../pics/de-k1-v-dino-nah.jpg"
+    },
+    {
+     "word": "Junge und Dino",
+     "wpic": "../../pics/de-k1-v-junge.jpg",
+     "pic": "../../pics/de-k1-v-dino-busch.jpg"
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "task": "Welches Bild passt? Hör zu und wähle.",
+   "taskAudio": "../../de-shared/q/welches-bild-passt-hoer-zu-und-waehle.mp3",
+   "book": "bq",
+   "page": 10,
+   "ex": 1,
+   "items": [
+    {
+     "word": "Guten Morgen",
+     "pic": "../../pics/de-k1-g-bett.jpg",
+     "options": [
+      "Guten Morgen",
+      "Hallo",
+      "Tschüss"
+     ],
+     "answer": 0,
+     "audio": "../../de-shared/q/guten-morgen.mp3",
+     "askAudio": "../../de-shared/q/ask-626eeb457f.mp3"
+    },
+    {
+     "word": "Hallo",
+     "pic": "../../pics/de-k1-g-klasse.jpg",
+     "options": [
+      "Guten Morgen",
+      "Hallo",
+      "Tschüss"
+     ],
+     "answer": 1,
+     "audio": "../../de-shared/q/hallo.mp3",
+     "askAudio": "../../de-shared/q/ask-626eeb457f.mp3"
+    },
+    {
+     "word": "Tschüss",
+     "pic": "../../pics/de-k1-g-tuer.jpg",
+     "options": [
+      "Guten Morgen",
+      "Hallo",
+      "Tschüss"
+     ],
+     "answer": 2,
+     "audio": "../../de-shared/q/tschuess.mp3",
+     "askAudio": "../../de-shared/q/ask-626eeb457f.mp3"
+    }
+   ]
+  },
+  {
+   "type": "tap",
+   "task": "Hör zu, sprich nach und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-zeig-mit.mp3",
+   "book": "bq",
+   "page": 10,
+   "ex": 2,
+   "items": [
+    {
+     "word": "Hallo",
+     "ask": "Wo ist Hallo?",
+     "askAudio": "../../de-shared/q/ask-66e8fa8306.mp3",
+     "scene": "../../pics/de-k1-g-vier.jpg",
+     "hot": [
+      [
+       0,
+       0,
+       23,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Guten Morgen",
+     "ask": "Wo ist Guten Morgen?",
+     "askAudio": "../../de-shared/q/ask-5a2322ca8b.mp3",
+     "scene": "../../pics/de-k1-g-vier.jpg",
+     "hot": [
+      [
+       25,
+       0,
+       22,
+       100
+      ]
+     ]
+    },
+    {
+     "word": "Tschüss",
+     "ask": "Wo ist Tschüss?",
+     "askAudio": "../../de-shared/q/ask-a211dd9d97.mp3",
+     "scene": "../../pics/de-k1-g-vier.jpg",
+     "hot": [
+      [
+       49,
+       0,
+       24,
+       100
+      ],
+      [
+       75,
+       0,
+       25,
+       100
+      ]
      ]
     }
    ]

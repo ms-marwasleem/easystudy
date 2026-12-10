@@ -188,7 +188,8 @@
       "gap": 900,
       "audio": "explain/v8-84a699d44b.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "8 o'clock",
@@ -231,7 +232,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "half past 8",
@@ -285,7 +287,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "1 o'clock",
@@ -328,7 +331,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "half past 5",
@@ -382,7 +386,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try 1: 4 o'clock",
@@ -428,7 +433,8 @@
       "audio": "explain/v8-4f32707c48.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 2: half past 2",
@@ -474,7 +480,8 @@
       "audio": "explain/v8-07c7cd6064.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 3: 9 o'clock",
@@ -520,7 +527,8 @@
       "audio": "explain/v8-2f611ac487.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 4: draw 3 o'clock",
@@ -557,7 +565,8 @@
       "audio": "explain/v8-8a04f448bf.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 5: draw half past 1",
@@ -594,7 +603,8 @@
       "audio": "explain/v8-c410449e38.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 6: draw half past 6",
@@ -631,7 +641,8 @@
       "audio": "explain/v8-c410449e38.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  },

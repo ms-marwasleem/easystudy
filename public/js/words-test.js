@@ -20,7 +20,7 @@ function ewtDraw(s){
   <button class="ewt-weak">الكلمات الضعيفة فقط</button>
   <div class="ewt-tree">${units.map(u=>`<section class="ew-unit ewt-unit" data-k="u${u.unit}"><div class="ew-utab ewt-pick" data-k="u${u.unit}" dir="${dir}"><span>${u.name}</span></div><div class="ew-ubody">`+u.lessons.map(l=>{
     const L=l.open&&EW.les[l.id], num=ar?ewN(l.lesson):l.lesson;
-    return `<div class="ew-lrow${L?'':' solo'}"><button class="ew-lsq ewt-pick${L?'':' soon'}" data-k="l${l.id}" ${L?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${dir}">${l.name}</span>${L?'':'<i>قريبًا</i>'}</button>`+
+    return `<div class="ew-lrow${L?'':' solo'}"><button class="ew-lsq ewt-pick${L?'':' soon'}" data-k="l${l.id}" ${L?'':'disabled'}><b class="ew-lnum">${num}</b><span class="ew-lname" dir="${dir}">${lessonTitleHTML(l.name)||l.name}</span>${L?'':'<i>قريبًا</i>'}</button>`+
       (L?`<div class="ew-words">${L.vocab.map(v=>`<button class="ew-wsq ewt-pick" data-k="w${v.key}" aria-label="${v.word}"><span class="ew-wimg">${v.img?`<img src="${v.img}" alt=""${/\.png$/i.test(v.img)?' class="cut"':''}>`:''}</span><b dir="${dir}">${v.word}</b></button>`).join('')}</div>`:'')+`</div>`; }).join('')+`</div></section>`).join('')}</div>
   <div class="ewt-go"><button class="ewt-start pill green"><b class="ewt-lbl">${learn?'ابدأ التعلم':'ابدأ الاختبار'}</b><small class="ewt-sum"></small></button></div>`;
   body.classList.toggle('ewt-ar',ar);

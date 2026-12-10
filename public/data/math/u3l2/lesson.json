@@ -243,7 +243,8 @@
       ],
       "audio": "explain/s1-6.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Sentence and answer",
@@ -334,7 +335,8 @@
       ],
       "audio": "explain/s2-4.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Warm Up: pencils",
@@ -569,7 +571,8 @@
       ],
       "audio": "explain/s3-6.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: cats",
@@ -848,7 +851,8 @@
       ],
       "audio": "explain/s4-6.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try: fish",
@@ -970,7 +974,8 @@
       ],
       "audio": "explain/s5-6.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: cars",
@@ -1104,7 +1109,8 @@
       ],
       "audio": "explain/s6-6.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

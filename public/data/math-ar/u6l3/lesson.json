@@ -168,7 +168,8 @@
       ],
       "audio": "../../math-ar-audio/e3a641245f.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "البطيخ: 5 مقابل 6",
@@ -298,7 +299,8 @@
       ],
       "audio": "../../math-ar-audio/e0c66d11d0.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "نفس العدد: البرتقال",
@@ -352,7 +354,8 @@
       "gap": 1000,
       "audio": "../../math-ar-audio/f193da2235.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "النجوم: 8 مقابل 5",
@@ -490,7 +493,8 @@
       ],
       "audio": "../../math-ar-audio/37ab178067.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "نفس العدد: المربعات",
@@ -544,7 +548,8 @@
       "gap": 1000,
       "audio": "../../math-ar-audio/5dcbaef967.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "القلوب: 4 مقابل 5",
@@ -666,7 +671,8 @@
       ],
       "audio": "../../math-ar-audio/af1d45a641.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المثلثات: 6 مقابل 5",
@@ -796,7 +802,8 @@
       ],
       "audio": "../../math-ar-audio/351d05ed4c.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

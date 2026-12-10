@@ -565,4 +565,5 @@ const PL = (base, n) => {
   };
 };
 W.leopards = PL(W.cheetah, 3);
+W.weights = PL(W.dumbbell, 3);
 return W;})());

@@ -189,7 +189,8 @@
       "audio": "explain/v4-1cdbb231d6.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "15 - 4",
@@ -318,7 +319,8 @@
       "audio": "explain/v4-e91e418f30.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "12 + 2",
@@ -439,7 +441,8 @@
       "audio": "explain/v4-ef91060345.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "15 + 4",
@@ -568,7 +571,8 @@
       "audio": "explain/v4-df8c55b8d0.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "16 - 1",
@@ -685,7 +689,8 @@
       "audio": "explain/v4-2c9f2af7bc.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "19 - 7",
@@ -826,7 +831,8 @@
       "audio": "explain/v4-728d22a825.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: strawberries",
@@ -1046,7 +1052,8 @@
       "audio": "explain/v4-819c39832d.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try 1: 14 + 3",
@@ -1187,7 +1194,8 @@
       "audio": "explain/v4-ed9665b186.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 2: 16 + 2",
@@ -1324,7 +1332,8 @@
       "audio": "explain/v4-290a563fda.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 3: 18 + 1",
@@ -1457,7 +1466,8 @@
       "audio": "explain/v4-5d1dd8756e.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 4: 12 - 1",
@@ -1590,7 +1600,8 @@
       "audio": "explain/v4-a949aad59c.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 5: 14 - 2",
@@ -1727,7 +1738,8 @@
       "audio": "explain/v4-ff2dc01cf1.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 6: 19 - 4",
@@ -1872,7 +1884,8 @@
       "audio": "explain/v4-6ef1f29d34.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: children",
@@ -2088,7 +2101,8 @@
       "audio": "explain/v4-a610910bdc.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: candies",
@@ -2325,7 +2339,8 @@
       "audio": "explain/v4-955bd484f5.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

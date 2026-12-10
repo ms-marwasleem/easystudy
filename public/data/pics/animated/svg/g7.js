@@ -275,4 +275,5 @@ const PL = (base, n) => {
   };
 };
 W.sheeps = PL(W.sheep, 3);
+W.stars = PL(W.star, 3);
 return W;})());

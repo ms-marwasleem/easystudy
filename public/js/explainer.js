@@ -588,7 +588,7 @@ function mount(root, data, opt){
   const kindEl=hel('div','xkind'); kindEl.hidden=true; stageEl.append(kindEl);
   // math: every explanation step without Try / Warm Up gets the orange Point label ("نشير ونتعلم"), the book's colours (Ahmed 2026-12-03)
   function setKind(i){ const n=String((steps[i]&&steps[i].name)||''); const m=/^(Try|Warm Up|المحاولة|استعدوا|استعد|تمهيد|جرّب|جرب)(?=[:\s\d]|$)/.exec(n), ar=data.lang==='ar'||/[\u0600-\u06FF]/.test(n)||document.getElementById('lesson').classList.contains('ar');
-    const k=m?(/^(Try|المحاولة|جرّب|جرب)$/.test(m[1])?'try':'warm'):(/^math/.test(document.documentElement.dataset.subj||'')?'learn':'');
+    const sk=steps[i]&&steps[i].kind, k=(sk==='learn'||sk==='warm'||sk==='try')?sk:(m?(/^(Try|المحاولة|جرّب|جرب)$/.test(m[1])?'try':'warm'):(/^math/.test(document.documentElement.dataset.subj||'')?'learn':''));
     kindEl.hidden=!k; kindEl.dataset.kind=k; kindEl.textContent=k?({try:ar?'وقت المحاولة':'Try',warm:ar?'استعدوا':'Warm Up',learn:ar?'نشير ونتعلم':'Point'})[k]:''; }
   async function show(i){ halt(); X.step=i; await rebuild(i); setKind(i); const b=(steps[i].beats||[])[0]; capT.textContent=data.caption===false?'':(b&&b.say||''); }
   // play step i from its start; onDone when its last line ended
@@ -612,9 +612,7 @@ function showExplain(){
   $('#lesson').classList.remove('story');
   const host=el('div','scene xhost'); stage.append(host);
   const off=+(LESSON.explain&&LESSON.explain.skip)||0, i=rd.page-1-off, np=nPages(), done=xp.done[LESSON.id]=xp.done[LESSON.id]||{};   // explain.skip = pages before the first slide that are another layout (the Math table page)
-  const rail=on=>{ if(!host.isConnected||tab!=='read') return; setRail([
-      on?{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ rd.auto=false; rd.slideAuto=false; x.stop(); }}:{kind:'go',icon:'play',label:tr('Read'),click:()=>{ rd.auto=true; rd.slideAuto=true; x.play(rd.page-1); }},
-      {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.auto=true; rd.slideAuto=true; x.play(rd.page-1); }}]); };
+  const rail=on=>{ if(!host.isConnected||tab!=='read') return; listenRail({on,label:'Read',stop:()=>{ rd.auto=false; rd.slideAuto=false; x.stop(); },play:()=>{ rd.auto=true; rd.slideAuto=true; x.play(rd.page-1); }}); };
   if(typeof vStop==='function') vStop();
   const x=Explainer.mount(host,LESSON.explain,{base:LESSON.base,play:u=>{ if(typeof vStop==='function') vStop(); return playFile(u); },stop:()=>{ if(typeof vStop==='function') vStop(); },wrong:()=>{ if(typeof tone==='function') tone(170,'square',.06,.18); },onState:rail,
     onBeat:(k,f)=>{ if(host.isConnected&&tab==='read') carFrac((k+off+f)/np); },

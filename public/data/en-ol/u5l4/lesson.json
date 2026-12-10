@@ -293,7 +293,8 @@
    "audio": {
     "word": "../u4l2/words/fork.mp3",
     "ar": "../../arabic/u3l5/words/shawka.mp3"
-   }
+   },
+   "anim": "g-fork"
   },
   {
    "word": "frog",

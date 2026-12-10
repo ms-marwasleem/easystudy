@@ -104,7 +104,7 @@ function wlSchoolList(btn){
     const ek=WL.edit&&kids().find(k=>k.id===WL.edit), granted=!!(ek&&ek.curr&&ek.curr.school===x.dataset.school&&ek.curr.grant);
     if(typeof schoolNeedsPerm==='function'&&schoolNeedsPerm(x.dataset.school)&&!granted) wlPermPop(x.dataset.school); }));
   const iv=$('.wl-invsch',d); if(iv) iv.addEventListener('click',()=>{ const S=typeof CS==='function'?CS():{}, link=S.shareUrl||location.origin+location.pathname.replace(/[^/]*$/,'');
-    location.href='https://wa.me/?text='+encodeURIComponent('اشتركوا لنا في التطبيق ده عشان الأولاد تستفيد\n'+link); });
+    location.href='https://wa.me/?text='+encodeURIComponent(waText('invite',{link})); });
   const ad=$('.wl-addsch',d); if(ad) ad.addEventListener('click',()=>{ d.hidden=true; wlSchoolPop(); });
 }
 /* a school that needs the school's permission (dashboard: المناهج والمدارس > محتاجة سماح): an OFFICIAL popup (a white card like the account pages, not the game popup) with one button that opens the parent's own
@@ -112,7 +112,7 @@ function wlSchoolList(btn){
 function wlPermPop(id){
   let o=$('#permPop'); if(!o){ o=el('div','offback',''); o.id='permPop'; o.setAttribute('role','dialog'); document.body.append(o); o.addEventListener('click',e=>{ if(e.target===o) o.hidden=true; }); }
   const S=typeof CS==='function'?CS():{}, link=S.shareUrl||location.origin+location.pathname.replace(/[^/]*$/,''), name=S.appName||'EasyStudy';
-  const msg='برجاء السماح لى باستخدام المدرسة على '+name+' :\n'+link;
+  const msg=waText('perm',{app:name,link,school:wlSchoolName(id)});
   o.innerHTML=`<section class="ac-card offpop"><h3>${wlEsc(wlSchoolName(id))}</h3><p class="offt">اطلب من المدرسة السماح لك</p>
     <button type="button" class="pill green off-wa">${typeof SHAPPS!=='undefined'?SHAPPS[0][4]:''}<span>إرسال على واتساب</span></button><button type="button" class="pill cream off-x">تمام</button></section>`;
   $('.off-x',o).addEventListener('click',()=>o.hidden=true);
@@ -170,7 +170,7 @@ function wlSchoolPop(){
   const f=$('form',o); f.addEventListener('submit',e=>{ e.preventDefault(); const v=n=>f[n].value.trim();
     const bad=!v('school')?['school','اكتب اسم المدرسة']:!v('who')?['who','اكتب اسم المسؤول']:!v('job')?['job','اكتب وظيفة المسؤول']:!v('tel')?['tel','اكتب رقم المسؤول']:null;
     if(bad) return wlBad(f,...bad);
-    const msg='طلب إضافة مدرسة لتطبيق easy study\n\nاسم المدرسة: '+v('school')+'\nاسم المسؤول: '+v('who')+'\nوظيفة المسؤول: '+v('job')+'\nرقم المسؤول: '+v('tel'),
+    const msg=waText('school',{school:v('school'),who:v('who'),job:v('job'),tel:v('tel')}),
       num=wlDigits((typeof ESET!=='undefined'&&ESET&&ESET.whatsapp)||'');
     window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); o.hidden=true; });
   o.hidden=false; wlFocus(f);

@@ -43,7 +43,7 @@ function showLetter(){
     Lt.sounds.forEach((s,k)=>card('snd',k,`<img src="${s.pic}" alt="">${s.t?`<span class="lglyph">${s.t}</span>`:''}<span class="llab">${s.label}</span>`,async b=>{ lMark(2,k,b); await lPlay(s.say,b); }));
   }
   readPager(scene); stage.append(scene);
-  setRail([{kind:'go',icon:'play',label:tr('Listen'),click:()=>{ rd.slideAuto=true; lAll(); }}]);
+  lRail(false);
   if(typeof bookTag==='function') bookTag(); showHint($('#rail .dash.go .rb'),LESSON.hints&&LESSON.hints.read,1400,'read');
   letterAuto();   // every page plays by itself, card after card (Ahmed 2026-11-13)
 }
@@ -51,9 +51,12 @@ function showLetter(){
 function letterAuto(fn){ const r=lt.run, g=rd.autoGen=(rd.autoGen||0)+1, id=LESSON.id, pg=rd.page; fn=fn||lAll;
   whenSound(()=>setTimeout(()=>{ if(!LESSON||LESSON.id!==id||tab!=='read'||rd.page!==pg||lt.run!==r||rd.autoGen!==g||$('#lesson').hidden) return; fn(); },500)); }
 // the rail button: every card of the page in turn
-async function lAll(){ const cards=$$('.lgrid .lcard'); vStop(); let run=++lt.run, vr=vs.run; const dead=()=>run!==lt.run||vr!==vs.run||tab!=='read';
+function lRail(on){ if(tab!=='read'||!$('.lgrid')) return; listenRail({on,play:()=>{ rd.slideAuto=true; lAll(); },again:()=>{ rd.slideAuto=true; lAll(); },
+  stop:()=>{ lt.all=(lt.all||0)+1; rd.slideAuto=false; vStop(); lt.run++; $$('.lgrid .lcard.on').forEach(c=>c.classList.remove('on')); lRail(false); }}); }
+async function lAll(){ const g=lt.all=(lt.all||0)+1; lRail(true); let nx=false; try{ nx=await lAll0(); } finally{ if(g===lt.all) lRail(false); } if(nx&&g===lt.all) readGo(1,true); }
+async function lAll0(){ const cards=$$('.lgrid .lcard'); vStop(); let run=++lt.run, vr=vs.run; const dead=()=>run!==lt.run||vr!==vs.run||tab!=='read';
   for(const c of cards){ if(dead()) return; const r0=lt.run, v0=vs.run; await c._play(); if(lt.run===r0+1&&vs.run===v0+1){ run=lt.run; vr=vs.run; } if(dead()) return;   /* a card's own play = lPlay: it starts with vStop() and lt.run++ (exactly +1 each): take those over, or the list stopped after the first card; any other change (a tap, a tab) still stops it (Ahmed 2026-11-13) */ await nap(450); if(dead()) return; }   // card by card: each one to its END (places of the letter / harakat), then a short pause
-  if(!dead()&&rd.slideAuto!==false&&rd.page<nPages()) readGo(1,true); }   // the Listen button reads the whole lesson: on to the next page, which reads by itself
+  return !dead()&&rd.slideAuto!==false&&rd.page<nPages(); }   // the Listen button reads the whole lesson: on to the next page, which reads by itself
 
 /* CHANT page (lesson.json letter.chant = {pic, task, lines:[{t, audio}]}): the book's picture + the chant lines written big; the rail = the listening controls
    (Read / Stop (pause) / Continue, Restart, Slow / Normal). The audio is the library's recording of each line (an empty requested slot stays silent: the lines still light one by one). */
@@ -76,9 +79,8 @@ async function chRun(from){ const Lt=LESSON.letter.chant; vStop(); lt.run++; con
   await nap(900); if(!dead()&&rd.slideAuto!==false&&rd.page<nPages()) readGo(1,true); }   // then the next page (places of the letter) reads by itself
 function chPause(){ rd.slideAuto=false; vStop(); lt.run++; ch.on=false; chWordsStop(); chRail(); }
 function chRail(){ if(tab!=='read'||!$('.lchant')) return; const res=!ch.on&&ch.i>0;
-  setRail([ ch.on?{kind:'stop',icon:'stop',label:tr('Stop'),click:chPause}:{kind:'go',icon:'play',label:tr(res?'Continue':'Read'),click:()=>{ rd.slideAuto=true; chRun(ch.i); }},
-    {kind:'again',icon:'restart',label:tr('Restart'),click:()=>{ rd.slideAuto=true; chRun(0); }},
-    {kind:'speed',icon:ch.slow?'slow':'fast',label:tr(ch.slow?'Slow':'Normal'),click:()=>{ ch.slow=!ch.slow; if(ch.on) chRun(ch.i); else chRail(); }} ]); }
+  listenRail({on:ch.on,label:res?'Continue':'Read',play:()=>{ rd.slideAuto=true; chRun(ch.i); },stop:chPause,again:()=>{ rd.slideAuto=true; chRun(0); },
+    extra:[{kind:'speed',icon:ch.slow?'slow':'fast',label:tr(ch.slow?'Slow':'Normal'),click:()=>{ ch.slow=!ch.slow; if(ch.on) chRun(ch.i); else chRail(); }}]}); }
 function showChant(){
   const C=LESSON.letter.chant; stage.innerHTML=''; lt.run++; ch.on=false; ch.i=0;
   const scene=el('div','scene pics letter chantp'), body=el('div','lchant');

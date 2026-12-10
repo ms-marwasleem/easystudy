@@ -317,7 +317,8 @@
       ],
       "audio": "explain/s1-7.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Sentence and answer",
@@ -434,7 +435,8 @@
       ],
       "audio": "explain/s2-3.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Warm Up: potatoes",
@@ -758,7 +760,8 @@
       ],
       "audio": "explain/s3-7.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: butterflies",
@@ -1076,7 +1079,8 @@
       ],
       "audio": "explain/s4-7.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try: cars",
@@ -1255,7 +1259,8 @@
       ],
       "audio": "explain/s5-6.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: flowers",
@@ -1414,7 +1419,8 @@
       ],
       "audio": "explain/s6-6.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

@@ -215,7 +215,8 @@
       ],
       "audio": "../../math-ar-audio/8920cff0b5.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "القطط",
@@ -546,7 +547,8 @@
       "do": [],
       "audio": "../../math-ar-audio/3b2b557f77.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "الطيور",
@@ -877,7 +879,8 @@
       "do": [],
       "audio": "../../math-ar-audio/35870ff8a7.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "الأشخاص",
@@ -1208,7 +1211,8 @@
       "do": [],
       "audio": "../../math-ar-audio/18b6e3ca14.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: البط",
@@ -1336,7 +1340,8 @@
       ],
       "audio": "../../math-ar-audio/21a3bb67ff.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الطيور الحمراء",
@@ -1475,7 +1480,8 @@
       ],
       "audio": "../../math-ar-audio/d4538660fa.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الزهور",
@@ -1610,7 +1616,8 @@
       ],
       "audio": "../../math-ar-audio/5d194ece08.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

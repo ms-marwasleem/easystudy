@@ -163,7 +163,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "30",
@@ -211,7 +212,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "32",
@@ -301,7 +303,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "Warm Up: bundles",
@@ -344,7 +347,8 @@
       "audio": "explain/v6-cb9198fde5.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: egg cartons",
@@ -387,7 +391,8 @@
       "audio": "explain/v6-40905fd7d9.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "26",
@@ -493,7 +498,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "38",
@@ -607,7 +613,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try 1",
@@ -666,7 +673,8 @@
       "audio": "explain/v6-58fa8bb1e0.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 2",
@@ -725,7 +733,8 @@
       "audio": "explain/v6-d0ac9621bb.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 3",
@@ -784,7 +793,8 @@
       "audio": "explain/v6-7a7359aef3.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 4",
@@ -843,7 +853,8 @@
       "audio": "explain/v6-6734be4ec4.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 5: 24",
@@ -946,7 +957,8 @@
       "audio": "explain/v6-e00548e434.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 6: 37",
@@ -1061,7 +1073,8 @@
       "audio": "explain/v6-b0997f75ca.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

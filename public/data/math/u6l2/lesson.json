@@ -105,7 +105,8 @@
       "audio": "explain/goal-3.mp3",
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "most: strawberries",
@@ -154,7 +155,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "least: melons",
@@ -203,7 +205,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "same: oranges = grapes",
@@ -263,7 +266,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "7 grapes",
@@ -334,7 +338,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "most: circles",
@@ -383,7 +388,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "least: stars",
@@ -432,7 +438,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "same: triangles = squares",
@@ -492,7 +499,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "5 triangles",
@@ -555,7 +563,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

@@ -7,6 +7,13 @@ let ESET={coins:{enabled:false,shares:[]},items:{},access:{}};
 const coinParent=()=>(window.ACCOUNT&&ACCOUNT.id)||'local';
 const coinChild=()=>(window.CHILD&&CHILD.id)||'';
 const CS=()=>ESET.coins||{};
+/* WHATSAPP TEXTS (Ahmed 2026-12-10): every text the app pre-fills into a WhatsApp message is editable in the dashboard (التواصل > رسائل الواتساب, settings waTexts{perm,invite,school});
+   the default below is used when the dashboard has nothing. {app} {link} {school} {who} {job} {tel} are replaced at the moment of sending; a text without {link} gets the link added at the end. */
+const WA_DEF={perm:'برجاء السماح لى باستخدام المدرسة على {app} :\n{link}', invite:'اشتركوا لنا في التطبيق ده عشان الأولاد تستفيد\n{link}',
+  school:'طلب إضافة مدرسة لتطبيق easy study\n\nاسم المدرسة: {school}\nاسم المسؤول: {who}\nوظيفة المسؤول: {job}\nرقم المسؤول: {tel}'};
+function waText(key,v){ v=v||{}; const W=(typeof ESET!=='undefined'&&ESET&&ESET.waTexts)||{}; let t=typeof W[key]==='string'&&W[key].trim()?W[key]:WA_DEF[key];
+  if(v.link!=null&&!/\{link\}/.test(t)) t=t.replace(/\s+$/,'')+'\n{link}';
+  return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m); }
 // the ONE place of fallback values for the dashboard settings (settings.json / admin dashboard always win, even 0): used only when a setting was never saved. Defaults = data/settings.json (Ahmed 2026-11-21 inventory).
 const CDEF={lessonCost:3,dailyCap:20,shareCoins:1,shareMinSec:8,freeCount:1};
 const CV=k=>CS()[k]!=null?+CS()[k]:CDEF[k];

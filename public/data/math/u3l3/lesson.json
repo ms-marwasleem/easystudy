@@ -199,7 +199,8 @@
       ],
       "audio": "explain/s1-7.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "0 + 2 = 2",
@@ -349,7 +350,8 @@
       ],
       "audio": "explain/s2-7.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "5 + 0",
@@ -517,7 +519,8 @@
       ],
       "audio": "explain/s3-6.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "0 + 8",
@@ -718,7 +721,8 @@
       ],
       "audio": "explain/s4-6.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: oranges",
@@ -883,7 +887,8 @@
       ],
       "audio": "explain/s5-6.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try: 1 + 0",
@@ -960,7 +965,8 @@
       ],
       "audio": "explain/s6-3.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 4 + 0",
@@ -1064,7 +1070,8 @@
       ],
       "audio": "explain/s7-3.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 6 + 1",
@@ -1199,7 +1206,8 @@
       ],
       "audio": "explain/s8-3.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 0 + 7",
@@ -1330,7 +1338,8 @@
       ],
       "audio": "explain/s9-3.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 0 + 9",
@@ -1479,7 +1488,8 @@
       ],
       "audio": "explain/s10-3.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: 3 + 7",
@@ -1639,7 +1649,8 @@
       ],
       "audio": "explain/s11-3.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: balls",
@@ -1881,7 +1892,8 @@
       ],
       "audio": "explain/s12-6.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

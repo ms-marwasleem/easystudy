@@ -288,4 +288,19 @@ W.cow = {
     tl.to(tail, { rotation: 14, duration: .35, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 0);
     walk(tl, 2.0, { all, dist: 340, dur: 3.4, step: .75, amp: 18, legs: [[$('#cwLFN'), 0], [$('#cwLBF'), 0], [$('#cwLFF'), 1], [$('#cwLBN'), 1]], tail, tailAmp: 8 }); tl.to(bell, { rotation: 10, duration: .2, yoyo: true, repeat: 15 }, 2.0); return tl; }
 };
+// ===== PLURAL wrapper (Ahmed 2026-12-10: plural/dual word => plural figures). PL(base, n): n copies of the base figure (3 = triangle, 2 = side by side), each copy runs the base motion with a small delay; every copy plays the sound at a slightly different pitch. =====
+const PL = (base, n) => {
+  const lay = n === 2 ? [[2, 26, .68], [112, 26, .68]] : [[60, 0, .56], [0, 52, .56], [118, 52, .56]], dl = [0, .14, .07], rt = [0, 1.07, .94];
+  return {
+    svg: () => { const s = base.svg().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return `<svg viewBox="0 0 230 200" overflow="visible">` + lay.map(([x, y, k], i) => `<g class="plc" transform="translate(${x} ${y}) scale(${k})">${s}</g>`).join('') + `</svg>`; },
+    build(root, A) {
+      const m = gsap.timeline({ paused: true });
+      root.querySelectorAll('.plc').forEach((g, i) => { const px = { querySelector: s => s === 'svg' ? g : g.querySelector(s), querySelectorAll: s => g.querySelectorAll(s) };
+        const c = base.build(px, (nm, r) => A(nm, i ? (r || 1) * rt[i] : r)); c.paused(false); m.add(c, dl[i]); });
+      return m;
+    }
+  };
+};
+W.monkeys = PL(W.monkey, 3);
+W.birds = PL(W.bird, 3);
 return W;})());

@@ -3055,14 +3055,6 @@
    "from": "book-blue.png (single book, Ahmed 2026-11-10: one book, not a stack)",
    "kind": "cut"
   },
-  "book-boy": {
-   "file": "book-boy.png",
-   "tags": [],
-   "w": 201,
-   "h": 480,
-   "kind": "cut",
-   "cut": true
-  },
   "book-girl": {
    "file": "book-girl.png",
    "tags": [],
@@ -3078,19 +3070,6 @@
    "h": 446,
    "kind": "cut",
    "cut": true
-  },
-  "book-sun": {
-   "file": "book-sun.jpg",
-   "w": 307,
-   "h": 300,
-   "cut": false,
-   "tags": [
-    "arabic",
-    "u1l1",
-    "book"
-   ],
-   "from": "book page u1l1 (photo; deleted)",
-   "kind": "photo"
   },
   "bookcase": {
    "file": "bookcase.png",
@@ -4924,8 +4903,8 @@
   },
   "de-father": {
    "file": "de-father.png",
-   "w": 480,
-   "h": 352,
+   "w": 444,
+   "h": 480,
    "cut": true,
    "tags": [
     "de"
@@ -5032,6 +5011,150 @@
    "h": 480,
    "kind": "cut",
    "cut": true
+  },
+  "de-k1-g-bett": {
+   "file": "de-k1-g-bett.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 228,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-g-klasse": {
+   "file": "de-k1-g-klasse.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 231,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-g-tuer": {
+   "file": "de-k1-g-tuer.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 232,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-g-vier": {
+   "file": "de-k1-g-vier.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 174,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-sp-a": {
+   "file": "de-k1-sp-a.jpg",
+   "tags": [],
+   "w": 530,
+   "h": 322,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-sp-b": {
+   "file": "de-k1-sp-b.jpg",
+   "tags": [],
+   "w": 527,
+   "h": 322,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-sp-c": {
+   "file": "de-k1-sp-c.jpg",
+   "tags": [],
+   "w": 530,
+   "h": 329,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-sp-d": {
+   "file": "de-k1-sp-d.jpg",
+   "tags": [],
+   "w": 527,
+   "h": 329,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-v-dino-busch": {
+   "file": "de-k1-v-dino-busch.jpg",
+   "tags": [],
+   "w": 356,
+   "h": 212,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-v-dino-nah": {
+   "file": "de-k1-v-dino-nah.jpg",
+   "tags": [],
+   "w": 356,
+   "h": 210,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-v-dino-tor": {
+   "file": "de-k1-v-dino-tor.jpg",
+   "tags": [],
+   "w": 356,
+   "h": 212,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-v-jana": {
+   "file": "de-k1-v-jana.jpg",
+   "tags": [],
+   "w": 358,
+   "h": 212,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-v-junge": {
+   "file": "de-k1-v-junge.jpg",
+   "tags": [],
+   "w": 358,
+   "h": 212,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k1-v-ritter": {
+   "file": "de-k1-v-ritter.jpg",
+   "tags": [],
+   "w": 358,
+   "h": 210,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k2-ja": {
+   "file": "de-k2-ja.jpg",
+   "tags": [],
+   "w": 484,
+   "h": 347,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k2-nein": {
+   "file": "de-k2-nein.jpg",
+   "tags": [],
+   "w": 484,
+   "h": 352,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k2-pfoten": {
+   "file": "de-k2-pfoten.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 296,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k2-shirts": {
+   "file": "de-k2-shirts.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 113,
+   "kind": "photo",
+   "cut": false
   },
   "de-lion": {
    "file": "de-lion.png",
@@ -5566,7 +5689,7 @@
   },
   "ear": {
    "file": "ear.png",
-   "w": 323,
+   "w": 320,
    "h": 480,
    "cut": true,
    "tags": [
@@ -6561,14 +6684,6 @@
    "kind": "photo",
    "cut": false
   },
-  "girl-braid": {
-   "file": "girl-braid.jpg",
-   "tags": [],
-   "w": 80,
-   "h": 85,
-   "kind": "photo",
-   "cut": false
-  },
   "girl-brown": {
    "file": "girl-brown.png",
    "tags": [],
@@ -6709,14 +6824,6 @@
    "kind": "photo",
    "cut": false
   },
-  "girl-pink": {
-   "file": "girl-pink.png",
-   "tags": [],
-   "w": 358,
-   "h": 480,
-   "kind": "cut",
-   "cut": true
-  },
   "girl-pyramid": {
    "file": "girl-pyramid.jpg",
    "tags": [],
@@ -6724,19 +6831,6 @@
    "h": 600,
    "kind": "photo",
    "cut": false
-  },
-  "girl-red": {
-   "file": "girl-red.jpg",
-   "w": 153,
-   "h": 281,
-   "cut": false,
-   "tags": [
-    "arabic",
-    "u1l1",
-    "book"
-   ],
-   "from": "book page u1l1 (photo; deleted)",
-   "kind": "photo"
   },
   "girl-smelling": {
    "file": "girl-smelling.png",
@@ -9172,14 +9266,6 @@
    "file": "pepper-green-bell.png",
    "tags": [],
    "w": 336,
-   "h": 480,
-   "kind": "cut",
-   "cut": true
-  },
-  "pepper-on-u5l3": {
-   "file": "pepper-on-u5l3.png",
-   "tags": [],
-   "w": 480,
    "h": 480,
    "kind": "cut",
    "cut": true
@@ -12188,14 +12274,6 @@
    "kind": "cut",
    "cut": true
   },
-  "seas": {
-   "file": "seas.jpg",
-   "tags": [],
-   "w": 239,
-   "h": 162,
-   "kind": "photo",
-   "cut": false
-  },
   "seasons": {
    "file": "seasons.jpg",
    "tags": [],
@@ -14233,14 +14311,6 @@
    "tags": [],
    "w": 480,
    "h": 366,
-   "kind": "cut",
-   "cut": true
-  },
-  "yacht": {
-   "file": "yacht.png",
-   "tags": [],
-   "w": 480,
-   "h": 326,
    "kind": "cut",
    "cut": true
   },

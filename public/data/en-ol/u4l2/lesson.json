@@ -92,7 +92,8 @@
    "audio": {
     "word": "words/ring.mp3",
     "ar": "../../ar-meanings/69706224fa.mp3"
-   }
+   },
+   "anim": "g-ring"
   },
   {
    "word": "rabbit",

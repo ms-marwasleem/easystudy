@@ -180,7 +180,7 @@ function qxQAAll(box,q,s,run){
   preloadImgs(q.items.map(it=>it.pic).filter(Boolean));
   const live=()=>scene.isConnected&&qz.list[qz.i]===q&&run===qz.run&&inQ();
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-  const paint=()=>{ if(!scene.isConnected) return; setRail([playing?{kind:'stop',icon:'stop',label:tr('Stop'),click:stop}:{kind:'go',icon:'play',label:tr('Listen'),click:()=>play()}]); };
+  const paint=()=>{ if(!scene.isConnected) return; listenRail({on:playing,stop,play:()=>play(),again:()=>play()}); };
   const one=async(w,src,t,k)=>{ w.classList.add('reading'); playing=true; paint(); await qSound(src,t); w.classList.remove('reading'); return k===tok&&live(); };
   function stop(){ ++tok; vStop(); playing=false; $$('.w.reading',note).forEach(x=>x.classList.remove('reading')); paint(); }
   const text=k=>{ const it=q.items[k], inn=el('div','in'), ul=el('ul','lines');
@@ -221,14 +221,15 @@ addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!
 const qxNorm=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا');
 function qxStory(box,q,s,run){
   const L=qxNorm(s.letter||''), ws=q.text.split(/\s+/).filter(Boolean), tm=q.times||[]; let tok=0;
-  const fig=el('div','qxsc',`<span class="qxsi"><img src="${R_Q(q.scene)}" alt=""></span>`), btn=el('button','rb qsbtn'); btn.setAttribute('aria-label','Listen');
+  const fig=el('div','qxsc',`<span class="qxsi"><img src="${R_Q(q.scene)}" alt=""></span>`);
   const tx=el('div','qxstory'), els=ws.map(w=>{ const sp=el('span','w',w); if(L&&qxNorm(w).includes(L)) sp.dataset.hit=1; tx.append(sp,' '); return sp; });
-  const ask=el('div','qxstask',q.ask); ask.hidden=true; $('.qxsi',fig).append(btn); tx.append(ask); box.append(fig,tx);
+  const ask=el('div','qxstask',q.ask); ask.hidden=true; tx.append(ask); box.append(fig,tx);
   // the picture takes what is left between the stars and the bottom after the text panel (never cropped, never over the stars); a very long text scrolls inside its own panel
   const fit=()=>{ if(!box.isConnected) return; const img=$('img',fig), H=box.clientHeight, gap=parseFloat(getComputedStyle(box).rowGap)||8; tx.style.maxHeight=''; let th=tx.offsetHeight; if(H-th-gap<H*.4){ tx.style.maxHeight=Math.round(H*.55)+'px'; th=tx.offsetHeight; } const a=Math.max(60,H-th-gap); fig.style.height=a+'px'; img.style.maxHeight=a+'px'; };
   new ResizeObserver(fit).observe(box); $('img',fig).addEventListener('load',fit); requestAnimationFrame(fit);
   const stop=()=>{ ++tok; vStop(); els.forEach(e=>e.classList.remove('reading','pop')); };
-  const paint=on=>{ btn.innerHTML=ICON[on?'stop':'play']; btn.classList.toggle('on',on); };
+  $('#lesson').classList.add('qrail');   // the shared rail (listenRail: toggle + Restart), never a button on the picture (Ahmed 2026-12-10)
+  const paint=on=>{ if(!box.isConnected) return; listenRail({on,stop:()=>{ stop(); paint(false); },play:()=>play(),again:()=>play()}); };
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   async function play(){ const t=++tok; vStop(); ask.hidden=true; paint(true); const est=i=>tm[i]?tm[i][0]*1000:i*350;   // no recording timings yet: an even pace
     const snd=qSound(R_Q(q.audio),''); const sched=els.map((e,i)=>setTimeout(()=>{ if(t!==tok) return; els.forEach(x=>x.classList.remove('reading')); e.classList.add('reading'); if(e.dataset.hit){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } },est(i)));
@@ -236,7 +237,7 @@ function qxStory(box,q,s,run){
     els.forEach(x=>x.classList.remove('reading')); await sleep(500); if(t!==tok||run!==qz.run||!inQ()) return;
     ask.hidden=false; await qSound(R_Q(q.askAudio),q.ask); if(t!==tok||run!==qz.run||!inQ()) return;
     paint(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1500,true); }
-  btn.onclick=()=>btn.classList.contains('on')?(stop(),paint(false)):play(); paint(false); box._after=()=>play();
+  paint(false); box._after=()=>play();
 }
 QM.story={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxStory};
 
@@ -248,7 +249,7 @@ function qxSound(box,q,s,run){
   const cells=items.map((it,i)=>{ const b=el('button','qsd',`<b>${it.ask}</b><span class="qsdp"><img src="${R_Q(it.pic)}" alt=""></span>`); b.setAttribute('aria-label',it.word); row.append(b); return b; });
   box.append(row);
   const say=async(i,t)=>{ cells[i].classList.add('lit'); for(const f of [].concat(items[i].audio)){ if(t!==tok) break; await qSound(R_Q(f),''); } cells[i].classList.remove('lit'); };
-  const sideBtn=on=>{ if(!row.isConnected) return; setRail(on?[{kind:'stop',icon:'stop',label:tr('Stop'),click:()=>{ ++tok; vStop(); cells.forEach(c=>c.classList.remove('lit')); sideBtn(false); }}]:[{kind:'go',icon:'play',label:tr('Listen'),click:()=>playAll()}]); };
+  const sideBtn=on=>{ if(!row.isConnected) return; listenRail({on,play:()=>playAll(),again:()=>playAll(),stop:()=>{ ++tok; vStop(); cells.forEach(c=>c.classList.remove('lit')); sideBtn(false); }}); };
   async function playAll(){ const t=++tok; vStop(); sideBtn(true);
     for(let i=0;i<cells.length;i++){ if(t!==tok||run!==qz.run||!inQ()) return; await say(i,t); await new Promise(r=>setTimeout(r,500)); }
     if(t!==tok||run!==qz.run||!inQ()) return; sideBtn(false); if(qz.busy) return; qz.busy=true; q.solved=true; return qAdvance(run,1200,true); }

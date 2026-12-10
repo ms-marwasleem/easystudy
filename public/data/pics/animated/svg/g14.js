@@ -810,4 +810,19 @@ W.mountain = {
     tl.to(sun, { y: -62, duration: 2.6, ease: 'sine.out' }, .2).to(cl, { x: 120, duration: 4.4, ease: 'none' }, 0).to(fg, { rotation: 14, duration: .25, repeat: 13, yoyo: true }, .2).call(() => A('b-eagle'), null, 1.4).to(bd, { x: 20, y: 22, duration: 3, ease: 'sine.inOut' }, 1).to(bd, { scaleY: .5, duration: .18, repeat: 15, yoyo: true }, 1);
     sparkles(root, tl, 2.6, 100, 44, 4, '#fff', 20); return tl; }
 };
+// ===== PLURAL wrapper (Ahmed 2026-12-10: plural/dual word => plural figures). PL(base, n): n copies of the base figure (3 = triangle, 2 = side by side), each copy runs the base motion with a small delay; every copy plays the sound at a slightly different pitch. =====
+const PL = (base, n) => {
+  const lay = n === 2 ? [[2, 26, .68], [112, 26, .68]] : [[60, 0, .56], [0, 52, .56], [118, 52, .56]], dl = [0, .14, .07], rt = [0, 1.07, .94];
+  return {
+    svg: () => { const s = base.svg().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return `<svg viewBox="0 0 230 200" overflow="visible">` + lay.map(([x, y, k], i) => `<g class="plc" transform="translate(${x} ${y}) scale(${k})">${s}</g>`).join('') + `</svg>`; },
+    build(root, A) {
+      const m = gsap.timeline({ paused: true });
+      root.querySelectorAll('.plc').forEach((g, i) => { const px = { querySelector: s => s === 'svg' ? g : g.querySelector(s), querySelectorAll: s => g.querySelectorAll(s) };
+        const c = base.build(px, (nm, r) => A(nm, i ? (r || 1) * rt[i] : r)); c.paused(false); m.add(c, dl[i]); });
+      return m;
+    }
+  };
+};
+W.swords = PL(W.sword, 2);
+W.candles = PL(W.candle, 3);
 return W;})());

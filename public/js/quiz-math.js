@@ -296,7 +296,7 @@ function mxLearn(box,q,s,run){
   q.hush=1; q.word=' '; const M=LESSON.math||{}, B=M.bonds, LN=M.line, ROWS=LN?LN.rows:(B?B.rows:(M.rows||[])), heard=new Set(); mx.all++; mx.hook=i=>{ heard.add(i); };
   const scene=el('div','scene pics mx mxin'); let rows=[];
   /* the side rail of this page: Listen (play) / Stop + Restart, like the other animated lessons (Ahmed 2026-12-04: Numbers 6 to 10, Compare numbers and the other explanation pages had none) */
-  let startFn=null; const rail=on=>{ if(!scene.isConnected||run!==qz.run) return; setRail(on?[{kind:'stop',icon:'stop',label:tr('Stop'),click:stopAll},{kind:'again',icon:'restart',label:tr('Restart'),click:again}]:[{kind:'go',icon:'play',label:tr('Listen'),click:again},{kind:'again',icon:'restart',label:tr('Restart'),click:again}]); };
+  let startFn=null; const rail=on=>{ if(!scene.isConnected||run!==qz.run) return; listenRail({on,stop:stopAll,play:again,again}); };
   const stopAll=()=>{ mx.all++; mx.run++; vStop(); $$('.mxin .on').forEach(x=>x.classList.remove('on')); $$('.mxin .mxline').forEach(x=>{ x.classList.remove('mxplay'); $$('.mxarrow',x).forEach(a=>a.parentNode.removeChild(a)); }); rail(false); };
   const again=()=>{ stopAll(); setTimeout(()=>{ if(startFn&&scene.isConnected&&run===qz.run) startFn(); },60); };
   window.mxQrail=rail; $('#lesson').classList.add('qrail'); setTimeout(()=>rail(false),0);

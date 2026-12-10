@@ -75,7 +75,8 @@
       ],
       "gap": 1500
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "less",
@@ -91,7 +92,8 @@
       ],
       "gap": 1500
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "rabbit 9",
@@ -182,7 +184,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "rabbit 13",
@@ -289,7 +292,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: strip 14 15",
@@ -340,7 +344,8 @@
       "audio": "explain/u3-wa-3.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: strip 10 12",
@@ -392,7 +397,8 @@
       "audio": "explain/u3-wb-3.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "4 more than 11",
@@ -482,7 +488,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "7 less than 18",
@@ -584,7 +591,8 @@
       ],
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 1: 12 or 8",
@@ -640,7 +648,8 @@
       "audio": "explain/u3-t11-3.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 2: 17 or 19",
@@ -696,7 +705,8 @@
       "audio": "explain/u3-t12-3.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 1: strip",
@@ -808,7 +818,8 @@
       "audio": "explain/u3-t2-16.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 2: strip",
@@ -892,7 +903,8 @@
       "audio": "explain/u3-t2-16.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 3: strip",
@@ -976,7 +988,8 @@
       "audio": "explain/u3-t2-14.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: put the cards in order",
@@ -1018,7 +1031,8 @@
       "audio": "explain/u3-t4-2.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }

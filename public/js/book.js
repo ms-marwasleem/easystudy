@@ -161,14 +161,15 @@ function drawLegend(){
 function bookSides(l,next){
   // each page is a little speech-bubble sign (like the "Level 11" sign in Ahmed's picture): the book's name small on top, the page number big,
   // the bubble's tail pointing at the road. Book pages on one side of the road, Workbook pages on the other, spread between this lesson and the next.
-  const tile=(name,inner,attrs)=>`<span class="jpg"><button class="jpm" ${attrs}><small>${name}</small>${inner}</button><i class="jsl"></i></span>`;
-  const box=e=>{ const name=e.tab==='workbook'?tr('PTS'):e.tab==='booklet'?tr('Booklet'):tr('Book');
-    return tile(name,`<b>${num(e.page)}</b>`,`data-tab="${e.tab}" data-p="${e.page}" aria-label="${name} page ${e.page}: ${TABNAME[e.tab]}"`).replace('class="jpm"',`class="jpm ${KEYCLS[e.tab]||''}"`); };
+  const tile=(name,inner,attrs,low)=>`<span class="jpg"><button class="jpm" ${attrs}>${low?inner+`<small class="jbn">${name}</small>`:`<small>${name}</small>`+inner}</button><i class="jsl"></i></span>`;
+  // page sign (Ahmed 2026-12-10): "P. 123" (Arabic "ص ١٢٣") with the book's SHORT name under it in a thin light font: Book / Assessments / Booklet (الكتاب / التقييمات / الكتيب)
+  const box=e=>{ const ar=isAr(), name=e.tab==='workbook'?(ar?'التقييمات':'Assessments'):e.tab==='booklet'?(ar?'الكتيب':'Booklet'):(ar?'الكتاب':'Book');
+    return tile(name,`<b><em>${ar?'ص':'P.'}</em> ${num(e.page)}</b>`,`data-tab="${e.tab}" data-p="${e.page}" aria-label="${name} page ${e.page}: ${TABNAME[e.tab]}"`,true).replace('class="jpm"',`class="jpm ${KEYCLS[e.tab]||''}"`); };
   const side=(cls,list,extra=[])=>`<div class="jside ${cls}" data-n="${Math.max(1,list.length+extra.length)}"><span class="jpgs">`+list.map(box).join('')+extra.join('')+`</span></div>`;
   const wb=['workbook','booklet'].flatMap(k=>[].concat(l.pages&&l.pages[k]||[]).map(Number).sort((a,b)=>a-b).map(p=>({page:p,tab:k,known:true})));   // PTS / Assessments pages, then Booklet pages
   // exam papers (Tests): red signs on the Workbook side, after its pages (lesson "exams" in subject.json)
-  const exs=(l.exams||[]).map(e=>tile(tr(e.label||'Test'),`<b class="jex">${ICON.exam}</b>`,`class="ex" data-ex="${e.id}" aria-label="${e.title||'Exam'}"`).replace('<button class="jpm" class="ex"','<button class="jpm ex"'));
-  const rvs=(l.revs||[]).map(e=>tile(tr(e.label||'Test'),`<b class="jex">${ICON.exam}</b>`,`data-rev="${e.folder}" data-p="${e.page}" aria-label="${e.label||'Test'}"`).replace('class="jpm"','class="jpm ex rv"'));
+  const exs=(l.exams||[]).map(e=>tile(tr(e.label||'Test'),`<b class="jex">${ICON.exam}</b>`,`class="ex" data-ex="${e.id}" aria-label="${e.title||'Exam'}"`,true).replace('<button class="jpm" class="ex"','<button class="jpm ex"'));
+  const rvs=(l.revs||[]).map(e=>tile(tr(e.label||'Test'),`<b class="jex">${ICON.exam}</b>`,`data-rev="${e.folder}" data-p="${e.page}" aria-label="${e.label||'Test'}"`,true).replace('class="jpm"','class="jpm ex rv"'));
   const tls=(l.tools||[]).map(e=>tile(tr(e.label||'Tool'),`<b class="jex jtx">${toolLabel(e.id)}</b>`,`data-tool="${e.id}" aria-label="${toolName(e.id)}"`).replace('class="jpm"','class="jpm tl"'));
   // the same in every subject: a side with nothing on it is left out (no "soon" sign)
   const bk=bookPages(l,next), more=[...rvs,...exs,...tls];

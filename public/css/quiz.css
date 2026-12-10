@@ -299,8 +299,6 @@ button.qpic{cursor:pointer}
 .qxsc{flex:none;width:100%;min-width:0;display:grid;place-items:center}
 .qxsi{position:relative;display:block;line-height:0}
 .qxsc img{max-width:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 .25rem .3rem var(--quiz-qxsc-shadow))}
-.qsbtn{position:absolute;top:.5rem;right:.5rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:var(--r-50pc);padding:0}
-.qsbtn svg{width:1.3rem;height:1.3rem}
 .qxstory{direction:rtl;flex:none;overflow:auto;width:min(100%,56rem);background:var(--c-white);color:var(--c-text);border-radius:var(--r-1rem);padding:.7rem 1rem;box-shadow:0 .2rem 0 var(--quiz-qxstory-shadow),inset 0 0 0 .1875rem var(--quiz-qxstory-shadow-2);font-family:var(--f-read);font-size:var(--fs-quiz-qxstory);line-height:1.55;text-align:start}
 .qxstory .w{display:inline-block;transition:color .15s}
 .qxstory .w.reading{color:var(--c-accent-dk)}

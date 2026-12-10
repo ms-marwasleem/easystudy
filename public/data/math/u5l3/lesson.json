@@ -241,7 +241,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "yellow train 4 < 5",
@@ -361,7 +362,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "toothbrush 8 > 6",
@@ -501,7 +503,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "white train 6 > 5",
@@ -629,7 +632,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "green pencil 9 < 10",
@@ -789,7 +793,8 @@
        }
       ]
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  },

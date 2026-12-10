@@ -74,7 +74,8 @@
       ],
       "audio": "../../math-ar-audio/8920cff0b5.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "الأسماك",
@@ -277,7 +278,8 @@
       "do": [],
       "audio": "../../math-ar-audio/10d6f11d82.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "الطيور",
@@ -480,7 +482,8 @@
       "do": [],
       "audio": "../../math-ar-audio/9c6773a94b.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "الأشخاص",
@@ -683,7 +686,8 @@
       "do": [],
       "audio": "../../math-ar-audio/adae680e8c.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: الأرانب",
@@ -824,7 +828,8 @@
       ],
       "audio": "../../math-ar-audio/e4b360b672.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الطيور",
@@ -960,7 +965,8 @@
       ],
       "audio": "../../math-ar-audio/f4c1d6f4a9.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الكرات",
@@ -1108,7 +1114,8 @@
       ],
       "audio": "../../math-ar-audio/1e92af95c4.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الأشخاص",
@@ -1252,7 +1259,8 @@
       ],
       "audio": "../../math-ar-audio/f7eb2e98c1.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

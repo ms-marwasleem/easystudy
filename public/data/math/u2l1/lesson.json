@@ -273,7 +273,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "4th person from the front",
@@ -360,7 +361,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "3 rabbits from the front",
@@ -441,7 +443,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "4th person from the back",
@@ -528,7 +531,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "2 horses from the front",
@@ -605,7 +609,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "5th frog from the front",
@@ -694,7 +699,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "6th person from the back",
@@ -789,7 +795,8 @@
       ],
       "gap": 1400
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  },

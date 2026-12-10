@@ -315,7 +315,8 @@
    "audio": {
     "word": "../u2l3/words/leaf.mp3",
     "ar": "../../ar-meanings/459620051f.mp3"
-   }
+   },
+   "anim": "g-leaf"
   },
   {
    "word": "lunch",

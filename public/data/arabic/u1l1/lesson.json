@@ -667,7 +667,7 @@
   },
   {
    "word": "أُمِّي",
-   "img": "../../pics/fam-mum.jpg",
+   "img": "../../pics/mother.png",
    "audio": {
     "word": "words/ummi-h.mp3"
    },
@@ -680,7 +680,8 @@
      "t": "مِّي",
      "audio": "../../syl-ar/645-650-651-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-mother"
   },
   {
    "word": "أُخْتِي",

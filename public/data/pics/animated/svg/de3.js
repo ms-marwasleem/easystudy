@@ -154,4 +154,6 @@ W.father = {
       .to(top, { rotation: 0, y: '-=6', duration: .7, ease: 'power2.inOut' }, 2.0).to(hd, { rotation: 0, duration: .5 }, 2.0).set(lips, { opacity: 0 }, 2.0).set(sm, { opacity: 1 }, 2.0).set(eo, { opacity: 1 }, 2.4).set(ec, { opacity: 0 }, 2.4)
       .set(bmo, { opacity: 0 }, 2.3).set(bsm, { opacity: 1 }, 2.3).set(bec, { opacity: 0 }, 2.3).set(beo, { opacity: 1 }, 2.3).to(bh, { rotation: 0, duration: .3 }, 2.3); return tl; }
 };
+// =====================================================================================================================
+// NASE: the flower rises to the nose, the nostrils flare, a deep sniff (sound with the nostrils), eyes close in joy and scent swirls into the nose
 return W;})());

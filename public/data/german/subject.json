@@ -45,20 +45,65 @@
      3
     ],
     "read": [
+     7,
+     10,
+     11
+    ],
+    "quiz": [
+     8,
      10
     ]
    },
    "tabs": [
     "read",
     "words",
+    "quiz",
     "booklet"
    ],
    "exams": [
     {
-     "id": "rev1",
-     "title": "Revision Unit 1",
-     "label": "Revision",
-     "file": "data/german/exams/rev1/exam.json"
+     "id": "rev1-1",
+     "title": "Revision – Modul 1",
+     "label": "Revision 1",
+     "file": "data/german/exams/rev1/exam.json",
+     "only": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "rev1-2",
+     "title": "Revision – Modul 2",
+     "label": "Revision 2",
+     "file": "data/german/exams/rev1/exam.json",
+     "only": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "rev1-3",
+     "title": "Revision – Modul 3",
+     "label": "Revision 3",
+     "file": "data/german/exams/rev1/exam.json",
+     "only": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "rev1-4",
+     "title": "Revision – Modul 4",
+     "label": "Revision 4",
+     "file": "data/german/exams/rev1/exam.json",
+     "only": [
+      9,
+      10,
+      11
+     ]
     }
    ]
   },
@@ -77,12 +122,21 @@
      14
     ],
     "read": [
-     13
+     13,
+     16,
+     17,
+     18
+    ],
+    "quiz": [
+     13,
+     16,
+     17
     ]
    },
    "tabs": [
     "read",
     "words",
+    "quiz",
     "booklet"
    ]
   },

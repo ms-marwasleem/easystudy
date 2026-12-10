@@ -187,7 +187,8 @@
       ],
       "audio": "../../math-ar-audio/9178ac6678.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "0 + 2 = 2",
@@ -337,7 +338,8 @@
       ],
       "audio": "../../math-ar-audio/24bc9892b7.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "5 + 0",
@@ -505,7 +507,8 @@
       ],
       "audio": "../../math-ar-audio/6772f20d4f.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "0 + 8",
@@ -706,7 +709,8 @@
       ],
       "audio": "../../math-ar-audio/03d83a9078.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "استعدوا: البرتقال",
@@ -871,7 +875,8 @@
       ],
       "audio": "../../math-ar-audio/374157d0dd.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: 1 + 0",
@@ -948,7 +953,8 @@
       ],
       "audio": "../../math-ar-audio/bea6817b5a.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 4 + 0",
@@ -1052,7 +1058,8 @@
       ],
       "audio": "../../math-ar-audio/b100fdf3ef.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 6 + 1",
@@ -1187,7 +1194,8 @@
       ],
       "audio": "../../math-ar-audio/f95d55ec42.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 0 + 7",
@@ -1318,7 +1326,8 @@
       ],
       "audio": "../../math-ar-audio/e9d236e64c.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 0 + 9",
@@ -1467,7 +1476,8 @@
       ],
       "audio": "../../math-ar-audio/413f3fd177.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 3 + 7",
@@ -1627,7 +1637,8 @@
       ],
       "audio": "../../math-ar-audio/bdc57bb7aa.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الكرات",
@@ -1869,7 +1880,8 @@
       ],
       "audio": "../../math-ar-audio/6232b7d7e1.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

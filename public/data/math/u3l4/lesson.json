@@ -82,7 +82,8 @@
       ],
       "audio": "explain/s1-3.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Fish",
@@ -344,7 +345,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Birds",
@@ -606,7 +608,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "People",
@@ -860,7 +863,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try: rabbits",
@@ -1067,7 +1071,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: birds",
@@ -1269,7 +1274,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: balls",
@@ -1498,7 +1504,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: people",
@@ -1713,7 +1720,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  },

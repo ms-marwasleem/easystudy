@@ -199,7 +199,8 @@
       ],
       "audio": "../../math-ar-audio/d0855c3322.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "2 − 2 = 0",
@@ -376,7 +377,8 @@
       ],
       "audio": "../../math-ar-audio/a8bcfe1522.mp3"
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "2 − 0",
@@ -522,7 +524,8 @@
       ],
       "audio": "../../math-ar-audio/f4b5325ebf.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "7 − 7",
@@ -743,7 +746,8 @@
       ],
       "audio": "../../math-ar-audio/590c6c7473.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "استعدوا: البرتقال",
@@ -924,7 +928,8 @@
       ],
       "audio": "../../math-ar-audio/374157d0dd.mp3"
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "المحاولة: 1 − 0",
@@ -999,7 +1004,8 @@
       ],
       "audio": "../../math-ar-audio/9d1829081a.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 9 − 0",
@@ -1138,7 +1144,8 @@
       ],
       "audio": "../../math-ar-audio/34a3aeaa8e.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 6 − 1",
@@ -1260,7 +1267,8 @@
       ],
       "audio": "../../math-ar-audio/de2ec30a14.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 4 − 4",
@@ -1369,7 +1377,8 @@
       ],
       "audio": "../../math-ar-audio/d1282d97b7.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 5 − 5",
@@ -1487,7 +1496,8 @@
       ],
       "audio": "../../math-ar-audio/67fbb5e6b6.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: 7 − 3",
@@ -1619,7 +1629,8 @@
       ],
       "audio": "../../math-ar-audio/eba02bc33c.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الكرات",
@@ -1744,7 +1755,8 @@
       ],
       "audio": "../../math-ar-audio/6232b7d7e1.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "المحاولة: الطيور",
@@ -1872,7 +1884,8 @@
       ],
       "audio": "../../math-ar-audio/fcc005df82.mp3"
      }
-    ]
+    ],
+    "kind": "try"
    }
   ],
   "rtl": true,

@@ -143,7 +143,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "13 - 3",
@@ -225,7 +226,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "learn"
    },
    {
     "name": "10 + 2",
@@ -304,7 +306,8 @@
       "audio": "explain/v4-afd03bbbc0.mp3",
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "10 + 8",
@@ -407,7 +410,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "12 - 2",
@@ -485,7 +489,8 @@
       "audio": "explain/v4-f2b506168b.mp3",
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "17 - 7",
@@ -583,7 +588,8 @@
       ],
       "gap": 1200
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Warm Up: strawberries",
@@ -783,7 +789,8 @@
       "audio": "explain/v4-6ac1468626.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "warm"
    },
    {
     "name": "Try 1: 10 + 1",
@@ -871,7 +878,8 @@
       "audio": "explain/v4-2781c863d5.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 2: 10 + 9",
@@ -991,7 +999,8 @@
       "audio": "explain/v4-6b7f71f336.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 3: 10 + 4",
@@ -1091,7 +1100,8 @@
       "audio": "explain/v4-04f9b363f9.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 4: 15 - 5",
@@ -1193,7 +1203,8 @@
       "audio": "explain/v4-294b80e8a3.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 5: 18 - 8",
@@ -1307,7 +1318,8 @@
       "audio": "explain/v4-ccd422faff.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try 6: 19 - 9",
@@ -1425,7 +1437,8 @@
       "audio": "explain/v4-dc9a35f02c.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: cats",
@@ -1633,7 +1646,8 @@
       "audio": "explain/v4-d1c53b7ff7.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    },
    {
     "name": "Try: balloons",
@@ -1890,7 +1904,8 @@
       "audio": "explain/v4-4b15946d6e.mp3",
       "gap": 1000
      }
-    ]
+    ],
+    "kind": "try"
    }
   ]
  }
