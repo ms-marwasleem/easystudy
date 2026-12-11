@@ -192,7 +192,7 @@ function alCloze(box,q,s,run){
   const tryFill=async(b,o,sy,idx)=>{ if(qz.busy||q.solved||b.classList.contains('used')||filled.has(idx)) return;
     if(o.toLowerCase()!==String(ans[idx]).toLowerCase()){ qxBad(b); b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),700); qSound(alWordSrc(sy),sy); return; }
     const bl=blanks[idx]; filled.add(idx); bl.classList.add('got'); bl.innerHTML=''; bl.textContent=ans[idx]; if(!q.reuse) b.classList.add('used'); celebrate(bl); qSound(alWordSrc(sy),sy); mark();
-    if(filled.size>=ans.length){ q.solved=true; qz.busy=true; q.word=String(q.text).replace(/\[\[(.+?)\]\]/g,'$1'); const run0=qz.run; celebrate(txt); await qIdle(run0,4000); if(run0!==qz.run) return; await qSound(q.audio,q.word); return qAdvance(run0,600); } };
+    if(filled.size>=ans.length){ w.classList.add('solved'); q.solved=true; qz.busy=true; q.word=String(q.text).replace(/\[\[(.+?)\]\]/g,'$1'); const run0=qz.run; celebrate(txt); await qIdle(run0,4000); if(run0!==qz.run) return; await qSound(q.audio,q.word); return qAdvance(run0,600); } };
   q.bank.forEach((o,bk)=>{ const sy=(q.bankSay||q.bank)[bk]; const b=qChBtn(o,qWords(q.bank)); b.classList.add('alopt','alchip'); bank.append(b);   // THE choice button
     let drag=null, moved=false;
     b.addEventListener('pointerdown',e=>{ if(qz.busy||q.solved||b.classList.contains('used')||e.button>0) return; drag={x:e.clientX,y:e.clientY,id:e.pointerId}; moved=false; });

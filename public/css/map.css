@@ -38,6 +38,7 @@ html:not([data-theme="words"]) .mtitle small{display:block;font-family:var(--f-u
 .ubox b{position:absolute;left:0;right:0;top:4%;height:70%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.9}
 .ubox b small{font-size:var(--fs-p8em);line-height:1;text-box:trim-both cap alphabetic;margin-bottom:.25em}.ubox b .n{font-size:var(--fs-1p7em);line-height:1;text-box:trim-both cap alphabetic}
 .ubox b.lab{font-size:var(--fs-p72em);line-height:1.15;text-align:center;padding:0 .1em}.ubox b.lab span{display:block}
+.ubox b.lab.nums{font-size:var(--fs-1p3em);line-height:1;word-spacing:.15em;white-space:nowrap}.ubox b.lab.nums span{display:inline}   /* a unit that carries the book's lesson numbers («1 2», German Modul): numbers only, like «Unit 1» (Ahmed 2026-12-10) */
 .ubox.locked b{top:3%;height:44%}.ubox.locked b .n{font-size:var(--fs-1p3em)}
 .ubox.soon img{filter:saturate(.3) brightness(1.12) opacity(.6)}.ubox.soon b{opacity:.75}
 .usoon{position:absolute;left:50%;bottom:-.5em;transform:translateX(-50%);font-family:var(--f-title);font-size:var(--fs-p72em);line-height:1;color:var(--map-usoon-text);background:var(--c-soon);border-radius:var(--r-1em);padding:.2em .7em .28em;box-shadow:0 0.15rem 0 var(--c-soon-dk)}
@@ -83,6 +84,8 @@ html:not([data-theme="words"]) .mtitle small{display:block;font-family:var(--f-u
 .jpm::before{content:"";position:absolute;inset:-0.25rem -0.1875rem}
 @media (min-aspect-ratio:1/1){.jpm small{display:block}.jpm{height:calc(var(--sb)*1.35)}.jpm b{font-size:calc(var(--sb)*.55)}}
 .jpm:active{transform:scale(.92)}
+/* the booklet sign is a map sign, NOT the page scene `.bk` (lesson.css/app.css: container-type:inline-size + width from --ar): that made its width ignore the number, so «P. 119» overflowed its box (Ahmed 2026-12-10). Guard: tools/check/map_frame.js */
+.jpm.bk{container-type:normal;aspect-ratio:auto;width:auto;max-width:none}
 .jpm.pts{--g:var(--sign-pts);--bg:var(--sign-pts-bg)}.jpm.bk{--g:var(--sign-bk);--bg:var(--sign-bk-bg)}.jpm.ex,.jpm.rv{--g:var(--sign-ex);--bg:var(--sign-ex-bg)}
 .jpm .jex{display:block;width:calc(var(--sb)*.62);height:calc(var(--sb)*.62)}.jpm .jex svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* a tool: an outline gear with the tool's name inside */

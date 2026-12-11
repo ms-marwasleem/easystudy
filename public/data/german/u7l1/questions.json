@@ -125,7 +125,175 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    11,
+    12
+   ],
+   "own": 11
+  },
+  {
+   "type": "dstory",
+   "task": "Was sagt Jana? Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/was-sagt-jana-hoer-zu-und-zeig-mit.mp3",
+   "book": "lesson",
+   "page": 37,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "cream",
+     "girl": {
+      "x": 48,
+      "fy": 290,
+      "s": 0.78,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "cards0",
+       "x": 100,
+       "y": 64,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist mein Vater.",
+       "a": "../../de-shared/q/k7-vater.mp3",
+       "at": [
+        52,
+        9
+       ],
+       "w": 52,
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": {
+      "x": 48,
+      "fy": 290,
+      "s": 0.78,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "cards1",
+       "x": 100,
+       "y": 64,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist meine Mutter.",
+       "a": "../../de-shared/q/k7-mutter.mp3",
+       "at": [
+        52,
+        9
+       ],
+       "w": 52,
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": {
+      "x": 48,
+      "fy": 290,
+      "s": 0.78,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "cards2",
+       "x": 100,
+       "y": 64,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist mein Bruder.",
+       "a": "../../de-shared/q/k7-bruder.mp3",
+       "at": [
+        52,
+        9
+       ],
+       "w": 52,
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": {
+      "x": 48,
+      "fy": 290,
+      "s": 0.78,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "cards3",
+       "x": 100,
+       "y": 64,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist meine Schwester.",
+       "a": "../../de-shared/q/k7-schwester.mp3",
+       "at": [
+        52,
+        9
+       ],
+       "w": 52,
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    11,
+    12
+   ],
+   "own": 11
   },
   {
    "type": "dstory",
@@ -321,7 +489,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    11
+   ],
+   "own": 11
   },
   {
    "type": "dstory",
@@ -392,7 +564,7 @@
      "girl": {
       "x": 90,
       "pose": "point",
-      "mood": "wow"
+      "mood": "happy"
      },
      "dino": {
       "x": 332,
@@ -418,7 +590,7 @@
         10
        ],
        "m": {
-        "girl": "wow",
+        "girl": "happy",
         "dino": "happy"
        },
        "g": {
@@ -554,7 +726,7 @@
      "girl": {
       "x": 90,
       "pose": "point",
-      "mood": "wow"
+      "mood": "happy"
      },
      "dino": {
       "x": 332,
@@ -580,7 +752,7 @@
         10
        ],
        "m": {
-        "girl": "wow",
+        "girl": "happy",
         "dino": "joy"
        },
        "g": {
@@ -605,7 +777,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    12
+   ],
+   "own": 12
   },
   {
    "type": "dstory",
@@ -780,73 +956,11 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Was sagt Jana? Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/was-sagt-jana-hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 37,
-   "ex": 2,
-   "items": [
-    {
-     "word": "Das ist mein Vater.",
-     "ask": "Wo hörst du: Das ist mein Vater?",
-     "askAudio": "../../de-shared/q/ask-91e0f76645.mp3",
-     "scene": "../../pics/de-k6-personen.jpg",
-     "hot": [
-      [
-       1.5,
-       0,
-       21,
-       100
-      ]
-     ]
-    },
-    {
-     "word": "Das ist meine Mutter.",
-     "ask": "Wo hörst du: Das ist meine Mutter?",
-     "askAudio": "../../de-shared/q/ask-75155b1ace.mp3",
-     "scene": "../../pics/de-k6-personen.jpg",
-     "hot": [
-      [
-       25,
-       0,
-       22,
-       100
-      ]
-     ]
-    },
-    {
-     "word": "Das ist mein Bruder.",
-     "ask": "Wo hörst du: Das ist mein Bruder?",
-     "askAudio": "../../de-shared/q/ask-991879a0f1.mp3",
-     "scene": "../../pics/de-k6-personen.jpg",
-     "hot": [
-      [
-       50,
-       0,
-       22,
-       100
-      ]
-     ]
-    },
-    {
-     "word": "Das ist meine Schwester.",
-     "ask": "Wo hörst du: Das ist meine Schwester?",
-     "askAudio": "../../de-shared/q/ask-076f4d8b3f.mp3",
-     "scene": "../../pics/de-k6-personen.jpg",
-     "hot": [
-      [
-       76,
-       0,
-       22,
-       100
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    12
+   ],
+   "own": 12
   },
   {
    "type": "tap",
@@ -912,87 +1026,12 @@
       ]
      ]
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Welches Bild passt? Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/welches-bild-passt-hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 40,
-   "ex": 1,
-   "items": [
-    {
-     "word": "Das ist mein Bruder.",
-     "ask": "Wo hörst du: Das ist mein Bruder?",
-     "askAudio": "../../de-shared/q/ask-991879a0f1.mp3",
-     "scene": "../../pics/de-k6-geschichte.jpg",
-     "hot": [
-      [
-       1,
-       0,
-       48,
-       32.5
-      ]
-     ]
-    },
-    {
-     "word": "Das ist auch mein Bruder.",
-     "ask": "Wo hörst du: Das ist auch mein Bruder?",
-     "askAudio": "../../de-shared/q/ask-75e20d867b.mp3",
-     "scene": "../../pics/de-k6-geschichte.jpg",
-     "hot": [
-      [
-       51,
-       0,
-       48,
-       32.5
-      ]
-     ]
-    },
-    {
-     "word": "Und das ist meine Schwester.",
-     "ask": "Wo hörst du: Und das ist meine Schwester?",
-     "askAudio": "../../de-shared/q/ask-d43d7aa0bc.mp3",
-     "scene": "../../pics/de-k6-geschichte.jpg",
-     "hot": [
-      [
-       1,
-       33.8,
-       48,
-       32.5
-      ]
-     ]
-    },
-    {
-     "word": "Und wie heißt dein Bruder?",
-     "ask": "Wo hörst du: Und wie heißt dein Bruder?",
-     "askAudio": "../../de-shared/q/ask-6512f60e5c.mp3",
-     "scene": "../../pics/de-k6-geschichte.jpg",
-     "hot": [
-      [
-       51,
-       33.8,
-       48,
-       32.5
-      ]
-     ]
-    },
-    {
-     "word": "Nein, meine Schwester heißt Dina.",
-     "ask": "Wo hörst du: Nein, meine Schwester heißt Dina?",
-     "askAudio": "../../de-shared/q/ask-642626212b.mp3",
-     "scene": "../../pics/de-k6-geschichte.jpg",
-     "hot": [
-      [
-       51,
-       67.2,
-       48,
-       32.8
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    11,
+    12
+   ],
+   "own": 11
   }
  ]
 }

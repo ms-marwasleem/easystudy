@@ -288,17 +288,19 @@
 .qlink:not(.cols) .qlp{align-self:stretch!important;height:auto!important;grid-template-rows:minmax(0,1fr)!important}
 .qlink .qlkp.hug:not(.tx),.qlink .qlkw.pw.hug{box-sizing:border-box;padding:0;flex:none}
 .qlink .qlkp.hug:not(.tx) img,.qlink .qlkw.pw.hug img{inset:0;margin:0;width:100%!important;height:100%!important;object-fit:fill;max-width:none;max-height:none}
-.qlink:not(.cols) .qlkp.hug:not(.tx),.qlink:not(.cols) .qlkw.pw.hug{justify-self:center}
-.qlink:not(.cols) .qlkw.pw.hug{align-self:start}
-.qlink:not(.cols) .qlkp.hug:not(.tx){align-self:end}
-.qlink.cols .qlkw.pw.hug{justify-self:start;align-self:center}
-.qlink.cols .qlkp.hug:not(.tx){justify-self:end;align-self:center}
+.qlink .qlkp.obj:not(.tx),.qlink .qlkw.pw.obj{box-sizing:border-box;padding:0;flex:none}
+.qlink .qlkp.obj:not(.tx) img,.qlink .qlkw.pw.obj img{position:absolute;inset:0;margin:auto;object-fit:contain;max-width:none;max-height:none}   /* OBJECT: centred in its uniform box (size set by js qLinkHug); a SCENE (.hug) is the card itself */
+.qlink:not(.cols) :is(.qlkp:not(.tx),.qlkw.pw):is(.hug,.obj){justify-self:center}
+.qlink:not(.cols) .qlkw.pw:is(.hug,.obj){align-self:start}
+.qlink:not(.cols) .qlkp:not(.tx):is(.hug,.obj){align-self:end}
+.qlink.cols .qlkw.pw:is(.hug,.obj){justify-self:start;align-self:center}
+.qlink.cols .qlkp:not(.tx):is(.hug,.obj){justify-self:end;align-self:center}
 
 /* math connect boards (flex column, own sizes in math.css): same hug, rows share the board height so the cell is known */
 :root[data-subj^="math"] .qlink:not(.cols):has(.qlkp.hug,.qlkw.pw.hug,.qlkp:not(.tx),.qlkw.pw) :is(.qlw,.qlp):has(.qlkp:not(.tx),.qlkw.pw){flex:1 1 0;min-height:0;align-self:stretch;width:100%;height:auto}
 :root[data-subj^="math"] .qlink:not(.cols) .qlp:has(.qlkp:not(.tx)){align-items:flex-end}
 :root[data-subj^="math"] .qlink:not(.cols) .qlw:has(.qlkw.pw){align-items:flex-start}
-:root[data-subj^="math"] .qlink:not(.cols) :is(.qlkp.hug:not(.tx),.qlkw.pw.hug){flex:none;width:auto;max-width:none;max-height:none;min-width:0;box-sizing:border-box}
+:root[data-subj^="math"] .qlink:not(.cols) :is(.qlkp:is(.hug,.obj):not(.tx),.qlkw.pw:is(.hug,.obj)){flex:none;width:auto;max-width:none;max-height:none;min-width:0;box-sizing:border-box}
 :root[data-subj^="math"] .qlink:not(.cols) :is(.qlkp.hug:not(.tx),.qlkw.pw.hug) img{inset:0;margin:0;width:100%!important;height:100%!important;object-fit:fill}
 
 
@@ -332,4 +334,16 @@
   #lesson.q-land .quiz[data-type="letter"] .qans{--q-choice:clamp(3rem,min(14vh,9vw),5rem)}
   /* the choices of a vowel question: bigger round buttons, still one row beside the picture */
   #lesson.q-land .quiz[data-type="vowel"] .qxchoices{--q-choice:clamp(3rem,min(26cqh,9.5cqw),5.6rem)}
+}
+
+/* ---------- PICTURE CHOICE ("Welches Bild passt? / Look and choose"), wide screens (Ahmed 2026-12-10, ALL subjects, both apps) ----------
+   Picture on the LEFT, the choice buttons in a column on the RIGHT (words inside their pills, never wrapped into a squeezed circle).
+   The ANSWER is never shown before the child answers: a choice with no question line of its own has NO word line / blank / speaker at all (only the header above). Portrait keeps picture above, choices under. Guard: tools/check/foundations_check.py (choice_answer_hidden). */
+.quiz[data-type="choice"] .qword:not(:has(.qask,.qsen>:not(.qblank))){display:none!important}
+@media (orientation:landscape) and (min-aspect-ratio:11/10){
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"head head" "play ." "play word" "play ans" "play .";column-gap:clamp(.75rem,3.5cqw,2.5rem);align-items:center}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic)>.qplay{height:100%;justify-content:center;align-self:stretch}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic)>.qans{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:clamp(.5rem,3vh,1.2rem)}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd{--q-word:max(2rem,min(13vh,6vw,56px));flex:none;max-width:100%;width:max-content!important}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd>span{white-space:nowrap}
 }

@@ -1305,16 +1305,15 @@
    "key": "grandfather",
    "still": "still.png",
    "crop": [
-    0.2669,
+    0.2677,
     0.025,
-    0.7331,
+    0.7323,
     0.877
    ],
    "approved": true,
-   "by": "2026-12-10 lesson-style picture cut into layers (local, Ahmed reviewing)",
+   "by": "2026-12-11 book picture (English OL PDF p44) cut into layers (local, Ahmed reviewing)",
    "sfx": [
-    "c-sparkle2",
-    "c-laugh"
+    "c-sparkle2"
    ]
   },
   "g-key": {
@@ -9078,16 +9077,819 @@
    "key": "father",
    "still": "still.png",
    "crop": [
-    0.1936,
+    0.2098,
     0.025,
-    0.8064,
+    0.7902,
     0.877
    ],
    "approved": true,
-   "by": "2026-12-10 lesson-style picture cut into layers (local, Ahmed reviewing)",
+   "by": "2026-12-11 book father picture (dad hugging boy) cut into layers (local, Ahmed reviewing)",
    "sfx": [
     "c-laugh",
     "b-giggle"
+   ]
+  },
+  "g-num11": {
+   "word": "11",
+   "lang": "multi",
+   "pic": "data:draw,num,11,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num11",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num12": {
+   "word": "12",
+   "lang": "multi",
+   "pic": "data:draw,num,12,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num12",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num13": {
+   "word": "13",
+   "lang": "multi",
+   "pic": "data:draw,num,13,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num13",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num14": {
+   "word": "14",
+   "lang": "multi",
+   "pic": "data:draw,num,14,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num14",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num15": {
+   "word": "15",
+   "lang": "multi",
+   "pic": "data:draw,num,15,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num15",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num16": {
+   "word": "16",
+   "lang": "multi",
+   "pic": "data:draw,num,16,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num16",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.9975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num17": {
+   "word": "17",
+   "lang": "multi",
+   "pic": "data:draw,num,17,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num17",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.9975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num18": {
+   "word": "18",
+   "lang": "multi",
+   "pic": "data:draw,num,18,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num18",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.9975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num19": {
+   "word": "19",
+   "lang": "multi",
+   "pic": "data:draw,num,19,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num19",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.9975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-num20": {
+   "word": "20",
+   "lang": "multi",
+   "pic": "data:draw,num,20,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "num20",
+   "still": "still.png",
+   "crop": [
+    0.1391,
+    0.055,
+    0.8609,
+    0.9975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "c-drop",
+    "c-coin"
+   ]
+  },
+  "g-cmpshort": {
+   "word": "shorter / أقصر",
+   "lang": "multi",
+   "pic": "data:draw,cmp,len,short,en",
+   "render": "svg",
+   "svg": "g28",
+   "key": "cmpshort",
+   "still": "still.png",
+   "crop": [
+    0.0652,
+    0.185,
+    0.9261,
+    0.98
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-09 (Sonnet, other subjects group)",
+   "sfx": [
+    "b-squeak"
+   ]
+  },
+  "g-ana": {
+   "word": "أنا / me",
+   "lang": "multi",
+   "pic": "ana",
+   "render": "svg",
+   "svg": "g29",
+   "key": "ana",
+   "still": "still.png",
+   "crop": [
+    0.1589,
+    0.025,
+    0.8411,
+    0.877
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (girl cut out transparent, stars)",
+   "sfx": [
+    "c-sparkle"
+   ]
+  },
+  "g-family": {
+   "word": "أسرتي / my family",
+   "lang": "multi",
+   "pic": "family",
+   "render": "svg",
+   "svg": "g29",
+   "key": "family",
+   "still": "still.png",
+   "crop": [
+    0.0239,
+    0.01,
+    0.9761,
+    0.75
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (scene fixed, stars and hearts around)",
+   "sfx": [
+    "c-sparkle"
+   ]
+  },
+  "de-flamingo": {
+   "word": "der Flamingo",
+   "lang": "de",
+   "pic": "de-k7-v-flamingo",
+   "render": "svg",
+   "svg": "g30",
+   "key": "flamingo",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.075,
+    0.9826,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-bubble",
+    "b-honk"
+   ]
+  },
+  "de-robbe": {
+   "word": "die Robbe",
+   "lang": "de",
+   "pic": "de-k7-v-robbe",
+   "render": "svg",
+   "svg": "g30",
+   "key": "robbe",
+   "still": "still.png",
+   "crop": [
+    0.187,
+    0.02,
+    0.813,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-clap",
+    "c-bounce"
+   ]
+  },
+  "de-zebra": {
+   "word": "das Zebra",
+   "lang": "de",
+   "pic": "de-k7-v-zebra",
+   "render": "svg",
+   "svg": "g30",
+   "key": "zebra",
+   "still": "still.png",
+   "crop": [
+    0.0391,
+    0.135,
+    0.9705,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-hooves",
+    "c-donkey"
+   ]
+  },
+  "de-bein": {
+   "word": "das Bein",
+   "lang": "de",
+   "pic": "de-k8-v-bein",
+   "render": "svg",
+   "svg": "g30",
+   "key": "bein",
+   "still": "still.png",
+   "crop": [
+    0.013,
+    0.135,
+    0.987,
+    0.935
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-whoosh",
+    "c-bounce"
+   ]
+  },
+  "de-klettern": {
+   "word": "klettern",
+   "lang": "de",
+   "pic": "de-k5-v-klettere",
+   "render": "svg",
+   "svg": "g30",
+   "key": "klettern",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.055,
+    0.8391,
+    0.955
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-knock",
+    "c-sparkle2"
+   ]
+  },
+  "de-malen": {
+   "word": "malen",
+   "lang": "de",
+   "pic": "de-k5-v-male",
+   "render": "svg",
+   "svg": "g30",
+   "key": "malen",
+   "still": "still.png",
+   "crop": [
+    0.0217,
+    0.1075,
+    0.9783,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-write",
+    "c-sparkle2"
+   ]
+  },
+  "de-rennen": {
+   "word": "rennen",
+   "lang": "de",
+   "pic": "de-k5-v-renne",
+   "render": "svg",
+   "svg": "g30",
+   "key": "rennen",
+   "still": "still.png",
+   "crop": [
+    0.013,
+    0.1423,
+    0.9174,
+    0.955
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-stomp"
+   ]
+  },
+  "de-rutschen": {
+   "word": "rutschen",
+   "lang": "de",
+   "pic": "de-k5-v-rutsche",
+   "render": "svg",
+   "svg": "g30",
+   "key": "rutschen",
+   "still": "still.png",
+   "crop": [
+    0.0043,
+    0.0324,
+    0.987,
+    0.955
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-whoosh",
+    "c-bounce"
+   ]
+  },
+  "de-wippen": {
+   "word": "wippen",
+   "lang": "de",
+   "pic": "de-k5-v-wippe",
+   "render": "svg",
+   "svg": "g30",
+   "key": "wippen",
+   "still": "still.png",
+   "crop": [
+    0.013,
+    0.4774,
+    0.987,
+    0.955
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "c-bounce"
+   ]
+  },
+  "g-hello": {
+   "word": "hello",
+   "lang": "multi",
+   "pic": "kid-hello",
+   "render": "svg",
+   "svg": "g29",
+   "key": "hello",
+   "still": "still.png",
+   "crop": [
+    0.2722,
+    0.045,
+    0.7452,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (drawn kid, own SVG)",
+   "sfx": [
+    "c-sparkle2"
+   ]
+  },
+  "g-goodbye": {
+   "word": "goodbye",
+   "lang": "multi",
+   "pic": "kid-goodbye",
+   "render": "svg",
+   "svg": "g29",
+   "key": "goodbye",
+   "still": "still.png",
+   "crop": [
+    0.0739,
+    0.0875,
+    0.7452,
+    0.94
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (drawn kid, own SVG)",
+   "sfx": [
+    "c-sparkle2",
+    "b-stomp"
+   ]
+  },
+  "de-finger": {
+   "word": "der Finger",
+   "lang": "de",
+   "pic": "de-k8-v-finger",
+   "render": "svg",
+   "svg": "g30",
+   "key": "finger",
+   "still": "still.png",
+   "crop": [
+    0.2522,
+    0.115,
+    0.7478,
+    0.995
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-knock"
+   ]
+  },
+  "de-huepfen": {
+   "word": "hüpfen",
+   "lang": "de",
+   "pic": "de-k5-v-huepfe",
+   "render": "svg",
+   "svg": "g30",
+   "key": "huepfen",
+   "still": "still.png",
+   "crop": [
+    0.1609,
+    0.1075,
+    0.8391,
+    0.96
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "c-boing",
+    "b-stomp"
+   ]
+  },
+  "de-schaukeln": {
+   "word": "schaukeln",
+   "lang": "de",
+   "pic": "de-k5-v-schaukle",
+   "render": "svg",
+   "svg": "g30",
+   "key": "schaukeln",
+   "still": "still.png",
+   "crop": [
+    0.013,
+    0.065,
+    0.987,
+    0.955
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, German Kursbuch words)",
+   "sfx": [
+    "b-breeze"
+   ]
+  },
+  "g-friends": {
+   "word": "friends",
+   "lang": "multi",
+   "pic": "kid-friends",
+   "render": "svg",
+   "svg": "g31",
+   "key": "friends",
+   "still": "still.png",
+   "crop": [
+    0.176,
+    0.103,
+    0.8083,
+    0.825
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "b-giggle",
+    "c-sparkle2"
+   ]
+  },
+  "g-cnt2": {
+   "word": "two",
+   "lang": "multi",
+   "pic": "tree.png#2",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt2",
+   "still": "still.png",
+   "crop": [
+    0.0511,
+    0.1265,
+    0.9489,
+    0.8673
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-cnt3": {
+   "word": "three",
+   "lang": "multi",
+   "pic": "bird.png#3",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt3",
+   "still": "still.png",
+   "crop": [
+    0.0593,
+    0.374,
+    0.9366,
+    0.617
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop",
+    "b-chirp"
+   ]
+  },
+  "g-cnt4": {
+   "word": "four",
+   "lang": "multi",
+   "pic": "flower.png#4",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt4",
+   "still": "still.png",
+   "crop": [
+    0.1578,
+    0.0179,
+    0.8422,
+    0.914
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-cnt5": {
+   "word": "five",
+   "lang": "multi",
+   "pic": "apple-toon.png#5",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt5",
+   "still": "still.png",
+   "crop": [
+    0.062,
+    0.1276,
+    0.938,
+    0.9216
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-cnt6": {
+   "word": "six",
+   "lang": "multi",
+   "pic": "strawberry-u4l3.png#6n",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt6",
+   "still": "still.png",
+   "crop": [
+    0.0858,
+    0.1345,
+    0.9142,
+    0.9188
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-cnt7": {
+   "word": "seven",
+   "lang": "multi",
+   "pic": "strawberry-u4l3.png#7n",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt7",
+   "still": "still.png",
+   "crop": [
+    0.0536,
+    0.1489,
+    0.9469,
+    0.9182
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-cnt8": {
+   "word": "eight",
+   "lang": "multi",
+   "pic": "strawberry-u4l3.png#8n",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt8",
+   "still": "still.png",
+   "crop": [
+    0.0536,
+    0.1489,
+    0.9469,
+    0.9182
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-cnt9": {
+   "word": "nine",
+   "lang": "multi",
+   "pic": "strawberry-u4l3.png#9n",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt9",
+   "still": "still.png",
+   "crop": [
+    0.0505,
+    0.2081,
+    0.9495,
+    0.9155
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-cnt10": {
+   "word": "ten",
+   "lang": "multi",
+   "pic": "strawberry-u4l3.png#10n",
+   "render": "svg",
+   "svg": "g31",
+   "key": "cnt10",
+   "still": "still.png",
+   "crop": [
+    0.0505,
+    0.2081,
+    0.9495,
+    0.9155
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "s-pop"
+   ]
+  },
+  "g-clockhour": {
+   "word": "o'clock",
+   "lang": "multi",
+   "pic": "clock-oclock",
+   "render": "svg",
+   "svg": "g31",
+   "key": "clockhour",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.06,
+    0.8826,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "b-knock",
+    "c-ring"
+   ]
+  },
+  "g-clockhalf": {
+   "word": "half past",
+   "lang": "multi",
+   "pic": "clock-halfpast",
+   "render": "svg",
+   "svg": "g31",
+   "key": "clockhalf",
+   "still": "still.png",
+   "crop": [
+    0.1174,
+    0.06,
+    0.8826,
+    0.975
+   ],
+   "approved": true,
+   "by": "Ahmed 2026-12-11 (own SVG drawing, group 31)",
+   "sfx": [
+    "b-knock",
+    "c-sparkle2"
    ]
   }
  }

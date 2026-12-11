@@ -12,14 +12,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 70,
+      "x": 72,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws1",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -27,10 +27,10 @@
       {
        "who": "dino",
        "t": "Rot.",
-       "a": "../../de-shared/q/rot.mp3",
+       "a": "../../de-shared/q/k2-rot.mp3",
        "at": [
-        25.5,
-        12
+        24.0,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -45,14 +45,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 108,
+      "x": 106,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws2",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -60,10 +60,10 @@
       {
        "who": "dino",
        "t": "Gelb.",
-       "a": "../../de-shared/q/gelb.mp3",
+       "a": "../../de-shared/q/k2-gelb.mp3",
        "at": [
-        35.0,
-        12
+        32.5,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -78,14 +78,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 146,
+      "x": 140,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws3",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -93,10 +93,10 @@
       {
        "who": "dino",
        "t": "Grün.",
-       "a": "../../de-shared/q/gruen.mp3",
+       "a": "../../de-shared/q/k2-gruen.mp3",
        "at": [
-        44.5,
-        12
+        41.0,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -111,14 +111,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 184,
+      "x": 174,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws4",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -126,10 +126,10 @@
       {
        "who": "dino",
        "t": "Blau.",
-       "a": "../../de-shared/q/blau.mp3",
+       "a": "../../de-shared/q/k2-blau.mp3",
        "at": [
-        54.0,
-        12
+        49.5,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -144,14 +144,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 222,
+      "x": 208,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws5",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -159,10 +159,10 @@
       {
        "who": "dino",
        "t": "Weiß.",
-       "a": "../../de-shared/q/weiss.mp3",
+       "a": "../../de-shared/q/k2-weiss.mp3",
        "at": [
-        63.5,
-        12
+        58.0,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -177,14 +177,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 260,
+      "x": 242,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws6",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -192,10 +192,10 @@
       {
        "who": "dino",
        "t": "Orange.",
-       "a": "../../de-shared/q/orange.mp3",
+       "a": "../../de-shared/q/k2-orange.mp3",
        "at": [
-        73.0,
-        12
+        66.5,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -210,14 +210,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 298,
+      "x": 276,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws7",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -225,10 +225,10 @@
       {
        "who": "dino",
        "t": "Lila.",
-       "a": "../../de-shared/q/lila.mp3",
+       "a": "../../de-shared/q/k2-lila.mp3",
        "at": [
-        82.5,
-        12
+        75.0,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -243,14 +243,14 @@
      "bg": "meadow",
      "girl": false,
      "dino": {
-      "x": 336,
+      "x": 310,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "paws8",
-       "x": 40,
-       "y": 214,
+       "x": 60,
+       "y": 258,
        "layer": "back"
       }
      ],
@@ -258,10 +258,10 @@
       {
        "who": "dino",
        "t": "Grau.",
-       "a": "../../de-shared/q/grau.mp3",
+       "a": "../../de-shared/q/k2-grau.mp3",
        "at": [
-        86,
-        12
+        83.5,
+        14
        ],
        "m": {
         "dino": "joy"
@@ -272,7 +272,12 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    3,
+    4
+   ],
+   "own": 3
   },
   {
    "type": "dstory",
@@ -285,12 +290,19 @@
     {
      "bg": "bedroom",
      "girl": {
-      "x": 300,
+      "x": 238,
+      "fy": 286,
+      "s": 0.95,
       "flip": 1,
-      "mood": "eek"
+      "pose": "hold",
+      "mood": "eek",
+      "gaze": "dl"
      },
      "dino": {
-      "x": 100,
+      "x": 132,
+      "fy": 290,
+      "s": 0.95,
+      "pose": "shiver",
       "mood": "eek"
      },
      "extras": [
@@ -299,37 +311,34 @@
        "x": 0,
        "y": 0,
        "layer": "back"
+      },
+      {
+       "k": "night",
+       "x": 0,
+       "y": 0,
+       "layer": "front"
       }
      ],
-     "beats": [
-      {
-       "who": "dino",
-       "t": "Oh!",
-       "a": "../../de-shared/q/oh.mp3",
-       "at": [
-        26,
-        12
-       ],
-       "m": {
-        "dino": "eek",
-        "girl": "eek"
-       },
-       "g": {
-        "dino": "shake"
-       }
-      }
-     ]
+     "beats": [],
+     "hold": 2600,
+     "sfx": "../../de-shared/q/k2-thunder.mp3"
     },
     {
      "bg": "bedroom",
      "girl": {
-      "x": 300,
-      "flip": 1,
-      "mood": "joy"
+      "x": 92,
+      "fy": 286,
+      "s": 0.95,
+      "pose": "lean",
+      "mood": "joy",
+      "gaze": "ur"
      },
      "dino": {
-      "x": 100,
-      "mood": "wow"
+      "x": 300,
+      "flip": 1,
+      "pose": "hold",
+      "mood": "wow",
+      "gaze": "ur"
      },
      "extras": [
       {
@@ -344,9 +353,9 @@
       {
        "who": "dino",
        "t": "Oh! Ah!",
-       "a": "../../de-shared/q/oh-ah.mp3",
+       "a": "../../de-shared/q/k2-oh-ah.mp3",
        "at": [
-        26,
+        62,
         12
        ],
        "m": {
@@ -361,21 +370,33 @@
     },
     {
      "bg": "meadow",
+     "cam": [
+      40,
+      20,
+      330
+     ],
      "girl": {
-      "x": 300,
+      "x": 330,
+      "fy": 330,
+      "s": 1.15,
       "flip": 1,
       "pose": "point",
-      "mood": "joy"
+      "mood": "joy",
+      "gaze": "ur"
      },
      "dino": {
-      "x": 100,
-      "mood": "wow"
+      "x": 120,
+      "fy": 300,
+      "s": 1.1,
+      "pose": "hold",
+      "mood": "wow",
+      "gaze": "ur"
      },
      "extras": [
       {
        "k": "rainbow",
        "x": 200,
-       "y": 170,
+       "y": 190,
        "s": 1.1,
        "layer": "back"
       }
@@ -384,11 +405,23 @@
       {
        "who": "girl",
        "t": "Rot, orange, gelb, grün, blau und lila.",
-       "a": "../../de-shared/q/rot-orange-gelb-gruen-blau-und-lila.mp3",
+       "a": "../../de-shared/q/k2-regenbogen.mp3",
        "at": [
-        66,
-        12
+        62,
+        10
        ],
+       "w": 70,
+       "cue": {
+        "sel": ".dsrb",
+        "at": [
+         0,
+         780,
+         1560,
+         2340,
+         3120,
+         3900
+        ]
+       },
        "m": {
         "girl": "joy",
         "dino": "wow"
@@ -401,21 +434,33 @@
     },
     {
      "bg": "meadow",
+     "cam": [
+      10,
+      60,
+      300
+     ],
      "girl": {
-      "x": 300,
+      "x": 292,
+      "fy": 372,
+      "s": 1.5,
       "flip": 1,
-      "mood": "joy"
+      "mood": "joy",
+      "gaze": "ur"
      },
      "dino": {
-      "x": 100,
-      "mood": "wow"
+      "x": 95,
+      "fy": 340,
+      "s": 1.5,
+      "pose": "hold",
+      "mood": "wow",
+      "gaze": "ur"
      },
      "extras": [
       {
        "k": "rainbow",
-       "x": 200,
-       "y": 170,
-       "s": 1.1,
+       "x": 210,
+       "y": 190,
+       "s": 1.2,
        "layer": "back"
       }
      ],
@@ -423,11 +468,12 @@
       {
        "who": "dino",
        "t": "Oh! Rot! Ah! Orange!",
-       "a": "../../de-shared/q/oh-rot-ah-orange.mp3",
+       "a": "../../de-shared/q/k2-oh-rot.mp3",
        "at": [
-        26,
-        12
+        34,
+        22
        ],
+       "w": 44,
        "m": {
         "dino": "wow",
         "girl": "joy"
@@ -440,21 +486,31 @@
     },
     {
      "bg": "meadow",
+     "cam": [
+      40,
+      20,
+      330
+     ],
      "girl": {
-      "x": 300,
+      "x": 330,
+      "fy": 330,
+      "s": 1.15,
       "flip": 1,
       "pose": "point",
-      "mood": "happy"
+      "mood": "happy",
+      "gaze": "dl"
      },
      "dino": {
-      "x": 100,
+      "x": 120,
+      "fy": 300,
+      "s": 1.1,
       "mood": "wow"
      },
      "extras": [
       {
        "k": "rainbow",
        "x": 200,
-       "y": 170,
+       "y": 190,
        "s": 1.1,
        "layer": "back"
       }
@@ -463,9 +519,9 @@
       {
        "who": "dino",
        "t": "Bin ich blau?",
-       "a": "../../de-shared/q/bin-ich-blau.mp3",
+       "a": "../../de-shared/q/k2-bin-ich-blau.mp3",
        "at": [
-        26,
+        28,
         12
        ],
        "m": {
@@ -479,10 +535,10 @@
       {
        "who": "girl",
        "t": "Nein. Du bist orange.",
-       "a": "../../de-shared/q/nein-du-bist-orange.mp3",
+       "a": "../../de-shared/q/k2-nein-orange.mp3",
        "at": [
         66,
-        12
+        86
        ],
        "m": {
         "girl": "happy",
@@ -495,22 +551,26 @@
      ]
     },
     {
-     "bg": "meadow",
+     "bg": "bedroom",
      "girl": {
-      "x": 300,
+      "x": 316,
       "flip": 1,
-      "mood": "joy"
+      "pose": "oh",
+      "mood": "joy",
+      "gaze": "ur"
      },
      "dino": {
-      "x": 100,
+      "x": 196,
+      "fy": 252,
+      "s": 1.05,
       "mood": "joy"
      },
      "extras": [
       {
        "k": "rainbow",
-       "x": 200,
-       "y": 170,
-       "s": 1.1,
+       "x": 185,
+       "y": 96,
+       "s": 0.3,
        "layer": "back"
       }
      ],
@@ -518,11 +578,12 @@
       {
        "who": "dino",
        "t": "Juppie! Ich bin orange! Ich mag Orange.",
-       "a": "../../de-shared/q/juppie-ich-bin-orange-ich-mag-orange.mp3",
+       "a": "../../de-shared/q/k2-juppie.mp3",
        "at": [
-        30,
+        50,
         12
        ],
+       "w": 62,
        "m": {
         "dino": "joy",
         "girl": "joy"
@@ -533,7 +594,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    4
+   ],
+   "own": 4
   },
   {
    "type": "dstory",
@@ -544,27 +609,44 @@
    "grp": "geschichte",
    "items": [
     {
-     "bg": "plain",
+     "bg": "wardrobe",
      "girl": {
-      "x": 100,
+      "x": 96,
       "pose": "hold",
       "prop": "shirtyellow",
       "mood": "joy"
      },
      "dino": {
-      "x": 305,
+      "x": 304,
+      "fy": 256,
       "flip": 1,
       "mood": "happy"
      },
+     "extras": [
+      {
+       "k": "stool",
+       "x": 304,
+       "y": 290,
+       "layer": "back"
+      },
+      {
+       "k": "dwhite",
+       "x": 304,
+       "y": 206,
+       "s": 1,
+       "layer": "front"
+      }
+     ],
      "beats": [
       {
        "who": "girl",
        "t": "Das ist gelb. Ich mag Gelb.",
-       "a": "../../de-shared/q/das-ist-gelb-ich-mag-gelb.mp3",
+       "a": "../../de-shared/q/k2-gelb.mp3",
        "at": [
-        26,
+        28,
         12
        ],
+       "w": 44,
        "m": {
         "girl": "joy",
         "dino": "happy"
@@ -576,11 +658,12 @@
       {
        "who": "dino",
        "t": "Das ist weiß. Ich mag Weiß.",
-       "a": "../../de-shared/q/das-ist-weiss-ich-mag-weiss.mp3",
+       "a": "../../de-shared/q/k2-weiss.mp3",
        "at": [
-        70,
+        75,
         12
        ],
+       "w": 44,
        "m": {
         "dino": "joy",
         "girl": "joy"
@@ -590,48 +673,107 @@
        }
       }
      ]
-    },
+    }
+   ],
+   "badge": [
+    4
+   ],
+   "own": 4
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 17,
+   "grp": "geschichte",
+   "items": [
     {
      "bg": "plain",
-     "girl": {
-      "x": 100,
-      "mood": "happy"
-     },
+     "girl": false,
      "dino": {
-      "x": 305,
-      "flip": 1,
+      "x": 200,
+      "fy": 300,
+      "s": 1.25,
       "pose": "hold",
-      "prop": "shirtgreen",
       "mood": "wow"
      },
+     "extras": [
+      {
+       "k": "hexa",
+       "x": 200,
+       "y": 170,
+       "s": 1.8,
+       "layer": "back"
+      },
+      {
+       "k": "shg",
+       "x": 96,
+       "y": 190,
+       "s": 0.8,
+       "layer": "front"
+      },
+      {
+       "k": "shgrey",
+       "x": 306,
+       "y": 190,
+       "s": 0.8,
+       "layer": "front"
+      }
+     ],
      "beats": [
       {
        "who": "dino",
        "t": "Magst du Grün?",
-       "a": "../../de-shared/q/magst-du-gruen.mp3",
+       "a": "../../de-shared/q/k2-magst-gruen.mp3",
        "at": [
-        66,
-        12
+        50,
+        10
        ],
        "m": {
-        "dino": "wow",
-        "girl": "happy"
+        "dino": "wow"
        },
        "g": {
         "dino": "offer"
        }
-      },
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "cam": [
+      150,
+      50,
+      200
+     ],
+     "girl": {
+      "x": 262,
+      "fy": 300,
+      "s": 0.9,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "hexa",
+       "x": 262,
+       "y": 120,
+       "s": 1,
+       "layer": "back"
+      }
+     ],
+     "beats": [
       {
        "who": "girl",
        "t": "Ja.",
-       "a": "../../de-shared/q/ja.mp3",
+       "a": "../../de-shared/q/k2-ja.mp3",
        "at": [
-        24,
-        12
+        26,
+        56
        ],
        "m": {
-        "girl": "joy",
-        "dino": "joy"
+        "girl": "joy"
        },
        "g": {
         "girl": "nod"
@@ -641,45 +783,90 @@
     },
     {
      "bg": "plain",
-     "girl": {
-      "x": 100,
-      "mood": "happy"
-     },
+     "girl": false,
      "dino": {
-      "x": 305,
-      "flip": 1,
+      "x": 200,
+      "fy": 300,
+      "s": 1.25,
       "pose": "hold",
-      "prop": "shirtgrey",
       "mood": "wow"
      },
+     "extras": [
+      {
+       "k": "hexa",
+       "x": 200,
+       "y": 170,
+       "s": 1.8,
+       "layer": "back"
+      },
+      {
+       "k": "shg",
+       "x": 96,
+       "y": 190,
+       "s": 0.8,
+       "layer": "front"
+      },
+      {
+       "k": "shgrey",
+       "x": 306,
+       "y": 190,
+       "s": 0.8,
+       "layer": "front"
+      }
+     ],
      "beats": [
       {
        "who": "dino",
        "t": "Magst du Grau?",
-       "a": "../../de-shared/q/magst-du-grau.mp3",
+       "a": "../../de-shared/q/k2-magst-grau.mp3",
        "at": [
-        66,
-        12
+        50,
+        10
        ],
        "m": {
-        "dino": "wow",
-        "girl": "happy"
+        "dino": "wow"
        },
        "g": {
         "dino": "offer"
        }
-      },
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "cam": [
+      150,
+      50,
+      200
+     ],
+     "girl": {
+      "x": 262,
+      "fy": 300,
+      "s": 0.9,
+      "flip": 1,
+      "mood": "no"
+     },
+     "dino": false,
+     "extras": [
+      {
+       "k": "hexa",
+       "x": 262,
+       "y": 120,
+       "s": 1,
+       "layer": "back"
+      }
+     ],
+     "beats": [
       {
        "who": "girl",
        "t": "Nein.",
-       "a": "../../de-shared/q/nein.mp3",
+       "a": "../../de-shared/q/k2-nein.mp3",
        "at": [
-        24,
-        12
+        26,
+        56
        ],
        "m": {
-        "girl": "eek",
-        "dino": "sad"
+        "girl": "no"
        },
        "g": {
         "girl": "shake"
@@ -687,14 +874,18 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    4
+   ],
+   "own": 4
   },
   {
    "type": "dstory",
    "task": "Dialog 2",
    "taskAudio": "../../de-shared/q/dialog-2.mp3",
    "book": "lesson",
-   "page": 13,
+   "page": 17,
    "grp": "dialog2",
    "items": [
     {
@@ -793,7 +984,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    4
+   ],
+   "own": 4
   },
   {
    "type": "dstory",
@@ -909,7 +1104,12 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    3,
+    4
+   ],
+   "own": 4
   },
   {
    "type": "link",
@@ -934,7 +1134,8 @@
      "pic": "../../pics/backpack-pink.png",
      "audio": "../../de-shared/q/rosa.mp3"
     }
-   ]
+   ],
+   "own": 3
   },
   {
    "type": "link",
@@ -959,7 +1160,8 @@
      "pic": "../../pics/de-sun.png",
      "audio": "../../de-shared/q/gelb.mp3"
     }
-   ]
+   ],
+   "own": 3
   },
   {
    "type": "link",
@@ -984,7 +1186,8 @@
      "pic": "../../pics/ball-red.png",
      "audio": "../../de-shared/q/rot.mp3"
     }
-   ]
+   ],
+   "own": 3
   },
   {
    "type": "link",
@@ -1009,7 +1212,8 @@
      "pic": "../../pics/door-brown.png",
      "audio": "../../de-shared/q/braun.mp3"
     }
-   ]
+   ],
+   "own": 3
   },
   {
    "type": "link",
@@ -1054,15 +1258,16 @@
      "pic": "../../pics/colour-cloud-purple.png",
      "audio": "../../de-shared/q/lila.mp3"
     }
-   ]
+   ],
+   "own": 4
   },
   {
    "type": "tap",
-   "task": "Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "task": "Hör zu, sprich nach und zeig in 1 mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-zeig-in-1-mit.mp3",
    "book": "bq",
    "page": 13,
-   "ex": 1,
+   "ex": 2,
    "items": [
     {
      "word": "Rot",
@@ -1071,10 +1276,10 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       1.5,
-       80,
-       9.5,
-       16
+       0.2,
+       79.1,
+       11,
+       10.4
       ]
      ]
     },
@@ -1085,10 +1290,10 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       11.3,
-       80,
-       9.5,
-       16
+       9.8,
+       84.5,
+       11,
+       10.1
       ]
      ]
     },
@@ -1099,10 +1304,10 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       21,
-       80,
-       9.5,
-       16
+       19.5,
+       78.4,
+       11.7,
+       10.4
       ]
      ]
     },
@@ -1113,10 +1318,10 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       30.5,
-       80,
-       9.5,
-       16
+       28.7,
+       85.2,
+       11,
+       10.1
       ]
      ]
     },
@@ -1127,10 +1332,10 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       40.7,
-       80,
-       9.5,
-       16
+       39.2,
+       79.8,
+       11.8,
+       10.1
       ]
      ]
     },
@@ -1141,10 +1346,10 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       49.7,
-       80,
-       9.5,
-       16
+       48,
+       85.2,
+       11.2,
+       10.1
       ]
      ]
     },
@@ -1155,10 +1360,10 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       59,
-       80,
-       9.5,
-       16
+       57.5,
+       80.4,
+       11.2,
+       9.7
       ]
      ]
     },
@@ -1169,14 +1374,19 @@
      "scene": "../../pics/de-k2-pfoten.jpg",
      "hot": [
       [
-       69,
-       80,
-       9.5,
-       16
+       67.5,
+       85.2,
+       12,
+       10.1
       ]
      ]
     }
-   ]
+   ],
+   "badge": [
+    3,
+    4
+   ],
+   "own": 3
   },
   {
    "type": "tap",
@@ -1200,41 +1410,11 @@
       ]
      ]
     }
-   ]
-  },
-  {
-   "type": "choice",
-   "task": "Ja oder Nein? Hör zu und wähle.",
-   "taskAudio": "../../de-shared/q/ja-oder-nein-hoer-zu-und-waehle.mp3",
-   "book": "bq",
-   "page": 17,
-   "ex": 6,
-   "items": [
-    {
-     "word": "Ja",
-     "pic": "../../pics/de-k2-ja.jpg",
-     "options": [
-      "Ja",
-      "Nein"
-     ],
-     "answer": 0,
-     "ask": "Magst du Grün?",
-     "audio": "../../de-shared/q/ja.mp3",
-     "askAudio": "../../de-shared/q/ask-164a4bd8c2.mp3"
-    },
-    {
-     "word": "Nein",
-     "pic": "../../pics/de-k2-nein.jpg",
-     "options": [
-      "Ja",
-      "Nein"
-     ],
-     "answer": 1,
-     "ask": "Magst du Grau?",
-     "audio": "../../de-shared/q/nein.mp3",
-     "askAudio": "../../de-shared/q/ask-928ad98608.mp3"
-    }
-   ]
+   ],
+   "badge": [
+    4
+   ],
+   "own": 4
   }
  ]
 }

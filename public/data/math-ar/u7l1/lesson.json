@@ -42,7 +42,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/7d5806a860.mp3"
-   }
+   },
+   "anim": "g-num11"
   },
   {
    "word": "اثنا عشر",
@@ -74,7 +75,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/71935794f9.mp3"
-   }
+   },
+   "anim": "g-num12"
   },
   {
    "word": "ثلاثة عشر",
@@ -114,7 +116,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/1672a203da.mp3"
-   }
+   },
+   "anim": "g-num13"
   },
   {
    "word": "أربعة عشر",
@@ -154,7 +157,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/76699d99af.mp3"
-   }
+   },
+   "anim": "g-num14"
   },
   {
    "word": "خمسة عشر",
@@ -190,7 +194,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/caa5edaebb.mp3"
-   }
+   },
+   "anim": "g-num15"
   },
   {
    "word": "ستة عشر",
@@ -226,7 +231,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/cc64b5c513.mp3"
-   }
+   },
+   "anim": "g-num16"
   },
   {
    "word": "سبعة عشر",
@@ -262,7 +268,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/36bf0743e4.mp3"
-   }
+   },
+   "anim": "g-num17"
   },
   {
    "word": "ثمانية عشر",
@@ -306,7 +313,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/4dd34c7a6f.mp3"
-   }
+   },
+   "anim": "g-num18"
   },
   {
    "word": "تسعة عشر",
@@ -342,7 +350,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/a7808919b9.mp3"
-   }
+   },
+   "anim": "g-num19"
   },
   {
    "word": "عشرون",
@@ -363,7 +372,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/cfdf4b10a3.mp3"
-   }
+   },
+   "anim": "g-num20"
   }
  ],
  "tabs": [

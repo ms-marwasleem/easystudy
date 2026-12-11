@@ -220,7 +220,7 @@
   {
    "word": "hello",
    "ar": "مرحبًا",
-   "img": "../../pics/hello.jpg",
+   "img": "../../pics/kid-hello.png",
    "parts": [
     {
      "t": "h",
@@ -246,12 +246,13 @@
    "audio": {
     "word": "words/hello.mp3",
     "ar": "../../ar-meanings/8cc4e1142a.mp3"
-   }
+   },
+   "anim": "g-hello"
   },
   {
    "word": "goodbye",
    "ar": "مع السلامة",
-   "img": "../../pics/goodbye.jpg",
+   "img": "../../pics/kid-goodbye.png",
    "parts": [
     {
      "t": "g",
@@ -282,7 +283,8 @@
    "audio": {
     "word": "words/goodbye.mp3",
     "ar": "../../ar-meanings/74b6bdb494.mp3"
-   }
+   },
+   "anim": "g-goodbye"
   },
   {
    "word": "shake hands",
@@ -366,7 +368,7 @@
   {
    "word": "friends",
    "ar": "أصدقاء",
-   "img": "../../pics/friends.jpg",
+   "img": "../../pics/kid-friends.png",
    "parts": [
     {
      "t": "f",
@@ -402,7 +404,8 @@
    "audio": {
     "word": "words/friends.mp3",
     "ar": "../../ar-meanings/389b848df9.mp3"
-   }
+   },
+   "anim": "g-friends"
   }
  ],
  "_note": "All paths in this file are relative to this lesson's folder.",

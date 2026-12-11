@@ -1,6 +1,6 @@
 {
  "unit": 3,
- "lesson": 1,
+ "lesson": 5,
  "title": "Ich mag Eis.",
  "sceneAlt": "Ich mag Eis.",
  "tabs": [
@@ -204,5 +204,6 @@
    "ar": "كعكة",
    "anim": "de-cake"
   }
- ]
+ ],
+ "head": "Lesson 5 · "
 }

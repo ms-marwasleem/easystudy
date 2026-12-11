@@ -292,7 +292,312 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    13,
+    14
+   ],
+   "own": 13
+  },
+  {
+   "type": "dstory",
+   "task": "Was machen die Tiere? Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/was-machen-die-tiere-hoer-zu-und-zeig-mit.mp3",
+   "book": "lesson",
+   "page": 45,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "zoo0",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Der Affe rennt.",
+       "a": "../../de-shared/q/k8-affe.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "zoo1",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Das Känguru klettert.",
+       "a": "../../de-shared/q/k8-kaenguru.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "zoo2",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Die Robbe rutscht.",
+       "a": "../../de-shared/q/k8-robbe.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "zoo3",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Das Zebra malt.",
+       "a": "../../de-shared/q/k8-zebra.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "zoo4",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Der Papagei hüpft.",
+       "a": "../../de-shared/q/k8-papagei.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "zoo5",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Die Schildkröte wippt.",
+       "a": "../../de-shared/q/k8-schildkroete.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    13
+   ],
+   "own": 13
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau das Bild an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-das-bild-an.mp3",
+   "book": "lesson",
+   "page": 45,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "room",
+     "girl": {
+      "x": 330,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 72,
+      "mood": "happy"
+     },
+     "extras": [
+      {
+       "k": "zmap",
+       "x": 200,
+       "y": 212,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Was macht der Affe?",
+       "a": "../../de-shared/q/k8-wasmacht.mp3",
+       "at": [
+        28,
+        10
+       ],
+       "w": 46,
+       "m": {
+        "dino": "happy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "offer"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Der Affe rennt.",
+       "a": "../../de-shared/q/k8-affe2.mp3",
+       "at": [
+        72,
+        10
+       ],
+       "w": 40,
+       "m": {
+        "girl": "joy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    13
+   ],
+   "own": 13
   },
   {
    "type": "dstory",
@@ -580,7 +885,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    14
+   ],
+   "own": 14
   },
   {
    "type": "dstory",
@@ -812,7 +1121,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    14
+   ],
+   "own": 14
   },
   {
    "type": "tap",
@@ -906,101 +1219,11 @@
       ]
      ]
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Was machen die Tiere? Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/was-machen-die-tiere-hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 45,
-   "ex": 6,
-   "items": [
-    {
-     "word": "Der Affe rennt.",
-     "ask": "Wo hörst du: Der Affe rennt?",
-     "askAudio": "../../de-shared/q/ask-73f5adf8e5.mp3",
-     "scene": "../../pics/de-k7-szene.jpg",
-     "hot": [
-      [
-       48.8,
-       76.1,
-       14.4,
-       16.9
-      ]
-     ]
-    },
-    {
-     "word": "Das Känguru klettert.",
-     "ask": "Wo hörst du: Das Känguru klettert?",
-     "askAudio": "../../de-shared/q/ask-b6da817de4.mp3",
-     "scene": "../../pics/de-k7-szene.jpg",
-     "hot": [
-      [
-       77.6,
-       71.1,
-       11.2,
-       25.9
-      ]
-     ]
-    },
-    {
-     "word": "Die Robbe rutscht.",
-     "ask": "Wo hörst du: Die Robbe rutscht?",
-     "askAudio": "../../de-shared/q/ask-91f381c60a.mp3",
-     "scene": "../../pics/de-k7-szene.jpg",
-     "hot": [
-      [
-       68.8,
-       29.3,
-       19.2,
-       15.9
-      ]
-     ]
-    },
-    {
-     "word": "Das Zebra malt.",
-     "ask": "Wo hörst du: Das Zebra malt?",
-     "askAudio": "../../de-shared/q/ask-b7cfa5bd0c.mp3",
-     "scene": "../../pics/de-k7-szene.jpg",
-     "hot": [
-      [
-       65.6,
-       50.2,
-       12,
-       26.9
-      ]
-     ]
-    },
-    {
-     "word": "Der Papagei hüpft.",
-     "ask": "Wo hörst du: Der Papagei hüpft?",
-     "askAudio": "../../de-shared/q/ask-b130a646ad.mp3",
-     "scene": "../../pics/de-k7-szene.jpg",
-     "hot": [
-      [
-       10,
-       60.2,
-       8,
-       15.9
-      ]
-     ]
-    },
-    {
-     "word": "Die Schildkröte wippt.",
-     "ask": "Wo hörst du: Die Schildkröte wippt?",
-     "askAudio": "../../de-shared/q/ask-17bded51fd.mp3",
-     "scene": "../../pics/de-k7-szene.jpg",
-     "hot": [
-      [
-       23.5,
-       42.8,
-       9.6,
-       10
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    13
+   ],
+   "own": 13
   },
   {
    "type": "link",
@@ -1030,59 +1253,11 @@
      "wpic": "../../pics/colour-cloud-brown.png",
      "pic": "../../pics/de-k7-l-baer.jpg"
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 47,
-   "ex": 4,
-   "items": [
-    {
-     "word": "der Bär",
-     "ask": "Wo ist der Bär?",
-     "askAudio": "../../de-shared/q/ask-ab17ca5e4b.mp3",
-     "scene": "../../pics/de-k7-fotos.jpg",
-     "hot": [
-      [
-       1.6,
-       5.9,
-       33.5,
-       88.2
-      ]
-     ]
-    },
-    {
-     "word": "das Zebra",
-     "ask": "Wo ist das Zebra?",
-     "askAudio": "../../de-shared/q/ask-a396f11144.mp3",
-     "scene": "../../pics/de-k7-fotos.jpg",
-     "hot": [
-      [
-       36.8,
-       5.9,
-       27.6,
-       88.2
-      ]
-     ]
-    },
-    {
-     "word": "der Flamingo",
-     "ask": "Wo ist der Flamingo?",
-     "askAudio": "../../de-shared/q/ask-c65f81bde4.mp3",
-     "scene": "../../pics/de-k7-fotos.jpg",
-     "hot": [
-      [
-       66,
-       5.9,
-       32.3,
-       88.2
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    14
+   ],
+   "own": 14
   }
  ]
 }

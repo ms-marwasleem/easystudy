@@ -1,6 +1,6 @@
 {
  "unit": 9,
- "lesson": 1,
+ "lesson": 15,
  "title": "Mein Kopf tut weh.",
  "sceneAlt": "Mein Kopf tut weh.",
  "tabs": [
@@ -33,8 +33,10 @@
     }
    ],
    "audio": {
-    "word": "words/kopf.mp3"
+    "word": "words/kopf.mp3",
+    "ar": "../../ar-meanings/de-3ea04b5a46.mp3"
    },
+   "ar": "رأس",
    "anim": "g-head"
   },
   {
@@ -49,8 +51,10 @@
     }
    ],
    "audio": {
-    "word": "words/mund.mp3"
+    "word": "words/mund.mp3",
+    "ar": "../../ar-meanings/de-e5b72056e7.mp3"
    },
+   "ar": "فم",
    "anim": "g-mouth"
   },
   {
@@ -70,8 +74,10 @@
     }
    ],
    "audio": {
-    "word": "words/nase.mp3"
-   }
+    "word": "words/nase.mp3",
+    "ar": "../../ar-meanings/de-1d9151e1e4.mp3"
+   },
+   "ar": "أنف"
   },
   {
    "word": "Auge",
@@ -90,8 +96,10 @@
     }
    ],
    "audio": {
-    "word": "words/auge.mp3"
+    "word": "words/auge.mp3",
+    "ar": "../../ar-meanings/de-45a2e5f0bd.mp3"
    },
+   "ar": "عين",
    "anim": "g-eye"
   },
   {
@@ -111,8 +119,10 @@
     }
    ],
    "audio": {
-    "word": "words/augen.mp3"
+    "word": "words/augen.mp3",
+    "ar": "../../ar-meanings/de-44c175ea18.mp3"
    },
+   "ar": "عيون",
    "anim": "g-eyes"
   },
   {
@@ -132,8 +142,11 @@
     }
    ],
    "audio": {
-    "word": "words/finger.mp3"
-   }
+    "word": "words/finger.mp3",
+    "ar": "../../ar-meanings/de-30933dbb4a.mp3"
+   },
+   "ar": "إصبع",
+   "anim": "de-finger"
   },
   {
    "word": "Arm",
@@ -147,8 +160,10 @@
     }
    ],
    "audio": {
-    "word": "words/arm.mp3"
+    "word": "words/arm.mp3",
+    "ar": "../../ar-meanings/de-6b5e75f4b4.mp3"
    },
+   "ar": "ذراع",
    "anim": "g-arm"
   },
   {
@@ -168,8 +183,10 @@
     }
    ],
    "audio": {
-    "word": "words/arme.mp3"
+    "word": "words/arme.mp3",
+    "ar": "../../ar-meanings/de-3e69cc299a.mp3"
    },
+   "ar": "أذرع",
    "anim": "g-arms"
   },
   {
@@ -184,8 +201,10 @@
     }
    ],
    "audio": {
-    "word": "words/ohr.mp3"
+    "word": "words/ohr.mp3",
+    "ar": "../../ar-meanings/de-8fe921eb7d.mp3"
    },
+   "ar": "أذن",
    "anim": "g-ear"
   },
   {
@@ -205,8 +224,10 @@
     }
    ],
    "audio": {
-    "word": "words/ohren.mp3"
-   }
+    "word": "words/ohren.mp3",
+    "ar": "../../ar-meanings/de-471570448b.mp3"
+   },
+   "ar": "آذان"
   },
   {
    "word": "Bein",
@@ -220,8 +241,11 @@
     }
    ],
    "audio": {
-    "word": "words/bein.mp3"
-   }
+    "word": "words/bein.mp3",
+    "ar": "../../ar-meanings/de-325c03a3fb.mp3"
+   },
+   "ar": "رِجل",
+   "anim": "de-bein"
   },
   {
    "word": "Beine",
@@ -240,8 +264,10 @@
     }
    ],
    "audio": {
-    "word": "words/beine.mp3"
+    "word": "words/beine.mp3",
+    "ar": "../../ar-meanings/de-56a22f79ba.mp3"
    },
+   "ar": "أرجل",
    "anim": "g-legs"
   },
   {
@@ -256,8 +282,10 @@
     }
    ],
    "audio": {
-    "word": "words/hand.mp3"
+    "word": "words/hand.mp3",
+    "ar": "../../ar-meanings/de-1996c668b3.mp3"
    },
+   "ar": "يد",
    "anim": "g-hand"
   },
   {
@@ -277,9 +305,12 @@
     }
    ],
    "audio": {
-    "word": "words/haende.mp3"
+    "word": "words/haende.mp3",
+    "ar": "../../ar-meanings/de-29022ddc89.mp3"
    },
+   "ar": "أيدٍ",
    "anim": "g-hands"
   }
- ]
+ ],
+ "head": "Lesson 15 · "
 }

@@ -629,7 +629,7 @@
  "vocab": [
   {
    "word": "أَنَا",
-   "img": "../../pics/fam-amira.jpg",
+   "img": "../../pics/ana.png",
    "audio": {
     "word": "words/ana-h.mp3"
    },
@@ -642,7 +642,8 @@
      "t": "نَا",
      "audio": "../../syl-ar/646-64e-627.mp3"
     }
-   ]
+   ],
+   "anim": "g-ana"
   },
   {
    "word": "أُسْرَتِي",
@@ -663,7 +664,8 @@
      "t": "تِي",
      "audio": "words/usrati-3.mp3"
     }
-   ]
+   ],
+   "anim": "g-family"
   },
   {
    "word": "أُمِّي",
@@ -685,7 +687,7 @@
   },
   {
    "word": "أُخْتِي",
-   "img": "../../pics/fam-sis.jpg",
+   "img": "../../pics/sisters.png",
    "audio": {
     "word": "words/ukhti-h.mp3"
    },
@@ -698,11 +700,12 @@
      "t": "تِي",
      "audio": "../../syl-ar/62a-650-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-sister"
   },
   {
    "word": "جَدَّتِي",
-   "img": "../../pics/fam-grandma.jpg",
+   "img": "../../pics/grandmother.png",
    "audio": {
     "word": "../u1l11/words/jaddati-h.mp3"
    },
@@ -719,7 +722,8 @@
      "t": "تِي",
      "audio": "../../syl-ar/62a-650-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-grandmother"
   },
   {
    "word": "أَب",
@@ -737,7 +741,7 @@
      "audio": "../../syl-ar/628-652.mp3"
     }
    ],
-   "anim": "de-father"
+   "anim": "g-father"
   },
   {
    "word": "أُمّ",

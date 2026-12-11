@@ -84,10 +84,10 @@ function qBuildAll(sets,file){
 async function qLoad(){
   if(qz.virtual){ if(LESSON&&LESSON.virtual&&qz.sets) return true; qz.virtual=false; qz.file=null; qz.sets=null; }   // the custom test (js/custom-test.js) keeps its own list of questions
   const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id); if(!m) return false;
-  const file=m.file.replace(/lesson\.json$/,'questions.json');
-  if(qz.file===file&&qz.sets) return true;
+  const file=m.file.replace(/lesson\.json$/,'questions.json'), key=m.part!=null?file+'#'+m.part:file;   // two lessons of one folder (partSets) keep their own list
+  if(qz.file===key&&qz.sets) return true;
   if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
-  try{ const d=await get(file); qz.sets=currSets(d.sets); qz.file=file; }catch(e){ qz.sets=null; qz.file=null; return false; }
+  try{ const d=await get(file); qz.sets=partSets(m,currSets(d.sets)); qz.file=key; }catch(e){ qz.sets=null; qz.file=null; return false; }
   qz.all=qBuildAll(qz.sets,file);
   qPick(qz.src); return true;
 }
@@ -137,7 +137,7 @@ function qGo(i,manual){   // manual = the child's own move (swipe, dot, star, ar
   const q=qz.list[i], s=q.set, w=$('.quiz'); if(!w) return;
   if(q._file) qz.file=q._file;   // custom test: each question keeps the folder of its own lesson (paths, German voice)
   q.solved=false;   // every visit draws the question unsolved, so its speaker reads the question again (never the answer)
-  w.dataset.type=s.type;
+  w.dataset.type=(QM[s.type]&&QM[s.type].frame)||s.type;   // frame:'choice' = the type rides the choice frame (tap / draw / paint, German): same zones, label, picture box, side lanes
   { const old=$('.qmodel',w); if(old) old.remove(); }   // the paper's heading (Classroom / Homework / Weekly C) is no longer shown on any question
   $('.qex',w).textContent=qz.virtual?num(qz.list.slice(0,i+1).filter((x,k)=>!k||qGrp(x.set)!==qGrp(qz.list[k-1].set)).length):s.ex?num(s.ex):'?'; /* custom test: the exercise number is its place in the test, not the book's number */ $('.qex',w).hidden=!!s.kind; { const hd0=$('.qhead',w); let kd=$('.qkind',hd0); if(!kd){ kd=el('span','qkind'); hd0.append(kd); } kd.hidden=!s.kind; kd.dataset.kind=s.kind||''; kd.textContent=s.kind?(isAr()?({try:'وقت المحاولة',learn:'نشير ونتعلم'}[s.kind]||'استعدوا يا أصدقائي'):({try:'Try',learn:'Point'}[s.kind]||'Warm Up')):''; } /* Warm Up / Try label: far side of the header row; the header stays the book's exact text */ { const bk=qBank(s); $('.qtask',w).textContent=bk.task; $$('.qbank',w).forEach(x=>x.remove()); const hd=$('.qhead',w); hd.classList.toggle('hasbank',!!bk.words.length);
     if(bk.words.length){ const bx=el('div','qbank'); bx.append(el('span','qbw','( '+bk.words.join(' - ')+' )')); hd.append(bx); } } qFitTask(); $$('.deal-h',w).forEach(x=>x.parentNode.removeChild(x)); if(alIsDe()) deArLine($('.qhead',w),qBank(s).task,{mode:'in',cls:'deal-h'});   // the question head's Arabic translation (toggle ع, Ahmed 2026-12-10)
@@ -159,7 +159,7 @@ function qGo(i,manual){   // manual = the child's own move (swipe, dot, star, ar
   const play=$('.qplay',w), ans=$('.qans',w); play.innerHTML=''; ans.innerHTML='';
   m.draw(play,ans,q,s);
   qLayout(); carFrac(i/qz.list.length);
-  deArClear(w); if(alIsDe()&&m.sheet==='word'&&(/\s/.test(String(q.word||'').trim())||/[.?!]$/.test(String(q.word||'')))) deArLine($('.qword',w),q.word,{mode:'in',cls:'deal-q'});   // German sentence on a word-sheet question
+  deArClear(w); if(alIsDe()&&m.sheet==='word'){ if(qChoiceLike(q.set.type)){ if(q.ask) deArLine($('.qword',w),q.ask,{mode:'in',cls:'deal-q'}); else if(q.lead) deArLine($('.qword',w),String(q.lead).trim()+' ___'+String(q.tail||'').trim(),{mode:'in',cls:'deal-q'}); }   /* blank sentence: NEUTRAL line with a blank, never the answer (Ahmed 2026-12-10) */ else if(/\s/.test(String(q.word||'').trim())||/[.?!]$/.test(String(q.word||''))) deArLine($('.qword',w),q.word,{mode:'in',cls:'deal-q'}); }   /* choice: the answer sentence and its translation are NEVER shown (Ahmed 2026-12-10); only the question line `ask` is translated */   // German sentence on a word-sheet question
   // the first question of each exercise: the instruction is read first, then the word
   setTimeout(async()=>{ if(run!==qz.run||!inQ()) return; const nw=qNewEx(); if(nw) await qTask(); if(run===qz.run&&inQ()){ if(s.type==='type') qFocus(); if(qAuto(q)&&!(nw&&qHdrOnly(q))) qSay(); } },350);   // Ahmed 2026-11-16: every Listen speaker plays by itself when its question appears (the header first on a new exercise); the speaker replays
 }
@@ -341,11 +341,12 @@ const qSpeaksQuestion=q=>q.autoSay===true||qListenQ(q)||!!(q.askAudio||q.ask);
 const qAuto=q=>q.autoSay!==false&&!q.solved&&!qWriteQ(q)&&(q.autoSay===true||!qAnswerBuild(q))&&qSpeaksQuestion(q);
 // Ahmed 2026-11-16: writing questions ("read then write" / اقرأ ثم اكتب, writing on dots, typing the word) stay manual: the child reads the word herself and writes it; only the speaker reads it on a tap
 const qWriteQ=q=>{ const k=String(q.set.task||''); return /^(write|type|mwrite)$/.test(q.set.type)||(/write|اكتب|أكتب|نكتب|نكتب/i.test(k)&&!/^\s*listen/i.test(k)); };   // "Listen and write" keeps its autoplay: the sound is the question
-const qHdrOnly=q=>q.askTask||(q.set.type==='choice'&&!q.askAudio&&!q.ask);   // that speaker only re-reads the header, which a new exercise just read
+const qChoiceLike=t=>t==='choice'||(QM[t]||{}).frame==='choice';   // choice and the types that ride its frame (QM.<t>.frame)
+const qHdrOnly=q=>q.askTask||(qChoiceLike(q.set.type)&&!q.askAudio&&!q.ask);   // that speaker only re-reads the header, which a new exercise just read
 function qSay(){ const q=qz.list[qz.i]; if(!q) return; vStop(); const w=$('.qword'); if(!w) return; w.classList.add('lit');
   if(q.sayFn&&!q.solved) return q.sayFn();   // English AL: the question read with a pause where the blank is
   const done=()=>{ const x=$('.qword'); if(x) x.classList.remove('lit'); };
-  if((q.askTask||(q.set.type==='choice'&&!q.askAudio&&!q.ask))&&!q.solved) return qTask().then(done,done);   // a choice with no question text of its own ("choose the title of the nasheed"): the speaker reads the exercise header only, never the item's sound (the answer / the whole nasheed) (Marwa 2026-11-05)
+  if((q.askTask||(qChoiceLike(q.set.type)&&!q.askAudio&&!q.ask))&&!q.solved) return qTask().then(done,done);   // a choice with no question text of its own ("choose the title of the nasheed"): the speaker reads the exercise header only, never the item's sound (the answer / the whole nasheed) (Marwa 2026-11-05)
   if(q.askAudio&&!q.solved) return qSound(R_Q(q.askAudio),'').then(done,done);   // the QUESTION (with all its choices), never the answer: tools/lessons/choice_ask_audio.py; Arabic = a library slot, silent until recorded
   if(q.ask&&!q.solved) return tts(q.ask,isAr()?'ar':'en',.75).then(done,done);   // "q.ask": the question read without its answer (the full sentence is said once it is solved)
   return (q.audio?playFile(q.audio).catch(()=>tts(q.word,isAr()?'ar':'en',.75)):tts(q.word,isAr()?'ar':'en',.75)).then(done,done); }
@@ -464,13 +465,17 @@ function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._s
   qLinkUnify(bd); qLinkLines(); }
 /* picture cards: repeated units (counts, e.g. the ants of a count picture) AND a plain single picture of the same exercise show the unit at ONE size = the one that fits the fullest card; never one big and one small.
    An exercise with no count picture: each picture just fits its own card (CSS). */
-function qLinkUnify(bd){ const cards=$$('.qlkp:not(.tx),.qlkw.pw',bd), ims=cards.map(c=>$('img',c)).filter(Boolean), pad=16; if(!ims.length) return;
+function qLinkUnify(bd){ const cards=$$('.qlkp:not(.tx),.qlkw.pw',bd), ims=cards.map(c=>$('img',c)).filter(Boolean); if(!ims.length) return;
   if(ims.some(i=>!i.naturalWidth)){ Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>0):0)).then(()=>{ if(bd.isConnected){ qLinkUnify(bd); qLinkLines(); } }); return; }
-  ims.forEach(i=>{ i.style.width=i.style.height=''; });
-  if(!ims.some(i=>/cpic=1/.test(i.src))){ qLinkHug(bd,cards); return; }
-  const sc=i=>/cpic=1/.test(i.src)?1:Math.min(1,260/Math.max(i.naturalWidth,i.naturalHeight));   // a plain picture = one unit, scaled like cpicMake scales a unit
-  let k=2.5; cards.forEach(c=>{ const i=$('img',c), cl=qLinkCell(bd,c); if(i&&cl) k=Math.min(k,(cl.cw-6)/(i.naturalWidth*sc(i)),(cl.ch-6)/(i.naturalHeight*sc(i))); });   /* the unit may grow up to 2.5x (count pictures are small); the fullest card decides */
-  ims.forEach(i=>{ i.style.width=Math.floor(i.naturalWidth*sc(i)*k)+'px'; i.style.height=Math.floor(i.naturalHeight*sc(i)*k)+'px'; }); qLinkHug(bd,cards); }
+  qLinkHug(bd,cards); }
+/* OBJECT vs SCENE (Ahmed 2026-12-10, every connect board, all subjects, both apps): a SCENE picture (opaque, already square/rectangular with its own thin frame) IS the card: the card hugs it exactly, no empty strip.
+   An OBJECT picture (transparent cut-out, shape, count picture) sits CENTRED with padding in a normal box; ALL object boxes of a board have ONE size (like the boxes of the other side), never a box hugging the object. */
+function qLinkScene(i){ if(i.dataset.sc!=null) return i.dataset.sc==='1'; let sc;
+  if(/cpic=1/.test(i.src)) sc=false;
+  else try{ const W=24, H=Math.max(8,Math.min(96,Math.round(W*i.naturalHeight/i.naturalWidth))), c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(i,0,0,W,H); const d=x.getImageData(0,0,W,H).data; let n=0,t=0;
+    for(let py=0;py<H;py++) for(let px=0;px<W;px++){ if(py&&py<H-1&&px&&px<W-1) continue; t++; if(d[(py*W+px)*4+3]>235) n++; } sc=n/t>.9; }
+  catch(_){ sc=!/\.png(\?|$)/i.test(i.getAttribute('src')||''); }
+  i.dataset.sc=sc?'1':'0'; return sc; }
 /* FRAMES HUG THE PICTURE (Ahmed 2026-12-10): every picture card of a connect board (pictures row/column AND picture-words) is exactly as big as its picture
    (same border all round, no white gaps), the picture undistorted, sitting flush at the card's start (bottom row at the bottom, top row at the top, columns at their side).
    The card's grid cell gives the room; the picture takes the biggest size of its own shape inside it. Called by qLinkUnify (every refresh / resize). */
@@ -478,13 +483,21 @@ function qLinkUnify(bd){ const cards=$$('.qlkp:not(.tx),.qlkw.pw',bd), ims=cards
 function qLinkCell(bd,c){ const row=c.parentElement, cols=bd.classList.contains('cols'), rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; if(!row) return null;
   const R=row.getBoundingClientRect(), rs=getComputedStyle(row), n=row.children.length||1, gx=parseFloat(rs.columnGap)||0, gy=parseFloat(rs.rowGap)||0, pw=(parseFloat(rs.paddingLeft)||0)+(parseFloat(rs.paddingRight)||0), ph=(parseFloat(rs.paddingTop)||0)+(parseFloat(rs.paddingBottom)||0);
   let cw=cols?R.width-pw:(R.width-pw-(n-1)*gx)/n-.75*rem, ch=cols?(R.height-ph-(n-1)*gy)/n:R.height-ph; return {cw:Math.min(cw,cols?cw:14*rem), ch:Math.min(ch,cols?9.5*rem:14*rem)}; }
-function qLinkHug(bd,cards){ cards.forEach(c=>{ c.style.width=c.style.height=''; c.classList.remove('hug'); delete c.dataset.hw; });
-  cards.forEach(c=>{ const i=$('img',c), cl=qLinkCell(bd,c); if(!i||!i.naturalWidth||!cl) return; const bw=parseFloat(getComputedStyle(c).borderTopWidth)||0, e=2*bw, {cw,ch}=cl;
-    const ex=/px/.test(i.style.width)?[parseFloat(i.style.width),parseFloat(i.style.height)]:null, a=ex?ex[0]/ex[1]:i.naturalWidth/i.naturalHeight;
-    let w=Math.max(8,cw-e), h=w/a; if(h>ch-e){ h=Math.max(8,ch-e); w=h*a; }
-    if(ex&&ex[0]<w){ w=ex[0]; h=ex[1]; }
-    c.dataset.hw=Math.round(w+e); c.dataset.hh=Math.round(h+e); });
-  cards.forEach(c=>{ if(!c.dataset.hw) return; c.style.width=c.dataset.hw+'px'; c.style.height=c.dataset.hh+'px'; c.style.maxHeight='none'; c.style.maxWidth='none'; c.classList.add('hug'); const i=$('img',c); i.style.width=i.style.height=''; }); }
+function qLinkHug(bd,cards){ cards.forEach(c=>{ c.style.width=c.style.height=''; c.classList.remove('hug','obj'); delete c.dataset.hw; delete c.dataset.hh; const i=$('img',c); if(i){ i.style.removeProperty('width'); i.style.removeProperty('height'); } });
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, pad=Math.round(.5*rem), objs=[], scenes=[];
+  cards.forEach(c=>{ const i=$('img',c); if(!i||!i.naturalWidth) return; (qLinkScene(i)?scenes:objs).push(c); });
+  /* scenes: the card is exactly the picture */
+  scenes.forEach(c=>{ const i=$('img',c), cl=qLinkCell(bd,c); if(!cl) return; const bw=parseFloat(getComputedStyle(c).borderTopWidth)||0, e=2*bw, {cw,ch}=cl, a=i.naturalWidth/i.naturalHeight;
+    let w=Math.max(8,cw-e), h=w/a; if(h>ch-e){ h=Math.max(8,ch-e); w=h*a; } c.dataset.hw=Math.round(w+e); c.dataset.hh=Math.round(h+e); });
+  scenes.forEach(c=>{ if(!c.dataset.hw) return; c.style.width=c.dataset.hw+'px'; c.style.height=c.dataset.hh+'px'; c.style.maxHeight='none'; c.style.maxWidth='none'; c.classList.add('hug'); });
+  /* objects: ONE uniform box for all of them (roughly the size of the boxes of the other side), picture centred inside with padding */
+  if(objs.length){ const cols=bd.classList.contains('cols'); let cw=0,ch=0; objs.forEach(c=>{ const cl=qLinkCell(bd,c); if(cl){ cw=Math.max(cw,cl.cw); ch=Math.max(ch,cl.ch); } }); if(!cw) return;
+    const bw=parseFloat(getComputedStyle(objs[0]).borderTopWidth)||0, ref=$$('.qlkw:not(.pw),.qlkp.tx',bd).map(x=>x.getBoundingClientRect()).find(r=>r.width>20&&r.height>20);   /* same size as the boxes of the other side (Ahmed 2026-12-11: equal rectangles) */
+    let w=Math.round(cols?Math.min(cw,16*rem):cw), h=Math.round(Math.min(ch,cols?w*.62:w*.8)); if(ref){ w=Math.round(ref.width); h=Math.round(ref.height); } const cp=objs.some(c=>/cpic=1/.test($('img',c).src));
+    const fit=i=>{ const sc=/cpic=1/.test(i.src)?1:Math.min(1,260/Math.max(i.naturalWidth,i.naturalHeight)); return {nw:i.naturalWidth*sc,nh:i.naturalHeight*sc}; };
+    const iw=w-2*bw-2*pad, ih=h-2*bw-2*pad; let k=Infinity; objs.forEach(c=>{ const f=fit($('img',c)); k=Math.min(k,iw/f.nw,ih/f.nh); }); if(cp) k=Math.min(k,2.5);   /* counted units + single pictures of the exercise share ONE unit size (the fullest card decides) */
+    objs.forEach(c=>{ const i=$('img',c), f=fit(i), kk=cp?k:Math.min(iw/f.nw,ih/f.nh);
+      c.style.width=w+'px'; c.style.height=h+'px'; c.style.maxHeight='none'; c.style.maxWidth='none'; c.classList.add('obj'); i.style.setProperty('width',Math.floor(f.nw*kk)+'px','important'); i.style.setProperty('height',Math.floor(f.nh*kk)+'px','important'); }); } }
 /* what a joined pair says: "full" (whole phrase) if given; else, when the partner has its own recording ("audio2"), the word then the partner; else the word */
 async function qLinkSay(it){ vStop(); const vr=vs.run; if(it.psrc){ for(const f of [it.src,it.psrc]){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; }   /* "paudio" = the picture's own word: a right join says the letter (with its harakah) then that word */ if(it.fullSrc&&it.fullSrc.length){ for(const f of it.fullSrc){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; } if(it.text2&&it.audio2&&it.src2&&it.src2!==it.src){ for(const f of [it.src,it.src2]){ if(vr!==vs.run) return; try{ await playFile(f); }catch(_){} } return; } return qSound(it.src,it.word); }
 async function qLinkTry(bd,s,a,b){
@@ -531,7 +544,8 @@ function qGlueSay(a){ const sp=a.querySelector(':scope > :is(.alsp,.qsay)'); if(
     if(n.nodeType===3){ const t=n.textContent, i=t.search(/\S+\s*$/); if(i>0){ n.splitText(i); keep.unshift(n.nextSibling); } else keep.unshift(n); break; }
     keep.unshift(n); if(n.nodeType===1&&!n.matches('.wpn,.alsp,.qsay')) break; n=prev; }
   if(!keep.length) return; const g=document.createElement('span'); g.className='qglue'; g.style.whiteSpace='nowrap'; keep[0].before(g); keep.forEach(x=>g.append(x)); g.append(' ',sp); }
-function qFitAsk(){ $$('.quiz :is(.alask,.altx,.qask)').forEach(qGlueSay); $$('.quiz :is(.alask,.qask)').forEach(a=>{ if(!a.isConnected||!a.getClientRects().length) return; a.style.fontSize=''; a.style.whiteSpace='nowrap';
+function qFitAsk(){ qFitAsk1(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(qFitAsk1); clearTimeout(qFitAsk.t2); qFitAsk.t2=setTimeout(qFitAsk1,450); }   // the question line is fitted now AND again once the fonts and the translation line are in place (a first fit on fallback-font widths left the last word + pen 5px outside the box: 2026-12-10)
+function qFitAsk1(){ $$('.quiz :is(.alask,.altx,.qask)').forEach(qGlueSay); $$('.quiz :is(.alask,.qask)').forEach(a=>{ if(!a.isConnected||!a.getClientRects().length) return; a.style.fontSize=''; a.style.whiteSpace='nowrap';
   a.style.maxWidth='100%'; a.style.minWidth='0'; a.style.overflow='hidden'; const over=()=>a.scrollWidth>a.clientWidth+1;
   const f0=parseFloat(getComputedStyle(a).fontSize); let fs=f0; for(let k=0;k<30&&over()&&fs>f0*.75;k++){ fs-=.5; a.style.fontSize=fs+'px'; } if(fs<f0&&!over()){ fs-=1; a.style.fontSize=fs+'px'; }   // a small safety step: the last letters were cut by a few px
   a.style.overflow=''; if(over()){ a.style.whiteSpace=''; a.style.fontSize=''; } }); }

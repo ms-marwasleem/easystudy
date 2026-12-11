@@ -1,6 +1,6 @@
 {
  "unit": 8,
- "lesson": 1,
+ "lesson": 13,
  "title": "Robbe, Papagei und Känguru",
  "sceneAlt": "Robbe, Papagei und Känguru",
  "tabs": [
@@ -115,7 +115,8 @@
     "word": "words/flamingo.mp3",
     "ar": "../../ar-meanings/de-9bcc08c787.mp3"
    },
-   "ar": "فلامنغو"
+   "ar": "فلامنغو",
+   "anim": "de-flamingo"
   },
   {
    "word": "Zebra",
@@ -137,7 +138,8 @@
     "word": "words/zebra.mp3",
     "ar": "../../ar-meanings/de-f5d10cf52b.mp3"
    },
-   "ar": "حمار وحشي"
+   "ar": "حمار وحشي",
+   "anim": "de-zebra"
   },
   {
    "word": "Känguru",
@@ -187,7 +189,8 @@
     "word": "words/robbe.mp3",
     "ar": "../../ar-meanings/de-f877e3a793.mp3"
    },
-   "ar": "فقمة"
+   "ar": "فقمة",
+   "anim": "de-robbe"
   },
   {
    "word": "Schildkröte",
@@ -317,5 +320,6 @@
    },
    "ar": "أسود"
   }
- ]
+ ],
+ "head": "Lesson 13 · "
 }

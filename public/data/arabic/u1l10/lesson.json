@@ -386,7 +386,7 @@
   },
   {
    "word": "أُخْت",
-   "img": "../../pics/fam-sis.jpg",
+   "img": "../../pics/sisters.png",
    "audio": {
     "word": "words/ukht.mp3"
    },
@@ -400,7 +400,8 @@
      "audio": "../../syl-ar/62a-652.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-sister"
   }
  ],
  "vocabRepeats": 3

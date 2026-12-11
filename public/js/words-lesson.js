@@ -23,7 +23,7 @@ switchTab=function(t,at){
 };
 function ewTitle(L,s){
   const ar=EW_SUBJ[s.id].lang==='ar';
-  return L.virtual?L.title:ar?`الوحدة ${ewN(L.unit)} - الدرس ${ewN(L.lesson)} - ${L.title}`:`Unit ${L.unit} - Lesson ${L.lesson} - ${L.title}`;
+  return L.virtual?L.title:L.head!=null?L.head+L.title:ar?`الوحدة ${ewN(L.unit)} - الدرس ${ewN(L.lesson)} - ${L.title}`:`Unit ${L.unit} - Lesson ${L.lesson} - ${L.title}`;
 }
 // open a prepared lesson object (a real lesson, or a made-up one of words picked from many lessons)
 function ewEnter(L,at){

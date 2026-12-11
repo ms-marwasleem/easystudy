@@ -269,343 +269,170 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    9,
+    10
+   ],
+   "own": 9
   },
   {
    "type": "dstory",
-   "task": "Hör zu und schau die Bilder an.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
    "book": "lesson",
-   "page": 33,
-   "grp": "geschichte",
-   "items": [
-    {
-     "bg": "yard",
-     "girl": false,
-     "dino": {
-      "x": 108,
-      "fy": 230,
-      "mood": "joy"
-     },
-     "extras": [
-      {
-       "k": "seesaw",
-       "x": 200,
-       "y": 290,
-       "layer": "back"
-      }
-     ],
-     "beats": [
-      {
-       "who": "dino",
-       "t": "Ich klettere gern.",
-       "a": "../../de-shared/q/ich-klettere-gern.mp3",
-       "at": [
-        66,
-        14
-       ],
-       "m": {
-        "dino": "joy"
-       },
-       "g": {
-        "dino": "hop"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "yard",
-     "girl": false,
-     "dino": {
-      "x": 108,
-      "fy": 230,
-      "mood": "eek"
-     },
-     "extras": [
-      {
-       "k": "seesaw",
-       "x": 200,
-       "y": 290,
-       "layer": "back"
-      }
-     ],
-     "beats": [
-      {
-       "who": "dino",
-       "t": "Nein, ich klettere nicht gern.",
-       "a": "../../de-shared/q/nein-ich-klettere-nicht-gern.mp3",
-       "at": [
-        62,
-        16
-       ],
-       "m": {
-        "dino": "eek"
-       },
-       "g": {
-        "dino": "shake"
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "dstory",
-   "task": "Hör zu und schau die Bilder an.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
-   "book": "lesson",
-   "page": 34,
+   "page": 32,
    "grp": "geschichte",
    "items": [
     {
      "bg": "yard",
      "girl": {
-      "x": 60,
-      "pose": "point",
+      "x": 190,
+      "s": 0.7,
+      "fy": 252,
       "mood": "joy"
      },
-     "dino": {
-      "x": 150,
-      "mood": "wow"
-     },
+     "dino": false,
      "extras": [
       {
        "k": "frame",
-       "x": 300,
+       "x": 200,
        "y": 290,
-       "s": 0.9,
+       "s": 1,
        "layer": "back"
       }
      ],
-     "kids": {
-      "ben": {
-       "look": "boy",
-       "s": 0.62,
-       "x": 292,
-       "fy": 240,
-       "mood": "joy"
-      }
-     },
      "beats": [
       {
        "who": "girl",
-       "t": "Das ist Ben. Er klettert gern.",
-       "a": "../../de-shared/q/das-ist-ben-er-klettert-gern.mp3",
+       "t": "Ich klettere gern.",
+       "a": "../../de-shared/q/k6-klettere.mp3",
        "at": [
-        50,
-        12
+        68,
+        16
        ],
        "m": {
         "girl": "joy"
        },
        "g": {
-        "girl": "point"
-       }
-      },
-      {
-       "who": "dino",
-       "t": "Aha.",
-       "a": "../../de-shared/q/aha.mp3",
-       "at": [
-        28,
-        46
-       ],
-       "m": {
-        "dino": "wow"
-       },
-       "g": {
-        "dino": "nod"
+        "girl": "hop"
        }
       }
      ]
     },
     {
      "bg": "yard",
-     "girl": {
-      "x": 60,
-      "pose": "point",
-      "mood": "joy"
-     },
+     "girl": false,
      "dino": {
-      "x": 150,
-      "mood": "wow"
+      "x": 118,
+      "s": 1.05,
+      "pose": "hold",
+      "prop": "pen",
+      "mood": "joy"
      },
      "extras": [
       {
-       "k": "swing",
-       "x": 300,
+       "k": "table",
+       "x": 200,
        "y": 290,
        "layer": "back"
       },
       {
-       "k": "swingseat",
-       "x": 300,
-       "y": 290,
-       "layer": "front"
+       "k": "pjar",
+       "x": 256,
+       "y": 212,
+       "layer": "back"
       }
      ],
-     "kids": {
-      "tina": {
-       "look": "friend",
-       "x": 300,
-       "s": 0.72,
-       "fy": 255,
-       "mood": "joy"
-      }
-     },
-     "beats": [
-      {
-       "who": "girl",
-       "t": "Das ist Tina. Sie schaukelt gern.",
-       "a": "../../de-shared/q/das-ist-tina-sie-schaukelt-gern.mp3",
-       "at": [
-        50,
-        12
-       ],
-       "m": {
-        "girl": "joy"
-       },
-       "g": {
-        "girl": "point"
-       }
-      },
-      {
-       "who": "dino",
-       "t": "Oh!",
-       "a": "../../de-shared/q/oh.mp3",
-       "at": [
-        28,
-        46
-       ],
-       "m": {
-        "dino": "wow"
-       },
-       "g": {
-        "dino": "hop"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "yard",
-     "girl": {
-      "x": 60,
-      "pose": "hold",
-      "mood": "wow"
-     },
-     "dino": {
-      "x": 150,
-      "mood": "joy"
-     },
-     "kids": {
-      "tina": {
-       "look": "friend",
-       "s": 0.8,
-       "x": 270,
-       "flip": 1,
-       "mood": "happy"
-      },
-      "ben": {
-       "look": "boy",
-       "s": 0.8,
-       "x": 345,
-       "flip": 1,
-       "mood": "happy"
-      }
-     },
-     "beats": [
-      {
-       "who": "girl",
-       "t": "Halt! Das ist Dino.",
-       "a": "../../de-shared/q/halt-das-ist-dino.mp3",
-       "at": [
-        40,
-        12
-       ],
-       "m": {
-        "girl": "wow"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "yard",
-     "girl": {
-      "x": 55,
-      "mood": "joy"
-     },
-     "dino": {
-      "x": 135,
-      "mood": "joy"
-     },
-     "kids": {
-      "tina": {
-       "look": "friend",
-       "s": 0.8,
-       "x": 250,
-       "flip": 1,
-       "mood": "joy"
-      },
-      "ben": {
-       "look": "boy",
-       "s": 0.8,
-       "x": 335,
-       "flip": 1,
-       "mood": "joy"
-      }
-     },
      "beats": [
       {
        "who": "dino",
-       "t": "Hallo, ich bin Dino!",
-       "a": "../../de-shared/q/hallo-ich-bin-dino.mp3",
+       "t": "Ich male gern.",
+       "a": "../../de-shared/q/k6-male.mp3",
        "at": [
-        30,
-        12
+        66,
+        16
        ],
        "m": {
         "dino": "joy"
        },
        "g": {
-        "dino": "hop"
+        "dino": "paint"
        }
-      },
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 200,
+      "mood": "joy"
+     },
+     "dino": false,
+     "extras": [
       {
-       "who": "tina",
-       "t": "Hallo, Dino.",
-       "a": "../../de-shared/q/hallo-dino.mp3",
+       "k": "hoppad",
+       "x": 200,
+       "y": 280,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich hüpfe gern.",
+       "a": "../../de-shared/q/k6-huepfe.mp3",
        "at": [
-        60,
-        28
+        70,
+        16
        ],
        "m": {
-        "tina": "joy"
+        "girl": "joy"
        },
        "g": {
-        "tina": "hop"
+        "girl": "hop"
        }
-      },
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 262,
+      "mood": "joy"
+     },
+     "dino": false,
+     "extras": [
       {
-       "who": "ben",
-       "t": "Hello.",
-       "a": "../../de-shared/q/hello.mp3",
+       "k": "speed",
+       "x": 165,
+       "y": 290,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich renne gern.",
+       "a": "../../de-shared/q/k6-renne.mp3",
        "at": [
-        84,
-        44
+        34,
+        16
        ],
        "m": {
-        "ben": "joy"
+        "girl": "joy"
        },
        "g": {
-        "ben": "hop"
+        "girl": "hop"
        }
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    9
+   ],
+   "own": 9
   },
   {
    "type": "dstory",
@@ -865,7 +692,513 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    9
+   ],
+   "own": 9
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 33,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "yard",
+     "girl": false,
+     "dino": {
+      "x": 108,
+      "fy": 230,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "seesaw",
+       "x": 200,
+       "y": 290,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich klettere gern.",
+       "a": "../../de-shared/q/ich-klettere-gern.mp3",
+       "at": [
+        66,
+        14
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": false,
+     "dino": {
+      "x": 108,
+      "fy": 230,
+      "mood": "eek"
+     },
+     "extras": [
+      {
+       "k": "seesaw",
+       "x": 200,
+       "y": 290,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Nein, ich klettere nicht gern.",
+       "a": "../../de-shared/q/nein-ich-klettere-nicht-gern.mp3",
+       "at": [
+        62,
+        16
+       ],
+       "m": {
+        "dino": "eek"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    9
+   ],
+   "own": 9
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 34,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 60,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 150,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "frame",
+       "x": 300,
+       "y": 290,
+       "s": 0.9,
+       "layer": "back"
+      }
+     ],
+     "kids": {
+      "ben": {
+       "look": "boy",
+       "s": 0.62,
+       "x": 292,
+       "fy": 240,
+       "mood": "joy"
+      }
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist Ben. Er klettert gern.",
+       "a": "../../de-shared/q/das-ist-ben-er-klettert-gern.mp3",
+       "at": [
+        50,
+        12
+       ],
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Aha.",
+       "a": "../../de-shared/q/aha.mp3",
+       "at": [
+        28,
+        46
+       ],
+       "m": {
+        "dino": "wow"
+       },
+       "g": {
+        "dino": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 60,
+      "pose": "point",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 150,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "swing",
+       "x": 300,
+       "y": 290,
+       "layer": "back"
+      },
+      {
+       "k": "swingseat",
+       "x": 300,
+       "y": 290,
+       "layer": "front"
+      }
+     ],
+     "kids": {
+      "tina": {
+       "look": "friend",
+       "x": 300,
+       "s": 0.72,
+       "fy": 255,
+       "mood": "joy"
+      }
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist Tina. Sie schaukelt gern.",
+       "a": "../../de-shared/q/das-ist-tina-sie-schaukelt-gern.mp3",
+       "at": [
+        50,
+        12
+       ],
+       "m": {
+        "girl": "joy"
+       },
+       "g": {
+        "girl": "point"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Oh!",
+       "a": "../../de-shared/q/oh.mp3",
+       "at": [
+        28,
+        46
+       ],
+       "m": {
+        "dino": "wow"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 60,
+      "pose": "hold",
+      "mood": "wow"
+     },
+     "dino": {
+      "x": 150,
+      "mood": "joy"
+     },
+     "kids": {
+      "tina": {
+       "look": "friend",
+       "s": 0.8,
+       "x": 270,
+       "flip": 1,
+       "mood": "happy"
+      },
+      "ben": {
+       "look": "boy",
+       "s": 0.8,
+       "x": 345,
+       "flip": 1,
+       "mood": "happy"
+      }
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Halt! Das ist Dino.",
+       "a": "../../de-shared/q/halt-das-ist-dino.mp3",
+       "at": [
+        40,
+        12
+       ],
+       "m": {
+        "girl": "wow"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": {
+      "x": 55,
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 135,
+      "mood": "joy"
+     },
+     "kids": {
+      "tina": {
+       "look": "friend",
+       "s": 0.8,
+       "x": 250,
+       "flip": 1,
+       "mood": "joy"
+      },
+      "ben": {
+       "look": "boy",
+       "s": 0.8,
+       "x": 335,
+       "flip": 1,
+       "mood": "joy"
+      }
+     },
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Hallo, ich bin Dino!",
+       "a": "../../de-shared/q/hallo-ich-bin-dino.mp3",
+       "at": [
+        30,
+        12
+       ],
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "tina",
+       "t": "Hallo, Dino.",
+       "a": "../../de-shared/q/hallo-dino.mp3",
+       "at": [
+        60,
+        28
+       ],
+       "m": {
+        "tina": "joy"
+       },
+       "g": {
+        "tina": "hop"
+       }
+      },
+      {
+       "who": "ben",
+       "t": "Hello.",
+       "a": "../../de-shared/q/hello.mp3",
+       "at": [
+        84,
+        44
+       ],
+       "m": {
+        "ben": "joy"
+       },
+       "g": {
+        "ben": "hop"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    10
+   ],
+   "own": 10
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu, sprich nach und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-zeig-mit.mp3",
+   "book": "lesson",
+   "page": 35,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "yard",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "pg0",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich schaukle gern.",
+       "a": "../../de-shared/q/k6-schaukle.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "pg1",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich klettere gern.",
+       "a": "../../de-shared/q/k6-klettere2.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "pg2",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich rutsche gern.",
+       "a": "../../de-shared/q/k6-rutsche.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "pg3",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Ich wippe gern.",
+       "a": "../../de-shared/q/k6-wippe.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    10
+   ],
+   "own": 10
   },
   {
    "type": "choice",
@@ -911,73 +1244,12 @@
      "audio": "../../de-shared/q/nein.mp3",
      "askAudio": "../../de-shared/q/ask-6e31de9bc2.mp3"
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 32,
-   "ex": 1,
-   "items": [
-    {
-     "word": "Ich klettere gern.",
-     "ask": "Wo hörst du: Ich klettere gern?",
-     "askAudio": "../../de-shared/q/ask-3f50e5a1c7.mp3",
-     "scene": "../../pics/de-k5-sport.jpg",
-     "hot": [
-      [
-       0,
-       0,
-       23,
-       100
-      ]
-     ]
-    },
-    {
-     "word": "Ich male gern.",
-     "ask": "Wo hörst du: Ich male gern?",
-     "askAudio": "../../de-shared/q/ask-e783b321df.mp3",
-     "scene": "../../pics/de-k5-sport.jpg",
-     "hot": [
-      [
-       25.5,
-       0,
-       23,
-       100
-      ]
-     ]
-    },
-    {
-     "word": "Ich hüpfe gern.",
-     "ask": "Wo hörst du: Ich hüpfe gern?",
-     "askAudio": "../../de-shared/q/ask-c5e2051837.mp3",
-     "scene": "../../pics/de-k5-sport.jpg",
-     "hot": [
-      [
-       51,
-       0,
-       21,
-       100
-      ]
-     ]
-    },
-    {
-     "word": "Ich renne gern.",
-     "ask": "Wo hörst du: Ich renne gern?",
-     "askAudio": "../../de-shared/q/ask-3f08b4cc23.mp3",
-     "scene": "../../pics/de-k5-sport.jpg",
-     "hot": [
-      [
-       74.5,
-       0,
-       17,
-       100
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    9,
+    10
+   ],
+   "own": 9
   },
   {
    "type": "tap",
@@ -1085,73 +1357,11 @@
       ]
      ]
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Hör zu, sprich nach und zeig mit.",
-   "taskAudio": "../../de-shared/q/hoer-zu-sprich-nach-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 35,
-   "ex": 6,
-   "items": [
-    {
-     "word": "Ich schaukle gern.",
-     "ask": "Wo hörst du: Ich schaukle gern?",
-     "askAudio": "../../de-shared/q/ask-96fe312389.mp3",
-     "scene": "../../pics/de-k5-spielplatz.jpg",
-     "hot": [
-      [
-       0.5,
-       19,
-       31,
-       66
-      ]
-     ]
-    },
-    {
-     "word": "Ich klettere gern.",
-     "ask": "Wo hörst du: Ich klettere gern?",
-     "askAudio": "../../de-shared/q/ask-3f50e5a1c7.mp3",
-     "scene": "../../pics/de-k5-spielplatz.jpg",
-     "hot": [
-      [
-       31.5,
-       2,
-       22.5,
-       54
-      ]
-     ]
-    },
-    {
-     "word": "Ich rutsche gern.",
-     "ask": "Wo hörst du: Ich rutsche gern?",
-     "askAudio": "../../de-shared/q/ask-4618d2a958.mp3",
-     "scene": "../../pics/de-k5-spielplatz.jpg",
-     "hot": [
-      [
-       54.5,
-       2,
-       29.5,
-       70
-      ]
-     ]
-    },
-    {
-     "word": "Ich wippe gern.",
-     "ask": "Wo hörst du: Ich wippe gern?",
-     "askAudio": "../../de-shared/q/ask-d1149d689a.mp3",
-     "scene": "../../pics/de-k5-spielplatz.jpg",
-     "hot": [
-      [
-       69,
-       38,
-       24.5,
-       53
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    9
+   ],
+   "own": 9
   }
  ]
 }

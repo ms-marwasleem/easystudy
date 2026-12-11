@@ -744,7 +744,8 @@
    "audio": {
     "word": "words/two.mp3",
     "ar": "../../math-ar-audio/333cdc9321.mp3"
-   }
+   },
+   "anim": "g-cnt2"
   },
   {
    "word": "three",
@@ -770,7 +771,8 @@
    "audio": {
     "word": "words/three.mp3",
     "ar": "../../math-ar-audio/91ad537182.mp3"
-   }
+   },
+   "anim": "g-cnt3"
   },
   {
    "word": "four",
@@ -796,7 +798,8 @@
    "audio": {
     "word": "words/four.mp3",
     "ar": "../../math-ar-audio/a28f76c6d2.mp3"
-   }
+   },
+   "anim": "g-cnt4"
   },
   {
    "word": "five",
@@ -827,7 +830,8 @@
    "audio": {
     "word": "words/five.mp3",
     "ar": "../../math-ar-audio/9e2e223b9d.mp3"
-   }
+   },
+   "anim": "g-cnt5"
   }
  ],
  "_note": "Reading = book p52 (dialog Omar and Aly on the scene), p53 (numbers 1-5 pictures, then How many ...? sentences). Kokoro am_michael 0.85. Words thread fills vocab parts/audio; skeleton vocab has word, ar, img only. Number pictures cut from p53 into data/pics (count-*)."

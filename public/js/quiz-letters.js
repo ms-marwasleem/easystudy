@@ -73,7 +73,10 @@ function qxWrite(box,q,s,run,text,onDone){   // text: what to type (default the 
   let inp=$('#qxin');
   { const need=/^\d+$/.test(String(text))?'numeric':'text';   // number place -> number pad, word place -> letters, automatically (Ahmed 2026-12-04): a phone keeps the old keyboard while the SAME box stays focused, so a changed kind gets a NEW box that takes the focus in the same moment (the keyboard stays open and switches)
     if(inp&&inp.getAttribute('inputmode')&&inp.getAttribute('inputmode')!==need){ const old=inp, nw=el('input','qin'); Object.assign(nw,{type:'text',id:'qxin_new',autocomplete:'off',spellcheck:false}); ['autocorrect','autocapitalize'].forEach(a=>nw.setAttribute(a,'off')); nw.setAttribute('enterkeyhint','done'); nw.setAttribute('aria-label','Type the word');
-      const hadFocus=document.activeElement===old; wsInput(nw,text,/^\d+$/.test(text)?'en':(s.lang||null)); old.parentNode.insertBefore(nw,old); if(hadFocus||document.body.classList.contains('kb-open')) nw.focus({preventScroll:true}); old.id='qxin_old'; old.parentNode.removeChild(old); nw.id='qxin'; inp=nw; } }
+      const hadFocus=document.activeElement===old; wsInput(nw,text,/^\d+$/.test(text)?'en':(s.lang||null)); old.parentNode.insertBefore(nw,old); old.id='qxin_old'; old.oninput=null; nw.id='qxin'; inp=nw;
+      /* iPhone: a typing box that is REMOVED keeps its old keyboard kind. So the old box stays in the page (not removed, not blurred by us) while the new box takes the focus in the same gesture; the old one is dropped a moment later, when it no longer has the focus (Ahmed 2026-12-10: digits then letters without leaving the field) */
+      if(hadFocus||document.body.classList.contains('kb-open')){ nw.focus({preventScroll:true}); requestAnimationFrame(()=>{ if(document.activeElement!==nw&&document.body.contains(nw)) nw.focus({preventScroll:true}); }); }
+      setTimeout(()=>{ if(old.parentNode&&document.activeElement!==old) old.remove(); },700); } }
   if(!inp){ inp=el('input','qin'); Object.assign(inp,{type:'text',id:'qxin',autocomplete:'off',spellcheck:false,lang:s.lang||'ar'}); ['autocorrect','autocapitalize'].forEach(a=>inp.setAttribute(a,'off')); inp.setAttribute('enterkeyhint','done'); inp.setAttribute('aria-label','Type the word'); }
   line.append(inp); wsInput(inp,text,/^\d+$/.test(text)?'en':(s.lang||null));   // keyboard language from the word (js/wordslots.js)
   const cur=()=>{ $$('.lt',wd).forEach(x=>x.classList.remove('cur')); const n=qxNext(wd); if(n) n.classList.add('cur'); }; cur();
@@ -493,50 +496,53 @@ function qxSplit(box,q,s,run){
 }
 QM.split={sheet:'box', noword:1, bulb:0, draw:qxSplit};
 
-/* ---- Booklet question types with no earlier template (Ahmed 2026-12-04, German; exactly as printed in the book) ----
-   tap   "Wo ist Kuchen hier?": a scene picture; item.hot = [[x,y,w,h]...] in % of the picture = the right places; a tap inside = star, a tap outside = wrong shake.
+/* ---- Booklet / Kursbuch types tap, draw, paint (German; exactly as printed in the book) ----
+   They are NOT a second renderer and NOT a "box" page: each one rides the ONE question frame of `choice` (frame:'choice' -> data-type="choice": header row + label,
+   question line .qword, the picture in the shared picture zone .qpic.one, answers row, side lanes), so every layout fix of that frame applies to them too (Ahmed 2026-12-10).
+   tap   "Wo ist Kuchen hier?": the scene is the framed picture; item.hot = [[x,y,w,h]...] in % of the picture = the right places; a tap inside = star, a tap outside = wrong shake.
    draw  "Zeichne hier!" / labyrinth: the child draws with a finger on a canvas over item.scene (or an empty framed box). item.goal=[x,y,w,h]% finishes when the line reaches it; with no goal a round check button finishes.
    paint the colouring caterpillar: item.parts = [{n,col,say,audio}]; the line says which part gets which colour; tap that part (others shake). */
-function qxTap(box,q,s,run){
-  if(q.ask){ const ln=el('div','qxask'), sp=el('button','qsay qxsay',SAY_LN); sp.type='button'; sp.setAttribute('aria-label','Listen'); sp.onclick=()=>{ if(!qz.busy&&q.askAudio) qSound(R_Q(q.askAudio),q.ask); }; ln.append(sp,el('b','',q.ask)); box.append(ln); box._after=()=>qAuto(q)&&q.askAudio?qSound(R_Q(q.askAudio),q.ask):0; }   // the question line is read by itself (after the head), never the answer
-  const wrap=el('div','qxtap'); wrap.dataset.noswipe=1; const im=el('img','qxtapi'); im.alt=''; im.draggable=false; im.src=R_Q(q.scene); wrap.append(im); box.append(wrap); let done=false;
-  const bad=()=>{ blip(220,.08); wrap.classList.remove('no'); void wrap.offsetWidth; wrap.classList.add('no'); };
-  wrap.addEventListener('pointerdown',e=>{ if(done||qz.busy||run!==qz.run) return; const r=im.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return;
-    const x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100, h=(q.hot||[]).find(a=>x>=a[0]&&x<=a[0]+a[2]&&y>=a[1]&&y<=a[1]+a[3]);
-    if(!h) return bad(); done=true; q.solved=true; (q.hot||[]).forEach(a=>{ const d=el('i','qxtaph'); d.style.cssText=`left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%`; wrap.append(d); }); qxWin(wrap,q,1800); });
+function qxFrameLine(q){ const b=$('.qword b'); if(!b) return null; b.className='qsent'; b.textContent=''; b.dir='ltr'; const a=el('span','qask'); b.append(a); if(q.ask) qToks(a,q.ask); return a; }   // the question line of the choice frame (never the answer)
+function qxScene(play,src){ const p=el('div','qpic one qscene'); p.dataset.noswipe=1; if(src){ const im=el('img','',''); im.alt=''; im.draggable=false; im.src=R_Q(src); p.append(im); } else p.append(el('div','qblankbox')); p.append(el('span','qmark')); play.append(p); return p; }
+const qxArea=p=>{ const im=$('img',p)||$('.qblankbox',p); return im?{l:im.offsetLeft+im.clientLeft,t:im.offsetTop+im.clientTop,w:im.clientWidth,h:im.clientHeight}:{l:0,t:0,w:0,h:0}; };   // the picture's own box inside the zone
+const qxBadShake=p=>{ blip(220,.08); qBad(p); };
+function qxTap(play,ans,q){
+  qxFrameLine(q); const run=qz.run, pic=qxScene(play,q.scene), im=$('img',pic); let done=false;
+  pic.addEventListener('pointerdown',e=>{ if(done||qz.busy||run!==qz.run) return; const r=im.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return;
+    const x=(e.clientX-r.left-im.clientLeft)/im.clientWidth*100, y=(e.clientY-r.top-im.clientTop)/im.clientHeight*100, h=(q.hot||[]).find(a=>x>=a[0]&&x<=a[0]+a[2]&&y>=a[1]&&y<=a[1]+a[3]);
+    if(!h) return qxBadShake(pic); done=true; q.solved=true; const A=qxArea(pic); (q.hot||[]).forEach(a=>{ const d=el('i','qxtaph'); d.style.cssText=`left:${A.l+a[0]*A.w/100}px;top:${A.t+a[1]*A.h/100}px;width:${a[2]*A.w/100}px;height:${a[3]*A.h/100}px`; pic.append(d); }); qxWin(pic,q,1800); });
 }
-function qxDraw(box,q,s,run){
-  const wrap=el('div','qxdraw'+(q.scene?'':' blank')); wrap.dataset.noswipe=1; if(!q.scene) wrap.style.aspectRatio=q.ratio||'3 / 2';
-  if(q.scene){ const im=el('img','qxtapi'); im.alt=''; im.draggable=false; im.src=R_Q(q.scene); wrap.append(im); }
-  const cv=el('canvas','qxdcv'); wrap.append(cv); box.append(wrap); let done=false, pen=null, any=false;
+function qxDraw(play,ans,q){
+  qxFrameLine(q); const run=qz.run, pic=qxScene(play,q.scene), box=$('img',pic)||$('.qblankbox',pic); if(!q.scene) box.style.aspectRatio=q.ratio||'3 / 2';
+  const cv=el('canvas','qxdcv'); pic.append(cv); let done=false, pen=null, any=false;
   const cols=q.colours||(q.goal?['#222']:['#e5484d','#2d7ff9','#2fa84f','#f5a623','#222']); let col=cols[0];
-  if(cols.length>1){ const pal=el('div','qxdpal'); cols.forEach((c,k)=>{ const b=el('button','qxdc'+(k?'':' on')); b.type='button'; b.style.background=c; b.onclick=()=>{ col=c; $$('.qxdc',pal).forEach(x=>x.classList.toggle('on',x===b)); }; pal.append(b); }); box.append(pal); }
-  const fit=()=>{ const r=wrap.getBoundingClientRect(); if(!r.width||(cv.width===Math.round(r.width)&&cv.height===Math.round(r.height))) return; const keep=any?cv.toDataURL():null; cv.width=Math.round(r.width); cv.height=Math.round(r.height); if(keep){ const i=new Image(); i.onload=()=>cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height); i.src=keep; } };
-  new ResizeObserver(fit).observe(wrap); fit();
+  if(cols.length>1){ const pal=el('div','qxdpal'); cols.forEach((c,k)=>{ const b=el('button','qxdc'+(k?'':' on')); b.type='button'; b.style.background=c; b.onclick=()=>{ col=c; $$('.qxdc',pal).forEach(x=>x.classList.toggle('on',x===b)); }; pal.append(b); }); ans.append(pal); }
+  const fit=()=>{ const A=qxArea(pic); if(!A.w) return; cv.style.cssText=`left:${A.l}px;top:${A.t}px;width:${A.w}px;height:${A.h}px`; if(cv.width===Math.round(A.w)&&cv.height===Math.round(A.h)) return; const keep=any?cv.toDataURL():null; cv.width=Math.round(A.w); cv.height=Math.round(A.h); if(keep){ const i=new Image(); i.onload=()=>cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height); i.src=keep; } };
+  new ResizeObserver(fit).observe(pic); if(box.tagName==='IMG') box.addEventListener('load',fit); fit();
   const pt=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; };
-  const inGoal=e=>{ if(!q.goal) return false; const r=wrap.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100, g=q.goal; return x>=g[0]&&x<=g[0]+g[2]&&y>=g[1]&&y<=g[1]+g[3]; };
-  const win=()=>{ if(done) return; done=true; q.solved=true; qxWin(wrap,q,1800); };
-  cv.addEventListener('pointerdown',e=>{ if(done||qz.busy) return; e.preventDefault(); hideHint(); try{ cv.setPointerCapture(e.pointerId); }catch(_){} pen=pt(e); any=true; const c=cv.getContext('2d'); c.fillStyle=col; c.beginPath(); c.arc(pen[0],pen[1],cv.width/150+1.5,0,7); c.fill(); });
+  const inGoal=e=>{ if(!q.goal) return false; const r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100, g=q.goal; return x>=g[0]&&x<=g[0]+g[2]&&y>=g[1]&&y<=g[1]+g[3]; };
+  const win=()=>{ if(done) return; done=true; q.solved=true; qxWin(pic,q,1800); };
+  cv.addEventListener('pointerdown',e=>{ if(done||qz.busy||run!==qz.run) return; e.preventDefault(); hideHint(); try{ cv.setPointerCapture(e.pointerId); }catch(_){} pen=pt(e); any=true; const c=cv.getContext('2d'); c.fillStyle=col; c.beginPath(); c.arc(pen[0],pen[1],cv.width/150+1.5,0,7); c.fill(); });
   cv.addEventListener('pointermove',e=>{ if(!pen||done) return; const c=cv.getContext('2d'), p=pt(e); c.strokeStyle=col; c.lineWidth=cv.width/75+3; c.lineCap=c.lineJoin='round'; c.beginPath(); c.moveTo(pen[0],pen[1]); c.lineTo(p[0],p[1]); c.stroke(); pen=p; if(inGoal(e)) win(); });
   const up=()=>{ pen=null; }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
   const bar=el('div','qxdbar'); const clr=el('button','qxdbtn qxdclr','↺'); clr.type='button'; clr.setAttribute('aria-label','Clear'); clr.onclick=()=>{ if(done) return; cv.getContext('2d').clearRect(0,0,cv.width,cv.height); any=false; }; bar.append(clr);
-  if(!q.goal){ const ok=el('button','qxdbtn qxdok','✓'); ok.type='button'; ok.setAttribute('aria-label','Done'); ok.onclick=()=>{ if(any) win(); else { blip(220,.08); wrap.classList.remove('no'); void wrap.offsetWidth; wrap.classList.add('no'); } }; bar.append(ok); }
-  box.append(bar);
+  if(!q.goal){ const ok=el('button','qxdbtn qxdok','✓'); ok.type='button'; ok.setAttribute('aria-label','Done'); ok.onclick=()=>{ if(any) win(); else qxBadShake(pic); }; bar.append(ok); }
+  ans.append(bar);
 }
-function qxPaint(box,q,s,run){
-  const P=q.parts, n=P.length, bd=el('div','qxpt'); bd.dataset.noswipe=1; box.append(bd);
-  const line=el('b','qxpl'); bd.append(line);
+function qxPaint(play,ans,q){
+  const P=q.parts, n=P.length, line=qxFrameLine(q), run=qz.run, pic=el('div','qpic one qscene'); pic.dataset.noswipe=1; play.append(pic);
   const NS='http://www.w3.org/2000/svg', cols=5, R=31, GAP=70, svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','qxps'); svg.setAttribute('viewBox','0 0 430 185');
   const pos=k=>{ const r=k<cols?0:1, c=r?(2*cols-1-k):k; return [104+c*GAP, 46+r*82+(c%2?8:0)]; };   // two rows like the book: left to right, then back
   const head=document.createElementNS(NS,'g'); head.innerHTML='<circle cx="42" cy="50" r="38" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="30" cy="40" r="6" fill="#222"/><circle cx="54" cy="40" r="6" fill="#222"/><path d="M26 62 Q42 80 60 62" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>'; svg.append(head);
   const segs=P.map((p,k)=>{ const g=document.createElementNS(NS,'g'), [x,y]=pos(k); g.setAttribute('class','qxpg'); g.innerHTML=`<circle cx="${x}" cy="${y}" r="${R}" class="qxpc" stroke-width="4"/><text x="${x}" y="${y+10}" text-anchor="middle" class="qxpn">${p.n}</text>`; svg.append(g); return g; });
-  bd.append(svg); let i=0, busy=false;
-  const say=()=>{ const p=P[i]; line.textContent=p.say; if(p.audio&&run===qz.run) qSound(R_Q(p.audio),p.say); }; say();
+  pic.append(svg); let i=0, busy=false;
+  const show=()=>{ const p=P[i]; q.ask=p.say; q.askAudio=p.audio; line.textContent=''; qToks(line,p.say); const w=$('.qword'); if(w) deArLine(w,p.say,{mode:'in',cls:'deal-q'}); requestAnimationFrame(qFitAsk); };   // the line the child must follow; its clip is the question (read after the head by the frame, then at every step below)
+  show();
   segs.forEach((g,k)=>g.addEventListener('pointerdown',e=>{ e.preventDefault(); if(qz.busy||busy||i>=n||run!==qz.run) return;
     if(k!==i){ blip(220,.08); g.classList.remove('no'); void g.offsetWidth; g.classList.add('no'); return; }
     const c=g.firstChild; c.style.fill=P[i].col; g.classList.add('got'); blip(560+i*40,.05); i++;
-    if(i>=n){ q.solved=true; line.textContent=''; qxWin(bd,q,1800); } else setTimeout(say,350); }));
+    if(i>=n){ q.solved=true; line.textContent=''; qxWin(pic,q,1800); } else setTimeout(()=>{ if(run!==qz.run) return; show(); if(q.askAudio) qSound(R_Q(q.askAudio),q.ask); },350); }));
 }
-QM.tap={sheet:'box', own:1, noword:1, bulb:0, draw:qxTap};
-QM.draw={sheet:'box', own:1, noword:1, bulb:0, draw:qxDraw};
-QM.paint={sheet:'box', own:1, noword:1, bulb:0, draw:qxPaint};
+QM.tap={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxTap, help:(q,w)=>[$('.qpic.one',w)]};
+QM.draw={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxDraw, help:(q,w)=>[$('.qpic.one',w)]};
+QM.paint={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxPaint, help:(q,w)=>$$('.qxpg:not(.got)',w).slice(0,1)};

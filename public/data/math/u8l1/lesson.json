@@ -40,7 +40,8 @@
    ],
    "audio": {
     "word": "words/o-clock.mp3"
-   }
+   },
+   "anim": "g-clockhour"
   },
   {
    "word": "half past",
@@ -89,7 +90,8 @@
    ],
    "audio": {
     "word": "words/half-past.mp3"
-   }
+   },
+   "anim": "g-clockhalf"
   }
  ],
  "tabs": [

@@ -186,8 +186,7 @@
      ],
      "answer": 2,
      "audio": "../../de-shared/q/yacht.mp3",
-     "pic": "../../pics/de-yacht.png",
-     "askAudio": "../../de-shared/q/ask-0022bb6ac8.mp3"
+     "pic": "../../pics/de-yacht.png"
     },
     {
      "word": "Zoo",
@@ -198,8 +197,7 @@
      ],
      "answer": 0,
      "audio": "../../de-shared/q/zoo.mp3",
-     "pic": "../../pics/de-zoo.png",
-     "askAudio": "../../de-shared/q/ask-cb417034cc.mp3"
+     "pic": "../../pics/de-zoo.png"
     },
     {
      "word": "Sonne",
@@ -210,8 +208,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/sonne.mp3",
-     "pic": "../../pics/de-sun.png",
-     "askAudio": "../../de-shared/q/ask-128bf7bc78.mp3"
+     "pic": "../../pics/de-sun.png"
     }
    ]
   },

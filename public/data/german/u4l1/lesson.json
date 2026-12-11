@@ -1,6 +1,6 @@
 {
  "unit": 4,
- "lesson": 1,
+ "lesson": 7,
  "title": "eins, zwei, drei",
  "sceneAlt": "eins, zwei, drei",
  "tabs": [
@@ -54,7 +54,8 @@
     "word": "words/eins.mp3",
     "ar": "../../ar-meanings/de-df7463c358.mp3"
    },
-   "ar": "واحد"
+   "ar": "واحد",
+   "anim": "g-num1"
   },
   {
    "word": "zwei",
@@ -71,7 +72,8 @@
     "word": "words/zwei.mp3",
     "ar": "../../ar-meanings/de-7b94f9e0ae.mp3"
    },
-   "ar": "اثنان"
+   "ar": "اثنان",
+   "anim": "g-num2"
   },
   {
    "word": "drei",
@@ -88,7 +90,8 @@
     "word": "words/drei.mp3",
     "ar": "../../ar-meanings/de-43af9f596a.mp3"
    },
-   "ar": "ثلاثة"
+   "ar": "ثلاثة",
+   "anim": "g-num3"
   },
   {
    "word": "vier",
@@ -105,7 +108,8 @@
     "word": "words/vier.mp3",
     "ar": "../../ar-meanings/de-30f01662bb.mp3"
    },
-   "ar": "أربعة"
+   "ar": "أربعة",
+   "anim": "g-num4"
   },
   {
    "word": "fünf",
@@ -122,7 +126,8 @@
     "word": "words/fuenf.mp3",
     "ar": "../../ar-meanings/de-dd8c787499.mp3"
    },
-   "ar": "خمسة"
+   "ar": "خمسة",
+   "anim": "g-num5"
   },
   {
    "word": "sechs",
@@ -139,7 +144,8 @@
     "word": "words/sechs.mp3",
     "ar": "../../ar-meanings/de-ac73752c82.mp3"
    },
-   "ar": "ستة"
+   "ar": "ستة",
+   "anim": "g-num6"
   },
   {
    "word": "sieben",
@@ -161,7 +167,8 @@
     "word": "words/sieben.mp3",
     "ar": "../../ar-meanings/de-d5881fa50c.mp3"
    },
-   "ar": "سبعة"
+   "ar": "سبعة",
+   "anim": "g-num7"
   },
   {
    "word": "acht",
@@ -178,7 +185,8 @@
     "word": "words/acht.mp3",
     "ar": "../../ar-meanings/de-c15094b455.mp3"
    },
-   "ar": "ثمانية"
+   "ar": "ثمانية",
+   "anim": "g-num8"
   },
   {
    "word": "neun",
@@ -195,7 +203,8 @@
     "word": "words/neun.mp3",
     "ar": "../../ar-meanings/de-658127d654.mp3"
    },
-   "ar": "تسعة"
+   "ar": "تسعة",
+   "anim": "g-num9"
   },
   {
    "word": "zehn",
@@ -212,7 +221,9 @@
     "word": "words/zehn.mp3",
     "ar": "../../ar-meanings/de-0ea8a769f1.mp3"
    },
-   "ar": "عشرة"
+   "ar": "عشرة",
+   "anim": "g-num10"
   }
- ]
+ ],
+ "head": "Lesson 7 · "
 }

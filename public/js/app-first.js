@@ -1,4 +1,4 @@
-const APP_BUILD='38a571c4e8';
+const APP_BUILD='0c742fc208';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -223,7 +223,7 @@ document.addEventListener('load',e=>{ const i=e.target; if(i&&i.tagName==='IMG'&
 fetch('data/pic-frame.json').then(r=>r.ok?r.json():null).then(j=>{ if(!j) return; PFRE=new RegExp('(^|-)('+[...(j.people||[]),...(j.nature||[])].join('|')+')(s)?(-|$)','i'); document.querySelectorAll('img').forEach(markPf); }).catch(()=>{});
 
 /* ONE voice at a time: whatever is being read (lesson recording, word, question, exam) stops the moment the child goes somewhere else */
-function stopVoice(){ try{ if(typeof stopAll==='function') stopAll(); if(typeof vStop==='function') vStop(); if(typeof gramStop==='function') gramStop(); if(typeof nahwStop==='function') nahwStop(); if(typeof explainStop==='function') explainStop(); if(typeof mathStop==='function') mathStop(); }catch(e){} }   // gramStop: a running grammar animation stops too (it went on reading in the background into the next lesson)
+function stopVoice(){ try{ if(typeof stopAll==='function') stopAll(); if(typeof vStop==='function') vStop(); if(typeof gramStop==='function') gramStop(); if(typeof nahwStop==='function') nahwStop(); if(typeof explainStop==='function') explainStop(); if(typeof mathStop==='function') mathStop(); if(typeof dstoryStop==='function') dstoryStop(); }catch(e){} }   // gramStop: a running grammar animation stops too (it went on reading in the background into the next lesson)
 /* ---------- Motion helpers ---------- */
 /* light motion: times and ease come from theme.css (--t-pop, --t-fade); small scale, no bouncing */
 const TM=(n,d)=>{ const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); return isFinite(v)?v:d; };
@@ -735,6 +735,8 @@ const bookOn=k=>!PLAN||PLAN.books.has(k);
 const tabOn=t=>bookOn(TAB_BOOK[t]||'school');
 const currTabs=ts=>ts&&ts.filter(tabOn);
 const currSets=sets=>(sets||[]).filter(s=>bookOn(SET_BOOK[s.book||'book']||s.book));
+/* ONE book unit = TWO lessons (German Kursbuch: each Modul carries two lesson numbers, Ahmed 2026-12-10). Both lessons read the same data folder (subject.json "src"); a lesson with "part":<its book number> keeps only the sets whose book badge says so (set.own, stamped by tools/lessons/de_badge.py from the number badge printed on the book page); a set with no badge (the school booklet) belongs to the first lesson ("partFirst"). */
+const partSets=(m,sets)=>m&&m.part!=null?(sets||[]).filter(s=>s.own==null?!!m.partFirst:s.own===m.part):sets;
 function currExams(sid,list){ if(!list) return list; const eb=(CURR&&CURR.examBooks&&CURR.examBooks[sid]); const out=list.filter(e=>bookOn(e.book||eb||'school')); return out.length?out:undefined; }
 // one lesson of the map, as this curriculum sees it (null = the lesson belongs only to hidden books)
 function currLesson(sid,l){
@@ -1976,7 +1978,7 @@ async function start(){
     COURSE.subjects=COURSE.subjects.filter(s=>!s.hidden);   // hidden:true in data/course.json = subject switched off for now (German, Science); remove the flag to restore
     await Promise.all(COURSE.subjects.filter(s=>s.file).map(async s=>{
       const d=await get(s.file), base=s.file.slice(0,s.file.lastIndexOf('/')+1);
-      s.units=d.units; s.labels=d.labels; s.lessons=d.lessons.map(l=>({...l, id:`${s.id}-${l.folder}`, file:l.title?base+l.folder+'/lesson.json':null}));
+      s.units=d.units; s.labels=d.labels; s.lessons=d.lessons.map(l=>({...l, id:`${s.id}-${l.folder}`, file:l.title?base+(l.src||l.folder)+'/lesson.json':null}));
     }));
     currApply((typeof kidNow==='function'&&kidNow()||{}).curr||currPick());   // the parent's curriculum / school decides the subjects, tabs and map signs (js/curriculum.js)
   }catch(e){ busy(false); message('Oops!','The lessons did not load. Check the internet and try again.'); $('#msgOk').onclick=()=>location.reload(); return; }

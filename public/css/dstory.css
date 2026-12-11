@@ -62,7 +62,7 @@ body.dear-on .deal.deal-q{margin-top:calc(-1 * var(--de-ar-lift))}
 .deal-h{color:var(--q-head-color);flex:0 0 100%;margin-top:calc(-1 * var(--de-ar-lift));padding-inline-start:2.4rem}   /* inside the head (grid area), on its own line under the German head */
 body.dear-on .qhead:has(>.deal-h){flex-wrap:wrap;row-gap:0}
 .deal-h .deal-t{color:var(--q-head-color)}
-.alcloze .deal-c{display:none;margin:0}body.dear-on .alcloze .deal-c{display:flex;justify-content:flex-start;flex-direction:row-reverse}
+.alcloze .deal-c{display:none;margin:0}body.dear-on .alcloze.solved .deal-c{display:flex;justify-content:flex-start;flex-direction:row-reverse}
 .deal-c .deal-t{text-align:right}
 .dsb .deal-b{margin-top:var(--de-ar-gap)}.dsb .deal-b .deal-t{color:#2b1d1d}
 body[data-subj=german] .vmeaning{font-family:var(--f-ui);font-weight:var(--de-ar-weight);font-size:var(--de-ar-size)}
@@ -86,3 +86,55 @@ body.dear-on .dsb{max-width:68%}
 .dsx-hop{transform-box:fill-box;transform-origin:50% 100%;animation:dsxhop 1s ease-in-out infinite}@keyframes dsxhop{50%{transform:translateY(-22px) rotate(-5deg)}}
 .dsx-clap{transform-box:fill-box;animation:dsxclap .5s ease-in-out infinite alternate}@keyframes dsxclap{to{transform:translateX(-16px)}}
 .dsx-note{animation:dsxnote 1.8s ease-in infinite}@keyframes dsxnote{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+
+/* Kursbuch Modul 1: the hatching egg, Jana from behind, camera close-ups (Ahmed 2026-12-10) */
+.dsc-girl .dsbk,.dsc-girl .dsoh,.dsc-kid .dsbk,.dsc-kid .dsoh{display:none}
+.dsch.pose-back .dsface,.dsch.pose-back .dspt,.dsch.pose-back .dsfs{display:none}.dsch.pose-back .dsbk{display:inline}
+.dsc-girl.pose-back .dsarmD,.dsc-girl.pose-back .dsarmB{display:inline}.dsc-girl.pose-back .dsarmF{display:none}
+.dsc-girl.pose-oh .dsarmF,.dsc-girl.pose-oh .dsarmD{display:none}.dsc-girl.pose-oh .dsoh{display:inline}
+.dsc-girl.pose-open .dsarmF{display:inline}.dsc-girl.pose-open .dsarmB{display:inline;transform-box:fill-box;transform-origin:100% 0;transform:rotate(78deg)}
+.dsch.pose-lean .dshead{transform:rotate(-9deg)}
+.dsch.look-dl .dsp{transform:translate(3.5px,3px)}.dsch.look-l .dsp{transform:translate(3px,0)}
+.dsc-girl.pose-back .dsbody{transform-box:fill-box;transform-origin:50% 100%;animation:dssway 1.3s ease-in-out infinite alternate}.dsc-girl.pose-back .dshead{transform-box:fill-box;transform-origin:50% 100%;animation:dssway 1.3s ease-in-out infinite alternate-reverse}
+@keyframes dssway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.dsc-girl.pose-back .dsarmD,.dsc-girl.pose-back .dsarmB{transform-box:fill-box;transform-origin:50% 0;animation:dsplay .55s ease-in-out infinite alternate}.dsc-girl.pose-back .dsarmB{animation-delay:-.27s}
+@keyframes dsplay{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.dsc-egg .egw,.egw{transform-box:fill-box;transform-origin:50% 100%}
+.egw1{animation:dswob1 2.6s ease-in-out .4s infinite}@keyframes dswob1{0%,70%,100%{transform:none}78%{transform:rotate(-5deg)}86%{transform:rotate(4deg)}93%{transform:rotate(-2deg)}}
+.egw2{animation:dswob2 1.5s ease-in-out infinite}@keyframes dswob2{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.dsc-egg.talk .egw{animation:dswob2 .45s ease-in-out infinite}
+.dsc-egg.talk .egw3,.dsc-egg.talk .egw4{animation:dsbob .5s ease-in-out infinite}
+.egw3 .dsegh,.egw4 .dsegh{transform-box:fill-box;transform-origin:50% 100%;animation:dspeek 2.8s ease-in-out infinite}@keyframes dspeek{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+.egw3 .dsegeyes,.egw4 .dsegeyes{transform-box:fill-box;transform-origin:center;animation:dsbl 3.4s infinite}
+.dschip{transform-box:fill-box;transform-origin:50% 100%;animation:dschip 1.5s ease-in-out infinite}@keyframes dschip{0%,100%{transform:none}50%{transform:translateY(-4px) rotate(18deg)}}
+.dscapfly{animation:dscapfly 1.8s ease-out both}@keyframes dscapfly{from{opacity:0;transform:translate(-26px,-4px) rotate(-28deg)}}
+.dshat{transform-box:fill-box;transform-origin:50% 100%;animation:dshat 2.4s ease-in-out infinite}@keyframes dshat{0%,100%{transform:none}50%{transform:rotate(5deg)}}
+.dsx-note.n2{animation-delay:.6s}.dsx-note.n3{animation-delay:1.2s}
+.dsb-egg{border-style:dashed;background:#fff9ec;font-size:calc(max(13px,4.6cqw) * var(--dsk,1))}
+@media (prefers-reduced-motion:reduce){.egw,.dsc-girl.pose-back .dsbody,.dsc-girl.pose-back .dshead,.dsc-girl.pose-back .dsarmD,.dsc-girl.pose-back .dsarmB{animation:none}}
+
+/* Kursbuch Modul 4: Jana points and counts Dino's teeth (cue = tooth n lights when its number is said) */
+.dsc-girl .dsarmP{display:none}.dsc-girl.pose-point .dsarmP{display:inline}.dsc-girl.pose-point .dsarmF{display:none}
+.dsch .dsarmP{transform-box:fill-box;transform-origin:0% 50%}
+.dsch.g-count .dsarmP{animation:dscount .64s ease-in-out 6 both}@keyframes dscount{0%,100%{transform:translate(0,0)}35%{transform:translate(7px,-2px) rotate(-3deg)}}
+.dsteeth{display:none}.dsc-dino.m-grin .dsteeth{display:inline}.dsc-dino.m-grin .mc,.dsc-dino.m-grin .mf{display:none}.dsc-dino.m-grin .mo{display:inline}
+.dstooth{transform-box:fill-box;transform-origin:50% 100%}.dstooth.hit{fill:#ffe45a;stroke:#e8a30c;stroke-width:1.2;animation:dstooth .5s ease-out both}@keyframes dstooth{40%{transform:scale(1.5)}}
+
+/* Kursbuch Modul 2 (Ahmed 2026-12-10): trembling Dino in the storm, lightning, looking up at the rainbow, eyes shut «Nein», rainbow bands light while they are named */
+.dsch.pose-shiver .dsbody,.dsch.pose-shiver .dshead{animation:dsshiver .16s linear infinite alternate}@keyframes dsshiver{from{transform:translate(-1.6px,.4px)}to{transform:translate(1.6px,-.4px)}}
+.dsch.look-ur .dsp{transform:translate(2.5px,-3.5px)}.dsch.look-u .dsp{transform:translate(0,-3.5px)}
+.dsch.m-no .dseyes{animation:none;transform:scaleY(.1);transform-box:fill-box;transform-origin:center}
+.dsflash{animation:dsflash 2.2s linear infinite}@keyframes dsflash{0%,44%,56%,100%{opacity:.25}48%,52%{opacity:1}}
+.dsrb{transition:stroke-width .2s}.dsrb.hit{stroke-width:15;filter:brightness(1.25)}
+@media (prefers-reduced-motion:reduce){.dsch.pose-shiver .dsbody,.dsch.pose-shiver .dshead,.dsflash{animation:none}}
+
+/* Jana's TALKING mouth (Ahmed 2026-12-10): a happy/joy line is spoken with a smiling OPEN mouth (D shape), never the round «O» (that reads as surprise/shock); the round mouth stays for wow/eek/sad («Oh!») */
+.dsch .ms{display:none}
+.dsch.talk:not(.m-wow):not(.m-eek):not(.m-sad) .mo{display:none}
+.dsch.talk:not(.m-wow):not(.m-eek):not(.m-sad) .ms{display:inline;transform-box:fill-box;transform-origin:50% 0;animation:dsms .34s ease-in-out infinite}
+@keyframes dsms{50%{transform:scaleY(.45)}}
+
+.dspulse{transform-box:fill-box;transform-origin:center;animation:dspulse 1s ease-in-out infinite alternate}@keyframes dspulse{to{transform:scale(1.08);opacity:.75}}
+.dsnum .dsnt{transition:fill .15s}.dsnum{transform-box:fill-box;transform-origin:50% 100%;opacity:.55}.dsnum.hit{opacity:1;animation:dsnum .45s ease-out both}@keyframes dsnum{40%{transform:scale(1.35)}}
+.dsch.g-paint .dsarmF{animation:dspaint .3s ease-in-out 6 both}@keyframes dspaint{50%{transform:rotate(-9deg) translateX(5px)}}   /* Dino paints on the table (Kursbuch p32 ex1) */
+.dsx-run{transform-box:fill-box;animation:dsxrun .45s linear infinite}@keyframes dsxrun{0%{transform:translateX(14px);opacity:0}30%{opacity:1}100%{transform:translateX(-14px);opacity:0}}   /* speed lines while Jana runs */

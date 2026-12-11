@@ -674,7 +674,7 @@
    "items": [
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "كم عدد الفراشات؟",
      "stem": "الإجابة: __",
@@ -700,7 +700,7 @@
    "items": [
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "كم عدد النحل؟",
      "stem": "الإجابة: __",
@@ -726,7 +726,7 @@
    "items": [
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "كم عدد الدعاسيق؟",
      "stem": "الإجابة: __",
@@ -752,7 +752,7 @@
    "items": [
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "كم عدد النمل؟",
      "stem": "الإجابة: __",

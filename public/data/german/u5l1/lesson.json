@@ -1,6 +1,6 @@
 {
  "unit": 5,
- "lesson": 1,
+ "lesson": "ABC",
  "title": "Das Alphabet",
  "sceneAlt": "Das Alphabet",
  "tabs": [
@@ -482,7 +482,7 @@
   {
    "word": "Vater",
    "school": "nour-el-ilm",
-   "img": "../../pics/de-father.png",
+   "img": "../../pics/father.png",
    "parts": [
     {
      "t": "Va",
@@ -500,7 +500,7 @@
     "ar": "../../ar-meanings/de-a9cb8667ce.mp3"
    },
    "ar": "أب",
-   "anim": "de-father"
+   "anim": "g-father"
   },
   {
    "word": "Wasser",
@@ -587,5 +587,6 @@
    "ar": "حديقة الحيوان",
    "anim": "de-zoo"
   }
- ]
+ ],
+ "head": ""
 }

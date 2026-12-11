@@ -949,6 +949,7 @@
   --map-jpm-shadow:rgba(90,52,24,.3);
   --map-js-shadow:rgba(90,52,24,.3);
   --map-jsoon-text:#fff;
+  --map-meadow:#74d459;
   --map-mt-tl-text:#fff;
   --map-mtab-bg:rgba(255,255,255,.25);
   --map-mtab-shadow:rgba(30,10,0,.7);
@@ -957,6 +958,9 @@
   --map-mview-shadow:rgba(0,0,0,.35);
   --map-on-bg:#fff;
   --map-rdash-fill:#fff;
+  --map-title-glow:rgba(255,255,255,.75);
+  --map-title-ink:#2e1a0c;
+  --map-top-safe:max(4.6rem,66px);
   --map-ubox-shadow:rgba(80,35,0,.28);
   --map-usoon-text:#fff;
   --math-alcell-bg:#ff8a1f;
@@ -1787,6 +1791,7 @@ html:not([data-theme="words"]) .mtitle small{display:block;font-family:var(--f-u
 .ubox b{position:absolute;left:0;right:0;top:4%;height:70%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.9}
 .ubox b small{font-size:var(--fs-p8em);line-height:1;text-box:trim-both cap alphabetic;margin-bottom:.25em}.ubox b .n{font-size:var(--fs-1p7em);line-height:1;text-box:trim-both cap alphabetic}
 .ubox b.lab{font-size:var(--fs-p72em);line-height:1.15;text-align:center;padding:0 .1em}.ubox b.lab span{display:block}
+.ubox b.lab.nums{font-size:var(--fs-1p3em);line-height:1;word-spacing:.15em;white-space:nowrap}.ubox b.lab.nums span{display:inline}   /* a unit that carries the book's lesson numbers («1 2», German Modul): numbers only, like «Unit 1» (Ahmed 2026-12-10) */
 .ubox.locked b{top:3%;height:44%}.ubox.locked b .n{font-size:var(--fs-1p3em)}
 .ubox.soon img{filter:saturate(.3) brightness(1.12) opacity(.6)}.ubox.soon b{opacity:.75}
 .usoon{position:absolute;left:50%;bottom:-.5em;transform:translateX(-50%);font-family:var(--f-title);font-size:var(--fs-p72em);line-height:1;color:var(--map-usoon-text);background:var(--c-soon);border-radius:var(--r-1em);padding:.2em .7em .28em;box-shadow:0 0.15rem 0 var(--c-soon-dk)}
@@ -1832,6 +1837,8 @@ html:not([data-theme="words"]) .mtitle small{display:block;font-family:var(--f-u
 .jpm::before{content:"";position:absolute;inset:-0.25rem -0.1875rem}
 @media (min-aspect-ratio:1/1){.jpm small{display:block}.jpm{height:calc(var(--sb)*1.35)}.jpm b{font-size:calc(var(--sb)*.55)}}
 .jpm:active{transform:scale(.92)}
+/* the booklet sign is a map sign, NOT the page scene `.bk` (lesson.css/app.css: container-type:inline-size + width from --ar): that made its width ignore the number, so «P. 119» overflowed its box (Ahmed 2026-12-10). Guard: tools/check/map_frame.js */
+.jpm.bk{container-type:normal;aspect-ratio:auto;width:auto;max-width:none}
 .jpm.pts{--g:var(--sign-pts);--bg:var(--sign-pts-bg)}.jpm.bk{--g:var(--sign-bk);--bg:var(--sign-bk-bg)}.jpm.ex,.jpm.rv{--g:var(--sign-ex);--bg:var(--sign-ex-bg)}
 .jpm .jex{display:block;width:calc(var(--sb)*.62);height:calc(var(--sb)*.62)}.jpm .jex svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* a tool: an outline gear with the tool's name inside */
@@ -2607,23 +2614,19 @@ button.qpic{cursor:pointer}
 .qxct .qxtl{color:var(--quiz-qxtl-text-2);font-weight:800}
 
 /* booklet types with no earlier template: tap in a scene / draw / colour the caterpillar (quiz-letters.js qxTap qxDraw qxPaint) */
-.qxtap,.qxdraw{position:relative;display:inline-block;max-width:100%;max-height:100%;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
-.qxtapi{display:block;max-width:100%;max-height:min(48vh,100%);width:auto;height:auto;object-fit:contain;border:2px solid var(--quiz-qxcp-line);background:var(--quiz-qxcp-bg);border-radius:var(--r-1rem);-webkit-user-drag:none}
-.qxtap.no,.qxdraw.no{animation:qxcno .3s}
+.qscene{touch-action:none;user-select:none;-webkit-user-select:none}   /* tap / draw / paint ride the choice frame: the scene is its ONE picture (.qpic.one) */
+.qscene img{-webkit-user-drag:none}
+.qblankbox{height:100%;max-width:100%;box-sizing:content-box;background:var(--c-white);border:var(--pf-border) solid var(--c-white);border-radius:var(--pf-radius);box-shadow:var(--pf-shadow)}   /* the empty drawing box */
 .qxtaph{position:absolute;border:3px solid currentColor;border-radius:50%;pointer-events:none;box-sizing:border-box;animation:qxtaphin .35s ease-out}
 @keyframes qxtaphin{from{transform:scale(1.4);opacity:0}to{transform:none;opacity:1}}
-.qxdraw.blank{width:min(94%,60vh*1.5);border:3px dashed var(--quiz-qxcp-line);background:var(--quiz-qxcp-bg);border-radius:var(--r-1rem)}
-.qxdcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.qxdcv{position:absolute;touch-action:none;cursor:crosshair}
 .qxdpal,.qxdbar{display:flex;gap:.8rem;justify-content:center;align-items:center;margin-top:1vh}
 .qxdc{width:2.2rem;height:2.2rem;border-radius:50%;border:3px solid var(--quiz-qxcp-bg);box-shadow:0 0 0 2px var(--quiz-qxcp-line)}.qxdc.on{transform:scale(1.2);box-shadow:0 0 0 4px currentColor}
 .qxdbtn{width:var(--q-choice,3rem);height:var(--q-choice,3rem);border-radius:50%;border:0;font-size:1.5rem;line-height:1;background:var(--quiz-qxcp-bg);color:inherit;box-shadow:0 2px 0 var(--quiz-qxcp-line)}
-.qxpt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;width:100%;direction:ltr}
-.qxpl{font-size:var(--q-ask,1.15rem);text-align:center;min-height:1.6em}
-.qxps{width:min(96%,70vh*1.4);max-height:46vh;touch-action:none}
+.qxps{display:block;height:100%;width:auto;max-width:100%;touch-action:none}
 .qxpc{fill:var(--quiz-qxcp-bg);stroke:currentColor;transition:fill .25s}
 .qxpn{font:700 28px system-ui,sans-serif;fill:currentColor;pointer-events:none}
 .qxpg{cursor:pointer;-webkit-tap-highlight-color:transparent}.qxpg.no{animation:qxcno .3s}
-.qxask{display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:var(--q-ask,1.2rem);margin-bottom:1vh;direction:ltr}
 /* ===== css/arabic.css ===== */
 /* ---------- Arabic subject (#lesson.ar, set in lesson.js) ----------
    Text runs right to left in a naskh font (shows the vowel marks well). Letters of a word are plain inline text,
@@ -4284,6 +4287,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 #lesson .foot .tabs .tab span{font:inherit;color:inherit}
 #lesson .foot .tabs .tab svg{width:1.05em;height:1.05em;stroke:var(--words-tab-fill);filter:drop-shadow(0 .06rem 0 var(--words-tab-shadow-2))}
 #lesson .foot .tabs .tab[data-tab="words"]{--tt:var(--words-tt-val);--tb:var(--words-tb-val)}
+#lesson .foot .tabs .tab[data-tab="read"]{--tt:var(--tab-bk0);--tb:var(--tab-bk0-dk)}
 #lesson .foot .tabs .tab[data-tab="quiz"]{--tt:var(--tab-bk0);--tb:var(--tab-bk0-dk)}
 #lesson .foot .tabs .tab[data-tab="workbook"]{--tt:var(--tab-pts);--tb:var(--tab-pts-dk)}
 #lesson .foot .tabs .tab[data-tab="booklet"]{--tt:var(--tab-bk);--tb:var(--tab-bk-dk)}
@@ -4491,7 +4495,7 @@ body.dear-on .deal.deal-q{margin-top:calc(-1 * var(--de-ar-lift))}
 .deal-h{color:var(--q-head-color);flex:0 0 100%;margin-top:calc(-1 * var(--de-ar-lift));padding-inline-start:2.4rem}   /* inside the head (grid area), on its own line under the German head */
 body.dear-on .qhead:has(>.deal-h){flex-wrap:wrap;row-gap:0}
 .deal-h .deal-t{color:var(--q-head-color)}
-.alcloze .deal-c{display:none;margin:0}body.dear-on .alcloze .deal-c{display:flex;justify-content:flex-start;flex-direction:row-reverse}
+.alcloze .deal-c{display:none;margin:0}body.dear-on .alcloze.solved .deal-c{display:flex;justify-content:flex-start;flex-direction:row-reverse}
 .deal-c .deal-t{text-align:right}
 .dsb .deal-b{margin-top:var(--de-ar-gap)}.dsb .deal-b .deal-t{color:#2b1d1d}
 body[data-subj=german] .vmeaning{font-family:var(--f-ui);font-weight:var(--de-ar-weight);font-size:var(--de-ar-size)}
@@ -4515,6 +4519,58 @@ body.dear-on .dsb{max-width:68%}
 .dsx-hop{transform-box:fill-box;transform-origin:50% 100%;animation:dsxhop 1s ease-in-out infinite}@keyframes dsxhop{50%{transform:translateY(-22px) rotate(-5deg)}}
 .dsx-clap{transform-box:fill-box;animation:dsxclap .5s ease-in-out infinite alternate}@keyframes dsxclap{to{transform:translateX(-16px)}}
 .dsx-note{animation:dsxnote 1.8s ease-in infinite}@keyframes dsxnote{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+
+/* Kursbuch Modul 1: the hatching egg, Jana from behind, camera close-ups (Ahmed 2026-12-10) */
+.dsc-girl .dsbk,.dsc-girl .dsoh,.dsc-kid .dsbk,.dsc-kid .dsoh{display:none}
+.dsch.pose-back .dsface,.dsch.pose-back .dspt,.dsch.pose-back .dsfs{display:none}.dsch.pose-back .dsbk{display:inline}
+.dsc-girl.pose-back .dsarmD,.dsc-girl.pose-back .dsarmB{display:inline}.dsc-girl.pose-back .dsarmF{display:none}
+.dsc-girl.pose-oh .dsarmF,.dsc-girl.pose-oh .dsarmD{display:none}.dsc-girl.pose-oh .dsoh{display:inline}
+.dsc-girl.pose-open .dsarmF{display:inline}.dsc-girl.pose-open .dsarmB{display:inline;transform-box:fill-box;transform-origin:100% 0;transform:rotate(78deg)}
+.dsch.pose-lean .dshead{transform:rotate(-9deg)}
+.dsch.look-dl .dsp{transform:translate(3.5px,3px)}.dsch.look-l .dsp{transform:translate(3px,0)}
+.dsc-girl.pose-back .dsbody{transform-box:fill-box;transform-origin:50% 100%;animation:dssway 1.3s ease-in-out infinite alternate}.dsc-girl.pose-back .dshead{transform-box:fill-box;transform-origin:50% 100%;animation:dssway 1.3s ease-in-out infinite alternate-reverse}
+@keyframes dssway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.dsc-girl.pose-back .dsarmD,.dsc-girl.pose-back .dsarmB{transform-box:fill-box;transform-origin:50% 0;animation:dsplay .55s ease-in-out infinite alternate}.dsc-girl.pose-back .dsarmB{animation-delay:-.27s}
+@keyframes dsplay{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.dsc-egg .egw,.egw{transform-box:fill-box;transform-origin:50% 100%}
+.egw1{animation:dswob1 2.6s ease-in-out .4s infinite}@keyframes dswob1{0%,70%,100%{transform:none}78%{transform:rotate(-5deg)}86%{transform:rotate(4deg)}93%{transform:rotate(-2deg)}}
+.egw2{animation:dswob2 1.5s ease-in-out infinite}@keyframes dswob2{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.dsc-egg.talk .egw{animation:dswob2 .45s ease-in-out infinite}
+.dsc-egg.talk .egw3,.dsc-egg.talk .egw4{animation:dsbob .5s ease-in-out infinite}
+.egw3 .dsegh,.egw4 .dsegh{transform-box:fill-box;transform-origin:50% 100%;animation:dspeek 2.8s ease-in-out infinite}@keyframes dspeek{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+.egw3 .dsegeyes,.egw4 .dsegeyes{transform-box:fill-box;transform-origin:center;animation:dsbl 3.4s infinite}
+.dschip{transform-box:fill-box;transform-origin:50% 100%;animation:dschip 1.5s ease-in-out infinite}@keyframes dschip{0%,100%{transform:none}50%{transform:translateY(-4px) rotate(18deg)}}
+.dscapfly{animation:dscapfly 1.8s ease-out both}@keyframes dscapfly{from{opacity:0;transform:translate(-26px,-4px) rotate(-28deg)}}
+.dshat{transform-box:fill-box;transform-origin:50% 100%;animation:dshat 2.4s ease-in-out infinite}@keyframes dshat{0%,100%{transform:none}50%{transform:rotate(5deg)}}
+.dsx-note.n2{animation-delay:.6s}.dsx-note.n3{animation-delay:1.2s}
+.dsb-egg{border-style:dashed;background:#fff9ec;font-size:calc(max(13px,4.6cqw) * var(--dsk,1))}
+@media (prefers-reduced-motion:reduce){.egw,.dsc-girl.pose-back .dsbody,.dsc-girl.pose-back .dshead,.dsc-girl.pose-back .dsarmD,.dsc-girl.pose-back .dsarmB{animation:none}}
+
+/* Kursbuch Modul 4: Jana points and counts Dino's teeth (cue = tooth n lights when its number is said) */
+.dsc-girl .dsarmP{display:none}.dsc-girl.pose-point .dsarmP{display:inline}.dsc-girl.pose-point .dsarmF{display:none}
+.dsch .dsarmP{transform-box:fill-box;transform-origin:0% 50%}
+.dsch.g-count .dsarmP{animation:dscount .64s ease-in-out 6 both}@keyframes dscount{0%,100%{transform:translate(0,0)}35%{transform:translate(7px,-2px) rotate(-3deg)}}
+.dsteeth{display:none}.dsc-dino.m-grin .dsteeth{display:inline}.dsc-dino.m-grin .mc,.dsc-dino.m-grin .mf{display:none}.dsc-dino.m-grin .mo{display:inline}
+.dstooth{transform-box:fill-box;transform-origin:50% 100%}.dstooth.hit{fill:#ffe45a;stroke:#e8a30c;stroke-width:1.2;animation:dstooth .5s ease-out both}@keyframes dstooth{40%{transform:scale(1.5)}}
+
+/* Kursbuch Modul 2 (Ahmed 2026-12-10): trembling Dino in the storm, lightning, looking up at the rainbow, eyes shut «Nein», rainbow bands light while they are named */
+.dsch.pose-shiver .dsbody,.dsch.pose-shiver .dshead{animation:dsshiver .16s linear infinite alternate}@keyframes dsshiver{from{transform:translate(-1.6px,.4px)}to{transform:translate(1.6px,-.4px)}}
+.dsch.look-ur .dsp{transform:translate(2.5px,-3.5px)}.dsch.look-u .dsp{transform:translate(0,-3.5px)}
+.dsch.m-no .dseyes{animation:none;transform:scaleY(.1);transform-box:fill-box;transform-origin:center}
+.dsflash{animation:dsflash 2.2s linear infinite}@keyframes dsflash{0%,44%,56%,100%{opacity:.25}48%,52%{opacity:1}}
+.dsrb{transition:stroke-width .2s}.dsrb.hit{stroke-width:15;filter:brightness(1.25)}
+@media (prefers-reduced-motion:reduce){.dsch.pose-shiver .dsbody,.dsch.pose-shiver .dshead,.dsflash{animation:none}}
+
+/* Jana's TALKING mouth (Ahmed 2026-12-10): a happy/joy line is spoken with a smiling OPEN mouth (D shape), never the round «O» (that reads as surprise/shock); the round mouth stays for wow/eek/sad («Oh!») */
+.dsch .ms{display:none}
+.dsch.talk:not(.m-wow):not(.m-eek):not(.m-sad) .mo{display:none}
+.dsch.talk:not(.m-wow):not(.m-eek):not(.m-sad) .ms{display:inline;transform-box:fill-box;transform-origin:50% 0;animation:dsms .34s ease-in-out infinite}
+@keyframes dsms{50%{transform:scaleY(.45)}}
+
+.dspulse{transform-box:fill-box;transform-origin:center;animation:dspulse 1s ease-in-out infinite alternate}@keyframes dspulse{to{transform:scale(1.08);opacity:.75}}
+.dsnum .dsnt{transition:fill .15s}.dsnum{transform-box:fill-box;transform-origin:50% 100%;opacity:.55}.dsnum.hit{opacity:1;animation:dsnum .45s ease-out both}@keyframes dsnum{40%{transform:scale(1.35)}}
+.dsch.g-paint .dsarmF{animation:dspaint .3s ease-in-out 6 both}@keyframes dspaint{50%{transform:rotate(-9deg) translateX(5px)}}   /* Dino paints on the table (Kursbuch p32 ex1) */
+.dsx-run{transform-box:fill-box;animation:dsxrun .45s linear infinite}@keyframes dsxrun{0%{transform:translateX(14px);opacity:0}30%{opacity:1}100%{transform:translateX(-14px);opacity:0}}   /* speed lines while Jana runs */
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -5241,17 +5297,19 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 .qlink:not(.cols) .qlp{align-self:stretch!important;height:auto!important;grid-template-rows:minmax(0,1fr)!important}
 .qlink .qlkp.hug:not(.tx),.qlink .qlkw.pw.hug{box-sizing:border-box;padding:0;flex:none}
 .qlink .qlkp.hug:not(.tx) img,.qlink .qlkw.pw.hug img{inset:0;margin:0;width:100%!important;height:100%!important;object-fit:fill;max-width:none;max-height:none}
-.qlink:not(.cols) .qlkp.hug:not(.tx),.qlink:not(.cols) .qlkw.pw.hug{justify-self:center}
-.qlink:not(.cols) .qlkw.pw.hug{align-self:start}
-.qlink:not(.cols) .qlkp.hug:not(.tx){align-self:end}
-.qlink.cols .qlkw.pw.hug{justify-self:start;align-self:center}
-.qlink.cols .qlkp.hug:not(.tx){justify-self:end;align-self:center}
+.qlink .qlkp.obj:not(.tx),.qlink .qlkw.pw.obj{box-sizing:border-box;padding:0;flex:none}
+.qlink .qlkp.obj:not(.tx) img,.qlink .qlkw.pw.obj img{position:absolute;inset:0;margin:auto;object-fit:contain;max-width:none;max-height:none}   /* OBJECT: centred in its uniform box (size set by js qLinkHug); a SCENE (.hug) is the card itself */
+.qlink:not(.cols) :is(.qlkp:not(.tx),.qlkw.pw):is(.hug,.obj){justify-self:center}
+.qlink:not(.cols) .qlkw.pw:is(.hug,.obj){align-self:start}
+.qlink:not(.cols) .qlkp:not(.tx):is(.hug,.obj){align-self:end}
+.qlink.cols .qlkw.pw:is(.hug,.obj){justify-self:start;align-self:center}
+.qlink.cols .qlkp:not(.tx):is(.hug,.obj){justify-self:end;align-self:center}
 
 /* math connect boards (flex column, own sizes in math.css): same hug, rows share the board height so the cell is known */
 :root[data-subj^="math"] .qlink:not(.cols):has(.qlkp.hug,.qlkw.pw.hug,.qlkp:not(.tx),.qlkw.pw) :is(.qlw,.qlp):has(.qlkp:not(.tx),.qlkw.pw){flex:1 1 0;min-height:0;align-self:stretch;width:100%;height:auto}
 :root[data-subj^="math"] .qlink:not(.cols) .qlp:has(.qlkp:not(.tx)){align-items:flex-end}
 :root[data-subj^="math"] .qlink:not(.cols) .qlw:has(.qlkw.pw){align-items:flex-start}
-:root[data-subj^="math"] .qlink:not(.cols) :is(.qlkp.hug:not(.tx),.qlkw.pw.hug){flex:none;width:auto;max-width:none;max-height:none;min-width:0;box-sizing:border-box}
+:root[data-subj^="math"] .qlink:not(.cols) :is(.qlkp:is(.hug,.obj):not(.tx),.qlkw.pw:is(.hug,.obj)){flex:none;width:auto;max-width:none;max-height:none;min-width:0;box-sizing:border-box}
 :root[data-subj^="math"] .qlink:not(.cols) :is(.qlkp.hug:not(.tx),.qlkw.pw.hug) img{inset:0;margin:0;width:100%!important;height:100%!important;object-fit:fill}
 
 
@@ -5286,9 +5344,21 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
   /* the choices of a vowel question: bigger round buttons, still one row beside the picture */
   #lesson.q-land .quiz[data-type="vowel"] .qxchoices{--q-choice:clamp(3rem,min(26cqh,9.5cqw),5.6rem)}
 }
+
+/* ---------- PICTURE CHOICE ("Welches Bild passt? / Look and choose"), wide screens (Ahmed 2026-12-10, ALL subjects, both apps) ----------
+   Picture on the LEFT, the choice buttons in a column on the RIGHT (words inside their pills, never wrapped into a squeezed circle).
+   The ANSWER is never shown before the child answers: a choice with no question line of its own has NO word line / blank / speaker at all (only the header above). Portrait keeps picture above, choices under. Guard: tools/check/foundations_check.py (choice_answer_hidden). */
+.quiz[data-type="choice"] .qword:not(:has(.qask,.qsen>:not(.qblank))){display:none!important}
+@media (orientation:landscape) and (min-aspect-ratio:11/10){
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"head head" "play ." "play word" "play ans" "play .";column-gap:clamp(.75rem,3.5cqw,2.5rem);align-items:center}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic)>.qplay{height:100%;justify-content:center;align-self:stretch}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic)>.qans{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:clamp(.5rem,3vh,1.2rem)}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd{--q-word:max(2rem,min(13vh,6vw,56px));flex:none;max-width:100%;width:max-content!important}
+  #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd>span{white-space:nowrap}
+}
 /* ===== css/custom-test.css ===== */
 /* CUSTOM TEST / REVIEW builder (js/custom-test.js; Ahmed 2026-12-10). Chips = the shared pill chips (.pill.wl-chip, welcome.css), start = THE green pill; this file only lays them out. */
-#ctest{grid-template-rows:auto minmax(0,1fr);gap:.5rem}
+#ctest{grid-template-rows:auto minmax(0,1fr) auto;gap:.5rem}
 .rb.ctbtn{--t:var(--btn1);--b:var(--btn2)}
 .ct-title{font-size:var(--fs-1p5rem);text-align:center;flex:1;min-width:0}
 .ct-scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;min-height:0;padding:.2rem .6rem 1rem}
@@ -5303,10 +5373,17 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 .pill.ct-chip span{font-family:var(--f-ui);font-weight:800}
 .pill.ct-chip[disabled]{opacity:.4;pointer-events:none}
 .pill.ct-chip.ct-l{opacity:.75}.pill.ct-chip.ct-l.on{opacity:1}
-.ct-go{position:sticky;bottom:0;display:flex;justify-content:center;padding:.6rem 0 .2rem}
+.ct-go{display:flex;justify-content:center;padding:.4rem 0 calc(.6rem + env(safe-area-inset-bottom))}   /* the Start bar is its OWN row under the scrolling list: it never covers a lesson */
 .ct-start{flex-direction:column;gap:0;min-width:12rem;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p4rem);line-height:1.1;padding:.35em 1.4em .45em}
 .ct-start small{font-family:var(--f-ui);font-weight:700;font-size:var(--fs-p8rem);opacity:.95}
 .ct-start:disabled{opacity:.5}
+/* selected vs not selected (Ahmed 2026-12-10): ONE clear difference on every chip of this screen: selected = full colour + white ring + a tick; not selected = faded, flat, no tick.  (no CSS filter: repeated elements, iPad) */
+.pill.ct-chip{opacity:.5;box-shadow:none}
+.pill.ct-chip.on,.pill.ct-chip.ct-l.on{opacity:1;box-shadow:var(--btn-shadow),0 0 0 .2rem var(--c-white)}
+.pill.ct-chip .ct-tk{display:none;font-style:normal;font-weight:900;margin-inline-end:.4em}
+.pill.ct-chip.on .ct-tk{display:inline}
+.pill.ct-chip.ct-u{opacity:.8}.pill.ct-chip.ct-u.on{opacity:1}
+.pill.ct-chip.ct-l{opacity:.5}
 /* ===== css/coins.css ===== */
 /* COINS — the coin chip beside the star counter, the share sheet and the unlock popup (js/coins.js). Same popup look as the app's messages. */
 .coinhud{position:relative;display:flex;align-items:center;height:2.2rem;padding:0 .9rem 0 2.3rem;margin-left:1.6rem;border-radius:var(--r-62p4375rem);border:0;cursor:pointer;
@@ -6289,4 +6366,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(70%,16rem);min-height:0;padding-block:.2rem;line-height:1.1}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}
-:root{--app-build:"406829b67d"}
+:root{--app-build:"216d265aa7"}

@@ -1,6 +1,6 @@
 {
  "unit": 2,
- "lesson": 1,
+ "lesson": 3,
  "title": "Rot, gelb, grün",
  "sceneAlt": "Rot, gelb, grün",
  "tabs": [
@@ -173,5 +173,6 @@
    },
    "ar": "رمادي"
   }
- ]
+ ],
+ "head": "Lesson 3 · "
 }

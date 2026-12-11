@@ -1,5 +1,5 @@
 /* CUSTOM TEST / REVIEW builder (js/custom-test.js; Ahmed 2026-12-10). Chips = the shared pill chips (.pill.wl-chip, welcome.css), start = THE green pill; this file only lays them out. */
-#ctest{grid-template-rows:auto minmax(0,1fr);gap:.5rem}
+#ctest{grid-template-rows:auto minmax(0,1fr) auto;gap:.5rem}
 .rb.ctbtn{--t:var(--btn1);--b:var(--btn2)}
 .ct-title{font-size:var(--fs-1p5rem);text-align:center;flex:1;min-width:0}
 .ct-scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;min-height:0;padding:.2rem .6rem 1rem}
@@ -14,7 +14,14 @@
 .pill.ct-chip span{font-family:var(--f-ui);font-weight:800}
 .pill.ct-chip[disabled]{opacity:.4;pointer-events:none}
 .pill.ct-chip.ct-l{opacity:.75}.pill.ct-chip.ct-l.on{opacity:1}
-.ct-go{position:sticky;bottom:0;display:flex;justify-content:center;padding:.6rem 0 .2rem}
+.ct-go{display:flex;justify-content:center;padding:.4rem 0 calc(.6rem + env(safe-area-inset-bottom))}   /* the Start bar is its OWN row under the scrolling list: it never covers a lesson */
 .ct-start{flex-direction:column;gap:0;min-width:12rem;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p4rem);line-height:1.1;padding:.35em 1.4em .45em}
 .ct-start small{font-family:var(--f-ui);font-weight:700;font-size:var(--fs-p8rem);opacity:.95}
 .ct-start:disabled{opacity:.5}
+/* selected vs not selected (Ahmed 2026-12-10): ONE clear difference on every chip of this screen: selected = full colour + white ring + a tick; not selected = faded, flat, no tick.  (no CSS filter: repeated elements, iPad) */
+.pill.ct-chip{opacity:.5;box-shadow:none}
+.pill.ct-chip.on,.pill.ct-chip.ct-l.on{opacity:1;box-shadow:var(--btn-shadow),0 0 0 .2rem var(--c-white)}
+.pill.ct-chip .ct-tk{display:none;font-style:normal;font-weight:900;margin-inline-end:.4em}
+.pill.ct-chip.on .ct-tk{display:inline}
+.pill.ct-chip.ct-u{opacity:.8}.pill.ct-chip.ct-u.on{opacity:1}
+.pill.ct-chip.ct-l{opacity:.5}

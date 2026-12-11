@@ -248,7 +248,314 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    15,
+    16
+   ],
+   "own": 15
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "lesson",
+   "page": 50,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody0",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "das Auge",
+       "a": "../../de-shared/q/k9-auge.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody1",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "der Mund",
+       "a": "../../de-shared/q/k9-mund.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody2",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "das Bein",
+       "a": "../../de-shared/q/k9-bein.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody3",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "der Kopf",
+       "a": "../../de-shared/q/k9-kopf.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody4",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "der Finger",
+       "a": "../../de-shared/q/k9-finger.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody5",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "das Ohr",
+       "a": "../../de-shared/q/k9-ohr.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody6",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Nase",
+       "a": "../../de-shared/q/k9-nase.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kbody7",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Hand",
+       "a": "../../de-shared/q/k9-hand.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    15
+   ],
+   "own": 15
   },
   {
    "type": "dstory",
@@ -413,7 +720,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    15
+   ],
+   "own": 15
   },
   {
    "type": "dstory",
@@ -553,7 +864,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    15
+   ],
+   "own": 15
   },
   {
    "type": "dstory",
@@ -736,7 +1051,421 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    16
+   ],
+   "own": 16
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "lesson",
+   "page": 52,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair0",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "das Auge",
+       "a": "../../de-shared/q/k9-auge.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair1",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Augen",
+       "a": "../../de-shared/q/k9-augen.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair2",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "der Finger",
+       "a": "../../de-shared/q/k9-finger.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair3",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "das Ohr",
+       "a": "../../de-shared/q/k9-ohr.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair4",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Ohren",
+       "a": "../../de-shared/q/k9-ohren.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair5",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Hand",
+       "a": "../../de-shared/q/k9-hand.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair6",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Hände",
+       "a": "../../de-shared/q/k9-haende.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair7",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "das Bein",
+       "a": "../../de-shared/q/k9-bein.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair8",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Beine",
+       "a": "../../de-shared/q/k9-beine.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair9",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "der Arm",
+       "a": "../../de-shared/q/k9-arm.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "cream",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.62,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "kpair10",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "die Arme",
+       "a": "../../de-shared/q/k9-arme.mp3",
+       "at": [
+        62,
+        88
+       ],
+       "w": 44,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    16
+   ],
+   "own": 16
   },
   {
    "type": "dstory",
@@ -890,7 +1619,11 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    16
+   ],
+   "own": 16
   },
   {
    "type": "tap",
@@ -914,129 +1647,12 @@
       ]
      ]
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 50,
-   "ex": 1,
-   "items": [
-    {
-     "word": "das Auge",
-     "ask": "Wo ist das Auge?",
-     "askAudio": "../../de-shared/q/ask-c9b16187bf.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       0,
-       0,
-       24,
-       47.5
-      ]
-     ]
-    },
-    {
-     "word": "der Mund",
-     "ask": "Wo ist der Mund?",
-     "askAudio": "../../de-shared/q/ask-dbd7b47c9c.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       25.5,
-       0,
-       24,
-       47.5
-      ]
-     ]
-    },
-    {
-     "word": "das Bein",
-     "ask": "Wo ist das Bein?",
-     "askAudio": "../../de-shared/q/ask-078943eba6.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       50.7,
-       0,
-       24,
-       47.5
-      ]
-     ]
-    },
-    {
-     "word": "der Kopf",
-     "ask": "Wo ist der Kopf?",
-     "askAudio": "../../de-shared/q/ask-d1e8a08f20.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       76,
-       0,
-       24,
-       47.5
-      ]
-     ]
-    },
-    {
-     "word": "der Finger",
-     "ask": "Wo ist der Finger?",
-     "askAudio": "../../de-shared/q/ask-d55f47c2bd.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       0,
-       52,
-       24,
-       47.5
-      ]
-     ]
-    },
-    {
-     "word": "das Ohr",
-     "ask": "Wo ist das Ohr?",
-     "askAudio": "../../de-shared/q/ask-1622d5a775.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       25.5,
-       52,
-       24,
-       47.5
-      ]
-     ]
-    },
-    {
-     "word": "die Nase",
-     "ask": "Wo ist die Nase?",
-     "askAudio": "../../de-shared/q/ask-6ec353f3a9.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       50.7,
-       52,
-       24,
-       47.5
-      ]
-     ]
-    },
-    {
-     "word": "die Hand",
-     "ask": "Wo ist die Hand?",
-     "askAudio": "../../de-shared/q/ask-4de478c1b0.mp3",
-     "scene": "../../pics/de-k8-koerper.jpg",
-     "hot": [
-      [
-       76,
-       52,
-       24,
-       47.5
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    15,
+    16
+   ],
+   "own": 15
   },
   {
    "type": "tap",
@@ -1088,171 +1704,11 @@
       ]
      ]
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 52,
-   "ex": 3,
-   "items": [
-    {
-     "word": "das Auge",
-     "ask": "Wo ist das Auge?",
-     "askAudio": "../../de-shared/q/ask-c9b16187bf.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       0,
-       0,
-       15.8,
-       45.5
-      ]
-     ]
-    },
-    {
-     "word": "die Augen",
-     "ask": "Wo sind die Augen?",
-     "askAudio": "../../de-shared/q/ask-f09d846a2b.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       16,
-       0,
-       15.5,
-       45.5
-      ]
-     ]
-    },
-    {
-     "word": "der Finger",
-     "ask": "Wo ist der Finger?",
-     "askAudio": "../../de-shared/q/ask-d55f47c2bd.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       34,
-       0,
-       15.7,
-       45.5
-      ]
-     ]
-    },
-    {
-     "word": "das Ohr",
-     "ask": "Wo ist das Ohr?",
-     "askAudio": "../../de-shared/q/ask-1622d5a775.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       68.2,
-       0,
-       15.4,
-       45.5
-      ]
-     ]
-    },
-    {
-     "word": "die Ohren",
-     "ask": "Wo sind die Ohren?",
-     "askAudio": "../../de-shared/q/ask-2a2f6d2dea.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       84,
-       0,
-       15.4,
-       45.5
-      ]
-     ]
-    },
-    {
-     "word": "die Hand",
-     "ask": "Wo ist die Hand?",
-     "askAudio": "../../de-shared/q/ask-4de478c1b0.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       0,
-       56,
-       14.9,
-       43
-      ]
-     ]
-    },
-    {
-     "word": "die Hände",
-     "ask": "Wo sind die Hände?",
-     "askAudio": "../../de-shared/q/ask-1907e24732.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       15.2,
-       56,
-       14.9,
-       43
-      ]
-     ]
-    },
-    {
-     "word": "das Bein",
-     "ask": "Wo ist das Bein?",
-     "askAudio": "../../de-shared/q/ask-078943eba6.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       32.6,
-       56,
-       15,
-       43
-      ]
-     ]
-    },
-    {
-     "word": "die Beine",
-     "ask": "Wo sind die Beine?",
-     "askAudio": "../../de-shared/q/ask-bd675af916.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       47.9,
-       56,
-       15,
-       43
-      ]
-     ]
-    },
-    {
-     "word": "der Arm",
-     "ask": "Wo ist der Arm?",
-     "askAudio": "../../de-shared/q/ask-9795675b38.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       65.2,
-       56,
-       14.8,
-       43
-      ]
-     ]
-    },
-    {
-     "word": "die Arme",
-     "ask": "Wo sind die Arme?",
-     "askAudio": "../../de-shared/q/ask-0147d380fc.mp3",
-     "scene": "../../pics/de-k8-paare.jpg",
-     "hot": [
-      [
-       80.3,
-       56,
-       15,
-       43
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    16
+   ],
+   "own": 16
   }
  ]
 }

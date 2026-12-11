@@ -27,7 +27,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/988a5dc961.mp3"
-   }
+   },
+   "anim": "g-clockhour"
   },
   {
    "word": "ونصف",
@@ -48,7 +49,8 @@
    ],
    "audio": {
     "word": "../../math-ar-audio/fc1cdcbd4c.mp3"
-   }
+   },
+   "anim": "g-clockhalf"
   }
  ],
  "tabs": [

@@ -2400,6 +2400,18 @@
    "kind": "cut",
    "cut": true
   },
+  "ana": {
+   "file": "ana.png",
+   "w": 442,
+   "h": 480,
+   "cut": true,
+   "tags": [
+    "arabic",
+    "u1l1",
+    "vocab"
+   ],
+   "kind": "cut"
+  },
   "answer": {
    "file": "answer.png",
    "tags": [],
@@ -3337,18 +3349,6 @@
    ],
    "from": "../../../../root/.claude/uploads/78993e87-cd0d-5cc7-bd02-dc7c8c4864bf/84810d9d-IMG_7080.JPG",
    "kind": "cut"
-  },
-  "boy-orange": {
-   "file": "boy-orange.jpg",
-   "w": 595,
-   "h": 417,
-   "cut": false,
-   "tags": [
-    "u4l1",
-    "book"
-   ],
-   "from": "../../../../tmp/claude-0/w/p110-03.png",
-   "kind": "photo"
   },
   "boy-running": {
    "file": "boy-running.png",
@@ -5148,22 +5148,6 @@
    "kind": "photo",
    "cut": false
   },
-  "de-k2-ja": {
-   "file": "de-k2-ja.jpg",
-   "tags": [],
-   "w": 484,
-   "h": 347,
-   "kind": "photo",
-   "cut": false
-  },
-  "de-k2-nein": {
-   "file": "de-k2-nein.jpg",
-   "tags": [],
-   "w": 484,
-   "h": 352,
-   "kind": "photo",
-   "cut": false
-  },
   "de-k2-pfoten": {
    "file": "de-k2-pfoten.jpg",
    "tags": [],
@@ -6615,7 +6599,7 @@
   },
   "father": {
    "file": "father.png",
-   "w": 397,
+   "w": 376,
    "h": 480,
    "cut": true,
    "tags": [
@@ -7228,18 +7212,6 @@
    "kind": "photo",
    "cut": false
   },
-  "girl-orange": {
-   "file": "girl-orange.jpg",
-   "w": 600,
-   "h": 408,
-   "cut": false,
-   "tags": [
-    "u4l1",
-    "book"
-   ],
-   "from": "../../../../tmp/claude-0/w/p110-03.png",
-   "kind": "photo"
-  },
   "girl-paint": {
    "file": "girl-paint.jpg",
    "tags": [],
@@ -7401,7 +7373,7 @@
   },
   "grandfather": {
    "file": "grandfather.png",
-   "w": 302,
+   "w": 301,
    "h": 480,
    "cut": true,
    "tags": [
@@ -9281,9 +9253,9 @@
    "file": "notebook.png",
    "tags": [],
    "w": 480,
-   "h": 351,
-   "kind": "photo",
-   "cut": false
+   "h": 343,
+   "kind": "cut",
+   "cut": true
   },
   "nurse": {
    "file": "nurse.png",
@@ -14817,6 +14789,30 @@
    "h": 480,
    "kind": "cut",
    "cut": true
+  },
+  "kid-hello": {
+   "file": "kid-hello.png",
+   "w": 480,
+   "h": 790,
+   "cut": true,
+   "tags": [
+    "en-ol",
+    "u1l1",
+    "vocab"
+   ],
+   "kind": "cut"
+  },
+  "kid-goodbye": {
+   "file": "kid-goodbye.png",
+   "w": 480,
+   "h": 530,
+   "cut": true,
+   "tags": [
+    "en-ol",
+    "u1l1",
+    "vocab"
+   ],
+   "kind": "cut"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "unit": 6,
- "lesson": 1,
+ "lesson": 9,
  "title": "Ich renne gern.",
  "sceneAlt": "Ich renne gern.",
  "tabs": [
@@ -41,7 +41,8 @@
     "word": "words/rennen.mp3",
     "ar": "../../ar-meanings/de-6286f31321.mp3"
    },
-   "ar": "يركض"
+   "ar": "يركض",
+   "anim": "de-rennen"
   },
   {
    "word": "malen",
@@ -63,7 +64,8 @@
     "word": "words/malen.mp3",
     "ar": "../../ar-meanings/de-47970fb74a.mp3"
    },
-   "ar": "يرسم"
+   "ar": "يرسم",
+   "anim": "de-malen"
   },
   {
    "word": "schaukeln",
@@ -85,7 +87,8 @@
     "word": "words/schaukeln.mp3",
     "ar": "../../ar-meanings/de-01538f8f2b.mp3"
    },
-   "ar": "يتأرجح"
+   "ar": "يتأرجح",
+   "anim": "de-schaukeln"
   },
   {
    "word": "wippen",
@@ -107,7 +110,8 @@
     "word": "words/wippen.mp3",
     "ar": "../../ar-meanings/de-be884fa14e.mp3"
    },
-   "ar": "يتمايل صعودًا وهبوطًا"
+   "ar": "يتمايل صعودًا وهبوطًا",
+   "anim": "de-wippen"
   },
   {
    "word": "rutschen",
@@ -129,7 +133,8 @@
     "word": "words/rutschen.mp3",
     "ar": "../../ar-meanings/de-080b5949ca.mp3"
    },
-   "ar": "يتزحلق"
+   "ar": "يتزحلق",
+   "anim": "de-rutschen"
   },
   {
    "word": "klettern",
@@ -151,7 +156,8 @@
     "word": "words/klettern.mp3",
     "ar": "../../ar-meanings/de-a9f5230d57.mp3"
    },
-   "ar": "يتسلق"
+   "ar": "يتسلق",
+   "anim": "de-klettern"
   },
   {
    "word": "hüpfen",
@@ -173,7 +179,9 @@
     "word": "words/huepfen.mp3",
     "ar": "../../ar-meanings/de-319f170931.mp3"
    },
-   "ar": "يقفز"
+   "ar": "يقفز",
+   "anim": "de-huepfen"
   }
- ]
+ ],
+ "head": "Lesson 9 · "
 }

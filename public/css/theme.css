@@ -947,6 +947,7 @@
   --map-jpm-shadow:rgba(90,52,24,.3);
   --map-js-shadow:rgba(90,52,24,.3);
   --map-jsoon-text:#fff;
+  --map-meadow:#74d459;
   --map-mt-tl-text:#fff;
   --map-mtab-bg:rgba(255,255,255,.25);
   --map-mtab-shadow:rgba(30,10,0,.7);
@@ -955,6 +956,9 @@
   --map-mview-shadow:rgba(0,0,0,.35);
   --map-on-bg:#fff;
   --map-rdash-fill:#fff;
+  --map-title-glow:rgba(255,255,255,.75);
+  --map-title-ink:#2e1a0c;
+  --map-top-safe:max(4.6rem,66px);
   --map-ubox-shadow:rgba(80,35,0,.28);
   --map-usoon-text:#fff;
   --math-alcell-bg:#ff8a1f;

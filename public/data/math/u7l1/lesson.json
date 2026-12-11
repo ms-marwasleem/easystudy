@@ -45,7 +45,8 @@
    ],
    "audio": {
     "word": "words/eleven.mp3"
-   }
+   },
+   "anim": "g-num11"
   },
   {
    "word": "twelve",
@@ -84,7 +85,8 @@
    ],
    "audio": {
     "word": "words/twelve.mp3"
-   }
+   },
+   "anim": "g-num12"
   },
   {
    "word": "thirteen",
@@ -118,7 +120,8 @@
    ],
    "audio": {
     "word": "words/thirteen.mp3"
-   }
+   },
+   "anim": "g-num13"
   },
   {
    "word": "fourteen",
@@ -157,7 +160,8 @@
    ],
    "audio": {
     "word": "words/fourteen.mp3"
-   }
+   },
+   "anim": "g-num14"
   },
   {
    "word": "fifteen",
@@ -196,7 +200,8 @@
    ],
    "audio": {
     "word": "words/fifteen.mp3"
-   }
+   },
+   "anim": "g-num15"
   },
   {
    "word": "sixteen",
@@ -235,7 +240,8 @@
    ],
    "audio": {
     "word": "words/sixteen.mp3"
-   }
+   },
+   "anim": "g-num16"
   },
   {
    "word": "seventeen",
@@ -284,7 +290,8 @@
    ],
    "audio": {
     "word": "words/seventeen.mp3"
-   }
+   },
+   "anim": "g-num17"
   },
   {
    "word": "eighteen",
@@ -318,7 +325,8 @@
    ],
    "audio": {
     "word": "words/eighteen.mp3"
-   }
+   },
+   "anim": "g-num18"
   },
   {
    "word": "nineteen",
@@ -362,7 +370,8 @@
    ],
    "audio": {
     "word": "words/nineteen.mp3"
-   }
+   },
+   "anim": "g-num19"
   },
   {
    "word": "twenty",
@@ -401,7 +410,8 @@
    ],
    "audio": {
     "word": "words/twenty.mp3"
-   }
+   },
+   "anim": "g-num20"
   }
  ],
  "tabs": [

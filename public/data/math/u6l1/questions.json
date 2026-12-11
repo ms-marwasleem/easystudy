@@ -677,7 +677,7 @@
    "items": [
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "How many butterflies are there?",
      "stem": "Answer: ___",
@@ -695,7 +695,7 @@
     },
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "How many bees are there?",
      "stem": "Answer: ___",
@@ -713,7 +713,7 @@
     },
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "How many ladybugs are there?",
      "stem": "Answer: ___",
@@ -731,7 +731,7 @@
     },
     {
      "pics": [
-      "../../pics/hw6-insects.jpg"
+      "live:u6l1-insects"
      ],
      "ask": "How many ants are there?",
      "stem": "Answer: ___",

@@ -495,7 +495,7 @@
   },
   {
    "word": "أُخْتِي",
-   "img": "../../pics/fam-sis.jpg",
+   "img": "../../pics/sisters.png",
    "audio": {
     "word": "../u1l1/words/ukhti-h.mp3"
    },
@@ -509,7 +509,8 @@
      "audio": "../../syl-ar/62a-650-64a.mp3"
     }
    ],
-   "har": "sukoon"
+   "har": "sukoon",
+   "anim": "g-sister"
   },
   {
    "word": "طَبَّاخ",

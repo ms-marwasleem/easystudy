@@ -26,8 +26,9 @@ function vStop(){ vs.run++; if(typeof wordMotionReset==='function') wordMotionRe
 const VP={packs:[],key:t=>String(t||'').replace(/\s+/g,' ').trim().toLowerCase()};
 async function vpLoad(base){
   VP.packs=[]; if(!base) return;
-  try{ const [idx,ab]=await Promise.all([fetch(base+'voice.json').then(r=>r.json()),fetch(base+'voice.mp3').then(r=>r.arrayBuffer())]); await ensureCtx();
-    const buf=await decodeSnd(player.ctx,ab); VP.packs.push({idx,buf}); }catch(e){}
+  for(const b of [].concat(base)){   // one folder, or several (a custom test mixes questions of several papers: js/custom-test.js)
+    try{ const [idx,ab]=await Promise.all([fetch(b+'voice.json').then(r=>r.json()),fetch(b+'voice.mp3').then(r=>r.arrayBuffer())]); await ensureCtx();
+      const buf=await decodeSnd(player.ctx,ab); VP.packs.push({idx,buf}); }catch(e){} }
 }
 function vpClip(text){ const k=VP.key(text); for(const p of VP.packs){ const c=p.idx[k]; if(c) return [p.buf,c]; } return null; }
 /* TEXT -> CLIP index (Ahmed 2026-12-04): a line the app has to say but has no clip of its own (a bond question "3 and what make 7", an ordinal "The cat is the ___ from the top") used to go to the phone's
@@ -302,9 +303,9 @@ function vLayout(){
   L.style.setProperty('--vgap',c(6,h*.014,16)+'px');
   if(land){   // the word pictures: as many columns as give the biggest pictures, filling the right-hand column
     const pw=w*.26, pad=30, gap=c(5,sh*.02,12); let best=[0,1];
-    for(let cols=1;cols<=3;cols++){ const rows=Math.ceil(n/cols), cw=(pw-(cols-1)*gap)/cols, chh=(sh-pad-(rows-1)*gap)/rows, s=Math.min(cw,chh*4/3); if(s>best[0]) best=[s,cols]; }
+    for(let cols=1;cols<=(n>18?6:3);cols++){   /* 26+ words (the alphabet): up to 6 columns so every picture fits the column, never cut (2026-12-10) */ const rows=Math.ceil(n/cols), cw=(pw-(cols-1)*gap)/cols, chh=(sh-pad-(rows-1)*gap)/rows, s=Math.min(cw,chh*4/3); if(s>best[0]) best=[s,cols]; }
     L.style.setProperty('--pw',Math.round(pw)+'px'); L.style.setProperty('--pcols',best[1]); L.style.setProperty('--pgap',gap+'px');
-    L.style.setProperty('--thumb',c(40,best[0],140)+'px');
+    L.style.setProperty('--thumb',c(n>18?22:40,best[0],140)+'px');
   } else { L.style.setProperty('--thumb',c(48,Math.min(w*.14,h*.07),90)+'px'); }
 }
 // the picture's white frame hugs the picture (no empty strips): the box is cut to the picture's own proportions, as big as the room allows
@@ -343,7 +344,9 @@ function wpOpen(v){
   const x=el('button','rb popx wpclose',ICON.close); x.setAttribute('aria-label','Close'); stage.append(x); x.addEventListener('click',wpClose);
 }
 const wpKey=t=>String(t||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[^a-z'\u0621-\u064A]/g,'');
+let penAdded=0;
 function penify(){
+  penAdded=0;
   if(!LESSON||!LESSON.vocab||!LESSON.vocab.length||tab==='words'||WP.saved) return;
   // one word -> its vocab entry; a phrase ("shake hands", "alarm clock") -> its words in order (the pen goes on its LAST word)
   const by={}, multi=[]; LESSON.vocab.forEach(v=>{ const ws=String(v.word).trim().split(/\s+/).map(wpKey).filter(Boolean); if(!ws.length) return;
@@ -351,7 +354,7 @@ function penify(){
   const txt=sp=>sp.firstChild&&sp.firstChild.nodeType===3?sp.firstChild.data:sp.textContent;
   const find=k=>by[k]||(/^\u0627\u0644/.test(k)&&by[k.slice(2)])||null;   // Arabic: "\u0627\u0644\u0652\u0623\u064E\u0631\u0652\u0646\u064E\u0628\u064F" in a text is the vocab word "\u0623\u064E\u0631\u0652\u0646\u064E\u0628" (harakat already ignored)
   const pen=(sp,v)=>{ sp._pen=1; const b=el('span','wpn',ICON.pencil); b.setAttribute('role','button'); b.setAttribute('aria-label','Learn the word '+v.word);
-    b.addEventListener('click',e=>{ e.stopPropagation(); e.preventDefault(); wpOpen(v); }); sp.classList.add('haspen'); sp.append(b); };
+    b.addEventListener('click',e=>{ e.stopPropagation(); e.preventDefault(); wpOpen(v); }); sp.classList.add('haspen'); sp.append(b); penAdded++; };
   const all=$$('#stage .w, #stage .alw').filter(sp=>!sp.closest('.wpback'));
   all.forEach((sp,i)=>{
     if(sp._pen!==undefined||sp.classList.contains('alans')) return; const k=wpKey(txt(sp));
@@ -359,5 +362,6 @@ function penify(){
       const prev=all.slice(i-n+1,i); if(prev.every((p,j)=>p.parentElement===sp.parentElement&&wpKey(txt(p))===m.ws[j])) return pen(sp,m.v); }
     const v=find(k); sp._pen=v?1:0; if(v) pen(sp,v);
   });
+  if(penAdded&&typeof qFitAsk1==='function'&&$('.quiz')) qFitAsk1();   // pens are added after the question line was fitted: fit again so the last word + its pen never poke out of the box (2026-12-10)
 }
 { let pt=0; new MutationObserver(()=>{ clearTimeout(pt); pt=setTimeout(penify,60); }).observe(stage,{childList:true,subtree:true}); }

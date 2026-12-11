@@ -1823,8 +1823,14 @@ const NUMGEN = n => {
     svg: () => `<svg viewBox="0 0 230 200" overflow="visible">${SHW(80)}${part('nmD', 115, n <= 10 ? 62 : 50, `<text x="115" y="${n <= 10 ? 90 : 72}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="${n <= 10 ? 86 : 64}" fill="#2a6ad0" stroke="#14367a" stroke-width="3" paint-order="stroke">${n}</text>`)}${Array.from({ length: n }, (_, i) => ap(i)).join('')}</svg>`,
     build(root, A) {
       const tl = gsap.timeline({ paused: true }), ids = Array.from({ length: n }, (_, i) => 'nm' + i); pv(root, ids.concat('nmD')); const gap = Math.min(.3, 2.6 / n);
-      ids.forEach((id, i) => { const e = root.querySelector('#' + id), t = .3 + i * gap; tl.fromTo(e, { scale: 0 }, { scale: 1, duration: .22, ease: 'back.out(3)' }, t).call(() => A('c-drop', .8 + i * .04), null, t); });
-      const te = .3 + n * gap + .15, d = root.querySelector('#nmD'); tl.to(d, { scale: 1.25, duration: .2, yoyo: true, repeat: 1, ease: 'power2.out' }, te); return tl; }
+      let tEnd;
+      if (n <= 10) { ids.forEach((id, i) => { const e = root.querySelector('#' + id), t = .3 + i * gap; tl.fromTo(e, { scale: 0 }, { scale: 1, duration: .22, ease: 'back.out(3)' }, t).call(() => A('c-drop', .8 + i * .04), null, t); }); tEnd = .3 + n * gap; }
+      else { /* the first ten pop in together (one group), then the extra ones one by one; for 20 the second ten also pops together */
+        const grp = (from, to, t, snd) => { tl.fromTo(ids.slice(from, to).map(id => root.querySelector('#' + id)), { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(3)', stagger: .03 }, t).call(() => A('c-coin', snd), null, t); };
+        grp(0, 10, .3, .9);
+        if (n === 20) { grp(10, 20, 1.4, 1.1); tEnd = 2.0; }
+        else { for (let i = 10; i < n; i++) { const t = 1.4 + (i - 10) * .4; tl.fromTo(root.querySelector('#' + ids[i]), { scale: 0 }, { scale: 1, duration: .25, ease: 'back.out(3)' }, t).call(() => A('c-drop', .9 + (i - 10) * .06), null, t); } tEnd = 1.4 + (n - 10) * .4; } }
+      const te = tEnd + .15, d = root.querySelector('#nmD'); tl.to(d, { scale: 1.25, duration: .2, yoyo: true, repeat: 1, ease: 'power2.out' }, te); return tl; }
   };
 };
 // POS k (ordinals). LOOK: a row of ten round runners; the k-th one is gold with a crown star, the rest blue. MOTION: a pointer runs along the row counting 1, 2, 3 … until the k-th one, which jumps and shines; the others stay. SOUND: pops, a ping on the k-th.

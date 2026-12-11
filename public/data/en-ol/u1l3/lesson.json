@@ -511,7 +511,8 @@
    "audio": {
     "word": "words/open.mp3",
     "ar": "../../ar-meanings/65d4d5630a.mp3"
-   }
+   },
+   "anim": "g-open"
   },
   {
    "word": "your",

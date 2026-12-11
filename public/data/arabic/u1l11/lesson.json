@@ -174,7 +174,7 @@
      "audio": "../../syl-ar/628-650-64a.mp3"
     }
    ],
-   "anim": "de-father"
+   "anim": "g-father"
   },
   {
    "word": "أُمِّي",
@@ -214,7 +214,7 @@
   },
   {
    "word": "أُخْتِي",
-   "img": "../../pics/fam-sis.jpg",
+   "img": "../../pics/sisters.png",
    "audio": {
     "word": "../u1l1/words/ukhti-h.mp3"
    },
@@ -227,7 +227,8 @@
      "t": "تِي",
      "audio": "../../syl-ar/62a-650-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-sister"
   },
   {
    "word": "جَدِّي",
@@ -249,7 +250,7 @@
   },
   {
    "word": "جَدَّتِي",
-   "img": "../../pics/fam-grandma.jpg",
+   "img": "../../pics/grandmother.png",
    "audio": {
     "word": "words/jaddati-h.mp3"
    },
@@ -266,7 +267,8 @@
      "t": "تِي",
      "audio": "../../syl-ar/62a-650-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-grandmother"
   },
   {
    "word": "أُسْرَتِي",
@@ -287,7 +289,8 @@
      "t": "تِي",
      "audio": "../../syl-ar/62a-650-64a.mp3"
     }
-   ]
+   ],
+   "anim": "g-family"
   }
  ],
  "vocabRepeats": 3,

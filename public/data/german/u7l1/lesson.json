@@ -1,6 +1,6 @@
 {
  "unit": 7,
- "lesson": 1,
+ "lesson": 11,
  "title": "Das ist meine Mutter.",
  "sceneAlt": "Das ist meine Mutter.",
  "tabs": [
@@ -111,7 +111,7 @@
     "ar": "../../ar-meanings/de-a9cb8667ce.mp3"
    },
    "ar": "أب",
-   "anim": "de-father"
+   "anim": "g-father"
   },
   {
    "word": "Schwester",
@@ -159,5 +159,6 @@
    "ar": "أخ",
    "anim": "g-brother"
   }
- ]
+ ],
+ "head": "Lesson 11 · "
 }

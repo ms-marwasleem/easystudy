@@ -11,7 +11,7 @@ const CHAINLOCK=`<svg class="uchain" viewBox="0 0 100 100" aria-hidden="true">
 function mapName(t){ return mapLabel(t); }
 function unitBox(u,st){
   const b=(SUBJECT&&SUBJECT.book)||'blue';
-  return `<div class="ubox ${st}"><img src="data/books/${b}.png" width="352" height="364" alt="" draggable="false">${u.label?`<b class="gt${/[\u0600-\u06FF]/.test(u.label)?' ar':''} lab"><span>${u.label}</span></b>`:`<b class="gt${isAr()?' ar':''}"><small>${GT(tr('Unit'))}</small><span class="n">${num(u.unit)}</span></b>`}${st==='locked'?CHAINLOCK:st==='soon'?`<span class="usoon">${tr('Soon')}</span>`:''}</div>`;
+  return `<div class="ubox ${st}"><img src="data/books/${b}.png" width="352" height="364" alt="" draggable="false">${u.label?`<b class="gt${/[\u0600-\u06FF]/.test(u.label)?' ar':''} lab${/^[\d\s]+$/.test(u.label)?' nums':''}"><span>${u.label}</span></b>`:`<b class="gt${isAr()?' ar':''}"><small>${GT(tr('Unit'))}</small><span class="n">${num(u.unit)}</span></b>`}${st==='locked'?CHAINLOCK:st==='soon'?`<span class="usoon">${tr('Soon')}</span>`:''}</div>`;
 }
 function mkLesson(m,nextL,isCur,isLast,st,coins,lockUnit){
   st=st||(m.file?'open':'soon'); const open=st==='open', n=lessonStars(m.id);
@@ -150,8 +150,13 @@ function mapLayout(j){
   const xAt=yy=>{ let a=0,b=segs.length-1; while(a<b){ const mid=(a+b)>>1; if(segs[mid][3][1]<yy) a=mid+1; else b=mid; }   // the segment that holds this height, then bisect inside it (no slow svg path measuring)
     const s=segs[a]; let lo=0,hi=1; for(let k=0;k<16;k++){ const mid=(lo+hi)/2; if(bz(s,mid)[1]<yy) lo=mid; else hi=mid; } return bz(s,lo)[0]; };
   place.forEach(p=>{ const s=p.s, jp=$('.jpm',s), {w,h}=size(jp), rx=xAt(p.yc), ln=$('.jsl',s), len=off-rh;
-    ln.style.width=len+'px'; s.classList.toggle('lf',p.left); s.classList.toggle('rt',!p.left);
-    s.style.top=(p.yc-h/2)+'px'; s.style.left=(p.left?rx-off-w:rx+rh)+'px'; });
+    // a sign never leaves the screen (Ahmed 2026-12-10): keep it inside the journey width; the dotted line takes up what moved
+    // (the group is the box + its dotted line: the box end is the group end on the right, the group start on the left)
+    const sx=p.left?rx-off-w:rx+rh, lo=.3*fs, hi=W-.3*fs; let cx2=sx, ln2=len;
+    if(p.left){ if(sx<lo){ ln2=len-(lo-sx); cx2=lo; } } else { const ov=sx+len+w-hi; if(ov>0) ln2=len-ov; }
+    if(ln2<0){ if(!p.left) cx2+=ln2; ln2=0; }   // no room even without the line: the box itself moves in
+    ln.style.width=ln2+'px'; s.classList.toggle('lf',p.left); s.classList.toggle('rt',!p.left);
+    s.style.top=(p.yc-h/2)+'px'; s.style.left=cx2+'px'; });
 }
 // (the unit book picture carries its size, 352x364, so its place on the map is right even before the picture has arrived)
 // the pop-in of the signs: only the ones on the screen, all within about half a second (all 49 one after another took 3 s on every open,
@@ -173,10 +178,12 @@ function placeCar(i, drive){
     G.to('.jl.cur .jcard',{scale:1.07,duration:.7,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1});
   }
 }
+// the signs are measured, so when the fonts arrive later (first open on a phone) the map is laid out again: no number overflowing its box (Ahmed 2026-12-10)
+function mapRelayoutOnFonts(){ if(!document.fonts||!document.fonts.ready) return; if(!mapRelayoutOnFonts.on){ mapRelayoutOnFonts.on=1; let t=0; document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{ clearTimeout(t); t=setTimeout(()=>{ const j=$('.journey'); if(j&&!$('#map').hidden){ const cur=Math.max(0,$$('.jl',j).findIndex(e=>e.classList.contains('cur'))); mapLayout(j); placeCar(cur,false); } },60); }); } document.fonts.ready.then(()=>{ const j=$('.journey'); if(j&&!$('#map').hidden){ const cur=Math.max(0,$$('.jl',j).findIndex(e=>e.classList.contains('cur'))); mapLayout(j); placeCar(cur,false); } }).catch(()=>{}); }
 function openMap(){ stopVoice();
   if(!SUBJECT) SUBJECT=COURSE.subjects.find(s=>s.open);
   stopAll(); vStop(); clearMarks(); show('map');
-  drawMap(); showHint($(mapView()==='grid'?'.gl.cur .jcard':'.jl.cur .jcard'),isAr()?'اضغط هنا لتبدأ!':COURSE.hints.map,1500,'map');
+  drawMap(); mapRelayoutOnFonts(); showHint($(mapView()==='grid'?'.gl.cur .jcard':'.jl.cur .jcard'),isAr()?'اضغط هنا لتبدأ!':COURSE.hints.map,1500,'map');
 }
 let rsT=0; addEventListener('resize',()=>{ clearTimeout(rsT); rsT=setTimeout(()=>{ if($('#map').hidden) return;
   const j=$('.journey'), cur=Math.max(0,$$('.jl').findIndex(e=>e.classList.contains('cur')));

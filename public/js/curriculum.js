@@ -30,6 +30,8 @@ const bookOn=k=>!PLAN||PLAN.books.has(k);
 const tabOn=t=>bookOn(TAB_BOOK[t]||'school');
 const currTabs=ts=>ts&&ts.filter(tabOn);
 const currSets=sets=>(sets||[]).filter(s=>bookOn(SET_BOOK[s.book||'book']||s.book));
+/* ONE book unit = TWO lessons (German Kursbuch: each Modul carries two lesson numbers, Ahmed 2026-12-10). Both lessons read the same data folder (subject.json "src"); a lesson with "part":<its book number> keeps only the sets whose book badge says so (set.own, stamped by tools/lessons/de_badge.py from the number badge printed on the book page); a set with no badge (the school booklet) belongs to the first lesson ("partFirst"). */
+const partSets=(m,sets)=>m&&m.part!=null?(sets||[]).filter(s=>s.own==null?!!m.partFirst:s.own===m.part):sets;
 function currExams(sid,list){ if(!list) return list; const eb=(CURR&&CURR.examBooks&&CURR.examBooks[sid]); const out=list.filter(e=>bookOn(e.book||eb||'school')); return out.length?out:undefined; }
 // one lesson of the map, as this curriculum sees it (null = the lesson belongs only to hidden books)
 function currLesson(sid,l){

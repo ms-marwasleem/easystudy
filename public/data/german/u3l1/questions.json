@@ -1,297 +1,6 @@
 {
  "sets": [
   {
-   "type": "dstory",
-   "task": "Ich mag Eis",
-   "taskAudio": "../../de-shared/q/ich-mag-eis.mp3",
-   "book": "lesson",
-   "page": 16,
-   "grp": "comic",
-   "items": [
-    {
-     "bg": "fridge",
-     "girl": {
-      "x": 100,
-      "pose": "hold",
-      "prop": "salad",
-      "mood": "joy"
-     },
-     "dino": {
-      "x": 310,
-      "flip": 1
-     },
-     "beats": [
-      {
-       "who": "girl",
-       "t": "Das ist Salat.",
-       "a": "../../de-shared/q/das-ist-salat.mp3",
-       "at": [
-        47,
-        12
-       ],
-       "m": {
-        "girl": "joy"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "fridge",
-     "girl": {
-      "x": 100,
-      "pose": "hold",
-      "prop": "salad",
-      "mood": "wow"
-     },
-     "dino": {
-      "x": 310,
-      "flip": 1
-     },
-     "beats": [
-      {
-       "who": "girl",
-       "t": "Und? Magst du Salat?",
-       "a": "../../de-shared/q/und-magst-du-salat.mp3",
-       "at": [
-        28,
-        11
-       ],
-       "w": 42,
-       "m": {
-        "girl": "wow"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      },
-      {
-       "who": "dino",
-       "t": "Mmmmm! Ja. Ich mag Salat. Und du?",
-       "a": "../../de-shared/q/mmmmm-ja-ich-mag-salat-und-du.mp3",
-       "at": [
-        72,
-        27
-       ],
-       "w": 44,
-       "m": {
-        "dino": "joy",
-        "girl": "wow"
-       },
-       "g": {
-        "dino": "nod"
-       }
-      },
-      {
-       "who": "girl",
-       "t": "Ich nicht.",
-       "a": "../../de-shared/q/ich-nicht.mp3",
-       "at": [
-        28,
-        11
-       ],
-       "m": {
-        "girl": "eek",
-        "dino": "joy"
-       },
-       "g": {
-        "girl": "shake"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "room",
-     "girl": {
-      "x": 305,
-      "flip": 1,
-      "pose": "hold",
-      "prop": "ice",
-      "mood": "joy"
-     },
-     "dino": {
-      "x": 85,
-      "sit": 1,
-      "mood": "wow"
-     },
-     "beats": [
-      {
-       "who": "girl",
-       "t": "Und das ist Eis. Ich mag Eis.",
-       "a": "../../de-shared/q/und-das-ist-eis-ich-mag-eis.mp3",
-       "at": [
-        50,
-        11
-       ],
-       "w": 56,
-       "m": {
-        "girl": "joy",
-        "dino": "wow"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "room",
-     "girl": {
-      "x": 312,
-      "flip": 1,
-      "mood": "happy"
-     },
-     "dino": {
-      "x": 85,
-      "sit": 1,
-      "mood": "wow"
-     },
-     "beats": [
-      {
-       "who": "dino",
-       "t": "Magst du Eis?",
-       "a": "../../de-shared/q/magst-du-eis.mp3",
-       "at": [
-        36,
-        12
-       ],
-       "m": {
-        "dino": "wow",
-        "girl": "happy"
-       },
-       "g": {
-        "dino": "nod"
-       }
-      },
-      {
-       "who": "girl",
-       "t": "Ieee! Nein.",
-       "a": "../../de-shared/q/ieee-nein.mp3",
-       "at": [
-        58,
-        50
-       ],
-       "m": {
-        "girl": "eek",
-        "dino": "wow"
-       },
-       "g": {
-        "girl": "shake"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "fridge",
-     "girl": {
-      "x": 100,
-      "pose": "hold",
-      "prop": "choc",
-      "mood": "joy"
-     },
-     "dino": {
-      "x": 310,
-      "flip": 1,
-      "pose": "hold",
-      "prop": "chocbit"
-     },
-     "beats": [
-      {
-       "who": "girl",
-       "t": "Ich mag Schokolade. Und du?",
-       "a": "../../de-shared/q/ich-mag-schokolade-und-du.mp3",
-       "at": [
-        50,
-        11
-       ],
-       "w": 54,
-       "m": {
-        "girl": "joy",
-        "dino": "wow"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      },
-      {
-       "who": "dino",
-       "t": "Schokolade! Ieee.",
-       "a": "../../de-shared/q/schokolade-ieee.mp3",
-       "at": [
-        72,
-        32
-       ],
-       "w": 42,
-       "m": {
-        "dino": "eek",
-        "girl": "wow"
-       },
-       "g": {
-        "dino": "shake"
-       }
-      }
-     ]
-    },
-    {
-     "bg": "room",
-     "table": {
-      "pizza": 1
-     },
-     "girl": {
-      "x": 312,
-      "flip": 1,
-      "pose": "hold",
-      "prop": "pizza",
-      "mood": "joy"
-     },
-     "dino": {
-      "x": 88,
-      "sit": 1,
-      "pose": "hold",
-      "prop": "pizza",
-      "mood": "wow"
-     },
-     "beats": [
-      {
-       "who": "girl",
-       "t": "Das ist Pizza. Ich mag Pizza. Und du?",
-       "a": "../../de-shared/q/das-ist-pizza-ich-mag-pizza-und-du.mp3",
-       "at": [
-        56,
-        11
-       ],
-       "w": 56,
-       "m": {
-        "girl": "joy",
-        "dino": "wow"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      },
-      {
-       "who": "dino",
-       "t": "Ich auch.",
-       "a": "../../de-shared/q/ich-auch.mp3",
-       "at": [
-        24,
-        50
-       ],
-       "m": {
-        "dino": "joy",
-        "girl": "joy"
-       },
-       "g": {
-        "dino": "hop"
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
    "type": "link",
    "task": "Verbinde!",
    "taskAudio": "../../de-shared/q/verbinde.mp3",
@@ -319,7 +28,8 @@
      "pic": "../../pics/de-cheese.png",
      "audio": "../../de-shared/q/kaese.mp3"
     }
-   ]
+   ],
+   "own": 5
   },
   {
    "type": "link",
@@ -349,7 +59,8 @@
      "pic": "../../pics/de-cake.png",
      "audio": "../../de-shared/q/kuchen.mp3"
     }
-   ]
+   ],
+   "own": 5
   },
   {
    "type": "choice",
@@ -367,8 +78,7 @@
      ],
      "answer": 0,
      "audio": "../../de-shared/q/salat.mp3",
-     "pic": "../../pics/de-salad.png",
-     "askAudio": "../../de-shared/q/ask-b47f2a112c.mp3"
+     "pic": "../../pics/de-salad.png"
     },
     {
      "word": "Eis",
@@ -378,8 +88,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/eis.mp3",
-     "pic": "../../pics/de-icecream.png",
-     "askAudio": "../../de-shared/q/ask-af776477d1.mp3"
+     "pic": "../../pics/de-icecream.png"
     },
     {
      "word": "Schokolade",
@@ -389,8 +98,7 @@
      ],
      "answer": 0,
      "audio": "../../de-shared/q/schokolade.mp3",
-     "pic": "../../pics/de-chocolate.png",
-     "askAudio": "../../de-shared/q/ask-2e834aa5af.mp3"
+     "pic": "../../pics/de-chocolate.png"
     },
     {
      "word": "Käse",
@@ -400,8 +108,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/kaese.mp3",
-     "pic": "../../pics/de-cheese.png",
-     "askAudio": "../../de-shared/q/ask-b2c386ff80.mp3"
+     "pic": "../../pics/de-cheese.png"
     },
     {
      "word": "Pizza",
@@ -411,8 +118,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/pizza.mp3",
-     "pic": "../../pics/de-pizza.png",
-     "askAudio": "../../de-shared/q/ask-e8c6f109a5.mp3"
+     "pic": "../../pics/de-pizza.png"
     },
     {
      "word": "Kuchen",
@@ -422,8 +128,7 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/kuchen.mp3",
-     "pic": "../../pics/de-cake.png",
-     "askAudio": "../../de-shared/q/ask-ee7898c1b0.mp3"
+     "pic": "../../pics/de-cake.png"
     },
     {
      "word": "Joghurt",
@@ -433,10 +138,10 @@
      ],
      "answer": 1,
      "audio": "../../de-shared/q/joghurt.mp3",
-     "pic": "../../pics/joghurt.png",
-     "askAudio": "../../de-shared/q/ask-c8cc2582d2.mp3"
+     "pic": "../../pics/joghurt.png"
     }
-   ]
+   ],
+   "own": 5
   },
   {
    "type": "yesno",
@@ -476,7 +181,8 @@
      "pic": "../../pics/de-cake.png",
      "answer": true
     }
-   ]
+   ],
+   "own": 5
   },
   {
    "type": "type",
@@ -540,7 +246,8 @@
      "pic": "../../pics/de-bread.png",
      "audio": "../../de-shared/q/brot.mp3"
     }
-   ]
+   ],
+   "own": 5
   },
   {
    "type": "choice",
@@ -562,7 +269,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-eis.mp3",
      "pic": "../../pics/de-icecream.png",
-     "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
+     "askAudio": "../../de-shared/q/askb-6307d79503.mp3"
     },
     {
      "word": "Ich mag Brot.",
@@ -576,7 +283,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-brot.mp3",
      "pic": "../../pics/de-bread.png",
-     "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
+     "askAudio": "../../de-shared/q/askb-6307d79503.mp3"
     },
     {
      "word": "Ich mag Pizza.",
@@ -590,7 +297,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-pizza.mp3",
      "pic": "../../pics/de-pizza.png",
-     "askAudio": "../../de-shared/q/ask-877cda2766.mp3"
+     "askAudio": "../../de-shared/q/askb-6307d79503.mp3"
     },
     {
      "word": "Magst du Schokolade?",
@@ -604,7 +311,7 @@
      "tail": "?",
      "audio": "../../de-shared/q/magst-du-schokolade.mp3",
      "pic": "../../pics/de-chocolate.png",
-     "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
+     "askAudio": "../../de-shared/q/askb-9ea4c77f8c.mp3"
     },
     {
      "word": "Magst du Salat?",
@@ -618,7 +325,7 @@
      "tail": "?",
      "audio": "../../de-shared/q/magst-du-salat.mp3",
      "pic": "../../pics/de-salad.png",
-     "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
+     "askAudio": "../../de-shared/q/askb-9ea4c77f8c.mp3"
     },
     {
      "word": "Magst du Kuchen?",
@@ -632,9 +339,10 @@
      "tail": "?",
      "audio": "../../de-shared/q/magst-du-kuchen.mp3",
      "pic": "../../pics/de-cake.png",
-     "askAudio": "../../de-shared/q/ask-299b7b8471.mp3"
+     "askAudio": "../../de-shared/q/askb-9ea4c77f8c.mp3"
     }
-   ]
+   ],
+   "own": 6
   },
   {
    "type": "tap",
@@ -728,20 +436,575 @@
       ]
      ]
     }
-   ]
+   ],
+   "own": 6
   },
   {
-   "type": "draw",
-   "task": "Was isst du gern? Zeichne hier!",
-   "taskAudio": "../../de-shared/q/was-isst-du-gern-zeichne-hier.mp3",
-   "book": "booklet",
-   "page": 23,
-   "ex": "2",
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 19,
+   "grp": "geschichte",
    "items": [
     {
-     "ratio": "3 / 2"
+     "bg": "fridge",
+     "girl": {
+      "x": 100,
+      "pose": "hold",
+      "prop": "salad",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 310,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist Salat.",
+       "a": "../../de-shared/q/k3-das-ist-salat.mp3",
+       "at": [
+        62,
+        14
+       ],
+       "m": {
+        "girl": "joy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "fridge",
+     "cam": [
+      0,
+      20,
+      340
+     ],
+     "girl": {
+      "x": 100,
+      "fy": 372,
+      "s": 1.3,
+      "pose": "hold",
+      "prop": "salad",
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 306,
+      "fy": 352,
+      "s": 1.2,
+      "flip": 1,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "leaf",
+       "x": 262,
+       "y": 256,
+       "s": 1.05,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Und? Magst du Salat?",
+       "a": "../../de-shared/q/k3-und-magst-du-salat.mp3",
+       "at": [
+        32,
+        8
+       ],
+       "w": 52,
+       "m": {
+        "girl": "happy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Mmmmm! Ja. Ich mag Salat. Und du?",
+       "a": "../../de-shared/q/k3-mmmm-ja.mp3",
+       "at": [
+        74,
+        14
+       ],
+       "w": 46,
+       "m": {
+        "dino": "joy",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      },
+      {
+       "who": "girl",
+       "t": "Ich nicht.",
+       "a": "../../de-shared/q/k3-ich-nicht.mp3",
+       "at": [
+        30,
+        76
+       ],
+       "w": 36,
+       "m": {
+        "girl": "sad",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 305,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "ice",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 85,
+      "sit": 1,
+      "mood": "happy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Und das ist Eis. Ich mag Eis.",
+       "a": "../../de-shared/q/k3-und-das-ist-eis.mp3",
+       "at": [
+        56,
+        12
+       ],
+       "w": 62,
+       "m": {
+        "girl": "joy",
+        "dino": "happy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "girl": {
+      "x": 312,
+      "flip": 1,
+      "mood": "happy"
+     },
+     "dino": {
+      "x": 85,
+      "sit": 1,
+      "mood": "wow"
+     },
+     "extras": [
+      {
+       "k": "icebowl",
+       "x": 205,
+       "y": 182,
+       "layer": "front"
+      }
+     ],
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Magst du Eis?",
+       "a": "../../de-shared/q/k3-magst-du-eis.mp3",
+       "at": [
+        56,
+        12
+       ],
+       "m": {
+        "girl": "happy",
+        "dino": "wow"
+       },
+       "g": {
+        "girl": "nod"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Ieee! Nein.",
+       "a": "../../de-shared/q/k3-ieee-nein.mp3",
+       "at": [
+        28,
+        62
+       ],
+       "m": {
+        "dino": "eek",
+        "girl": "happy"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "fridge",
+     "cam": [
+      0,
+      30,
+      340
+     ],
+     "girl": {
+      "x": 84,
+      "fy": 372,
+      "s": 1.3,
+      "pose": "hold",
+      "prop": "choc",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 300,
+      "fy": 352,
+      "s": 1.2,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "chocbit",
+      "mood": "eek"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Ich mag Schokolade. Und du?",
+       "a": "../../de-shared/q/k3-ich-mag-schoko.mp3",
+       "at": [
+        62,
+        10
+       ],
+       "w": 62,
+       "m": {
+        "girl": "joy",
+        "dino": "eek"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Schokolade! Ieee.",
+       "a": "../../de-shared/q/k3-schoko-ieee.mp3",
+       "at": [
+        72,
+        40
+       ],
+       "w": 50,
+       "m": {
+        "dino": "eek",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "shake"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "room",
+     "table": {
+      "pizza": 1
+     },
+     "girl": {
+      "x": 312,
+      "flip": 1,
+      "pose": "hold",
+      "prop": "pizza",
+      "mood": "joy"
+     },
+     "dino": {
+      "x": 88,
+      "sit": 1,
+      "pose": "hold",
+      "prop": "pizza",
+      "mood": "joy"
+     },
+     "beats": [
+      {
+       "who": "girl",
+       "t": "Das ist Pizza. Ich mag Pizza. Und du?",
+       "a": "../../de-shared/q/k3-das-ist-pizza.mp3",
+       "at": [
+        52,
+        12
+       ],
+       "w": 68,
+       "m": {
+        "girl": "joy",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "offer"
+       }
+      },
+      {
+       "who": "dino",
+       "t": "Ich auch.",
+       "a": "../../de-shared/q/k3-ich-auch.mp3",
+       "at": [
+        26,
+        64
+       ],
+       "m": {
+        "dino": "joy",
+        "girl": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
     }
-   ]
+   ],
+   "badge": [
+    5,
+    6
+   ],
+   "own": 5
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und zeig mit.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
+   "book": "lesson",
+   "page": 20,
+   "grp": "geschichte",
+   "items": [
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.78,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ftab0",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Brot",
+       "a": "../../de-shared/q/brot.mp3",
+       "at": [
+        42,
+        91
+       ],
+       "w": 34,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.78,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ftab1",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Kuchen",
+       "a": "../../de-shared/q/kuchen.mp3",
+       "at": [
+        42,
+        91
+       ],
+       "w": 34,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.78,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ftab2",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Eis",
+       "a": "../../de-shared/q/eis.mp3",
+       "at": [
+        42,
+        91
+       ],
+       "w": 34,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.78,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ftab3",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Schokolade",
+       "a": "../../de-shared/q/schokolade.mp3",
+       "at": [
+        42,
+        91
+       ],
+       "w": 34,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.78,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ftab4",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Pizza",
+       "a": "../../de-shared/q/pizza.mp3",
+       "at": [
+        42,
+        91
+       ],
+       "w": 34,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "plain",
+     "girl": false,
+     "dino": {
+      "x": 34,
+      "fy": 292,
+      "s": 0.78,
+      "mood": "joy"
+     },
+     "extras": [
+      {
+       "k": "ftab5",
+       "x": 0,
+       "y": 0,
+       "layer": "back"
+      }
+     ],
+     "beats": [
+      {
+       "who": "dino",
+       "t": "Salat",
+       "a": "../../de-shared/q/salat.mp3",
+       "at": [
+        42,
+        91
+       ],
+       "w": 34,
+       "m": {
+        "dino": "joy"
+       },
+       "g": {
+        "dino": "hop"
+       }
+      }
+     ]
+    }
+   ],
+   "badge": [
+    5
+   ],
+   "own": 5
   },
   {
    "type": "dstory",
@@ -948,14 +1211,18 @@
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    5
+   ],
+   "own": 5
   },
   {
    "type": "dstory",
    "task": "Dialog 3",
    "taskAudio": "../../de-shared/q/dialog-3.mp3",
    "book": "lesson",
-   "page": 24,
+   "page": 21,
    "grp": "dialog3",
    "items": [
     {
@@ -1069,46 +1336,55 @@
        }
       }
      ]
-    },
+    }
+   ],
+   "badge": [
+    5
+   ],
+   "own": 5
+  },
+  {
+   "type": "dstory",
+   "task": "Hör zu und schau die Bilder an.",
+   "taskAudio": "../../de-shared/q/hoer-zu-und-schau-die-bilder-an.mp3",
+   "book": "lesson",
+   "page": 22,
+   "grp": "geschichte",
+   "items": [
     {
      "bg": "fridge",
      "girl": {
-      "x": 100,
-      "pose": "hold",
-      "prop": "yogurt",
-      "mood": "joy"
+      "x": 304,
+      "flip": 1,
+      "pose": "open",
+      "mood": "happy"
      },
      "dino": {
-      "x": 310,
-      "flip": 1,
-      "mood": "wow"
+      "x": 98,
+      "pose": "hold",
+      "prop": "cheese",
+      "mood": "happy"
      },
-     "beats": [
+     "extras": [
       {
-       "who": "girl",
-       "t": "Das ist Joghurt.",
-       "a": "../../de-shared/q/das-ist-joghurt.mp3",
-       "at": [
-        46,
-        11
-       ],
-       "m": {
-        "girl": "joy"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      },
+       "k": "spider",
+       "x": 206,
+       "y": 70,
+       "layer": "front"
+      }
+     ],
+     "beats": [
       {
        "who": "dino",
        "t": "Was ist das?",
-       "a": "../../de-shared/q/was-ist-das.mp3",
+       "a": "../../de-shared/q/k3-was-ist-das.mp3",
        "at": [
-        72,
-        26
+        26,
+        12
        ],
        "m": {
-        "dino": "wow"
+        "dino": "happy",
+        "girl": "happy"
        },
        "g": {
         "dino": "nod"
@@ -1116,18 +1392,18 @@
       },
       {
        "who": "girl",
-       "t": "Ich nicht!",
-       "a": "../../de-shared/q/ich-nicht.mp3",
+       "t": "Das ist Käse.",
+       "a": "../../de-shared/q/k3-das-ist-kaese.mp3",
        "at": [
-        28,
-        11
+        76,
+        12
        ],
        "m": {
-        "girl": "eek",
-        "dino": "wow"
+        "girl": "happy",
+        "dino": "happy"
        },
        "g": {
-        "girl": "shake"
+        "girl": "offer"
        }
       }
      ]
@@ -1135,79 +1411,101 @@
     {
      "bg": "fridge",
      "girl": {
-      "x": 100,
-      "pose": "hold",
-      "prop": "cheese",
-      "mood": "joy"
+      "x": 304,
+      "flip": 1,
+      "pose": "open",
+      "mood": "happy"
      },
      "dino": {
-      "x": 310,
-      "flip": 1,
-      "mood": "wow"
+      "x": 98,
+      "pose": "hold",
+      "prop": "yogurt",
+      "mood": "happy"
      },
      "extras": [
       {
        "k": "spider",
-       "x": 215,
-       "y": 165,
+       "x": 206,
+       "y": 70,
        "layer": "front"
       }
      ],
      "beats": [
       {
-       "who": "girl",
-       "t": "Das ist Käse.",
-       "a": "../../de-shared/q/das-ist-kaese.mp3",
-       "at": [
-        46,
-        11
-       ],
-       "m": {
-        "girl": "joy"
-       },
-       "g": {
-        "girl": "offer"
-       }
-      },
-      {
        "who": "dino",
        "t": "Was ist das?",
-       "a": "../../de-shared/q/was-ist-das.mp3",
+       "a": "../../de-shared/q/k3-was-ist-das.mp3",
        "at": [
-        72,
-        26
+        26,
+        12
        ],
        "m": {
-        "dino": "wow"
+        "dino": "happy",
+        "girl": "happy"
        },
        "g": {
         "dino": "nod"
        }
       },
       {
-       "who": "dino",
-       "t": "Wow, Spinnen!",
-       "a": "../../de-shared/q/wow-spinnen.mp3",
+       "who": "girl",
+       "t": "Das ist Joghurt.",
+       "a": "../../de-shared/q/k3-das-ist-joghurt.mp3",
        "at": [
-        72,
-        26
+        76,
+        12
        ],
        "m": {
-        "dino": "joy",
-        "girl": "wow"
+        "girl": "happy",
+        "dino": "happy"
        },
        "g": {
-        "dino": "hop"
+        "girl": "offer"
        }
-      },
+      }
+     ]
+    },
+    {
+     "bg": "fridge",
+     "cam": [
+      0,
+      20,
+      360
+     ],
+     "girl": {
+      "x": 308,
+      "fy": 380,
+      "s": 1.3,
+      "flip": 1,
+      "pose": "open",
+      "mood": "eek",
+      "gaze": "dl"
+     },
+     "dino": {
+      "x": 92,
+      "fy": 368,
+      "s": 1.45,
+      "mood": "no"
+     },
+     "extras": [
+      {
+       "k": "spider",
+       "x": 196,
+       "y": 236,
+       "s": 1.1,
+       "layer": "front"
+      }
+     ],
+     "beats": [
       {
        "who": "dino",
-       "t": "Ich liebe Spinnen.",
-       "a": "../../de-shared/q/ich-liebe-spinnen.mp3",
+       "t": "Wow, Spinnen! Ich liebe Spinnen.",
+       "a": "../../de-shared/q/k3-wow-spinnen.mp3",
        "at": [
-        72,
-        26
+        34,
+        10
        ],
+       "w": 52,
        "m": {
         "dino": "joy",
         "girl": "eek"
@@ -1215,10 +1513,31 @@
        "g": {
         "dino": "hop"
        }
+      },
+      {
+       "who": "girl",
+       "t": "Ich nicht!",
+       "a": "../../de-shared/q/k3-ich-nicht-eek.mp3",
+       "at": [
+        78,
+        24
+       ],
+       "w": 32,
+       "m": {
+        "girl": "eek",
+        "dino": "joy"
+       },
+       "g": {
+        "girl": "shake"
+       }
       }
      ]
     }
-   ]
+   ],
+   "badge": [
+    6
+   ],
+   "own": 6
   },
   {
    "type": "choice",
@@ -1240,7 +1559,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-joghurt.mp3",
      "pic": "../../pics/joghurt.png",
-     "askAudio": "../../de-shared/q/ask-751d4ff7c8.mp3"
+     "askAudio": "../../de-shared/q/askb-ae87ed37e4.mp3"
     },
     {
      "word": "Ich mag Joghurt.",
@@ -1254,7 +1573,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-joghurt.mp3",
      "pic": "../../pics/joghurt.png",
-     "askAudio": "../../de-shared/q/ask-94bc581098.mp3"
+     "askAudio": "../../de-shared/q/askb-6307d79503.mp3"
     },
     {
      "word": "Das ist Eis.",
@@ -1268,7 +1587,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-eis.mp3",
      "pic": "../../pics/de-icecream.png",
-     "askAudio": "../../de-shared/q/ask-c515143c1f.mp3"
+     "askAudio": "../../de-shared/q/askb-ae87ed37e4.mp3"
     },
     {
      "word": "Ich mag Eis.",
@@ -1282,7 +1601,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-eis.mp3",
      "pic": "../../pics/de-icecream.png",
-     "askAudio": "../../de-shared/q/ask-f4062ee7c7.mp3"
+     "askAudio": "../../de-shared/q/askb-6307d79503.mp3"
     },
     {
      "word": "Das ist Kuchen.",
@@ -1296,7 +1615,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-kuchen.mp3",
      "pic": "../../pics/de-cake.png",
-     "askAudio": "../../de-shared/q/ask-f648eea8b9.mp3"
+     "askAudio": "../../de-shared/q/askb-ae87ed37e4.mp3"
     },
     {
      "word": "Ich mag Kuchen.",
@@ -1310,7 +1629,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-kuchen.mp3",
      "pic": "../../pics/de-cake.png",
-     "askAudio": "../../de-shared/q/ask-5403b7cf7c.mp3"
+     "askAudio": "../../de-shared/q/askb-6307d79503.mp3"
     },
     {
      "word": "Das ist Käse.",
@@ -1324,7 +1643,7 @@
      "tail": ".",
      "audio": "../../de-shared/q/das-ist-kaese.mp3",
      "pic": "../../pics/de-cheese.png",
-     "askAudio": "../../de-shared/q/ask-1615e7ee09.mp3"
+     "askAudio": "../../de-shared/q/askb-ae87ed37e4.mp3"
     },
     {
      "word": "Ich mag Käse.",
@@ -1338,9 +1657,10 @@
      "tail": ".",
      "audio": "../../de-shared/q/ich-mag-kaese.mp3",
      "pic": "../../pics/de-cheese.png",
-     "askAudio": "../../de-shared/q/ask-68b5ffb62e.mp3"
+     "askAudio": "../../de-shared/q/askb-6307d79503.mp3"
     }
-   ]
+   ],
+   "own": 6
   },
   {
    "type": "choice",
@@ -1402,101 +1722,12 @@
      "audio": "../../de-shared/q/jana-und-dino.mp3",
      "askAudio": "../../de-shared/q/ask-314cf5cfd3.mp3"
     }
-   ]
-  },
-  {
-   "type": "tap",
-   "task": "Hör zu und zeig mit.",
-   "taskAudio": "../../de-shared/q/hoer-zu-und-zeig-mit.mp3",
-   "book": "bq",
-   "page": 20,
-   "ex": 1,
-   "items": [
-    {
-     "word": "Brot",
-     "ask": "Wo ist Brot?",
-     "askAudio": "../../de-shared/q/ask-fea189c41a.mp3",
-     "scene": "../../pics/de-k3-tisch.jpg",
-     "hot": [
-      [
-       18,
-       6,
-       18,
-       26
-      ]
-     ]
-    },
-    {
-     "word": "Salat",
-     "ask": "Wo ist Salat?",
-     "askAudio": "../../de-shared/q/ask-dbe60cb439.mp3",
-     "scene": "../../pics/de-k3-tisch.jpg",
-     "hot": [
-      [
-       43,
-       0,
-       13,
-       24
-      ]
-     ]
-    },
-    {
-     "word": "Pizza",
-     "ask": "Wo ist Pizza?",
-     "askAudio": "../../de-shared/q/ask-9b457b5e96.mp3",
-     "scene": "../../pics/de-k3-tisch.jpg",
-     "hot": [
-      [
-       61,
-       10,
-       26,
-       34
-      ]
-     ]
-    },
-    {
-     "word": "Kuchen",
-     "ask": "Wo ist Kuchen?",
-     "askAudio": "../../de-shared/q/ask-2d4c54999b.mp3",
-     "scene": "../../pics/de-k3-tisch.jpg",
-     "hot": [
-      [
-       8,
-       38,
-       26,
-       44
-      ]
-     ]
-    },
-    {
-     "word": "Eis",
-     "ask": "Wo ist Eis?",
-     "askAudio": "../../de-shared/q/ask-293b5e2a9e.mp3",
-     "scene": "../../pics/de-k3-tisch.jpg",
-     "hot": [
-      [
-       43,
-       66,
-       14,
-       22
-      ]
-     ]
-    },
-    {
-     "word": "Schokolade",
-     "ask": "Wo ist Schokolade?",
-     "askAudio": "../../de-shared/q/ask-a7e295a642.mp3",
-     "scene": "../../pics/de-k3-tisch.jpg",
-     "hot": [
-      [
-       63,
-       64,
-       19,
-       28
-      ]
-     ]
-    }
-   ]
+   ],
+   "badge": [
+    5,
+    6
+   ],
+   "own": 5
   },
   {
    "type": "link",
@@ -1516,7 +1747,11 @@
      "wpic": "../../pics/de-k3-hund-brot.jpg",
      "pic": "../../pics/de-k3-dino-nicht.jpg"
     }
-   ]
+   ],
+   "badge": [
+    5
+   ],
+   "own": 5
   },
   {
    "type": "tap",
@@ -1568,7 +1803,11 @@
       ]
      ]
     }
-   ]
+   ],
+   "badge": [
+    6
+   ],
+   "own": 6
   },
   {
    "type": "tap",
@@ -1690,7 +1929,11 @@
       ]
      ]
     }
-   ]
+   ],
+   "badge": [
+    6
+   ],
+   "own": 6
   }
  ]
 }

@@ -7,26 +7,35 @@
 const DS_NS='http://www.w3.org/2000/svg';
 const dsGirl=()=>`<g class="dsg">
  <g class="dsbody">
-  <rect x="-25" y="-90" width="22" height="86" rx="6" fill="#2f6f6c"/><rect x="3" y="-90" width="22" height="86" rx="6" fill="#2a6461"/>
-  <rect x="-27" y="-8" width="26" height="9" rx="4" fill="#5b3a2a"/><rect x="2" y="-8" width="26" height="9" rx="4" fill="#5b3a2a"/>
-  <path d="M-31,-84 L-36,-142 Q0,-158 36,-142 L31,-84 Z" fill="#86bd45"/><path d="M-3,-118 l6,-10 6,10z" fill="#5f9a2d" transform="translate(-3,0)"/>
-  <rect x="-8" y="-158" width="16" height="16" rx="6" fill="#f0bd92"/>
-  <g class="dsarmB"><path d="M-30,-138 Q-46,-118 -40,-100" stroke="#86bd45" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="-39" cy="-96" r="7" fill="#f6cfa6"/></g>
-  <g class="dsarmF"><path d="M28,-138 Q44,-130 62,-120" stroke="#86bd45" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M52,-124 L66,-118" stroke="#f6cfa6" stroke-width="11" stroke-linecap="round"/><circle cx="70" cy="-117" r="7.5" fill="#f6cfa6"/></g>
-  <path class="dsarmD" d="M28,-138 Q42,-110 36,-92" stroke="#86bd45" stroke-width="15" fill="none" stroke-linecap="round"/><circle class="dsarmD" cx="36" cy="-88" r="7" fill="#f6cfa6"/>
+  <path d="M-25,-94 L-28,-9 L-4,-9 L-2,-94Z" fill="#2f6f6c"/><path d="M2,-94 L4,-9 L28,-9 L25,-94Z" fill="#2a6461"/>
+  <rect x="-31" y="-10" width="28" height="11" rx="5.5" fill="#5b3a2a"/><rect x="3" y="-10" width="28" height="11" rx="5.5" fill="#5b3a2a"/>
+  <g class="dsarmB"><path d="M-30,-136 Q-40,-124 -39,-114" stroke="#86b56b" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M-39,-114 L-42,-96" stroke="#f1b79d" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="-42" cy="-91" r="8" fill="#f1b79d"/></g>
+  <path d="M-31,-84 Q-36,-116 -31,-142 Q0,-153 31,-142 Q36,-116 31,-84 Q0,-78 -31,-84Z" fill="#86b56b"/><path class="dsfs" d="M-7,-110 L0,-125 L7,-110Z" fill="#3a9f90"/>
+  <rect x="-8" y="-154" width="16" height="16" rx="6" fill="#e9a98e"/>
+  <g class="dsarmF"><path d="M28,-136 Q40,-134 48,-130" stroke="#86b56b" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M48,-130 L67,-120" stroke="#f1b79d" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="58" y="-129" width="6" height="12" rx="2.5" fill="#e8668a" transform="rotate(26 61 -123)"/>
+   <g fill="#f1b79d" stroke="#f1b79d" stroke-linecap="round" stroke-width="4.6"><ellipse cx="73" cy="-117" rx="8" ry="7" stroke="none"/><path d="M76,-121 L84,-130 M77,-118 L87,-123 M77,-114 L87,-116 M74,-111 L82,-106 M70,-123 L69,-131" fill="none"/></g></g>
+  <g class="dsarmP"><path d="M28,-136 Q40,-134 48,-130" stroke="#86b56b" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M48,-130 L64,-121" stroke="#f1b79d" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="56" y="-129" width="6" height="12" rx="2.5" fill="#e8668a" transform="rotate(26 59 -123)"/><circle cx="70" cy="-118" r="7.5" fill="#f1b79d"/><path d="M72,-121 L92,-128" stroke="#f1b79d" stroke-width="5.2" stroke-linecap="round"/><path d="M69,-112 L75,-111 M66,-114 L73,-107" stroke="#e29a80" stroke-width="2" stroke-linecap="round"/></g>
+  <g class="dsarmD"><path d="M28,-136 Q40,-124 39,-114" stroke="#86b56b" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M39,-114 L42,-96" stroke="#f1b79d" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="42" cy="-91" r="8" fill="#f1b79d"/></g>
  </g>
  <g class="dshead">
-  <ellipse cx="-38" cy="-198" rx="10" ry="22" transform="rotate(28 -38 -198)" fill="#2a1d1d"/><rect x="-36" y="-214" width="9" height="7" rx="3" fill="#d9436e" transform="rotate(28 -32 -210)"/>
-  <circle cx="0" cy="-180" r="30" fill="#f6cfa6"/><ellipse cx="-3" cy="-174" rx="3" ry="3" fill="none"/>
-  <path d="M-32,-182 Q-34,-216 0,-214 Q34,-216 32,-182 Q26,-202 8,-205 Q-14,-196 -32,-182Z" fill="#2a1d1d"/>
-  <g class="dseyes"><ellipse cx="-11" cy="-180" rx="6" ry="7.5" fill="#fff"/><ellipse cx="11" cy="-180" rx="6" ry="7.5" fill="#fff"/>
-   <circle class="dsp" cx="-9" cy="-179" r="3.8" fill="#2f6fa8"/><circle class="dsp" cx="13" cy="-179" r="3.8" fill="#2f6fa8"/><circle cx="-8" cy="-181" r="1.3" fill="#fff"/><circle cx="14" cy="-181" r="1.3" fill="#fff"/></g>
-  <path class="dsbr" d="M-17,-191 Q-11,-195 -5,-191 M5,-191 Q11,-195 17,-191" stroke="#2a1d1d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <circle cx="-19" cy="-168" r="5" fill="#f19a96" opacity=".55"/><circle cx="19" cy="-168" r="5" fill="#f19a96" opacity=".55"/>
-  <g class="dsm" transform="translate(0,-164)"><path class="mc" d="M-8,0 Q0,8 8,0" stroke="#a5382f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-   <path class="mf" d="M-7,4 Q0,-3 7,4" stroke="#a5382f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-   <path class="mw" d="M-9,3 Q-5,-2 0,3 T9,3" stroke="#a5382f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-   <ellipse class="mo" cx="0" cy="3" rx="6" ry="5.5" fill="#a5382f"/><ellipse class="mo" cx="0" cy="6.5" rx="3.2" ry="2" fill="#e8776f"/></g>
+  <path class="dspt" d="M-24,-206 C-50,-238 -82,-216 -72,-176 C-68,-160 -56,-152 -50,-160 C-60,-176 -54,-196 -32,-196Z" fill="#2a1d1d"/><path class="dspt" d="M-30,-210 C-54,-226 -72,-206 -64,-178 M-40,-200 C-58,-196 -62,-176 -56,-165" stroke="#4a342d" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect class="dspt" x="-35" y="-212" width="10" height="9" rx="3.5" fill="#e8668a" transform="rotate(-32 -30 -207)"/>
+  <ellipse cx="-35" cy="-172" rx="6.5" ry="8.5" fill="#ecaa8f"/><ellipse cx="35" cy="-172" rx="6.5" ry="8.5" fill="#ecaa8f"/>
+  <ellipse cx="0" cy="-176" rx="35.5" ry="36.5" fill="#f1b79d"/>
+  <path d="M-38,-166 C-47,-228 47,-228 38,-166 L34,-176 Q32,-185 28,-189 Q8,-185 -8,-209 Q-22,-197 -32,-180 Q-36,-170 -38,-166Z" fill="#2a1d1d"/><path d="M-14,-205 Q8,-211 24,-199 M-30,-200 Q-34,-186 -36,-176" stroke="#4a342d" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/>
+  <g class="dsface">
+   <circle cx="-23" cy="-158" r="6.5" fill="#f08f93" opacity=".5"/><circle cx="23" cy="-158" r="6.5" fill="#f08f93" opacity=".5"/>
+   <g class="dseyes"><ellipse cx="-14" cy="-171" rx="8.2" ry="9.4" fill="#fff" stroke="#2a1d1d" stroke-width="1.5"/><ellipse cx="14" cy="-171" rx="8.2" ry="9.4" fill="#fff" stroke="#2a1d1d" stroke-width="1.5"/>
+    <g class="dsp"><circle cx="-13" cy="-170" r="5.5" fill="#37a3c8"/><circle cx="-13" cy="-170" r="3" fill="#12202a"/><circle cx="-11" cy="-173" r="1.8" fill="#fff"/></g><g class="dsp"><circle cx="15" cy="-170" r="5.5" fill="#37a3c8"/><circle cx="15" cy="-170" r="3" fill="#12202a"/><circle cx="17" cy="-173" r="1.8" fill="#fff"/></g>
+    <path d="M-23,-176 Q-14,-185 -5.5,-177 M-23,-176 l-3,-3" stroke="#2a1d1d" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M5.5,-177 Q14,-185 23,-176 M23,-176 l3,-3" stroke="#2a1d1d" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>
+   <path class="dsbr" d="M-23,-186 Q-14,-191 -6,-187 M6,-187 Q14,-191 23,-186" stroke="#2a1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <path d="M-2,-160 Q2,-156 6,-160" stroke="#cf8a72" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <g class="dsm" transform="translate(0,-148)"><path class="mc" d="M-9,0 Q0,9 9,0" stroke="#a5382f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path class="mf" d="M-8,5 Q0,-3 8,5" stroke="#a5382f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path class="mw" d="M-10,3 Q-5,-2 0,3 T10,3" stroke="#a5382f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path class="ms" d="M-10,-1 Q0,15 10,-1Z" fill="#8f2a2a" stroke="#a5382f" stroke-width="1.6" stroke-linejoin="round"/><path class="ms" d="M-5,6 Q0,2 5,6 Q0,10 -5,6Z" fill="#e8776f"/><ellipse class="mo" cx="0" cy="3" rx="7" ry="6.5" fill="#8f2a2a"/><ellipse class="mo" cx="0" cy="7" rx="3.8" ry="2.4" fill="#e8776f"/></g>
+  </g>
+  <g class="dsbk"><ellipse cx="0" cy="-179" rx="38.5" ry="40" fill="#2a1d1d"/><path d="M-10,-196 Q-18,-150 -7,-122 Q0,-116 7,-122 Q18,-150 10,-196Z" fill="#2a1d1d"/><path d="M-4,-176 Q-6,-150 -3,-128 M4,-176 Q6,-150 3,-128 M-22,-200 Q0,-212 22,-200" stroke="#4a342d" stroke-width="2" fill="none"/><rect x="-11" y="-206" width="22" height="10" rx="4.5" fill="#e8668a"/></g>
+  <g class="dsoh"><path d="M30,-136 Q42,-146 28,-150" stroke="#86b56b" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M28,-150 L10,-148" stroke="#f1b79d" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="5" cy="-148" r="8.5" fill="#f1b79d"/></g>
  </g></g>`;
 const dsDino=()=>`<g class="dsd">
  <g class="dsbody">
@@ -48,7 +57,7 @@ const dsDino=()=>`<g class="dsd">
   <g class="dsm" transform="translate(40,-90)"><path class="mc" d="M-16,0 Q-4,8 14,-2" stroke="#8a3d10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
    <path class="mf" d="M-14,4 Q-2,-4 14,3" stroke="#8a3d10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
    <path class="mw" d="M-16,3 Q-10,-3 -4,3 T8,3 T16,2" stroke="#8a3d10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-   <path class="mo" d="M-15,-1 Q0,16 15,-1Z" fill="#8a3d10"/><ellipse class="mo" cx="0" cy="7" rx="6" ry="3" fill="#e8776f"/></g>
+   <path class="mo" d="M-15,-1 Q0,16 15,-1Z" fill="#8a3d10"/><ellipse class="mo" cx="0" cy="7" rx="6" ry="3" fill="#e8776f"/><g class="dsteeth" fill="#fff" stroke="#c9b9a0" stroke-width=".5"><rect class="dstooth" x="-11" y="-1" width="5.5" height="5.4" rx="1.6"/><rect class="dstooth" x="-2.7" y="-1" width="5.5" height="5.4" rx="1.6"/><rect class="dstooth" x="5.5" y="-1" width="5.5" height="5.4" rx="1.6"/><path class="dstooth" d="M-9,6 l2.6,-5 l2.6,5z"/><path class="dstooth" d="M-1.3,8 l2.6,-5 l2.6,5z"/><path class="dstooth" d="M5,6 l2.6,-5 l2.6,5z"/></g></g>
  </g></g>`;
 const dsDog=()=>`<g class="dsdg"><g class="dsbody">
   <g class="dswag"><path d="M-30,-44 Q-48,-62 -40,-80" stroke="#f4f1ea" stroke-width="9" fill="none" stroke-linecap="round"/></g>
@@ -63,24 +72,58 @@ const DS_EX={
  shells:()=>`<g fill="#f3efe6" stroke="#b9ad98" stroke-width="1.5"><path d="M0,0 l16,-5 l8,7 l-14,5z"/><path d="M60,6 l14,-4 l6,6 l-12,4z"/><path d="M-40,8 l12,-6 l8,6 l-12,4z"/></g>`,
  spider:()=>`<g class="dsspi"><path d="M0,-60 V0" stroke="#555" stroke-width="1.5"/><circle r="5" fill="#222"/><path d="M-4,-2 l-9,-6 M-4,0 l-11,0 M-4,2 l-9,6 M4,-2 l9,-6 M4,0 l11,0 M4,2 l9,6" stroke="#222" stroke-width="1.6" fill="none"/></g>`
 };
+// Kursbuch Modul 1 (Ahmed 2026-12-10): the dinosaur egg HATCHES one step per scene: whole -> first crack -> more cracks + chip -> Dino peeks -> shell opens -> Dino stands out. Origin = bottom centre of the egg.
+const DS_EGGB='M0,-88 C26,-88 40,-52 40,-26 C40,-8 22,2 0,2 C-22,2 -40,-8 -40,-26 C-40,-52 -26,-88 0,-88Z', DS_EGGC='#e3eff2', DS_EGGS='#9fb4bc', DS_EGGD='#f2a24a';
+const dsEggSpots=(skip)=>[[-18,-20,6],[12,-12,5.5],[24,-34,5],[-26,-44,4.5],[2,-52,5.5],[-6,-70,4],[16,-64,4]].filter(p=>!(skip&&p[1]<skip)).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${DS_EGGD}"/>`).join('');
+const dsEggFull=()=>`<path d="${DS_EGGB}" fill="${DS_EGGC}" stroke="${DS_EGGS}" stroke-width="2.2"/>`+dsEggSpots()+`<ellipse cx="-18" cy="-58" rx="6" ry="14" fill="#fff" opacity=".55" transform="rotate(14 -18 -58)"/>`;
+const DS_CRK1='M-4,-87 L4,-76 L-6,-66 L3,-55 L-5,-46', DS_CRK2='M13,-82 L6,-70 L17,-60 L8,-48 L16,-38', DS_CRK3='M-22,-72 L-12,-64 L-24,-54 L-14,-44';
+const dsDHead=(r,look)=>`<g class="dsegh"><circle r="${r}" fill="#e8822f"/><g fill="#c9601a" opacity=".9"><circle cx="${-r*.45}" cy="${-r*.4}" r="${r*.13}"/><circle cx="${r*.5}" cy="${-r*.5}" r="${r*.11}"/><circle cx="${-r*.1}" cy="${-r*.78}" r="${r*.1}"/></g><g fill="#cf6a1d"><path d="M${-r*.5},${-r*.85} l-3,${-r*.4} l${r*.4},${r*.12}z"/><path d="M${r*.05},${-r*.98} l0,${-r*.42} l${r*.34},${r*.3}z"/></g>
+  <g class="dsegeyes"><ellipse cx="${-r*.34}" cy="${-r*.05}" rx="${r*.26}" ry="${r*.3}" fill="#fff"/><ellipse cx="${r*.36}" cy="${-r*.05}" rx="${r*.26}" ry="${r*.3}" fill="#fff"/><circle cx="${-r*.34+look[0]}" cy="${-r*.03+look[1]}" r="${r*.14}" fill="#2a1d1d"/><circle cx="${r*.36+look[0]}" cy="${-r*.03+look[1]}" r="${r*.14}" fill="#2a1d1d"/><circle cx="${-r*.3+look[0]}" cy="${-r*.09+look[1]}" r="${r*.05}" fill="#fff"/><circle cx="${r*.4+look[0]}" cy="${-r*.09+look[1]}" r="${r*.05}" fill="#fff"/></g>
+  <path d="M${-r*.22},${r*.42} Q0,${r*.56} ${r*.24},${r*.42}" stroke="#8a3d10" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="${-r*.06}" cy="${r*.2}" rx="2" ry="1.4" fill="#8a3d10"/><ellipse cx="${r*.14}" cy="${r*.2}" rx="2" ry="1.4" fill="#8a3d10"/></g>`;
+const dsShellBot=(top)=>`<path d="M-40,${top} L-30,${top-12} L-20,${top+2} L-9,${top-14} L2,${top+1} L12,${top-13} L23,${top+2} L32,${top-11} L40,${top} L40,-26 C40,-8 22,2 0,2 C-22,2 -40,-8 -40,-26Z" fill="${DS_EGGC}" stroke="${DS_EGGS}" stroke-width="2.2" stroke-linejoin="round"/>`;
+const dsCap=(w)=>`<path d="M${-w},0 L${-w*.7},-10 L${-w*.4},0 L${-w*.1},-12 L${w*.2},0 L${w*.5},-10 L${w*.75},0 L${w},2 C${w},-16 ${w*.5},-26 0,-26 C${-w*.5},-26 ${-w},-16 ${-w},0Z" fill="${DS_EGGC}" stroke="${DS_EGGS}" stroke-width="2" stroke-linejoin="round"/><circle cx="${-w*.35}" cy="-14" r="3.5" fill="${DS_EGGD}"/><circle cx="${w*.4}" cy="-10" r="3" fill="${DS_EGGD}"/>`;
+Object.assign(DS_EX,{
+ egg0:()=>`<g class="egw">`+dsEggFull()+`</g>`,
+ egg1:()=>`<g class="egw egw1">`+dsEggFull()+`<path d="${DS_CRK1}" fill="none" stroke="#5f7078" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g>`,
+ egg2:()=>`<g class="egw egw2">`+dsEggFull()+`<path d="${DS_CRK1} M-5,-46 L-14,-38" fill="none" stroke="#5f7078" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><path d="${DS_CRK2}" fill="none" stroke="#5f7078" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="${DS_CRK3}" fill="none" stroke="#5f7078" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-4,-87 L4,-76 L-6,-66 L3,-55" fill="none" stroke="#c9601a" stroke-width="1.2" opacity=".7"/><g class="dschip"><path d="M-6,-92 L6,-92 L10,-84 L-2,-80Z" fill="${DS_EGGC}" stroke="${DS_EGGS}" stroke-width="2"/></g></g>`,
+ egg3:()=>`<g class="egw egw3"><path d="M-36,-30 Q-38,-14 -22,-4 Q0,6 22,-4 Q38,-14 36,-30Z" fill="#8a5a3a"/><g transform="translate(0,-56)">`+dsDHead(28,[0,-2.5])+`</g><g transform="translate(5,-80) rotate(-8)">`+dsCap(21)+`</g>`+dsShellBot(-46)+dsEggSpots(-40)+`</g>`,
+ egg4:()=>`<g class="egw egw4"><path d="M-36,-30 Q-38,-14 -22,-4 Q0,6 22,-4 Q38,-14 36,-30Z" fill="#8a5a3a"/><g class="dsegarm"><ellipse cx="-31" cy="-34" rx="8" ry="6" fill="#e8822f"/><ellipse cx="31" cy="-34" rx="8" ry="6" fill="#e8822f"/></g><g transform="translate(0,-62)">`+dsDHead(31,[1.5,0])+`</g>`+dsShellBot(-30)+dsEggSpots(-26)+`<g class="dscapfly" transform="translate(-52,-100) rotate(-28)">`+dsCap(20)+`</g></g>`,
+ egg5:()=>`<g><path d="M-40,-22 L-30,-34 L-19,-20 L-9,-35 L2,-21 L13,-34 L23,-20 L33,-32 L40,-22 L40,-18 C40,-4 22,2 0,2 C-22,2 -40,-4 -40,-18Z" fill="${DS_EGGC}" stroke="${DS_EGGS}" stroke-width="2.2" stroke-linejoin="round"/>`+dsEggSpots(-14)+`</g>`,
+ shellhat:()=>`<g class="dshat">`+dsCap(20)+`</g>`,
+ dhouse:()=>`<g><rect x="-34" y="-46" width="68" height="46" fill="#f7d6e0" stroke="#b86a86" stroke-width="2.2"/><path d="M-42,-46 L0,-82 L42,-46Z" fill="#d9436e" stroke="#9c2a4d" stroke-width="2.2" stroke-linejoin="round"/><rect x="-24" y="-36" width="16" height="16" fill="#fff6c8" stroke="#b86a86" stroke-width="2"/><rect x="8" y="-36" width="16" height="16" fill="#fff6c8" stroke="#b86a86" stroke-width="2"/><rect x="-6" y="-20" width="12" height="20" fill="#8a5a3a"/><rect x="-5" y="-96" width="9" height="20" fill="#b86a86"/></g>`,
+ toyblocks:()=>`<g stroke="#4a3a2a" stroke-width="1.8"><rect x="0" y="-22" width="22" height="22" fill="#f2c94c"/><rect x="24" y="-22" width="22" height="22" fill="#3f8fc4"/><rect x="10" y="-44" width="22" height="22" fill="#d9436e"/></g>`,
+ hnotes:()=>`<g font-family="Arial,sans-serif" font-weight="800" fill="#e8890c" stroke="#fff" stroke-width=".8"><text class="dsx-note" x="0" y="0" font-size="34">♪</text><text class="dsx-note n2" x="26" y="-12" font-size="26">♫</text><text class="dsx-note n3" x="-22" y="-8" font-size="28">♪</text></g>`,
+ sparks:()=>`<g fill="#ffd84a" stroke="#e8a30c" stroke-width="1.2"><path class="dsx-note" d="M0,-8 l2.5,6 6,2.5 -6,2.5 -2.5,6 -2.5,-6 -6,-2.5 6,-2.5z"/><path class="dsx-note n2" transform="translate(34,-14)" d="M0,-6 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z"/><path class="dsx-note n3" transform="translate(-30,-10)" d="M0,-6 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z"/></g>`
+});
+// Kursbuch Modul 4 p25 panel 1: Jana peeks over the bed edge (cover hides her body), Dino lies in his blue blanket
+Object.assign(DS_EX,{
+ bedcover:()=>`<g><path d="M-4,8 Q30,-8 66,2 T140,6 L140,160 L-4,160Z" fill="#e8d96a" stroke="#c4b44a" stroke-width="2"/><path d="M-4,30 Q40,16 140,26 L140,160 L-4,160Z" fill="#c0404e"/><path d="M20,60 Q60,52 100,64" stroke="#a02f3c" stroke-width="3" fill="none"/></g>`,
+ dblanket:()=>`<g><ellipse cx="0" cy="0" rx="58" ry="22" fill="#3a86c8" stroke="#2a669c" stroke-width="2"/><path d="M-40,-8 Q0,-20 40,-8" stroke="#2a669c" stroke-width="2.5" fill="none"/><ellipse cx="-50" cy="-8" rx="20" ry="11" fill="#fff" stroke="#c9d3da" stroke-width="2"/></g>`
+});
 // Kursbuch Modul 2 (colours): footprint trail (first n paws), rainbow, storm window
 const DS_PAWC=['#d9363e','#f2d33a','#3f9a45','#2f7fc4','#ffffff','#f08a2c','#7a45a8','#9aa0a6'];
-const dsPaw=(n)=>()=>`<g stroke="#4a3a2a" stroke-width="1.6">`+DS_PAWC.slice(0,n).map((c,i)=>`<g transform="translate(${i*38},${i%2?6:-4})"><ellipse rx="17" ry="7.5" fill="${c}"/><path d="M14,-5 l7,-2 M16,0 l8,0 M14,5 l7,2" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/></g>`).join('')+`</g>`;
+const dsPaw=(n)=>()=>`<g stroke="#4a3a2a" stroke-width="1.6">`+DS_PAWC.map((c,i)=>{ const on=i<n, f=on?c:'#ffffff', st=on?'':' opacity=".3" stroke-dasharray="3 3"'; return `<g transform="translate(${i*34},${i%2?5:-3})"${st}><ellipse rx="16" ry="7" fill="${f}"/><path d="M13,-5 l7,-2 M15,0 l8,0 M13,5 l7,2" fill="none" stroke="${on?c:'#4a3a2a'}" stroke-width="3.2" stroke-linecap="round"/></g>`; }).join('')+`</g>`;   // Kursbuch p13: ALL eight footprints stay visible, the colour appears where Dino has stepped
 for(let n=1;n<=8;n++) DS_EX['paws'+n]=dsPaw(n);
-DS_EX.rainbow=()=>['#d9363e','#f08a2c','#f2d33a','#3f9a45','#2f7fc4','#7a45a8'].map((c,i)=>`<path d="M${-120+i*10},0 A${120-i*10},${120-i*10} 0 0 1 ${120-i*10},0" fill="none" stroke="${c}" stroke-width="10.5"/>`).join('');
-DS_EX.storm=()=>`<g><rect x="150" y="16" width="70" height="80" fill="#3d4478"/><path d="M185,16 v80" stroke="#e8e0cf" stroke-width="3"/><path d="M194,22 l-16,34 h13 l-9,32 l24,-42 h-14 l10,-24z" fill="#f6dc4a"/></g>`;
+DS_EX.rainbow=()=>['#d9363e','#f08a2c','#f2d33a','#3f9a45','#2f7fc4','#7a45a8'].map((c,i)=>`<path class="dsrb" d="M${-120+i*10},0 A${120-i*10},${120-i*10} 0 0 1 ${120-i*10},0" fill="none" stroke="${c}" stroke-width="10.5"/>`).join('');
+DS_EX.storm=()=>`<g><rect x="150" y="16" width="70" height="80" fill="#3d4478"/><path d="M185,16 v80" stroke="#e8e0cf" stroke-width="3"/><path class="dsflash" d="M194,22 l-16,34 h13 l-9,32 l24,-42 h-14 l10,-24z" fill="#f6dc4a"/></g>`;
+DS_EX.night=()=>`<rect x="-20" y="-30" width="440" height="340" fill="#2b2a78" opacity=".55"/>`;   // Kursbuch p16 panel 1: the storm night tints the whole picture
 
 // Kursbuch Modul 4 (numbers): coloured numbers 1..n on the wall, hopscotch (chalk outdoors / blue pen indoors), card table, stone
 const DS_NUMC=['#0d4a73','#f59a4a','#6bb37a','#0d8a96','#6bbfdc','#f26b6b','#f59a4a','#6bb37a','#f6b24a','#1b8fc0'];
 const dsNums=(n)=>()=>DS_NUMC.slice(0,n).map((c,i)=>`<text x="${i*36}" y="0" font-family="'Arial Rounded MT Bold',Arial,sans-serif" font-weight="800" font-size="40" fill="${c}">${i+1}</text>`).join('');
 for(let n=1;n<=10;n++) DS_EX['nums'+n]=dsNums(n);
-const dsHop=(n,ink,fill,cross)=>()=>{ let o=`<g stroke="${ink}" stroke-width="2.4" fill="${fill}" stroke-linejoin="round">`; for(let i=0;i<n;i++){ const x=i*32; o+=i===9?`<ellipse cx="${x+16}" cy="12" rx="17" ry="13"/>`:`<rect x="${x}" y="0" width="30" height="24" rx="3"/>`; o+=`<text x="${x+15}" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" stroke="none" fill="${ink}">${i+1}</text>`; } o+='</g>'; if(cross) o+=`<path d="M${9*32+4},2 L${9*32+28},22 M${9*32+28},2 L${9*32+4},22" stroke="#d9363e" stroke-width="3.2" stroke-linecap="round"/>`; return o; };
+const DS_HOPL=[[0,0,1,44,1],[1,0,2,22,1],[1,22,3,22,1],[2,0,4,44,1],[3,0,5,22,1],[3,22,6,22,1],[4,0,7,44,1],[5,0,8,22,1],[5,22,9,22,1]];   // classic hopscotch of Kursbuch p28/p29: 1 | 2 over 3 | 4 | 5 over 6 | 7 | 8 over 9 | round 10 (Ahmed 2026-12-10)
+const dsHop=(n,ink,fill,cross)=>()=>{ let o=`<g transform="matrix(1,0,-.16,1,8,0)" stroke="${ink}" stroke-width="2.4" fill="${fill}" stroke-linejoin="round">`; const T=(x,y,k)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" stroke="none" fill="${ink}">${k}</text>`;
+  DS_HOPL.forEach(([c,y,k,h])=>{ if(k>n) return; const x=c*34; o+=`<rect x="${x}" y="${y}" width="34" height="${h}" rx="3"/>`+T(x+17,y+h/2+5,k); });
+  if(n>=10){ o+=`<ellipse cx="${6*34+20}" cy="22" rx="21" ry="24"/>`+T(6*34+20,28,10); }
+  o+='</g>'; if(cross) o+=`<path d="M${6*34-2},0 L${6*34+36},44 M${6*34+36},0 L${6*34-2},44" stroke="#d9363e" stroke-width="3.6" stroke-linecap="round" transform="translate(6,0)"/>`; return o; };
 DS_EX.hop9=dsHop(9,'#ffffff','none'); DS_EX.hopb10=dsHop(10,'#2f5fa8','none'); DS_EX.hopb10x=dsHop(10,'#2f5fa8','none',1); DS_EX.hopb9=dsHop(9,'#2f5fa8','none');
 DS_EX.stone=()=>`<ellipse rx="7" ry="4.5" fill="#c9c3b6" stroke="#7d776a" stroke-width="1.6"/>`;
 const dsCtable=(a,b)=>()=>`<g><rect x="186" y="34" width="28" height="30" fill="#8a5a2c"/><ellipse cx="200" cy="22" rx="98" ry="22" fill="#e2c14a" stroke="#a88a22" stroke-width="3"/>`+[a,b].map((n,i)=>n==null?'':`<g transform="translate(${i?206:158},16) rotate(${i?10:-8})"><rect width="34" height="24" rx="3" fill="#fff" stroke="#9aa" stroke-width="1.6"/><text x="17" y="19" text-anchor="middle" font-family="'Arial Rounded MT Bold',Arial,sans-serif" font-weight="800" font-size="18" fill="${n==='6'?'#0d8a96':'#1b8fc0'}">${n}</text></g>`).join('')+`</g>`;
 DS_EX.ctable34=dsCtable('3','4'); DS_EX.ctable61=dsCtable('6','1'); DS_EX.ctable6=dsCtable('6',null); DS_EX.ctable0=dsCtable(null,null);
 DS_EX.cardsfly=()=>`<g fill="#e8636e" stroke="#9c2f3a" stroke-width="1.6"><rect x="-6" y="0" width="22" height="30" rx="3" transform="rotate(-24)"/><rect x="40" y="-30" width="22" height="30" rx="3" transform="rotate(18 50 -15)"/><rect x="110" y="-8" width="22" height="30" rx="3" transform="rotate(-10 120 7)"/></g>`;
 const DS_PROP={
+ cards:()=>`<g stroke="#8a2a3a" stroke-width="1.6"><rect x="-14" y="-22" width="20" height="30" rx="3" fill="#d9566b" transform="rotate(-18)"/><rect x="-8" y="-24" width="20" height="30" rx="3" fill="#e0687b" transform="rotate(-4)"/><rect x="-2" y="-24" width="20" height="30" rx="3" fill="#e87c8d" transform="rotate(10)"/></g>`,
  shirtyellow:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#f2c82e" stroke="#b8921a" stroke-width="2" stroke-linejoin="round"/></g>`,
  shirtwhite:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#ffffff" stroke="#8a8f96" stroke-width="2" stroke-linejoin="round"/></g>`,
  shirtgrey:()=>`<g><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="#a7adb3" stroke="#6c7279" stroke-width="2" stroke-linejoin="round"/></g>`,
@@ -167,6 +210,8 @@ DS_EX.ph_dino=dsPhone(`<ellipse cx="0" cy="-70" rx="60" ry="84" fill="#f5a03a"/>
 DS_EX.mirror=()=>`<g><rect x="-52" y="-176" width="104" height="176" rx="8" fill="#e0587a" stroke="#a83655" stroke-width="3"/><clipPath id="dsmc"><rect x="-44" y="-168" width="88" height="160" rx="4"/></clipPath><rect x="-44" y="-168" width="88" height="160" rx="4" fill="#cfeaf4"/><g clip-path="url(#dsmc)"><g class="dsch dsc-dino pose-down m-wow" transform="translate(0,-10) scale(-.6,.6)">${dsDino()}</g><path d="M-34,-164 L-12,-164 L-44,-118Z M-6,-164 L6,-164 L-44,-96Z" fill="#fff" opacity=".5"/></g></g>`;
 DS_EX.plaster=()=>`<g transform="rotate(-18)"><rect x="-17" y="-7" width="34" height="14" rx="6" fill="#f2cfa4" stroke="#c99a6a" stroke-width="2"/><rect x="-6" y="-7" width="12" height="14" fill="#f8e3c4" stroke="#c99a6a" stroke-width="1.4"/></g>`;
 DS_EX.hurt=()=>`<g stroke="#e8453c" stroke-width="3.4" stroke-linecap="round" fill="none"><path class="dsx-note" d="M-26,-18 l-12,-8 M-22,-4 l-15,0 M-26,10 l-12,8"/><path class="dsx-note" style="animation-delay:.6s" d="M26,-18 l12,-8 M22,-4 l15,0 M26,10 l12,8"/></g>`;
+DS_PROP.shellp=()=>`<g transform="rotate(-20)"><path d="M-14,4 l8,-12 l8,9 l7,-11 l7,12 l-4,6 l-22,0z" fill="#f3efe6" stroke="#b9ad98" stroke-width="2" stroke-linejoin="round"/></g>`;   // Kursbuch p8: Jana holds a piece of the egg shell
+DS_EX.bin=()=>`<g><path d="M-22,-46 L22,-46 L17,0 L-17,0Z" fill="#f08fb0" stroke="#c0587f" stroke-width="2.5" stroke-linejoin="round"/><path d="M-20,-34 H20 M-18,-22 H18 M-16,-10 H16 M-10,-46 L-7,0 M0,-46 V0 M10,-46 L7,0" stroke="#fbc3d6" stroke-width="2"/><ellipse cx="0" cy="-46" rx="22" ry="5" fill="#c0587f"/></g>`;   // pink waste basket of the p8 panels
 DS_PROP.plaster=()=>`<g transform="rotate(-18) scale(1.15)"><rect x="-17" y="-7" width="34" height="14" rx="6" fill="#f2cfa4" stroke="#c99a6a" stroke-width="2"/><rect x="-6" y="-7" width="12" height="14" fill="#f8e3c4" stroke="#c99a6a" stroke-width="1.4"/></g>`;
 const DS_BG={
 
@@ -193,15 +238,38 @@ const DS_BG={
   <rect x="352" y="0" width="48" height="150" fill="#a9cde8"/><rect x="362" y="28" width="22" height="26" fill="#f6efe0"/><circle cx="373" cy="41" r="5" fill="#b85fa8"/>
   <g fill="#a33f3f"><rect x="10" y="108" width="48" height="60" rx="5"/><rect x="342" y="108" width="48" height="60" rx="5"/></g>`
 };
+// Kursbuch Modul 2 p17: the open wardrobe (Jana shows the yellow T-shirt, Dino sits on a stool in a white one), big shirts for the Magst-du dialogs, cream hexagon panel
+DS_BG.wardrobe=()=>`<rect width="400" height="240" fill="#bfe3ee"/><rect y="170" width="400" height="70" fill="#e6a85a"/><rect x="70" y="6" width="270" height="226" fill="#f2b840"/><rect x="104" y="20" width="204" height="212" fill="#6db9d6"/>
+  <rect x="104" y="20" width="204" height="14" fill="#f6d98a"/><rect x="104" y="82" width="204" height="6" fill="#f6d98a"/><rect x="104" y="154" width="204" height="6" fill="#f6d98a"/>
+  <rect x="112" y="40" width="52" height="30" rx="14" fill="#f08a9a"/><rect x="170" y="40" width="52" height="30" rx="14" fill="#f4a98a"/><rect x="228" y="40" width="52" height="30" rx="14" fill="#5aa7e0"/>
+  <g stroke="#fff" stroke-width="1" fill-opacity=".95"><rect x="114" y="132" width="50" height="9" rx="2" fill="#f2c94c"/><rect x="114" y="123" width="50" height="9" rx="2" fill="#f08a2c"/><rect x="114" y="114" width="50" height="9" rx="2" fill="#3f9fd6"/><rect x="114" y="105" width="50" height="9" rx="2" fill="#6bbf5a"/><rect x="114" y="96" width="50" height="9" rx="2" fill="#6bbf5a"/>
+  <rect x="186" y="132" width="50" height="9" rx="2" fill="#a77fc8"/><rect x="186" y="123" width="50" height="9" rx="2" fill="#e8869a"/><rect x="186" y="114" width="50" height="9" rx="2" fill="#e05a5a"/><rect x="186" y="105" width="50" height="9" rx="2" fill="#c9ccd2"/><rect x="186" y="96" width="50" height="9" rx="2" fill="#fff"/></g>
+  <rect x="104" y="160" width="204" height="72" fill="#3f8fc4"/><path d="M206,160 v72" stroke="#2a6a98" stroke-width="2"/><rect x="190" y="190" width="14" height="5" rx="2" fill="#f6efe0"/><rect x="208" y="190" width="14" height="5" rx="2" fill="#f6efe0"/>
+  <rect x="2" y="6" width="68" height="226" fill="#f2b840"/><rect x="340" y="6" width="58" height="226" fill="#f2b840"/>`;
+const dsBigShirt=(f,st)=>()=>`<g transform="scale(2.6)"><path d="M-18,-14 L-8,-18 Q0,-12 8,-18 L18,-14 L26,-2 L16,2 L12,-4 V18 H-12 V-4 L-16,2 L-26,-2Z" fill="${f}" stroke="${st}" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+Object.assign(DS_EX,{
+ shg:dsBigShirt('#3f9a45','#276b2c'), shgrey:dsBigShirt('#b9bec4','#7a8087'),
+ dwhite:()=>`<g transform="scale(2.5)"><path d="M-17,-14 L-7,-17 Q0,-11 7,-17 L17,-14 L22,-5 L14,-1 L11,-5 V16 H-11 V-5 L-14,-1 L-22,-5Z" fill="#fff" stroke="#9aa0a8" stroke-width="1.5" stroke-linejoin="round"/></g>`,
+ stool:()=>`<g><rect x="-6" y="-44" width="12" height="44" fill="#4a8a4a"/><ellipse cx="0" cy="-46" rx="36" ry="9" fill="#5fa65f" stroke="#3d7a3d" stroke-width="2"/><ellipse cx="0" cy="-1" rx="26" ry="6" fill="#3d7a3d"/></g>`,
+ hexa:()=>`<path d="M-120,-30 L-62,-122 L62,-122 L124,-30 L66,92 L-62,92Z" fill="#fbdca0"/>`,
+});
 DS_BG.zoo=()=>`<rect width="400" height="240" fill="#bfe6f5"/><ellipse cx="60" cy="104" rx="170" ry="34" fill="#a6d878"/><rect y="104" width="400" height="136" fill="#8fcf60"/><path d="M110,240 Q190,160 250,104 L290,104 Q250,170 240,240Z" fill="#e9d79a"/><ellipse cx="330" cy="30" rx="40" ry="12" fill="#fff"/><g stroke="#7f8a96" stroke-width="2.2" fill="none"><path d="M0,34 H236 M0,70 H236 M0,106 H236"/><path d="M0,34 V106 M24,34 V106 M48,34 V106 M72,34 V106 M96,34 V106 M120,34 V106 M144,34 V106 M168,34 V106 M192,34 V106 M216,34 V106 M236,34 V106"/></g><rect x="300" y="56" width="10" height="52" fill="#7a4a22"/><ellipse cx="305" cy="46" rx="44" ry="36" fill="#4d9a3a"/>`;
 DS_BG.pond=()=>`<rect width="400" height="240" fill="#bfe6f5"/><ellipse cx="80" cy="104" rx="190" ry="34" fill="#a6d878"/><rect y="104" width="400" height="136" fill="#8fcf60"/><ellipse cx="290" cy="168" rx="140" ry="62" fill="#4aa8e0"/><ellipse cx="290" cy="164" rx="112" ry="46" fill="#6fc0ec"/><path d="M200,150 q14,-6 28,0 M330,184 q14,-6 28,0" stroke="#fff" stroke-width="3" fill="none"/><g stroke="#7f8a96" stroke-width="2.2" fill="none"><path d="M0,60 H170 M0,92 H170"/><path d="M0,60 V92 M24,60 V92 M48,60 V92 M72,60 V92 M96,60 V92 M120,60 V92 M144,60 V92 M170,60 V92"/></g><rect x="60" y="30" width="10" height="76" fill="#7a4a22"/><ellipse cx="65" cy="26" rx="46" ry="34" fill="#4d9a3a"/>`;
-const DS_FG={ zoo:()=>'', pond:()=>'', yard:()=>'', playroom:()=>'', bedroom:()=>'', meadow:()=>'', plain:()=>'', room:(t)=>`<path d="M-4,166 H404 L414,190 H-14Z" fill="#dc8e9e"/><rect x="-6" y="190" width="412" height="20" fill="#b9505a"/><rect x="14" y="208" width="14" height="34" fill="#a53e4a"/><rect x="372" y="208" width="14" height="34" fill="#a53e4a"/>`+(t&&t.pizza?`<ellipse cx="200" cy="184" rx="68" ry="12" fill="#f5f2ea"/><ellipse cx="200" cy="182" rx="56" ry="9" fill="#f2bf46"/><path d="M200,182 l-40,-3 M200,182 l30,-8 M200,182 l-10,8 M200,182 l40,6" stroke="#d98f3a" stroke-width="1.5"/><circle cx="178" cy="182" r="3" fill="#d9442e"/><circle cx="214" cy="180" r="3" fill="#d9442e"/><circle cx="226" cy="185" r="3" fill="#d9442e"/>`:''), fridge:()=>'' };
+DS_BG.cream=()=>`<rect width="400" height="240" fill="#fbefc8"/><rect y="170" width="400" height="70" fill="#f1d38a"/><rect y="166" width="400" height="6" fill="#e2b95e"/>`;
+const DS_FG={ cream:()=>'', wardrobe:()=>'', zoo:()=>'', pond:()=>'', yard:()=>'', playroom:()=>'', bedroom:()=>'', meadow:()=>'', plain:()=>'', room:(t)=>`<path d="M-4,166 H404 L414,190 H-14Z" fill="#dc8e9e"/><rect x="-6" y="190" width="412" height="20" fill="#b9505a"/><rect x="14" y="208" width="14" height="34" fill="#a53e4a"/><rect x="372" y="208" width="14" height="34" fill="#a53e4a"/>`+(t&&t.pizza?`<ellipse cx="200" cy="184" rx="68" ry="12" fill="#f5f2ea"/><ellipse cx="200" cy="182" rx="56" ry="9" fill="#f2bf46"/><path d="M200,182 l-40,-3 M200,182 l30,-8 M200,182 l-10,8 M200,182 l40,6" stroke="#d98f3a" stroke-width="1.5"/><circle cx="178" cy="182" r="3" fill="#d9442e"/><circle cx="214" cy="180" r="3" fill="#d9442e"/><circle cx="226" cy="185" r="3" fill="#d9442e"/>`:''), fridge:()=>'' };
 // a character's mouth in scene units (for the bubble's tail)
-const dsMouth=(who,c)=>{ const sc=c.s||(who==='girl'||c.kid?.9:who==='dog'?1.1:1.05), fx=c.flip?-1:1, lm=(who==='girl'||c.kid)?[0,-163]:who==='dog'?[52,-46]:[40,-90]; return [c.x+fx*lm[0]*sc, c.fy+lm[1]*sc]; };
+const dsMouth=(who,c)=>{ if(who==='egg') return [c.x,c.y-62]; const sc=c.s||(who==='girl'||c.kid?.9:who==='dog'?1.1:1.05), fx=c.flip?-1:1, lm=(who==='girl'||c.kid)?[0,-152]:who==='dog'?[52,-46]:[40,-90]; return [c.x+fx*lm[0]*sc, c.fy+lm[1]*sc]; };
+// the children of the book (Kursbuch Modul 1/4/5): Jana recoloured; dsLook(html,look) is the ONE place (dsChar for scene characters, dsKid for small kids drawn inside an extra)
+function dsLook(h,look){
+  if(look==='boy') return h.replace(/<(path|ellipse|rect) class="dspt"[^>]*>(<\/\1>)?/g,'').replaceAll('#2a1d1d','#8a4b2a').replaceAll('#86b56b','#e8793a').replaceAll('#3a9f90','#c45f22').replaceAll('#2f6f6c','#2f4f9a').replaceAll('#2a6461','#27458a');   // Modul 5: Ben (orange shirt, blue trousers, short hair)
+  if(look==='tom') return h.replace(/<(path|ellipse|rect) class="dspt"[^>]*>(<\/\1>)?/g,'').replaceAll('#2a1d1d','#4a2f22').replaceAll('#86b56b','#6fb7e6').replaceAll('#3a9f90','#4f97c8').replaceAll('#2f6f6c','#3f5f8a').replaceAll('#2a6461','#37557f');   // Modul 1 song p11: Tom (curly dark hair, light-blue shirt)
+  if(look==='friend') return h.replaceAll('#2a1d1d','#8a5a35').replaceAll('#86b56b','#e56d7e').replaceAll('#3a9f90','#c8505f').replaceAll('#2f6f6c','#2f7a76').replaceAll('#2a6461','#2a6c68');   // Modul 4: the friend in the pink sweater
+  return h; }
+const dsKid=(look,pose,mood)=>`<g class="dsch dsc-girl pose-${pose||'down'} m-${mood||'happy'}">${dsLook(dsGirl(),look)}</g>`;   // a small child inside an extra (playground, cards)
+
 function dsChar(who,c){ const sc=c.s||(who==='girl'?.9:who==='dog'?1.1:1.05); c.fy=c.fy||(c.sit?274:290);
-  const g=document.createElementNS(DS_NS,'g'); g.setAttribute('class','dsch dsc-'+who+' pose-'+(c.pose||'down')+' m-'+(c.mood||'happy'));
-  g.setAttribute('transform',`translate(${c.x},${c.fy}) scale(${(c.flip?-1:1)*sc},${sc})`); g.innerHTML=who==='girl'?dsGirl():who==='dog'?dsDog():dsDino(); if(who==='girl'&&c.look==='boy') g.innerHTML=g.innerHTML.replace(/<ellipse cx="-38" cy="-198"[^>]*>(<\/ellipse>)?/,'').replace(/<rect x="-36" y="-214"[^>]*>(<\/rect>)?/,'').replaceAll('#2a1d1d','#8a4b2a').replaceAll('#86bd45','#e8793a').replaceAll('#5f9a2d','#c45f22').replaceAll('#2f6f6c','#2f4f9a').replaceAll('#2a6461','#27458a');   // Kursbuch Modul 5: Ben (orange shirt, blue trousers, short hair)
-  if(who==='girl'&&c.look==='friend') g.innerHTML=g.innerHTML.replaceAll('#2a1d1d','#8a5a35').replaceAll('#86bd45','#e56d7e').replaceAll('#5f9a2d','#c8505f').replaceAll('#2f6f6c','#2f7a76').replaceAll('#2a6461','#2a6c68');   // Kursbuch Modul 4: the friend in the pink sweater
+  const g=document.createElementNS(DS_NS,'g'); g.setAttribute('class','dsch dsc-'+who+' pose-'+(c.pose||'down')+' m-'+(c.mood||'happy')+(c.gaze?' look-'+c.gaze:''));
+  g.setAttribute('transform',`translate(${c.x},${c.fy}) scale(${(c.flip?-1:1)*sc},${sc})`); g.innerHTML=who==='girl'?dsGirl():who==='dog'?dsDog():dsDino(); if(who==='girl'&&c.look) g.innerHTML=dsLook(g.innerHTML,c.look);   // Ben / Tom / friend: see dsLook
   const body=g.querySelector('.dsbody');
   if(c.prop&&DS_PROP[c.prop]){ const p=document.createElementNS(DS_NS,'g'); const at=c.propAt||(who==='girl'?[72,-124]:[62,-84]); p.setAttribute('transform',`translate(${at[0]},${at[1]}) scale(.78)`); p.innerHTML=DS_PROP[c.prop](); (body.querySelector('.dsarmF')||body).append(p); }   // the held thing moves with the arm
   return g; }
@@ -210,35 +278,35 @@ function qxDStory(box,q,s,run){
   const wrap=el('div','dsw'); const stageEl=el('div','dsstage'); const dots=el('div','dsdots'); wrap.append(stageEl,dots); box.append(wrap);
   dots.innerHTML=items.map(()=>'<i></i>').join('');
   let cur=null; const live=()=>wrap.isConnected&&qz.list[qz.i]===q&&run===qz.run&&inQ();
-  const gest=(sc,who,name)=>{ const g=$('.dsc-'+who,sc.svg); if(!g) return; g.setAttribute('class',g.getAttribute('class').replace(/ g-\w+/g,'')); void g.getBoundingClientRect(); g.setAttribute('class',g.getAttribute('class')+' g-'+name); setTimeout(()=>{ if(g.isConnected) g.setAttribute('class',g.getAttribute('class').replace(/ g-\w+/g,'')); },1700); };   // small gestures that fit the sentence: offer (hand out with the food), nod, shake, hop
+  const gest=(sc,who,name)=>{ const g=$('.dsc-'+who,sc.svg); if(!g) return; g.setAttribute('class',g.getAttribute('class').replace(/ g-\w+/g,'')); void g.getBoundingClientRect(); g.setAttribute('class',g.getAttribute('class')+' g-'+name); setTimeout(()=>{ if(g.isConnected) g.setAttribute('class',g.getAttribute('class').replace(/ g-\w+/g,'')); },name==='count'?4300:1700); };   // small gestures that fit the sentence: offer (hand out with the food), nod, shake, hop
   const mood=(sc,who,m)=>{ const g=$('.dsc-'+who,sc.svg); if(g) g.setAttribute('class',g.getAttribute('class').replace(/ m-\w+/,'')+' m-'+m); };
-  function tail(sc,b,bub){ const ts=sc.svg.viewBox.baseVal, W=sc.el.clientWidth, H=sc.el.clientHeight; if(!W) return; const k=W/ts.width, br=bub.getBoundingClientRect(), er=sc.el.getBoundingClientRect(), c=sc.d[b.who];
-    const [mx,my]=dsMouth(b.who,c), tx=mx*k, ty=my*k, l=br.left-er.left, r=br.right-er.left, t=br.top-er.top, bo=br.bottom-er.top, below=ty>(t+bo)/2;
+  function tail(sc,b,bub){ const ts=sc.svg.viewBox.baseVal, W=sc.el.clientWidth, H=sc.el.clientHeight; if(!W) return; const k=W/ts.width, ox=ts.x, oy=ts.y, br=bub.getBoundingClientRect(), er=sc.el.getBoundingClientRect(), c=sc.d[b.who];
+    const [mx,my]=dsMouth(b.who,c), tx=(mx-ox)*k, ty=(my-oy)*k, l=br.left-er.left, r=br.right-er.left, t=br.top-er.top, bo=br.bottom-er.top, below=ty>(t+bo)/2;
     const bx=Math.min(Math.max(tx,l+16),r-16), y0=below?bo-3:t+3, ey=below?Math.min(ty-6,y0+46):Math.max(ty+6,y0-46), ex=bx+(tx-bx)*.35;
     const p=document.createElementNS(DS_NS,'path'); p.setAttribute('d',`M${bx-8},${y0} L${ex},${ey} L${bx+8},${y0}Z`); p.setAttribute('class','dstail'); sc.tails.append(p); bub._tail=p; }
-  function build(k){ const d=items[k], el0=el('div','dsc'), svg=document.createElementNS(DS_NS,'svg'); svg.setAttribute('viewBox','0 0 400 290'); svg.setAttribute('class','dsvg'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  function build(k){ const d=items[k], el0=el('div','dsc'), svg=document.createElementNS(DS_NS,'svg'); svg.setAttribute('viewBox',d.cam?`${d.cam[0]} ${d.cam[1]} ${d.cam[2]} ${d.cam[2]*290/400}`:'0 0 400 290'); svg.setAttribute('class','dsvg'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
     svg.innerHTML=`<rect y="-10" width="400" height="80" fill="${d.bg==='fridge'?'#f4d778':'#f6d97e'}"/><g transform="translate(0,50)">${DS_BG[d.bg]()}</g>`; if(d.girl===undefined) d.girl={x:100}; if(d.dino===undefined) d.dino={x:300};
-    const ex=(layer)=>(d.extras||[]).filter(e=>(e.layer||'front')===layer).forEach(e=>{ const x=document.createElementNS(DS_NS,'g'); x.setAttribute('transform',`translate(${e.x},${e.y}) scale(${e.s||1})`); x.innerHTML=DS_EX[e.k](); svg.append(x); });
+    const ex=(layer)=>(d.extras||[]).filter(e=>(e.layer||'front')===layer).forEach(e=>{ const x=document.createElementNS(DS_NS,'g'); x.setAttribute('transform',`translate(${e.x},${e.y}) scale(${e.s||1})`); if(e.id) x.setAttribute('class','dsc-'+e.id); x.innerHTML=DS_EX[e.k](); svg.append(x); });
     ex('back'); ['dog','dino','girl'].forEach(w=>{ if(d[w]) svg.append(dsChar(w,d[w])); }); Object.keys(d.kids||{}).forEach(id=>{ const c=d.kids[id]; c.kid=1; const g=dsChar('girl',c); g.setAttribute('class',g.getAttribute('class').replace('dsc-girl','dsc-kid dsc-'+id)); svg.append(g); }); ex('front');   // Kursbuch Modul 5: more children (Ben, Tina ...) as d.kids:{id:{x,fy,s,flip,look,pose,mood}} const fg=document.createElementNS(DS_NS,'g'); fg.setAttribute('transform','translate(0,50)'); fg.innerHTML=DS_FG[d.bg](d.table); svg.append(fg);
     // the dinosaur's own props (held) after the foreground only for the room scenes where it holds food above the table
     el0.append(svg); const tails=document.createElementNS(DS_NS,'svg'); tails.setAttribute('class','dstails'); el0.append(tails);
-    const sc={el:el0,svg,tails,d:Object.assign({girl:d.girl,dino:d.dino,dog:d.dog},d.kids||{}),bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); { const gs=el('button','qsay dsgs'); gs.type='button'; gs.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; gs.onclick=e=>{ e.stopPropagation(); pause(); qSound(R_Q(b.a),b.t); }; p.append(gs); deArLine(bub,b.t,{mode:'in',before:()=>pause(),cls:'deal-b'}); } });
+    const sc={el:el0,svg,tails,d:Object.assign({girl:d.girl,dino:d.dino,dog:d.dog,egg:d.egg},d.kids||{}),bubs:[],item:d}; (d.beats||[]).forEach(b=>{ const bub=el('div','dsb dsb-'+b.who); bub.hidden=true; bub.style.left=b.at[0]+'%'; bub.style.top=b.at[1]+'%'; if(b.w) bub.style.maxWidth=b.w+'%'; const p=el('p','dst'); alToks(p,b.t); bub.append(p); el0.append(bub); sc.bubs.push(bub); { const gs=el('button','qsay dsgs'); gs.type='button'; gs.innerHTML=typeof SAY_LN==='string'?SAY_LN:ICON.sound; gs.onclick=e=>{ e.stopPropagation(); pause(); qSound(R_Q(b.a),b.t); }; p.append(gs); deArLine(bub,b.t,{mode:'in',before:()=>pause(),cls:'deal-b'}); } });
     return sc; }
   const showB=(sc,n,on)=>{ const b=sc.item.beats[n], bub=sc.bubs[n]; sc.item.beats.forEach((o,k)=>{ if(k!==n&&o.who===b.who&&k<n){ sc.bubs[k].hidden=true; if(sc.bubs[k]._tail){ sc.bubs[k]._tail.remove(); sc.bubs[k]._tail=null; } } });   // one speech bubble per speaker at a time (the new line replaces that speaker's old one)
      bub.hidden=false; retail(); setTimeout(retail,150); setTimeout(retail,600); if(on){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } };
   function paintDots(){ $$('i',dots).forEach((x,k)=>x.classList.toggle('on',k===i)); }
   function show(k,full){ const old=cur; i=k; const sc=build(k); sc.el.classList.add('in'); stageEl.append(sc.el); cur=sc; if(old){ old.el.classList.add('out'); setTimeout(()=>old.el.remove(),420); } paintDots();
     if(full) sc.item.beats.forEach((_,n)=>showB(sc,n,false)); setTimeout(()=>sc.item.beats.forEach((b,n)=>{ const bb=sc.bubs[n]; if(!bb.hidden&&bb._tail) { bb._tail.remove(); bb._tail=null; tail(sc,b,bb); } }),60); lnavPaint&&lnavPaint(); }
-  const talk=(who,on)=>{ if(!cur) return; const g=$('.dsc-'+who,cur.svg); if(g) g.classList.toggle('talk',on); const o=who==='girl'?'dino':'girl', og=$('.dsc-'+o,cur.svg); if(og) og.classList.remove('talk'); };
+  const talk=(who,on)=>{ if(!cur) return; const g=$('.dsc-'+who,cur.svg); if(g) g.classList.toggle('talk',on); ['girl','dino','egg'].filter(o=>o!==who).forEach(o=>{ const og=$('.dsc-'+o,cur.svg); if(og) og.classList.remove('talk'); }); };
   const paintRail=()=>{ if(!wrap.isConnected) return; listenRail({on:playing,stop:pause,play:()=>play(),again}); };
-  function pause(){ ++tok; vStop(); playing=false; talk('girl',false); talk('dino',false); paintRail(); }
+  function pause(){ ++tok; vStop(); playing=false; talk('girl',false); talk('dino',false); talk('egg',false); paintRail(); }
   function again(){ ++tok; vStop(); done=false; bi=0; show(0,false); play(true); }
   async function play(fresh){ const t=++tok; vStop(); playing=true; paintRail(); if(done){ done=false; i=0; bi=0; show(0,false); }
     for(;i<items.length;){ if(!cur||cur.item!==items[i]) show(i,false); const sc=cur, bs=sc.item.beats;
-      if(bi===0) await sleep(fresh?500:350); if(t!==tok||!live()) return;
-      for(;bi<bs.length;bi++){ const b=bs[bi]; if(b.m) Object.keys(b.m).forEach(w=>mood(sc,w,b.m[w])); if(b.g) Object.keys(b.g).forEach(w=>gest(sc,w,b.g[w])); showB(sc,bi,true); talk(b.who,true);
+      if(bi===0){ if(sc.item.sfx) playFile(R_Q(sc.item.sfx)).catch(()=>{}); await sleep(fresh?500:350); } if(t!==tok||!live()) return;
+      for(;bi<bs.length;bi++){ const b=bs[bi]; if(b.m) Object.keys(b.m).forEach(w=>mood(sc,w,b.m[w])); if(b.g) Object.keys(b.g).forEach(w=>gest(sc,w,b.g[w])); showB(sc,bi,true); talk(b.who,true); if(b.cue) b.cue.at.forEach((ms,n)=>setTimeout(()=>{ if(t===tok) { const e=$$(b.cue.sel,sc.svg)[n]; if(e) e.classList.add('hit'); } },ms));
         await qSound(R_Q(b.a),b.t); talk(b.who,false); if(t!==tok||!live()) return; await sleep(420); if(t!==tok||!live()) return; }
-      await sleep(650); if(t!==tok||!live()) return; if(i+1<items.length){ i++; bi=0; } else break; }
+      await sleep(650+(sc.item.hold||0)); if(t!==tok||!live()) return; if(i+1<items.length){ i++; bi=0; } else break; }
     playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar(); }
   q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
   wrap.addEventListener('pointerdown',e=>{ if(e.target.closest('.alw')) return; },true);
@@ -249,6 +317,59 @@ function qxDStory(box,q,s,run){
       return placed.some((p,i)=>placed.some((o,j)=>j<i&&Math.abs(p.cx-o.cx)<(p.w+o.w)/2&&Math.abs(p.cy-o.cy)<(p.h+o.h)/2)); };
     for(const k of [1,.92,.84,.76,.68,.6]){ cur.el.style.setProperty('--dsk',k); if(!place()) break; }
     cur.bubs.forEach((bb,n)=>{ if(bb._tail){ bb._tail.remove(); bb._tail=null; } if(!bb.hidden) tail(cur,cur.item.beats[n],bb); }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
+  window.dstoryStop=()=>{ if(wrap.isConnected) pause(); };   // core.js stopVoice: leaving to the map / another tab / the subjects page ends the dialog run (its pending beats and pauses see a new token)
   $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>play(true);
 }
+
+// Kursbuch Modul 3 p20 ex1 «Hör zu und zeig mit»: the table seen from above with the six foods and the crumb trail (Brot - Kuchen - Eis - Schokolade - Pizza - Salat); ftab<n> rings food n (Ahmed 2026-12-10)
+const DS_FTAB_P=[[108,84],[88,176],[200,224],[312,206],[306,100],[204,62]];   // Brot Kuchen Eis Schokolade Pizza Salat
+const DS_FTAB_F=[
+ ()=>`<g transform="rotate(-8)"><path d="M-42,-8 Q-40,-26 -10,-27 L30,-23 Q46,-18 46,0 Q46,17 28,19 L-24,19 Q-44,17 -42,-8Z" fill="#e9c58c" stroke="#9c6a2f" stroke-width="2.5"/><path d="M28,-22 Q46,-17 46,0 Q46,15 28,19 Q18,0 28,-22Z" fill="#f8e8b6" stroke="#9c6a2f" stroke-width="2"/><path d="M-24,-18 q6,8 4,22 M-8,-20 q6,8 4,24 M8,-18 q6,8 4,22" stroke="#c28b45" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`,
+ ()=>`<g><ellipse cy="14" rx="58" ry="30" fill="#bfe0f2" stroke="#8fb8d0" stroke-width="2"/><path d="M-40,8 Q-44,-14 -18,-24 Q0,-30 18,-24 Q44,-14 40,8 Q40,26 0,28 Q-40,26 -40,8Z" fill="#a8622e" stroke="#6b3a1a" stroke-width="2.5"/><ellipse cy="-14" rx="15" ry="8" fill="#6b3a1a"/><path d="M-8,-4 Q0,2 8,-4 L12,22 Q0,28 -12,22Z" fill="#f6dc9a" stroke="#6b3a1a" stroke-width="2"/><circle cx="-3" cy="10" r="3.5" fill="#7a4220"/><circle cx="5" cy="17" r="3" fill="#7a4220"/></g>`,
+ ()=>`<g><path d="M-34,0 h68 q-4,28 -34,28 q-30,0 -34,-28z" fill="#e1e27a" stroke="#8a8f2a" stroke-width="2.5"/><circle cx="-16" cy="-6" r="17" fill="#fff" stroke="#c9c2cf" stroke-width="2"/><circle cx="8" cy="-4" r="17" fill="#f0a0c4" stroke="#c46a92" stroke-width="2"/><circle cx="18" cy="-14" r="16" fill="#5a3322" stroke="#3a2014" stroke-width="2"/></g>`,
+ ()=>`<g transform="rotate(26)"><rect x="-46" y="-19" width="92" height="38" rx="3" fill="#f5d3b8" stroke="#b96a4a" stroke-width="2.5"/><rect x="-36" y="-11" width="72" height="22" fill="#6a3b25"/><path d="M-12,-11 v22 M12,-11 v22 M-36,0 h72" stroke="#4a2616" stroke-width="2"/><rect x="-46" y="-3" width="92" height="6" fill="#ec8fa8" opacity=".85"/></g>`,
+ ()=>`<g><ellipse rx="56" ry="31" fill="#6b4a2c"/><ellipse rx="49" ry="26" fill="#f2c850"/><g fill="#d9442e"><ellipse cx="-22" cy="-8" rx="6" ry="4"/><ellipse cx="14" cy="-12" rx="6" ry="4"/><ellipse cx="26" cy="6" rx="6" ry="4"/><ellipse cx="-8" cy="10" rx="6" ry="4"/></g><g fill="#5a9a3a"><ellipse cx="2" cy="-2" rx="5" ry="3"/><ellipse cx="-30" cy="6" rx="5" ry="3"/><ellipse cx="34" cy="-4" rx="4" ry="3"/></g><path d="M0,0 L49,0 M0,0 L-49,0 M0,0 L35,-18 M0,0 L-35,-18 M0,0 L35,18 M0,0 L-35,18" stroke="#d9a83a" stroke-width="1.6"/></g>`,
+ ()=>`<g><circle r="28" fill="#7cc24a" stroke="#3f7f2a" stroke-width="2.5"/><path d="M-20,-6 Q0,-24 20,-6 M-22,8 Q0,-6 22,8 M0,-26 V24 M-12,-18 Q-16,0 -10,18 M12,-18 Q16,0 10,18" stroke="#b6e07c" stroke-width="3" fill="none" stroke-linecap="round"/></g>`];
+const DS_FTAB_CRUMB=[[96,128],[104,138],[112,150],[130,196],[152,210],[170,222],[246,228],[270,232],[290,228],[322,168],[318,150],[312,136],[276,84],[258,76],[240,66],[228,70]];
+const dsFtab=(n)=>()=>`<g><rect x="-20" y="-30" width="440" height="330" fill="#cfe9f3"/><path d="M62,34 H342 L398,256 H2Z" fill="#e5a53f" stroke="#a8691b" stroke-width="3" stroke-linejoin="round"/><path d="M2,256 H398 V274 H2Z" fill="#b9791f"/>`+
+ DS_FTAB_CRUMB.map(c=>`<ellipse cx="${c[0]}" cy="${c[1]}" rx="4" ry="2.6" fill="#f6ecd2"/>`).join('')+
+ DS_FTAB_F.map((f,k)=>`<g transform="translate(${DS_FTAB_P[k][0]},${DS_FTAB_P[k][1]})">${f()}</g>`).join('')+
+ (n>=0?`<ellipse class="dspulse" cx="${DS_FTAB_P[n][0]}" cy="${DS_FTAB_P[n][1]}" rx="${n===4?72:n===1?72:62}" ry="${n===3?44:42}" fill="rgba(255,240,120,.30)" stroke="#fff" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>`:'')+`</g>`;
+for(let n=-1;n<6;n++) DS_EX['ftab'+(n<0?'x':n)]=dsFtab(n);
+DS_EX.leaf=()=>`<g transform="rotate(-25)"><path d="M-16,0 Q-12,-14 2,-15 Q16,-12 15,2 Q10,12 -6,10 Q-14,8 -16,0Z" fill="#7cc24a" stroke="#3f7f2a" stroke-width="1.8"/><path d="M-12,1 Q0,-4 12,0" stroke="#b6e07c" stroke-width="2" fill="none"/></g>`;
+DS_EX.icebowl=()=>`<g><path d="M-18,0 h36 q-3,14 -18,14 q-15,0 -18,-14z" fill="#e1e27a" stroke="#8a8f2a" stroke-width="2"/><ellipse cy="0" rx="18" ry="4" fill="#fff6d0"/><path d="M4,-2 L26,-22" stroke="#a9b0b8" stroke-width="3" stroke-linecap="round"/></g>`;
+
+DS_PROP.pen=()=>`<g transform="rotate(-35)"><rect x="-3" y="-20" width="6" height="32" rx="2" fill="#2f5fa8"/><path d="M-3,12 L0,21 L3,12Z" fill="#222"/></g>`;
+DS_PROP.penred=()=>`<g transform="rotate(-35)"><rect x="-3" y="-20" width="6" height="32" rx="2" fill="#d9363e"/><path d="M-3,12 L0,21 L3,12Z" fill="#222"/></g>`;
+// Kursbuch p25 ex3 «Hör zu und zeig mit»: the coloured numbers 1-6 of the book, the named one is ringed (nrow<n>); ex4: the same row lights number by number while Dino claps (nclap, cue .dsnum)
+const dsNrow=(hl,cls)=>()=>`<g>`+DS_NUMC.slice(0,6).map((c,i)=>`<g class="${cls||''}" transform="translate(${i*62},0)"><text class="${cls?'dsnt':''}" x="0" y="0" font-family="'Arial Rounded MT Bold',Arial,sans-serif" font-weight="800" font-size="${(cls&&(i===0||i===3))?74:58}" fill="${c}">${i+1}</text></g>`).join('')+(hl>=0?`<ellipse class="dspulse" cx="${hl*62+19}" cy="-21" rx="33" ry="40" fill="rgba(255,240,120,.30)" stroke="#fff" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>`:'')+`</g>`;
+for(let n=0;n<6;n++) DS_EX['nrow'+n]=dsNrow(n);
+DS_EX.nclap=dsNrow(-1,'dsnum');
+// Kursbuch Modul 7 + 8 listening parts moved into the Lesson (Ahmed 2026-12-10): p45 ex6 (zoo picture, the named animal is ringed), p45 ex7 (Dino points at the picture on the table), p50 ex1 (8 body photos), p52 ex3 (11 singular/plural pairs). The book picture sits in a thin white frame, the named part is ringed (same ring as cards/pg).
+const dsImgRing=(file,iw,ih,W,x0,y0,hot)=>()=>{ const H=W*ih/iw;
+  return `<g><image href="data/pics/${file}" x="${x0}" y="${y0}" width="${W}" height="${H}" preserveAspectRatio="none"/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="none" stroke="#fff" stroke-width="4"/>`
+   +(hot?`<rect class="dspulse" x="${x0+hot[0]*W/100-3}" y="${y0+hot[1]*H/100-3}" width="${hot[2]*W/100+6}" height="${hot[3]*H/100+6}" rx="8" fill="rgba(255,240,120,.22)" stroke="#e8453c" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`:'')+`</g>`; };
+const DS_ZOO_HOT=[[48.8,76.1,14.4,16.9],[77.6,71.1,11.2,25.9],[68.8,29.3,19.2,15.9],[65.6,50.2,12,26.9],[10,60.2,8,15.9],[23.5,42.8,9.6,10]];   // Affe, Känguru, Robbe, Zebra, Papagei, Schildkröte
+for(let n=0;n<6;n++) DS_EX['zoo'+n]=dsImgRing('de-k7-szene.jpg',600,482,262,69,6,DS_ZOO_HOT[n]);
+const DS_KB_HOT=(()=>{ const cx=[0,25.5,50.7,76],cy=[0,52]; return [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1]].map(([c,r])=>[cx[c],cy[r],24,47.5]); })();   // Auge Mund Bein Kopf Finger Ohr Nase Hand
+for(let n=0;n<8;n++) DS_EX['kbody'+n]=dsImgRing('de-k8-koerper.jpg',600,200,388,6,30,DS_KB_HOT[n]);
+const DS_PAIR_HOT=[[0,0,15.8,45.5],[16,0,15.5,45.5],[34,0,15.7,45.5],[68.2,0,15.4,45.5],[84,0,15.4,45.5],[0,56,14.9,43],[15.2,56,14.9,43],[32.6,56,15,43],[47.9,56,15,43],[65.2,56,14.8,43],[80.3,56,15,43]];   // Auge Augen Finger Ohr Ohren Hand Hände Bein Beine Arm Arme
+for(let n=0;n<11;n++) DS_EX['kpair'+n]=dsImgRing('de-k8-paare.jpg',600,184,392,4,36,DS_PAIR_HOT[n]);
+DS_EX.zmap=()=>`<g><path d="M-170,0 L170,0 L196,56 L-196,56Z" fill="#c98f4a" stroke="#8a5a22" stroke-width="3"/><rect x="-196" y="56" width="392" height="10" fill="#a9712d"/><g transform="matrix(1,-.1,.28,1,0,-4)"><image href="data/pics/de-k7-szene.jpg" x="-96" y="-124" width="192" height="154" preserveAspectRatio="none"/><rect x="-96" y="-124" width="192" height="154" fill="none" stroke="#fff" stroke-width="4"/></g></g>`;
 QM.dstory={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxDStory};
+
+// Kursbuch Modul 5 + 6 listening parts moved into the Lesson (Ahmed 2026-12-10): p32 ex1 (climb/paint/hop/run), p35 ex6 (the playground, the named apparatus is ringed), p37 ex2 (the four family cards, the named one is ringed)
+DS_EX.pjar=()=>`<g><path d="M-9,-3 h18 l-2,-14 h-14z" fill="#e9f4fb" stroke="#7aa7c2" stroke-width="2"/><rect x="-9" y="-20" width="18" height="5" rx="2" fill="#e8668a"/><circle cx="0" cy="-9" r="4" fill="#3b9ad0"/></g>`;   // paint jar on the table
+DS_EX.hoppad=()=>`<g><ellipse cx="0" cy="0" rx="64" ry="13" fill="#e85d92" stroke="#b83a6c" stroke-width="2.5"/><ellipse cx="0" cy="-2" rx="52" ry="9" fill="#f58ab4"/></g>`;   // the pink hopping mat
+DS_EX.speed=()=>`<g stroke="#8a7a68" stroke-width="3.5" stroke-linecap="round" fill="none"><path class="dsx-run" d="M0,-120 h46"/><path class="dsx-run" style="animation-delay:.15s" d="M-14,-90 h60"/><path class="dsx-run" style="animation-delay:.3s" d="M4,-60 h42"/><path class="dsx-run" style="animation-delay:.1s" d="M-8,-30 h52"/></g>`;   // running: speed lines behind Jana
+const dsPgG=228;   // ground line of the playground (the lower strip stays free for Dino + his bubble)
+const dsPgRing=(n)=>{ const G=dsPgG, R=[[85,G-56,46,60],[150,G-46,40,54],[240,G-48,60,62],[350,G-28,56,38]][n]; return `<ellipse class="dspulse" cx="${R[0]}" cy="${R[1]}" rx="${R[2]}" ry="${R[3]}" fill="rgba(255,240,120,.30)" stroke="#fff" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`; };
+const dsPg=(n)=>()=>{ const G=dsPgG, k=.5, K=(look,pose,x,fy,s)=>`<g transform="translate(${x},${fy}) scale(${s})">${dsKid(look,pose,'joy')}</g>`;
+  return `<g transform="translate(85,${G}) scale(${k})">${DS_EX.swing()}</g>${K('','hold',85,G-100*k+65*k,.72*k)}<g transform="translate(85,${G}) scale(${k})">${DS_EX.swingseat()}</g>`
+   +`<g transform="translate(150,${G}) scale(${k})">${DS_EX.frame()}</g>${K('boy','hold',150-10*k,G-38*k,.7*k)}`
+   +`<g transform="translate(240,${G}) scale(${k})">${DS_EX.slide()}</g>${K('friend','down',240-40*k,G-112*k,.55*k)}`
+   +`<g transform="translate(350,${G}) scale(.46)">${DS_EX.seesaw()}</g>${K('tom','down',350-92*.46,G-60*.46,.72*.46)}`+dsPgRing(n); };
+for(let n=0;n<4;n++) DS_EX['pg'+n]=dsPg(n);
+const dsCardRing=(n)=>`<rect class="dspulse" x="${n*76-5}" y="-5" width="78" height="196" rx="12" fill="rgba(255,240,120,.25)" stroke="#e8453c" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+const dsCards=(n)=>()=>['vater','mutter','bruder','schwester'].map((k,i)=>`<g transform="translate(${i*76},0)"><rect x="0" y="0" width="68" height="186" rx="9" fill="#d7ecf2" stroke="#f0b24a" stroke-width="5"/><rect x="2" y="140" width="64" height="44" rx="6" fill="#9bd16a"/><g transform="translate(34,178) scale(.78)">${DS_PER[k]()}</g></g>`).join('')+dsCardRing(n);
+for(let n=0;n<4;n++) DS_EX['cards'+n]=dsCards(n);

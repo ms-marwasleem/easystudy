@@ -75,7 +75,8 @@
    ],
    "audio": {
     "word": "../u5l1/words/shorter.mp3"
-   }
+   },
+   "anim": "g-cmpshort"
   }
  ],
  "tabs": [

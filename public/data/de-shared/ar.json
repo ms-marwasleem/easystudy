@@ -1,4 +1,16 @@
 {
+ "Ich mag ___.": {
+  "ar": "أنا أحب ___.",
+  "a": "ar-meanings/de-f1f4f24cad.mp3"
+ },
+ "Magst du ___?": {
+  "ar": "هل تحب ___؟",
+  "a": "ar-meanings/de-7853b0ae43.mp3"
+ },
+ "Das ist ___.": {
+  "ar": "هذا ___.",
+  "a": "ar-meanings/de-9b4ae102d5.mp3"
+ },
  "Hallo.": {
   "ar": "مرحبًا.",
   "a": "ar-meanings/de-e4d65d38d2.mp3"
@@ -462,6 +474,58 @@
  "Jana und Dino": {
   "ar": "جانا ودينو",
   "a": "ar-meanings/de-9fec39a6db.mp3"
+ },
+ "Wo ist Kuchen hier?": {
+  "ar": "أين الكعك هنا؟",
+  "a": "ar-meanings/de-644b39cdf8.mp3"
+ },
+ "Wo ist Brot hier?": {
+  "ar": "أين الخبز هنا؟",
+  "a": "ar-meanings/de-624d9c19ed.mp3"
+ },
+ "Wo ist Eis hier?": {
+  "ar": "أين الآيس كريم هنا؟",
+  "a": "ar-meanings/de-56161f75a6.mp3"
+ },
+ "Die Zahl eins ist rot.": {
+  "ar": "الرقم واحد لونه أحمر.",
+  "a": "ar-meanings/de-fb6c40b9d8.mp3"
+ },
+ "Die Zahl zwei ist gelb.": {
+  "ar": "الرقم اثنان لونه أصفر.",
+  "a": "ar-meanings/de-b8d3c4172c.mp3"
+ },
+ "Die Zahl drei ist blau.": {
+  "ar": "الرقم ثلاثة لونه أزرق.",
+  "a": "ar-meanings/de-d3bb98f3f2.mp3"
+ },
+ "Die Zahl vier ist rosa.": {
+  "ar": "الرقم أربعة لونه وردي.",
+  "a": "ar-meanings/de-70e46f3396.mp3"
+ },
+ "Die Zahl fünf ist grau.": {
+  "ar": "الرقم خمسة لونه رمادي.",
+  "a": "ar-meanings/de-b2e2e35e99.mp3"
+ },
+ "Die Zahl sechs ist lila.": {
+  "ar": "الرقم ستة لونه بنفسجي.",
+  "a": "ar-meanings/de-d225e967d3.mp3"
+ },
+ "Die Zahl sieben ist grün.": {
+  "ar": "الرقم سبعة لونه أخضر.",
+  "a": "ar-meanings/de-0f97740d3b.mp3"
+ },
+ "Die Zahl acht ist orange.": {
+  "ar": "الرقم ثمانية لونه برتقالي.",
+  "a": "ar-meanings/de-dbe93fd05a.mp3"
+ },
+ "Die Zahl neun ist braun.": {
+  "ar": "الرقم تسعة لونه بني.",
+  "a": "ar-meanings/de-0465fab140.mp3"
+ },
+ "Die Zahl zehn ist Weiß.": {
+  "ar": "الرقم عشرة لونه أبيض.",
+  "a": "ar-meanings/de-6a010dcb7b.mp3"
  },
  "Hör zu, sprich nach und klatsche mit.": {
   "ar": "استمع وكرر وصفّق معي.",
@@ -1023,6 +1087,66 @@
   "ar": "أي لون يناسب؟ استمع وصِل.",
   "a": "ar-meanings/de-3d085bc4d9.mp3"
  },
+ "Brot": {
+  "ar": "خبز",
+  "a": "ar-meanings/de-fb2d491197.mp3"
+ },
+ "Kuchen": {
+  "ar": "كعكة",
+  "a": "ar-meanings/de-125ea0948c.mp3"
+ },
+ "Eis": {
+  "ar": "آيس كريم",
+  "a": "ar-meanings/de-0a9df874c4.mp3"
+ },
+ "Schokolade": {
+  "ar": "شوكولاتة",
+  "a": "ar-meanings/de-f38aa5e58c.mp3"
+ },
+ "Pizza": {
+  "ar": "بيتزا",
+  "a": "ar-meanings/de-529bfccd1a.mp3"
+ },
+ "Salat": {
+  "ar": "سلطة",
+  "a": "ar-meanings/de-596ab8312a.mp3"
+ },
+ "Hm.": {
+  "ar": "هم.",
+  "a": "ar-meanings/de-f59c9ba83d.mp3"
+ },
+ "1, 2, 3, 4, 5, 6.": {
+  "ar": "١، ٢، ٣، ٤، ٥، ٦.",
+  "a": "ar-meanings/de-37546eb83c.mp3"
+ },
+ "Wow, Spinnen! Ich liebe Spinnen.": {
+  "ar": "واو، عناكب! أنا أحب العناكب.",
+  "a": "ar-meanings/de-370d0607b6.mp3"
+ },
+ "1": {
+  "ar": "١",
+  "a": "ar-meanings/de-defa3109a5.mp3"
+ },
+ "2": {
+  "ar": "٢",
+  "a": "ar-meanings/de-a9d0fea8af.mp3"
+ },
+ "3": {
+  "ar": "٣",
+  "a": "ar-meanings/de-fc84153822.mp3"
+ },
+ "4": {
+  "ar": "٤",
+  "a": "ar-meanings/de-94b6062970.mp3"
+ },
+ "5": {
+  "ar": "٥",
+  "a": "ar-meanings/de-6e9cebee28.mp3"
+ },
+ "6": {
+  "ar": "٦",
+  "a": "ar-meanings/de-396f9de81f.mp3"
+ },
  "Aaaah! Jana, wer ist das?": {
   "ar": "آآآه! يا جانا، من هذا؟",
   "a": "ar-meanings/de-ae55d2e361.mp3"
@@ -1223,10 +1347,6 @@
   "ar": "ماذا يحب دينو؟ استمع مرة أخرى وأشِر.",
   "a": "ar-meanings/de-db1d871d06.mp3"
  },
- "Ja oder Nein? Hör zu und wähle.": {
-  "ar": "نعم أم لا؟ استمع واختر.",
-  "a": "ar-meanings/de-594070f303.mp3"
- },
  "Hör zu und schau das Bild an.": {
   "ar": "استمع وانظر إلى الصورة.",
   "a": "ar-meanings/de-e5a2b9d0f4.mp3"
@@ -1286,10 +1406,6 @@
  "Verbinde!": {
   "ar": "صِل!",
   "a": "ar-meanings/de-3fc2c2b790.mp3"
- },
- "Was isst du gern? Zeichne hier!": {
-  "ar": "ماذا تحب أن تأكل؟ ارسم هنا!",
-  "a": "ar-meanings/de-440b1c3b6d.mp3"
  },
  "Was ist diese Nummer?": {
   "ar": "ما هذا الرقم؟",
@@ -1371,6 +1487,10 @@
   "ar": "استمع وكرر وأشر معي.",
   "a": "ar-meanings/de-18ec278720.mp3"
  },
+ "Hör zu, sprich nach und zeig in 1 mit.": {
+  "ar": "استمع وكرر وأشر معي في 1.",
+  "a": "ar-meanings/de-8cfcbf6e04.mp3"
+ },
  "Was mag Jana? Was mag Dino? Hör noch einmal und wähle.": {
   "ar": "ماذا تحب جانا؟ وماذا يحب دينو؟ استمع مرة أخرى واختر.",
   "a": "ar-meanings/de-370ff37ce8.mp3"
@@ -1378,6 +1498,90 @@
  "Was passt? Hör zu und verbinde.": {
   "ar": "ما الذي يناسب؟ استمع وصِل.",
   "a": "ar-meanings/de-b3af8bc741.mp3"
+ },
+ "Der Affe rennt.": {
+  "ar": "القرد يركض.",
+  "a": "ar-meanings/de-aa4c70d1a9.mp3"
+ },
+ "Das Känguru klettert.": {
+  "ar": "الكنغر يتسلق.",
+  "a": "ar-meanings/de-f6687c0d8b.mp3"
+ },
+ "Die Robbe rutscht.": {
+  "ar": "الفقمة تنزلق.",
+  "a": "ar-meanings/de-7b4b0e0ba4.mp3"
+ },
+ "Das Zebra malt.": {
+  "ar": "الحمار الوحشي يرسم.",
+  "a": "ar-meanings/de-e696f510f1.mp3"
+ },
+ "Der Papagei hüpft.": {
+  "ar": "الببغاء يقفز.",
+  "a": "ar-meanings/de-96ac270368.mp3"
+ },
+ "Die Schildkröte wippt.": {
+  "ar": "السلحفاة تتأرجح.",
+  "a": "ar-meanings/de-695a3b4923.mp3"
+ },
+ "Was macht der Affe?": {
+  "ar": "ماذا يفعل القرد؟",
+  "a": "ar-meanings/de-1bdfc451b2.mp3"
+ },
+ "das Auge": {
+  "ar": "العين",
+  "a": "ar-meanings/de-5498593208.mp3"
+ },
+ "die Augen": {
+  "ar": "العينان",
+  "a": "ar-meanings/de-2ec3850275.mp3"
+ },
+ "der Mund": {
+  "ar": "الفم",
+  "a": "ar-meanings/de-20391ee167.mp3"
+ },
+ "das Bein": {
+  "ar": "الرجل",
+  "a": "ar-meanings/de-406657a85e.mp3"
+ },
+ "die Beine": {
+  "ar": "الرجلان",
+  "a": "ar-meanings/de-1df903566f.mp3"
+ },
+ "der Kopf": {
+  "ar": "الرأس",
+  "a": "ar-meanings/de-4f0312f564.mp3"
+ },
+ "der Finger": {
+  "ar": "الإصبع",
+  "a": "ar-meanings/de-7b4417c41b.mp3"
+ },
+ "das Ohr": {
+  "ar": "الأذن",
+  "a": "ar-meanings/de-5ce19008f1.mp3"
+ },
+ "die Ohren": {
+  "ar": "الأذنان",
+  "a": "ar-meanings/de-cfa7b6d2fd.mp3"
+ },
+ "die Nase": {
+  "ar": "الأنف",
+  "a": "ar-meanings/de-583e035edc.mp3"
+ },
+ "die Hand": {
+  "ar": "اليد",
+  "a": "ar-meanings/de-e328ceb3db.mp3"
+ },
+ "die Hände": {
+  "ar": "اليدان",
+  "a": "ar-meanings/de-15e948e79f.mp3"
+ },
+ "der Arm": {
+  "ar": "الذراع",
+  "a": "ar-meanings/de-8890fb9331.mp3"
+ },
+ "die Arme": {
+  "ar": "الذراعان",
+  "a": "ar-meanings/de-62876084c1.mp3"
  },
  "Guten Tag": {
   "ar": "يوم سعيد",
