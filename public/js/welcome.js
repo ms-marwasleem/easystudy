@@ -178,6 +178,13 @@ function wlSchoolPop(){
 $('#wlBack').addEventListener('click',()=>{ if(WL.fromPick&&WL.adding){ WL.fromPick=false; WL.adding=false; WL.edit=null; wlGo('pick'); } else if(WL.step==='code'){ WL.stage=1; wlGo('main'); } else if(WL.adding){ WL.adding=false; WL.edit=null; openSubjects(); } });
 function openWelcome(adding){ WL.fromPick=false; WL.adding=!!adding; WL.edit=null; WL.draft=null; WL.grade=null; WL.stage=1; WL.login=null; WL.pending=false; WL.newAcct=false; WL.pick=null; WL.step='main'; show('welcome'); wlDraw(); }
 // edit a child (name, grade, curriculum / school): the student form filled in
+// LANDING PAGE (2026-12-12): a logged-out visitor in a normal browser (NOT the installed home-screen app) first sees the landing page (landing/); the welcome / login page is already open behind it
+function landingOrWelcome(){
+  openWelcome();
+  try{ const st=navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches)||/^android-app:/.test(document.referrer||'');
+    if(st||!/^https?:/.test(location.protocol)) return;
+    const l=document.createElement('link'); l.rel='stylesheet'; l.href='landing/landing.css'; document.head.append(l);
+    const j=document.createElement('script'); j.src='landing/landing.js'; j.onload=()=>{ if(window.landingOpen) landingOpen(); }; document.head.append(j); }catch(e){} }
 function openKidEdit(id){ const k=kids().find(x=>x.id===id); if(!k) return; WL.adding=true; WL.edit=id; WL.draft=null; WL.grade=null; WL.pick=k.curr; WL.step='main'; show('welcome'); wlDraw(); }
 // save an edited child: progress stays (it belongs to the child, not to the curriculum); the active child's subjects / tabs follow the new curriculum
 function kidSave(id,ch){ const K=kids(), k=K.find(x=>x.id===id); if(!k) return; Object.assign(k,ch); wlSet('es.kids',K); if(typeof syPushKids==='function') syPushKids();
