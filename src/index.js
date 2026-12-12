@@ -866,7 +866,15 @@ async function adminPushNote(req, env) {
   const d = await env.DB.prepare('SELECT seen_ev FROM admin_subs WHERE endpoint=?').bind(e).first(); if (!d) return ERR('not-found', 404);
   const ev = (await env.DB.prepare('SELECT id,kind,title,body FROM admin_events WHERE id>? ORDER BY id LIMIT 20').bind(d.seen_ev).all()).results;
   if (ev.length) await env.DB.prepare('UPDATE admin_subs SET seen_ev=? WHERE endpoint=?').bind(ev[ev.length - 1].id, e).run();
-  return J({ ok: true, events: ev });
+  // the number for the red circle on the Admin home-screen icon: parents registered since this device last opened «المستخدمين» + subscriptions waiting + open reports (all counts, both apps)
+  let badge = 0; try {
+    const since = Math.max(0, +b.since || 0);
+    const u = since ? (await env.DB.prepare('SELECT COUNT(*) n FROM parents WHERE created>?').bind(since).first()).n : 0;
+    const sb = (await env.DB.prepare("SELECT COUNT(*) n FROM subs WHERE st='pending'").first()).n;
+    const rp = (await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE status='open'").first()).n;
+    badge = u + sb + rp;
+  } catch (x) {}
+  return J({ ok: true, events: ev, badge });
 }
 
 /* ---------- MERGE of the old Easy Words database into the shared one (2026-11-21, once) ----------

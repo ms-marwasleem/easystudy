@@ -515,7 +515,9 @@ function nbUpdate(){
   const us=seen?(SRV.accounts||[]).filter(a=>(typeof a.created==='string'?Date.parse(a.created):+a.created)>seen).length:0, sb=(SRV.subs||[]).filter(x=>x.st==='pending').length;
   const set=(id,n)=>{ const b=$(id); if(b){ b.hidden=!n; b.textContent=n>99?'99+':ar(n); } };
   set('#usBadge',us); set('#sbBadge',sb);
-  try{ if(navigator.setAppBadge){ (us+sb)?navigator.setAppBadge(us+sb):navigator.clearAppBadge(); } }catch(e){}
+  const rp=(SRV.reports||[]).filter(r=>r.status==='open').length;   // open reports count too (the icon badge = users + waiting subscriptions + open reports)
+  try{ if(navigator.setAppBadge){ (us+sb+rp)?navigator.setAppBadge(us+sb+rp):navigator.clearAppBadge(); } }catch(e){}
+  try{ caches.open('adm-state').then(c=>c.put('/__since',new Response(String(+(localStorage.getItem(NB_KEY)||0))))); }catch(e){}   // for the service worker (badge while the page is closed)
 }
 const nbSeenUsers=()=>{ localStorage.setItem(NB_KEY,String(Date.now())); nbUpdate(); };
 $('#tabs button[data-p="users"]').addEventListener('click',()=>setTimeout(nbSeenUsers,50));
@@ -523,7 +525,7 @@ const _drawU=drawUsers, _drawS=drawSubs;
 drawUsers=function(){ const r=_drawU.apply(this,arguments); nbUpdate(); return r; };
 drawSubs=function(){ const r=_drawS.apply(this,arguments); nbUpdate(); return r; };
 let nbBusy=false;
-async function nbRefresh(){ if(nbBusy||!S.api||LOCKED||document.hidden) return; nbBusy=true; try{ await refreshUsers(); }catch(e){} nbBusy=false; }
+async function nbRefresh(){ if(nbBusy||!S.api||LOCKED||document.hidden) return; nbBusy=true; try{ await refreshUsers(); await loadReports(); nbUpdate(); }catch(e){} nbBusy=false; }
 setInterval(nbRefresh,60000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) nbRefresh(); });
 const apIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const apStand=navigator.standalone===true||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
