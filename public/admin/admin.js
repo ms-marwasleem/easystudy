@@ -43,7 +43,7 @@ async function boot(){
       s.units=(s.units||[]).filter(u=>s.lessons.some(l=>l.unit===u.unit)); });
   }
   $('#where').textContent=LOCKED?'مش قادرين نجيب الإعدادات الحالية دلوقتي، فالحفظ متوقف عشان ما يتمسحش حاجة. اتأكدي من الإنترنت ومن كلمة السر (زرار «كلمة السر») وافتحي الصفحة تاني.':'';
-  drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports();
+  drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports(); if(typeof aoDraw==='function') aoDraw();
   if(S.api){ const [ac,st]=await Promise.all([api('/admin/accounts'),api('/admin/stats')]); if(ac&&ac.accounts){ SRV.accounts=ac.accounts; drawUsers(); loadSubs(); } if(st&&st.hist){ SRV.stats=st; drawStats(); }
     if(st&&st.promoUses){ SRV.promoUses=st.promoUses; drawPromos(); }
     loadReports();
@@ -447,7 +447,7 @@ $('#pu-send').addEventListener('click',async()=>{
 
 /* ---------- tabs + save / download / reset ---------- */
 function showTab(p,keep){ const b=$('#tabs button[data-p="'+p+'"]'); if(!b) return; $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.page').forEach(q=>q.hidden=q.id!=='p-'+p); if(!keep){ try{ localStorage.setItem('es.adminTab',p); }catch(e){} try{ history.replaceState(null,'','#'+p); }catch(e){} }
-  if(keep) return; if(p==='stats') drawStats(); if(p==='users') drawUsers(); if(p==='subs') drawSubs(); if(p==='push'){ puInit(); loadPush(); } if(p==='editors') edLoad(); }
+  if(keep) return; if(p==='stats') drawStats(); if(p==='users') drawUsers(); if(p==='subs') drawSubs(); if(p==='push'){ puInit(); loadPush(); if(typeof aoDraw==='function'&&S) aoDraw(); } if(p==='editors') edLoad(); }
 $$('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.p)));
 { let t=location.hash.replace('#',''); if(!t){ try{ t=localStorage.getItem('es.adminTab')||''; }catch(e){} } if(t) showTab(t,true); }   // a refresh stays on the same tab
 async function doSave(){ if(LOCKED||!dirty) return; if(saving){ saveAgain=true; return; } saving=true; dirty=false; const snap=JSON.stringify(S);
@@ -455,7 +455,7 @@ async function doSave(){ if(LOCKED||!dirty) return; if(saving){ saveAgain=true; 
     if(!(st===200&&r&&r.ok)){ dirty=true; stat('ما اتحفظش',1); return toast(st===-1?'ما اتحفظش: مفيش اتصال بالسيرفر':(st===401||st===403)?'ما اتحفظش: كلمة السر مش مظبوطة':'ما اتحفظش: السيرفر رجّع خطأ ('+st+(r&&r.error?' '+r.error:'')+')'); }
     const back=await api('/admin/settings'), A=JSON.parse(snap);   // read it back from the server: success is shown only if it is really there
     const same=k=>JSON.stringify(back&&back[k]||null)===JSON.stringify(A[k]||null);
-    if(!(back&&back.coins&&same('coins')&&same('subs')&&same('promos')&&same('schoolPerm'))){ dirty=true; stat('ما اتحفظش بشكل مؤكد',1); return toast('ما اتحفظش بشكل مؤكد: السيرفر ما رجّعش اللي اتكتب'); }
+    if(!(back&&back.coins&&same('coins')&&same('subs')&&same('promos')&&same('schoolPerm')&&same('adminNotify'))){ dirty=true; stat('ما اتحفظش بشكل مؤكد',1); return toast('ما اتحفظش بشكل مؤكد: السيرفر ما رجّعش اللي اتكتب'); }
     if(!saveAgain&&!dirty) stat('اتحفظ ✓'); }
   finally{ saving=false; if(saveAgain){ saveAgain=false; clearTimeout(saveT); saveT=setTimeout(doSave,300); } } }
 addEventListener('pagehide',()=>{ if(dirty&&!LOCKED&&S){ try{ fetch(S.api+AQ('/admin/settings'),{method:'PUT',keepalive:true,credentials:'include',headers:hdr(),body:JSON.stringify(S)}); }catch(e){} } });
@@ -540,17 +540,21 @@ async function apState(){
   st.textContent=on?'إشعارات الأدمن شغّالة على الجهاز ده':(Notification.permission==='denied'?'الإشعارات متقفلة من إعدادات الجهاز':'الإشعارات مش مفعّلة على الجهاز ده');
   b.hidden=false; b.textContent=on?'وقّفي إشعارات الأدمن':'فعّلي إشعارات الأدمن'; b.dataset.on=on?'1':''; }
 $('#ap-btn').addEventListener('click',async()=>{
-  const b=$('#ap-btn'); b.disabled=true;
+  const b=$('#ap-btn'); b.disabled=true; let step='';
   try{
-    const reg=await apReg(), cur=await reg.pushManager.getSubscription();
-    if(b.dataset.on){ if(cur){ await apiPost('/admin/push/sub-admin',{endpoint:cur.endpoint,off:1}); await cur.unsubscribe(); } toast('اتوقفت'); }
+    if(b.dataset.on){ step='وقف'; const reg=await apReg(), cur=await reg.pushManager.getSubscription(); if(cur){ await apiPost('/admin/push/sub-admin',{endpoint:cur.endpoint,off:1}); await cur.unsubscribe(); } toast('اتوقفت'); }
     else{
-      if(await Notification.requestPermission()!=='granted') return toast('لازم توافقي على الإشعارات');
-      const k=await post('/push/key'); if(!k||!k.key) return toast('السيرفر مش جاهز للإشعارات لسه');
-      const s=cur||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:apKey(k.key)});
-      const r=await apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); toast(r&&r.ok?'اتفعّلت':'ما اتفعلتش، اتأكدي من كلمة السر');
+      // iOS shows the permission prompt ONLY when it is asked straight from the tap: so this is the very first thing, before any await
+      step='الإذن'; if(typeof Notification==='undefined') return toast('الجهاز ده مش بيدعم الإشعارات هنا: افتحي الداشبورد من أيقونة الشاشة الرئيسية');
+      const perm=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
+      if(perm==='denied') return toast('الإشعارات متقفلة: إعدادات الآيفون ← الإشعارات ← Admin ← اسمحي بالإشعارات');
+      if(perm!=='granted') return toast('ما وافقتيش على الإذن');
+      step='تسجيل الخدمة'; const reg=await apReg();
+      step='مفتاح السيرفر'; const k=await post('/push/key'); if(!k||!k.key) return toast('السيرفر مش جاهز للإشعارات لسه');
+      step='الاشتراك'; const cur=await reg.pushManager.getSubscription(), s=cur||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:apKey(k.key)});
+      step='حفظ الجهاز'; const r=await apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); toast(r&&r.ok?'اتفعّلت':'ما اتفعلتش، اتأكدي من كلمة السر');
     }
-  }catch(e){ toast('ما اتفعلتش، جربي تاني'); }
+  }catch(e){ toast('ما اتفعلتش ('+step+'): '+String(e&&e.message||e).slice(0,80)); }
   finally{ b.disabled=false; apState(); } });
 apState();
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data||{}; if(d.type==='admin-refresh') nbRefresh(); if(d.type==='admin-go'){ const g=(/[?&]go=(\w+)/.exec(d.url)||[])[1]; if(g) showTab(g); nbRefresh(); } });
