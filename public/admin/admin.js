@@ -154,7 +154,7 @@ const WHAT=[['lesson','درس واحد'],['any','أي درس يختاره الم
 const promoNorm=c=>String(c||'').toUpperCase().replace(/[\s\-_]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const newCode=()=>{ const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789', b=crypto.getRandomValues(new Uint8Array(8)); return [...b].map(x=>a[x%a.length]).join(''); };
 function targets(what,cur){   // the <option>s for "what it opens"
-  if(what==='all'||what==='any'||what==='percent'||what==='term') return '<option value="">—</option>';
+  if(what==='all'||what==='any'||what==='percent'||what==='term'||what==='month') return '<option value="">—</option>';
   const S2=COURSE.subjects.filter(s=>s.lessons);
   if(what==='subject') return S2.map(s=>`<option value="${s.id}"${cur===s.id?' selected':''}>${esc(s.name)}</option>`).join('');
   return S2.map(s=>`<optgroup label="${esc(s.name)}">`+(what==='unit'
@@ -174,11 +174,11 @@ function drawPromos(){ const box=$('#promos'), P=S.promos;
       ${dup?'<p class="pr-warn">الكود ده متكرر، غيّريه.</p>':''}
       ${p.what==='all'?'<p class="pr-warn">النوع ده (فتح كل المواد) اتلغى والكود متعطّل. اللي اتفتح بيه قبل كده فضل زي ما هو. <button type="button" class="ghost pr-conv">حوّليه لفتح اشتراك ترم</button></p>':''}
       <div class="grid pr-grid">
-        <label>نوع الكود <select data-k="type"><option value="open"${p.what!=='percent'?' selected':''}>فتح دروس</option><option value="percent"${p.what==='percent'?' selected':''}>خصم على سعر الاشتراك</option><option value="term"${p.what==='term'?' selected':''}>فتح اشتراك ترم بالكامل</option></select></label>
+        <label>نوع الكود <select data-k="type"><option value="open"${p.what!=='percent'?' selected':''}>فتح دروس</option><option value="percent"${p.what==='percent'?' selected':''}>خصم على سعر الاشتراك</option><option value="term"${p.what==='term'?' selected':''}>فتح اشتراك ترم بالكامل</option><option value="month"${p.what==='month'?' selected':''}>فتح اشتراك شهر واحد</option></select></label>
         ${p.what==='percent'?`<label>نسبة الخصم % <small>(من 1 لـ 100، 100 = الاشتراك ببلاش)</small><input type="number" min="1" max="100" data-k="pct" value="${+p.pct>0?p.pct:''}" placeholder="مثلًا 20"></label>`
-        :p.what==='term'?`<label>الترم <small>(كل المواد، لحد 31 أغسطس)</small><select data-k="term"><option value="t1"${p.term!=='t2'?' selected':''}>الترم الأول</option><option value="t2"${p.term==='t2'?' selected':''}>الترم التاني</option></select></label>`
+        :p.what==='term'||p.what==='month'?`<label>الترم <small>(${p.what==='month'?'كل المواد، 30 يوم ولحد 31 أغسطس بالكتير':'كل المواد، لحد 31 أغسطس'})</small><select data-k="term"><option value="t1"${p.term!=='t2'?' selected':''}>الترم الأول</option><option value="t2"${p.term==='t2'?' selected':''}>الترم التاني</option></select></label>`
         :p.what==='all'?`<label>بيفتح <input type="text" value="كل المواد (نوع قديم، متعطّل)" disabled></label>`:`<label>بيفتح <select data-k="what">${WHAT.map(([v,l])=>`<option value="${v}"${p.what===v?' selected':''}>${l}</option>`).join('')}</select></label>`}
-        <label${p.what==='all'||p.what==='any'||p.what==='percent'||p.what==='term'?' hidden':''}>${{lesson:'الدرس',unit:'الوحدة',subject:'المادة'}[p.what]||''} <select data-k="target">${targets(p.what,p.target)}</select></label>
+        <label${p.what==='all'||p.what==='any'||p.what==='percent'||p.what==='term'||p.what==='month'?' hidden':''}>${{lesson:'الدرس',unit:'الوحدة',subject:'المادة'}[p.what]||''} <select data-k="target">${targets(p.what,p.target)}</select></label>
         <label>الاستخدام <select data-k="uses"><option value="once"${p.uses!=='many'?' selected':''}>مرة واحدة بس</option><option value="many"${p.uses==='many'?' selected':''}>أكتر من مرة (كل طالب مرة)</option></select></label>
         <label${p.uses==='many'?'':' hidden'}>أقصى عدد <small>(فاضي = من غير حد)</small><input type="number" min="0" data-k="max" value="${+p.max>0?p.max:''}"></label>
         <label>آخر يوم <small>(فاضي = دايمًا)</small><span class="dwrap${p.until?'':' empty'}"><input type="date" data-k="until" value="${esc(p.until||'')}"><em>دايمًا</em>${p.until?'<button type="button" class="dclr" title="مسح التاريخ">×</button>':''}</span></label>
@@ -186,7 +186,7 @@ function drawPromos(){ const box=$('#promos'), P=S.promos;
       </div></div>`; }).join('');
   $$('.pr-card',box).forEach(r=>{ const p=S.promos[+r.dataset.i];
     $$('[data-k]',r).forEach(inp=>inp.addEventListener(inp.tagName==='SELECT'||inp.type==='checkbox'||inp.type==='date'?'change':'input',()=>{ const k=inp.dataset.k;
-      if(k==='type'){ if(inp.value==='percent'){ p.what='percent'; p.target=''; p.pct=+p.pct>0?p.pct:10; delete p.term; } else if(inp.value==='term'){ p.what='term'; p.target=''; p.term=p.term||'t1'; delete p.pct; } else { p.what='lesson'; p.target=firstTarget('lesson'); delete p.pct; delete p.term; } mark(); return drawPromos(); }
+      if(k==='type'){ if(inp.value==='percent'){ p.what='percent'; p.target=''; p.pct=+p.pct>0?p.pct:10; delete p.term; } else if(inp.value==='term'||inp.value==='month'){ p.what=inp.value; p.target=''; p.term=p.term||'t1'; delete p.pct; } else { p.what='lesson'; p.target=firstTarget('lesson'); delete p.pct; delete p.term; } mark(); return drawPromos(); }
       p[k]=k==='on'?inp.checked:k==='max'||k==='pct'?Math.min(k==='pct'?100:1e9,Math.max(0,+inp.value||0)):k==='code'?inp.value.toUpperCase().replace(/\s/g,''):inp.value;
       if(k==='code'&&inp.value!==p.code){ const at=inp.selectionStart; inp.value=p.code; try{ inp.setSelectionRange(at,at); }catch(e){} }
       if(k==='what') p.target=p.what==='all'||p.what==='any'?'':firstTarget(p.what);

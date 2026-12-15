@@ -574,7 +574,7 @@ async function promoProblem(env, S, P, c, child) {
   if (!P || P.on === false) return 'bad';
   if (P.what === 'all') return 'bad';   // «فتح كل المواد» was removed (2026-11-20): use the term-subscription type; old codes of it stay in the settings but no longer work
   if (P.what === 'percent') { if (!(+P.pct > 0 && +P.pct <= 100)) return 'bad'; }
-  else if (P.what === 'term') { if (!/^t[12]$/.test(P.term || '')) return 'bad'; }
+  else if (P.what === 'term' || P.what === 'month') { if (!/^t[12]$/.test(P.term || '')) return 'bad'; }
   else if (P.what !== 'all' && P.what !== 'any' && !P.target) return 'bad';
   if (P.until && day() > P.until) return 'old';
   if (await env.DB.prepare('SELECT 1 FROM promo_uses WHERE code=? AND child_id=? AND app=?').bind(c, child, appOf(env)).first()) return 'used';
@@ -599,17 +599,17 @@ async function promo(req, env, p, ip) {
   const bad = async e => { await env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(lk, day()).run(); return ERR(e, 409); };
   const pr = await promoProblem(env, S, P, c, child); if (pr) return pr === 'bad' ? bad('bad') : ERR(pr, 409);
   if (P.what === 'percent') return J({ ok: true, percent: +P.pct });
-  if (P.what === 'term') {   // opens the whole term (all subjects) for this child at once, to 31 Aug; the use is counted with the same atomic INSERT
+  if (P.what === 'term' || P.what === 'month') {   // 'month' = ONE month (30 days, never past 31 Aug) of the term; opens the whole term (all subjects) for this child at once, to 31 Aug; the use is counted with the same atomic INSERT
     const kid = await env.DB.prepare('SELECT grade FROM children WHERE id=? AND deleted=0').bind(child).first(); if (!kid) return ERR('not-yours', 403);
-    const term = (kid.grade || 'p1') + ':' + P.term, t = now();
+    const mo = P.what === 'month', term = (kid.grade || 'p1') + ':' + P.term + (mo ? 'm' : ''), t = now();
     const r = await env.DB.prepare('INSERT OR IGNORE INTO promo_uses(code,parent_id,child_id,item,at,app) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM promo_uses WHERE code=? AND app=?) < ?')
-      .bind(c, p.id, child, 'term:' + term, t, appOf(env), c, appOf(env), promoCap(P)).run();
+      .bind(c, p.id, child, (mo ? 'month:' : 'term:') + term, t, appOf(env), c, appOf(env), promoCap(P)).run();
     if (!r.meta.changes) return ERR(P.uses === 'many' ? 'full' : 'used', 409);
     await env.DB.prepare(`INSERT INTO subs(child_id,term,parent_id,st,price,ref,receipt,at,trial,until,decided,by,promo,app) VALUES(?,?,?,'active',0,?,'',?,0,?,?,'promo',?,?)
       ON CONFLICT(app,child_id,term) DO UPDATE SET st='active',price=0,ref=excluded.ref,receipt='',at=excluded.at,trial=0,until=excluded.until,decided=excluded.decided,by='promo',promo=excluded.promo`)
-      .bind(child, term, p.id, 'code:' + c, t, subEnd(t), t, c, appOf(env)).run();
-    await ev(env, p.id, 'promo', 'term:' + P.term, child, 0, t, '', ip, c).run();   // a 0-credit history line: «تفعيل بكود»
-    return J({ ok: true, term: { key: term, until: subEnd(t) }, ...(await walletOf(env, p.id, child)) });
+      .bind(child, term, p.id, 'code:' + c, t, termEnd(term, t), t, c, appOf(env)).run();
+    await ev(env, p.id, 'promo', (mo ? 'month:' : 'term:') + P.term, child, 0, t, '', ip, c).run();   // a 0-credit history line: «تفعيل بكود»
+    return J({ ok: true, term: { key: term, until: termEnd(term, t) }, ...(await walletOf(env, p.id, child)) });
   }
   let item = P.what === 'all' ? '*' : P.what === 'subject' ? 's:' + P.target : P.target;
   if (P.what === 'any') {
