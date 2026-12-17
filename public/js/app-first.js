@@ -1,4 +1,4 @@
-const APP_BUILD='0c742fc208';
+const APP_BUILD='388429074a';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -674,14 +674,31 @@ async function freshFirst(){
 }
 // sw.js tells the page when the whole new version is on the device ('es-updated') and how far keeping everything for no-internet use has got ('es-sync')
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data; if(!d) return;
-  if(d.type==='es-sync') window.ES_SYNC=d;
+  if(d.type==='es-sync'){ window.ES_SYNC=d; dlBar(d); }
   if(d.type==='es-updated'&&d.v&&window.APP_V&&d.v!==window.APP_V){ APPV.ready=true; appSwap(); } });
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&APPV.wait) appSwap(); });
 // after sw.js is registered: asks for a check now, and (where the browser allows) for checks while the app is closed and when the connection comes back
+// WHICH FILES THIS DEVICE KEEPS (2026-12-17, Ahmed): the files of the subjects the children on this device use (every child's curriculum + the chosen one); sw.js downloads those, and when a child's
+// curriculum is changed in the settings (currSave) or a child is added (wlSet es.kids) it is told again, fetches the new subject's files and drops the ones nobody needs any more.
+function swNeed(){ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!c||typeof currPlan!=='function'||typeof CURR==='undefined'||!CURR) return;
+  const ps=(typeof kids==='function'?kids():[]).map(k=>k&&k.curr).filter(Boolean), cp=currPick(); if(cp) ps.push(cp);
+  const set=new Set(); ps.forEach(p=>{ const pl=currPlan(p); if(pl) pl.subjects.forEach(s=>set.add(s)); });
+  c.postMessage({type:'need',list:[...set]}); }catch(e){} }
+// the percentage of keeping the app on the device (2026-12-17): a thin strip at the bottom while the files come (the first time on this device, or when a new subject's files are fetched after a curriculum change). Updates of a few files stay silent.
+function dlBar(d){ try{ let done=false; try{ done=localStorage.getItem('es.dl')==='1'; }catch(e){}
+  const el=document.getElementById('dlbar');
+  if(d.phase==='ready'){ try{ localStorage.setItem('es.dl','1'); }catch(e){} if(el) el.remove(); return; }
+  if(d.phase==='idle'||!d.total||d.phase==='library'){ return; }
+  if(done&&d.total<20e6){ return; }
+  const pct=Math.max(window.__dlPct||0,Math.min(100,Math.floor(100*d.done/d.total))); window.__dlPct=pct;   // never goes backwards
+  let b=el; if(!b){ b=document.createElement('div'); b.id='dlbar'; b.setAttribute('role','progressbar');
+    b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:80;padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(40,24,10,.82);color:#fff;font:700 .8rem/1.2 system-ui,sans-serif;text-align:center;direction:rtl;pointer-events:none';
+    b.innerHTML='<div class="dlt"></div><div style="height:6px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:0;background:#FFCB2E;border-radius:99px;transition:width .3s"></i></div>'; document.body.appendChild(b); }
+  b.firstChild.textContent='جاري تجهيز التطبيق للعمل بدون إنترنت '+pct+'%'; b.querySelector('i').style.width=pct+'%'; }catch(e){} }
 function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
-  setTimeout(()=>{ try{ const c=navigator.serviceWorker.controller||reg.active; if(c) c.postMessage('sync'); }catch(e){} },3000);   // not while the app is opening: the page's own files go first
+  setTimeout(()=>{ try{ const c=navigator.serviceWorker.controller||reg.active; swNeed(); if(c) c.postMessage('sync'); }catch(e){} },3000);   // not while the app is opening: the page's own files go first
   // a long download goes on in the background: while it is not finished, the page reminds sw.js every 20 s (a phone may stop it when idle)
-  setInterval(()=>{ try{ const c=navigator.serviceWorker.controller; if(c&&(!window.ES_SYNC||window.ES_SYNC.phase!=='ready')) c.postMessage('sync'); }catch(e){} },20000); }
+  setInterval(()=>{ try{ if(localStorage.getItem('es.dl')==='1') return; const c=navigator.serviceWorker.controller; if(c&&(!window.ES_SYNC||window.ES_SYNC.phase!=='ready')) c.postMessage('sync'); }catch(e){} },20000); }   // only until the first complete download (es.dl); later checks cost one tiny request and happen at the start and at most every 10 minutes (sw.js)
 // a connection that comes back: check at once
 addEventListener('online',()=>{ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c) c.postMessage('sync'); }catch(e){} });
 
@@ -712,7 +729,7 @@ let CURR=null, CURR_ALL=null;
 const TAB_BOOK={read:'school',words:'school',quiz:'school',grammar:'school',workbook:'workbook',booklet:'booklet'};
 const SET_BOOK={book:'school',lesson:'school',bq:'school',workbook:'workbook',booklet:'booklet'};   // English AL sets: lesson = the Lesson tab, bq = Book's questions (both the school's own curriculum)
 function currPick(){ try{ const p=JSON.parse(localStorage.getItem('es.curr')||'null'); return p&&p.type?p:null; }catch(e){ return null; } }
-function currSave(p){ try{ localStorage.setItem('es.curr',JSON.stringify(p)); }catch(e){} }
+function currSave(p){ try{ localStorage.setItem('es.curr',JSON.stringify(p)); }catch(e){} if(typeof swNeed==='function') setTimeout(swNeed,0); }   // the device downloads the files of the chosen curriculum (lib.js swNeed)
 // the plan of a pick: {subjects:[ids], books:Set}. A private school = its base type + its own subjects and books.
 /* SCHOOLS THAT NEED PERMISSION (Ahmed 2026-11-19): the dashboard marks a school "needs permission" (settings schoolPerm[id], default = the school's own "perm" in curriculum.json).
    A student of such a school sees only the base curriculum (its ministry books) until the admin grants THAT student (children.sgrant on the server -> curr.grant = 1 on the device). */
@@ -1298,7 +1315,7 @@ function openSubjects(){ stopVoice(); if(restOk){ stopAll(); vStop(); clearMarks
    are swapped when the child changes, so the rest of the app keeps reading its usual keys. */
 const KID_KEYS=['zoom-stars','zoom-opened','zoom-last','zoom-vocab','es.unlocked','es.freeused'];   // es.freeused = the child's free picks (js/coins.js)
 const wlGet=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } };
-const wlSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+const wlSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} if(k==='es.kids'&&typeof swNeed==='function') setTimeout(swNeed,0); };
 const acct=()=>wlGet('es.account',null), kids=()=>wlGet('es.kids',[]), kidNow=()=>{ const id=wlGet('es.kid',null), K=kids(); return K.find(k=>k.id===id)||K[0]||null; };
 // the curriculum line of a pick, in Arabic (for the parent)
 function currLabel(p){ if(!p||!CURR) return ''; const sc=p.school&&CURR.schools.find(s=>s.id===p.school), ty=CURR.types.find(t=>t.id===p.type); return sc?sc.ar:ty?ty.ar:''; }

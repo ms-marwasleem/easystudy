@@ -13,6 +13,7 @@
    (the page / app switches with <html data-theme="name">). Default = no attribute = today's look.
    ===================================================================== */
 :root{
+  --ds-hl-1:#d9482b; --ds-hl-2:#2a7fd1; --ds-hl-3:#2e9e55; --ds-hl-4:#8e4bc2;   /* story bubble: word being spoken, one colour per word (dstory.css) */
   color-scheme:light;
 
   /* ---- 1. PALETTE ---- */
@@ -4571,6 +4572,9 @@ body.dear-on .dsb{max-width:68%}
 .dsnum .dsnt{transition:fill .15s}.dsnum{transform-box:fill-box;transform-origin:50% 100%;opacity:.55}.dsnum.hit{opacity:1;animation:dsnum .45s ease-out both}@keyframes dsnum{40%{transform:scale(1.35)}}
 .dsch.g-paint .dsarmF{animation:dspaint .3s ease-in-out 6 both}@keyframes dspaint{50%{transform:rotate(-9deg) translateX(5px)}}   /* Dino paints on the table (Kursbuch p32 ex1) */
 .dsx-run{transform-box:fill-box;animation:dsxrun .45s linear infinite}@keyframes dsxrun{0%{transform:translateX(14px);opacity:0}30%{opacity:1}100%{transform:translateX(-14px);opacity:0}}   /* speed lines while Jana runs */
+
+/* word-by-word teaching colours while a line is spoken (dsHiWords) */
+.dsb .alw.dshl{border-radius:.3em;padding:0 .12em;color:#fff;background:var(--ds-hl-1)}.dsb .alw.dshl2{background:var(--ds-hl-2)}.dsb .alw.dshl3{background:var(--ds-hl-3)}.dsb .alw.dshl4{background:var(--ds-hl-4)}
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -5888,4 +5892,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"0c742fc208"}
+:root{--app-build:"388429074a"}

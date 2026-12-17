@@ -3606,7 +3606,7 @@ function qxDStory(box,q,s,run){
     for(;i<items.length;){ if(!cur||cur.item!==items[i]) show(i,false); const sc=cur, bs=sc.item.beats;
       if(bi===0){ if(sc.item.sfx) playFile(R_Q(sc.item.sfx)).catch(()=>{}); await sleep(fresh?500:350); } if(t!==tok||!live()) return;
       for(;bi<bs.length;bi++){ const b=bs[bi]; if(b.m) Object.keys(b.m).forEach(w=>mood(sc,w,b.m[w])); if(b.g) Object.keys(b.g).forEach(w=>gest(sc,w,b.g[w])); showB(sc,bi,true); talk(b.who,true); if(b.cue) b.cue.at.forEach((ms,n)=>setTimeout(()=>{ if(t===tok) { const e=$$(b.cue.sel,sc.svg)[n]; if(e) e.classList.add('hit'); } },ms));
-        await qSound(R_Q(b.a),b.t); talk(b.who,false); if(t!==tok||!live()) return; await sleep(420); if(t!==tok||!live()) return; }
+        dsHiWords(sc.bubs[bi],R_Q(b.a),()=>t===tok); await qSound(R_Q(b.a),b.t); talk(b.who,false); if(t!==tok||!live()) return; await sleep(420); if(t!==tok||!live()) return; }
       await sleep(650+(sc.item.hold||0)); if(t!==tok||!live()) return; if(i+1<items.length){ i++; bi=0; } else break; }
     playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar(); }
   q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
@@ -3614,7 +3614,8 @@ function qxDStory(box,q,s,run){
   const retail=()=>{ if(!cur) return; const W=cur.el.clientWidth,H=cur.el.clientHeight; if(!W) return; const M=6;   // ONE layout for every bubble: inside the picture from the first frame, never overlapping (Arabic lines make them taller; if they cannot fit, the text shrinks a little)
     const place=()=>{ const placed=[]; cur.bubs.forEach((bb,n)=>{ if(bb.hidden) return; const a=cur.item.beats[n].at, w=bb.offsetWidth, h=bb.offsetHeight; let cx=a[0]/100*W, cy=a[1]/100*H; const clamp=()=>{ cx=Math.min(Math.max(cx,w/2+M),W-w/2-M); cy=Math.min(Math.max(cy,h/2+M),H-h/2-M); }; clamp();
         for(let g=0;g<4;g++) placed.forEach(p=>{ const dx=(w+p.w)/2+M-Math.abs(cx-p.cx), dy=(h+p.h)/2+M-Math.abs(cy-p.cy); if(dx>0&&dy>0){ const ny=cy>=p.cy?p.cy+(p.h+h)/2+M:p.cy-(p.h+h)/2-M, nx=cx>=p.cx?p.cx+(p.w+w)/2+M:p.cx-(p.w+w)/2-M, okY=ny-h/2>=M&&ny+h/2<=H-M, okX=nx-w/2>=M&&nx+w/2<=W-M; if(okY&&(!okX||dy<=dx)) cy=ny; else if(okX) cx=nx; else cy=cy>=p.cy?H-h/2-M:h/2+M; } });
-        clamp(); placed.push({cx,cy,w,h}); bb.style.left=cx+'px'; bb.style.top=cy+'px'; bb.style.maxWidth=''; });
+        clamp(); placed.forEach(p=>{ if(cur.item.beats[p.n].who===cur.item.beats[n].who) return; if(cx<p.cx-4&&cy<p.cy+Math.min(h,p.h)*.5){ const ny=p.cy+(p.h+h)/2+M; if(ny+h/2<=H*.5) cy=ny; } });   // reading order (Ahmed 2026-12-12): a LATER line never stands left of / above an earlier one of the other speaker: it moves below it
+        placed.push({cx,cy,w,h,n}); bb.style.left=cx+'px'; bb.style.top=cy+'px'; bb.style.maxWidth=cur.item.beats[n].w?cur.item.beats[n].w+'%':''; });
       return placed.some((p,i)=>placed.some((o,j)=>j<i&&Math.abs(p.cx-o.cx)<(p.w+o.w)/2&&Math.abs(p.cy-o.cy)<(p.h+o.h)/2)); };
     for(const k of [1,.92,.84,.76,.68,.6]){ cur.el.style.setProperty('--dsk',k); if(!place()) break; }
     cur.bubs.forEach((bb,n)=>{ if(bb._tail){ bb._tail.remove(); bb._tail=null; } if(!bb.hidden) tail(cur,cur.item.beats[n],bb); }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
@@ -3657,6 +3658,10 @@ for(let n=0;n<8;n++) DS_EX['kbody'+n]=dsImgRing('de-k8-koerper.jpg',600,200,388,
 const DS_PAIR_HOT=[[0,0,15.8,45.5],[16,0,15.5,45.5],[34,0,15.7,45.5],[68.2,0,15.4,45.5],[84,0,15.4,45.5],[0,56,14.9,43],[15.2,56,14.9,43],[32.6,56,15,43],[47.9,56,15,43],[65.2,56,14.8,43],[80.3,56,15,43]];   // Auge Augen Finger Ohr Ohren Hand Hände Bein Beine Arm Arme
 for(let n=0;n<11;n++) DS_EX['kpair'+n]=dsImgRing('de-k8-paare.jpg',600,184,392,4,36,DS_PAIR_HOT[n]);
 DS_EX.zmap=()=>`<g><path d="M-170,0 L170,0 L196,56 L-196,56Z" fill="#c98f4a" stroke="#8a5a22" stroke-width="3"/><rect x="-196" y="56" width="392" height="10" fill="#a9712d"/><g transform="matrix(1,-.1,.28,1,0,-4)"><image href="data/pics/de-k7-szene.jpg" x="-96" y="-124" width="192" height="154" preserveAspectRatio="none"/><rect x="-96" y="-124" width="192" height="154" fill="none" stroke="#fff" stroke-width="4"/></g></g>`;
+/* Word-by-word teaching colours (Ahmed 2026-12-12): while a bubble line is spoken each word of it lights in its own colour (--ds-hl-1..4), timed over the clip length by letters. */
+function dsHiWords(bub,src,alive){ const sp=[...bub.querySelectorAll('.dst .alw')]; if(!sp.length) return; sp.forEach(x=>x.classList.remove('dshl','dshl1','dshl2','dshl3','dshl4'));
+  const w=sp.map(x=>Math.max(2,x.textContent.length)), tot=w.reduce((a,b)=>a+b,0);
+  new Promise(res=>{ try{ const a=new Audio(); a.preload='metadata'; a.onloadedmetadata=()=>res(a.duration*1000||0); a.onerror=()=>res(0); a.src=src; }catch(e){ res(0); } setTimeout(()=>res(0),900); }).then(d=>{ d=d>200?d:sp.length*420; let at=d*.06; const span=d*.88; sp.forEach((x,k)=>{ const t0=at; at+=span*w[k]/tot; setTimeout(()=>{ if(!alive()) return; sp.forEach(y=>y.classList.remove('dshl','dshl1','dshl2','dshl3','dshl4')); x.classList.add('dshl','dshl'+(k%4+1)); },t0); }); setTimeout(()=>{ sp.forEach(y=>y.classList.remove('dshl','dshl1','dshl2','dshl3','dshl4')); },d+80); }); }
 QM.dstory={sheet:'box', own:1, noword:1, notsay:1, bulb:0, draw:qxDStory};
 
 // Kursbuch Modul 5 + 6 listening parts moved into the Lesson (Ahmed 2026-12-10): p32 ex1 (climb/paint/hop/run), p35 ex6 (the playground, the named apparatus is ringed), p37 ex2 (the four family cards, the named one is ringed)

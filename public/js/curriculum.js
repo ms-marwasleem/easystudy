@@ -7,7 +7,7 @@ let CURR=null, CURR_ALL=null;
 const TAB_BOOK={read:'school',words:'school',quiz:'school',grammar:'school',workbook:'workbook',booklet:'booklet'};
 const SET_BOOK={book:'school',lesson:'school',bq:'school',workbook:'workbook',booklet:'booklet'};   // English AL sets: lesson = the Lesson tab, bq = Book's questions (both the school's own curriculum)
 function currPick(){ try{ const p=JSON.parse(localStorage.getItem('es.curr')||'null'); return p&&p.type?p:null; }catch(e){ return null; } }
-function currSave(p){ try{ localStorage.setItem('es.curr',JSON.stringify(p)); }catch(e){} }
+function currSave(p){ try{ localStorage.setItem('es.curr',JSON.stringify(p)); }catch(e){} if(typeof swNeed==='function') setTimeout(swNeed,0); }   // the device downloads the files of the chosen curriculum (lib.js swNeed)
 // the plan of a pick: {subjects:[ids], books:Set}. A private school = its base type + its own subjects and books.
 /* SCHOOLS THAT NEED PERMISSION (Ahmed 2026-11-19): the dashboard marks a school "needs permission" (settings schoolPerm[id], default = the school's own "perm" in curriculum.json).
    A student of such a school sees only the base curriculum (its ministry books) until the admin grants THAT student (children.sgrant on the server -> curr.grant = 1 on the device). */

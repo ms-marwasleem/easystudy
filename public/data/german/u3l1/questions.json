@@ -1033,9 +1033,10 @@
        "t": "Ich mag Schokolade. La, la, la, la, la.",
        "a": "../../de-shared/q/ich-mag-schokolade-la-la-la-la-la.mp3",
        "at": [
-        62,
+        73,
         12
        ],
+       "w": 46,
        "m": {
         "girl": "joy",
         "dino": "joy"
@@ -1049,9 +1050,10 @@
        "t": "Magst du Schokolade? Ja, ja, ja, ja, ja.",
        "a": "../../de-shared/q/magst-du-schokolade-ja-ja-ja-ja-ja.mp3",
        "at": [
-        30,
+        27,
         13
        ],
+       "w": 46,
        "m": {
         "girl": "joy",
         "dino": "joy"
@@ -1081,9 +1083,10 @@
        "t": "Ich mag Eis und Pizza. La, la, la, la, la.",
        "a": "../../de-shared/q/ich-mag-eis-und-pizza-la-la-la-la-la.mp3",
        "at": [
-        30,
+        27,
         13
        ],
+       "w": 46,
        "m": {
         "girl": "joy",
         "dino": "joy"
@@ -1097,9 +1100,10 @@
        "t": "Magst du Eis und Pizza? Ja, ja, ja, ja, ja.",
        "a": "../../de-shared/q/magst-du-eis-und-pizza-ja-ja-ja-ja-ja.mp3",
        "at": [
-        62,
+        73,
         12
        ],
+       "w": 46,
        "m": {
         "girl": "joy",
         "dino": "joy"
@@ -1182,9 +1186,10 @@
        "t": "Ich mag Brot und Kuchen. La, la, la, la, la.",
        "a": "../../de-shared/q/ich-mag-brot-und-kuchen-la-la-la-la-la.mp3",
        "at": [
-        30,
+        27,
         13
        ],
+       "w": 46,
        "m": {
         "girl": "joy",
         "dino": "joy"
@@ -1198,9 +1203,10 @@
        "t": "Magst du Brot und Kuchen? Ja, ja, ja, ja, ja.",
        "a": "../../de-shared/q/magst-du-brot-und-kuchen-ja-ja-ja-ja-ja.mp3",
        "at": [
-        62,
+        73,
         12
        ],
+       "w": 46,
        "m": {
         "girl": "joy",
         "dino": "joy"
@@ -1765,13 +1771,13 @@
      "word": "Käse",
      "ask": "Wo ist Käse?",
      "askAudio": "../../de-shared/q/ask-d2ce56bcf0.mp3",
-     "scene": "../../pics/de-k3-kuehlschrank.jpg",
+     "scene": "../../pics/de-k3-ks-0.jpg",
      "hot": [
       [
-       0,
-       0,
-       49,
-       49
+       30,
+       52,
+       26,
+       36
       ]
      ]
     },
@@ -1779,13 +1785,13 @@
      "word": "Joghurt",
      "ask": "Wo ist Joghurt?",
      "askAudio": "../../de-shared/q/ask-2d1bc6f0d2.mp3",
-     "scene": "../../pics/de-k3-kuehlschrank.jpg",
+     "scene": "../../pics/de-k3-ks-1.jpg",
      "hot": [
       [
-       51,
-       0,
-       49,
-       49
+       52,
+       52,
+       30,
+       36
       ]
      ]
     },
@@ -1793,13 +1799,13 @@
      "word": "Spinnen",
      "ask": "Wo sind die Spinnen?",
      "askAudio": "../../de-shared/q/ask-9448611f59.mp3",
-     "scene": "../../pics/de-k3-kuehlschrank.jpg",
+     "scene": "../../pics/de-k3-ks-2.jpg",
      "hot": [
       [
-       0,
-       52,
-       100,
-       48
+       46,
+       70,
+       18,
+       28
       ]
      ]
     }

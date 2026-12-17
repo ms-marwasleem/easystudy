@@ -1,20 +1,23 @@
 /* THE APP ON THE DEVICE, WORKING WITH NO INTERNET — every request of the app passes here.   (rewritten 2026-11-28)
-   1. The whole app is kept on the device: page, design, code, every lesson file, picture and sound. sync.sh writes files.json (every file with a short
-      fingerprint) and version.json (the newest version). This file compares files.json with what the device already holds and downloads ONLY what is
+   1. The whole app is kept on the device: page, design, code, every lesson file, picture and sound. sync.sh writes files2.json (every file with a short
+      fingerprint) and version.json (the newest version). This file compares files2.json with what the device already holds and downloads ONLY what is
       missing or changed, in stages: (a) page + design + code + lesson files (small, kept as one whole new version at once, never half old/half new),
       (b) pictures, (c) sounds (the big part), (d) the library's replaced pictures/sounds. Progress is saved, so an interrupted download goes on where it stopped.
+   (2026-12-17) Sounds, pictures and fonts are kept in IndexedDB ('es-data'), only the app files in Cache Storage; only the files of the subjects the children on this device use
+      are downloaded (files2.json + tools/offline-groups.json; the page tells this file with the message {type:'need',list:[subjects]}); the check for a newer version is ONE tiny request
+      (version.json) and the big list is read only when the version or the subjects changed. The page shows the percentage from the 'es-sync' messages (bytes done / bytes total).
    2. Opening: a kept file is answered AT ONCE, nothing waits for the network. The check for a newer version runs quietly in the background on every open,
       on every screen change (page message 'nav'), when the connection comes back (sync event) and, where the browser allows it, periodically while the app is closed.
       When the newer version is complete on the device, the page is told and shows it on the home screen (lib.js appNav) without any loading screen.
       iPhone/iPad Safari cannot run anything while the app is closed: there the update happens the moment the app is opened next, in the background.
    3. A request never fails with an error from here: kept file, else network, else a plain 504 answer (a page request falls back to the kept app page).
    A local copy (no version.json, e.g. a preview) is never served from the device first: it always downloads, the kept copy is only for no internet.
-   Pictures from the library (Cloudflare Worker "easystudy-recorder", page pics.html): anything under data/ ending .png/.jpg/.webp is first looked up in the
-   picture library, which keeps the pictures Ahmed replaced, each under the file it replaces or an alias. The list is kept on the device; nothing waits for it. */
+   Pictures (2026-12-16): always the file shipped with the app, kept like every other file; the Worker's list of replaced pictures is no longer asked for.
+   Only the Worker's replaced SOUNDS (and the fonts) are still kept by libKeep. */
 const LIB = 'https://easystudy-recorder.marwasleem.workers.dev';
 const WORDS = /easywords/i.test(self.location.hostname);   // the Easy Words site (its own Worker) shows its own name and icon in notifications
 const SHELL = 'es-shell';   // the two start pages alone in a tiny cache: opening the app never searches the big file cache
-const FILES = 'es-files', STAGE = 'es-stage', EXT = 'es-ext', PICS = 'es-pics', LIBC = 'es-lib';
+const FILES = 'es-files', STAGE = 'es-stage', EXT = 'es-ext', LIBC = 'es-lib';
 const SCOPE = new URL(self.registration.scope).pathname;
 const at_ = p => new URL(p, self.registration.scope).href;
 const MEDIA = /\.(mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg|woff2?|ttf)$/i;
@@ -35,22 +38,40 @@ async function shellGet(pg) {
 }
 const PAGES = { '': HOME, 'index.html': 'index.html', 'index': 'index.html', 'words.html': 'words.html', 'words': 'words.html' };
 
+// ---------- 0b. sounds, pictures and the keeping-book in IndexedDB (2026-12-17, Ahmed) ----------
+// Why: every sound/picture used to sit in Cache Storage (17k entries) and WebKit reads the index of ALL of them whenever any cache is opened. Now only the app files (about 700) stay in
+// Cache Storage; the media (path -> bytes) and the list of what is kept live in one IndexedDB: 'm' media, 'h' path -> fingerprint of what is kept, 'k' small settings.
+let dbp = null;
+const data = () => dbp || (dbp = new Promise((ok, no) => {
+  const q = indexedDB.open('es-data', 1);
+  q.onupgradeneeded = () => { for (const n of ['m', 'h', 'k']) q.result.createObjectStore(n); };
+  q.onsuccess = () => { const d = q.result; d.onclose = d.onversionchange = () => { dbp = null; try { d.close(); } catch (e) {} }; ok(d); };
+  q.onerror = () => { dbp = null; no(q.error); };
+}));
+const tx = (names, mode, fn) => data().then(d => new Promise((ok, no) => { const t = d.transaction(names, mode); let r; try { r = fn(...[].concat(names).map(n => t.objectStore(n))); } catch (e) { return no(e); } t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }));
+const mGet = p => tx('m', 'readonly', s => s.get(p));
+const mPut = (p, b, t, h) => tx(['m', 'h'], 'readwrite', (m, hh) => { m.put({ b, t }, p); if (h) hh.put(h, p); });
+const hAll = () => data().then(d => new Promise((ok, no) => { const o = {}, q = d.transaction('h').objectStore('h').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { o[c.key] = c.value; c.continue(); } else ok(o); }; q.onerror = () => no(q.error); }));
+const hSet = (list, del) => tx('h', 'readwrite', s => { for (const [p, h] of list) s.put(h, p); for (const p of del || []) s.delete(p); });
+const mDrop = paths => tx(['m', 'h'], 'readwrite', (m, hh) => { for (const p of paths) { m.delete(p); hh.delete(p); } });
+
 // ---------- 1. keeping the app on the device ----------
 let ver = null, verReady = null, st = { phase: 'idle', done: 0, total: 0 };   // ver = {v} of the copy kept on the device; null = local copy / nothing kept yet
-async function meta(key, val) {
-  const c = await caches.open('es-meta');
-  if (val === undefined) { const r = await c.match(key); return r ? r.json() : null; }
-  await c.put(key, new Response(JSON.stringify(val)));
-}
+async function meta(key, val) { if (val === undefined) { const v = await tx('k', 'readonly', s => s.get(key)); return v === undefined ? null : v; } await tx('k', 'readwrite', s => s.put(val, key)); }
 const tell = m => self.clients.matchAll({ includeUncontrolled: true }).then(cs => cs.forEach(c => c.postMessage(m))).catch(() => {});
-function status(phase, done, total) { st = { phase, done, total }; tell({ type: 'es-sync', ...st }); }
+function status(phase, done, total) { st = { phase, done, total }; tell({ type: 'es-sync', ...st }); }   // done / total are BYTES (the page shows a percentage)
 function loadVer() { return verReady || (verReady = meta('app-ver').then(v => { ver = v; }).catch(() => {})); }
 const norm = async r => (r.redirected ? new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers }) : r);   // a page may not be answered with a redirect
-async function latest() {   // the newest published version + its list of files (null on a local copy or without internet)
+// the subjects the children on this device use (told by the page: message {need:[...]}); the device keeps the core files + those subjects' files, nothing else
+async function needSet() { return new Set((await meta('need')) || []); }
+const sig = (v, need) => v + '|' + [...need].sort().join(',');
+// one tiny request first: same version AND every file this device needs already kept = nothing else is asked for (no big list, no library calls)
+async function latest(need) {
   const r = await fetch(at_('version.json'), { cache: 'no-store' }); if (!r.ok) return null;
   const v = await r.json(); if (!v || !v.v) return null;
-  const f = await fetch(at_('files.json'), { cache: 'no-store' }); if (!f.ok) return null;
-  const files = await f.json(); if (!files || typeof files !== 'object') return null;
+  if ((await meta('ok-sig')) === sig(v.v, need)) return { v: v.v, same: true };
+  const f = await fetch(at_('files2.json'), { cache: 'no-store' }); if (!f.ok) return null;
+  const files = (await f.json()).f; if (!files || typeof files !== 'object') return null;
   return { v: v.v, files };
 }
 // a .json answered with a web page (a missing file on the host) must never be kept: it would make a lesson fail to load for good
@@ -61,54 +82,70 @@ async function getFile(p) {
   return r;
 }
 async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const x = list[i++]; try { await fn(x); } catch (e) {} } })); }
-let running = null, again = false, codeResolve = null;
+let running = null, again = false, codeResolve = null, lastRun = 0;
 const codeReady = new Promise(r => { codeResolve = r; });   // resolved when the app files (stage a) are in, or there is nothing to download
 function sync() {   // one run at a time; safe to call as often as wanted
   if (running) { again = true; return running; }   // asked again during a run: one more run right after it (a newer version may have been published meanwhile)
   running = (async () => {
-    await loadVer();
+    await loadVer(); lastRun = Date.now();
     if (!ver) await new Promise(r => setTimeout(r, 2500));   // nothing kept yet (first install / new design): the page's own files go first, the big download starts a moment later
-    let nv = null; try { nv = await latest(); } catch (e) {}
+    if (!ver && (await meta('need')) === null) for (let i = 0; i < 14; i++) { await new Promise(r => setTimeout(r, 500)); if ((await meta('need')) !== null) break; }   // first install: wait a moment until the page says which subjects (one download, one percentage)
+    const need = await needSet();
+    let nv = null; try { nv = await latest(need); } catch (e) {}
     if (!nv) { status('idle', 0, 0); return; }   // no internet / local copy: nothing to do now
-    const files = Object.fromEntries(Object.entries(nv.files).filter(([p]) => !/^splash\//.test(p))), have = (await meta('have')) || {};
+    if (nv.same) { status('ready', 1, 1); return; }
+    // the newest list is the only list: everything older is dropped, so several updates in a row = one jump to the newest
+    const all = nv.files, have = await hAll();
+    const wanted = p => { const g = all[p][2]; return !g || need.has(g); };
+    const files = Object.fromEntries(Object.keys(all).filter(wanted).map(p => [p, all[p][0]]));
     const code = Object.keys(files).filter(p => !MEDIA.test(p) && have[p] !== files[p]);
     const media = Object.keys(files).filter(p => MEDIA.test(p) && have[p] !== files[p]);
-    const total = code.length + media.length; let done = 0;
+    const size = p => all[p][1] || 0, total = [...code, ...media].reduce((a, p) => a + size(p), 0); let done = 0;
     // (a) code + lessons + pages: downloaded into a waiting room, then moved in at once
     if (code.length) {
       status('app', 0, total);
       const sc = await caches.open(STAGE), sh = (await meta('stage')) || {};
-      await pool(code.filter(p => sh[p] !== files[p]), 6, async p => { await sc.put(at_(p), await getFile(p)); sh[p] = files[p]; });
+      await pool(code.filter(p => sh[p] !== files[p]), 6, async p => { await sc.put(at_(p), await getFile(p)); sh[p] = files[p]; done += size(p); status('app', done, total); });
       await meta('stage', sh);
       if (code.some(p => sh[p] !== files[p])) { status('idle', 0, total); return; }   // something failed: the next run goes on from here
-      const fc = await caches.open(FILES);
-      for (const p of code) { const r = await sc.match(at_(p)); if (r) { await fc.put(at_(p), r); have[p] = files[p]; await sc.delete(at_(p)); } }
-      for (const p of Object.keys(have)) if (!(p in files)) { await fc.delete(at_(p)); delete have[p]; }   // files that no longer exist
+      const fc = await caches.open(FILES), put = [];
+      for (const p of code) { const r = await sc.match(at_(p)); if (r) { await fc.put(at_(p), r); put.push([p, files[p]]); await sc.delete(at_(p)); } }
+      const gone_ = Object.keys(have).filter(p => !(p in all) && !MEDIA.test(p));   // app files that no longer exist
+      for (const p of gone_) await fc.delete(at_(p));
+      await hSet(put, gone_);
       try { const sh2 = await caches.open(SHELL); for (const pg of ['index.html', 'words.html']) { const r = await fc.match(at_(pg)); if (r) { await shellPut(pg, r.clone()).catch(() => {}); await sh2.put(at_(pg), r); } } } catch (e) {}
-      await meta('stage', {}); await meta('have', have);
-      ver = { v: nv.v }; await meta('app-ver', ver); done += code.length;
+      await meta('stage', {});
+      ver = { v: nv.v }; await meta('app-ver', ver);
       tell({ type: 'es-updated', v: nv.v });
     } else if (!ver || ver.v !== nv.v) { ver = { v: nv.v }; await meta('app-ver', ver); }
     codeResolve();
     // (b) pictures, then (c) sounds: a sound/picture that changed is downloaded again, all others stay
-    const fc = await caches.open(FILES);
     const order = p => (/\.mp3|\.wav|\.ogg|\.m4a/i.test(p) ? 1 : 0);
     media.sort((a, b) => order(a) - order(b) || (a < b ? -1 : 1));
-    let since = 0;
     status('media', done, total);
-    await pool(media, 5, async p => {
-      await fc.put(at_(p), await norm(await getFile(p))); have[p] = files[p]; done++;
-      if (++since >= 50) { since = 0; await meta('have', have); status('media', done, total); }
+    let since = 0, failed = 0;
+    await pool(media, 6, async p => {
+      try { const r = await norm(await getFile(p)); await mPut(p, await r.arrayBuffer(), r.headers.get('content-type') || '', files[p]); }
+      catch (e) { failed++; throw e; }
+      done += size(p); if (++since >= 25) { since = 0; status('media', done, total); }
     });
-    await meta('have', have);
-    for (const p of Object.keys(have)) if (!(p in files)) { await fc.delete(at_(p)); delete have[p]; }
-    await meta('have', have);
-    // (d) what Ahmed replaced in the libraries (pictures + sounds): kept too, so they work with no internet
+    // what is no longer wanted (removed from the app, or a subject nobody on this device uses any more) is dropped from the device, only after the new files are in
+    if (!failed) {
+      const have2 = await hAll(), drop = Object.keys(have2).filter(p => MEDIA.test(p) && !(p in files));
+      if (drop.length) await mDrop(drop);
+      const dropC = Object.keys(have2).filter(p => !MEDIA.test(p) && p in all && !wanted(p));   // app files of a subject nobody on this device uses any more
+      if (dropC.length) { const fc2 = await caches.open(FILES); for (const p of dropC) await fc2.delete(at_(p)); await hSet([], dropC); }
+    }
+    // (d) what Ahmed replaced in the library (sounds + fonts): kept too, so they work with no internet
     status('library', done, total);
     try { await libKeep(); } catch (e) {}
-    status('ready', total, total);
+    if (!failed) { await meta('ok-sig', sig(nv.v, need)); await oldCaches(); status('ready', total, total); } else status('idle', done, total);
   })().catch(() => status('idle', 0, 0)).finally(() => { running = null; codeResolve(); if (again) { again = false; sync(); } });
   return running;
+}
+// the old big caches of earlier versions of this file (sounds/pictures used to live in 'es-files'): dropped once the new store is complete
+async function oldCaches() {
+  try { for (const n of ['es-meta', 'es-pics']) await caches.delete(n); if (!(await meta('old-media-gone'))) { const fc = await caches.open(FILES); for (const k of await fc.keys()) if (MEDIA.test(new URL(k.url).pathname)) await fc.delete(k); await meta('old-media-gone', 1); } } catch (e) {}
 }
 const FONTCSS = ['https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@600;800&family=Chewy&family=Luckiest+Guy&family=Bubblegum+Sans&family=Gochi+Hand&family=Noto+Naskh+Arabic:wght@400;700&display=swap',
   'https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;600;800&family=Luckiest+Guy&family=Noto+Naskh+Arabic:wght@400;700&display=swap'];
@@ -121,11 +158,6 @@ async function fontsKeep() {   // the Google fonts of both apps (the page asks f
 }
 async function libKeep() {
   try { await fontsKeep(); } catch (e) {}
-  await refresh(); const m = man || {};
-  const pc = await caches.open(PICS);
-  await pool(Object.entries(m).filter(([, x]) => x && !x.alias && x.ts), 4, async ([id, x]) => {
-    const u = `${LIB}/pub/p/${id}?v=${x.ts}`; if (await pc.match(u)) return; const r = await fetch(u); if (r.ok) await pc.put(u, r);
-  });
   const ac = await caches.open(LIBC);
   let act = null; try { const r = await fetch(LIB + '/pub/active', { cache: 'no-cache' }); if (r.ok) act = await r.json(); } catch (e) {}
   await pool(Object.entries(act || {}).filter(([, x]) => x && x.ts), 4, async ([id, x]) => {
@@ -142,7 +174,7 @@ async function ranged(req, hit) {
   return new Response(b.slice(s, e + 1), { status: 206, headers: { 'Content-Type': hit.headers.get('content-type') || 'application/octet-stream', 'Content-Range': `bytes ${s}-${e}/${n}`, 'Content-Length': String(e - s + 1), 'Accept-Ranges': 'bytes' } });
 }
 const gone = () => new Response('', { status: 504, statusText: 'Offline' });   // never an error thrown out of this file
-// a kept file at once; otherwise downloaded and kept. On a local copy: downloaded first, the kept one only when there is no internet
+// a kept app file at once; otherwise downloaded and kept. On a local copy: downloaded first, the kept one only when there is no internet
 async function keep(name, req, key) {
   await loadVer();
   const c = await caches.open(name), k = key || (typeof req === 'string' ? req : req.url.split('#')[0].split('?')[0]);
@@ -155,36 +187,18 @@ async function keep(name, req, key) {
     return r;
   } catch (e) { const h2 = await c.match(k); return h2 ? (typeof req === 'string' ? h2 : ranged(req, h2)) : gone(); }
 }
+// a sound / picture / font: from the IndexedDB store at once (no Cache Storage is opened); not kept yet = from the network, and kept for the next time
+async function media(req, rel) {
+  await loadVer();
+  if (ver) { try { const h = await mGet(rel); if (h) return ranged(req, new Response(h.b, { status: 200, headers: { 'Content-Type': h.t || 'application/octet-stream' } })); } catch (e) {} }
+  try {
+    const r = await norm(await fetch(req, { cache: 'no-cache' }));
+    if (ver && r.ok && r.status === 200 && !req.headers.get('range')) { const c = r.clone(); c.arrayBuffer().then(b => mPut(rel, b, c.headers.get('content-type') || '')).catch(() => {}); }
+    return r;
+  } catch (e) { return gone(); }
+}
 
-// ---------- 2. pictures from the library ----------
-let man = null, at = 0, pending = null;
-const idOf = p => p.replace(/[\/:]/g, '~');
-const EVERY = 60000;   // the list is asked for at most once a minute, and only after the child moved to another screen ('nav' message from the page)
-async function stored() { try { return await meta('pics-man'); } catch (e) { return null; } }
-function refresh() {   // one small request for the list of replaced pictures, in the background
-  if (pending) return pending;
-  pending = Promise.race([fetch(LIB + '/pub/pics', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }), new Promise((_, no) => setTimeout(no, 2500))])
-    .then(m => { man = m; meta('pics-man', m).catch(() => {}); }).catch(() => { if (!man) man = {}; }).finally(() => { at = Date.now(); pending = null; });
-  return pending;
-}
-async function sync_() {   // the saved list is used as is; no picture ever waits for the library
-  if (!man) { const s = await stored(); if (s) { man = s; at = 0; } }
-  if (!man) refresh();
-}
-async function pic(url) {   // picture bytes kept on the device per version; downloaded again only when its number changes
-  const c = await caches.open(PICS), hit = await c.match(url); if (hit) return hit;
-  const r = await fetch(url); if (r.ok) c.put(url, r.clone()).catch(() => {}); return r;
-}
-async function answer(req, path) {
-  await sync_();
-  let m = man && man[idOf(path)], p = path;
-  if (m && m.alias) { p = m.alias; m = man[idOf(p)]; if (m && m.alias) m = null; }   // one step only
-  if (m && !m.alias) {
-    try { const r = await pic(`${LIB}/pub/p/${idOf(p)}?v=${m.ts}`); if (r.ok) return r; } catch (e) {}
-  }
-  if (p !== path) return keep(FILES, new Request(at_('data/' + p.split('/').map(encodeURIComponent).join('/'))));   // alias of a shipped picture
-  return keep(FILES, req);
-}
+// ---------- 2. pictures: no library lookup any more (2026-12-16, Ahmed) — every picture is the file shipped with the app (data/pics, kept on the device like any file) ----------
 
 async function fresh(e) {   // answers 'new' (the newer app files are now on the device: the page reloads once) or 'same'
   const say = x => { try { if (e.ports[0]) e.ports[0].postMessage(x); } catch (_) {} };
@@ -199,8 +213,13 @@ async function fresh(e) {   // answers 'new' (the newer app files are now on the
   say('same');
 }
 self.addEventListener('message', e => {
-  if (e.data === 'nav') { if (Date.now() - at > EVERY) refresh(); e.waitUntil(sync()); }   // child moved to another screen
+  if (e.data === 'nav') { if (Date.now() - lastRun > 600000) e.waitUntil(sync()); }   // child moved to another screen: a quick look for a newer version at most every 10 minutes
   else if (e.data === 'sync') e.waitUntil(sync());
+  else if (e.data && e.data.type === 'need') e.waitUntil((async () => {   // the page says which subjects the children on this device use (also when the curriculum is changed in the settings)
+    const list = [...new Set((e.data.list || []).filter(x => typeof x === 'string'))].sort(), old = (await meta('need')) || [];
+    if (list.join() !== [...old].sort().join()) { await meta('need', list); await sync().catch(() => {}); }
+    else if (!running && st.phase !== 'ready') await sync().catch(() => {});
+  })());
   else if (e.data === 'fresh') e.waitUntil(fresh(e));   // the page is still behind its loading screen: is there a newer version? then it is fetched NOW so the app opens once, already new
   else if (e.data === 'status') { if (e.source) e.source.postMessage({ type: 'es-sync', ...st }); }
   else if (e.data === 'update') e.waitUntil(sync().catch(() => {}).finally(() => { if (e.ports[0]) e.ports[0].postMessage('ok'); }));
@@ -220,11 +239,10 @@ self.addEventListener('fetch', e => {
   }
   if (!u.pathname.startsWith(SCOPE)) return;
   const rel = decodeURIComponent(u.pathname.slice(SCOPE.length));
-  if (/^(version\.json|files\.json|media\.json|sw\.js)$/.test(rel)) return;   // always asked fresh
+  if (/^(version\.json|files2?\.json|media\.json|sw\.js)$/.test(rel)) return;   // always asked fresh
   if (/^admin(-words)?\.html$/.test(rel)) return;   // the dashboards are never answered from the kept copy (a copy kept once showed the OLD home-screen icon and page for good)
   if (/^api\//.test(rel)) return;   // server answers (settings, accounts, stats...) are never kept: a kept copy showed OLD dashboard settings after a save + refresh
-  const m = /^data\/(.+\.(?:png|jpe?g|webp))$/i.exec(rel);
-  if (m) { e.respondWith(answer(r, m[1]).catch(gone)); return; }
+  if (r.mode !== 'navigate' && MEDIA.test(rel)) { e.respondWith(media(r, rel).catch(gone)); return; }   // sounds, pictures, fonts: IndexedDB (section 0b)
   if (r.mode === 'navigate') {
     const pg = PAGES[rel];
     // opening the app: the kept page shows at once; the newer-version check is asked for by the page (message 'fresh') while its loading screen shows

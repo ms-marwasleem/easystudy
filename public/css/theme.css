@@ -11,6 +11,7 @@
    (the page / app switches with <html data-theme="name">). Default = no attribute = today's look.
    ===================================================================== */
 :root{
+  --ds-hl-1:#d9482b; --ds-hl-2:#2a7fd1; --ds-hl-3:#2e9e55; --ds-hl-4:#8e4bc2;   /* story bubble: word being spoken, one colour per word (dstory.css) */
   color-scheme:light;
 
   /* ---- 1. PALETTE ---- */

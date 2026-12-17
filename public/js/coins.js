@@ -304,7 +304,7 @@ function promoCheck(code){   // local check -> {p} or {err}
   const p=(ESET.promos||[]).find(x=>promoNorm(x.code)===c); if(ESET.promoOn===false||!p||p.on===false) return {err:'bad'};
   if(p.until&&new Date().toISOString().slice(0,10)>p.until) return {err:'old'};
   if(p.what==='all') return {err:'bad'};   // removed type (2026-11-20): use the term-subscription code
-  if(p.what!=='any'&&p.what!=='percent'&&p.what!=='term'&&!p.target) return {err:'bad'};
+  if(p.what!=='any'&&p.what!=='percent'&&p.what!=='term'&&p.what!=='month'&&!p.target) return {err:'bad'};
   const U=cGet('es.promoUses',{}), mine=cGet(freeKey()+'.promo',[]), n=U[c]||0;
   if(mine.includes(c)) return {err:'used'};
   if(p.uses!=='many'&&n>=1) return {err:'used'};
@@ -355,8 +355,8 @@ async function promoGo(code,id){
     apiTake(r); return {p:r.promo}; }
   const x=promoCheck(code); if(x.err) return x;
   if(x.p.what==='percent') return +x.p.pct>0&&+x.p.pct<=100?{pct:+x.p.pct}:{err:'bad'};
-  if(x.p.what==='term'){ if(!/^t[12]$/.test(x.p.term||'')) return {err:'bad'}; const k=kids().find(z=>z.id===coinChild()); if(!k) return {err:'bad'};
-    const key=subKey(k,x.p.term), rec={st:'active',at:Date.now(),trial:0,until:subEnd(Date.now()),price:0,ref:'code:'+x.c,seen:true,by:'promo',local:true}; subSave(k.id,key,rec); promoSpend(code); const w=wallet(); w.hist.push({k:'promo',id:'term:'+x.p.term,n:0,at:Date.now(),child:coinChild(),code:x.c}); walletSave(w); return {term:{key,until:rec.until}}; }
+  if(x.p.what==='term'||x.p.what==='month'){ const mo=x.p.what==='month'; if(!/^t[12]$/.test(x.p.term||'')) return {err:'bad'}; const k=kids().find(z=>z.id===coinChild()); if(!k) return {err:'bad'};
+    const key=subKey(k,x.p.term+(mo?'m':'')), rec={st:'active',at:Date.now(),trial:0,until:subEnd(Date.now(),mo),price:0,ref:'code:'+x.c,seen:true,by:'promo',local:true}; subSave(k.id,key,rec); promoSpend(code); const w=wallet(); w.hist.push({k:'promo',id:(mo?'month:':'term:')+x.p.term,n:0,at:Date.now(),child:coinChild(),code:x.c}); walletSave(w); return {term:{key,until:rec.until}}; }
   if(x.p.what==='any'){ if(!id) return {pick:true}; if(!promoPickable().some(g=>g.ls.some(l=>'l:'+l.id===id))) return {err:'bad'};
     const q={what:'lesson',target:id}; promoApply(q,x.c); return {p:q}; }
   promoApply(x.p,x.c); return {p:x.p}; }

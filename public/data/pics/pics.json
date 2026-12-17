@@ -4269,6 +4269,22 @@
    "from": "Ahmed Arabic picture sheets 2026-10-17 (deleted after cutting)",
    "kind": "cut"
   },
+  "clock-halfpast": {
+   "file": "clock-halfpast.png",
+   "tags": [],
+   "w": 480,
+   "h": 499,
+   "kind": "cut",
+   "cut": true
+  },
+  "clock-oclock": {
+   "file": "clock-oclock.png",
+   "tags": [],
+   "w": 480,
+   "h": 499,
+   "kind": "cut",
+   "cut": true
+  },
   "close": {
    "file": "close.png",
    "tags": [],
@@ -5071,32 +5087,32 @@
   "de-k1-sp-a": {
    "file": "de-k1-sp-a.jpg",
    "tags": [],
-   "w": 530,
-   "h": 322,
+   "w": 600,
+   "h": 431,
    "kind": "photo",
    "cut": false
   },
   "de-k1-sp-b": {
    "file": "de-k1-sp-b.jpg",
    "tags": [],
-   "w": 527,
-   "h": 322,
+   "w": 600,
+   "h": 431,
    "kind": "photo",
    "cut": false
   },
   "de-k1-sp-c": {
    "file": "de-k1-sp-c.jpg",
    "tags": [],
-   "w": 530,
-   "h": 329,
+   "w": 600,
+   "h": 431,
    "kind": "photo",
    "cut": false
   },
   "de-k1-sp-d": {
    "file": "de-k1-sp-d.jpg",
    "tags": [],
-   "w": 527,
-   "h": 329,
+   "w": 600,
+   "h": 431,
    "kind": "photo",
    "cut": false
   },
@@ -5196,6 +5212,30 @@
    "kind": "photo",
    "cut": false
   },
+  "de-k3-ks-0": {
+   "file": "de-k3-ks-0.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 431,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-ks-1": {
+   "file": "de-k3-ks-1.jpg",
+   "tags": [],
+   "w": 461,
+   "h": 534,
+   "kind": "photo",
+   "cut": false
+  },
+  "de-k3-ks-2": {
+   "file": "de-k3-ks-2.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 431,
+   "kind": "photo",
+   "cut": false
+  },
   "de-k3-kuehlschrank": {
    "file": "de-k3-kuehlschrank.jpg",
    "tags": [],
@@ -5223,7 +5263,7 @@
   "de-k4-spiel": {
    "file": "de-k4-spiel.jpg",
    "tags": [],
-   "w": 489,
+   "w": 413,
    "h": 600,
    "kind": "photo",
    "cut": false
@@ -5504,7 +5544,7 @@
    "file": "de-k8-finger3.jpg",
    "tags": [],
    "w": 600,
-   "h": 228,
+   "h": 142,
    "kind": "photo",
    "cut": false
   },
@@ -8203,6 +8243,38 @@
    "h": 480,
    "kind": "cut",
    "cut": true
+  },
+  "kid-friends": {
+   "file": "kid-friends.png",
+   "tags": [],
+   "w": 480,
+   "h": 477,
+   "kind": "cut",
+   "cut": true
+  },
+  "kid-goodbye": {
+   "file": "kid-goodbye.png",
+   "w": 480,
+   "h": 530,
+   "cut": true,
+   "tags": [
+    "en-ol",
+    "u1l1",
+    "vocab"
+   ],
+   "kind": "cut"
+  },
+  "kid-hello": {
+   "file": "kid-hello.png",
+   "w": 480,
+   "h": 790,
+   "cut": true,
+   "tags": [
+    "en-ol",
+    "u1l1",
+    "vocab"
+   ],
+   "kind": "cut"
   },
   "kids-line": {
    "file": "kids-line.png",
@@ -14789,30 +14861,6 @@
    "h": 480,
    "kind": "cut",
    "cut": true
-  },
-  "kid-hello": {
-   "file": "kid-hello.png",
-   "w": 480,
-   "h": 790,
-   "cut": true,
-   "tags": [
-    "en-ol",
-    "u1l1",
-    "vocab"
-   ],
-   "kind": "cut"
-  },
-  "kid-goodbye": {
-   "file": "kid-goodbye.png",
-   "w": 480,
-   "h": 530,
-   "cut": true,
-   "tags": [
-    "en-ol",
-    "u1l1",
-    "vocab"
-   ],
-   "kind": "cut"
   }
  }
 }

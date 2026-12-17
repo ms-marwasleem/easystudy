@@ -13,6 +13,7 @@
    (the page / app switches with <html data-theme="name">). Default = no attribute = today's look.
    ===================================================================== */
 :root{
+  --ds-hl-1:#d9482b; --ds-hl-2:#2a7fd1; --ds-hl-3:#2e9e55; --ds-hl-4:#8e4bc2;   /* story bubble: word being spoken, one colour per word (dstory.css) */
   color-scheme:light;
 
   /* ---- 1. PALETTE ---- */
@@ -4571,6 +4572,9 @@ body.dear-on .dsb{max-width:68%}
 .dsnum .dsnt{transition:fill .15s}.dsnum{transform-box:fill-box;transform-origin:50% 100%;opacity:.55}.dsnum.hit{opacity:1;animation:dsnum .45s ease-out both}@keyframes dsnum{40%{transform:scale(1.35)}}
 .dsch.g-paint .dsarmF{animation:dspaint .3s ease-in-out 6 both}@keyframes dspaint{50%{transform:rotate(-9deg) translateX(5px)}}   /* Dino paints on the table (Kursbuch p32 ex1) */
 .dsx-run{transform-box:fill-box;animation:dsxrun .45s linear infinite}@keyframes dsxrun{0%{transform:translateX(14px);opacity:0}30%{opacity:1}100%{transform:translateX(-14px);opacity:0}}   /* speed lines while Jana runs */
+
+/* word-by-word teaching colours while a line is spoken (dsHiWords) */
+.dsb .alw.dshl{border-radius:.3em;padding:0 .12em;color:#fff;background:var(--ds-hl-1)}.dsb .alw.dshl2{background:var(--ds-hl-2)}.dsb .alw.dshl3{background:var(--ds-hl-3)}.dsb .alw.dshl4{background:var(--ds-hl-4)}
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -6366,4 +6370,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(70%,16rem);min-height:0;padding-block:.2rem;line-height:1.1}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}
-:root{--app-build:"216d265aa7"}
+:root{--app-build:"21d766e281"}
