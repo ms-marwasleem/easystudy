@@ -447,7 +447,8 @@ function qLinkLines(){ const bd=$('.qlink'); if(!bd) return; $$('.qlj',bd).forEa
 function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._set, n=s.items.length;
   const wordsOnly=s.items.every(it=>!it.picSrc&&!it.wpicSrc);   // word-to-word joins (meaning / plural): in portrait two columns, so the words can be BIG with room for the dots (Ahmed 2026-11-09)
   const mx=Math.max(...s.items.map(it=>Math.max(it.word.length,(it.text2||'').length))), sent=!land&&s.items.some(it=>it.word.split(/\s+/).length>=3&&it.word.length>16);   // whole sentences do not fit side by side on a tall screen (Ahmed 2026-11-09)
-  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&(n>4||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly); bd.classList.toggle('wrapw',!wordsOnly&&s.items.some(it=>it.picSrc&&/\D/.test(it.word)&&it.word.length>=5));   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
+  const lpRows=innerWidth<600&&s.items.every(it=>it.picSrc&&(/^\S$/u.test(it.word)||/^\d+$/.test(it.word)||/cpic=1/.test(it.picSrc)));   /* letter-picture / number-picture / counting boards keep ROWS on a phone (Ahmed 2026-12-18); every other board with 4+ items = two columns */
+  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&((n>=4&&!lpRows)||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly); bd.classList.toggle('wrapw',!wordsOnly&&s.items.some(it=>it.picSrc&&/\D/.test(it.word)&&it.word.length>=5));   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
   const B=bd.getBoundingClientRect(), cols=bd.classList.contains('cols');
   const cw=cols?B.width*.4:(B.width-(n-1)*8)/n-14, rh=cols?B.height/n*.5:40;
   const gp=parseFloat(getComputedStyle(cols?bd:($('.qlw',bd)||bd)).columnGap)||0, colW=cols?(B.width-gp)/2:(B.width-(n-1)*gp)/n;   // the room one word box really has
@@ -472,6 +473,7 @@ function qLinkUnify(bd){ const cards=$$('.qlkp:not(.tx),.qlkw.pw',bd), ims=cards
    An OBJECT picture (transparent cut-out, shape, count picture) sits CENTRED with padding in a normal box; ALL object boxes of a board have ONE size (like the boxes of the other side), never a box hugging the object. */
 function qLinkScene(i){ if(i.dataset.sc!=null) return i.dataset.sc==='1'; let sc;
   if(/cpic=1/.test(i.src)) sc=false;
+  else if(/\.png(\?|#|$)/i.test((i.getAttribute('src')||'').split('#')[0])) sc=/(^|\/)sc-[^\/]*$/i.test((i.getAttribute('src')||'').split(/[?#]/)[0]);   /* png = cut-out / shape = OBJECT even when it fills its whole rectangle (door, notebook, blue rectangle); only sc-* captures are scenes (Ahmed 2026-12-18) */
   else try{ const W=24, H=Math.max(8,Math.min(96,Math.round(W*i.naturalHeight/i.naturalWidth))), c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(i,0,0,W,H); const d=x.getImageData(0,0,W,H).data; let n=0,t=0;
     for(let py=0;py<H;py++) for(let px=0;px<W;px++){ if(py&&py<H-1&&px&&px<W-1) continue; t++; if(d[(py*W+px)*4+3]>235) n++; } sc=n/t>.9; }
   catch(_){ sc=!/\.png(\?|$)/i.test(i.getAttribute('src')||''); }
@@ -486,6 +488,7 @@ function qLinkCell(bd,c){ const row=c.parentElement, cols=bd.classList.contains(
 function qLinkHug(bd,cards){ cards.forEach(c=>{ c.style.width=c.style.height=''; c.classList.remove('hug','obj'); delete c.dataset.hw; delete c.dataset.hh; const i=$('img',c); if(i){ i.style.removeProperty('width'); i.style.removeProperty('height'); } });
   const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, pad=Math.round(.5*rem), objs=[], scenes=[];
   cards.forEach(c=>{ const i=$('img',c); if(!i||!i.naturalWidth) return; (qLinkScene(i)?scenes:objs).push(c); });
+  if(objs.length&&scenes.length){ objs.push(...scenes); scenes.length=0; }   /* a board that MIXES objects / shapes with scene pictures: ALL tiles get the SAME white card, same size, picture centred (Ahmed 2026-12-18); a scenes-only board keeps card = picture */
   /* scenes: the card is exactly the picture */
   scenes.forEach(c=>{ const i=$('img',c), cl=qLinkCell(bd,c); if(!cl) return; const bw=parseFloat(getComputedStyle(c).borderTopWidth)||0, e=2*bw, {cw,ch}=cl, a=i.naturalWidth/i.naturalHeight;
     let w=Math.max(8,cw-e), h=w/a; if(h>ch-e){ h=Math.max(8,ch-e); w=h*a; } c.dataset.hw=Math.round(w+e); c.dataset.hh=Math.round(h+e); });

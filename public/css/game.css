@@ -315,7 +315,7 @@
 /* English AL too (Marwa 2026-11-06): the read sentence gets NO coloured box; only the WORD lights, colour only, transparent background */
 .alline.on{background:var(--game-on-bg);border-color:transparent}
 .alline .alw.lit,.alline .alw.rd,.alcloze .alw.lit{background:none;color:var(--story-now,var(--game-lit-text));text-shadow:none}
-.alprose .alw.lit,.alprose .alw.rd{background:none;color:var(--c-hint);text-shadow:0 0 .4em var(--c-hint)}
+.alprose .alw.lit,.alprose .alw.rd{background:var(--c-hint);color:var(--c-text);text-shadow:none;border-radius:var(--r-p4rem)}   /* the word being read: dark text on the yellow highlight (Ahmed 2026-12-18: text is never light) */
 /* no star on a single word (Marwa 2026-11-06): the star and the stars screen come only when the whole tab is done */
 .vthumb .vst{display:none}
 /* a question whose only question text is its header (e.g. "I say the sound of the letter...") gets the small speaker at the END of the header (Marwa 2026-11-06); questions with their own question line keep the speaker after that line */

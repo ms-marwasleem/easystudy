@@ -246,7 +246,7 @@ function invitePage(tried,after){
   $('.inv-back',o).addEventListener('click',()=>{ o.hidden=true; if(after) after(); });
   const cp=$('.inv-copy',o), rt=$('.inv-retry',o);
   if(cp) cp.addEventListener('click',async()=>{ const f=$('.inv-url',o), t=(CS().shareText||'')+' '+url; try{ await navigator.clipboard.writeText(t.trim()); }catch(e){ f.select(); try{ document.execCommand('copy'); }catch(x){} } $('.inv-ok',o).hidden=false; });
-  $$('[data-sh]',o).forEach(b=>b.addEventListener('click',()=>{ shareGo(b.dataset.sh); }));
+  $$('[data-sh]',o).forEach(b=>b.addEventListener('click',()=>{ if(typeof trackShare==='function') trackShare(); shareGo(b.dataset.sh); }));
   if(rt) rt.addEventListener('click',()=>invitePage(null,after));
   if(!tried) document.body.append(o); o.hidden=false; if(!tried) pop('.ac-card',{y:14});
   if(!ok&&!tried) inviteEnsure().then(g=>{ if(!o.hidden) invitePage('done',after); }); }
@@ -277,7 +277,7 @@ function lockTap(kind,item,cost,art,onOpen){
     if(sb) sb.addEventListener('click',()=>{ sb.hidden=true; ap.hidden=false; });
     $$('[data-sh]',p).forEach(b=>b.addEventListener('click',()=>{
       const txt=(CS().shareText||CS().appName||'EasyStudy')+(item.title?' — '+item.title:'');
-      shareArm(b.dataset.sh,{id:lid,onOpen},again); shareGo(b.dataset.sh,txt,shareLink()); }));
+      shareArm(b.dataset.sh,{id:lid,onOpen},again); if(typeof trackShare==='function') trackShare(); shareGo(b.dataset.sh,txt,shareLink()); }));
     $$('[data-sub]',p).forEach(b=>b.addEventListener('click',()=>parentGate(()=>{ coinClose(); subBuy(kid.id,b.dataset.sub,again,onOpen); }))); });
 }
 
@@ -315,7 +315,7 @@ function promoApply(p,c){ const id=promoKey(p), s=cGet(unlockKey(),[]); if(!s.in
   const mine=cGet(freeKey()+'.promo',[]); mine.push(c); cSet(freeKey()+'.promo',mine);
   const w=wallet(); w.hist.push({k:'promo',id,n:0,at:Date.now(),child:coinChild(),code:c}); walletSave(w); }
 const PROMO_ERR={empty:['اكتب الكود الأول','Type the code first'],bad:['الكود ده مش صحيح','This code is not valid'],old:['الكود ده انتهى','This code has expired'],
-  used:['الكود ده اتستخدم قبل كده','This code was already used'],full:['الكود ده خلص عدد مرات استخدامه','This code has no uses left'],net:['مفيش اتصال، جرّب تاني','No connection, try again']};
+  used:['الكود ده اتستخدم قبل كده','This code was already used'],full:['الكود ده خلص عدد مرات استخدامه','This code has no uses left'],net:['مفيش اتصال، جرّب تاني','No connection, try again'],'wrong-school':['الكود ده لمدرسة تانية','This code is for another school'],'not-yours':['مقدرناش نتأكد من الطالب، جرّب تاني','Could not check the student, try again'],slow:['محاولات كتير، جرّب بكرة','Too many tries, try tomorrow']};
 function promoLine(){ if(ESET.promoOn===false) return ''; return `<button type="button" class="cpromo" data-promo>${CT('عندك برومو كود؟','Have a promo code?')}</button>
   <form class="cpromof" hidden autocomplete="off"><input class="cpromoin" name="code" dir="ltr" inputmode="latin" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${CT('اكتب الكود','Type the code')}" aria-label="${CT('البرومو كود','Promo code')}">
   <button class="pill green cpromogo">${CT('فعّل','Use')}</button><p class="cpromoerr" role="alert" hidden></p></form>`; }
@@ -330,7 +330,7 @@ function promoWire(pp,onOpen,ctx){
       <p class="msg-text">${CT('الكود فتح لك:','The code opened:')}<br><b>${promoWhat(p)}</b></p><button class="pill green" data-pgo>${CT('يلا نذاكر','Let\'s go')}</button>`,
       q=>{ const go=()=>{ coinClose(); onOpen&&onOpen(); }; $('[data-pgo]',q).addEventListener('click',go); $('.popx',q).addEventListener('click',()=>onOpen&&onOpen()); }); };
   f.addEventListener('submit',async e=>{ e.preventDefault(); const code=inp.value; if(!promoNorm(code)) return bad('empty');
-    const go=$('.cpromogo',f); go.disabled=true; const r=await promoGo(code); go.disabled=false;
+    const go=$('.cpromogo',f); go.disabled=true; const r=await promoGo(code,undefined,ctx&&ctx.path,ctx&&ctx.child); go.disabled=false;
     if(r.err) return bad(r.err);
     if(r.pick) return promoPick(code,ok,onOpen);
     if(r.term){ coinClose(); if(typeof chime==='function') chime(3); if(typeof drawSubjects==='function'&&$('#subjects')&&!$('#subjects').hidden) drawSubjects();
@@ -343,10 +343,54 @@ function promoWire(pp,onOpen,ctx){
         q=>{ $('[data-pgo]',q).addEventListener('click',coinClose); }); }
     ok(r.p); });
 }
+/* «عندك كود؟» POPUP (Ahmed 2026-12-18). ONE popup (code field + «تفعيل») that reuses the promo-code flow above (promoWire / promoGo: same answers, same «اتفعّل» popups).
+   (a) after a sign-in / sign-up: shown when the student has no subscription AND lessons are locked (promoPickable), once per sign-in (sessionStorage es.codeAsk);
+   (b) registration / editing a student, languages curriculum: when the chosen school has a code group (server GET /school-codes/has?school=), the same popup asks for the code at that moment;
+   the student is not on the server yet then, so the code is kept (sessionStorage es.pendCode) and redeemed right after the student is saved (POST /school-code {child, code}: only school codes; «الكود ده لمدرسة تانية» when it is another school's). */
+function codeAskSoon(){ try{ sessionStorage.setItem('es.codeAsk','1'); }catch(e){} codeAskChain(0); }
+function codeHasLive(k){ try{ const A=typeof subAll==='function'?subAll():{}; return Object.values(A[k.id]||{}).some(r=>r&&r.st&&r.st!=='credit'&&typeof subLive==='function'&&subLive(r)); }catch(e){ return false; } }
+function codePop(o){   // o = {child, path, pre (kept code), auto (submit at once)}
+  coinPopPro(`<h2 class="outline">${CT('عندك كود؟','Have a code?')}</h2><p class="msg-text">${CT('اكتب الكود وفعّله','Type the code and activate it')}</p>
+    <button type="button" data-promo hidden></button>
+    <form class="cpromof cp-f" autocomplete="off"><input class="cpromoin" name="code" dir="ltr" inputmode="latin" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${CT('اكتب الكود','Type the code')}" aria-label="${CT('الكود','Code')}">
+    <button class="pill green cpromogo">${CT('تفعيل','Activate')}</button><p class="cpromoerr" role="alert" hidden></p></form>
+    <button type="button" class="pill cream cp-later">${CT('لاحقًا','Later')}</button>`,
+    p=>{ promoWire(p,()=>{ if(typeof drawSubjects==='function'&&$('#subjects')&&!$('#subjects').hidden) drawSubjects(); },{path:o.path,child:o.child});
+      $('.cp-later',p).addEventListener('click',coinClose); const inp=$('.cpromoin',p);
+      if(o.pre){ inp.value=o.pre; if(o.auto) setTimeout(()=>{ const f=$('.cp-f',p); if(f&&f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true})); },250); } else setTimeout(()=>inp.focus(),50); }); }
+async function codeAskChain(n){   // waits until the home page is showing and no other popup is open, then does what is waiting
+  let pend=null, ask=false; try{ pend=JSON.parse(sessionStorage.getItem('es.pendCode')||'null'); ask=sessionStorage.getItem('es.codeAsk')==='1'; }catch(e){}
+  if(pend&&!pend.kid) pend=null;   // the student is not saved yet: codePendSet() starts this again
+  if(!pend&&!ask) return;
+  const ready=()=>{ try{ const k=typeof kidNow==='function'&&kidNow(), sj=$('#subjects'), po=$('#coinPop'); return !!k&&sj&&!sj.hidden&&!(po&&!po.hidden)&&!$('.overlay:not([hidden]):not(#coinPop)'); }catch(e){ return false; } };
+  if(!ready()){ if(n<60) setTimeout(()=>codeAskChain(n+1),1500); return; }
+  if(pend){ try{ sessionStorage.removeItem('es.pendCode'); }catch(e){} if(!kids().some(k=>k.id===pend.kid)) return;
+    await new Promise(r=>setTimeout(r,1200)); return codePop({child:pend.kid,path:'/school-code',pre:pend.code,auto:true}); }
+  try{ sessionStorage.removeItem('es.codeAsk'); }catch(e){}
+  try{ if(ESET.promoOn===false||!API()) return; const k=kidNow(); if(!k||codeHasLive(k)) return;
+    if(typeof subSync==='function') await subSync();
+    if(codeHasLive(k)||!promoPickable().length) return; }catch(e){ return; }
+  codePop({child:k0()}); }
+const k0=()=>{ const k=typeof kidNow==='function'&&kidNow(); return k?k.id:undefined; };
+// registration / edit student: the chosen school has codes -> ask for the code now (kept until the student is saved)
+async function codeSchoolAsk(school,kidId){
+  try{ if(!API()||!school) return; const r=await fetch(API()+'/school-codes/has?school='+encodeURIComponent(school)).then(x=>x.json()).catch(()=>null); if(!r||!r.has) return;
+    coinPopPro(`<h2 class="outline">${CT('عندك كود؟','Have a code?')}</h2><p class="msg-text">${CT('اكتب كود المدرسة، وهيتفعّل بعد ما تكمّل التسجيل','Type the school code; it is activated when you finish signing up')}</p>
+      <form class="cpromof cp-f" autocomplete="off"><input class="cpromoin" name="code" dir="ltr" inputmode="latin" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${CT('اكتب الكود','Type the code')}" aria-label="${CT('الكود','Code')}">
+      <button class="pill green cpromogo">${CT('تفعيل','Activate')}</button><p class="cpromoerr" role="alert" hidden></p></form>
+      <button type="button" class="pill cream cp-later">${CT('لاحقًا','Later')}</button>`,
+      p=>{ const f=$('.cp-f',p), inp=$('.cpromoin',p); $('.cp-later',p).addEventListener('click',coinClose); setTimeout(()=>inp.focus(),50);
+        f.addEventListener('submit',e=>{ e.preventDefault(); const c=promoNorm(inp.value), er=$('.cpromoerr',p);
+          if(!c){ er.textContent=CT(...PROMO_ERR.empty); er.hidden=false; inp.classList.add('bad'); return; }
+          try{ sessionStorage.setItem('es.pendCode',JSON.stringify({code:c,school,kid:kidId||''})); }catch(x){}
+          f.hidden=true; $('.msg-text',p).textContent=CT('تمام، هنفعّل الكود بعد ما تحفظ بيانات الطالب','Done. The code is activated after you save the student'); $('.cp-later',p).textContent=CT('تمام','OK'); }); }); }catch(e){} }
+// the student was saved: the kept code now has a student to open
+function codePendSet(kidId){ try{ const p=JSON.parse(sessionStorage.getItem('es.pendCode')||'null'); if(!p) return; p.kid=kidId; sessionStorage.setItem('es.pendCode',JSON.stringify(p)); codeAskChain(0); }catch(e){} }
+codeAskChain(0);
 // one try of a code: {err} | {pick:true} (an "any lesson" code: the user must choose the lesson, nothing is used yet) | {pct:N} (percent off a subscription, nothing used yet) | {p} (opened)
-async function promoGo(code,id){
+async function promoGo(code,id,path,child){   // path '/school-code' = the school-code popup (only school codes); child = another student than the active one
   if(API()){
-    const r=await fetch(API()+'/promo',{method:'POST',headers:{'Content-Type':'application/json',...(window.ACCOUNT&&ACCOUNT.token?{Authorization:'Bearer '+ACCOUNT.token}:{})},body:JSON.stringify({child:coinChild(),code,...(id?{id}:{})})})
+    const r=await fetch(API()+(path||'/promo'),{method:'POST',headers:{'Content-Type':'application/json',...(window.ACCOUNT&&ACCOUNT.token?{Authorization:'Bearer '+ACCOUNT.token}:{})},body:JSON.stringify({child:child||coinChild(),code,...(id?{id}:{})})})
       .then(x=>x.json()).catch(()=>({error:'net'}));
     if(!r||!r.ok) return {err:r&&PROMO_ERR[r.error]?r.error:r&&r.error==='net'?'net':'bad'};
     if(r.pick) return {pick:true};

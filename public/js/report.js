@@ -22,8 +22,9 @@ function rpCtx(){
     const m=X.lesson; if(m){ c.lesson=m.folder||m.id; c.unit=m.unit; } return c; }
   if(!LESSON) return c;
   const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id)||{};
-  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab;
-  if(inQ()&&typeof qz!=='undefined'&&qz.list[qz.i]){ const s=qz.list[qz.i].set; c.book=qz.src; c.page=s.page; c.ex=s.ex; c.part=s.part||s.model||''; c.qi=qz.i+1; c.qn=qz.list.length; c.qtype=s.type; c.task=String(s.task||'').slice(0,120); }
+  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab; try{ if(typeof tabName==='function') c.tabName=tabName(tab)||''; }catch(e){}   // the tab's name in THIS subject (math: هيا نتدرب / Exercise) for the dashboard header; c.go = the deep link (js/deeplink.js)
+  c.go=[SUBJECT?SUBJECT.id:'',m.folder||'',tab].join('/');
+  if(inQ()&&typeof qz!=='undefined'&&qz.list[qz.i]){ const s=qz.list[qz.i].set; c.book=qz.src; c.page=s.page; c.ex=s.ex; c.part=s.part||s.model||''; c.qi=qz.i+1; c.qn=qz.list.length; { const g=qGrp(s), L=qz.list.filter(q=>qGrp(q.set)===g); c.qp=L.indexOf(qz.list[qz.i])+1; c.qpn=L.length; }   /* qi/qn = place in the WHOLE tab list (old reports); qp/qpn = place inside this exercise = the stars the child sees (2026-12-18: «3 of 3» was the tab total) */ if(s.page!=null&&s.page!=='') c.go+='/p'+s.page; c.qtype=s.type; c.task=String(s.task||'').slice(0,120); }
   else if(tab==='words'&&LESSON.vocab&&LESSON.vocab[vs.i]){ c.wordNo=vs.i+1; c.word=LESSON.vocab[vs.i].word; const ps=m.pages&&[].concat(m.pages.words||[]); if(ps&&ps.length) c.page=ps[0]; }
   else if(tab==='read'){ const ps=m.pages&&[].concat(m.pages.read||[]); if(ps&&ps.length){ const pn=LESSON.pageNums||ps; c.page=nPages()>1?pn[Math.min(rd.page-1,pn.length-1)]:ps[0]; } if(nPages()>1) c.readPage=rd.page; }
   return c;
@@ -32,10 +33,10 @@ function rpCtx(){
 function rpLine(c){ const t=rpT(), n=v=>isAr()?num(v):v, out=[];
   if(c.subjectName) out.push(c.subjectName);
   if(c.unit!=null&&c.unit!=='') out.push(t.unit+' '+n(c.unit)); if(c.lessonNo!=null&&c.lessonNo!=='') out.push(t.lesson+' '+n(c.lessonNo));
-  if(c.tab) out.push(t.tab[c.tab]||c.tab);
+  if(c.tab) out.push(c.tabName||t.tab[c.tab]||c.tab);
   if(c.title) out.push(c.title);
   if(c.page!=null&&c.page!=='') out.push(t.page+' '+n(c.page));
-  if(c.ex!=null&&c.ex!=='') out.push(t.q+' '+n(c.ex)); else if(c.qi) out.push(t.q+' #'+n(c.qi));
+  if(c.ex!=null&&c.ex!=='') out.push(t.q+' '+n(c.ex)); else if(c.qp) out.push(t.q+' #'+n(c.qp)+(c.qpn>1?' / '+n(c.qpn):'')); else if(c.qi) out.push(t.q+' #'+n(c.qi));
   if(c.word) out.push(t.word+' '+c.word);
   if(c.part&&c.tab==='exam') out.push(c.part);
   return out.join(' — '); }

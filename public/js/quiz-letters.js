@@ -34,6 +34,8 @@ async function qxWin(target,q,ms=1500,teach){ if(qz.busy) return; qz.busy=true; 
   const t0=Date.now(); await Promise.race([Promise.resolve(qSay()).catch(()=>{}),new Promise(r=>setTimeout(r,15000))]);
   return qAdvance(run,Math.max(900,ms-(Date.now()-t0)),teach); }
 function qxLetters(word){ return glyphs(word); }
+// a letter tile of a JOINED word (mad / split): a zero-width joiner on each side where it joins its neighbour keeps the shape AND stops lam+alef (لا لأ لإ لآ) from fusing into ONE glyph (the 2nd letter was an empty, undraggable tile: Ahmed 2026-12-18, item 21); same rule as wsFill
+const qxJz=(gs,i)=>{ const NOJ='ءآأإاةدذرزوؤ', j=(a,b)=>{ if(!a||!b||a===' '||b===' ') return false; const x=arBase(a); return !!x&&!NOJ.includes(x[0])&&!!arBase(b); }; return /[\u0600-\u06FF]/.test(gs[i])?(j(gs[i-1],gs[i])?'\u200d':'')+gs[i]+(j(gs[i],gs[i+1])?'\u200d':''):gs[i]; };
 
 function qxPosition(box,q,s,run){
   const gs=qxLetters(q.word), row=el('div','qxcircles'); row.style.setProperty('--n',gs.length);   // the circles share the width, so a long word stays inside the screen
@@ -55,6 +57,9 @@ function qxVowel(box,q,s,run){
       qxVowelSay(c,run).then(()=>{ if(run===qz.run&&inQ()) qxWin(b,q); }); }); row.append(b); });
   box.append(row);
 }
+// one row that must NEVER break into two lines (word analysis): the font shrinks until the whole row fits its box (Ahmed 2026-12-18)
+function qxOneLine(e,box){ const fit=()=>{ if(!e.isConnected||!box.clientWidth) return; e.style.fontSize=''; e.style.width='max-content'; e.style.maxWidth='none'; const lim=Math.min(box.clientWidth*.86,40*16); let fs=parseFloat(getComputedStyle(e).fontSize); for(let k=0;k<60&&e.offsetWidth>lim&&fs>9;k++){ fs-=1; e.style.fontSize=fs+'px'; } };
+  new ResizeObserver(()=>{ clearTimeout(e._f); e._f=setTimeout(fit,30); }).observe(box); requestAnimationFrame(fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); }
 // the word (or sentence) as hidden letters with their places underlined; spaces are not letters
 function qxWordEl(word,chips,faint,ltr,gaps){ const gs=glyphs(word);   // THE word component (js/wordslots.js); ltr: an English word inside any subject
   const cnt=(chips||[]).map(c=>glyphs(c).length), ok=cnt.length>1&&cnt.reduce((a,c)=>a+c,0)===gs.length;   // grouped per syllable when the chips match the word
@@ -104,6 +109,7 @@ function qxArrange(box,q,s,run){
   if(q.split&&!WS){ box.append(el('b','qxw qxshow',q.word)); wd.classList.add('qxsplit'); }   // words: the tiles are whole words of a sentence
   if(WS){ (CH||q.word.split(' ')).forEach(w=>wd.append(el('span','lt hid',w))); }
   line.append(wd); box.append(line);
+  if(q.split&&!WS){ $$('.wsg',wd).forEach((g,k)=>{ if(k) g.before(el('span','qxsl','/')); }); qxOneLine(wd,box); }   // word analysis: a slash between the parts and the WHOLE row on ONE line (Ahmed 2026-12-18, item 12)
   const gs=CH||(WS?q.word.split(' '):qxLetters(q.word).filter(g=>g!==' ')), tg=(!WS&&q.scr)?qxLetters(q.scr).filter(g=>g!==' '):gs;   // q.scr = the letters already scrambled by the book
   let ord=tg.map((g,k)=>k); if(tg===gs) for(let t=0;t<30;t++){ ord.sort(()=>Math.random()-.5); if(gs.length<2||ord.some((v,k)=>v!==k)) break; }
   const tiles=el('div','qxtiles'); box.append(tiles);
@@ -131,7 +137,7 @@ function qxOrder(box,q,s,run){ if(q.img&&!$('.qxpic',box)) box.prepend(el('div',
 
 function qxMad(box,q,s,run){
   const gs=qxLetters(q.word), want=[gs[q.mad],gs[q.mm]], labels=s.labels||['',''];
-  const word=el('b','qxjoin'), line=el('div','qxline'); gs.forEach(g=>{ const t=el('span','qxl',g); t.dataset.g=g; word.append(t); });   // the word written joined (letters side by side keep joining); every letter can be dragged out of it
+  const word=el('b','qxjoin'), line=el('div','qxline'); gs.forEach((g,i)=>{ const t=el('span','qxl',qxJz(gs,i)); t.dataset.g=g; word.append(t); });   // the word written joined (letters side by side keep joining); every letter can be dragged out of it
   word.style.setProperty('--n',gs.length); line.append(word); box.append(line);
   const slots=el('div','qxslots'); box.append(slots);
   const sl=want.map((g,k)=>{ const d=el('div','qxslot'); d.innerHTML=`<b class="qxsg"></b><small>${labels[k]||''}</small>`; slots.append(d); return d; });
@@ -275,7 +281,7 @@ function qxPuzzle(box,q,s,run){   // Ahmed 2026-12-04: the ONE shared engine (js
     whole:()=>{ vStop(); q.solved=true; return qSound(q.audio?R_Q(q.audio):null,q.word); },
     alive:()=>run===qz.run&&inQ(), done:()=>qStar() });
 }
-QM.puzzle={sheet:'box', noword:1, bulb:0, draw:qxPuzzle};
+QM.puzzle={sheet:'box', noword:1, draw:qxPuzzle, help:(q,w)=>$$('.qxpp:not(.in):not(.gone)',w).slice(0,1)};   // Help (every type has one, Ahmed 2026-12-18): the next loose piece lights
 // face = the book's "draw the missing parts of the face" (Marwa 2026-11-02: drag-and-drop with the book's own pictures): the face (its dotted places show where parts go) stands on one side, the loose parts lie on the other.
 // The child drags each part to ITS place on the face (it snaps; a wrong place goes back), tapping a part says its name. When all are placed the star comes. Dragging never moves the page (board is data-noswipe).
 // item: {word (the face's name), face: picture, parts: [{pic, x, y (centre of its place, % of the face), w (its width, % of the face), word?, audio?}]}
@@ -317,7 +323,7 @@ function qxFace(box,q,s,run){
   bd.addEventListener('pointerup',up); bd.addEventListener('pointercancel',up);
   box._after=()=>layout(); fi.addEventListener('load',layout); P.forEach(p=>p.e.addEventListener('load',layout)); requestAnimationFrame(layout); new ResizeObserver(layout).observe(bd);
 }
-QM.face={sheet:'box', noword:1, bulb:0, draw:qxFace};
+QM.face={sheet:'box', noword:1, draw:qxFace, help:(q,w)=>$$('.qxfp:not(.in)',w).slice(0,1)};   // Help: the next loose part lights
 /* "colour the table" (Math 6-1 and every data / graph question): ONE question with the real TABLE drawn here - a column per kind, 10 empty boxes each, the name under it - and the picture beside it.
    The child taps the next box from the BOTTOM up in each column until its count is right (tap the top coloured box again to take it back). Arabic: picture on the right, first column on the right.
    Data: set {"type":"colour","table":true,"items":[{"word","num","total","off","on","pic"}]}. */
@@ -356,7 +362,9 @@ function qxColour(box,q,s,run){
     if(cnt()>=q.num){ c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); return; }
     c.dataset.on=1; c.src=R_Q(q.on); if(cnt()===q.num) finish(); }));
 }
-QM.colour={sheet:'box', noword:1, bulb:0, draw:qxColour};
+QM.colour={sheet:'box', noword:1, draw:qxColour, help:(q,w)=>{   // Help: the next box to colour lights (table: next box from the bottom of the first column that is not complete)
+  if(q.table){ const cols=$$('.qxtc',w); for(let k=0;k<cols.length;k++){ const it=q.items[k], cs=$$('.qxtcell',cols[k]), n=cs.filter(c=>c.dataset.on==='1').length; if(it&&n<it.num) return [cs[it.total-1-n]]; } return []; }
+  const cs=$$('.qxcs',w), n=cs.filter(c=>c.dataset.on==='1').length; return n<q.num?cs.filter(c=>c.dataset.on!=='1').slice(0,1):[]; }};
 
 QM.position={sheet:'box', draw:qxPosition, help:(q,w)=>[$$('.qxc',w)[q.at]]};
 QM.vowel={sheet:'box', draw:qxVowel, help:(q,w)=>$$('.qxchoices .qlet',w).filter(b=>b.textContent===q.answer)};
@@ -433,7 +441,13 @@ function qxBuild(box,q,s,run){
     if(!put(d.t.dataset.g,p)) qxBad(d.t); };
   bank.addEventListener('pointerup',end); bank.addEventListener('pointercancel',end);
 }
-QM.build={sheet:'box', noword:1, bulb:0, draw:qxBuild};
+QM.build={sheet:'box', noword:1, draw:qxBuild, help:(q,w)=>{   // Help: the next letter tile that the first unfinished place needs (a place that holds a wrong start: its × button lights)
+  const key=t=>(t||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا'), pl=$$('.qxbp',w), PW=q.pics&&q.picWords&&q.pics.length, tiles=$$('.qxbank .qxtile',w);
+  const open=pl.filter(d=>!d.classList.contains('got')); if(!open.length) return []; const d=open[0], cur=key($('.qxbw',d).textContent);
+  const done=pl.filter(x=>x.classList.contains('got')).map(x=>key($('.qxbw',x).textContent));
+  const cands=PW?(q.picWords[pl.indexOf(d)]||[]).map(key):(q.words||[]).map(key).filter(k=>!done.includes(k));
+  const c=cands.find(k=>k.startsWith(cur)&&k.length>cur.length); if(!c) return cur?[$('.qxbx',d)].filter(Boolean):[];
+  return tiles.filter(t=>key(t.dataset.g)===c[cur.length]).slice(0,1); }};
 /* ring     = "listen and CIRCLE THE LETTER inside the word" (booklet ex 11): the word stands whole (joined letters, THE word component); the child taps a letter of it, and a right one gets a circle drawn round it. Every place of the letter must be circled (a word with the letter twice needs both). A wrong letter shakes.
    (Circle the WHOLE word that has the letter = type `circle`; circle the LETTER inside one word = this one.)
    item: {word:"تُوت", letter:"ت" (marks ignored), audio} */
@@ -471,11 +485,11 @@ QM.ringword={sheet:'box', noword:1, draw:qxRingWord, help:(q,w)=>$$('.qxcw',w).f
    item: {word:"كِتَاب", parts:["كِ","تَا","ب"]}  (the parts joined = the word; one letter = a letter + its marks) */
 function qxSplit(box,q,s,run){
   const GL=/[^ً-ْٰـ][ً-ْٰـ]*/g, letters=q.word.match(GL)||[];
-  const bank=el('b','qxjoin qxsword'), line=el('div','qxline'); letters.forEach(g=>{ const t=el('span','qxl',g); t.dataset.g=g; bank.append(t); });   // the word written joined; every letter can be dragged out of it
+  const bank=el('b','qxjoin qxsword'), line=el('div','qxline'); letters.forEach((g,i)=>{ const t=el('span','qxl',qxJz(letters,i)); t.dataset.g=g; bank.append(t); });   // the word written joined; every letter can be dragged out of it
   bank.style.setProperty('--n',letters.length); line.append(bank);
   const row=el('div','qxsplit'), P=[];
   q.parts.forEach((pt,k)=>{ if(k) row.append(el('span','qxsl','/')); const g=pt.match(GL)||[], d=el('div','qxsy'), cells=g.map(()=>{ const c=el('span','qxbc'); d.append(c); return c; }); row.append(d); P.push({d,g,cells,n:0}); });
-  box.append(line,row);
+  box.append(line,row); qxOneLine(row,box);
   const total=P.reduce((a,p)=>a+p.g.length,0); let filled=0;
   const put=(t,p)=>{ if(!p||qz.busy||t.classList.contains('used')) return false; if(p.n>=p.g.length||p.g[p.n]!==t.dataset.g) return false;
     const c=p.cells[p.n++]; c.textContent=t.dataset.g; c.classList.add('on'); t.classList.add('used'); blip(520+filled*50,.05); filled++;
@@ -494,7 +508,8 @@ function qxSplit(box,q,s,run){
     if(!put(d.t,p)) qxBad(d.t); };
   bank.addEventListener('pointerup',end); bank.addEventListener('pointercancel',end);
 }
-QM.split={sheet:'box', noword:1, bulb:0, draw:qxSplit};
+QM.split={sheet:'box', noword:1, draw:qxSplit, help:(q,w)=>{   // Help: the letter the next empty box needs lights in the word
+  const GL=/[^ً-ْٰـ][ً-ْٰـ]*/g, grp=$$('.qxsy',w); for(let k=0;k<grp.length;k++){ const cs=$$('.qxbc',grp[k]), n=cs.filter(c=>c.classList.contains('on')).length; if(n<cs.length){ const g=(q.parts[k].match(GL)||[])[n]; return $$('.qxsword .qxl:not(.used)',w).filter(t=>t.dataset.g===g).slice(0,1); } } return []; }};
 
 /* ---- Booklet / Kursbuch types tap, draw, paint (German; exactly as printed in the book) ----
    They are NOT a second renderer and NOT a "box" page: each one rides the ONE question frame of `choice` (frame:'choice' -> data-type="choice": header row + label,
@@ -543,6 +558,6 @@ function qxPaint(play,ans,q){
     const c=g.firstChild; c.style.fill=P[i].col; g.classList.add('got'); blip(560+i*40,.05); i++;
     if(i>=n){ q.solved=true; line.textContent=''; qxWin(pic,q,1800); } else setTimeout(()=>{ if(run!==qz.run) return; show(); if(q.askAudio) qSound(R_Q(q.askAudio),q.ask); },350); }));
 }
-QM.tap={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxTap, help:(q,w)=>[$('.qpic.one',w)]};
-QM.draw={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxDraw, help:(q,w)=>[$('.qpic.one',w)]};
-QM.paint={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxPaint, help:(q,w)=>$$('.qxpg:not(.got)',w).slice(0,1)};
+QM.tap={sheet:'word', frame:'choice', word:()=>'', draw:qxTap, help:(q,w)=>[$('.qpic.one',w)]};
+QM.draw={sheet:'word', frame:'choice', word:()=>'', draw:qxDraw, help:(q,w)=>[$('.qpic.one',w)]};
+QM.paint={sheet:'word', frame:'choice', word:()=>'', draw:qxPaint, help:(q,w)=>$$('.qxpg:not(.got)',w).slice(0,1)};

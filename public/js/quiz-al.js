@@ -38,7 +38,8 @@ function alExplain(box,q,s,run){
   const heard=k=>{ got.add(k); if(need.size&&[...need].every(x=>got.has(x))) done(); };
   const lightT=[]; const clearLit=()=>{ lightT.forEach(clearTimeout); lightT.length=0; $$('.alw.rd',tx).forEach(x=>x.classList.remove('rd')); };
   // the words of a line light up one by one while it is read (share of the line's length; the sound's own length from the playing buffer)
-  const lightLine=async(row,pr)=>{ const ws=$$('.alw',row); let d=0; for(let i=0;i<25&&!d;i++){ await new Promise(z=>setTimeout(z,24)); if(vs.src&&vs.src.buffer) d=vs.src.buffer.duration; }
+  const lightLine=async(row,pr)=>{ if(tx.classList.contains('alprose')){ const t0=row.offsetTop-tx.offsetTop; if(t0+row.offsetHeight>tx.scrollTop+tx.clientHeight||t0<tx.scrollTop) tx.scrollTo({top:Math.max(0,t0-8),behavior:'smooth'}); }   /* the text box scrolls to the line being read */
+  const ws=$$('.alw',row); let d=0; for(let i=0;i<25&&!d;i++){ await new Promise(z=>setTimeout(z,24)); if(vs.src&&vs.src.buffer) d=vs.src.buffer.duration; }
     if(d&&ws.length){ const wt=ws.map(x=>x.textContent.length+1), tot=wt.reduce((u,v)=>u+v,0); let c=0; ws.forEach((x,k)=>{ const at=d*.97*c/tot*1000; c+=wt[k]; lightT.push(setTimeout(()=>{ $$('.alw.rd',tx).forEach(y=>y.classList.remove('rd')); x.classList.add('rd'); },at)); }); lightT.push(setTimeout(()=>ws.forEach(x=>x.classList.remove('rd')),d*1000)); }
     await pr; };
   const mk=(t,src,cls,host)=>{ const row=el('div','alline'+(cls?' '+String(cls).split(/\s+/).map(c=>'al-'+c).join(' '):''))   /* line styles get an al- prefix: a bare .note/.head would pick up the reading card's rules */; const p=el('p','altx'); alToks(p,t); row.append(p); host.append(row); if(!cls) host.append(' ');
@@ -86,20 +87,20 @@ function alPassage(w,q){
    The child TAPS a word of the sentence, or DRAGS it, into the Mistake box (a wrong word shakes); then types the correct word with the keyboard in the Correct word box.
    item {ask: "My dog are very playful.", word: "My dog is very playful." (the right sentence), audio: right sentence} — the wrong span is found by comparing ask and word. ---------- */
 function alMistake(box,q,s,run){
-  const w=el('div','almcq almistake'); box.append(w); q.solved=false;
+  const w=el('div','almcq almistake'); w.dataset.noswipe=1; box.append(w); q.solved=false;   // the wrong word is DRAGGED: the page pager must not take that swipe (it jumped to the next question: Ahmed 2026-12-18)
   const core=t=>String(t).toLowerCase().replace(/[^a-z0-9'’]+/g,''), A=String(q.ask).split(/\s+/).filter(Boolean), B=String(q.word).split(/\s+/).filter(Boolean);
   let a0=0; while(a0<A.length&&a0<B.length&&core(A[a0])===core(B[a0])) a0++;
   let ea=A.length, eb=B.length; while(ea>a0&&eb>a0&&core(A[ea-1])===core(B[eb-1])){ ea--; eb--; }
   const wrongTxt=A.slice(a0,ea).join(' ').replace(/[.?!,]+$/,''), rightTxt=B.slice(a0,eb).join(' ').replace(/[.?!,]+$/,'');
   const st=el('div','alstem'); w.append(st); const p=el('p','altx almsent'); st.append(p);
   const slots=el('div','almslots'); w.append(slots);
-  const mk=el('div','almslot'); mk.innerHTML='<small>Mistake</small>'; const mkv=el('b','almval',''); mk.append(mkv);
+  const mk=el('div','almslot'); mk.innerHTML='<small>Mistake</small>'; const mkv=el('b','almval almph','Drag the wrong word here'); mk.append(mkv);
   const cw=el('div','almslot off'); cw.innerHTML='<small>Correct word</small>'; const inp=el('input','almin'); inp.type='text'; inp.autocomplete='off'; inp.autocapitalize='off'; inp.spellcheck=false; inp.disabled=true; cw.append(inp);
-  const go=el('button','almgo','✓'); go.type='button'; go.setAttribute('aria-label','Check'); cw.append(go); slots.append(mk,cw);
-  let found=false; const spans=[];
+  slots.append(mk,cw);   // no ✓ button: the right word is checked as it is typed (Ahmed 2026-12-18)
+  let found=false; const spans=[]; const M=w._mist={inp,spans,a0,rightTxt,found:false};
   const pick=(k,sp)=>{ if(qz.busy||q.solved||found) return;
     if(k<a0||k>=ea){ qxBad(sp); sp.classList.add('bad'); setTimeout(()=>sp.classList.remove('bad'),700); mk.classList.add('no'); setTimeout(()=>mk.classList.remove('no'),700); return; }
-    found=true; spans.slice(a0,ea).forEach(x=>x.classList.add('wrong')); mkv.textContent=wrongTxt; mk.classList.add('got'); cw.classList.remove('off'); inp.disabled=false; setTimeout(()=>inp.focus(),50); };
+    found=true; M.found=true; hideHint(); spans.slice(a0,ea).forEach(x=>x.classList.add('wrong')); mkv.classList.remove('almph'); mkv.textContent=wrongTxt; mk.classList.add('got'); cw.classList.remove('off'); inp.disabled=false; setTimeout(()=>inp.focus(),50); };
   A.forEach((t,k)=>{ const sp=el('span','alw almw',t); spans.push(sp); p.append(k?' ':'',sp);
     let d=null, mv=false;
     sp.addEventListener('pointerdown',e=>{ if(qz.busy||q.solved||found||e.button>0) return; d={x:e.clientX,y:e.clientY,id:e.pointerId}; mv=false; });
@@ -109,12 +110,12 @@ function alMistake(box,q,s,run){
     const end=e=>{ if(!d||e.pointerId!==d.id) return; const g=d.g, over=mk.classList.contains('over'); d=null; mk.classList.remove('over'); if(g){ g.remove(); if(over) pick(k,sp); } };
     sp.addEventListener('pointerup',end); sp.addEventListener('pointercancel',e=>{ if(d&&d.g) d.g.remove(); mk.classList.remove('over'); d=null; });
     sp.addEventListener('click',()=>{ if(mv){ mv=false; return; } hideHint(); vStop(); qSound(alWordSrc(t.replace(/[^\w']+/g,'')),alClean(t)); pick(k,sp); }); });
-  const check=async()=>{ if(qz.busy||q.solved||!found) return; const v=core(inp.value);
+  const check=async(typing)=>{ if(qz.busy||q.solved||!found) return; const v=core(inp.value);   // typing: called on every key: only the RIGHT word (or a too long wrong one) answers
     if(!v) return;
-    if(v!==core(rightTxt)){ qxBad(cw); cw.classList.add('no'); setTimeout(()=>cw.classList.remove('no'),700); return; }
+    if(v!==core(rightTxt)){ if(!typing||v.length>=core(rightTxt).length){ qxBad(cw); cw.classList.add('no'); setTimeout(()=>cw.classList.remove('no'),700); } return; }
     inp.disabled=true; q.solved=true; document.body.classList.remove('typing','kb'); inp.blur(); cw.classList.add('got'); inp.value=rightTxt;
     p.textContent=''; B.forEach((t,i)=>{ const sp=el('span','alw'+(i>=a0&&i<eb?' fixed':''),t); p.append(i?' ':'',sp); }); return qxWin(cw,q,q.winMs||2300); };
-  go.addEventListener('click',check); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+  inp.addEventListener('input',()=>check(true)); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(false); });
   q.sayFn=async()=>{ vStop(); return qSound(q.solved?q.audio:null,q.solved?q.word:q.ask); };
   box._after=()=>{};
 }
@@ -241,7 +242,11 @@ function alCheck(box,q,s,run){
 }
 
 QM.explain={sheet:'box', own:1, draw:alExplain};
-QM.mistake={sheet:'box', own:1, draw:alMistake, help:(q,w)=>q.solved?[]:($('.almw.wrong',w)?[$('.almin',w)]:(()=>{ const A=String(q.ask).split(/\s+/),B=String(q.word).split(/\s+/); const k=A.findIndex((t,i)=>String(t).toLowerCase()!==String(B[i]||'').toLowerCase()); return k>=0?[$$('.almw',w)[k]]:[]; })())};
+QM.mistake={sheet:'box', own:1, draw:alMistake,
+  help:(q,w)=>{ const e=$('.almistake',w), m=e&&e._mist; return q.solved||!m?[]:[m.found?m.inp:m.spans[m.a0]]; },
+  peek:(q,w)=>{ const e0=$('.almistake',w), m=e0&&e0._mist; if(!m||q.solved) return;   // Help: before the wrong word is found it lights; after, it WRITES the right word in the box (Ahmed 2026-12-18)
+    if(!m.found){ const e=m.spans[m.a0]; e.classList.remove('qhl'); void e.offsetWidth; e.classList.add('qhl'); setTimeout(()=>e.classList.remove('qhl'),2000); return; }
+    m.inp.value=m.rightTxt; m.inp.dispatchEvent(new Event('input',{bubbles:true})); }};
 QM.mcq={sheet:'box', own:1, draw:alMcq, help:(q,w)=>[$$('.alopt',w)[q.answer]],
   // a hidden number sentence (word problem): the first Help shows it; the next Help lights the right answer as usual
   peek:(q,w)=>{ const t=$('.altx.eqhid',w); if(t){ t.classList.remove('eqhid'); q.eqHidden=false; return; }

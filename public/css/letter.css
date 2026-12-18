@@ -276,7 +276,7 @@
 .qxeq{align-self:center;font-family:var(--f-ar);font-weight:700;font-size:var(--fs-letter-qxeq);color:var(--q-body-color)}
 
 /* split = analyse a word into syllables/letters (js/quiz-letters.js qxSplit): one place per part, "/" between, one box per letter (reuses .qxbc) */
-.qxsplit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(.3rem,1.6vh,.8rem) .5rem;width:min(94%,40rem);margin:clamp(.6rem,2.4vh,1.2rem) auto 0;font-family:var(--f-ar);font-size:var(--fs-letter-qxsplit);line-height:1}
+.qxsplit{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;gap:clamp(.3rem,1.6vh,.8rem) .5rem;width:min(94%,40rem);margin:clamp(.6rem,2.4vh,1.2rem) auto 0;font-family:var(--f-ar);font-size:var(--fs-letter-qxsplit);line-height:1}
 .qxsy{color:var(--c-text);font-weight:700;display:flex;gap:.2rem;padding:.3rem;border-radius:var(--r-p875rem);border:.25rem dashed var(--c-accent);background:var(--c-paper2)}
 .qxsy.got{border-style:solid}
 .qxsy.got .qxbc{border-color:var(--c-ok,var(--letter-qxbc-line))}

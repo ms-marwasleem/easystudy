@@ -46,7 +46,7 @@ async function boot(){
   drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports(); if(typeof aoDraw==='function') aoDraw();
   if(S.api){ const [ac,st]=await Promise.all([api('/admin/accounts'),api('/admin/stats')]); if(ac&&ac.accounts){ SRV.accounts=ac.accounts; drawUsers(); loadSubs(); } if(st&&st.hist){ SRV.stats=st; drawStats(); }
     if(st&&st.promoUses){ SRV.promoUses=st.promoUses; drawPromos(); }
-    loadReports();
+    loadReports(); loadTrack().then(()=>drawUsers());
     if(!ac&&!LOCKED) $('#where').textContent='المستخدمين والإحصائيات مش ظاهرين دلوقتي. اتأكدي من الإنترنت وكلمة السر.'; }
 }
 
@@ -162,40 +162,101 @@ function targets(what,cur){   // the <option>s for "what it opens"
     :(s.lessons||[]).filter(l=>!l.hidden&&l.built).map(l=>{ const id='l:'+l.id; return `<option value="${id}"${cur===id?' selected':''}>${ar(l.unit)}-${ar(l.lesson)} ${esc(l.title)}</option>`; }).join(''))+'</optgroup>').join(''); }
 const firstTarget=what=>{ const m=targets(what,'').match(/<option value="([^"]*)"/); return m?m[1]:''; };
 function promoUses(c){ if(SRV.promoUses) return (SRV.promoUses.find(x=>x.code===c)||{}).n||0; return lsGet('es.promoUses',{})[c]||0; }
+const PT_TYPE=p=>p.what==='percent'?'خصم '+(+p.pct||0)+'%':p.what==='term'?'اشتراك ترم':p.what==='month'?'اشتراك شهر':p.what==='all'?'نوع قديم':'فتح دروس';
+const PT_USE=p=>p.uses==='many'?'كل طالب مرة':'مرة واحدة';
+/* the list: ONE compact bordered row per code (2026-12-18); tap a row = open the form window, the switch on the row turns the code on/off */
 function drawPromos(){ const box=$('#promos'), P=S.promos;
   $('#promoWhere').textContent=SRV.promoUses?'عدد مرات الاستخدام لكل المستخدمين.':'عدد مرات الاستخدام مش ظاهر دلوقتي.';
   if(!P.length){ box.innerHTML='<p class="empty">مفيش أكواد لسه.</p>'; return; }
-  box.innerHTML=P.map((p,i)=>{ const c=promoNorm(p.code), dup=P.findIndex(x=>promoNorm(x.code)===c)!==i, n=promoUses(c), old=p.until&&new Date().toISOString().slice(0,10)>p.until;
-    return `<div class="pr-card${p.on===false||old||p.what==='all'?' off':''}" data-i="${i}">
-      <div class="pr-top"><label class="sw" title="شغال"><input type="checkbox" data-k="on"${p.on!==false?' checked':''}><span></span></label>
-        <input type="text" data-k="code" class="pr-code${dup||!c?' bad':''}" dir="ltr" value="${esc(p.code)}" aria-label="الكود" maxlength="32">
-        <span class="pr-used">${old?'<b class="pr-old">انتهى</b> · ':''}اتستخدم ${ar(n)}${p.uses==='many'&&+p.max>0?' من '+ar(p.max):p.uses!=='many'?' من 1':''}</span>
-        <button class="x" aria-label="حذف">×</button></div>
-      ${dup?'<p class="pr-warn">الكود ده متكرر، غيّريه.</p>':''}
-      ${p.what==='all'?'<p class="pr-warn">النوع ده (فتح كل المواد) اتلغى والكود متعطّل. اللي اتفتح بيه قبل كده فضل زي ما هو. <button type="button" class="ghost pr-conv">حوّليه لفتح اشتراك ترم</button></p>':''}
-      <div class="grid pr-grid">
-        <label>نوع الكود <select data-k="type"><option value="open"${p.what!=='percent'?' selected':''}>فتح دروس</option><option value="percent"${p.what==='percent'?' selected':''}>خصم على سعر الاشتراك</option><option value="term"${p.what==='term'?' selected':''}>فتح اشتراك ترم بالكامل</option><option value="month"${p.what==='month'?' selected':''}>فتح اشتراك شهر واحد</option></select></label>
-        ${p.what==='percent'?`<label>نسبة الخصم % <small>(من 1 لـ 100، 100 = الاشتراك ببلاش)</small><input type="number" min="1" max="100" data-k="pct" value="${+p.pct>0?p.pct:''}" placeholder="مثلًا 20"></label>`
-        :p.what==='term'||p.what==='month'?`<label>الترم <small>(${p.what==='month'?'كل المواد، 30 يوم ولحد 31 أغسطس بالكتير':'كل المواد، لحد 31 أغسطس'})</small><select data-k="term"><option value="t1"${p.term!=='t2'?' selected':''}>الترم الأول</option><option value="t2"${p.term==='t2'?' selected':''}>الترم التاني</option></select></label>`
-        :p.what==='all'?`<label>بيفتح <input type="text" value="كل المواد (نوع قديم، متعطّل)" disabled></label>`:`<label>بيفتح <select data-k="what">${WHAT.map(([v,l])=>`<option value="${v}"${p.what===v?' selected':''}>${l}</option>`).join('')}</select></label>`}
-        <label${p.what==='all'||p.what==='any'||p.what==='percent'||p.what==='term'||p.what==='month'?' hidden':''}>${{lesson:'الدرس',unit:'الوحدة',subject:'المادة'}[p.what]||''} <select data-k="target">${targets(p.what,p.target)}</select></label>
-        <label>الاستخدام <select data-k="uses"><option value="once"${p.uses!=='many'?' selected':''}>مرة واحدة بس</option><option value="many"${p.uses==='many'?' selected':''}>أكتر من مرة (كل طالب مرة)</option></select></label>
-        <label${p.uses==='many'?'':' hidden'}>أقصى عدد <small>(فاضي = من غير حد)</small><input type="number" min="0" data-k="max" value="${+p.max>0?p.max:''}"></label>
-        <label>آخر يوم <small>(فاضي = دايمًا)</small><span class="dwrap${p.until?'':' empty'}"><input type="date" data-k="until" value="${esc(p.until||'')}"><em>دايمًا</em>${p.until?'<button type="button" class="dclr" title="مسح التاريخ">×</button>':''}</span></label>
-        <label>ملاحظة <input type="text" data-k="note" value="${esc(p.note||'')}" placeholder="لمين الكود ده"></label>
-      </div></div>`; }).join('');
-  $$('.pr-card',box).forEach(r=>{ const p=S.promos[+r.dataset.i];
-    $$('[data-k]',r).forEach(inp=>inp.addEventListener(inp.tagName==='SELECT'||inp.type==='checkbox'||inp.type==='date'?'change':'input',()=>{ const k=inp.dataset.k;
-      if(k==='type'){ if(inp.value==='percent'){ p.what='percent'; p.target=''; p.pct=+p.pct>0?p.pct:10; delete p.term; } else if(inp.value==='term'||inp.value==='month'){ p.what=inp.value; p.target=''; p.term=p.term||'t1'; delete p.pct; } else { p.what='lesson'; p.target=firstTarget('lesson'); delete p.pct; delete p.term; } mark(); return drawPromos(); }
-      p[k]=k==='on'?inp.checked:k==='max'||k==='pct'?Math.min(k==='pct'?100:1e9,Math.max(0,+inp.value||0)):k==='code'?inp.value.toUpperCase().replace(/\s/g,''):inp.value;
-      if(k==='code'&&inp.value!==p.code){ const at=inp.selectionStart; inp.value=p.code; try{ inp.setSelectionRange(at,at); }catch(e){} }
-      if(k==='what') p.target=p.what==='all'||p.what==='any'?'':firstTarget(p.what);
-      mark(); if(['what','uses','on','until'].includes(k)) drawPromos(); else if(k==='code'){ const c=promoNorm(p.code), d=S.promos.filter(x=>promoNorm(x.code)===c).length>1; inp.classList.toggle('bad',d||!c); } }));
-    const cv=$('.pr-conv',r); if(cv) cv.addEventListener('click',e=>{ e.preventDefault(); p.what='term'; p.target=''; p.term=termNow(); delete p.pct; mark(); drawPromos(); });
-    const dc=$('.dclr',r); if(dc) dc.addEventListener('click',e=>{ e.preventDefault(); p.until=''; mark(); drawPromos(); });
-    $('.x',r).addEventListener('click',()=>{ if(!confirm('تمسحي الكود '+p.code+'؟')) return; S.promos.splice(+r.dataset.i,1); mark(); drawPromos(); }); });
+  box.innerHTML=`<div class="prrow h"><span>الكود</span><span>النوع</span><span>الترم</span><span>الاستخدام</span><span>الأقصى</span><span>آخر يوم</span><span>ملاحظة</span><span>شغّال</span><span>اتستخدم</span></div>`+P.map((p,i)=>{ const c=promoNorm(p.code), dup=P.findIndex(x=>promoNorm(x.code)===c)!==i, n=promoUses(c), old=p.until&&new Date().toISOString().slice(0,10)>p.until;
+    return `<div class="prrow${p.on===false||old||p.what==='all'?' off':''}${dup||!c?' bad':''}" data-i="${i}" tabindex="0" role="button">
+      <b class="c" dir="ltr">${esc(p.code)||'—'}</b><span>${PT_TYPE(p)}</span><span>${p.what==='term'||p.what==='month'?(p.term==='t2'?'الترم التاني':'الترم الأول'):'—'}</span><span>${PT_USE(p)}</span><span>${p.uses==='many'&&+p.max>0?ar(p.max):'—'}</span>
+      <span>${old?'<b class="pr-old">انتهى</b> ':''}${p.until?esc(p.until):'دايمًا'}</span><span class="nt">${esc(p.note||'')}</span>
+      <label class="sw" title="شغال"><input type="checkbox" data-k="on"${p.on!==false?' checked':''}><span></span></label><b>${ar(n)}</b></div>`; }).join('');
+  $$('.prrow[data-i]',box).forEach(r=>{ const i=+r.dataset.i;
+    $('.sw',r).addEventListener('click',e=>e.stopPropagation());
+    $('input[data-k=on]',r).addEventListener('change',e=>{ S.promos[i].on=e.target.checked; mark(); drawPromos(); });
+    r.addEventListener('click',()=>openPromo(i)); r.addEventListener('keydown',e=>{ if(e.key==='Enter') openPromo(i); }); });
 }
-$('#addPromo').addEventListener('click',()=>{ S.promos.unshift({code:newCode(),what:'lesson',target:firstTarget('lesson'),uses:'once',max:0,until:'',on:true,note:''}); mark(); drawPromos(); const c=$('#promos .pr-code'); if(c){ c.focus(); c.select(); } });
+/* the form window of one code (new or existing): works on a copy, «حفظ» writes it into S.promos (autosave then saves it) */
+function promoForm(p,dup,isNew){ return `<h3>${isNew?'كود جديد':'تعديل الكود'}</h3>
+  <div class="pr-top"><label class="sw" title="شغال"><input type="checkbox" data-k="on"${p.on!==false?' checked':''}><span></span> شغّال</label>
+    <input type="text" data-k="code" class="pr-code${dup||!promoNorm(p.code)?' bad':''}" dir="ltr" value="${esc(p.code)}" aria-label="الكود" maxlength="32"></div>
+  ${dup?'<p class="pr-warn">الكود ده متكرر، غيّريه.</p>':''}
+  ${p.what==='all'?'<p class="pr-warn">النوع ده (فتح كل المواد) اتلغى والكود متعطّل. <button type="button" class="ghost pr-conv">حوّليه لفتح اشتراك ترم</button></p>':''}
+  <div class="grid pr-grid">
+    <label>نوع الكود <select data-k="type"><option value="open"${p.what!=='percent'&&p.what!=='term'&&p.what!=='month'?' selected':''}>فتح دروس</option><option value="percent"${p.what==='percent'?' selected':''}>خصم على سعر الاشتراك</option><option value="term"${p.what==='term'?' selected':''}>فتح اشتراك ترم بالكامل</option><option value="month"${p.what==='month'?' selected':''}>فتح اشتراك شهر واحد</option></select></label>
+    ${p.what==='percent'?`<label>نسبة الخصم % <small>(من 1 لـ 100، 100 = الاشتراك ببلاش)</small><input type="number" min="1" max="100" data-k="pct" value="${+p.pct>0?p.pct:''}" placeholder="مثلًا 20"></label>`
+    :p.what==='term'||p.what==='month'?`<label>الترم <small>(${p.what==='month'?'كل المواد، 30 يوم ولحد 31 أغسطس بالكتير':'كل المواد، لحد 31 أغسطس'})</small><select data-k="term"><option value="t1"${p.term!=='t2'?' selected':''}>الترم الأول</option><option value="t2"${p.term==='t2'?' selected':''}>الترم التاني</option></select></label>`
+    :p.what==='all'?`<label>بيفتح <input type="text" value="كل المواد (نوع قديم، متعطّل)" disabled></label>`:`<label>بيفتح <select data-k="what">${WHAT.map(([v,l])=>`<option value="${v}"${p.what===v?' selected':''}>${l}</option>`).join('')}</select></label>`}
+    <label${p.what==='all'||p.what==='any'||p.what==='percent'||p.what==='term'||p.what==='month'?' hidden':''}>${{lesson:'الدرس',unit:'الوحدة',subject:'المادة'}[p.what]||''} <select data-k="target">${targets(p.what,p.target)}</select></label>
+    <label>الاستخدام <select data-k="uses"><option value="once"${p.uses!=='many'?' selected':''}>مرة واحدة بس</option><option value="many"${p.uses==='many'?' selected':''}>أكتر من مرة (كل طالب مرة)</option></select></label>
+    <label${p.uses==='many'?'':' hidden'}>أقصى عدد <small>(فاضي = من غير حد)</small><input type="number" min="0" data-k="max" value="${+p.max>0?p.max:''}"></label>
+    <label>آخر يوم <small>(فاضي = دايمًا)</small><span class="dwrap${p.until?'':' empty'}"><input type="date" data-k="until" value="${esc(p.until||'')}"><em>دايمًا</em>${p.until?'<button type="button" class="dclr" title="مسح التاريخ">×</button>':''}</span></label>
+    <label>ملاحظة <input type="text" data-k="note" value="${esc(p.note||'')}" placeholder="لمين الكود ده"></label>
+  </div>
+  <div class="mact"><button type="button" class="pri" data-m="save">حفظ</button><button type="button" data-m="x">إلغاء</button>${isNew?'':'<button type="button" class="u-del" data-m="del">حذف الكود</button>'}</div>`; }
+function openPromo(i){ const isNew=i<0, w=isNew?{code:newCode(),what:'lesson',target:firstTarget('lesson'),uses:'once',max:0,until:'',on:true,note:''}:JSON.parse(JSON.stringify(S.promos[i]));
+  const dupOf=()=>{ const c=promoNorm(w.code); return !!c&&S.promos.some((x,j)=>j!==i&&promoNorm(x.code)===c); };
+  const draw=()=>{ uModal(promoForm(w,dupOf(),isNew),'big'); const m=$('#u-modal-in');
+    $$('[data-k]',m).forEach(inp=>inp.addEventListener(inp.tagName==='SELECT'||inp.type==='checkbox'||inp.type==='date'?'change':'input',()=>{ const k=inp.dataset.k;
+      if(k==='type'){ if(inp.value==='percent'){ w.what='percent'; w.target=''; w.pct=+w.pct>0?w.pct:10; delete w.term; } else if(inp.value==='term'||inp.value==='month'){ w.what=inp.value; w.target=''; w.term=w.term||'t1'; delete w.pct; } else { w.what='lesson'; w.target=firstTarget('lesson'); delete w.pct; delete w.term; } return draw(); }
+      w[k]=k==='on'?inp.checked:k==='max'||k==='pct'?Math.min(k==='pct'?100:1e9,Math.max(0,+inp.value||0)):k==='code'?inp.value.toUpperCase().replace(/\s/g,''):inp.value;
+      if(k==='code'&&inp.value!==w.code){ const at=inp.selectionStart; inp.value=w.code; try{ inp.setSelectionRange(at,at); }catch(e){} }
+      if(k==='what') w.target=w.what==='all'||w.what==='any'?'':firstTarget(w.what);
+      if(['what','uses','until'].includes(k)) draw(); else if(k==='code') inp.classList.toggle('bad',dupOf()||!promoNorm(w.code)); }));
+    const cv=$('.pr-conv',m); if(cv) cv.addEventListener('click',e=>{ e.preventDefault(); w.what='term'; w.target=''; w.term=termNow(); delete w.pct; draw(); });
+    const dc=$('.dclr',m); if(dc) dc.addEventListener('click',e=>{ e.preventDefault(); w.until=''; draw(); });
+    $('[data-m=save]',m).onclick=()=>{ if(!promoNorm(w.code)) return toast('اكتبي الكود'); if(dupOf()) return toast('الكود ده متكرر، غيّريه');
+      if(isNew) S.promos.unshift(w); else S.promos[i]=w; mark(); drawPromos(); uClose(); };
+    const dl=$('[data-m=del]',m); if(dl) dl.onclick=()=>{ if(!confirm('تمسحي الكود '+S.promos[i].code+'؟')) return; S.promos.splice(i,1); mark(); drawPromos(); uClose(); }; };
+  draw(); }
+$('#addPromo').addEventListener('click',()=>openPromo(-1));
+$$('#ptabs button').forEach(b=>b.addEventListener('click',()=>{ $$('#ptabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('[data-ptp]').forEach(c=>c.hidden=c.dataset.ptp!==b.dataset.pt); if(b.dataset.pt==='sch') scLoad(); }));
+
+/* ---------- SCHOOL promo codes (2026-12-18): own tab inside the promo codes; server table school_codes (GET/POST api/admin/school-codes, POST api/admin/school-code/<CODE>) ---------- */
+let SC={codes:[],uses:[]};
+const scToday=()=>new Date().toISOString().slice(0,10);
+const scState=c=>!c.on?'off':(c.until&&scToday()>c.until)?'old':c.used>=(c.uses==='many'?(+c.max>0?+c.max:1e9):1)?'full':'free';
+const SC_ST={off:'متعطّل',old:'منتهي',full:'مستخدم بالكامل',free:'متاح'};
+async function scLoad(){ const r=await api('/admin/school-codes'); if(r&&r.codes){ SC=r; } scDraw(); }
+function scDraw(){ const sel=$('#sc-f-school'), cur=sel.value; sel.innerHTML='<option value="">كل المدارس</option>'+(window.CSCH||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.ar)}</option>`).join(''); sel.value=cur;
+  const q=$('#sc-f-q').value.trim().toLowerCase(), fs=sel.value, fst=$('#sc-f-st').value, fw=$('#sc-f-what').value;
+  const useBy={}; SC.uses.forEach(u=>{ (useBy[u.code]=useBy[u.code]||[]).push(((u.child||'')+' '+(u.parent||'')+' '+(u.email||'')+' '+(u.phone||'')).toLowerCase()); });
+  const L=SC.codes.filter(c=>(!fs||c.school===fs)&&(!fw||c.what===fw)&&(!fst||(fst==='used'?c.used>0:fst==='free'?c.used===0&&scState(c)==='free':scState(c)==='off'||scState(c)==='old'))&&(!q||c.code.toLowerCase().includes(q)||(c.note||'').toLowerCase().includes(q)||(useBy[c.code]||[]).some(t=>t.includes(q))));
+  const used=L.filter(c=>c.used>0).length;
+  $('#scSum').textContent=`${ar(L.length)} كود · مستخدم ${ar(used)} · غير مستخدم ${ar(L.length-used)}`;
+  $('#scTbl').innerHTML=`<thead><tr><th>الكود</th><th>المدرسة</th><th>النوع</th><th>الترم</th><th>الاستخدام</th><th>الأقصى</th><th>آخر يوم</th><th>ملاحظة</th><th>الحالة</th><th>اتستخدم</th></tr></thead><tbody>`+(L.length?L.map(c=>`<tr class="scr" data-c="${esc(c.code)}" tabindex="0"><td dir="ltr"><b>${esc(c.code)}</b></td><td>${esc(schoolName(c.school))}</td><td>${c.what==='month'?'شهر':'ترم'}</td><td>${c.term==='t2'?'التاني':'الأول'}</td><td>${PT_USE(c)}</td><td>${c.uses==='many'&&+c.max>0?ar(c.max):'—'}</td><td>${c.until?esc(c.until):'دايمًا'}</td><td>${esc(c.note||'')}</td><td><span class="stb ${scState(c)==='free'?'open':''}">${SC_ST[scState(c)]}</span></td><td>${ar(c.used)}</td></tr>`).join(''):'<tr><td colspan="10"><p class="empty">مفيش أكواد بالفلتر ده.</p></td></tr>')+'</tbody>';
+  $$('#scTbl .scr').forEach(r=>{ const open=()=>scEdit(r.dataset.c); r.addEventListener('click',open); r.addEventListener('keydown',e=>{ if(e.key==='Enter') open(); }); });
+  const codes=new Set(L.map(c=>c.code)), U=SC.uses.filter(u=>codes.has(u.code));
+  $('#scUses').innerHTML=`<thead><tr><th>الكود</th><th>المدرسة</th><th>النوع</th><th>الطالب</th><th>ولي الأمر</th><th>الوقت</th></tr></thead><tbody>`+(U.length?U.map(u=>`<tr><td dir="ltr"><b>${esc(u.code)}</b></td><td>${esc(schoolName(u.school))}</td><td>${u.what==='month'?'شهر':'ترم'}</td><td>${esc(u.child||'')}</td><td dir="ltr">${esc(u.parent||'')}<br>${esc(u.email||'')} ${esc(u.phone||'')}</td><td>${fmt(u.at)}</td></tr>`).join(''):'<tr><td colspan="6"><p class="empty">لسه ما حدش استخدم كود.</p></td></tr>')+'</tbody>'; }
+['sc-f-school','sc-f-st','sc-f-what'].forEach(id=>$('#'+id).addEventListener('change',scDraw)); $('#sc-f-q').addEventListener('input',scDraw);
+function scEdit(code){ const c=SC.codes.find(x=>x.code===code); if(!c) return;
+  uModal(`<h3>الكود <span dir="ltr">${esc(c.code)}</span></h3><p class="hint">${esc(schoolName(c.school))} · ${c.what==='month'?'اشتراك شهر':'اشتراك ترم'} · اتستخدم ${ar(c.used)}</p>
+    <label class="sw"><input type="checkbox" id="sce-on"${c.on?' checked':''}><span></span> شغّال</label>
+    <label>آخر يوم <small>(فاضي = دايمًا)</small><input type="date" id="sce-until" value="${esc(c.until||'')}"></label>
+    <label>ملاحظة <input type="text" id="sce-note" value="${esc(c.note||'')}" maxlength="80"></label>
+    <div class="mact"><button type="button" class="pri" data-m="save">حفظ</button><button type="button" data-m="x">إلغاء</button>${c.used?'':'<button type="button" class="u-del" data-m="del">حذف الكود</button>'}</div>`,'sm');
+  $('#u-modal-in [data-m=save]').onclick=async()=>{ const r=await apiPost('/admin/school-code/'+c.code,{on:$('#sce-on').checked,until:$('#sce-until').value,note:$('#sce-note').value}); if(!r||!r.ok) return toast('ما اتحفظش'); uClose(); scLoad(); };
+  const dl=$('#u-modal-in [data-m=del]'); if(dl) dl.onclick=async()=>{ if(!confirm('تمسحي الكود '+c.code+'؟')) return; const r=await apiPost('/admin/school-code/'+c.code,{delete:1}); if(!r||!r.ok) return toast('ما اتمسحش'); uClose(); scLoad(); }; }
+$('#scNew').addEventListener('click',()=>{ const L=window.CSCH||[]; if(!L.length) return toast('مفيش مدارس في المناهج');
+  uModal(`<h3>أكواد مدرسة جديدة</h3>
+    <label>المدرسة <select id="scn-school">${L.map(s=>`<option value="${esc(s.id)}">${esc(s.ar)}</option>`).join('')}</select></label>
+    <label>عدد الأكواد <input type="number" id="scn-count" min="1" max="500" value="10"></label>
+    <label>النوع <select id="scn-what"><option value="term">اشتراك ترم كامل</option><option value="month">اشتراك شهر واحد</option></select></label>
+    <label>الترم <select id="scn-term"><option value="t1">الترم الأول</option><option value="t2">الترم التاني</option></select></label>
+    <label>الاستخدام <select id="scn-uses"><option value="once">كل كود لطالب واحد بس (مرة واحدة)</option><option value="many">كود واحد لأكتر من طالب (كل طالب مرة)</option></select></label>
+    <label id="scn-maxw" hidden>أقصى عدد طلاب للكود <small>(فاضي = من غير حد)</small><input type="number" id="scn-max" min="0"></label>
+    <label>آخر يوم <small>(فاضي = دايمًا؛ الاشتراك بينتهي 31 أغسطس في كل الأحوال)</small><input type="date" id="scn-until"></label>
+    <label>ملاحظة <input type="text" id="scn-note" maxlength="80" placeholder="مثلًا: دفعة أولى"></label>
+    <div class="mact"><button type="button" class="pri" data-m="go">توليد وحفظ</button><button type="button" data-m="x">إلغاء</button></div>`);
+  $('#scn-uses').addEventListener('change',e=>{ $('#scn-maxw').hidden=e.target.value!=='many'; });
+  $('#u-modal-in [data-m=go]').onclick=async e=>{ const btn=e.target; btn.disabled=true;
+    const sch=$('#scn-school').value, r=await apiPost('/admin/school-codes',{school:sch,count:+$('#scn-count').value,what:$('#scn-what').value,term:$('#scn-term').value,uses:$('#scn-uses').value,max:+$('#scn-max').value||0,until:$('#scn-until').value,note:$('#scn-note').value});
+    btn.disabled=false; if(!r||!r.ok) return toast('ما اتولّدتش، راجعي الأرقام');
+    uModal(`<h3>اتولّد ${ar(r.codes.length)} كود</h3><p class="hint">${esc(schoolName(sch))}</p><textarea id="scn-out" rows="10" dir="ltr" readonly style="width:100%">${r.codes.join('\n')}</textarea><div class="mact"><button type="button" class="pri" id="scn-copy">نسخ الأكواد</button><button type="button" data-m="x">تم</button></div>`);
+    $('#scn-copy').onclick=async()=>{ const t=r.codes.join('\n'); try{ await navigator.clipboard.writeText(t); toast('اتنسخت'); }catch(x){ $('#scn-out').select(); document.execCommand&&document.execCommand('copy'); toast('اتنسخت'); } };
+    scLoad(); }; });
 
 /* ---------- accounts + stats (this device until the server) ---------- */
 const fmt=t=>{ try{ return new Date(t).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return t; } };
@@ -218,6 +279,9 @@ function subState(r){ const t=Date.now(); if(r&&r.st==='active'&&r.until>t) retu
 const dayMs=(v,end)=>{ if(!v) return 0; const d=new Date(v+'T00:00:00'); return d.getTime()+(end?864e5-1:0); };
 const inRange=(t,c)=>{ const f=dayMs(UD[c].from), e=dayMs(UD[c].to,true); if(!f&&!e) return true; if(!t) return false; const x=new Date(t).getTime(); return (!f||x>=f)&&(!e||x<=e); };
 const hasKF=()=>UF.kid||UF.kdate||UD.kdate.from||UD.kdate.to||UF.sub||UD.sdate.from||UD.sdate.to;
+// under the sign-up date: where the account came from (?src=) + the first lesson it opened, how many lessons and shares (js/track.js)
+function trkNote(a){ const t=SRV.track&&SRV.track.accounts&&SRV.track.accounts[a.id]||{}, src=a.src||t.src||''; if(!src&&!t.lessons&&!t.shares) return '';
+  return `<small class="u-trk" dir="auto">${src?'المصدر: '+esc(src):''}${t.first?'<br>أول درس: '+fmtD(t.first):''}${t.lessons?'<br>دروس: '+ar(t.lessons):''}${t.shares?'<br>مشاركات: '+ar(t.shares):''}</small>`; }
 function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, all=nrm($('#u-q').value);
   $('#u-where').textContent=srv?'اكتبي في أي خانة وهتتحفظ على طول.':'قائمة المستخدمين مش ظاهرة دلوقتي. اتأكدي من الإنترنت وكلمة السر وافتحي الصفحة تاني.';
   const rows=A.map((a,i)=>({a,idx:i+1,kids:(a.kids||[]).map(k=>({k,sub:TERMS.map(x=>x[0]).map(t=>{ const r=subRow(k.id,t); return {t,r,st:subState(r)}; })}))}));
@@ -232,7 +296,7 @@ function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, a
   if(!L.length){ box.innerHTML='<tr><td colspan="11"><p class="empty">'+(A.length?'مفيش نتيجة.':'مفيش حسابات مسجلة لسه.')+'</p></td></tr>'; return; }
   const dis=srv?'':' disabled';
   box.innerHTML=L.map(o=>{ const a=o.a, K=hasKF()?o.show:o.kids, n=K.length+1, P=a.id||'';
-    const first=`<td rowspan="${n}" class="u-n"><b>${ar(o.idx)}</b></td><td rowspan="${n}" class="u-dt">${fmtD(a.created)||'—'}</td>
+    const first=`<td rowspan="${n}" class="u-n"><b>${ar(o.idx)}</b></td><td rowspan="${n}" class="u-dt">${fmtD(a.created)||'—'}${trkNote(a)}</td>
       <td rowspan="${n}"><input class="u-in" data-f="email" dir="ltr" type="email" value="${esc(mailOf(a))}" placeholder="—"${dis}></td>
       <td rowspan="${n}"><input class="u-in" data-f="phone" dir="ltr" type="tel" value="${esc(a.phone||'')}" placeholder="—"${dis}></td><td rowspan="${n}" class="u-dt">${appCell(a)}</td>`;
     const last=`<td rowspan="${n}" class="u-act"><button type="button" class="u-del" data-a="del"${dis}>حذف</button></td>`;
@@ -314,6 +378,11 @@ $('#u-form').addEventListener('submit',async e=>{ e.preventDefault(); const f=e.
 
 function wallets(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith('es.wallet.')) out.push(lsGet(k,{bal:0,hist:[]})); } }catch(e){} return out; }
 const KIND={promo:'برومو كود',share:'مشاركة',gift:'هدية',referral:'تسجيل من رابطه',refsub:'اشتراك من رابطه','unlock-lesson':'فتح درس','unlock-unit':'فتح وحدة'};
+/* traffic sources (2026-12-18): one row per ?src= value, from GET /admin/track (js/track.js sends the events from both apps) */
+async function loadTrack(){ const r=await api('/admin/track'); if(!r||!r.rows) return; SRV.track=r; const T={visits:0,signups:0,receipts:0,paid:0,lessonAccts:0,lessons:0,shares:0};
+  r.rows.forEach(x=>Object.keys(T).forEach(k=>T[k]+=x[k]||0));
+  const tr=x=>`<tr><td dir="ltr"><b>${esc(x.src)}</b></td>${['visits','signups','receipts','paid','lessonAccts','lessons','shares'].map(k=>`<td>${ar(x[k]||0)}</td>`).join('')}</tr>`;
+  $('#tr-body').innerHTML=r.rows.length?r.rows.map(tr).join('')+tr({src:'المجموع',...T}):'<tr><td colspan="8"><p class="empty">مفيش بيانات لسه.</p></td></tr>'; }
 function drawStats(){
   const A=accounts(), W=wallets(), H=SRV.stats?SRV.stats.hist:W.flatMap(w=>w.hist||[]).sort((a,b)=>b.at-a.at);
   const earned=H.filter(h=>h.n>0).reduce((a,h)=>a+h.n,0), spent=-H.filter(h=>h.n<0).reduce((a,h)=>a+h.n,0), shares=H.filter(h=>h.k==='share');
@@ -364,14 +433,18 @@ function reportList(){ if(SRV.reports) return SRV.reports;
   return lsGet('es.reports',[]).map(r=>({id:r.id,at:r.at,status:r.done?'done':'open',subject:r.ctx.subject,unit:r.ctx.unit,lesson:r.ctx.lesson,tab:r.ctx.tab,page:r.ctx.page,ex:r.ctx.ex,kind:r.kind,comment:r.comment,ctx:r.ctx})).reverse(); }
 function rpPlace(r){ const c=r.ctx||{}, o=[]; o.push(c.subjectName||r.subject||'');
   if(r.unit!==''&&r.unit!=null) o.push('الوحدة '+ar(r.unit)); if(c.lessonNo!=null&&c.lessonNo!=='') o.push('الدرس '+ar(c.lessonNo)); else if(r.lesson) o.push(r.lesson);
-  if(c.lessonTitle) o.push('«'+c.lessonTitle+'»'); if(r.tab) o.push(RPTAB[r.tab]||r.tab); if(c.title) o.push(c.title); if(c.part&&r.tab==='exam') o.push(c.part);
-  if(r.page!==''&&r.page!=null) o.push('صفحة '+ar(r.page)); if(r.ex!==''&&r.ex!=null) o.push('سؤال '+ar(r.ex)); else if(c.qi) o.push('السؤال رقم '+ar(c.qi)+(c.qn?' من '+ar(c.qn):''));
+  if(c.lessonTitle) o.push('«'+c.lessonTitle+'»'); if(r.tab) o.push('التبويب: '+(c.tabName||RPTAB[r.tab]||r.tab)); if(c.title) o.push(c.title); if(c.part&&r.tab==='exam') o.push(c.part);
+  if(r.page!==''&&r.page!=null) o.push('صفحة '+ar(r.page)); if(r.ex!==''&&r.ex!=null) o.push('سؤال '+ar(r.ex)); else if(c.qp) o.push('السؤال رقم '+ar(c.qp)+(c.qpn?' من '+ar(c.qpn):'')+' في التمرين'); else if(c.qi) o.push('السؤال رقم '+ar(c.qi)+(c.qn?' من '+ar(c.qn):'')+' في التبويب');   // old reports: the number was the place in the whole tab, so it says so
   if(c.word) o.push('الكلمة: '+c.word); if(c.readPage) o.push('صفحة الشاشة '+ar(c.readPage)); return o.filter(Boolean).join(' — '); }
 /* who sent the report (2026-12-08): name + email / mobile + the student; tapping opens that account in المستخدمين. Old reports without an account show «غير معروف». */
 function repWho(r){ const kid=r.ctx&&r.ctx.child&&r.ctx.child.name, hint=r.p_email||r.p_phone||r.parent||'';
   if(!r.pid&&!r.parent) return '<p class="rep-who none">المبلّغ: غير معروف</p>';
   const bits=[r.parent,r.p_email,r.p_phone].filter(Boolean).map(esc).join(' — ')||'حساب';
   return `<p class="rep-who"><button type="button" class="rep-u" data-pid="${esc(r.pid||'')}" data-hint="${esc(hint)}">المبلّغ: ${bits}${kid?' — الطالب: '+esc(kid):''}</button></p>`; }
+/* deep link per report (2026-12-18): opens the reported place in the browser; the app reads ?go=<subject>/<lesson folder>/<tab>[/p<book page>] (js/deeplink.js). iPhone opens links in Safari, never inside the installed Home Screen app (iOS cannot jump into a PWA). */
+const RPORIGIN={study:'https://easystudy.marwasleem.workers.dev',words:'https://easywords.marwasleem.workers.dev'};
+function repLink(r){ const g=r.ctx&&r.ctx.go; if(r.app==='words'||window.ADMIN_WORDS) return ''; if(!g||/^\/*$/.test(g)||!g.split('/')[0]) return ''; const u=RPORIGIN.study+'/?go='+encodeURIComponent(g).replace(/%2F/g,'/');
+  return `<p class="rep-who"><a class="rep-go" href="${esc(u)}" target="_blank" rel="noopener">فتح مكان البلاغ في التطبيق ↗</a></p>`; }
 function goUser(pid,hint){ const q=$('#u-q'); if(q) q.value=hint||''; showTab('users'); drawUsers();
   const sel='#users tr[data-p="'+String(pid).replace(/"/g,'')+'"]';
   setTimeout(()=>{ const tr=pid&&$(sel); if(!tr) return; tr.scrollIntoView({block:'center',behavior:'smooth'}); $$(sel).forEach(x=>x.classList.add('u-hl')); setTimeout(()=>$$('#users .u-hl').forEach(x=>x.classList.toggle('u-hl',false)),3500); },150); }
@@ -386,6 +459,7 @@ function drawReports(){
     <div class="rep-top"><b>${esc(rpPlace(r))}</b><span class="rep-at">${fmt(r.at)}</span></div>
     ${r.kind?`<span class="rep-kind">${esc(RPKIND[r.kind]||r.kind)}</span>`:''}${r.comment?`<p class="rep-c">${esc(r.comment)}</p>`:'<p class="rep-c none">من غير تعليق</p>'}
     ${repWho(r)}
+    ${repLink(r)}
     ${r.ctx&&r.ctx.task?`<p class="rep-t">${esc(r.ctx.task)}</p>`:''}
     <div class="rep-act"><button data-s="${r.status==='done'?'open':'done'}">${r.status==='done'?'رجّعيه مفتوح':'اتحل ✓'}</button></div></div>`).join(''):'<p class="empty">مفيش بلاغات.</p>';
   $$('#reports .rep-u').forEach(b=>b.addEventListener('click',()=>goUser(b.dataset.pid,b.dataset.hint)));
@@ -562,7 +636,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('messa
 
 /* which admin notices reach the phone (2026-12-09): S.adminNotify {signup,sub,share,remind,remindHours}; saved with the settings (autosave); read by the Worker (adminOpts) from the Easy Study settings */
 function aoDraw(){ const o=(S&&S.adminNotify)||{}, c=$('#ap-opts'); if(!c) return; c.hidden=!!window.ADMIN_WORDS;
-  $('#ao-signup').checked=o.signup!==false; $('#ao-sub').checked=o.sub!==false; $('#ao-share').checked=o.share===true; $('#ao-remind').checked=o.remind!==false; $('#ao-hours').value=String(o.remindHours||12); $('#ao-hours').disabled=!$('#ao-remind').checked; }
-['signup','sub','share','remind'].forEach(k=>$('#ao-'+k).addEventListener('change',e=>{ S.adminNotify=S.adminNotify||{}; S.adminNotify[k]=e.target.checked; $('#ao-hours').disabled=!$('#ao-remind').checked; mark(); }));
+  $('#ao-signup').checked=o.signup!==false; $('#ao-sub').checked=o.sub!==false; $('#ao-report').checked=o.report!==false; $('#ao-share').checked=o.share===true; $('#ao-remind').checked=o.remind!==false; $('#ao-hours').value=String(o.remindHours||12); $('#ao-hours').disabled=!$('#ao-remind').checked; }
+['signup','sub','report','share','remind'].forEach(k=>$('#ao-'+k).addEventListener('change',e=>{ S.adminNotify=S.adminNotify||{}; S.adminNotify[k]=e.target.checked; $('#ao-hours').disabled=!$('#ao-remind').checked; mark(); }));
 $('#ao-hours').addEventListener('change',e=>{ S.adminNotify=S.adminNotify||{}; S.adminNotify.remindHours=+e.target.value; mark(); });
 aoDraw(); $('#tabs button[data-p="push"]').addEventListener('click',aoDraw);

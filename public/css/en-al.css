@@ -78,7 +78,7 @@
 .algcell.on{background:var(--en-al-on-bg-2);border-color:var(--c-hint)}
 .algcell .alw.lit{color:var(--c-text)}
 .algcell.b{color:var(--c-hint)}
-.alcap{position:static;transform:none;margin-top:.2rem;padding:.05em .6em .12em;border-radius:var(--r-62rem);border:.15rem solid var(--ol);background:var(--c-paper2);color:var(--en-al-alcap-text);font:700 clamp(.85rem,min(3.4cqw,3.2cqh),1.5rem)/1.25 var(--f-read);box-shadow:0 .15rem 0 var(--en-al-alcap-shadow)}
+.alcap{position:static;transform:none;margin-top:.2rem;padding:.05em .6em .12em;border-radius:var(--r-62rem);border:.15rem solid var(--ol);background:var(--c-paper2);color:var(--en-al-alcap-text);font:700 clamp(1rem,min(3.4cqw,3.2cqh),1.5rem)/1.25 var(--f-read);box-shadow:0 .15rem 0 var(--en-al-alcap-shadow)}
 .alcap.lit{background:var(--c-hint)}
 .alfig:has(.alcap){grid-template-rows:minmax(0,1fr) auto}
 .alfig:has(.alcap) img{align-self:center}
@@ -152,7 +152,7 @@
 .alprose .alline{display:inline;background:none;border:0;padding:0}
 .alprose .alline .altx{display:inline;font-size:var(--fs-en-al-altx-7);color:var(--c-on-bg);text-shadow:0 .08rem .2rem var(--en-al-altx-shadow)}
 .alprose .alline.al-head,.alprose .alline.al-red,.alprose .alline.al-blue,.alprose .alline.al-note{display:block;margin:.2rem 0}
-.alprose .alline.al-head .altx,.alprose .alline.al-red .altx{display:block;color:var(--c-hint)}
+.alprose .alline.al-head .altx,.alprose .alline.al-red .altx{display:block;color:var(--c-text)}
 .alprose .alline.al-blue .altx,.alprose .alline.al-note .altx{display:block}
 .alw.rd{background:var(--c-hint);color:var(--c-text);text-shadow:none}
 .alprose .alline.on{background:none}
@@ -213,8 +213,8 @@
 .almslot small{position:absolute;left:.7rem;top:-.75rem;background:var(--en-al-almslot-bg-2);border-radius:var(--r-p5rem);padding:0 .5rem;font:700 .8rem var(--f-ui);color:var(--en-al-almslot-text)}
 .almslot.off{opacity:.5}.almslot.over{background:var(--en-al-over-bg-2)}.almslot.no{animation:qxshake .4s}.almslot.got{border-style:solid;border-color:var(--en-al-got-line)}
 .almval{font:700 1.5rem var(--f-read);color:var(--en-al-almval-text)}
+.almval.almph{font:400 1rem var(--f-ui);opacity:.6}
 .almin{font:700 1.5rem var(--f-read);background:transparent;border:0;border-bottom:.15rem solid var(--en-al-almin-line);color:var(--en-al-almin-text);width:9rem;text-align:center;outline:none}
-.almgo{width:2.4rem;height:2.4rem;border-radius:var(--r-50pc);border:.14rem solid var(--en-al-almgo-line);background:var(--en-al-almgo-bg);font:700 1.3rem var(--f-ui);color:var(--en-al-almgo-text)}
 .almdrag{background:var(--en-al-almdrag-bg);color:var(--en-al-almdrag-text);border-radius:var(--r-p6rem);padding:.2rem .6rem;font:700 1.6rem var(--f-read)}
 .almistake .almw{touch-action:none}
 /* a long tick list (8 sentences on a phone) scrolls inside its box instead of running over the heading and the bottom bar */
@@ -222,3 +222,8 @@
 .alcheck::-webkit-scrollbar{display:none}
 .alcheck>:first-child{margin-top:auto}
 .alcheck>:last-child{margin-bottom:auto}
+
+/* AL Lesson-tab reading/listening slides (Ahmed 2026-12-18): the text sits in a LIGHT text box (same as the other subjects' story cards) in a bigger font, not tiny on the page colour */
+.altext.alprose{background:var(--c-white);border:.13em solid var(--lesson-bkb-line);border-radius:var(--r-1p2em);padding:.6rem .8rem}
+.alprose .alline .altx{font-size:calc(var(--fs-en-al-altx-7) * 1.3);line-height:1.4;text-shadow:none;color:var(--c-text)}
+.alprose .alline.al-head .altx{font-size:calc(var(--fs-en-al-altx-8) * 1.2)}

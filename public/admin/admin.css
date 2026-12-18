@@ -233,3 +233,19 @@ button{font-weight:400;line-height:1.25}
 #users tr.u-hl td{background:#FFF1C9;transition:background 1s}
 
 .ap-opts{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0}.ap-opts label{display:flex;align-items:center;gap:.5rem}
+
+/* promo codes list (2026-12-18): one compact bordered row per code; tabs inside the promo codes card; form-window buttons */
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ptabs button{border:1px solid #e6c98a;background:#fff;color:#3b2a14;border-radius:999rem;padding:.2rem .95rem!important;cursor:pointer;font-weight:400!important;font-size:.88rem!important}
+.ptabs button:hover{background:#FFF1DA;color:#3b2a14}.ptabs button.on,.ptabs button.on:hover{background:#ff9f1c;color:#fff;border-color:#ff9f1c}
+.prl{display:flex;flex-direction:column;gap:.35rem;margin:.6rem 0;overflow-x:auto}
+.prrow{display:grid;grid-template-columns:minmax(7rem,1.3fr) minmax(6rem,1fr) minmax(5.5rem,.9fr) minmax(5.5rem,.9fr) 3.5rem minmax(5.5rem,.9fr) minmax(5rem,1.2fr) 3.4rem 4rem;gap:.5rem;align-items:center;min-width:52rem;border:.08rem solid var(--line);border-radius:.7rem;padding:.35rem .7rem;background:#FFFCF7;cursor:pointer;font-size:.9rem}
+.prrow:hover{background:#FFF1DA}.prrow.h{background:transparent;border-color:transparent;cursor:default;color:var(--mut);font-weight:500;padding-block:.1rem}.prrow.h:hover{background:transparent}
+.prrow.off{opacity:.6}.prrow.bad{border-color:var(--lock);background:#FFE9E6}
+.prrow .c{letter-spacing:.08em;font-weight:500}.prrow .nt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}.prrow .sw{margin:0}
+.mact{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.u-modal-in .mact button{width:auto;margin:0}
+.scr{cursor:pointer}.scr:hover td{background:#FFF1DA}
+.u-modal-in label.sw{display:flex}.u-modal-in .sw input[type=checkbox]{width:0;margin:0;padding:0;border:0}
+.u-modal-in .pr-top{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.u-modal-in .pr-top .pr-code{flex:1 1 10rem;width:auto;margin:0}
+.rep-go{color:var(--acc-dk);font-weight:600}
+.u-trk{display:block;font-size:.72rem;color:var(--mut);line-height:1.5;margin-top:.2rem}

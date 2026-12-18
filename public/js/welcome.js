@@ -56,7 +56,7 @@ function wlMain(b){
   const ed=WL.edit&&kids().find(k=>k.id===WL.edit), onlyKid=WL.adding||!!ed, L=WL.login||(WL.login={email:'',phone:''}), reg=WL.stage>1;
   let h=onlyKid?'':wlAbout(reg?'sm':'');
   if(!onlyKid){
-    h+=wlHead('تسجيل/دخول ولي الأمر','Parent sign up / login')+(reg?`<div class="wl-sum"><span dir="ltr">${wlEsc([L.email,L.phone].filter(Boolean).join('  ·  '))}</span><button type="button" class="pill cream wl-chip wl-chg">تعديل</button></div>`:
+    h+=wlHead('تسجيل/دخول ولي الأمر','Parent sign up / login')+(reg&&WL.newAcct?'<p class="wl-nreg">هذا الحساب غير مسجل، سيتم تسجيل حساب جديد</p>':'')+(reg?`<div class="wl-sum"><span dir="ltr">${wlEsc([L.email,L.phone].filter(Boolean).join('  ·  '))}</span><button type="button" class="pill cream wl-chip wl-chg">تعديل</button></div>`+(WL.newAcct?'<p class="wl-nreg wl-nchk">برجاء التأكد من البيانات</p>':''):
     `<form class="wl-form wl-login" novalidate>
       <label><span>البريد الإلكتروني <small>Email</small></span><input name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" value="${wlEsc(L.email)}"></label>
       <div class="wl-or" aria-hidden="true"><span>أو</span></div>
@@ -102,7 +102,8 @@ function wlSchoolList(btn){
   document.addEventListener('click',e=>{ if(!d.contains(e.target)&&e.target!==btn) d.hidden=true; });
   $$('[data-school]',d).forEach(x=>x.addEventListener('click',()=>{ WL.pick={type:'private',school:x.dataset.school}; btn.textContent=wlSchoolName(x.dataset.school); btn.classList.add('on'); $$('.wl-ddi',d).forEach(y=>y.classList.toggle('on',y===x)); d.hidden=true;
     const ek=WL.edit&&kids().find(k=>k.id===WL.edit), granted=!!(ek&&ek.curr&&ek.curr.school===x.dataset.school&&ek.curr.grant);
-    if(typeof schoolNeedsPerm==='function'&&schoolNeedsPerm(x.dataset.school)&&!granted) wlPermPop(x.dataset.school); }));
+    if(typeof schoolNeedsPerm==='function'&&schoolNeedsPerm(x.dataset.school)&&!granted) wlPermPop(x.dataset.school);
+    if(typeof codeSchoolAsk==='function') codeSchoolAsk(x.dataset.school,WL.edit||''); }));   // the school has a code group -> «عندك كود؟» (js/coins.js)
   const iv=$('.wl-invsch',d); if(iv) iv.addEventListener('click',()=>{ const S=typeof CS==='function'?CS():{}, link=S.shareUrl||location.origin+location.pathname.replace(/[^/]*$/,'');
     location.href='https://wa.me/?text='+encodeURIComponent(waText('invite',{link})); });
   const ad=$('.wl-addsch',d); if(ad) ad.addEventListener('click',()=>{ d.hidden=true; wlSchoolPop(); });
@@ -139,7 +140,7 @@ function wlStudentBind(b,ed){
     if(!pk) return wlBad(f,null,'اختار المنهج');
     if(pk.type==='private'&&!pk.school) return wlBad(f,null,'اختار المدرسة (أو اطلب إضافة مدرستك)');
     const gr=WL.grade||(ed&&ed.grade)||G[0].id;
-    if(ed){ kidSave(ed.id,{name:n,grade:gr,curr:(ed.curr&&ed.curr.grant&&pk.school&&ed.curr.school===pk.school)?{...pk,grant:1}:pk}); return; }
+    if(ed){ kidSave(ed.id,{name:n,grade:gr,curr:(ed.curr&&ed.curr.grant&&pk.school&&ed.curr.school===pk.school)?{...pk,grant:1}:pk}); if(typeof codePendSet==='function') setTimeout(()=>codePendSet(ed.id),1500); return; }
     const kd={id:'k'+Date.now().toString(36),name:n,grade:gr,curr:pk,created:new Date().toISOString()};
     // a different parent than the one kept on this device: that device list starts again (the server brings its own children back)
     const A0=acct(), other=!WL.adding&&A0&&!wlSameId(A0,WL.login);
@@ -147,6 +148,7 @@ function wlStudentBind(b,ed){
         if(other){ wlSet('es.kids',[]); wlSet('es.kid',null); }
         if(!WL.adding&&!(acct()&&wlSameId(acct(),WL.login))) wlSet('es.account',{email:WL.login.email,phone:WL.login.phone,created:new Date().toISOString(),...(WL.pending?{pending:true}:{})});
       const K=kids(), first=!K.length; K.push(kd); wlSet('es.kids',K); syPushKids();
+    if(typeof codePendSet==='function') codePendSet(kd.id);   // a school code typed during registration is redeemed for this student (js/coins.js)
     if(first){ wlSet('es.kid',kd.id); currSave(kd.curr); currApply(kd.curr); WL.adding=false; WL.stage=1; kidPaint(); openSubjects(); pop('#subjects .top > *',{y:-20}); if(typeof puAsk==='function') setTimeout(puAsk,700); }   // the first child keeps the progress already on this device
     else kidSwitch(kd.id); };
     // a NEW parent (not on the server yet): the account is created now, with this first student, then the app opens (js/sync.js syRegister)

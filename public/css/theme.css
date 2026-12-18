@@ -41,6 +41,9 @@
   --f-text-en:"Andika","Comic Neue","Trebuchet MS",sans-serif;
   --f-thin:var(--f-text-en);   /* thin letters (subject line under a lesson / unit name) */
   --f-ui:var(--f-text-ar);
+  --f-login:system-ui,-apple-system,"Geeza Pro","Tahoma",sans-serif;   /* the parent login: a thin system font (Ahmed 2026-12-17) */
+  --fw-login:300;
+  --rot-msg:"\21BB\A لف جهازك طولي";   /* portrait-only overlay text (css/base.css) */
   --f-read:var(--f-text-en);
   --f-ar:var(--f-text-ar);
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -136,7 +139,8 @@
 
 
   /* lesson on the game background (no beige card): text colours that show on the page colour, light and dark */
-  --c-on-bg:#FFFFFF;        /* normal text on the page colour */
+  --c-on-bg:var(--c-text);   /* normal text on the page colour = the DARK ink (Ahmed 2026-12-18: all Easy Study text is dark on the coloured pages; Easy Words sets its own in words.css). White text only via --c-on-dark on dark buttons/badges */
+  --c-on-dark:#FFFFFF;      /* the ONLY white text token of Easy Study: text on a dark/coloured button, badge or chip (guard: foundations_check.py) */
   --q-head-color:var(--c-text);   /* RULE (Ahmed 2026-11-21): the QUESTION HEADER (instruction line + its speaker) is the dark ink; Easy Words keeps its own (words.css) */
   --q-head-icon:var(--q-head-color); --q-body-icon:var(--q-body-color);   /* the speakers sitting on the page in the header / inside a question follow their text */
   --q-body-color:var(--c-text);
@@ -144,8 +148,8 @@
   --q-blank-color:var(--q-body-color);   /* the blank line of a sentence / place to fill */   /* RULE: the text INSIDE a question (words, sentences, options) is the dark ink; Easy Words keeps its own (words.css) */
   --c-now-bg:#FFE45C;       /* the thing being read / "this one now" on the page colour (glow, no box) */
   --c-newword:#FFC6DF;      /* a new word of the lesson inside a text */
-  --c-on-bg-line:rgba(255,255,255,.45);   /* thin lines under letters */
-  --dot-off:rgba(255,255,255,.42); --dot-on:#FFFFFF;   /* the dots above the tabs */
+  --c-on-bg-line:rgba(46,27,12,.45);   /* thin lines under letters (dark, like the text) */
+  --dot-off:rgba(46,27,12,.28); --dot-on:var(--c-text);   /* the dots above the tabs */
   --text-ol:0.04rem;        /* the thin outline of light text laid on a picture */
   --icon-on-color:#FFFFFF;  /* RULE: icon on a coloured background = white */
   --icon-on-white:#111111;  /* RULE: icon on a white / paper surface = black */
@@ -197,6 +201,8 @@
   --sign-pts:#2E7BD8;  /* map sign: Assessments */
   --sign-pts-bg:#DCEBFF;  /* map sign background: Assessments */
   --sign-tl:#B07A00;  /* map sign: Tool */
+  --tab-gr-1:#F2574B;  /* lesson tab: Grammar (top), red (Ahmed 2026-12-18; was undefined = colourless) */
+  --tab-gr-2:#C62F25;  /* lesson tab: Grammar (bottom) */
   --tab-bk:#FF9A2E;  /* map tab: Booklet (top) */
   --tab-bk-dk:#E0701E;  /* map tab: Booklet (bottom) */
   --tab-bk0:#4DB830;  /* map tab: Book (top) */
@@ -425,18 +431,15 @@
   --en-al-alline-bg:rgba(255,255,255,.55);
   --en-al-almdrag-bg:#fff;
   --en-al-almdrag-text:#3a2410;
-  --en-al-almgo-bg:#7ED957;
-  --en-al-almgo-line:#5A3418;
-  --en-al-almgo-text:#2a5a10;
-  --en-al-almhint-text:#FFE08A;
-  --en-al-almin-line:#fff;
-  --en-al-almin-text:#fff;
-  --en-al-almsent-text:#fff;
-  --en-al-almslot-bg:rgba(255,255,255,.2);
-  --en-al-almslot-bg-2:#6B3FC4;
-  --en-al-almslot-line:rgba(255,255,255,.8);
-  --en-al-almslot-text:#FFE08A;
-  --en-al-almval-text:#fff;
+  --en-al-almhint-text:var(--c-text);
+  --en-al-almin-line:var(--c-text);
+  --en-al-almin-text:var(--c-text);
+  --en-al-almsent-text:var(--c-text);
+  --en-al-almslot-bg:rgba(255,255,255,.75);
+  --en-al-almslot-bg-2:var(--c-white);
+  --en-al-almslot-line:var(--c-text);
+  --en-al-almslot-text:var(--c-text);
+  --en-al-almval-text:var(--c-text);
   --en-al-alpassage-bg:rgba(255,255,255,.92);
   --en-al-alpassage-text:#3a2410;
   --en-al-alph-text:#BFA67A;
@@ -627,7 +630,7 @@
   --fs-en-al-altx-3:clamp(.95rem,min(3.6cqw,4cqh),1.7rem);
   --fs-en-al-altx-4:clamp(.95rem,min(3.4cqw,3.8cqh),1.6rem);
   --fs-en-al-altx-5:clamp(.9rem,min(4cqw,3.2cqh),1.9rem);
-  --fs-en-al-altx-6:clamp(.8rem,3.5cqw,1.2rem);
+  --fs-en-al-altx-6:clamp(1.15rem,5cqw,1.6rem);
   --fs-en-al-altx-7:clamp(.9rem,min(3.5cqw,3.1cqh),1.7rem);
   --fs-en-al-altx-8:clamp(1.2rem,min(5cqw,5cqh),2.2rem);
   --fs-en-al-tab:min(1.25rem,3.9vw);
@@ -842,13 +845,13 @@
   --gramanim-gan-box-bg:rgba(255,255,255,.18);
   --gramanim-gan-box-line:rgba(255,255,255,.35);
   --gramanim-gan-box-shadow:rgba(90,52,24,.3);
-  --gramanim-gan-dot-line:#fff;
-  --gramanim-gm-ans-text:#E8F4EA;
+  --gramanim-gan-dot-line:var(--c-text);
+  --gramanim-gm-ans-text:#1D6B12;
   --gramanim-gm-ap-text:#FF6A5C;
-  --gramanim-gm-w-text:#fff;
+  --gramanim-gm-w-text:var(--c-text);
   --gramanim-gp-w-text:#fff;
   --gramanim-gr-hl-text:#E5352B;
-  --gramanim-gr-t-text:#fff;
+  --gramanim-gr-t-text:var(--c-text);
   --gramanim-gs-chip-bg:rgba(255,255,255,.22);
   --gramanim-gs-chip-line:#fff;
   --gramanim-gs-chip-text:#fff;
@@ -973,8 +976,8 @@
   --math-got-bg:#fff;
   --math-got-text:#E8560C;
   --math-mark-line:#2E8FEA;
-  --math-mlend-shadow:rgba(0,0,0,.2);
-  --math-mlend-text:#fff;
+  --math-mlend-shadow:transparent;
+  --math-mlend-text:var(--c-text);
   --math-mlframe-line:#FF8A1F;
   --math-mlthings-bg:#fff;
   --math-mwcard-bg:#FFF7E8;
@@ -1005,8 +1008,8 @@
   --nahw-lit-shadow:rgba(0,0,0,.3);
   --nahw-nh-b-text:#fff;
   --nahw-nh-capt-shadow:rgba(90,52,24,.4);
-  --nahw-nh-line-shadow:rgba(90,52,24,.45);
-  --nahw-nh-line-text:#fff;
+  --nahw-nh-line-shadow:transparent;
+  --nahw-nh-line-text:var(--c-text);
   --nahw-nh-m-text:#E8443A;
   --nahw-nh-suk-bg:#fff;
   --nahw-nh-suk-line:#E8443A;
@@ -1014,12 +1017,12 @@
   --nahw-nh-tag-text:#fff;
   --nahw-nh-tile-bg:#fff;
   --nahw-nh-tile-shadow:rgba(90,52,24,.3);
-  --nahw-nh-title-shadow:rgba(90,52,24,.45);
-  --nahw-nh-title-text:#fff;
+  --nahw-nh-title-shadow:transparent;
+  --nahw-nh-title-text:var(--c-text);
   --nahw-nh-x-col:#fff;
   --nahw-nh-x-text:#E8443A;
-  --nahw-word-shadow:rgba(90,52,24,.45);
-  --nahw-word-text:#fff;
+  --nahw-word-shadow:transparent;
+  --nahw-word-text:var(--c-text);
   --push-pushdot-bg:#D8432F;
   --push-pushdot-shadow:rgba(0,0,0,.35);
   --push-pushdot-text:#fff;

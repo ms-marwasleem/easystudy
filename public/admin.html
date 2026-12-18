@@ -30,6 +30,8 @@
 
   <section id="p-stats" class="page">
     <div class="kpis" id="kpis"></div>
+    <div class="card"><h2>مصادر الزيارات</h2><p class="note">المصدر = قيمة <b dir="ltr">?src=</b> في رابط أول زيارة (من غير مصدر = direct). الزيارات = أجهزة فتحت التطبيق أول مرة، المدفوع = اشتراكات اتفعّلت بعد إيصال.</p>
+      <div class="utwrap"><table class="utbl" id="tr-tbl"><thead><tr><th>المصدر</th><th>زيارات</th><th>تسجيلات</th><th>إيصالات</th><th>مدفوع</th><th>حسابات فتحت درس</th><th>دروس اتفتحت</th><th>مشاركات</th></tr></thead><tbody id="tr-body"></tbody></table></div></div>
     <div class="card"><h2>آخر الحركات</h2><div class="tbl" id="hist"></div></div>
   </section>
 
@@ -78,11 +80,28 @@
 
     <div class="card" data-st="promo">
       <h2>البرومو كود</h2>
-      <label class="sw"><input type="checkbox" id="p-on"><span></span> تشغيل البرومو كود</label>
-      <p class="hint">كل كود: بيفتح إيه (درس، وحدة، مادة، أو كل المواد)، مرة واحدة ولا أكتر (كل طالب مرة)، وآخر يوم يشتغل. بيظهر في التطبيق تحت زرار "اجمع كريدتس".</p>
-      <div id="promos"></div>
-      <button id="addPromo" class="ghost">+ كود جديد</button>
-      <p class="hint" id="promoWhere"></p>
+      <nav class="ptabs" id="ptabs"><button type="button" data-pt="gen" class="on">أكواد عامة</button><button type="button" data-pt="sch">أكواد المدارس</button></nav>
+      <div data-ptp="gen">
+        <label class="sw"><input type="checkbox" id="p-on"><span></span> تشغيل البرومو كود</label>
+        <p class="hint">كل كود: بيفتح إيه (درس، وحدة، مادة، أو اشتراك ترم)، مرة واحدة ولا أكتر (كل طالب مرة)، وآخر يوم يشتغل. دوسي على الكود يفتح ويتعدّل. بيظهر في التطبيق تحت زرار "اجمع كريدتس".</p>
+        <button id="addPromo" class="ghost">+ كود جديد</button>
+        <div id="promos" class="prl"></div>
+        <p class="hint" id="promoWhere"></p>
+      </div>
+      <div data-ptp="sch" hidden>
+        <p class="hint">أكواد مخصوصة لمدرسة واحدة: بتتولّد بالعدد اللي تحدديه، وكل كود بيفتح اشتراك ترم أو شهر للطالب في المدرسة دي بس (لحد 31 أغسطس). مفيش أكواد المدارس بتظهر في «الأكواد العامة».</p>
+        <button id="scNew" class="ghost">+ أكواد مدرسة جديدة</button>
+        <div class="filters" id="scFilters">
+          <select id="sc-f-school"></select>
+          <select id="sc-f-st"><option value="">كل الحالات</option><option value="used">مستخدم</option><option value="free">غير مستخدم</option><option value="off">متعطّل / منتهي</option></select>
+          <select id="sc-f-what"><option value="">ترم وشهر</option><option value="term">ترم</option><option value="month">شهر</option></select>
+          <input type="text" id="sc-f-q" placeholder="بحث بالكود أو الملاحظة أو الطالب">
+        </div>
+        <p class="legend" id="scSum"></p>
+        <div class="utwrap"><table class="utbl" id="scTbl"></table></div>
+        <h3>مين استخدم الأكواد</h3>
+        <div class="utwrap"><table class="utbl" id="scUses"></table></div>
+      </div>
     </div>
 
     <div class="card" data-st="credits">
@@ -193,6 +212,7 @@
       <div id="ap-opts" class="ap-opts">
         <label><input type="checkbox" id="ao-signup"> تسجيل مستخدم جديد</label>
         <label><input type="checkbox" id="ao-sub"> اشتراك جديد (إيصال أو برومو كود)</label>
+        <label><input type="checkbox" id="ao-report"> بلاغ جديد من التطبيق</label>
         <label><input type="checkbox" id="ao-share"> عمليات الشير (ممكن تكون كتير)</label>
         <label><input type="checkbox" id="ao-remind"> تذكير بالاشتراكات المنتظرة التفعيل، كل <select id="ao-hours"><option value="1">ساعة</option><option value="3">٣ ساعات</option><option value="6">٦ ساعات</option><option value="12">١٢ ساعة</option><option value="24">يوم</option><option value="72">٣ أيام</option></select></label>
         <p class="hint">الاختيارات دي واحدة للتطبيقين، وبتتحفظ لوحدها. العدادات الحمراء مش بتتأثر بيها.</p>

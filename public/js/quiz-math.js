@@ -171,8 +171,8 @@ function mNlorder(box,q,s,run){
     if(g<want.length) cells[g].classList.add('cur'); else qxWin(slots,q,1600); }); pool.append(b); });
   box.append(pool);
 }
-QM.nline={sheet:'box', bulb:0, draw:mNline};
-QM.nlorder={sheet:'box', bulb:0, draw:mNlorder};
+QM.nline={sheet:'box', draw:mNline, help:(q,w)=>$$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.answer)).slice(0,1)};   // Help (every type has one, Ahmed 2026-12-18): the right number lights
+QM.nlorder={sheet:'box', draw:mNlorder, help:(q,w)=>{ const want=q.cards.slice().sort((a,b)=>q.find==='greatest'?b-a:a-b), g=$$('.qmbig [data-v].used',w).length; return $$('.qmbig [data-v]:not(.used)',w).filter(b=>b.dataset.v===String(want[g])).slice(0,1); }};   // Help: the next card in order lights
 
 /* calendar = the book's calendar (Math 7-6): the days 1..days in rows of seven under Sun..Sat (Arabic: the Arabic day names, the week runs from the RIGHT); item {days:31, gaps:[21,25,28,30], options:[..]}: the gaps are empty, the child fills them in
    order with the number buttons (a wrong number shakes). */
@@ -190,7 +190,7 @@ QM.calendar={sheet:'box', bulb:0, draw:mCalendar};
 QM.numline={sheet:'box', bulb:0, draw:mNumline};
 QM.bond={sheet:'box', bulb:0, draw:mBond};
 QM.bigger={sheet:'box', draw:mBigger, help:(q,w)=>{ const v=q.find==='smaller'?Math.min(...q.nums):Math.max(...q.nums); return $$('.qmbig .qch',w).filter(b=>+b.dataset.v===v); }};
-QM.count={sheet:'box', bulb:0, draw:mCount};
+QM.count={sheet:'box', draw:mCount, help:(q,w)=>$$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.n)).slice(0,1)};   // Help (keypad mode): the right number lights; typed mode has its own bulb (qxWrite)
 // shade = the book's "Color the same number of things" (performance book): the picture of n things on top, a row of empty circles under it; the child taps circles to colour them,
 // the star comes when exactly n are coloured (one tap more than n = shake, that circle stays empty; tap a coloured one to take it back). item {img "x.png#n" + group:true | img + n, n, slots (circles, default 10), audio, word}
 function mShade(box,q,s,run){
@@ -232,7 +232,7 @@ function mShadeBond(box,q,s,run){
       if($$('.qcirc.on',row).length===n){ stage=2; target.classList.add('cur'); mPad(box,mKeys(Math.max(whole,10)),(v)=>{ if(v!==ans) return false; $('b',target).textContent=v; target.classList.remove('cur','gap'); target.classList.add('got'); qxWin(t,q,1600); return true; }); } }); }
   box.append(t,row);
 }
-QM.shadebond={sheet:'box', bulb:0, draw:mShadeBond};
+QM.shadebond={sheet:'box', draw:mShadeBond, help:(q,w)=>{ const off=$$('.qmcirc .qcirc:not(.on)',w); if($$('.qmcirc .qcirc.on',w).length<q.n) return off.slice(0,1); return $$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.whole-q.n)).slice(0,1); }};   // Help: the next circle, then the right number
 QM.mwrite={sheet:'box', own:1, draw:mWrite, help:(q,w)=>{ if(q.stage===2) return $$('.mwchips .qch',w).filter(b=>+b.dataset.k===q.then.answer); const n=qxNext($('.mwline .qxw',w)); return n?$$('.mwkeys .qmn',w).filter(b=>b.dataset.v===arDb(n.textContent)):[]; }};
 
 

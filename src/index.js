@@ -26,6 +26,16 @@ async function migrate(env) {
     "CREATE TABLE IF NOT EXISTS user_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, parent_id TEXT NOT NULL, app TEXT NOT NULL DEFAULT 'study', at INTEGER NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')",
     "CREATE TABLE IF NOT EXISTS admin_subs (endpoint TEXT PRIMARY KEY, created INTEGER NOT NULL, last_ev INTEGER NOT NULL DEFAULT 0, seen_ev INTEGER NOT NULL DEFAULT 0)",
     "CREATE TABLE IF NOT EXISTS admin_events (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', app TEXT NOT NULL DEFAULT 'study')",
+    // school promo codes (2026-12-18): codes made in bulk for ONE school; their uses are counted in promo_uses like every promo code
+    "CREATE TABLE IF NOT EXISTS school_codes (code TEXT PRIMARY KEY, school TEXT NOT NULL, what TEXT NOT NULL DEFAULT 'term', term TEXT NOT NULL DEFAULT 't1', uses TEXT NOT NULL DEFAULT 'once', max INTEGER NOT NULL DEFAULT 0, until TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', on_ INTEGER NOT NULL DEFAULT 1, batch TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, app TEXT NOT NULL DEFAULT 'study')",
+    "CREATE INDEX IF NOT EXISTS school_codes_school ON school_codes(school)",
+    // which notices of the notifications page an account has read (2026-12-18): per account AND app, so it survives a reinstall / sign-out / new phone
+    "CREATE TABLE IF NOT EXISTS notice_seen (parent_id TEXT NOT NULL, app TEXT NOT NULL DEFAULT 'study', k TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(parent_id, app, k))",
+    // traffic source tracking (2026-12-18): the ?src= place of the FIRST visit is kept with the account (parents.src, signup_app = the app that made it) and with each receipt (subs.src)
+    "ALTER TABLE parents ADD COLUMN src TEXT NOT NULL DEFAULT ''", "ALTER TABLE parents ADD COLUMN signup_app TEXT NOT NULL DEFAULT ''", "ALTER TABLE subs ADD COLUMN src TEXT NOT NULL DEFAULT ''",
+    "CREATE TABLE IF NOT EXISTS track_ev (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, app TEXT NOT NULL, kind TEXT NOT NULL, src TEXT NOT NULL DEFAULT '', parent_id TEXT NOT NULL DEFAULT '', dev TEXT NOT NULL DEFAULT '')",
+    "CREATE UNIQUE INDEX IF NOT EXISTS track_visit_dev ON track_ev(app, dev) WHERE kind='visit'",
+    "CREATE TABLE IF NOT EXISTS track_lessons (parent_id TEXT NOT NULL, app TEXT NOT NULL, lesson TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(parent_id, app, lesson))",
     "CREATE TABLE IF NOT EXISTS kid_alias (old_id TEXT PRIMARY KEY, child_id TEXT NOT NULL)",
     // which app each account signed in from (2026-12-03): one row per account and app; src 'tracked' = seen by that app's Worker, 'inferred' = guessed once from older data (credits events / progress)
     "CREATE TABLE IF NOT EXISTS app_use (parent_id TEXT NOT NULL, app TEXT NOT NULL, first_at INTEGER NOT NULL, last_at INTEGER NOT NULL, src TEXT NOT NULL DEFAULT 'tracked', PRIMARY KEY(parent_id, app))",
@@ -44,6 +54,8 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 const ITEM = /^(l:[\w-]{1,80}|u:[\w-]{1,40}:\d{1,3})$/;
 
+// the traffic source (?src=<place>): letters, digits, . _ - only, lower case, at most 40; none = '' (shown as «direct»)
+const srcOf = v => { const x = String(v == null ? '' : v).trim().toLowerCase(); return /^[\w.-]{1,40}$/.test(x) ? x : ''; };
 async function body(req) { try { const t = await req.text(); if (t.length > 200000) return null; return t ? JSON.parse(t) : {}; } catch (e) { return null; } }
 
 /* ---------- settings: D1 copy (saved from the dashboard) wins over the file bundled with the server ---------- */
@@ -167,6 +179,7 @@ async function enterParent(env, b, ip, email, device, kid) {
     stmts.push(env.DB.prepare(`INSERT INTO parents(id,email,name,phone,curr,ref_code,ref_by,${BAL(env)},blocked,created,last_seen) VALUES(?,?,?,?,?,?,?,?,0,?,?)`)
       .bind(p.id, p.email, p.name, p.phone, p.curr, p.ref_code, p.ref_by, p.bal, t, t));
     if (kid) stmts.push(env.DB.prepare('INSERT INTO children(id,parent_id,name,grade,curr,created) VALUES(?,?,?,?,?,?)').bind(kid.id, p.id, kid.name, kid.grade, kid.curr, t));
+    stmts.push(env.DB.prepare('UPDATE parents SET src=?, signup_app=? WHERE id=?').bind(srcOf(b.src), appOf(env), p.id));   // where this parent came from (first visit's ?src=)
     if (gift) stmts.push(ev(env, p.id, 'gift', '', '', gift, t, device, ip));
     // referral: the sharer earns when a NEW parent registers from the link on a device never seen before (max per day = referral.maxPerDay)
     const R = C.referral || {}, rc = Math.max(0, +R.coins || 0);
@@ -383,6 +396,7 @@ async function subsIn(req, env, p) {
   await env.DB.prepare(`INSERT INTO subs(child_id,term,parent_id,st,price,ref,receipt,at,trial,until,promo,app) VALUES(?,?,?,'pending',?,?,?,?,?,?,?,?)
     ON CONFLICT(app,child_id,term) DO UPDATE SET st='pending',price=excluded.price,ref=excluded.ref,receipt=excluded.receipt,at=excluded.at,trial=excluded.trial,until=excluded.until,decided=0,by='',promo=excluded.promo`)
     .bind(child, term, p.id, fin, ref, rc, t, trial, until, b.promo ? promoNorm(clip(b.promo, 40)) : '', appOf(env)).run();
+  try { const ps = await env.DB.prepare('SELECT src FROM parents WHERE id=?').bind(p.id).first(); await env.DB.prepare('UPDATE subs SET src=? WHERE child_id=? AND term=? AND app=?').bind(srcOf(b.src) || (ps && ps.src) || '', child, term, appOf(env)).run(); } catch (e) { /* tracking never blocks a subscription */ }
   await adminEvent(env, 'sub', 'اشتراك جديد محتاج التفعيل - ' + appName(env), (await subWho(env, child, p.id)) + ' | ' + term + ' | ' + fin + ' جنيه');
   try { await Promise.allSettled([waNotifySub(env, S, child, term, fin, ref, p.id), mailNotifySub(env, S, child, term, fin, ref, p.id)]); } catch (e) { /* the notices never block the subscription */ }
   return J({ ok: true, at: t, trial, until });
@@ -478,6 +492,7 @@ async function adminUserDelete(env, id) {
     [`DELETE FROM promo_uses WHERE parent_id=? OR child_id IN ${kids}`, [id, id]],
     ['DELETE FROM coin_events WHERE parent_id=?', [id]],
     ['DELETE FROM sessions WHERE parent_id=?', [id]],
+    ['DELETE FROM notice_seen WHERE parent_id=?', [id]],
     ['DELETE FROM children WHERE parent_id=?', [id]]];
   const miss = [];
   for (const [q, a] of st) { try { await env.DB.prepare(q).bind(...a).run(); } catch (e) { miss.push(String(e && e.message || e).slice(0, 120)); } }
@@ -583,11 +598,16 @@ async function promoProblem(env, S, P, c, child) {
   if (P.uses === 'many' && +P.max > 0 && used >= +P.max) return 'full';
   return null;
 }
+// school promo codes (2026-12-18): a row of school_codes becomes a promo-like object {what:'term'|'month', term, uses, max, until, on, school}
+async function schoolCodeP(env, c) {
+  const r = await env.DB.prepare('SELECT * FROM school_codes WHERE code=? AND app=?').bind(c, appOf(env)).first();
+  return r ? { what: r.what, term: r.term, uses: r.uses, max: r.max, until: r.until, on: !!r.on_, school: r.school } : null;
+}
 const promoCap = P => P.uses === 'many' ? (+P.max > 0 ? +P.max : 1e9) : 1;
 // POST /api/promo {child, code, id?}. Types: lesson | unit | subject | all open their target at once.
 // 'any' (the user picks ONE lesson): without id it only says {ok, pick:true} (nothing used); with id (a built lesson id, l:...) it opens that lesson and counts one use.
 // 'percent': says {ok, percent:N} and uses nothing; the use is counted when POST /subs arrives with {promo:code} (subsIn).
-async function promo(req, env, p, ip) {
+async function promo(req, env, p, ip, schoolOnly) {
   const b = await body(req); if (!b) return ERR('bad-body');
   const child = await kidId(env, clip(b.child, 32)), c = promoNorm(clip(b.code, 40));
   if (!c) return ERR('empty');
@@ -595,8 +615,13 @@ async function promo(req, env, p, ip) {
   // a few wrong tries are fine; many from one parent in a day = guessing
   const lk = 'promo:' + p.id + ':' + day(), tries = await env.DB.prepare('SELECT n FROM limits WHERE key=?').bind(lk).first();
   if (tries && tries.n >= 20) return ERR('slow', 429);
-  const S = await settings(env), P = S.promoOn === false ? null : (S.promos || []).find(x => promoNorm(x.code) === c);
+  const S = await settings(env); let P = schoolOnly || S.promoOn === false ? null : (S.promos || []).find(x => promoNorm(x.code) === c);
   const bad = async e => { await env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(lk, day()).run(); return ERR(e, 409); };
+  if (!P) {   // not a general code: maybe a code made for a school; it only works for a student who chose that school
+    P = await schoolCodeP(env, c);
+    if (P) { const kc = await env.DB.prepare('SELECT curr FROM children WHERE id=? AND deleted=0').bind(child).first(); let sc = ''; try { sc = JSON.parse(kc && kc.curr || '{}').school || ''; } catch (e) {}
+      if (sc !== P.school) return bad('wrong-school'); }
+  }
   const pr = await promoProblem(env, S, P, c, child); if (pr) return pr === 'bad' ? bad('bad') : ERR(pr, 409);
   if (P.what === 'percent') return J({ ok: true, percent: +P.pct });
   if (P.what === 'term' || P.what === 'month') {   // 'month' = ONE month (30 days, never past 31 Aug) of the term; opens the whole term (all subjects) for this child at once, to 31 Aug; the use is counted with the same atomic INSERT
@@ -653,9 +678,36 @@ async function accessOk(req, env) {
 const isAdmin = async (req, env) => env.DEV_ADMIN === '1' || (!!env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 16 && req.headers.get('authorization') === 'Bearer ' + env.ADMIN_TOKEN) || accessOk(req, env);
 
 // GET /api/admin/accounts?since=<ms>&q=<text> -> {accounts:[{id,name,email,phone,created,kids:[{name,grade}],ref_by,referred,bal,blocked,last_seen}]} newest first
+// POST /api/track {kind:'visit'|'lesson'|'share', src, dev, lesson?}: traffic source tracking (2026-12-18). visit = the first open on a device (once per device and app); lesson / share need the signed-in parent
+// (a lesson counts ONCE per account: the first one has the time); the source of a signed-in event is the account's own parents.src.
+async function trackIn(req, env, ip) {
+  const b = await body(req); if (!b) return ERR('bad-body');
+  const kind = b.kind, dev = clip(b.dev, 40), t = now(), app = appOf(env), d = day(t), lk = 'track:' + ip + ':' + d;
+  if (!['visit', 'lesson', 'share'].includes(kind)) return ERR('bad-kind');
+  if (ip) { const r = await env.DB.prepare('SELECT n FROM limits WHERE key=?').bind(lk).first(); if (r && r.n >= 600) return J({ ok: true }); await env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(lk, d).run(); }
+  if (kind === 'visit') { if (!dev) return ERR('bad-body'); await env.DB.prepare("INSERT OR IGNORE INTO track_ev(at,app,kind,src,dev) VALUES(?,?,'visit',?,?)").bind(t, app, srcOf(b.src), dev).run(); return J({ ok: true }); }
+  const p = await who(req, env).catch(() => null); if (!p) return J({ ok: true });   // not signed in: nothing to count for an account
+  if (kind === 'lesson') { const l = clip(b.lesson, 80); if (!/^[\w:.-]{1,80}$/.test(l)) return ERR('bad-body'); await env.DB.prepare('INSERT OR IGNORE INTO track_lessons(parent_id,app,lesson,at) VALUES(?,?,?,?)').bind(p.id, app, l, t).run(); return J({ ok: true }); }
+  await env.DB.prepare("INSERT INTO track_ev(at,app,kind,src,parent_id,dev) VALUES(?,?,'share',?,?,?)").bind(t, app, srcOf(b.src), p.id, dev).run(); return J({ ok: true });
+}
+// GET /api/admin/track -> {rows:[{src, visits, signups, receipts, paid, lessonAccts, lessons, shares}], accounts:{parent id: {src, first, lessons, shares}}} for THIS app
+async function adminTrack(env) {
+  const app = appOf(env), rows = {}, row = s => rows[s || 'direct'] || (rows[s || 'direct'] = { src: s || 'direct', visits: 0, signups: 0, receipts: 0, paid: 0, lessonAccts: 0, lessons: 0, shares: 0 });
+  const q = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results;
+  for (const r of await q("SELECT src s, COUNT(*) n FROM track_ev WHERE app=? AND kind='visit' GROUP BY src", app)) row(r.s).visits += r.n;
+  for (const r of await q("SELECT src s, COUNT(*) n FROM parents WHERE signup_app=? GROUP BY src", app)) row(r.s).signups += r.n;
+  for (const r of await q("SELECT COALESCE(NULLIF(s.src,''),NULLIF(p.src,''),'') s, COUNT(*) n, SUM(s.st='active') a FROM subs s LEFT JOIN parents p ON p.id=s.parent_id WHERE s.app=? AND s.by!='promo' AND s.price>0 GROUP BY 1", app)) { row(r.s).receipts += r.n; row(r.s).paid += r.a || 0; }
+  for (const r of await q("SELECT p.src s, COUNT(DISTINCT l.parent_id) a, COUNT(*) n FROM track_lessons l JOIN parents p ON p.id=l.parent_id WHERE l.app=? GROUP BY p.src", app)) { row(r.s).lessonAccts += r.a; row(r.s).lessons += r.n; }
+  for (const r of await q("SELECT COALESCE(p.src,'') s, COUNT(*) n FROM track_ev e LEFT JOIN parents p ON p.id=e.parent_id WHERE e.app=? AND e.kind='share' GROUP BY 1", app)) row(r.s).shares += r.n;
+  const acc = {};
+  for (const r of await q("SELECT parent_id id, MIN(at) first, COUNT(*) n FROM track_lessons WHERE app=? GROUP BY parent_id", app)) acc[r.id] = { first: r.first, lessons: r.n, shares: 0 };
+  for (const r of await q("SELECT parent_id id, COUNT(*) n FROM track_ev WHERE app=? AND kind='share' AND parent_id!='' GROUP BY parent_id", app)) (acc[r.id] = acc[r.id] || { first: 0, lessons: 0, shares: 0 }).shares = r.n;
+  for (const r of await q("SELECT id, src FROM parents WHERE src!=''")) if (acc[r.id]) acc[r.id].src = r.src;
+  return J({ ok: true, rows: Object.values(rows).sort((x, y) => y.visits + y.signups - x.visits - x.signups), accounts: acc });
+}
 async function adminAccounts(env, url) {
   const since = +url.searchParams.get('since') || 0, q = clip(url.searchParams.get('q'), 80).toLowerCase(), lim = Math.min(1000, +url.searchParams.get('limit') || 300);
-  const rows = (await env.DB.prepare(`SELECT p.id,p.email,p.name,p.phone,p.curr,p.ref_by,p.${BAL(env)} AS bal,p.bal AS bal_study,p.bal_w AS bal_words,p.blocked,p.created,p.last_seen,p.notify,
+  const rows = (await env.DB.prepare(`SELECT p.id,p.email,p.name,p.phone,p.curr,p.ref_by,p.${BAL(env)} AS bal,p.bal AS bal_study,p.bal_w AS bal_words,p.blocked,p.created,p.last_seen,p.notify,p.src,
       (SELECT first_at FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_first, (SELECT last_at FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_last, (SELECT src FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_src,
       (SELECT first_at FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_first, (SELECT last_at FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_last, (SELECT src FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_src,
       (SELECT COUNT(*) FROM parents r WHERE r.ref_by=p.id) referred,
@@ -712,6 +764,7 @@ async function reportIn(req, env, ip) {
   const inc = [ip ? env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(kIp, d) : null,
     dev ? env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(kDev, d) : null].filter(Boolean);
   if (r.meta.changes && inc.length) await env.DB.batch(inc);
+  if (r.meta.changes) await adminEvent(env, 'report', 'بلاغ جديد - ' + appName(env), [clip(c.subject, 40), c.unit != null && c.unit !== '' ? 'وحدة ' + clip(c.unit, 10) : '', c.page != null && c.page !== '' ? 'صفحة ' + clip(c.page, 10) : '', clip(b.kind, 30)].filter(Boolean).join(' | '));   // the admin icon badge counts open reports
   return J({ ok: true });
 }
 // GET /api/admin/reports?status=open|done|all&subject=<id> -> {reports:[{id,at,status,subject,unit,lesson,tab,page,ex,kind,comment,ctx,parent,device,done_at}]} newest first, at most 500
@@ -820,7 +873,7 @@ const adminVk = env => ({ pub: env.VAPID_PUBLIC, priv: env.VAPID_PRIVATE, sub: e
 // the admin's own options (dashboard الإشعارات > إشعارات الأدمن), always read from the Easy Study settings (one set for both apps): adminNotify {signup, sub, share, remind, remindHours}
 async function adminOpts(env) {
   let o = {}; try { const r = await env.DB.prepare("SELECT json FROM settings WHERE key='app'").first(); o = (r && JSON.parse(r.json).adminNotify) || {}; } catch (e) {}
-  return { signup: o.signup !== false, sub: o.sub !== false, share: o.share === true, remind: o.remind !== false, remindHours: Math.min(72, Math.max(1, +o.remindHours || 12)) };
+  return { signup: o.signup !== false, sub: o.sub !== false, share: o.share === true, report: o.report !== false, remind: o.remind !== false, remindHours: Math.min(72, Math.max(1, +o.remindHours || 12)) };
 }
 async function adminEvent(env, kind, title, body) {
   try {
@@ -973,6 +1026,54 @@ async function mergeWords(req, env) {
   return J({ ok: true, dryRun: false, report: rep });
 }
 
+/* ---------- SCHOOL promo codes (2026-12-18, Ahmed) ----------
+   Table school_codes: codes made in bulk for ONE school (curriculum.json school id), each opens a term (what 'term') or one month ('month') for the student, to 31 Aug, like a general promo code.
+   uses 'once' = the code works for ONE student; 'many' = every student once, at most max (0 = no limit). Uses are rows of promo_uses (same table as every promo code).
+   App (public):  GET /api/school-codes/has?school=<id> -> {ok, has}  (has = this school has at least one code that is on, not expired and not used up: the app then shows the code popup)
+                  POST /api/school-code {child, code} (signed in) -> same answers as /api/promo ({ok, term:{key,until}} / error bad|used|full|old|wrong-school), only school codes, only for a student of that school.
+   Admin:         GET /api/admin/school-codes -> {codes:[{code,school,what,term,uses,max,until,note,on,batch,created,used}], uses:[{code,at,child,parent,email,phone,school,what}]}
+                  POST /api/admin/school-codes {school, count 1-500, what:'term'|'month', term:'t1'|'t2', uses:'once'|'many', max, until, note} -> {ok, batch, codes:[...]}
+                  POST /api/admin/school-code/<CODE> {on?, note?, until?, delete?} (delete only a code nobody used). */
+const SC_ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+async function schoolCodesHas(env, url) {
+  const sch = clip(url.searchParams.get('school'), 60); if (!sch) return J({ ok: true, has: false });
+  const rows = (await env.DB.prepare('SELECT code,uses,max,until FROM school_codes WHERE school=? AND app=? AND on_=1 AND (until=\'\' OR until>=?)').bind(sch, appOf(env), day()).all()).results;
+  if (!rows.length) return J({ ok: true, has: false });
+  const used = Object.fromEntries((await env.DB.prepare('SELECT code, COUNT(*) n FROM promo_uses WHERE app=? AND code IN (SELECT code FROM school_codes WHERE school=? AND app=?) GROUP BY code').bind(appOf(env), sch, appOf(env)).all()).results.map(r => [r.code, r.n]));
+  return J({ ok: true, has: rows.some(r => (used[r.code] || 0) < (r.uses === 'many' ? (+r.max > 0 ? +r.max : 1e9) : 1)) });
+}
+async function adminSchoolCodes(env) {
+  const codes = (await env.DB.prepare('SELECT c.code,c.school,c.what,c.term,c.uses,c.max,c.until,c.note,c.on_ "on",c.batch,c.created,(SELECT COUNT(*) FROM promo_uses u WHERE u.code=c.code AND u.app=c.app) used FROM school_codes c WHERE c.app=? ORDER BY c.created DESC, c.code LIMIT 5000').bind(appOf(env)).all()).results;
+  const uses = (await env.DB.prepare('SELECT u.code,u.at,k.name child,p.name parent,p.email,p.phone,c.school,c.what FROM promo_uses u JOIN school_codes c ON c.code=u.code LEFT JOIN children k ON k.id=u.child_id LEFT JOIN parents p ON p.id=u.parent_id WHERE u.app=? ORDER BY u.at DESC LIMIT 5000').bind(appOf(env)).all()).results;
+  return J({ ok: true, codes: codes.map(r => ({ ...r, on: !!r.on })), uses: uses.map(u => ({ ...u, email: /@phone\.local$/.test(u.email || '') ? '' : (u.email || '') })) });
+}
+async function adminSchoolCodesMake(req, env) {
+  const b = await body(req); if (!b) return ERR('bad-body');
+  const school = clip(b.school, 60), n = Math.floor(+b.count), what = b.what === 'month' ? 'month' : 'term', term = b.term === 't2' ? 't2' : 't1', uses = b.uses === 'many' ? 'many' : 'once';
+  if (!/^[\w-]{1,60}$/.test(school) || !(n >= 1 && n <= 500)) return ERR('bad-body');
+  const until = /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : '', max = uses === 'many' ? Math.min(1e6, Math.max(0, Math.floor(+b.max) || 0)) : 0, t = now(), batch = 'b' + t.toString(36), note = clip(b.note, 80);
+  const S = await settings(env), taken = new Set((S.promos || []).map(x => promoNorm(x.code))), out = [];
+  while (out.length < n) {   // random, never a code that exists as a general code or a school code (the primary key also refuses a repeat)
+    const a = crypto.getRandomValues(new Uint8Array(8)), c = [...a].map(x => SC_ALPHA[x % SC_ALPHA.length]).join('');
+    if (taken.has(c)) continue; taken.add(c); out.push(c);
+  }
+  const ins = out.map(c => env.DB.prepare('INSERT OR IGNORE INTO school_codes(code,school,what,term,uses,max,until,note,on_,batch,created,app) VALUES(?,?,?,?,?,?,?,?,1,?,?,?)').bind(c, school, what, term, uses, max, until, note, batch, t, appOf(env)));
+  for (let i = 0; i < ins.length; i += 80) await env.DB.batch(ins.slice(i, i + 80));
+  return J({ ok: true, batch, codes: out });
+}
+async function adminSchoolCodeEdit(req, env, code) {
+  const b = await body(req); if (!b) return ERR('bad-body');
+  const r = await env.DB.prepare('SELECT code FROM school_codes WHERE code=?').bind(code).first(); if (!r) return ERR('not-found', 404);
+  if (b.delete) {
+    if (await env.DB.prepare('SELECT 1 FROM promo_uses WHERE code=?').bind(code).first()) return ERR('used', 409);
+    await env.DB.prepare('DELETE FROM school_codes WHERE code=?').bind(code).run(); return J({ ok: true });
+  }
+  if (b.on != null) await env.DB.prepare('UPDATE school_codes SET on_=? WHERE code=?').bind(b.on ? 1 : 0, code).run();
+  if (b.note != null) await env.DB.prepare('UPDATE school_codes SET note=? WHERE code=?').bind(clip(b.note, 80), code).run();
+  if (b.until != null) await env.DB.prepare('UPDATE school_codes SET until=? WHERE code=?').bind(/^\d{4}-\d{2}-\d{2}$/.test(b.until) ? b.until : '', code).run();
+  return J({ ok: true });
+}
+
 /* ---------- router ---------- */
 export default {
   // the timer (Cron Trigger every 30 min, wrangler.jsonc of the Easy Study Worker): the reminder of pending subscriptions does not depend on anybody opening the app
@@ -996,6 +1097,8 @@ export default {
       if (env.WORDS_OLD && appOf(env) === 'words' && !path.startsWith('/api/admin/') && !(await mergeDone(env))) return ERR('maintenance', 503);
       if (path === '/api/settings' && m === 'GET') { const S = await settings(env); delete S.promos; return J(S); }   // promo codes stay on the server
       if (path === '/api/report' && m === 'POST') return await reportIn(req, env, ip);
+      if (path === '/api/track' && m === 'POST') return await trackIn(req, env, ip);
+      if (path === '/api/school-codes/has' && m === 'GET') return await schoolCodesHas(env, url);
       if (path === '/api/push/key' && m === 'GET') return J({ ok: true, key: env.VAPID_PUBLIC || '' });
       if (path === '/api/push/latest' && m === 'GET') {   // ?e=<this device's endpoint>: a notice written for ONE parent (report resolved) is read first, once; else the newest broadcast
         const e = clip(url.searchParams.get('e'), 1000);
@@ -1028,11 +1131,15 @@ export default {
         if (path === '/api/admin/sub' && m === 'POST') return await adminSub(req, env, path);
         if (path === '/api/admin/accounts' && m === 'GET') return await adminAccounts(env, url);
         if (path === '/api/admin/stats' && m === 'GET') return await adminStats(env);
+        if (path === '/api/admin/track' && m === 'GET') return await adminTrack(env);
         if (path === '/api/admin/reports' && m === 'GET') return await adminReports(env, url);
         if (path === '/api/admin/push' && m === 'GET') return await adminPush(env);
         if (path === '/api/admin/push/sub-admin' && m === 'POST') return await adminPushSubAdmin(req, env);
         if (path === '/api/admin/push/send' && m === 'POST') return await adminPushSend(req, env);
         const pd = path.match(/^\/api\/admin\/push\/deliver\/(\d{1,12})$/); if (pd && m === 'POST') return await adminPushDeliver(env, +pd[1]);
+        if (path === '/api/admin/school-codes' && m === 'GET') return await adminSchoolCodes(env);
+        if (path === '/api/admin/school-codes' && m === 'POST') return await adminSchoolCodesMake(req, env);
+        const sc = path.match(/^\/api\/admin\/school-code\/([A-Z0-9]{4,32})$/); if (sc && m === 'POST') return await adminSchoolCodeEdit(req, env, sc[1]);
         const rp = path.match(/^\/api\/admin\/report\/(r_[\w-]+)$/); if (rp && m === 'POST') return await adminReport(req, env, rp[1]);
         const ka = path.match(/^\/api\/admin\/user\/(p_\w+)\/kid$/); if (ka && m === 'POST') return await adminKidAdd(req, env, ka[1]);
         const ue = path.match(/^\/api\/admin\/user\/(p_\w+)(\/delete)?$/); if (ue && m === 'POST') return ue[2] ? await adminUserDelete(env, ue[1]) : await adminUserEdit(req, env, ue[1]);
@@ -1060,9 +1167,14 @@ export default {
       if (path === '/api/share' && m === 'POST') return await share(req, env, p, ip, child && await childOk(env, p, child) ? child : '');
       if (path === '/api/unlock' && m === 'POST') return await unlock(req, env, p, ip);
       if (path === '/api/pick' && m === 'POST') return await pick(req, env, p);
+      if (path === '/api/notices/seen' && m === 'GET') { const rs = (await env.DB.prepare('SELECT k FROM notice_seen WHERE parent_id=? AND app=? ORDER BY at DESC LIMIT 1000').bind(p.id, appOf(env)).all()).results; return J({ ok: true, keys: rs.map(r => r.k) }); }
+      if (path === '/api/notices/seen' && m === 'POST') { const b = await body(req), ks = b && Array.isArray(b.keys) ? b.keys.filter(k => typeof k === 'string' && /^[\w:|.-]{1,80}$/.test(k)).slice(0, 200) : null; if (!ks) return ERR('bad-body');
+        if (ks.length) await env.DB.batch(ks.map(k => env.DB.prepare('INSERT OR IGNORE INTO notice_seen(parent_id,app,k,at) VALUES(?,?,?,?)').bind(p.id, appOf(env), k, now())));
+        return J({ ok: true }); }
       if (path === '/api/subs' && m === 'GET') return await subsList(env, p);
       if (path === '/api/subs' && m === 'POST') return await subsIn(req, env, p);
       if (path === '/api/promo' && m === 'POST') return await promo(req, env, p, ip);
+      if (path === '/api/school-code' && m === 'POST') return await promo(req, env, p, ip, true);   // the app's school-code popup {child, code}: same answers as /api/promo but ONLY school codes; error 'wrong-school' = the code belongs to another school
       return ERR('not-found', 404);
     } catch (e) { console.error(e); return ERR('server', 500); }
   },

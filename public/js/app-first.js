@@ -1,4 +1,4 @@
-const APP_BUILD='388429074a';
+const APP_BUILD='b526eca429';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -681,20 +681,22 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 // WHICH FILES THIS DEVICE KEEPS (2026-12-17, Ahmed): the files of the subjects the children on this device use (every child's curriculum + the chosen one); sw.js downloads those, and when a child's
 // curriculum is changed in the settings (currSave) or a child is added (wlSet es.kids) it is told again, fetches the new subject's files and drops the ones nobody needs any more.
 function swNeed(){ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!c||typeof currPlan!=='function'||typeof CURR==='undefined'||!CURR) return;
-  const ps=(typeof kids==='function'?kids():[]).map(k=>k&&k.curr).filter(Boolean), cp=currPick(); if(cp) ps.push(cp);
+  const ps=(typeof kids==='function'?kids():[]).map(k=>k&&k.curr).filter(Boolean), cp=currPick(); if(cp) ps.unshift(cp);   // the chosen child's curriculum first: its files are downloaded first
   const set=new Set(); ps.forEach(p=>{ const pl=currPlan(p); if(pl) pl.subjects.forEach(s=>set.add(s)); });
   c.postMessage({type:'need',list:[...set]}); }catch(e){} }
 // the percentage of keeping the app on the device (2026-12-17): a thin strip at the bottom while the files come (the first time on this device, or when a new subject's files are fetched after a curriculum change). Updates of a few files stay silent.
 function dlBar(d){ try{ let done=false; try{ done=localStorage.getItem('es.dl')==='1'; }catch(e){}
   const el=document.getElementById('dlbar');
-  if(d.phase==='ready'){ try{ localStorage.setItem('es.dl','1'); }catch(e){} if(el) el.remove(); return; }
-  if(d.phase==='idle'||!d.total||d.phase==='library'){ return; }
-  if(done&&d.total<20e6){ return; }
-  const pct=Math.max(window.__dlPct||0,Math.min(100,Math.floor(100*d.done/d.total))); window.__dlPct=pct;   // never goes backwards
+  if(d.phase==='ready'){ try{ localStorage.setItem('es.dl','1'); localStorage.removeItem('es.dlp'); }catch(e){} if(el) el.remove(); return; }
+  if(d.phase==='idle'||d.phase==='library'){ return; }
+  if(d.phase==='wait'&&(done||!(window.__dlPct||+localStorage.getItem('es.dlp'))) ){ if(el) el.remove(); return; }   // stopped (no internet): shown only while the first full download is unfinished
+  if(d.phase!=='wait'&&(!d.total||(done&&d.total-d.done<20e6))){ return; }
+  let pct=window.__dlPct||0; try{ pct=Math.max(pct,+localStorage.getItem('es.dlp')||0); }catch(e){}
+  if(d.total) pct=Math.max(pct,Math.min(100,Math.floor(100*d.done/d.total))); window.__dlPct=pct; try{ localStorage.setItem('es.dlp',pct); }catch(e){}   // never goes backwards, also after the app was closed
   let b=el; if(!b){ b=document.createElement('div'); b.id='dlbar'; b.setAttribute('role','progressbar');
-    b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:80;padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(40,24,10,.82);color:#fff;font:700 .8rem/1.2 system-ui,sans-serif;text-align:center;direction:rtl;pointer-events:none';
-    b.innerHTML='<div class="dlt"></div><div style="height:6px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:0;background:#FFCB2E;border-radius:99px;transition:width .3s"></i></div>'; document.body.appendChild(b); }
-  b.firstChild.textContent='جاري تجهيز التطبيق للعمل بدون إنترنت '+pct+'%'; b.querySelector('i').style.width=pct+'%'; }catch(e){} }
+    b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:80;height:5px;background:rgba(40,24,10,.35);pointer-events:none';   // a thin line on the very bottom edge: covers no button, tab or content (Ahmed 2026-12-17)
+    b.innerHTML='<div class="dlt" style="position:absolute;left:6px;bottom:7px;padding:1px 8px;border-radius:99px;background:rgba(40,24,10,.7);color:#fff;font:700 .62rem/1.4 system-ui,sans-serif;direction:rtl;white-space:nowrap"></div><i style="display:block;height:100%;width:0;background:#FFCB2E;transition:width .3s"></i>'; document.body.appendChild(b); }
+  b.firstChild.textContent=(d.phase==='wait'?'مستني الإنترنت لإكمال تجهيز التطبيق ':'جاري تجهيز التطبيق للعمل بدون إنترنت ')+pct+'%'; b.querySelector('i').style.width=pct+'%'; }catch(e){} }
 function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
   setTimeout(()=>{ try{ const c=navigator.serviceWorker.controller||reg.active; swNeed(); if(c) c.postMessage('sync'); }catch(e){} },3000);   // not while the app is opening: the page's own files go first
   // a long download goes on in the background: while it is not finished, the page reminds sw.js every 20 s (a phone may stop it when idle)
@@ -1028,7 +1030,7 @@ function invitePage(tried,after){
   $('.inv-back',o).addEventListener('click',()=>{ o.hidden=true; if(after) after(); });
   const cp=$('.inv-copy',o), rt=$('.inv-retry',o);
   if(cp) cp.addEventListener('click',async()=>{ const f=$('.inv-url',o), t=(CS().shareText||'')+' '+url; try{ await navigator.clipboard.writeText(t.trim()); }catch(e){ f.select(); try{ document.execCommand('copy'); }catch(x){} } $('.inv-ok',o).hidden=false; });
-  $$('[data-sh]',o).forEach(b=>b.addEventListener('click',()=>{ shareGo(b.dataset.sh); }));
+  $$('[data-sh]',o).forEach(b=>b.addEventListener('click',()=>{ if(typeof trackShare==='function') trackShare(); shareGo(b.dataset.sh); }));
   if(rt) rt.addEventListener('click',()=>invitePage(null,after));
   if(!tried) document.body.append(o); o.hidden=false; if(!tried) pop('.ac-card',{y:14});
   if(!ok&&!tried) inviteEnsure().then(g=>{ if(!o.hidden) invitePage('done',after); }); }
@@ -1059,7 +1061,7 @@ function lockTap(kind,item,cost,art,onOpen){
     if(sb) sb.addEventListener('click',()=>{ sb.hidden=true; ap.hidden=false; });
     $$('[data-sh]',p).forEach(b=>b.addEventListener('click',()=>{
       const txt=(CS().shareText||CS().appName||'EasyStudy')+(item.title?' — '+item.title:'');
-      shareArm(b.dataset.sh,{id:lid,onOpen},again); shareGo(b.dataset.sh,txt,shareLink()); }));
+      shareArm(b.dataset.sh,{id:lid,onOpen},again); if(typeof trackShare==='function') trackShare(); shareGo(b.dataset.sh,txt,shareLink()); }));
     $$('[data-sub]',p).forEach(b=>b.addEventListener('click',()=>parentGate(()=>{ coinClose(); subBuy(kid.id,b.dataset.sub,again,onOpen); }))); });
 }
 
@@ -1097,7 +1099,7 @@ function promoApply(p,c){ const id=promoKey(p), s=cGet(unlockKey(),[]); if(!s.in
   const mine=cGet(freeKey()+'.promo',[]); mine.push(c); cSet(freeKey()+'.promo',mine);
   const w=wallet(); w.hist.push({k:'promo',id,n:0,at:Date.now(),child:coinChild(),code:c}); walletSave(w); }
 const PROMO_ERR={empty:['اكتب الكود الأول','Type the code first'],bad:['الكود ده مش صحيح','This code is not valid'],old:['الكود ده انتهى','This code has expired'],
-  used:['الكود ده اتستخدم قبل كده','This code was already used'],full:['الكود ده خلص عدد مرات استخدامه','This code has no uses left'],net:['مفيش اتصال، جرّب تاني','No connection, try again']};
+  used:['الكود ده اتستخدم قبل كده','This code was already used'],full:['الكود ده خلص عدد مرات استخدامه','This code has no uses left'],net:['مفيش اتصال، جرّب تاني','No connection, try again'],'wrong-school':['الكود ده لمدرسة تانية','This code is for another school'],'not-yours':['مقدرناش نتأكد من الطالب، جرّب تاني','Could not check the student, try again'],slow:['محاولات كتير، جرّب بكرة','Too many tries, try tomorrow']};
 function promoLine(){ if(ESET.promoOn===false) return ''; return `<button type="button" class="cpromo" data-promo>${CT('عندك برومو كود؟','Have a promo code?')}</button>
   <form class="cpromof" hidden autocomplete="off"><input class="cpromoin" name="code" dir="ltr" inputmode="latin" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${CT('اكتب الكود','Type the code')}" aria-label="${CT('البرومو كود','Promo code')}">
   <button class="pill green cpromogo">${CT('فعّل','Use')}</button><p class="cpromoerr" role="alert" hidden></p></form>`; }
@@ -1112,7 +1114,7 @@ function promoWire(pp,onOpen,ctx){
       <p class="msg-text">${CT('الكود فتح لك:','The code opened:')}<br><b>${promoWhat(p)}</b></p><button class="pill green" data-pgo>${CT('يلا نذاكر','Let\'s go')}</button>`,
       q=>{ const go=()=>{ coinClose(); onOpen&&onOpen(); }; $('[data-pgo]',q).addEventListener('click',go); $('.popx',q).addEventListener('click',()=>onOpen&&onOpen()); }); };
   f.addEventListener('submit',async e=>{ e.preventDefault(); const code=inp.value; if(!promoNorm(code)) return bad('empty');
-    const go=$('.cpromogo',f); go.disabled=true; const r=await promoGo(code); go.disabled=false;
+    const go=$('.cpromogo',f); go.disabled=true; const r=await promoGo(code,undefined,ctx&&ctx.path,ctx&&ctx.child); go.disabled=false;
     if(r.err) return bad(r.err);
     if(r.pick) return promoPick(code,ok,onOpen);
     if(r.term){ coinClose(); if(typeof chime==='function') chime(3); if(typeof drawSubjects==='function'&&$('#subjects')&&!$('#subjects').hidden) drawSubjects();
@@ -1125,10 +1127,54 @@ function promoWire(pp,onOpen,ctx){
         q=>{ $('[data-pgo]',q).addEventListener('click',coinClose); }); }
     ok(r.p); });
 }
+/* «عندك كود؟» POPUP (Ahmed 2026-12-18). ONE popup (code field + «تفعيل») that reuses the promo-code flow above (promoWire / promoGo: same answers, same «اتفعّل» popups).
+   (a) after a sign-in / sign-up: shown when the student has no subscription AND lessons are locked (promoPickable), once per sign-in (sessionStorage es.codeAsk);
+   (b) registration / editing a student, languages curriculum: when the chosen school has a code group (server GET /school-codes/has?school=), the same popup asks for the code at that moment;
+   the student is not on the server yet then, so the code is kept (sessionStorage es.pendCode) and redeemed right after the student is saved (POST /school-code {child, code}: only school codes; «الكود ده لمدرسة تانية» when it is another school's). */
+function codeAskSoon(){ try{ sessionStorage.setItem('es.codeAsk','1'); }catch(e){} codeAskChain(0); }
+function codeHasLive(k){ try{ const A=typeof subAll==='function'?subAll():{}; return Object.values(A[k.id]||{}).some(r=>r&&r.st&&r.st!=='credit'&&typeof subLive==='function'&&subLive(r)); }catch(e){ return false; } }
+function codePop(o){   // o = {child, path, pre (kept code), auto (submit at once)}
+  coinPopPro(`<h2 class="outline">${CT('عندك كود؟','Have a code?')}</h2><p class="msg-text">${CT('اكتب الكود وفعّله','Type the code and activate it')}</p>
+    <button type="button" data-promo hidden></button>
+    <form class="cpromof cp-f" autocomplete="off"><input class="cpromoin" name="code" dir="ltr" inputmode="latin" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${CT('اكتب الكود','Type the code')}" aria-label="${CT('الكود','Code')}">
+    <button class="pill green cpromogo">${CT('تفعيل','Activate')}</button><p class="cpromoerr" role="alert" hidden></p></form>
+    <button type="button" class="pill cream cp-later">${CT('لاحقًا','Later')}</button>`,
+    p=>{ promoWire(p,()=>{ if(typeof drawSubjects==='function'&&$('#subjects')&&!$('#subjects').hidden) drawSubjects(); },{path:o.path,child:o.child});
+      $('.cp-later',p).addEventListener('click',coinClose); const inp=$('.cpromoin',p);
+      if(o.pre){ inp.value=o.pre; if(o.auto) setTimeout(()=>{ const f=$('.cp-f',p); if(f&&f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true})); },250); } else setTimeout(()=>inp.focus(),50); }); }
+async function codeAskChain(n){   // waits until the home page is showing and no other popup is open, then does what is waiting
+  let pend=null, ask=false; try{ pend=JSON.parse(sessionStorage.getItem('es.pendCode')||'null'); ask=sessionStorage.getItem('es.codeAsk')==='1'; }catch(e){}
+  if(pend&&!pend.kid) pend=null;   // the student is not saved yet: codePendSet() starts this again
+  if(!pend&&!ask) return;
+  const ready=()=>{ try{ const k=typeof kidNow==='function'&&kidNow(), sj=$('#subjects'), po=$('#coinPop'); return !!k&&sj&&!sj.hidden&&!(po&&!po.hidden)&&!$('.overlay:not([hidden]):not(#coinPop)'); }catch(e){ return false; } };
+  if(!ready()){ if(n<60) setTimeout(()=>codeAskChain(n+1),1500); return; }
+  if(pend){ try{ sessionStorage.removeItem('es.pendCode'); }catch(e){} if(!kids().some(k=>k.id===pend.kid)) return;
+    await new Promise(r=>setTimeout(r,1200)); return codePop({child:pend.kid,path:'/school-code',pre:pend.code,auto:true}); }
+  try{ sessionStorage.removeItem('es.codeAsk'); }catch(e){}
+  try{ if(ESET.promoOn===false||!API()) return; const k=kidNow(); if(!k||codeHasLive(k)) return;
+    if(typeof subSync==='function') await subSync();
+    if(codeHasLive(k)||!promoPickable().length) return; }catch(e){ return; }
+  codePop({child:k0()}); }
+const k0=()=>{ const k=typeof kidNow==='function'&&kidNow(); return k?k.id:undefined; };
+// registration / edit student: the chosen school has codes -> ask for the code now (kept until the student is saved)
+async function codeSchoolAsk(school,kidId){
+  try{ if(!API()||!school) return; const r=await fetch(API()+'/school-codes/has?school='+encodeURIComponent(school)).then(x=>x.json()).catch(()=>null); if(!r||!r.has) return;
+    coinPopPro(`<h2 class="outline">${CT('عندك كود؟','Have a code?')}</h2><p class="msg-text">${CT('اكتب كود المدرسة، وهيتفعّل بعد ما تكمّل التسجيل','Type the school code; it is activated when you finish signing up')}</p>
+      <form class="cpromof cp-f" autocomplete="off"><input class="cpromoin" name="code" dir="ltr" inputmode="latin" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${CT('اكتب الكود','Type the code')}" aria-label="${CT('الكود','Code')}">
+      <button class="pill green cpromogo">${CT('تفعيل','Activate')}</button><p class="cpromoerr" role="alert" hidden></p></form>
+      <button type="button" class="pill cream cp-later">${CT('لاحقًا','Later')}</button>`,
+      p=>{ const f=$('.cp-f',p), inp=$('.cpromoin',p); $('.cp-later',p).addEventListener('click',coinClose); setTimeout(()=>inp.focus(),50);
+        f.addEventListener('submit',e=>{ e.preventDefault(); const c=promoNorm(inp.value), er=$('.cpromoerr',p);
+          if(!c){ er.textContent=CT(...PROMO_ERR.empty); er.hidden=false; inp.classList.add('bad'); return; }
+          try{ sessionStorage.setItem('es.pendCode',JSON.stringify({code:c,school,kid:kidId||''})); }catch(x){}
+          f.hidden=true; $('.msg-text',p).textContent=CT('تمام، هنفعّل الكود بعد ما تحفظ بيانات الطالب','Done. The code is activated after you save the student'); $('.cp-later',p).textContent=CT('تمام','OK'); }); }); }catch(e){} }
+// the student was saved: the kept code now has a student to open
+function codePendSet(kidId){ try{ const p=JSON.parse(sessionStorage.getItem('es.pendCode')||'null'); if(!p) return; p.kid=kidId; sessionStorage.setItem('es.pendCode',JSON.stringify(p)); codeAskChain(0); }catch(e){} }
+codeAskChain(0);
 // one try of a code: {err} | {pick:true} (an "any lesson" code: the user must choose the lesson, nothing is used yet) | {pct:N} (percent off a subscription, nothing used yet) | {p} (opened)
-async function promoGo(code,id){
+async function promoGo(code,id,path,child){   // path '/school-code' = the school-code popup (only school codes); child = another student than the active one
   if(API()){
-    const r=await fetch(API()+'/promo',{method:'POST',headers:{'Content-Type':'application/json',...(window.ACCOUNT&&ACCOUNT.token?{Authorization:'Bearer '+ACCOUNT.token}:{})},body:JSON.stringify({child:coinChild(),code,...(id?{id}:{})})})
+    const r=await fetch(API()+(path||'/promo'),{method:'POST',headers:{'Content-Type':'application/json',...(window.ACCOUNT&&ACCOUNT.token?{Authorization:'Bearer '+ACCOUNT.token}:{})},body:JSON.stringify({child:child||coinChild(),code,...(id?{id}:{})})})
       .then(x=>x.json()).catch(()=>({error:'net'}));
     if(!r||!r.ok) return {err:r&&PROMO_ERR[r.error]?r.error:r&&r.error==='net'?'net':'bad'};
     if(r.pick) return {pick:true};
@@ -1167,6 +1213,31 @@ function promoPick(code,ok,onOpen){
       btn.addEventListener('click',async()=>{ if(!chosen) return; btn.disabled=true; const r=await promoGo(code,chosen);
         if(r.err){ er.textContent=CT(...PROMO_ERR[r.err]||PROMO_ERR.bad); er.hidden=false; btn.disabled=false; return; }
         ok(r.p); }); }); }
+;
+/* ===== js/track.js ===== */
+/* TRAFFIC SOURCE TRACKING + META PIXEL (Ahmed 2026-12-18; both apps; rules in docs/RULES.md "Traffic source").
+   - ?src=<place> in the address is read ONCE on the first visit and kept in es.src (first touch, never overwritten); none = direct.
+   - It is sent with: the first open of a device (visit), account creation (js/sync.js syRegister), a subscription receipt (js/subs.js), and every in-app Share press.
+   - Per account the server also counts the lessons opened (the first one has the time; a lesson once per account) and the shares (server: POST /track, dashboard: الإحصائيات > مصادر الزيارات).
+   - Meta Pixel 1993262392057539 (the SAME pixel in Easy Study and Easy Words): PageView, CompleteRegistration (sign-up), Subscribe (receipt sent), ViewContent (a lesson opened), custom «Share».
+     Only the source and a lesson id are sent to it, never a name, e-mail or phone. No internet / blocked = nothing happens (the app never waits for it). */
+const PIXEL_ID='1993262392057539';
+(function(){ try{ const s=new URLSearchParams(location.search).get('src'); if(s&&!localStorage.getItem('es.src')){ const v=String(s).trim().toLowerCase(); if(/^[\w.-]{1,40}$/.test(v)) localStorage.setItem('es.src',JSON.stringify({v,at:Date.now()})); } }catch(e){} })();
+const trkSrc=()=>{ try{ return (JSON.parse(localStorage.getItem('es.src')||'null')||{}).v||''; }catch(e){ return ''; } };
+// the pixel loader (Meta's standard snippet); fbq queues calls until the script has loaded
+(function(f,b,e,v,n,t,s){ if(f.fbq) return; n=f.fbq=function(){ n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments); }; if(!f._fbq) f._fbq=n; n.push=n; n.loaded=!0; n.version='2.0'; n.queue=[];
+  setTimeout(()=>{ try{ t=b.createElement(e); t.async=!0; t.src=v; s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s); }catch(x){} },2500); })(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');   // after the first screen is up (no loading page waits for it)
+try{ fbq('init',PIXEL_ID); fbq('track','PageView'); }catch(e){}
+const fbx=(ev,data,custom)=>{ try{ const d={...(data||{})}; const s=trkSrc(); if(s) d.source=s; fbq(custom?'trackCustom':'track',ev,d); }catch(e){} };
+async function trkPost(kind,extra){ try{ await ESET_P; }catch(e){} const base=typeof API==='function'?API():''; if(!base) return;
+  const h={'Content-Type':'application/json'}, s=typeof sySession==='function'?sySession():null; if(s&&s.token) h.Authorization='Bearer '+s.token;
+  try{ fetch(base+'/track',{method:'POST',headers:h,keepalive:true,body:JSON.stringify({kind,src:trkSrc(),dev:typeof syDevice==='function'?syDevice():'',...(extra||{})})}).catch(()=>{}); }catch(e){} }
+// the first open of this device (once)
+(function(){ try{ if(localStorage.getItem('es.trkV')) return; localStorage.setItem('es.trkV','1'); }catch(e){ return; } setTimeout(()=>trkPost('visit'),1200); })();
+function trackLesson(id){ if(!id) return; fbx('ViewContent',{content_ids:[String(id)],content_type:'lesson'}); trkPost('lesson',{lesson:String(id)}); }
+function trackShare(){ fbx('Share',{},true); trkPost('share'); }
+function trackSignup(){ fbx('CompleteRegistration'); }
+function trackReceipt(value){ fbx('Subscribe',{value:+value||0,currency:'EGP'}); }
 ;
 /* ===== js/push.js ===== */
 /* NOTIFICATIONS (2026-11-09, Ahmed): a small bell on the subjects page lets a parent allow notifications on this device.
@@ -1222,7 +1293,7 @@ function pmMark(keys){ const S=new Set(pmSeen()); pmNotices().forEach(x=>{ if(!k
 async function pmFetch(){ try{ const r=await apiCall('/push/list'); if(r&&r.msgs){
   // a device that never saw a message before: the old ones count as read (only newer ones show as new)
   if(localStorage.getItem('es.pushMsgs')===null&&localStorage.getItem('es.pushSeen')===null) localStorage.setItem('es.pushSeen',JSON.stringify(r.msgs.map(m=>m.id)));
-  localStorage.setItem('es.pushMsgs',JSON.stringify(r.msgs.map(m=>({...m,img:m.img?new URL(m.img,API()).href:''})))); if(typeof puBadge==='function') puBadge(); } }catch(e){} }
+  localStorage.setItem('es.pushMsgs',JSON.stringify(r.msgs.map(m=>({...m,img:m.img?new URL(m.img,API()).href:''})))); if(typeof puBadge==='function') puBadge(); if(typeof nfSync==='function') nfSync(); } }catch(e){} }
 /* a tap on a device notification while the app is open: the service worker (sw.js notificationclick) sends the link here and the app goes there without a reload.
    The link is ?go=... (js/deeplink.js, EasyStudy) or another address of this app. It answers on the port so the worker knows it was handled. */
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data; if(!d||d.type!=='es-go') return;
@@ -1259,14 +1330,14 @@ function deepGo(g){   // g = the ?go= text when a tap on a notification arrives 
   let go=g||''; if(!go){ try{ go=new URLSearchParams(location.search).get('go')||''; }catch(e){} }
   if(!go) return;
   try{ const u=new URL(location.href); u.searchParams.delete('go'); history.replaceState(null,'',u.pathname+(u.search||'')+u.hash); }catch(e){}   // a reload does not repeat it
-  const [sid,place,tabName]=go.split('/'), s=COURSE.subjects.find(x=>x.id===sid&&x.open&&x.lessons);
+  const [sid,place,tabName,pg]=go.split('/'), s=COURSE.subjects.find(x=>x.id===sid&&x.open&&x.lessons);
   if(!s||!kidNow()) return;
   SUBJECT=s;
   needRest(async()=>{
     const m=place&&s.lessons.find(l=>l.folder===place&&l.file);
     if(m){
       if(accessOf(m,!!m.file,'l:'+m.id).st!=='open') return openMap();
-      if(tabName&&['read','words','quiz','booklet','workbook','grammar'].includes(tabName)) return bookOpen(m,tabName);
+      if(tabName&&['read','words','quiz','booklet','workbook','grammar'].includes(tabName)) return bookOpen(m,tabName,/^p\d+$/.test(pg||'')?+pg.slice(1):undefined);   // /p<n> = the book page of a reported question
       return openLesson(m);
     }
     const xm=/^x-([\w-]+)$/.exec(place||'');
@@ -1363,7 +1434,7 @@ function wlMain(b){
   const ed=WL.edit&&kids().find(k=>k.id===WL.edit), onlyKid=WL.adding||!!ed, L=WL.login||(WL.login={email:'',phone:''}), reg=WL.stage>1;
   let h=onlyKid?'':wlAbout(reg?'sm':'');
   if(!onlyKid){
-    h+=wlHead('تسجيل/دخول ولي الأمر','Parent sign up / login')+(reg?`<div class="wl-sum"><span dir="ltr">${wlEsc([L.email,L.phone].filter(Boolean).join('  ·  '))}</span><button type="button" class="pill cream wl-chip wl-chg">تعديل</button></div>`:
+    h+=wlHead('تسجيل/دخول ولي الأمر','Parent sign up / login')+(reg&&WL.newAcct?'<p class="wl-nreg">هذا الحساب غير مسجل، سيتم تسجيل حساب جديد</p>':'')+(reg?`<div class="wl-sum"><span dir="ltr">${wlEsc([L.email,L.phone].filter(Boolean).join('  ·  '))}</span><button type="button" class="pill cream wl-chip wl-chg">تعديل</button></div>`+(WL.newAcct?'<p class="wl-nreg wl-nchk">برجاء التأكد من البيانات</p>':''):
     `<form class="wl-form wl-login" novalidate>
       <label><span>البريد الإلكتروني <small>Email</small></span><input name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" value="${wlEsc(L.email)}"></label>
       <div class="wl-or" aria-hidden="true"><span>أو</span></div>
@@ -1409,7 +1480,8 @@ function wlSchoolList(btn){
   document.addEventListener('click',e=>{ if(!d.contains(e.target)&&e.target!==btn) d.hidden=true; });
   $$('[data-school]',d).forEach(x=>x.addEventListener('click',()=>{ WL.pick={type:'private',school:x.dataset.school}; btn.textContent=wlSchoolName(x.dataset.school); btn.classList.add('on'); $$('.wl-ddi',d).forEach(y=>y.classList.toggle('on',y===x)); d.hidden=true;
     const ek=WL.edit&&kids().find(k=>k.id===WL.edit), granted=!!(ek&&ek.curr&&ek.curr.school===x.dataset.school&&ek.curr.grant);
-    if(typeof schoolNeedsPerm==='function'&&schoolNeedsPerm(x.dataset.school)&&!granted) wlPermPop(x.dataset.school); }));
+    if(typeof schoolNeedsPerm==='function'&&schoolNeedsPerm(x.dataset.school)&&!granted) wlPermPop(x.dataset.school);
+    if(typeof codeSchoolAsk==='function') codeSchoolAsk(x.dataset.school,WL.edit||''); }));   // the school has a code group -> «عندك كود؟» (js/coins.js)
   const iv=$('.wl-invsch',d); if(iv) iv.addEventListener('click',()=>{ const S=typeof CS==='function'?CS():{}, link=S.shareUrl||location.origin+location.pathname.replace(/[^/]*$/,'');
     location.href='https://wa.me/?text='+encodeURIComponent(waText('invite',{link})); });
   const ad=$('.wl-addsch',d); if(ad) ad.addEventListener('click',()=>{ d.hidden=true; wlSchoolPop(); });
@@ -1446,7 +1518,7 @@ function wlStudentBind(b,ed){
     if(!pk) return wlBad(f,null,'اختار المنهج');
     if(pk.type==='private'&&!pk.school) return wlBad(f,null,'اختار المدرسة (أو اطلب إضافة مدرستك)');
     const gr=WL.grade||(ed&&ed.grade)||G[0].id;
-    if(ed){ kidSave(ed.id,{name:n,grade:gr,curr:(ed.curr&&ed.curr.grant&&pk.school&&ed.curr.school===pk.school)?{...pk,grant:1}:pk}); return; }
+    if(ed){ kidSave(ed.id,{name:n,grade:gr,curr:(ed.curr&&ed.curr.grant&&pk.school&&ed.curr.school===pk.school)?{...pk,grant:1}:pk}); if(typeof codePendSet==='function') setTimeout(()=>codePendSet(ed.id),1500); return; }
     const kd={id:'k'+Date.now().toString(36),name:n,grade:gr,curr:pk,created:new Date().toISOString()};
     // a different parent than the one kept on this device: that device list starts again (the server brings its own children back)
     const A0=acct(), other=!WL.adding&&A0&&!wlSameId(A0,WL.login);
@@ -1454,6 +1526,7 @@ function wlStudentBind(b,ed){
         if(other){ wlSet('es.kids',[]); wlSet('es.kid',null); }
         if(!WL.adding&&!(acct()&&wlSameId(acct(),WL.login))) wlSet('es.account',{email:WL.login.email,phone:WL.login.phone,created:new Date().toISOString(),...(WL.pending?{pending:true}:{})});
       const K=kids(), first=!K.length; K.push(kd); wlSet('es.kids',K); syPushKids();
+    if(typeof codePendSet==='function') codePendSet(kd.id);   // a school code typed during registration is redeemed for this student (js/coins.js)
     if(first){ wlSet('es.kid',kd.id); currSave(kd.curr); currApply(kd.curr); WL.adding=false; WL.stage=1; kidPaint(); openSubjects(); pop('#subjects .top > *',{y:-20}); if(typeof puAsk==='function') setTimeout(puAsk,700); }   // the first child keeps the progress already on this device
     else kidSwitch(kd.id); };
     // a NEW parent (not on the server yet): the account is created now, with this first student, then the app opens (js/sync.js syRegister)
@@ -1611,18 +1684,18 @@ async function acctSubmit(a,err){
   if(!c.j.exists){ WL.newAcct=true; WL.stage=2; return wlGo('main'); }   // new parent: nothing is saved yet
   const r=await syCall('/auth/login',{...who,curr:WL.pick||currPick()||{},ref,device:syDevice()});
   if(!r||!r.j.ok){ if(bad(r)) return; WL.pending=true; WL.stage=2; return wlGo('main'); }
-  syTake(r.j.token,r.j.me);
+  syTake(r.j.token,r.j.me); if(typeof codeAskSoon==='function') codeAskSoon();   // «عندك كود؟» after a sign-in (js/coins.js)
   if(r.j.me.kids.length&&!WL.adding&&!WL.after){ syRestore(r.j.me); return; }   // a registered parent: the children come back, straight into the app (child picker when more than one)
   syPushKids(); if(WL.after){ const go=WL.after; WL.after=null; go(); } else { WL.stage=2; wlGo('main'); }
 }
 // the end of a new parent's flow: create the account + first student in ONE call. Answer: true = created (session kept), false = failed (message shown by say)
 async function syRegister(kd,say){
   const a=WL.login||{}, ref=typeof refCode==='function'?refCode():null;
-  const r=await syCall('/auth/login',{email:a.email||'',phone:a.phone||'',register:1,kid:{id:kd.id,name:kd.name,grade:kd.grade,curr:kd.curr},curr:kd.curr,ref,device:syDevice()});
+  const r=await syCall('/auth/login',{email:a.email||'',phone:a.phone||'',register:1,kid:{id:kd.id,name:kd.name,grade:kd.grade,curr:kd.curr},curr:kd.curr,ref,device:syDevice(),src:typeof trkSrc==='function'?trkSrc():''});
   if(!r){ say('مفيش إنترنت دلوقتي. جرب تاني'); return false; }
   if(r.j.error==='exists'){ say('الإيميل أو الرقم ده مسجل قبل كده. ارجع واكتبه تاني عشان تدخل'); return false; }
   if(!r.j.ok){ say(SYERR[r.j.error]||'حصلت مشكلة وما اتسجلش الحساب. جرب تاني'); return false; }
-  syTake(r.j.token,r.j.me); return true;
+  syTake(r.j.token,r.j.me); if(typeof trackSignup==='function') trackSignup(); if(typeof codeAskSoon==='function') codeAskSoon(); return true;
 }
 // the code step (drawn by wlDraw in js/welcome.js)
 function syDrawCode(b){
@@ -1748,7 +1821,7 @@ async function subSync(){ const s=typeof sySession==='function'&&sySession(); if
   r.j.subs.forEach(x=>{ if(!mine.has(x.child)) return; const o=((old[x.child]||{})[x.term])||{};
     (A[x.child]=A[x.child]||{})[x.term]={st:x.st,at:x.at,trial:x.trial,until:x.until,price:x.price,ref:x.ref,note:x.note||'',by:x.by||'',dec:x.dec||0,seen:o.st===x.st?o.seen:(x.st==='pending')}; });
   Object.keys(old).forEach(id=>{ if(!mine.has(id)) A[id]=old[id]; else Object.keys(old[id]).forEach(key=>{ if(old[id][key].st==='credit') (A[id]=A[id]||{})[key]=old[id][key]; else if(!(A[id]||{})[key]&&old[id][key].st==='pending'&&!r.j.subs.length) (A[id]=A[id]||{})[key]=old[id][key]; }); });
-  cSet('es.subs',A); const o=$('#acctPage'); if(o&&!o.hidden) subDot(o); const sp=$('#subsPage'); if(sp&&!sp.hidden) subsOpen(); const np=$('#notifPage'); if(np&&!np.hidden) notifsOpen(); if(typeof puBadge==='function') puBadge(); }
+  cSet('es.subs',A); const o=$('#acctPage'); if(o&&!o.hidden) subDot(o); const sp=$('#subsPage'); if(sp&&!sp.hidden) subsOpen(); const np=$('#notifPage'); if(np&&!np.hidden) notifsOpen(); if(typeof puBadge==='function') puBadge(); nfSync(); }
 function subNews(){ const out=typeof refNotices==='function'?refNotices().filter(x=>!x.r.seen):[]; if(typeof pmNotices==='function') out.push(...pmNotices().filter(x=>!x.r.seen)); const A=subAll(); kids().forEach(k=>Object.entries(A[k.id]||{}).forEach(([key,r])=>{ if(!r.seen&&(r.st==='active'||r.st==='rejected'||r.st==='closed')) out.push({k,key,r}); })); return out; }
 function subDot(o){ const b=$('.ac-news em',o); const n=subNews().length; if(b) b.textContent=n?num(n)+' جديد':''; }
 setTimeout(subSync,1500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) subSync(); });
@@ -1811,8 +1884,19 @@ function subsOpen(tab){ if(tab) SUB_TAB.kid=tab; const on=subIsOn();
 const NF={f:'all'};
 const notifUnread=n=>!n.r.seen&&(n.r.st==='msg'||n.r.st==='ref'||n.r.st==='active'||n.r.st==='rejected'||n.r.st==='closed');
 function subNotices(){ const out=[]; const A=subAll(); kids().forEach(k=>Object.entries(A[k.id]||{}).forEach(([key,r])=>{ if(r.st==='credit'||!r.st) return; out.push({k,key,r,t:r.dec||r.at||0}); })); if(typeof refNotices==='function') out.push(...refNotices()); if(typeof pmNotices==='function') out.push(...pmNotices()); return out.sort((a,b)=>b.t-a.t); }
+/* READ MARKS ON THE SERVER (Ahmed 2026-12-18): which notices were read is saved per ACCOUNT (D1 table notice_seen: GET / POST /notices/seen, keys = «<student id or ref or push>|<notice key>», the same key as data-nk),
+   so deleting the app, signing out and in, or a new phone does not make everything unread again. The device copy (r.seen, es.refSeen, es.pushSeen) stays as before and works offline;
+   nfSync() (after every subscriptions sync and when the page opens) pulls the account's marks down and pushes up what this device had read already. Easy Words shares this file: its Worker keeps its own marks. */
+const nfKey=n=>n.k.id+'|'+n.key;
+let NF_BUSY=false;
+function nfPost(keys){ const ks=(keys||[]).filter(Boolean).slice(0,200); if(ks.length&&API()&&typeof sySession==='function'&&sySession()) syCall('/notices/seen',{keys:ks}); }
+async function nfSync(){ if(NF_BUSY||!API()||typeof sySession!=='function'||!sySession()) return; NF_BUSY=true;
+  try{ const r=await syCall('/notices/seen'); if(!r||!r.j||!r.j.ok) return; const srv=new Set(r.j.keys||[]), all=subNotices();
+    const down=all.filter(n=>!n.r.seen&&srv.has(nfKey(n))).map(nfKey), up=all.filter(n=>n.r.seen&&!srv.has(nfKey(n))).map(nfKey);
+    if(down.length) notifMark(down,true); if(up.length) nfPost(up); }
+  finally{ NF_BUSY=false; } }
 function notifRefresh(){ if(typeof puBadge==='function') puBadge(); const ap=$('#acctPage'); if(ap&&!ap.hidden) subDot(ap); }
-function notifMark(keys){ const A=subAll(); let ch=false; Object.entries(A).forEach(([kid,m])=>Object.entries(m).forEach(([key,r])=>{ if(r&&!r.seen&&(!keys||keys.includes(kid+'|'+key))){ r.seen=true; ch=true; } })); if(ch) cSet('es.subs',A); if(typeof refMark==='function') refMark(keys); if(typeof pmMark==='function') pmMark(keys); notifRefresh(); notifsOpen(); }
+function notifMark(keys,quiet){ if(!quiet) nfPost(keys||subNotices().filter(notifUnread).map(nfKey)); const A=subAll(); let ch=false; Object.entries(A).forEach(([kid,m])=>Object.entries(m).forEach(([key,r])=>{ if(r&&!r.seen&&(!keys||keys.includes(kid+'|'+key))){ r.seen=true; ch=true; } })); if(ch) cSet('es.subs',A); if(typeof refMark==='function') refMark(keys); if(typeof pmMark==='function') pmMark(keys); notifRefresh(); if(!quiet||($('#notifPage')&&!$('#notifPage').hidden)) notifsOpen(); }
 function notifsPage(){ notifsOpen(); }
 function notifPushRow(o){ const box=$('.nf-push',o); if(!box) return;
   if(typeof puCan!=='function'||!puCan()){ box.hidden=true; return; }
@@ -1890,12 +1974,12 @@ function subBuy(kidId,t,back,done){ const k=kids().find(x=>x.id===kidId); if(!k)
         if(!ref) return wlBad(f,'ref','اكتب رقم العملية'); if(!pic) return wlBad(f,'img','ارفع صورة الإيصال');
         const go=$('button[type=submit]',f); go.disabled=true; const t0=Date.now();
         let rec; const has=subRec(k,t);
-        if(API()&&typeof sySession==='function'&&sySession()){ const x=await syCall('/subs',{child:k.id,term:key,ref,receipt:pic,...(disc?{promo:disc.code}:{})});
+        if(API()&&typeof sySession==='function'&&sySession()){ const x=await syCall('/subs',{child:k.id,term:key,ref,receipt:pic,src:typeof trkSrc==='function'?trkSrc():'',...(disc?{promo:disc.code}:{})});
           if(!x){ go.disabled=false; return say('مفيش إنترنت دلوقتي'); }
           if(!x.j.ok){ go.disabled=false; return say({'already':'الاشتراك ده شغال','pending':'الإيصال متبعت وبنراجعه','no-price':'السعر لسه متحددش','big':'الصورة كبيرة','bad-receipt':'الصورة مش مظبوطة','off':'الاشتراك لسه مش شغال','bad':'الكود ده مش صحيح','old':'الكود ده انتهى','used':'الكود ده اتستخدم قبل كده','full':'الكود ده خلص عدد مرات استخدامه'}[x.j.error]||'حصلت مشكلة. جرب تاني'); }
           rec={st:'pending',at:x.j.at,trial:x.j.trial,until:x.j.until,price:fin(),ref,seen:true}; }
         else rec={st:'pending',at:t0,trial:has&&has.trialUsed?0:t0+864e5,until:subEnd(t0,mo),price:fin(),ref,seen:true,trialUsed:true,local:true}; if(disc) promoSpend(disc.code);   // no server: kept on this device (admin cannot see it)
-        subSave(k.id,key,rec); coinClose(); if(typeof chime==='function') chime(3);
+        subSave(k.id,key,rec); if(typeof trackReceipt==='function') trackReceipt(rec.price); coinClose(); if(typeof chime==='function') chime(3);
         coinPopPro(`<h2 class="outline">وصلنا الإيصال</h2><p class="msg-text">الدروس اتفتحت لـ <b>${wlEsc(k.name)}</b> لمدة 24 ساعة لحد ما نتأكد من الإيصال.</p><button class="pill green" data-ok>تمام</button>`,
           p2=>$('[data-ok]',p2).addEventListener('click',()=>{ coinClose(); if(typeof drawSubjects==='function'&&!$('#subjects').hidden) drawSubjects(); const sp=$('#subsPage'); if(sp&&!sp.hidden) subsOpen(); if(done) done(); })); }); }); }
 ;

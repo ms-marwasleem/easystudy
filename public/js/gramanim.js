@@ -35,12 +35,22 @@ const FIG={
     } return {svg:g(blob(100,70,22)),from:[0,0]}; },
   arrow(d){ const rot={left:-90,right:90,straight:0}[d]; if(d==='stop') return {svg:`<svg viewBox="0 0 200 120" class="gr-svg"><polygon points="76,18 124,18 150,44 150,92 124,118 76,118 50,92 50,44" transform="translate(0 -6)" fill="#E8443A" stroke="#fff" stroke-width="6"/><text x="100" y="78" text-anchor="middle" font-size="30" fill="#fff" font-family="inherit">STOP</text></svg>`,from:[0,0]};
     return {svg:`<svg viewBox="0 0 200 120" class="gr-svg"><g transform="translate(100 60) rotate(${rot})"><path class="mv" d="M-18 40 V-6 H-40 L0 -48 L40 -6 H18 V40 Z" fill="#FFC928" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g></svg>`,from:[0,0],mv:d}; },
-  dist(f){ const x=f.dist==='near'?78:158, ys=f.n>1?[48,70,92]:[70]; const star=(cx,cy)=>`<g transform="translate(${cx} ${cy}) scale(${f.dist==='near'?1:.7})"><path class="mv" d="M0 -14 L4 -4 L15 -4 L6 3 L9 14 L0 7 L-9 14 L-6 3 L-15 -4 L-4 -4Z" fill="#FFC928" stroke="#6B2E0C" stroke-width="2.5" stroke-linejoin="round"/></g>`;
-    return {svg:`<svg viewBox="0 0 200 120" class="gr-svg">${blob(28,78,18,'#2E8FEA')}${ys.map((y,i)=>star(x+(f.n>1?[(i-1)*8,0,(1-i)*8][i]*0:0),y)).join('')}</svg>`,from:[40,0]}; },
+  /* near / far (Ahmed 2026-12-18): the child (blue) with the REAL thing of the sentence (desk, board, windows, doors): near = big and close with a short arrow, far = small and away with a long dotted arrow; the word near/far is written; 3 things = «many» */
+  dist(f,t){ const near=f.dist==='near', k=((String(t||'').toLowerCase().match(/desk|board|window|door|chair|book|bag|table/)||['box'])[0]), n=f.n>1?3:1, sc=near?1:.62, ww=26*sc, gap=ww*.35, x0=near?64:128, B=98;
+    const one=(cx)=>{ const w=ww, h=(k==='door'?46:k==='board'?26:k==='window'?30:34)*sc*1.25, x=cx-w/2, y=B-h;
+      switch(k){ case 'door': return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#B9733A" stroke="#6B2E0C" stroke-width="2.5"/><circle cx="${x+w*.8}" cy="${y+h*.55}" r="${2*sc+.8}" fill="#FFC928"/>`;
+        case 'window': return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#BFE6FF" stroke="#6B2E0C" stroke-width="2.5"/><path d="M${cx} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="#6B2E0C" stroke-width="2"/>`;
+        case 'board': return `<rect x="${x-w*.2}" y="${y}" width="${w*1.4}" height="${h*.8}" rx="2" fill="#2F7D4A" stroke="#8A5A2B" stroke-width="3"/>`;
+        case 'desk': case 'table': return `<rect x="${x-3}" y="${y+h*.2}" width="${w+6}" height="${h*.2}" rx="2" ${WOOD}/><rect x="${x}" y="${y+h*.4}" width="${w*.12}" height="${h*.6}" ${WOOD}/><rect x="${x+w*.88}" y="${y+h*.4}" width="${w*.12}" height="${h*.6}" ${WOOD}/>`;
+        default: return `<rect x="${x}" y="${y+h*.2}" width="${w}" height="${h*.8}" rx="3" ${WOOD}/>`; } };
+    const total=n*ww+(n-1)*gap, cxs=Array.from({length:n},(_,i)=>x0+ww/2+i*(ww+gap)), tip=x0-4, lab=near?'near':'far';
+    const arrow=`<path d="M50 ${B-8} H${tip}" stroke="#2E8FEA" stroke-width="3.5" stroke-linecap="round" ${near?'':'stroke-dasharray="1 7"'}/><path d="M${tip-9} ${B-16} L${tip} ${B-8} L${tip-9} ${B}" fill="none" stroke="#2E8FEA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return {svg:`<svg viewBox="0 0 200 120" class="gr-svg"><path d="M6 ${B+1} H194" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round" opacity=".5"/>${blob(26,B-18,17,'#2E8FEA')}${arrow}<g class="mv">${cxs.map(one).join('')}</g><text x="${x0+total/2}" y="${near?22:36}" text-anchor="middle" font-size="18" font-weight="700" fill="#6B2E0C" font-family="inherit">${lab}</text></svg>`,from:[near?-30:40,0]}; },
   mark(m){ return {svg:`<svg viewBox="0 0 200 120" class="gr-svg">${m==='yes'?'<path class="mv" d="M52 62 L88 96 L150 28" fill="none" stroke="#5BD13A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>':'<g class="mv" stroke="#E8443A" stroke-width="18" stroke-linecap="round"><path d="M56 22 L144 100"/><path d="M144 22 L56 100"/></g>'}</svg>`,from:[0,0]}; }
 };
-function figure(f){ if(f.place) return FIG.place(f.place); if(f.arrow) return FIG.arrow(f.arrow); if(f.dist) return FIG.dist(f); if(f.mark) return FIG.mark(f.mark); return null; }
+function figure(f,t){ if(f.place) return FIG.place(f.place); if(f.arrow) return FIG.arrow(f.arrow); if(f.dist) return FIG.dist(f,t); if(f.mark) return FIG.mark(f.mark); return null; }
 
+window.gramFigure=figure;   // (the figure drawer, also used by the sweep tools)
 window.gramAnim=function(cards){
   const wrap=el('div','quiz gan'); const title=el('h3','gan-title'), box=el('div','gan-box'), dots=el('div','gan-dots'); wrap.append(title,box,dots); stage.append(wrap);
   let gen=0, cur=0, playing=false; const done=new Set(STARS[LESSON.id]&&STARS[LESSON.id].grammar?cards.map((_,k)=>k):[]);
@@ -82,7 +92,7 @@ window.gramAnim=function(cards){
   }
   async function kReveal(a,g){
     box.innerHTML=''; const list=el('div','gr-list'+(a.one?' one':'')); box.append(list);
-    for(const it of a.items){ if(a.one) list.innerHTML=''; const row=el('div','gr-row'); const tx=el('div','gr-t'); rich(tx,it.t,it.hl); const fg=it.fig?figure(it.fig):null;
+    for(const it of a.items){ if(a.one) list.innerHTML=''; const row=el('div','gr-row'); const tx=el('div','gr-t'); rich(tx,it.t,it.hl); const fg=it.fig?figure(it.fig,it.t):null;
       if(fg){ const fw=el('div','gr-fig'); fw.innerHTML=fg.svg; row.append(fw); list.append(row); const mv=fw.querySelector('.mv');
         if(mv){ const sc=1; await an(mv,[{opacity:0,transform:`translate(${fg.from[0]}px,${fg.from[1]}px)`},{opacity:1,transform:'none'}].map(k=>k),{duration:fg.mv?500:800,easing:'cubic-bezier(.3,1.3,.5,1)'}); } }
       row.append(tx); if(!fg) list.append(row);
@@ -92,7 +102,7 @@ window.gramAnim=function(cards){
   }
   async function kPair(a,g){
     box.innerHTML=''; const list=el('div','gp-list'); box.append(list);
-    for(const it of a.items){ list.innerHTML=''; const row=el('div','gp-row'), l=el('div','gp-w c0'), m=el('div','gp-m'), r=el('div','gp-w c1'); l.textContent=it.l.t; r.textContent=it.r.t; m.innerHTML='<svg viewBox="0 0 80 40"><path d="M8 20 H72 M20 8 L6 20 L20 32 M60 8 L74 20 L60 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    for(const it of a.items){ list.innerHTML=''; const row=el('div','gp-row'), l=el('div','gp-w c0'), m=el('div','gp-m'), r=el('div','gp-w c1'); l.textContent=it.l.t; r.textContent=it.r.t; m.innerHTML='<svg viewBox="0 0 80 40"><path d="M8 20 H72 M20 8 L6 20 L20 32 M60 8 L74 20 L60 32" fill="none" stroke="#6B2E0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       row.append(l,m,r); list.append(row);
       await Promise.all([an(l,[{opacity:0,transform:'translateX(-40vw)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.2,.5,1)'}),an(r,[{opacity:0,transform:'translateX(40vw)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.2,.5,1)'})]); live(g);
       await an(m,[{transform:'scale(0)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:350}); await say(it.l.a,it.l.t,g); an(l,[{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:350});

@@ -13,6 +13,7 @@
      "girl": false,
      "dino": {
       "x": 72,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [
@@ -46,6 +47,7 @@
      "girl": false,
      "dino": {
       "x": 106,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [
@@ -79,6 +81,7 @@
      "girl": false,
      "dino": {
       "x": 140,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [
@@ -112,6 +115,7 @@
      "girl": false,
      "dino": {
       "x": 174,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [
@@ -145,6 +149,7 @@
      "girl": false,
      "dino": {
       "x": 208,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [
@@ -178,6 +183,7 @@
      "girl": false,
      "dino": {
       "x": 242,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [
@@ -211,6 +217,7 @@
      "girl": false,
      "dino": {
       "x": 276,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [
@@ -244,6 +251,7 @@
      "girl": false,
      "dino": {
       "x": 310,
+      "fy": 238,
       "mood": "joy"
      },
      "extras": [

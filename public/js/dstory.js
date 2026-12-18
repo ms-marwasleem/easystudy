@@ -298,17 +298,19 @@ function qxDStory(box,q,s,run){
   function show(k,full){ const old=cur; i=k; const sc=build(k); sc.el.classList.add('in'); stageEl.append(sc.el); cur=sc; if(old){ old.el.classList.add('out'); setTimeout(()=>old.el.remove(),420); } paintDots();
     if(full) sc.item.beats.forEach((_,n)=>showB(sc,n,false)); setTimeout(()=>sc.item.beats.forEach((b,n)=>{ const bb=sc.bubs[n]; if(!bb.hidden&&bb._tail) { bb._tail.remove(); bb._tail=null; tail(sc,b,bb); } }),60); lnavPaint&&lnavPaint(); }
   const talk=(who,on)=>{ if(!cur) return; const g=$('.dsc-'+who,cur.svg); if(g) g.classList.toggle('talk',on); ['girl','dino','egg'].filter(o=>o!==who).forEach(o=>{ const og=$('.dsc-'+o,cur.svg); if(og) og.classList.remove('talk'); }); };
-  const paintRail=()=>{ if(!wrap.isConnected) return; listenRail({on:playing,stop:pause,play:()=>play(),again}); };
+  let swiped=false;   // the child moved a slide by hand or pressed Stop inside THIS part: the part stays where it is (no automatic move on to the next part); starting a part (opening it, Listen, Again) always auto-slides through all its slides (Ahmed 2026-12-12 item 4)
+  const paintRail=()=>{ if(!wrap.isConnected) return; listenRail({on:playing,stop:()=>{ swiped=true; pause(); },play:()=>{ swiped=false; play(); },again}); };
   function pause(){ ++tok; vStop(); playing=false; talk('girl',false); talk('dino',false); talk('egg',false); paintRail(); }
-  function again(){ ++tok; vStop(); done=false; bi=0; show(0,false); play(true); }
+  function again(){ swiped=false; ++tok; vStop(); done=false; bi=0; show(0,false); play(true); }
   async function play(fresh){ const t=++tok; vStop(); playing=true; paintRail(); if(done){ done=false; i=0; bi=0; show(0,false); }
     for(;i<items.length;){ if(!cur||cur.item!==items[i]) show(i,false); const sc=cur, bs=sc.item.beats;
       if(bi===0){ if(sc.item.sfx) playFile(R_Q(sc.item.sfx)).catch(()=>{}); await sleep(fresh?500:350); } if(t!==tok||!live()) return;
       for(;bi<bs.length;bi++){ const b=bs[bi]; if(b.m) Object.keys(b.m).forEach(w=>mood(sc,w,b.m[w])); if(b.g) Object.keys(b.g).forEach(w=>gest(sc,w,b.g[w])); showB(sc,bi,true); talk(b.who,true); if(b.cue) b.cue.at.forEach((ms,n)=>setTimeout(()=>{ if(t===tok) { const e=$$(b.cue.sel,sc.svg)[n]; if(e) e.classList.add('hit'); } },ms));
         dsHiWords(sc.bubs[bi],R_Q(b.a),()=>t===tok); await qSound(R_Q(b.a),b.t); talk(b.who,false); if(t!==tok||!live()) return; await sleep(420); if(t!==tok||!live()) return; }
       await sleep(650+(sc.item.hold||0)); if(t!==tok||!live()) return; if(i+1<items.length){ i++; bi=0; } else break; }
-    playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar(); }
-  q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
+    playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar();
+    if(!swiped){ const my=qz.run; setTimeout(()=>{ if(t!==tok||my!==qz.run||swiped||!live()||qz.list[qz.i]!==q) return; const nx=qz.list[qz.i+1]; if(nx&&nx.set&&nx.set.type==='dstory'&&nx.set.book===q.set.book) qGo(qz.i+1); },1100); } }   // a part that read to its end by itself goes on to the next part, which starts by itself
+  q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ swiped=true; pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
   wrap.addEventListener('pointerdown',e=>{ if(e.target.closest('.alw')) return; },true);
   const retail=()=>{ if(!cur) return; const W=cur.el.clientWidth,H=cur.el.clientHeight; if(!W) return; const M=6;   // ONE layout for every bubble: inside the picture from the first frame, never overlapping (Arabic lines make them taller; if they cannot fit, the text shrinks a little)
     const place=()=>{ const placed=[]; cur.bubs.forEach((bb,n)=>{ if(bb.hidden) return; const a=cur.item.beats[n].at, w=bb.offsetWidth, h=bb.offsetHeight; let cx=a[0]/100*W, cy=a[1]/100*H; const clamp=()=>{ cx=Math.min(Math.max(cx,w/2+M),W-w/2-M); cy=Math.min(Math.max(cy,h/2+M),H-h/2-M); }; clamp();
@@ -319,7 +321,7 @@ function qxDStory(box,q,s,run){
     for(const k of [1,.92,.84,.76,.68,.6]){ cur.el.style.setProperty('--dsk',k); if(!place()) break; }
     cur.bubs.forEach((bb,n)=>{ if(bb._tail){ bb._tail.remove(); bb._tail=null; } if(!bb.hidden) tail(cur,cur.item.beats[n],bb); }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
   window.dstoryStop=()=>{ if(wrap.isConnected) pause(); };   // core.js stopVoice: leaving to the map / another tab / the subjects page ends the dialog run (its pending beats and pauses see a new token)
-  $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>play(true);
+  $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>{ swiped=false; play(true); };
 }
 
 // Kursbuch Modul 3 p20 ex1 «Hör zu und zeig mit»: the table seen from above with the six foods and the crumb trail (Brot - Kuchen - Eis - Schokolade - Pizza - Salat); ftab<n> rings food n (Ahmed 2026-12-10)

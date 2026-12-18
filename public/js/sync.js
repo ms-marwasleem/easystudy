@@ -34,18 +34,18 @@ async function acctSubmit(a,err){
   if(!c.j.exists){ WL.newAcct=true; WL.stage=2; return wlGo('main'); }   // new parent: nothing is saved yet
   const r=await syCall('/auth/login',{...who,curr:WL.pick||currPick()||{},ref,device:syDevice()});
   if(!r||!r.j.ok){ if(bad(r)) return; WL.pending=true; WL.stage=2; return wlGo('main'); }
-  syTake(r.j.token,r.j.me);
+  syTake(r.j.token,r.j.me); if(typeof codeAskSoon==='function') codeAskSoon();   // «عندك كود؟» after a sign-in (js/coins.js)
   if(r.j.me.kids.length&&!WL.adding&&!WL.after){ syRestore(r.j.me); return; }   // a registered parent: the children come back, straight into the app (child picker when more than one)
   syPushKids(); if(WL.after){ const go=WL.after; WL.after=null; go(); } else { WL.stage=2; wlGo('main'); }
 }
 // the end of a new parent's flow: create the account + first student in ONE call. Answer: true = created (session kept), false = failed (message shown by say)
 async function syRegister(kd,say){
   const a=WL.login||{}, ref=typeof refCode==='function'?refCode():null;
-  const r=await syCall('/auth/login',{email:a.email||'',phone:a.phone||'',register:1,kid:{id:kd.id,name:kd.name,grade:kd.grade,curr:kd.curr},curr:kd.curr,ref,device:syDevice()});
+  const r=await syCall('/auth/login',{email:a.email||'',phone:a.phone||'',register:1,kid:{id:kd.id,name:kd.name,grade:kd.grade,curr:kd.curr},curr:kd.curr,ref,device:syDevice(),src:typeof trkSrc==='function'?trkSrc():''});
   if(!r){ say('مفيش إنترنت دلوقتي. جرب تاني'); return false; }
   if(r.j.error==='exists'){ say('الإيميل أو الرقم ده مسجل قبل كده. ارجع واكتبه تاني عشان تدخل'); return false; }
   if(!r.j.ok){ say(SYERR[r.j.error]||'حصلت مشكلة وما اتسجلش الحساب. جرب تاني'); return false; }
-  syTake(r.j.token,r.j.me); return true;
+  syTake(r.j.token,r.j.me); if(typeof trackSignup==='function') trackSignup(); if(typeof codeAskSoon==='function') codeAskSoon(); return true;
 }
 // the code step (drawn by wlDraw in js/welcome.js)
 function syDrawCode(b){

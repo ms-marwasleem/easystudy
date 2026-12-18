@@ -39,7 +39,7 @@ async function subSync(){ const s=typeof sySession==='function'&&sySession(); if
   r.j.subs.forEach(x=>{ if(!mine.has(x.child)) return; const o=((old[x.child]||{})[x.term])||{};
     (A[x.child]=A[x.child]||{})[x.term]={st:x.st,at:x.at,trial:x.trial,until:x.until,price:x.price,ref:x.ref,note:x.note||'',by:x.by||'',dec:x.dec||0,seen:o.st===x.st?o.seen:(x.st==='pending')}; });
   Object.keys(old).forEach(id=>{ if(!mine.has(id)) A[id]=old[id]; else Object.keys(old[id]).forEach(key=>{ if(old[id][key].st==='credit') (A[id]=A[id]||{})[key]=old[id][key]; else if(!(A[id]||{})[key]&&old[id][key].st==='pending'&&!r.j.subs.length) (A[id]=A[id]||{})[key]=old[id][key]; }); });
-  cSet('es.subs',A); const o=$('#acctPage'); if(o&&!o.hidden) subDot(o); const sp=$('#subsPage'); if(sp&&!sp.hidden) subsOpen(); const np=$('#notifPage'); if(np&&!np.hidden) notifsOpen(); if(typeof puBadge==='function') puBadge(); }
+  cSet('es.subs',A); const o=$('#acctPage'); if(o&&!o.hidden) subDot(o); const sp=$('#subsPage'); if(sp&&!sp.hidden) subsOpen(); const np=$('#notifPage'); if(np&&!np.hidden) notifsOpen(); if(typeof puBadge==='function') puBadge(); nfSync(); }
 function subNews(){ const out=typeof refNotices==='function'?refNotices().filter(x=>!x.r.seen):[]; if(typeof pmNotices==='function') out.push(...pmNotices().filter(x=>!x.r.seen)); const A=subAll(); kids().forEach(k=>Object.entries(A[k.id]||{}).forEach(([key,r])=>{ if(!r.seen&&(r.st==='active'||r.st==='rejected'||r.st==='closed')) out.push({k,key,r}); })); return out; }
 function subDot(o){ const b=$('.ac-news em',o); const n=subNews().length; if(b) b.textContent=n?num(n)+' جديد':''; }
 setTimeout(subSync,1500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) subSync(); });
@@ -102,8 +102,19 @@ function subsOpen(tab){ if(tab) SUB_TAB.kid=tab; const on=subIsOn();
 const NF={f:'all'};
 const notifUnread=n=>!n.r.seen&&(n.r.st==='msg'||n.r.st==='ref'||n.r.st==='active'||n.r.st==='rejected'||n.r.st==='closed');
 function subNotices(){ const out=[]; const A=subAll(); kids().forEach(k=>Object.entries(A[k.id]||{}).forEach(([key,r])=>{ if(r.st==='credit'||!r.st) return; out.push({k,key,r,t:r.dec||r.at||0}); })); if(typeof refNotices==='function') out.push(...refNotices()); if(typeof pmNotices==='function') out.push(...pmNotices()); return out.sort((a,b)=>b.t-a.t); }
+/* READ MARKS ON THE SERVER (Ahmed 2026-12-18): which notices were read is saved per ACCOUNT (D1 table notice_seen: GET / POST /notices/seen, keys = «<student id or ref or push>|<notice key>», the same key as data-nk),
+   so deleting the app, signing out and in, or a new phone does not make everything unread again. The device copy (r.seen, es.refSeen, es.pushSeen) stays as before and works offline;
+   nfSync() (after every subscriptions sync and when the page opens) pulls the account's marks down and pushes up what this device had read already. Easy Words shares this file: its Worker keeps its own marks. */
+const nfKey=n=>n.k.id+'|'+n.key;
+let NF_BUSY=false;
+function nfPost(keys){ const ks=(keys||[]).filter(Boolean).slice(0,200); if(ks.length&&API()&&typeof sySession==='function'&&sySession()) syCall('/notices/seen',{keys:ks}); }
+async function nfSync(){ if(NF_BUSY||!API()||typeof sySession!=='function'||!sySession()) return; NF_BUSY=true;
+  try{ const r=await syCall('/notices/seen'); if(!r||!r.j||!r.j.ok) return; const srv=new Set(r.j.keys||[]), all=subNotices();
+    const down=all.filter(n=>!n.r.seen&&srv.has(nfKey(n))).map(nfKey), up=all.filter(n=>n.r.seen&&!srv.has(nfKey(n))).map(nfKey);
+    if(down.length) notifMark(down,true); if(up.length) nfPost(up); }
+  finally{ NF_BUSY=false; } }
 function notifRefresh(){ if(typeof puBadge==='function') puBadge(); const ap=$('#acctPage'); if(ap&&!ap.hidden) subDot(ap); }
-function notifMark(keys){ const A=subAll(); let ch=false; Object.entries(A).forEach(([kid,m])=>Object.entries(m).forEach(([key,r])=>{ if(r&&!r.seen&&(!keys||keys.includes(kid+'|'+key))){ r.seen=true; ch=true; } })); if(ch) cSet('es.subs',A); if(typeof refMark==='function') refMark(keys); if(typeof pmMark==='function') pmMark(keys); notifRefresh(); notifsOpen(); }
+function notifMark(keys,quiet){ if(!quiet) nfPost(keys||subNotices().filter(notifUnread).map(nfKey)); const A=subAll(); let ch=false; Object.entries(A).forEach(([kid,m])=>Object.entries(m).forEach(([key,r])=>{ if(r&&!r.seen&&(!keys||keys.includes(kid+'|'+key))){ r.seen=true; ch=true; } })); if(ch) cSet('es.subs',A); if(typeof refMark==='function') refMark(keys); if(typeof pmMark==='function') pmMark(keys); notifRefresh(); if(!quiet||($('#notifPage')&&!$('#notifPage').hidden)) notifsOpen(); }
 function notifsPage(){ notifsOpen(); }
 function notifPushRow(o){ const box=$('.nf-push',o); if(!box) return;
   if(typeof puCan!=='function'||!puCan()){ box.hidden=true; return; }
@@ -181,11 +192,11 @@ function subBuy(kidId,t,back,done){ const k=kids().find(x=>x.id===kidId); if(!k)
         if(!ref) return wlBad(f,'ref','اكتب رقم العملية'); if(!pic) return wlBad(f,'img','ارفع صورة الإيصال');
         const go=$('button[type=submit]',f); go.disabled=true; const t0=Date.now();
         let rec; const has=subRec(k,t);
-        if(API()&&typeof sySession==='function'&&sySession()){ const x=await syCall('/subs',{child:k.id,term:key,ref,receipt:pic,...(disc?{promo:disc.code}:{})});
+        if(API()&&typeof sySession==='function'&&sySession()){ const x=await syCall('/subs',{child:k.id,term:key,ref,receipt:pic,src:typeof trkSrc==='function'?trkSrc():'',...(disc?{promo:disc.code}:{})});
           if(!x){ go.disabled=false; return say('مفيش إنترنت دلوقتي'); }
           if(!x.j.ok){ go.disabled=false; return say({'already':'الاشتراك ده شغال','pending':'الإيصال متبعت وبنراجعه','no-price':'السعر لسه متحددش','big':'الصورة كبيرة','bad-receipt':'الصورة مش مظبوطة','off':'الاشتراك لسه مش شغال','bad':'الكود ده مش صحيح','old':'الكود ده انتهى','used':'الكود ده اتستخدم قبل كده','full':'الكود ده خلص عدد مرات استخدامه'}[x.j.error]||'حصلت مشكلة. جرب تاني'); }
           rec={st:'pending',at:x.j.at,trial:x.j.trial,until:x.j.until,price:fin(),ref,seen:true}; }
         else rec={st:'pending',at:t0,trial:has&&has.trialUsed?0:t0+864e5,until:subEnd(t0,mo),price:fin(),ref,seen:true,trialUsed:true,local:true}; if(disc) promoSpend(disc.code);   // no server: kept on this device (admin cannot see it)
-        subSave(k.id,key,rec); coinClose(); if(typeof chime==='function') chime(3);
+        subSave(k.id,key,rec); if(typeof trackReceipt==='function') trackReceipt(rec.price); coinClose(); if(typeof chime==='function') chime(3);
         coinPopPro(`<h2 class="outline">وصلنا الإيصال</h2><p class="msg-text">الدروس اتفتحت لـ <b>${wlEsc(k.name)}</b> لمدة 24 ساعة لحد ما نتأكد من الإيصال.</p><button class="pill green" data-ok>تمام</button>`,
           p2=>$('[data-ok]',p2).addEventListener('click',()=>{ coinClose(); if(typeof drawSubjects==='function'&&!$('#subjects').hidden) drawSubjects(); const sp=$('#subsPage'); if(sp&&!sp.hidden) subsOpen(); if(done) done(); })); }); }); }

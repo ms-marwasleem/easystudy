@@ -254,3 +254,10 @@ html[data-view="welcome"] body{background:var(--pbg)}
 .offpop.schpop{position:relative;max-height:92vh;overflow-y:auto;padding-top:2.6rem}
 .offpop .offx{position:absolute;top:.6rem;left:.6rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-50pc);background:var(--pbg);color:var(--pm);cursor:pointer}
 .offpop .offx svg{width:50%;height:50%;stroke:currentColor;stroke-width:3;filter:none}
+
+/* ---- the parent LOGIN page in a thin font (Ahmed 2026-12-17, both apps): heading smaller + thin, labels, field values, notes ---- */
+#welcome .wl-body :is(.wl-h,.wl-form label > span,.wl-form input,.wl-nreg,.wl-sum,.wl-or,.wl-err){font-family:var(--f-login);font-weight:var(--fw-login)}
+#welcome .wl-body .wl-h{font-size:var(--fs-1p1rem)}
+#welcome .wl-body .wl-form input{font-weight:var(--fw-login)}
+/* unregistered account: «غير مسجل» above the phone/email line, «برجاء التأكد من البيانات» under it */
+#welcome .wl-nreg{margin:0;text-align:center;font-size:var(--fs-p95rem);line-height:1.6;color:var(--pm)}

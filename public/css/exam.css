@@ -9,7 +9,7 @@
 .xscroll.portrait .xpage{scroll-snap-align:center}
 #xPages{display:contents}
 
-.xpage{--ink:var(--exam-ink-val);--blue:var(--exam-blue-val);--wine:var(--exam-wine-val);position:relative;flex:none;width:var(--pw,50rem);height:var(--ph,66rem);font-size:calc(var(--pw,800px)/50);line-height:1.25;
+.xpage{--ink:var(--exam-ink-val);--blue:var(--exam-blue-val);--wine:var(--exam-wine-val);position:relative;flex:none;width:var(--pw,50rem);height:var(--ph,66rem);font-size:calc(var(--pw,800px)/var(--xd,50));line-height:1.25;
   background:var(--exam-xpage-bg);border-radius:var(--r-1em);box-shadow:0 .3em 0 var(--exam-xpage-shadow),0 .6em 1.2em var(--exam-xpage-shadow-2);padding:1.1em 2.4em .5em;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);font-family:var(--f-read);user-select:none;-webkit-user-select:none}
 .xpage input{user-select:text;-webkit-user-select:text}
 .xtop{display:flex;justify-content:space-between;align-items:flex-start;font-weight:700;font-size:var(--fs-1p2em);line-height:1.15;position:relative;padding-bottom:1.1em}
@@ -102,8 +102,8 @@
 .xlink .xit{position:relative;border:.14em dashed var(--blue);border-radius:var(--r-p8em);background:var(--exam-xit-bg);font:inherit;color:inherit;padding:.25em .6em;cursor:pointer;text-align:center;min-width:2.6em}
 .xlink .xit.sel{outline:.2em solid var(--exam-sel-line)}
 .xlink .xit .xart{width:var(--aw,7em)}
-.xlink.v{display:flex;flex-direction:column;gap:1.7em}
-.xlink.v.circ{gap:1.2em}
+.xlink.v{display:flex;flex-direction:column;gap:var(--x-link-gap,1.7em)}
+.xlink.v.circ{gap:var(--x-link-gap,1.2em)}
 .xlink.v .xla,.xlink.v .xlb{display:flex;justify-content:space-around;align-items:center;gap:1em}
 .xlink.h{display:flex;justify-content:space-between;gap:6em}
 .xlink.h .xla,.xlink.h .xlb{display:flex;flex-direction:column;gap:.7em;justify-content:space-around}
@@ -205,3 +205,28 @@
 
 /* paper option "style":"bold" (German revision, Ahmed 2026-12-08: text bigger + thicker so it reads well) */
 .xpage.bold .xq,.xpage.bold .xtext,.xpage.bold .xo,.xpage.bold .xit,.xpage.bold .xin{font-weight:700}
+
+/* bigger text on narrow portrait screens (--xd < 50, class .xk; Ahmed 2026-12-17): rows that held 3-4 side-by-side cells wrap instead of overflowing */
+.xpage.xk .xrow.cards,.xpage.xk .xrow:has(>.xgrp){grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
+.xpage.xk .xrow>*{min-width:0}
+.xpage.xk{height:auto;min-height:var(--ph);padding-inline:1em}
+.xpage.xk .xlink.v .xla,.xpage.xk .xlink.v .xlb{gap:.3em}
+.xpage.xk .xlink.circ .xla .xit{width:2.3em;height:2.3em;font-size:var(--fs-1p3em)}
+.xpage.xk .xlink.v .xit{padding-inline:.2em;min-width:0}
+.xpage.xk .xmcq.cells{gap:.2em;margin-inline-end:0}
+.xpage.xk .xmcq.cells .xo{min-width:1.7em;padding:.05em .15em}
+.xpage.xk .xmcq.letters{gap:.3em .25em;justify-content:center}
+.xpage.xk .xmcq.letters .xo{min-width:0;width:2.3em;padding:.05em 0;font-size:var(--fs-1p3em)}
+.xpage.xk .xrow:has(.xmcq.letters){grid-template-columns:repeat(3,minmax(0,1fr));gap:.9em .3em}
+.xpage.xk .xmodel b{font-size:var(--fs-1p3em);padding:0 .8em}
+.xpage.xk .xmcq.letters .xo{height:2.5em;line-height:2;padding-block:.25em;box-sizing:border-box;justify-content:center;align-items:center}
+.xpage.xk .xmcq.letters{gap:.4em .25em}
+/* letter cells: a mark above the letter needs room above, a kasra room below (centre the INK, not the line box) */
+.xpage.xk .xmcq.letters .xo{padding-top:.75em;padding-bottom:.05em}
+.xpage.xk .xmcq.letters .xo.xkasra{padding-top:.1em;padding-bottom:.5em}
+.xpage.xk .xmcq:not(.cells):not(.dots):not(.letters):not(.stack){display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em .8em}
+.xpage.xk .xmcq.letters{grid-template-columns:repeat(var(--cols,4),minmax(0,2.3em));max-width:100%}
+.xpage.xk .xmcq.letters .xo{width:100%}
+.xpage.xk .xlink.h{gap:2em}.xpage.xk .xlink.h.pics{gap:2em}
+.xpage.xk .xlink.h .xit img,.xpage.xk .xlink.h.pics .xit img{height:3.4em}
+.xpage.xk .xflow{padding-bottom:1.2em}

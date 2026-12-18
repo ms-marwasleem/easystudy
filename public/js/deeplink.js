@@ -6,14 +6,14 @@ function deepGo(g){   // g = the ?go= text when a tap on a notification arrives 
   let go=g||''; if(!go){ try{ go=new URLSearchParams(location.search).get('go')||''; }catch(e){} }
   if(!go) return;
   try{ const u=new URL(location.href); u.searchParams.delete('go'); history.replaceState(null,'',u.pathname+(u.search||'')+u.hash); }catch(e){}   // a reload does not repeat it
-  const [sid,place,tabName]=go.split('/'), s=COURSE.subjects.find(x=>x.id===sid&&x.open&&x.lessons);
+  const [sid,place,tabName,pg]=go.split('/'), s=COURSE.subjects.find(x=>x.id===sid&&x.open&&x.lessons);
   if(!s||!kidNow()) return;
   SUBJECT=s;
   needRest(async()=>{
     const m=place&&s.lessons.find(l=>l.folder===place&&l.file);
     if(m){
       if(accessOf(m,!!m.file,'l:'+m.id).st!=='open') return openMap();
-      if(tabName&&['read','words','quiz','booklet','workbook','grammar'].includes(tabName)) return bookOpen(m,tabName);
+      if(tabName&&['read','words','quiz','booklet','workbook','grammar'].includes(tabName)) return bookOpen(m,tabName,/^p\d+$/.test(pg||'')?+pg.slice(1):undefined);   // /p<n> = the book page of a reported question
       return openLesson(m);
     }
     const xm=/^x-([\w-]+)$/.exec(place||'');

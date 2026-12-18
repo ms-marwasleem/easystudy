@@ -16,7 +16,8 @@
         "p": [
           "ولي الأمر هو اللي يعمل الحساب ويضيف ملفات الأطفال.",
           "بنحفظ الاسم والبريد الإلكتروني (ورقم التليفون لو اتكتب) وتقدّم الطفل في الدروس، علشان التطبيق يشتغل ويعرض التقارير لولي الأمر بس.",
-          "مش بنبيع البيانات ولا بنديها لأي حد."
+          "مش بنبيع البيانات ولا بنديها لأي حد.",
+          "بنسجّل المكان اللي وصلت منه للتطبيق (رابط الإعلان أو الصفحة)، وبنقيس إعلاناتنا بأداة Meta Pixel (فيسبوك / إنستجرام)، من غير ما نبعتلها اسم الطفل أو بياناتك."
         ]
       },
       {
@@ -64,7 +65,8 @@
         "p": [
           "A parent creates the account and adds the children's profiles.",
           "We keep the name, email (and phone number if given) and the child's progress in the lessons, only so the app works and can show reports to the parent.",
-          "We do not sell or share this data with anyone."
+          "We do not sell or share this data with anyone.",
+          "We note where you came from (the ad link or page) and measure our ads with the Meta Pixel (Facebook / Instagram), without sending your child's name or your details to it."
         ]
       },
       {

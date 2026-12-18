@@ -158,20 +158,22 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 // WHICH FILES THIS DEVICE KEEPS (2026-12-17, Ahmed): the files of the subjects the children on this device use (every child's curriculum + the chosen one); sw.js downloads those, and when a child's
 // curriculum is changed in the settings (currSave) or a child is added (wlSet es.kids) it is told again, fetches the new subject's files and drops the ones nobody needs any more.
 function swNeed(){ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!c||typeof currPlan!=='function'||typeof CURR==='undefined'||!CURR) return;
-  const ps=(typeof kids==='function'?kids():[]).map(k=>k&&k.curr).filter(Boolean), cp=currPick(); if(cp) ps.push(cp);
+  const ps=(typeof kids==='function'?kids():[]).map(k=>k&&k.curr).filter(Boolean), cp=currPick(); if(cp) ps.unshift(cp);   // the chosen child's curriculum first: its files are downloaded first
   const set=new Set(); ps.forEach(p=>{ const pl=currPlan(p); if(pl) pl.subjects.forEach(s=>set.add(s)); });
   c.postMessage({type:'need',list:[...set]}); }catch(e){} }
 // the percentage of keeping the app on the device (2026-12-17): a thin strip at the bottom while the files come (the first time on this device, or when a new subject's files are fetched after a curriculum change). Updates of a few files stay silent.
 function dlBar(d){ try{ let done=false; try{ done=localStorage.getItem('es.dl')==='1'; }catch(e){}
   const el=document.getElementById('dlbar');
-  if(d.phase==='ready'){ try{ localStorage.setItem('es.dl','1'); }catch(e){} if(el) el.remove(); return; }
-  if(d.phase==='idle'||!d.total||d.phase==='library'){ return; }
-  if(done&&d.total<20e6){ return; }
-  const pct=Math.max(window.__dlPct||0,Math.min(100,Math.floor(100*d.done/d.total))); window.__dlPct=pct;   // never goes backwards
+  if(d.phase==='ready'){ try{ localStorage.setItem('es.dl','1'); localStorage.removeItem('es.dlp'); }catch(e){} if(el) el.remove(); return; }
+  if(d.phase==='idle'||d.phase==='library'){ return; }
+  if(d.phase==='wait'&&(done||!(window.__dlPct||+localStorage.getItem('es.dlp'))) ){ if(el) el.remove(); return; }   // stopped (no internet): shown only while the first full download is unfinished
+  if(d.phase!=='wait'&&(!d.total||(done&&d.total-d.done<20e6))){ return; }
+  let pct=window.__dlPct||0; try{ pct=Math.max(pct,+localStorage.getItem('es.dlp')||0); }catch(e){}
+  if(d.total) pct=Math.max(pct,Math.min(100,Math.floor(100*d.done/d.total))); window.__dlPct=pct; try{ localStorage.setItem('es.dlp',pct); }catch(e){}   // never goes backwards, also after the app was closed
   let b=el; if(!b){ b=document.createElement('div'); b.id='dlbar'; b.setAttribute('role','progressbar');
-    b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:80;padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(40,24,10,.82);color:#fff;font:700 .8rem/1.2 system-ui,sans-serif;text-align:center;direction:rtl;pointer-events:none';
-    b.innerHTML='<div class="dlt"></div><div style="height:6px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:0;background:#FFCB2E;border-radius:99px;transition:width .3s"></i></div>'; document.body.appendChild(b); }
-  b.firstChild.textContent='جاري تجهيز التطبيق للعمل بدون إنترنت '+pct+'%'; b.querySelector('i').style.width=pct+'%'; }catch(e){} }
+    b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:80;height:5px;background:rgba(40,24,10,.35);pointer-events:none';   // a thin line on the very bottom edge: covers no button, tab or content (Ahmed 2026-12-17)
+    b.innerHTML='<div class="dlt" style="position:absolute;left:6px;bottom:7px;padding:1px 8px;border-radius:99px;background:rgba(40,24,10,.7);color:#fff;font:700 .62rem/1.4 system-ui,sans-serif;direction:rtl;white-space:nowrap"></div><i style="display:block;height:100%;width:0;background:#FFCB2E;transition:width .3s"></i>'; document.body.appendChild(b); }
+  b.firstChild.textContent=(d.phase==='wait'?'مستني الإنترنت لإكمال تجهيز التطبيق ':'جاري تجهيز التطبيق للعمل بدون إنترنت ')+pct+'%'; b.querySelector('i').style.width=pct+'%'; }catch(e){} }
 function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
   setTimeout(()=>{ try{ const c=navigator.serviceWorker.controller||reg.active; swNeed(); if(c) c.postMessage('sync'); }catch(e){} },3000);   // not while the app is opening: the page's own files go first
   // a long download goes on in the background: while it is not finished, the page reminds sw.js every 20 s (a phone may stop it when idle)

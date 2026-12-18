@@ -3,6 +3,7 @@
       fingerprint) and version.json (the newest version). This file compares files2.json with what the device already holds and downloads ONLY what is
       missing or changed, in stages: (a) page + design + code + lesson files (small, kept as one whole new version at once, never half old/half new),
       (b) pictures, (c) sounds (the big part), (d) the library's replaced pictures/sounds. Progress is saved, so an interrupted download goes on where it stopped.
+   (2026-12-17, Easy Words) On the Easy Words site a subject's files are only subject.json, lesson.json and what the words point at: questions, exams, stories and question sounds (flag 4th value 1 in files2.json, made by tools/make-manifest.py) are not downloaded.
    (2026-12-17) Sounds, pictures and fonts are kept in IndexedDB ('es-data'), only the app files in Cache Storage; only the files of the subjects the children on this device use
       are downloaded (files2.json + tools/offline-groups.json; the page tells this file with the message {type:'need',list:[subjects]}); the check for a newer version is ONE tiny request
       (version.json) and the big list is read only when the version or the subjects changed. The page shows the percentage from the 'es-sync' messages (bytes done / bytes total).
@@ -51,6 +52,7 @@ const data = () => dbp || (dbp = new Promise((ok, no) => {
 const tx = (names, mode, fn) => data().then(d => new Promise((ok, no) => { const t = d.transaction(names, mode); let r; try { r = fn(...[].concat(names).map(n => t.objectStore(n))); } catch (e) { return no(e); } t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }));
 const mGet = p => tx('m', 'readonly', s => s.get(p));
 const mPut = (p, b, t, h) => tx(['m', 'h'], 'readwrite', (m, hh) => { m.put({ b, t }, p); if (h) hh.put(h, p); });
+const mPutMany = list => tx(['m', 'h'], 'readwrite', (m, hh) => { for (const [p, b, t, h] of list) { m.put({ b, t }, p); hh.put(h, p); } });   // one transaction for many files (one per file was the slow part on iPhone)
 const hAll = () => data().then(d => new Promise((ok, no) => { const o = {}, q = d.transaction('h').objectStore('h').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { o[c.key] = c.value; c.continue(); } else ok(o); }; q.onerror = () => no(q.error); }));
 const hSet = (list, del) => tx('h', 'readwrite', s => { for (const [p, h] of list) s.put(h, p); for (const p of del || []) s.delete(p); });
 const mDrop = paths => tx(['m', 'h'], 'readwrite', (m, hh) => { for (const p of paths) { m.delete(p); hh.delete(p); } });
@@ -81,7 +83,7 @@ async function getFile(p) {
   if (/\.json$/i.test(p) && /text\/html/i.test(r.headers.get('content-type') || '')) throw new Error(p);
   return r;
 }
-async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const x = list[i++]; try { await fn(x); } catch (e) {} } })); }
+async function pool(list, n, fn, halt) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length && !(halt && halt())) { const x = list[i++]; try { await fn(x); } catch (e) {} } })); }
 let running = null, again = false, codeResolve = null, lastRun = 0;
 const codeReady = new Promise(r => { codeResolve = r; });   // resolved when the app files (stage a) are in, or there is nothing to download
 function sync() {   // one run at a time; safe to call as often as wanted
@@ -92,22 +94,25 @@ function sync() {   // one run at a time; safe to call as often as wanted
     if (!ver && (await meta('need')) === null) for (let i = 0; i < 14; i++) { await new Promise(r => setTimeout(r, 500)); if ((await meta('need')) !== null) break; }   // first install: wait a moment until the page says which subjects (one download, one percentage)
     const need = await needSet();
     let nv = null; try { nv = await latest(need); } catch (e) {}
-    if (!nv) { status('idle', 0, 0); return; }   // no internet / local copy: nothing to do now
+    if (!nv) { status('wait', 0, 0); return; }   // no internet / local copy: nothing to do now
     if (nv.same) { status('ready', 1, 1); return; }
     // the newest list is the only list: everything older is dropped, so several updates in a row = one jump to the newest
     const all = nv.files, have = await hAll();
-    const wanted = p => { const g = all[p][2]; return !g || need.has(g); };
+    const wanted = p => { const e = all[p], g = e[2]; return (!g || need.has(g)) && !(WORDS && e[3]); };   // Easy Words: files only the lessons/questions of Easy Study use (4th value 1) are not kept (2026-12-17)
     const files = Object.fromEntries(Object.keys(all).filter(wanted).map(p => [p, all[p][0]]));
     const code = Object.keys(files).filter(p => !MEDIA.test(p) && have[p] !== files[p]);
     const media = Object.keys(files).filter(p => MEDIA.test(p) && have[p] !== files[p]);
-    const size = p => all[p][1] || 0, total = [...code, ...media].reduce((a, p) => a + size(p), 0); let done = 0;
+    const size = p => all[p][1] || 0;
+    // the bar counts ALL the files this device needs, those already kept included: after the app was closed half way it goes on from where it was, not from 0
+    const total = Object.keys(files).reduce((a, p) => a + size(p), 0); let done = Object.keys(files).filter(p => have[p] === files[p]).reduce((a, p) => a + size(p), 0);
     // (a) code + lessons + pages: downloaded into a waiting room, then moved in at once
     if (code.length) {
       status('app', 0, total);
       const sc = await caches.open(STAGE), sh = (await meta('stage')) || {};
-      await pool(code.filter(p => sh[p] !== files[p]), 6, async p => { await sc.put(at_(p), await getFile(p)); sh[p] = files[p]; done += size(p); status('app', done, total); });
+      for (const p of code) if (sh[p] === files[p]) done += size(p);   // already in the waiting room from an earlier run
+      await pool(code.filter(p => sh[p] !== files[p]), 8, async p => { await sc.put(at_(p), await getFile(p)); sh[p] = files[p]; done += size(p); status('app', done, total); });
       await meta('stage', sh);
-      if (code.some(p => sh[p] !== files[p])) { status('idle', 0, total); return; }   // something failed: the next run goes on from here
+      if (code.some(p => sh[p] !== files[p])) { status('wait', done, total); return; }   // something failed: the next run goes on from here
       const fc = await caches.open(FILES), put = [];
       for (const p of code) { const r = await sc.match(at_(p)); if (r) { await fc.put(at_(p), r); put.push([p, files[p]]); await sc.delete(at_(p)); } }
       const gone_ = Object.keys(have).filter(p => !(p in all) && !MEDIA.test(p));   // app files that no longer exist
@@ -120,15 +125,20 @@ function sync() {   // one run at a time; safe to call as often as wanted
     } else if (!ver || ver.v !== nv.v) { ver = { v: nv.v }; await meta('app-ver', ver); }
     codeResolve();
     // (b) pictures, then (c) sounds: a sound/picture that changed is downloaded again, all others stay
+    // the first child's subject first (the page sends it first), pictures before sounds inside each subject; core files (everyone needs them) before all
+    const prio = [...need], rank = p => { const g = all[p][2]; return g ? 1 + Math.max(0, prio.indexOf(g)) : 0; };
     const order = p => (/\.mp3|\.wav|\.ogg|\.m4a/i.test(p) ? 1 : 0);
-    media.sort((a, b) => order(a) - order(b) || (a < b ? -1 : 1));
+    media.sort((a, b) => rank(a) - rank(b) || order(a) - order(b) || (a < b ? -1 : 1));
     status('media', done, total);
-    let since = 0, failed = 0;
-    await pool(media, 6, async p => {
-      try { const r = await norm(await getFile(p)); await mPut(p, await r.arrayBuffer(), r.headers.get('content-type') || '', files[p]); }
-      catch (e) { failed++; throw e; }
-      done += size(p); if (++since >= 25) { since = 0; status('media', done, total); }
-    });
+    let failed = 0, bad = 0, lastTell = 0, buf = [], bufBytes = 0, wr = Promise.resolve();
+    const flush = () => { const b = buf; buf = []; bufBytes = 0; if (b.length) wr = wr.then(() => mPutMany(b)).catch(() => { failed += b.length; }); return wr; };
+    await pool(media, 10, async p => {
+      try { const r = await norm(await getFile(p)); buf.push([p, await r.arrayBuffer(), r.headers.get('content-type') || '', files[p]]); bad = 0; }
+      catch (e) { failed++; bad++; throw e; }
+      const n = size(p); done += n; bufBytes += n; if (buf.length >= 60 || bufBytes >= 3e6) flush();
+      if (Date.now() - lastTell > 300) { lastTell = Date.now(); status('media', done, total); }
+    }, () => bad >= 8);   // 8 failures in a row = no connection: stop at once (what is kept stays kept); the next run goes on from here
+    await flush();
     // what is no longer wanted (removed from the app, or a subject nobody on this device uses any more) is dropped from the device, only after the new files are in
     if (!failed) {
       const have2 = await hAll(), drop = Object.keys(have2).filter(p => MEDIA.test(p) && !(p in files));
@@ -139,7 +149,7 @@ function sync() {   // one run at a time; safe to call as often as wanted
     // (d) what Ahmed replaced in the library (sounds + fonts): kept too, so they work with no internet
     status('library', done, total);
     try { await libKeep(); } catch (e) {}
-    if (!failed) { await meta('ok-sig', sig(nv.v, need)); await oldCaches(); status('ready', total, total); } else status('idle', done, total);
+    if (!failed) { await meta('ok-sig', sig(nv.v, need)); await oldCaches(); status('ready', total, total); } else status('wait', done, total);
   })().catch(() => status('idle', 0, 0)).finally(() => { running = null; codeResolve(); if (again) { again = false; sync(); } });
   return running;
 }
@@ -216,8 +226,9 @@ self.addEventListener('message', e => {
   if (e.data === 'nav') { if (Date.now() - lastRun > 600000) e.waitUntil(sync()); }   // child moved to another screen: a quick look for a newer version at most every 10 minutes
   else if (e.data === 'sync') e.waitUntil(sync());
   else if (e.data && e.data.type === 'need') e.waitUntil((async () => {   // the page says which subjects the children on this device use (also when the curriculum is changed in the settings)
-    const list = [...new Set((e.data.list || []).filter(x => typeof x === 'string'))].sort(), old = (await meta('need')) || [];
-    if (list.join() !== [...old].sort().join()) { await meta('need', list); await sync().catch(() => {}); }
+    const list = [...new Set((e.data.list || []).filter(x => typeof x === 'string'))], old = (await meta('need')) || [];   // list keeps the page's order = the order of download
+    await meta('need', list);
+    if ([...list].sort().join() !== [...old].sort().join()) await sync().catch(() => {});
     else if (!running && st.phase !== 'ready') await sync().catch(() => {});
   })());
   else if (e.data === 'fresh') e.waitUntil(fresh(e));   // the page is still behind its loading screen: is there a newer version? then it is fetched NOW so the app opens once, already new

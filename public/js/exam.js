@@ -157,7 +157,7 @@ function xMcq(a,Q){
   let got=0; const bs=[], need=a.any?1:ans.length;
   const at={solved:false,el:d,help(){ const on=ans.filter(i=>!bs[i].classList.contains('ok')); on.forEach(i=>bs[i].classList.add('help')); return ()=>on.forEach(i=>bs[i].classList.remove('help')); }}; Q.atoms.push(at);
   a.opts.forEach((o,i)=>{ const b=el('button','xo',`${lab(i)?`<span class="xl">${lab(i)}</span>`:''}<span class="xv"></span>`); bs.push(b); const v=$('.xv',b);
-    if(o&&o.art){ v.innerHTML=xArt(o.art,X.base); if(o.h) v.style.setProperty('--ah',o.h+'em'); } else v.innerHTML=o; d.append(b);
+    if(o&&o.art){ v.innerHTML=xArt(o.art,X.base); if(o.h) v.style.setProperty('--ah',o.h+'em'); } else v.innerHTML=o; if(typeof o==='string'&&/\u0650/.test(o)) b.classList.add('xkasra'); d.append(b);
     b.addEventListener('click',()=>{ if(at.solved||b.classList.contains('ok')) return;
       if(ans.includes(i)){ b.classList.add('ok'); xYay(b); if(++got>=need) xAtomDone(Q,at); } else xWarn(b); }); });
   (a.preIdx||[]).forEach(i=>{ bs[i].classList.add('ok','pre'); got++; });   // a worked example INSIDE a multi-answer row (the book's circled example word): shown done, the rest still to solve
@@ -258,12 +258,13 @@ function xFit(){
   const sc=$('#xScroll'); if(!sc||$('#exam').hidden) return; const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,
     cw=sc.clientWidth-rem*.5, ch=sc.clientHeight-rem*.5, ratio=(X.d&&X.d.ratio)||.707, portrait=matchMedia('(max-aspect-ratio:1/1)').matches;
   const w=portrait?Math.min(cw,ch*ratio):cw;
-  sc.classList.toggle('portrait',portrait); X.pages.forEach(p=>{ p.style.setProperty('--pw',w+'px'); p.style.setProperty('--ph',w/ratio+'px'); });
+  const xd=portrait&&w<600?30:50, k=50/xd;   // bigger text (Ahmed 2026-12-17) on narrow portrait screens (--xd = sheet width in em; 50 = old)
+  sc.classList.toggle('portrait',portrait); X.pages.forEach(p=>{ p.style.setProperty('--pw',w+'px'); p.style.setProperty('--xd',xd); p.style.setProperty('--ph',w/ratio*k+'px'); p.style.setProperty('--x-link-gap',k>1?'3.2em':''); p.classList.toggle('xk',k>1); });
   X.pages.filter(p=>!p.hidden).forEach(xFitPage); X.links.forEach(xDrawLinks);
 }
 // a sheet's text can be a little too long for its page on some screens (the smallest sizes of text and icons do not shrink): make the questions' text smaller until all fits
 function xFitPage(p){
-  const base=+(X.d.pages[+p.dataset.i].fs||1), fl=$('.xflow',p), ft=$('.xfoot',p); let fs=base; p.style.setProperty('--fs',fs);
+  const base=p.classList.contains('xk')?1:+(X.d.pages[+p.dataset.i].fs||1), fl=$('.xflow',p), ft=$('.xfoot',p); let fs=base; p.style.setProperty('--fs',fs);
   for(let k=0;k<6;k++){ const last=fl.lastElementChild; if(!last) break; const top=fl.getBoundingClientRect().top, need=last.getBoundingClientRect().bottom-top, have=ft.getBoundingClientRect().top-top-2;
     if(need<=have||fs<=.72) break; fs=Math.max(.72,fs*Math.max(.7,have/need)*.99); p.style.setProperty('--fs',fs); }
 }

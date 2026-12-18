@@ -225,7 +225,7 @@ function fixPaths(L,file){
 }
 async function openLesson(m,_ok){
   if(!_ok&&lockGuard(m,()=>openLesson(m,1))) return;   // js/coins.js: a locked lesson shows the locked popup instead
-  stopVoice(); markOpened(m.id);
+  stopVoice(); markOpened(m.id); if(typeof trackLesson==='function') trackLesson(m.id);   // js/track.js
   if(!LESSON || LESSON.id!==m.id){
     busy(true);
     try{ LESSON=fixPaths(await get(m.file), m.file); LESSON.id=m.id; if(m.src){ LESSON.unit=m.unit; LESSON.lesson=m.lesson; LESSON.title=m.title||LESSON.title; if(m.tabs) LESSON.tabs=m.tabs.slice(); if(!(LESSON.tabs||[]).includes('words')) LESSON.vocab=[]; } if(m.head!=null) LESSON.head=m.head; if(LESSON.tabs) LESSON.tabs=currTabs(LESSON.tabs); /* m.src = the second lesson of a book unit (partSets, js/curriculum.js); m.head = the header text without "Unit n" (German) */ if(typeof libSplitFix==='function'&&SUBJECT&&SUBJECT.id==='arabic') libSplitFix(LESSON.vocab); }catch(e){ busy(false); message('Oops!','This lesson did not load. Check the internet and try again.'); return; }
@@ -454,7 +454,7 @@ function showStory(){
    and per line (optional) "mark": {x,y,w,h} or a list of them = centre and size in % of the picture (h left out = a round circle of width w). A line with no mark draws no circle. */
 function pointFigure(f){
   const w=el('div','pfx'); if(f.formula){ const r=el('div','pfx-f'); f.formula.forEach(x=>{ const b=el('span',x.img?'pfx-p pfx-i':x.id?'pfx-p':'pfx-o',x.img?'':x.t); if(x.img){ const im=el('img'); im.src=x.img; im.alt=''; im.draggable=false; b.append(im); } if(x.id) b.dataset.id=x.id; r.append(b); }); w.append(r); }
-  if(f.word){ const r=el('div','pfx-w'); glyphs(f.word).forEach((g,i)=>{ const b=el('span','pfx-g',g); b.dataset.id='g'+i; r.append(b); }); w.append(r); }
+  if(f.word){ const r=el('div','pfx-w'); { const gs=glyphs(f.word); gs.forEach((g,i)=>{ const b=el('span','pfx-g',(typeof qxJz==='function'?qxJz(gs,i):g)); b.dataset.id='g'+i; r.append(b); }); } w.append(r); }
   return w; }
 function showPoint(){
   $('#lesson').classList.add('story');
@@ -553,12 +553,13 @@ function showPics(){
     if(np>1&&l.page!==rd.page) return;
     // tall pictures (the teacher) are made a bit taller, so all look about the same size
     if(l.more){ const prev=area.lastElementChild, row=el('span','txt'); l.words.forEach(([w,s,e],k)=>{ const sp=el('span','w',w); rd.words.push({el:sp,s,e}); sp.addEventListener('click',()=>playFrom(Math.max(0,s-.04),e+.06)); row.append(sp); if(k<l.words.length-1) row.append(' '); });
-      row.addEventListener('click',ev=>{ if(ev.target===row) playLine(li); }); prev.append(row); prev.classList.add('sent'); rd.lineEls[li]=row; return; }   // "more": true = another sentence under the previous picture
+      row.prepend(lineSay(li)); row.addEventListener('click',ev=>{ if(ev.target===row) playLine(li); }); prev.append(row); prev.classList.add('sent'); rd.lineEls[li]=row; return; }   // "more": true = another sentence under the previous picture
     const it=el('div','pk'), pic=el('button','pkpic',`<img src="${l.pic}" alt="">`), txt=el('span','txt');
     // (no hand-placed position any more: lesson.json "pos"/"posP" are ignored, the cells decide)
     if(l.mw) it.style.setProperty('--mw',l.mw+'cqw');   // optional per line: "k" = size factor, "mw" = widest it may be (% of the stage)
     pic.setAttribute('aria-label','Listen: '+l.words.map(w=>w[0]).join(' ')); pic.addEventListener('click',()=>playLine(li));
     l.words.forEach(([w,s,e],k)=>{ const sp=el('span','w',w); rd.words.push({el:sp,s,e}); sp.addEventListener('click',()=>playFrom(Math.max(0,s-.04),e+.06)); txt.append(sp); if(k<l.words.length-1) txt.append(' '); });
+    if(sents) txt.prepend(lineSay(li));   // a cell with sentences: every line has its own speaker
     it.append(pic,txt); area.append(it); rd.lineEls[li]=it;
   });
   readPager(scene);
@@ -567,7 +568,7 @@ function showPics(){
 }
 /* every cell keeps its picture AND its sentences inside it (Marwa 2026-11-04, Shapes and Colors page 3 was all on top of each other): the text of the page
    shrinks together (one size for the whole page) until no cell spills over. Any screen, any lesson; no per-lesson sizes. */
-function fitPk(){ requestAnimationFrame(()=>{ const ar=$('.scene.pics .pkarea'); if(!ar) return; const ts=$$('.pk .txt',ar), pks=$$('.pk',ar); if(!ts.length) return;
+function fitPk(){ requestAnimationFrame(()=>{ const ar=$('.scene.pics .pkarea'); if(!ar) return; const ts=$$('.pk .txt',ar), pks=$$('.pk',ar); if(!ts.length) return; if(ar.classList.contains('sents')&&matchMedia('(max-aspect-ratio:5/4)').matches) return;   // tall screen, sentences: big text, the page scrolls (never shrinks / clips)
   ts.forEach(t=>t.style.fontSize=''); let fs=parseFloat(getComputedStyle(ts[0]).fontSize);
   const over=()=>pks.some(p=>p.scrollHeight>p.clientHeight+1||[...p.children].some(c=>c.scrollWidth>p.clientWidth+1));
   if(!over()) return; let lo=8, hi=fs; const set=v=>ts.forEach(t=>t.style.fontSize=v+'px');
@@ -586,7 +587,7 @@ function showBubbles(){
   LESSON.lines.forEach((l,li)=>{
     if(np>1&&l.page!==rd.page) return;
     const row=el('p','bks'); l.words.forEach(([w,s,e],k)=>{ const sp=el('span','w',w); rd.words.push({el:sp,s,e}); sp.addEventListener('click',ev=>{ ev.stopPropagation(); playFrom(Math.max(0,s-.04),e+.06); }); row.append(sp); if(k<l.words.length-1) row.append(' '); });
-    row.addEventListener('click',()=>playLine(li)); bs[l.bub||0].append(row); rd.lineEls[li]=row;
+    row.prepend(lineSay(li)); row.addEventListener('click',()=>playLine(li)); bs[l.bub||0].append(row); rd.lineEls[li]=row;
   });
   readPager(scene);
   stage.append(scene);
@@ -600,6 +601,8 @@ const ACT_ICONS=[[/shake hands/i,`<svg viewBox="0 13 80 40" aria-hidden="true"><
   <path d="M42 27C38 29 33 31 30 30M44 31C40 33 35 35 31 34M46 35C42 37 38 38 34 38" fill="none" stroke-width="2.2"/>
   <path d="M35 26C33 22 36 17 40 17C44 17 45 20 43 23" fill="#F7C99A"/></g></svg>`]];
 function actIcon(text){ const f=ACT_ICONS.find(([re])=>re.test(text)); if(!f) return null; const s=el('span','acticon',f[1]); return s; }
+// ONE small speaker beside a line (Ahmed 2026-12-18): a child can hear that line alone; used by every sentence-line lesson page (pictures + sentences, speech bubbles)
+function lineSay(li){ const b=el('button','qsay lsay',typeof SAY_LN==='string'?SAY_LN:ICON.sound); b.type='button'; b.setAttribute('aria-label','Listen to this line'); b.addEventListener('click',e=>{ e.stopPropagation(); playLine(li); }); return b; }
 function playLine(li){ const l=LESSON.lines[li]; playFrom(Math.max(0,l.words[0][1]-.05),l.words[l.words.length-1][2]+.15); }
 /* story pages: the text panel starts BELOW the whole button column (RULES.md, story page). --rail-h = height of the rail */
 function railH(){ const r=$('#rail'),l=$('#lesson'); if(r&&l) l.style.setProperty('--rail-h',(((c=>c?c.offsetTop+c.offsetHeight:0)(r.lastElementChild))||0)+'px'); if($('.scene.story .in')) fitStory(); }   // the panel's room changed: fit the text again
@@ -2229,7 +2232,8 @@ function qLinkLines(){ const bd=$('.qlink'); if(!bd) return; $$('.qlj',bd).forEa
 function qLinkRefresh(land){ const bd=$('.qlink'); if(!bd) return; const s=bd._set, n=s.items.length;
   const wordsOnly=s.items.every(it=>!it.picSrc&&!it.wpicSrc);   // word-to-word joins (meaning / plural): in portrait two columns, so the words can be BIG with room for the dots (Ahmed 2026-11-09)
   const mx=Math.max(...s.items.map(it=>Math.max(it.word.length,(it.text2||'').length))), sent=!land&&s.items.some(it=>it.word.split(/\s+/).length>=3&&it.word.length>16);   // whole sentences do not fit side by side on a tall screen (Ahmed 2026-11-09)
-  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&(n>4||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly); bd.classList.toggle('wrapw',!wordsOnly&&s.items.some(it=>it.picSrc&&/\D/.test(it.word)&&it.word.length>=5));   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
+  const lpRows=innerWidth<600&&s.items.every(it=>it.picSrc&&(/^\S$/u.test(it.word)||/^\d+$/.test(it.word)||/cpic=1/.test(it.picSrc)));   /* letter-picture / number-picture / counting boards keep ROWS on a phone (Ahmed 2026-12-18); every other board with 4+ items = two columns */
+  bd.classList.toggle('cols',s.layout==='cols'||wordsOnly||(!land&&((n>=4&&!lpRows)||sent))); bd.classList.toggle('sent',sent&&!wordsOnly); bd.classList.toggle('tcols',wordsOnly); bd.classList.toggle('wrapw',!wordsOnly&&s.items.some(it=>it.picSrc&&/\D/.test(it.word)&&it.word.length>=5));   /* text-to-text joins (Ahmed 2026-12-08): ALWAYS two equal columns in every orientation, text wraps inside its box with safe padding, clear gap in the middle for the lines */
   const B=bd.getBoundingClientRect(), cols=bd.classList.contains('cols');
   const cw=cols?B.width*.4:(B.width-(n-1)*8)/n-14, rh=cols?B.height/n*.5:40;
   const gp=parseFloat(getComputedStyle(cols?bd:($('.qlw',bd)||bd)).columnGap)||0, colW=cols?(B.width-gp)/2:(B.width-(n-1)*gp)/n;   // the room one word box really has
@@ -2254,6 +2258,7 @@ function qLinkUnify(bd){ const cards=$$('.qlkp:not(.tx),.qlkw.pw',bd), ims=cards
    An OBJECT picture (transparent cut-out, shape, count picture) sits CENTRED with padding in a normal box; ALL object boxes of a board have ONE size (like the boxes of the other side), never a box hugging the object. */
 function qLinkScene(i){ if(i.dataset.sc!=null) return i.dataset.sc==='1'; let sc;
   if(/cpic=1/.test(i.src)) sc=false;
+  else if(/\.png(\?|#|$)/i.test((i.getAttribute('src')||'').split('#')[0])) sc=/(^|\/)sc-[^\/]*$/i.test((i.getAttribute('src')||'').split(/[?#]/)[0]);   /* png = cut-out / shape = OBJECT even when it fills its whole rectangle (door, notebook, blue rectangle); only sc-* captures are scenes (Ahmed 2026-12-18) */
   else try{ const W=24, H=Math.max(8,Math.min(96,Math.round(W*i.naturalHeight/i.naturalWidth))), c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(i,0,0,W,H); const d=x.getImageData(0,0,W,H).data; let n=0,t=0;
     for(let py=0;py<H;py++) for(let px=0;px<W;px++){ if(py&&py<H-1&&px&&px<W-1) continue; t++; if(d[(py*W+px)*4+3]>235) n++; } sc=n/t>.9; }
   catch(_){ sc=!/\.png(\?|$)/i.test(i.getAttribute('src')||''); }
@@ -2268,6 +2273,7 @@ function qLinkCell(bd,c){ const row=c.parentElement, cols=bd.classList.contains(
 function qLinkHug(bd,cards){ cards.forEach(c=>{ c.style.width=c.style.height=''; c.classList.remove('hug','obj'); delete c.dataset.hw; delete c.dataset.hh; const i=$('img',c); if(i){ i.style.removeProperty('width'); i.style.removeProperty('height'); } });
   const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, pad=Math.round(.5*rem), objs=[], scenes=[];
   cards.forEach(c=>{ const i=$('img',c); if(!i||!i.naturalWidth) return; (qLinkScene(i)?scenes:objs).push(c); });
+  if(objs.length&&scenes.length){ objs.push(...scenes); scenes.length=0; }   /* a board that MIXES objects / shapes with scene pictures: ALL tiles get the SAME white card, same size, picture centred (Ahmed 2026-12-18); a scenes-only board keeps card = picture */
   /* scenes: the card is exactly the picture */
   scenes.forEach(c=>{ const i=$('img',c), cl=qLinkCell(bd,c); if(!cl) return; const bw=parseFloat(getComputedStyle(c).borderTopWidth)||0, e=2*bw, {cw,ch}=cl, a=i.naturalWidth/i.naturalHeight;
     let w=Math.max(8,cw-e), h=w/a; if(h>ch-e){ h=Math.max(8,ch-e); w=h*a; } c.dataset.hw=Math.round(w+e); c.dataset.hh=Math.round(h+e); });
@@ -2515,6 +2521,8 @@ async function qxWin(target,q,ms=1500,teach){ if(qz.busy) return; qz.busy=true; 
   const t0=Date.now(); await Promise.race([Promise.resolve(qSay()).catch(()=>{}),new Promise(r=>setTimeout(r,15000))]);
   return qAdvance(run,Math.max(900,ms-(Date.now()-t0)),teach); }
 function qxLetters(word){ return glyphs(word); }
+// a letter tile of a JOINED word (mad / split): a zero-width joiner on each side where it joins its neighbour keeps the shape AND stops lam+alef (لا لأ لإ لآ) from fusing into ONE glyph (the 2nd letter was an empty, undraggable tile: Ahmed 2026-12-18, item 21); same rule as wsFill
+const qxJz=(gs,i)=>{ const NOJ='ءآأإاةدذرزوؤ', j=(a,b)=>{ if(!a||!b||a===' '||b===' ') return false; const x=arBase(a); return !!x&&!NOJ.includes(x[0])&&!!arBase(b); }; return /[\u0600-\u06FF]/.test(gs[i])?(j(gs[i-1],gs[i])?'\u200d':'')+gs[i]+(j(gs[i],gs[i+1])?'\u200d':''):gs[i]; };
 
 function qxPosition(box,q,s,run){
   const gs=qxLetters(q.word), row=el('div','qxcircles'); row.style.setProperty('--n',gs.length);   // the circles share the width, so a long word stays inside the screen
@@ -2536,6 +2544,9 @@ function qxVowel(box,q,s,run){
       qxVowelSay(c,run).then(()=>{ if(run===qz.run&&inQ()) qxWin(b,q); }); }); row.append(b); });
   box.append(row);
 }
+// one row that must NEVER break into two lines (word analysis): the font shrinks until the whole row fits its box (Ahmed 2026-12-18)
+function qxOneLine(e,box){ const fit=()=>{ if(!e.isConnected||!box.clientWidth) return; e.style.fontSize=''; e.style.width='max-content'; e.style.maxWidth='none'; const lim=Math.min(box.clientWidth*.86,40*16); let fs=parseFloat(getComputedStyle(e).fontSize); for(let k=0;k<60&&e.offsetWidth>lim&&fs>9;k++){ fs-=1; e.style.fontSize=fs+'px'; } };
+  new ResizeObserver(()=>{ clearTimeout(e._f); e._f=setTimeout(fit,30); }).observe(box); requestAnimationFrame(fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); }
 // the word (or sentence) as hidden letters with their places underlined; spaces are not letters
 function qxWordEl(word,chips,faint,ltr,gaps){ const gs=glyphs(word);   // THE word component (js/wordslots.js); ltr: an English word inside any subject
   const cnt=(chips||[]).map(c=>glyphs(c).length), ok=cnt.length>1&&cnt.reduce((a,c)=>a+c,0)===gs.length;   // grouped per syllable when the chips match the word
@@ -2585,6 +2596,7 @@ function qxArrange(box,q,s,run){
   if(q.split&&!WS){ box.append(el('b','qxw qxshow',q.word)); wd.classList.add('qxsplit'); }   // words: the tiles are whole words of a sentence
   if(WS){ (CH||q.word.split(' ')).forEach(w=>wd.append(el('span','lt hid',w))); }
   line.append(wd); box.append(line);
+  if(q.split&&!WS){ $$('.wsg',wd).forEach((g,k)=>{ if(k) g.before(el('span','qxsl','/')); }); qxOneLine(wd,box); }   // word analysis: a slash between the parts and the WHOLE row on ONE line (Ahmed 2026-12-18, item 12)
   const gs=CH||(WS?q.word.split(' '):qxLetters(q.word).filter(g=>g!==' ')), tg=(!WS&&q.scr)?qxLetters(q.scr).filter(g=>g!==' '):gs;   // q.scr = the letters already scrambled by the book
   let ord=tg.map((g,k)=>k); if(tg===gs) for(let t=0;t<30;t++){ ord.sort(()=>Math.random()-.5); if(gs.length<2||ord.some((v,k)=>v!==k)) break; }
   const tiles=el('div','qxtiles'); box.append(tiles);
@@ -2612,7 +2624,7 @@ function qxOrder(box,q,s,run){ if(q.img&&!$('.qxpic',box)) box.prepend(el('div',
 
 function qxMad(box,q,s,run){
   const gs=qxLetters(q.word), want=[gs[q.mad],gs[q.mm]], labels=s.labels||['',''];
-  const word=el('b','qxjoin'), line=el('div','qxline'); gs.forEach(g=>{ const t=el('span','qxl',g); t.dataset.g=g; word.append(t); });   // the word written joined (letters side by side keep joining); every letter can be dragged out of it
+  const word=el('b','qxjoin'), line=el('div','qxline'); gs.forEach((g,i)=>{ const t=el('span','qxl',qxJz(gs,i)); t.dataset.g=g; word.append(t); });   // the word written joined (letters side by side keep joining); every letter can be dragged out of it
   word.style.setProperty('--n',gs.length); line.append(word); box.append(line);
   const slots=el('div','qxslots'); box.append(slots);
   const sl=want.map((g,k)=>{ const d=el('div','qxslot'); d.innerHTML=`<b class="qxsg"></b><small>${labels[k]||''}</small>`; slots.append(d); return d; });
@@ -2756,7 +2768,7 @@ function qxPuzzle(box,q,s,run){   // Ahmed 2026-12-04: the ONE shared engine (js
     whole:()=>{ vStop(); q.solved=true; return qSound(q.audio?R_Q(q.audio):null,q.word); },
     alive:()=>run===qz.run&&inQ(), done:()=>qStar() });
 }
-QM.puzzle={sheet:'box', noword:1, bulb:0, draw:qxPuzzle};
+QM.puzzle={sheet:'box', noword:1, draw:qxPuzzle, help:(q,w)=>$$('.qxpp:not(.in):not(.gone)',w).slice(0,1)};   // Help (every type has one, Ahmed 2026-12-18): the next loose piece lights
 // face = the book's "draw the missing parts of the face" (Marwa 2026-11-02: drag-and-drop with the book's own pictures): the face (its dotted places show where parts go) stands on one side, the loose parts lie on the other.
 // The child drags each part to ITS place on the face (it snaps; a wrong place goes back), tapping a part says its name. When all are placed the star comes. Dragging never moves the page (board is data-noswipe).
 // item: {word (the face's name), face: picture, parts: [{pic, x, y (centre of its place, % of the face), w (its width, % of the face), word?, audio?}]}
@@ -2798,7 +2810,7 @@ function qxFace(box,q,s,run){
   bd.addEventListener('pointerup',up); bd.addEventListener('pointercancel',up);
   box._after=()=>layout(); fi.addEventListener('load',layout); P.forEach(p=>p.e.addEventListener('load',layout)); requestAnimationFrame(layout); new ResizeObserver(layout).observe(bd);
 }
-QM.face={sheet:'box', noword:1, bulb:0, draw:qxFace};
+QM.face={sheet:'box', noword:1, draw:qxFace, help:(q,w)=>$$('.qxfp:not(.in)',w).slice(0,1)};   // Help: the next loose part lights
 /* "colour the table" (Math 6-1 and every data / graph question): ONE question with the real TABLE drawn here - a column per kind, 10 empty boxes each, the name under it - and the picture beside it.
    The child taps the next box from the BOTTOM up in each column until its count is right (tap the top coloured box again to take it back). Arabic: picture on the right, first column on the right.
    Data: set {"type":"colour","table":true,"items":[{"word","num","total","off","on","pic"}]}. */
@@ -2837,7 +2849,9 @@ function qxColour(box,q,s,run){
     if(cnt()>=q.num){ c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); return; }
     c.dataset.on=1; c.src=R_Q(q.on); if(cnt()===q.num) finish(); }));
 }
-QM.colour={sheet:'box', noword:1, bulb:0, draw:qxColour};
+QM.colour={sheet:'box', noword:1, draw:qxColour, help:(q,w)=>{   // Help: the next box to colour lights (table: next box from the bottom of the first column that is not complete)
+  if(q.table){ const cols=$$('.qxtc',w); for(let k=0;k<cols.length;k++){ const it=q.items[k], cs=$$('.qxtcell',cols[k]), n=cs.filter(c=>c.dataset.on==='1').length; if(it&&n<it.num) return [cs[it.total-1-n]]; } return []; }
+  const cs=$$('.qxcs',w), n=cs.filter(c=>c.dataset.on==='1').length; return n<q.num?cs.filter(c=>c.dataset.on!=='1').slice(0,1):[]; }};
 
 QM.position={sheet:'box', draw:qxPosition, help:(q,w)=>[$$('.qxc',w)[q.at]]};
 QM.vowel={sheet:'box', draw:qxVowel, help:(q,w)=>$$('.qxchoices .qlet',w).filter(b=>b.textContent===q.answer)};
@@ -2914,7 +2928,13 @@ function qxBuild(box,q,s,run){
     if(!put(d.t.dataset.g,p)) qxBad(d.t); };
   bank.addEventListener('pointerup',end); bank.addEventListener('pointercancel',end);
 }
-QM.build={sheet:'box', noword:1, bulb:0, draw:qxBuild};
+QM.build={sheet:'box', noword:1, draw:qxBuild, help:(q,w)=>{   // Help: the next letter tile that the first unfinished place needs (a place that holds a wrong start: its × button lights)
+  const key=t=>(t||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا'), pl=$$('.qxbp',w), PW=q.pics&&q.picWords&&q.pics.length, tiles=$$('.qxbank .qxtile',w);
+  const open=pl.filter(d=>!d.classList.contains('got')); if(!open.length) return []; const d=open[0], cur=key($('.qxbw',d).textContent);
+  const done=pl.filter(x=>x.classList.contains('got')).map(x=>key($('.qxbw',x).textContent));
+  const cands=PW?(q.picWords[pl.indexOf(d)]||[]).map(key):(q.words||[]).map(key).filter(k=>!done.includes(k));
+  const c=cands.find(k=>k.startsWith(cur)&&k.length>cur.length); if(!c) return cur?[$('.qxbx',d)].filter(Boolean):[];
+  return tiles.filter(t=>key(t.dataset.g)===c[cur.length]).slice(0,1); }};
 /* ring     = "listen and CIRCLE THE LETTER inside the word" (booklet ex 11): the word stands whole (joined letters, THE word component); the child taps a letter of it, and a right one gets a circle drawn round it. Every place of the letter must be circled (a word with the letter twice needs both). A wrong letter shakes.
    (Circle the WHOLE word that has the letter = type `circle`; circle the LETTER inside one word = this one.)
    item: {word:"تُوت", letter:"ت" (marks ignored), audio} */
@@ -2952,11 +2972,11 @@ QM.ringword={sheet:'box', noword:1, draw:qxRingWord, help:(q,w)=>$$('.qxcw',w).f
    item: {word:"كِتَاب", parts:["كِ","تَا","ب"]}  (the parts joined = the word; one letter = a letter + its marks) */
 function qxSplit(box,q,s,run){
   const GL=/[^ً-ْٰـ][ً-ْٰـ]*/g, letters=q.word.match(GL)||[];
-  const bank=el('b','qxjoin qxsword'), line=el('div','qxline'); letters.forEach(g=>{ const t=el('span','qxl',g); t.dataset.g=g; bank.append(t); });   // the word written joined; every letter can be dragged out of it
+  const bank=el('b','qxjoin qxsword'), line=el('div','qxline'); letters.forEach((g,i)=>{ const t=el('span','qxl',qxJz(letters,i)); t.dataset.g=g; bank.append(t); });   // the word written joined; every letter can be dragged out of it
   bank.style.setProperty('--n',letters.length); line.append(bank);
   const row=el('div','qxsplit'), P=[];
   q.parts.forEach((pt,k)=>{ if(k) row.append(el('span','qxsl','/')); const g=pt.match(GL)||[], d=el('div','qxsy'), cells=g.map(()=>{ const c=el('span','qxbc'); d.append(c); return c; }); row.append(d); P.push({d,g,cells,n:0}); });
-  box.append(line,row);
+  box.append(line,row); qxOneLine(row,box);
   const total=P.reduce((a,p)=>a+p.g.length,0); let filled=0;
   const put=(t,p)=>{ if(!p||qz.busy||t.classList.contains('used')) return false; if(p.n>=p.g.length||p.g[p.n]!==t.dataset.g) return false;
     const c=p.cells[p.n++]; c.textContent=t.dataset.g; c.classList.add('on'); t.classList.add('used'); blip(520+filled*50,.05); filled++;
@@ -2975,7 +2995,8 @@ function qxSplit(box,q,s,run){
     if(!put(d.t,p)) qxBad(d.t); };
   bank.addEventListener('pointerup',end); bank.addEventListener('pointercancel',end);
 }
-QM.split={sheet:'box', noword:1, bulb:0, draw:qxSplit};
+QM.split={sheet:'box', noword:1, draw:qxSplit, help:(q,w)=>{   // Help: the letter the next empty box needs lights in the word
+  const GL=/[^ً-ْٰـ][ً-ْٰـ]*/g, grp=$$('.qxsy',w); for(let k=0;k<grp.length;k++){ const cs=$$('.qxbc',grp[k]), n=cs.filter(c=>c.classList.contains('on')).length; if(n<cs.length){ const g=(q.parts[k].match(GL)||[])[n]; return $$('.qxsword .qxl:not(.used)',w).filter(t=>t.dataset.g===g).slice(0,1); } } return []; }};
 
 /* ---- Booklet / Kursbuch types tap, draw, paint (German; exactly as printed in the book) ----
    They are NOT a second renderer and NOT a "box" page: each one rides the ONE question frame of `choice` (frame:'choice' -> data-type="choice": header row + label,
@@ -3024,9 +3045,9 @@ function qxPaint(play,ans,q){
     const c=g.firstChild; c.style.fill=P[i].col; g.classList.add('got'); blip(560+i*40,.05); i++;
     if(i>=n){ q.solved=true; line.textContent=''; qxWin(pic,q,1800); } else setTimeout(()=>{ if(run!==qz.run) return; show(); if(q.askAudio) qSound(R_Q(q.askAudio),q.ask); },350); }));
 }
-QM.tap={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxTap, help:(q,w)=>[$('.qpic.one',w)]};
-QM.draw={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxDraw, help:(q,w)=>[$('.qpic.one',w)]};
-QM.paint={sheet:'word', frame:'choice', word:()=>'', bulb:0, draw:qxPaint, help:(q,w)=>$$('.qxpg:not(.got)',w).slice(0,1)};
+QM.tap={sheet:'word', frame:'choice', word:()=>'', draw:qxTap, help:(q,w)=>[$('.qpic.one',w)]};
+QM.draw={sheet:'word', frame:'choice', word:()=>'', draw:qxDraw, help:(q,w)=>[$('.qpic.one',w)]};
+QM.paint={sheet:'word', frame:'choice', word:()=>'', draw:qxPaint, help:(q,w)=>$$('.qxpg:not(.got)',w).slice(0,1)};
 ;
 /* ===== js/quiz-al.js ===== */
 /* ENGLISH AL — box models for the Lesson tab (the book's pages, one after another) and the Booklet tab (QM in quiz.js, drawn through qxGo; same sheet, stars and arrows). They read themselves (own:1).
@@ -3069,7 +3090,8 @@ function alExplain(box,q,s,run){
   const heard=k=>{ got.add(k); if(need.size&&[...need].every(x=>got.has(x))) done(); };
   const lightT=[]; const clearLit=()=>{ lightT.forEach(clearTimeout); lightT.length=0; $$('.alw.rd',tx).forEach(x=>x.classList.remove('rd')); };
   // the words of a line light up one by one while it is read (share of the line's length; the sound's own length from the playing buffer)
-  const lightLine=async(row,pr)=>{ const ws=$$('.alw',row); let d=0; for(let i=0;i<25&&!d;i++){ await new Promise(z=>setTimeout(z,24)); if(vs.src&&vs.src.buffer) d=vs.src.buffer.duration; }
+  const lightLine=async(row,pr)=>{ if(tx.classList.contains('alprose')){ const t0=row.offsetTop-tx.offsetTop; if(t0+row.offsetHeight>tx.scrollTop+tx.clientHeight||t0<tx.scrollTop) tx.scrollTo({top:Math.max(0,t0-8),behavior:'smooth'}); }   /* the text box scrolls to the line being read */
+  const ws=$$('.alw',row); let d=0; for(let i=0;i<25&&!d;i++){ await new Promise(z=>setTimeout(z,24)); if(vs.src&&vs.src.buffer) d=vs.src.buffer.duration; }
     if(d&&ws.length){ const wt=ws.map(x=>x.textContent.length+1), tot=wt.reduce((u,v)=>u+v,0); let c=0; ws.forEach((x,k)=>{ const at=d*.97*c/tot*1000; c+=wt[k]; lightT.push(setTimeout(()=>{ $$('.alw.rd',tx).forEach(y=>y.classList.remove('rd')); x.classList.add('rd'); },at)); }); lightT.push(setTimeout(()=>ws.forEach(x=>x.classList.remove('rd')),d*1000)); }
     await pr; };
   const mk=(t,src,cls,host)=>{ const row=el('div','alline'+(cls?' '+String(cls).split(/\s+/).map(c=>'al-'+c).join(' '):''))   /* line styles get an al- prefix: a bare .note/.head would pick up the reading card's rules */; const p=el('p','altx'); alToks(p,t); row.append(p); host.append(row); if(!cls) host.append(' ');
@@ -3117,20 +3139,20 @@ function alPassage(w,q){
    The child TAPS a word of the sentence, or DRAGS it, into the Mistake box (a wrong word shakes); then types the correct word with the keyboard in the Correct word box.
    item {ask: "My dog are very playful.", word: "My dog is very playful." (the right sentence), audio: right sentence} — the wrong span is found by comparing ask and word. ---------- */
 function alMistake(box,q,s,run){
-  const w=el('div','almcq almistake'); box.append(w); q.solved=false;
+  const w=el('div','almcq almistake'); w.dataset.noswipe=1; box.append(w); q.solved=false;   // the wrong word is DRAGGED: the page pager must not take that swipe (it jumped to the next question: Ahmed 2026-12-18)
   const core=t=>String(t).toLowerCase().replace(/[^a-z0-9'’]+/g,''), A=String(q.ask).split(/\s+/).filter(Boolean), B=String(q.word).split(/\s+/).filter(Boolean);
   let a0=0; while(a0<A.length&&a0<B.length&&core(A[a0])===core(B[a0])) a0++;
   let ea=A.length, eb=B.length; while(ea>a0&&eb>a0&&core(A[ea-1])===core(B[eb-1])){ ea--; eb--; }
   const wrongTxt=A.slice(a0,ea).join(' ').replace(/[.?!,]+$/,''), rightTxt=B.slice(a0,eb).join(' ').replace(/[.?!,]+$/,'');
   const st=el('div','alstem'); w.append(st); const p=el('p','altx almsent'); st.append(p);
   const slots=el('div','almslots'); w.append(slots);
-  const mk=el('div','almslot'); mk.innerHTML='<small>Mistake</small>'; const mkv=el('b','almval',''); mk.append(mkv);
+  const mk=el('div','almslot'); mk.innerHTML='<small>Mistake</small>'; const mkv=el('b','almval almph','Drag the wrong word here'); mk.append(mkv);
   const cw=el('div','almslot off'); cw.innerHTML='<small>Correct word</small>'; const inp=el('input','almin'); inp.type='text'; inp.autocomplete='off'; inp.autocapitalize='off'; inp.spellcheck=false; inp.disabled=true; cw.append(inp);
-  const go=el('button','almgo','✓'); go.type='button'; go.setAttribute('aria-label','Check'); cw.append(go); slots.append(mk,cw);
-  let found=false; const spans=[];
+  slots.append(mk,cw);   // no ✓ button: the right word is checked as it is typed (Ahmed 2026-12-18)
+  let found=false; const spans=[]; const M=w._mist={inp,spans,a0,rightTxt,found:false};
   const pick=(k,sp)=>{ if(qz.busy||q.solved||found) return;
     if(k<a0||k>=ea){ qxBad(sp); sp.classList.add('bad'); setTimeout(()=>sp.classList.remove('bad'),700); mk.classList.add('no'); setTimeout(()=>mk.classList.remove('no'),700); return; }
-    found=true; spans.slice(a0,ea).forEach(x=>x.classList.add('wrong')); mkv.textContent=wrongTxt; mk.classList.add('got'); cw.classList.remove('off'); inp.disabled=false; setTimeout(()=>inp.focus(),50); };
+    found=true; M.found=true; hideHint(); spans.slice(a0,ea).forEach(x=>x.classList.add('wrong')); mkv.classList.remove('almph'); mkv.textContent=wrongTxt; mk.classList.add('got'); cw.classList.remove('off'); inp.disabled=false; setTimeout(()=>inp.focus(),50); };
   A.forEach((t,k)=>{ const sp=el('span','alw almw',t); spans.push(sp); p.append(k?' ':'',sp);
     let d=null, mv=false;
     sp.addEventListener('pointerdown',e=>{ if(qz.busy||q.solved||found||e.button>0) return; d={x:e.clientX,y:e.clientY,id:e.pointerId}; mv=false; });
@@ -3140,12 +3162,12 @@ function alMistake(box,q,s,run){
     const end=e=>{ if(!d||e.pointerId!==d.id) return; const g=d.g, over=mk.classList.contains('over'); d=null; mk.classList.remove('over'); if(g){ g.remove(); if(over) pick(k,sp); } };
     sp.addEventListener('pointerup',end); sp.addEventListener('pointercancel',e=>{ if(d&&d.g) d.g.remove(); mk.classList.remove('over'); d=null; });
     sp.addEventListener('click',()=>{ if(mv){ mv=false; return; } hideHint(); vStop(); qSound(alWordSrc(t.replace(/[^\w']+/g,'')),alClean(t)); pick(k,sp); }); });
-  const check=async()=>{ if(qz.busy||q.solved||!found) return; const v=core(inp.value);
+  const check=async(typing)=>{ if(qz.busy||q.solved||!found) return; const v=core(inp.value);   // typing: called on every key: only the RIGHT word (or a too long wrong one) answers
     if(!v) return;
-    if(v!==core(rightTxt)){ qxBad(cw); cw.classList.add('no'); setTimeout(()=>cw.classList.remove('no'),700); return; }
+    if(v!==core(rightTxt)){ if(!typing||v.length>=core(rightTxt).length){ qxBad(cw); cw.classList.add('no'); setTimeout(()=>cw.classList.remove('no'),700); } return; }
     inp.disabled=true; q.solved=true; document.body.classList.remove('typing','kb'); inp.blur(); cw.classList.add('got'); inp.value=rightTxt;
     p.textContent=''; B.forEach((t,i)=>{ const sp=el('span','alw'+(i>=a0&&i<eb?' fixed':''),t); p.append(i?' ':'',sp); }); return qxWin(cw,q,q.winMs||2300); };
-  go.addEventListener('click',check); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+  inp.addEventListener('input',()=>check(true)); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(false); });
   q.sayFn=async()=>{ vStop(); return qSound(q.solved?q.audio:null,q.solved?q.word:q.ask); };
   box._after=()=>{};
 }
@@ -3272,7 +3294,11 @@ function alCheck(box,q,s,run){
 }
 
 QM.explain={sheet:'box', own:1, draw:alExplain};
-QM.mistake={sheet:'box', own:1, draw:alMistake, help:(q,w)=>q.solved?[]:($('.almw.wrong',w)?[$('.almin',w)]:(()=>{ const A=String(q.ask).split(/\s+/),B=String(q.word).split(/\s+/); const k=A.findIndex((t,i)=>String(t).toLowerCase()!==String(B[i]||'').toLowerCase()); return k>=0?[$$('.almw',w)[k]]:[]; })())};
+QM.mistake={sheet:'box', own:1, draw:alMistake,
+  help:(q,w)=>{ const e=$('.almistake',w), m=e&&e._mist; return q.solved||!m?[]:[m.found?m.inp:m.spans[m.a0]]; },
+  peek:(q,w)=>{ const e0=$('.almistake',w), m=e0&&e0._mist; if(!m||q.solved) return;   // Help: before the wrong word is found it lights; after, it WRITES the right word in the box (Ahmed 2026-12-18)
+    if(!m.found){ const e=m.spans[m.a0]; e.classList.remove('qhl'); void e.offsetWidth; e.classList.add('qhl'); setTimeout(()=>e.classList.remove('qhl'),2000); return; }
+    m.inp.value=m.rightTxt; m.inp.dispatchEvent(new Event('input',{bubbles:true})); }};
 QM.mcq={sheet:'box', own:1, draw:alMcq, help:(q,w)=>[$$('.alopt',w)[q.answer]],
   // a hidden number sentence (word problem): the first Help shows it; the next Help lights the right answer as usual
   peek:(q,w)=>{ const t=$('.altx.eqhid',w); if(t){ t.classList.remove('eqhid'); q.eqHidden=false; return; }
@@ -3599,17 +3625,19 @@ function qxDStory(box,q,s,run){
   function show(k,full){ const old=cur; i=k; const sc=build(k); sc.el.classList.add('in'); stageEl.append(sc.el); cur=sc; if(old){ old.el.classList.add('out'); setTimeout(()=>old.el.remove(),420); } paintDots();
     if(full) sc.item.beats.forEach((_,n)=>showB(sc,n,false)); setTimeout(()=>sc.item.beats.forEach((b,n)=>{ const bb=sc.bubs[n]; if(!bb.hidden&&bb._tail) { bb._tail.remove(); bb._tail=null; tail(sc,b,bb); } }),60); lnavPaint&&lnavPaint(); }
   const talk=(who,on)=>{ if(!cur) return; const g=$('.dsc-'+who,cur.svg); if(g) g.classList.toggle('talk',on); ['girl','dino','egg'].filter(o=>o!==who).forEach(o=>{ const og=$('.dsc-'+o,cur.svg); if(og) og.classList.remove('talk'); }); };
-  const paintRail=()=>{ if(!wrap.isConnected) return; listenRail({on:playing,stop:pause,play:()=>play(),again}); };
+  let swiped=false;   // the child moved a slide by hand or pressed Stop inside THIS part: the part stays where it is (no automatic move on to the next part); starting a part (opening it, Listen, Again) always auto-slides through all its slides (Ahmed 2026-12-12 item 4)
+  const paintRail=()=>{ if(!wrap.isConnected) return; listenRail({on:playing,stop:()=>{ swiped=true; pause(); },play:()=>{ swiped=false; play(); },again}); };
   function pause(){ ++tok; vStop(); playing=false; talk('girl',false); talk('dino',false); talk('egg',false); paintRail(); }
-  function again(){ ++tok; vStop(); done=false; bi=0; show(0,false); play(true); }
+  function again(){ swiped=false; ++tok; vStop(); done=false; bi=0; show(0,false); play(true); }
   async function play(fresh){ const t=++tok; vStop(); playing=true; paintRail(); if(done){ done=false; i=0; bi=0; show(0,false); }
     for(;i<items.length;){ if(!cur||cur.item!==items[i]) show(i,false); const sc=cur, bs=sc.item.beats;
       if(bi===0){ if(sc.item.sfx) playFile(R_Q(sc.item.sfx)).catch(()=>{}); await sleep(fresh?500:350); } if(t!==tok||!live()) return;
       for(;bi<bs.length;bi++){ const b=bs[bi]; if(b.m) Object.keys(b.m).forEach(w=>mood(sc,w,b.m[w])); if(b.g) Object.keys(b.g).forEach(w=>gest(sc,w,b.g[w])); showB(sc,bi,true); talk(b.who,true); if(b.cue) b.cue.at.forEach((ms,n)=>setTimeout(()=>{ if(t===tok) { const e=$$(b.cue.sel,sc.svg)[n]; if(e) e.classList.add('hit'); } },ms));
         dsHiWords(sc.bubs[bi],R_Q(b.a),()=>t===tok); await qSound(R_Q(b.a),b.t); talk(b.who,false); if(t!==tok||!live()) return; await sleep(420); if(t!==tok||!live()) return; }
       await sleep(650+(sc.item.hold||0)); if(t!==tok||!live()) return; if(i+1<items.length){ i++; bi=0; } else break; }
-    playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar(); }
-  q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
+    playing=false; done=true; bi=0; paintRail(); q.solved=true; qStar();
+    if(!swiped){ const my=qz.run; setTimeout(()=>{ if(t!==tok||my!==qz.run||swiped||!live()||qz.list[qz.i]!==q) return; const nx=qz.list[qz.i+1]; if(nx&&nx.set&&nx.set.type==='dstory'&&nx.set.book===q.set.book) qGo(qz.i+1); },1100); } }   // a part that read to its end by itself goes on to the next part, which starts by itself
+  q.sl={live:()=>live(),i:()=>i,n:items.length,go:d=>{ swiped=true; pause(); const k=Math.max(0,Math.min(items.length-1,i+d)); bi=0; done=false; show(k,true); }};
   wrap.addEventListener('pointerdown',e=>{ if(e.target.closest('.alw')) return; },true);
   const retail=()=>{ if(!cur) return; const W=cur.el.clientWidth,H=cur.el.clientHeight; if(!W) return; const M=6;   // ONE layout for every bubble: inside the picture from the first frame, never overlapping (Arabic lines make them taller; if they cannot fit, the text shrinks a little)
     const place=()=>{ const placed=[]; cur.bubs.forEach((bb,n)=>{ if(bb.hidden) return; const a=cur.item.beats[n].at, w=bb.offsetWidth, h=bb.offsetHeight; let cx=a[0]/100*W, cy=a[1]/100*H; const clamp=()=>{ cx=Math.min(Math.max(cx,w/2+M),W-w/2-M); cy=Math.min(Math.max(cy,h/2+M),H-h/2-M); }; clamp();
@@ -3620,7 +3648,7 @@ function qxDStory(box,q,s,run){
     for(const k of [1,.92,.84,.76,.68,.6]){ cur.el.style.setProperty('--dsk',k); if(!place()) break; }
     cur.bubs.forEach((bb,n)=>{ if(bb._tail){ bb._tail.remove(); bb._tail=null; } if(!bb.hidden) tail(cur,cur.item.beats[n],bb); }); }; new ResizeObserver(retail).observe(stageEl); document.addEventListener('dear',()=>setTimeout(retail,80));
   window.dstoryStop=()=>{ if(wrap.isConnected) pause(); };   // core.js stopVoice: leaving to the map / another tab / the subjects page ends the dialog run (its pending beats and pauses see a new token)
-  $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>play(true);
+  $('#lesson').classList.add('qrail'); show(0,false); paintRail(); box._after=()=>{ swiped=false; play(true); };
 }
 
 // Kursbuch Modul 3 p20 ex1 «Hör zu und zeig mit»: the table seen from above with the six foods and the crumb trail (Brot - Kuchen - Eis - Schokolade - Pizza - Salat); ftab<n> rings food n (Ahmed 2026-12-10)
@@ -3854,8 +3882,8 @@ function mNlorder(box,q,s,run){
     if(g<want.length) cells[g].classList.add('cur'); else qxWin(slots,q,1600); }); pool.append(b); });
   box.append(pool);
 }
-QM.nline={sheet:'box', bulb:0, draw:mNline};
-QM.nlorder={sheet:'box', bulb:0, draw:mNlorder};
+QM.nline={sheet:'box', draw:mNline, help:(q,w)=>$$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.answer)).slice(0,1)};   // Help (every type has one, Ahmed 2026-12-18): the right number lights
+QM.nlorder={sheet:'box', draw:mNlorder, help:(q,w)=>{ const want=q.cards.slice().sort((a,b)=>q.find==='greatest'?b-a:a-b), g=$$('.qmbig [data-v].used',w).length; return $$('.qmbig [data-v]:not(.used)',w).filter(b=>b.dataset.v===String(want[g])).slice(0,1); }};   // Help: the next card in order lights
 
 /* calendar = the book's calendar (Math 7-6): the days 1..days in rows of seven under Sun..Sat (Arabic: the Arabic day names, the week runs from the RIGHT); item {days:31, gaps:[21,25,28,30], options:[..]}: the gaps are empty, the child fills them in
    order with the number buttons (a wrong number shakes). */
@@ -3873,7 +3901,7 @@ QM.calendar={sheet:'box', bulb:0, draw:mCalendar};
 QM.numline={sheet:'box', bulb:0, draw:mNumline};
 QM.bond={sheet:'box', bulb:0, draw:mBond};
 QM.bigger={sheet:'box', draw:mBigger, help:(q,w)=>{ const v=q.find==='smaller'?Math.min(...q.nums):Math.max(...q.nums); return $$('.qmbig .qch',w).filter(b=>+b.dataset.v===v); }};
-QM.count={sheet:'box', bulb:0, draw:mCount};
+QM.count={sheet:'box', draw:mCount, help:(q,w)=>$$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.n)).slice(0,1)};   // Help (keypad mode): the right number lights; typed mode has its own bulb (qxWrite)
 // shade = the book's "Color the same number of things" (performance book): the picture of n things on top, a row of empty circles under it; the child taps circles to colour them,
 // the star comes when exactly n are coloured (one tap more than n = shake, that circle stays empty; tap a coloured one to take it back). item {img "x.png#n" + group:true | img + n, n, slots (circles, default 10), audio, word}
 function mShade(box,q,s,run){
@@ -3915,7 +3943,7 @@ function mShadeBond(box,q,s,run){
       if($$('.qcirc.on',row).length===n){ stage=2; target.classList.add('cur'); mPad(box,mKeys(Math.max(whole,10)),(v)=>{ if(v!==ans) return false; $('b',target).textContent=v; target.classList.remove('cur','gap'); target.classList.add('got'); qxWin(t,q,1600); return true; }); } }); }
   box.append(t,row);
 }
-QM.shadebond={sheet:'box', bulb:0, draw:mShadeBond};
+QM.shadebond={sheet:'box', draw:mShadeBond, help:(q,w)=>{ const off=$$('.qmcirc .qcirc:not(.on)',w); if($$('.qmcirc .qcirc.on',w).length<q.n) return off.slice(0,1); return $$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.whole-q.n)).slice(0,1); }};   // Help: the next circle, then the right number
 QM.mwrite={sheet:'box', own:1, draw:mWrite, help:(q,w)=>{ if(q.stage===2) return $$('.mwchips .qch',w).filter(b=>+b.dataset.k===q.then.answer); const n=qxNext($('.mwline .qxw',w)); return n?$$('.mwkeys .qmn',w).filter(b=>b.dataset.v===arDb(n.textContent)):[]; }};
 
 
@@ -4326,7 +4354,7 @@ $$('#map .navbtns, #lesson .navbtns').forEach(nb=>{
 ;
 /* ===== js/custom-test.js ===== */
 /* CUSTOM TEST / REVIEW — the round «?» button on the map header (Ahmed 2026-12-10, every subject of Easy Study; Easy Words has its own words test).
-   The child chooses: how many questions, which units / lessons, the way (Play = the normal question templates, QM in quiz.js; Exam paper = the exam paper
+   The child chooses: how many questions (10 / 30 / 50 / 70 / 90 / 100), which units / lessons, the way (Play = the normal question templates, QM in quiz.js; Exam paper = the exam paper
    template, exam.js) and the kinds of questions. NOTHING NEW IS WRITTEN: every question is an existing question of the chosen lessons (questions.json), built by
    the lessons' own loader (qBuildAll in quiz.js).
    Play  : the picked questions run through the quiz engine as ONE virtual lesson (qz.virtual, LESSON.virtual): same templates, same frame, same speakers. No stars, no coins, no
@@ -4334,23 +4362,28 @@ $$('#map .navbtns, #lesson .navbtns').forEach(nb=>{
    Paper : NO renderer of its own (Ahmed 2026-12-10). The paper is made of the MAIN questions (the numbered ones) of the subject's own review / assessment papers (the exam.json files that the map's red signs
            open: lesson exams, weekly, unit exams, only the units of the chosen lessons), each taken WHOLE (its inner items stay as the paper has them), drawn by exam.js = the same template as those papers.
            The kinds on offer come from those papers (ctPaperKind: choose / link / write / order / bond / clock / fill, only the ones that exist), the number = main questions.
-   Play kinds (CT_GROUP): choose / link / write / order. Teaching pages (explain, story, sound, dialog story, Q&A, drawing, colouring ...) are never part of a Play test (CT_SKIP).
-   A new Play question type must be added to CT_GROUP. A new paper atom type must be added to ctPaperKind. Look = the shared chips (pill cream wl-chip), THE green pill, theme tokens (css/custom-test.css). */
-const CTX={ id:'ct:run', mode:'play', pt:null, pool:null, poolFor:'', n:10, types:new Set(['choose','link','write','order']), sel:new Set(), loaded:false };
-try{ const s=JSON.parse(localStorage.getItem('es.ct')||'null'); if(s){ if(s.mode==='paper') CTX.mode='paper'; if([5,10,15,20].includes(s.n)) CTX.n=s.n; if(Array.isArray(s.types)&&s.types.length) CTX.types=new Set(s.types.filter(t=>['choose','link','write','order'].includes(t))); } }catch(e){}
-const ctSave=()=>{ try{ localStorage.setItem('es.ct',JSON.stringify({mode:CTX.mode,n:CTX.n,types:[...CTX.types]})); }catch(e){} };
-const CT_KINDS=['choose','link','write','order'];
-const CT_GROUP={ choice:'choose', mcq:'choose', pick:'choose', yesno:'choose', bigger:'choose', circle:'choose', match:'choose', letter:'choose', vowel:'choose', check:'choose', count:'choose', position:'choose', ring:'choose', ringword:'choose', mistake:'choose', underline:'choose', line:'choose',
-  link:'link',
-  type:'write', write:'write', cloze:'write', bond:'write', mwrite:'write', numline:'write', nline:'write', calendar:'write', clock:'write', first:'write', common:'write', build:'write', mad:'write',
-  order:'order', arrange:'order', split:'order', puzzle:'order', nlorder:'order' };
-const CT_SKIP=new Set(['explain','mxlearn','story','sound','dstory','qa','draw','paint','tap','colour','face','shade','shadebond']);
-const ctGroupOf=q=>q.set.type==='count'&&!q.options?'write':(CT_GROUP[q.set.type]||'choose');
+   Play kinds (CT_KIND_OF): EVERY real question template of the subject is a kind of its own (choose / pick / yesno / circle / link / fill-in / write / split / build / arrange / order / bond / numline / clock ...); the chips show only the kinds that the CHOSEN lessons really have.
+   Teaching pages (explain, story, sound, dialog story, Q&A) are never part of a Play test (CT_SKIP).
+   COVERAGE (Ahmed 2026-12-17): the questions are spread evenly (ctSpread) over the chosen lessons, the parts (exercises) of each lesson and the kinds, so a test of the whole curriculum touches every lesson and every kind, with no question twice (fewer only when the pool is smaller than asked).
+   A new Play question type must be added to CT_KIND_OF + CT_UI. A new paper atom type must be added to ctPaperKind. Look = the shared chips (pill cream wl-chip), THE green pill, theme tokens (css/custom-test.css). */
+const CT_NS=[10,30,50,70,90,100];
+const CTX={ id:'ct:run', mode:'play', pt:null, pool:null, poolFor:'', n:10, off:new Set(), sel:new Set(), L:{}, loaded:false };   // off = the kinds the child switched OFF (by default every kind of the chosen lessons is on)
+try{ const s=JSON.parse(localStorage.getItem('es.ct')||'null'); if(s){ if(s.mode==='paper') CTX.mode='paper'; if(CT_NS.includes(s.n)) CTX.n=s.n; if(Array.isArray(s.off)) CTX.off=new Set(s.off); } }catch(e){}
+const ctSave=()=>{ try{ localStorage.setItem('es.ct',JSON.stringify({mode:CTX.mode,n:CTX.n,off:[...CTX.off]})); }catch(e){} };
+/* Play: the kind of a question = its real template. Templates that look and work the same share one kind (choice+mcq, circle+match, type+cloze, ring+ringword, bond+shadebond, shade+colour, numline+nline, tap+draw+paint+face). The order here = the order of the chips. */
+const CT_KIND_OF={ choice:'choose', mcq:'choose', pick:'pick', yesno:'yesno', circle:'circle', match:'circle', letter:'letter', vowel:'vowel', check:'check', position:'position', ring:'ring', ringword:'ring', mistake:'mistake', underline:'underline',
+  link:'link', type:'complete', cloze:'complete', write:'write', mwrite:'mwrite',
+  bond:'bond', shadebond:'bond', shade:'shade', colour:'shade', bigger:'bigger', count:'count', line:'line', numline:'numline', nline:'numline', nlorder:'nlorder', calendar:'calendar', clock:'clock',
+  first:'first', common:'common', build:'build', mad:'mad', split:'split', puzzle:'puzzle', arrange:'arrange', order:'order', tap:'act', draw:'act', paint:'act', face:'act' };
+const CT_KINDS=[...new Set(Object.values(CT_KIND_OF))];
+const CT_SKIP=new Set(['explain','mxlearn','story','sound','dstory','qa']);
+const ctKindOf=t=>CT_KIND_OF[t]||t;
 /* THE LABELS of this screen (one source, Arabic for every subject: the child's own language, like Easy Words; Ahmed 2026-12-10). Subject content (lesson names) stays in the subject's language. */
-const CT_UI={ title:'اختبار / مراجعة', way:'الطريقة', play:'لعب', paper:'ورقة اختبار', count:'عدد الأسئلة', kinds:'نوع الأسئلة', choose:'اختيار', link:'توصيل', write:'كتابة', order:'ترتيب', bond:'الروابط العددية', clock:'الساعة', fill:'تلوين', loading:'ثواني…',
+const CT_UI={ title:'اختبار / مراجعة', way:'الطريقة', play:'لعب', paper:'ورقة اختبار', count:'عدد الأسئلة', kinds:'نوع الأسئلة', choose:'اختيار من متعدد', link:'توصيل', write:'كتابة', order:'ترتيب', bond:'الروابط العددية', clock:'الساعة', fill:'تلوين',
+  pick:'اختيار الصورة', yesno:'صح أو خطأ', circle:'تحديد بدائرة', letter:'الحرف الأول', vowel:'الحركة المناسبة', check:'علّم الصح', position:'مكان الحرف', ring:'دوّر الحرف أو الكلمة', mistake:'صحّح الخطأ', underline:'ضع خطًا', complete:'أكمل', mwrite:'اكتب الجملة الرياضية', shade:'تلوين', bigger:'الأكبر والأصغر', count:'عدّ', line:'ترتيب الصف', numline:'خط الأعداد', nlorder:'رتّب الأعداد', calendar:'التقويم', first:'الحرف الأول من الصور', common:'الحرف المشترك', build:'كوّن كلمات', mad:'حروف المد', split:'تحليل الكلمات', puzzle:'دمج الحروف', arrange:'رتّب الحروف', act:'أنشطة', loading:'ثواني…',
   lessons:'الدروس', help:'اختار الوحدات أو الدروس اللي عايزة تراجعيها', unit:'الوحدة', start:'ابدأ', pick:'اختاري درسًا', lesson1:'درس', lessons3:'دروس', test:'اختبار',
   noqT:'ما فيش أسئلة', noq:'مفيش أسئلة من الأنواع دي في الدروس اللي اخترتيها. جرّبي دروسًا أو أنواعًا تانية.', fail:'مقدرناش نجهّز الاختبار. اتأكدي من الإنترنت وحاولي تاني.', back:'رجوع', great:'ممتاز!', oops:'أوبس!' };
-const ctT=k=>CT_UI[k];
+const ctT=k=>CT_UI[k]||k;
 const ctN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ctShuffle=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
 
@@ -4367,7 +4400,7 @@ function ctTree(){
     return {u,ls}; }).filter(x=>x.ls.length);
 }
 function ctOpen(){
-  if(!SUBJECT) return; stopVoice(); show('ctest'); CTX.sel=new Set(); if(CTX.poolFor!==SUBJECT.id){ CTX.pool=null; CTX.poolFor=''; CTX.pt=null; }
+  if(!SUBJECT) return; stopVoice(); show('ctest'); CTX.sel=new Set(); if(CTX.poolFor!==SUBJECT.id){ CTX.pool=null; CTX.poolFor=''; CTX.pt=null; CTX.L={}; CTX.LFor=''; } if(CTX.LFor!==SUBJECT.id){ CTX.L={}; CTX.LFor=SUBJECT.id; }
   const cur=curLessonOf(SUBJECT.lessons.filter(l=>!l.hidden&&l.file)); if(cur&&ctTree().some(x=>x.ls.some(l=>l.m===cur&&l.open))) CTX.sel.add(cur.id);
   ctDraw();
 }
@@ -4376,25 +4409,30 @@ function ctDraw(){
   const chip=(grp,val,label,on,extra)=>`<button type="button" class="pill cream wl-chip ct-chip${on?' on':''}" data-g="${grp}" data-v="${val}" aria-pressed="${!!on}"${extra||''}><i class="ct-tk" aria-hidden="true">✓</i>${label}</button>`;
   body.innerHTML=`<div class="ct-wrap" dir="rtl">
     <section class="ct-grp"><b>${ctT('way')}</b><div class="ct-chips">${chip('mode','play',ctT('play'),CTX.mode==='play')}${chip('mode','paper',ctT('paper'),CTX.mode==='paper')}</div></section>
-    <section class="ct-grp"><b>${ctT('count')}</b><div class="ct-chips">${[5,10,15,20].map(n=>chip('n',n,ctN(n),CTX.n===n)).join('')}</div></section>
+    <section class="ct-grp"><b>${ctT('count')}</b><div class="ct-chips">${CT_NS.map(n=>chip('n',n,ctN(n),CTX.n===n)).join('')}</div></section>
     <section class="ct-grp" id="ctKinds"></section>
     <section class="ct-grp"><b>${ctT('lessons')}</b><p class="ct-help">${ctT('help')}</p>
       <div class="ct-tree">${tree.map(({u,ls})=>`<div class="ct-unit"><button type="button" class="pill yellow wl-chip ct-chip ct-u" data-u="${u.unit}"><i class="ct-tk" aria-hidden="true">✓</i>${u.label?u.label:`${ctT('unit')} ${ctN(u.unit)}`}</button><div class="ct-chips">${ls.map(({m,open})=>`<button type="button" class="pill cream wl-chip ct-chip ct-l${CTX.sel.has(m.id)?' on':''}" data-l="${m.id}" data-u="${u.unit}"${open?'':' disabled'}><i class="ct-tk" aria-hidden="true">✓</i><b>${/review|revision|مراجعة/i.test(m.title||'')?'R':num(m.lesson)}</b><span dir="${sr?'rtl':'ltr'}">${mapLabel(m.title||'')}</span></button>`).join('')}</div></div>`).join('')}</div></section></div>`;
   ctPaint();
 }
 // the KINDS group follows the way: Play = the game templates (4 kinds); Exam paper = the kinds that the subject's own papers have for the chosen units (loaded once per subject)
-function ctKindsNow(){ if(CTX.mode!=='paper') return {list:CT_KINDS,on:CTX.types}; if(!CTX.pool) return {list:[],on:new Set()};
+// Play: the kinds that the CHOSEN lessons really have (their raw question sets, loaded once per lesson: ctLesson)
+const ctSelLessons=()=>ctTree().flatMap(x=>x.ls).filter(l=>l.open&&CTX.sel.has(l.m.id)).map(l=>l.m);
+function ctPlayKinds(){ const have=new Set(); ctSelLessons().forEach(m=>{ const L=CTX.L[m.id]; if(L) L.sets.forEach(s=>{ if(!CT_SKIP.has(s.type)&&QM[s.type]&&(s.items||[]).length) have.add(ctKindOf(s.type)); }); });
+  const list=CT_KINDS.filter(k=>have.has(k)); let on=new Set(list.filter(k=>!CTX.off.has(k))); if(!on.size) on=new Set(list); return {list,on}; }
+function ctKindsNow(){ if(CTX.mode!=='paper') return ctPlayKinds(); if(!CTX.pool) return {list:[],on:new Set()};
   const us=ctSelUnits(), have=new Set(CTX.pool.filter(x=>us.has(x.unit)).map(x=>x.kind)), list=CT_PKINDS.filter(k=>have.has(k)); let on=new Set((CTX.pt||list).filter(k=>list.includes(k))); if(!on.size) on=new Set(list); return {list,on}; }
 function ctKinds(){
   const host=$('#ctKinds'); if(!host) return; const {list,on}=ctKindsNow();
-  host.innerHTML=`<b>${ctT('kinds')}</b><div class="ct-chips">${list.map(k=>`<button type="button" class="pill cream wl-chip ct-chip${on.has(k)?' on':''}" data-g="kind" data-v="${k}" aria-pressed="${on.has(k)}"><i class="ct-tk" aria-hidden="true">✓</i>${ctT(k)}</button>`).join('')||(CTX.mode==='paper'&&!CTX.pool?`<span class="ct-help">${ctT('loading')}</span>`:'')}</div>`;
+  host.innerHTML=`<b>${ctT('kinds')}</b><div class="ct-chips">${list.map(k=>`<button type="button" class="pill cream wl-chip ct-chip${on.has(k)?' on':''}" data-g="kind" data-v="${k}" aria-pressed="${on.has(k)}"><i class="ct-tk" aria-hidden="true">✓</i>${ctT(k)}</button>`).join('')||((CTX.mode==='paper'&&!CTX.pool)||(CTX.mode!=='paper'&&ctSelLessons().some(m=>!CTX.L[m.id]))?`<span class="ct-help">${ctT('loading')}</span>`:'')}</div>`;
   if(CTX.mode==='paper'&&!CTX.pool) ctLoadPool().then(()=>{ if(CTX.mode==='paper') { ctKinds(); ctPaint(true); } });
+  if(CTX.mode!=='paper'){ const miss=ctSelLessons().filter(m=>!CTX.L[m.id]); if(miss.length) Promise.all(miss.map(ctLesson)).then(()=>{ if(CTX.mode!=='paper'){ ctKinds(); ctPaint(true); } }); }
 }
 const ctSelUnits=()=>new Set(ctTree().flatMap(x=>x.ls).filter(l=>CTX.sel.has(l.m.id)).map(l=>l.m.unit));
 function ctPaint(noKinds){
   const body=$('#ctBody'); $$('.ct-l',body).forEach(b=>{ b.classList.toggle('on',CTX.sel.has(b.dataset.l)); b.setAttribute('aria-pressed',CTX.sel.has(b.dataset.l)); });
   $$('.ct-u',body).forEach(b=>{ const L=$$(`.ct-l:not([disabled])[data-u="${b.dataset.u}"]`,body); const on=L.length>0&&L.every(x=>CTX.sel.has(x.dataset.l)); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  const n=CTX.sel.size, go=$('#ctStart'); $('#ctStart b').textContent=ctT('start'); $('#ctStart .ct-sum').textContent=n?`${ctN(n)} ${n>2&&n<11?ctT('lessons3'):ctT('lesson1')}`:ctT('pick'); go.disabled=!n||(CTX.mode!=='paper'&&!CTX.types.size)||(CTX.mode==='paper'&&CTX.pool&&!ctKindsNow().list.length);
+  const n=CTX.sel.size, go=$('#ctStart'); $('#ctStart b').textContent=ctT('start'); $('#ctStart .ct-sum').textContent=n?`${ctN(n)} ${n>2&&n<11?ctT('lessons3'):ctT('lesson1')}`:ctT('pick'); go.disabled=!n||(CTX.mode==='paper'&&CTX.pool&&!ctKindsNow().list.length);
   if(!noKinds) ctKinds();
 }
 $('#ctBody').addEventListener('click',e=>{
@@ -4404,7 +4442,7 @@ $('#ctBody').addEventListener('click',e=>{
   if(c.dataset.g==='n'){ CTX.n=+c.dataset.v; $$('[data-g="n"]',body).forEach(x=>{ x.classList.toggle('on',x===c); x.setAttribute('aria-pressed',x===c); }); ctSave(); return; }
   if(c.dataset.g==='kind'){ const k=c.dataset.v;
     if(CTX.mode==='paper'){ const on=new Set(ctKindsNow().on); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); CTX.pt=[...on]; ctPaint(); return; }
-    if(CTX.types.has(k)&&CTX.types.size>1) CTX.types.delete(k); else CTX.types.add(k); ctSave(); ctPaint(); return; }
+    { const {list,on}=ctPlayKinds(); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); list.forEach(x=>on.has(x)?CTX.off.delete(x):CTX.off.add(x)); ctSave(); ctPaint(); return; } }
   if(c.classList.contains('ct-u')){ const L=$$(`.ct-l:not([disabled])[data-u="${c.dataset.u}"]`,body), all=L.every(x=>CTX.sel.has(x.dataset.l)); L.forEach(x=>all?CTX.sel.delete(x.dataset.l):CTX.sel.add(x.dataset.l)); ctPaint(); return; }
   if(c.classList.contains('ct-l')){ const id=c.dataset.l; CTX.sel.has(id)?CTX.sel.delete(id):CTX.sel.add(id); ctPaint(); }
 });
@@ -4412,34 +4450,45 @@ $('#ctBody').addEventListener('click',e=>{
 $('#ctStart').addEventListener('click',()=>{ if(!$('#ctStart').disabled){ blip(600); ctStart(); } });
 
 /* ---------- making the test ---------- */
-// a "unit" = what counts as ONE question: one item, or a whole board / link set (all its answers go together)
-function ctUnits(entries){
-  const out=[]; let cur=null;
-  entries.forEach((q,ord)=>{ const t=q.set.type; if(CT_SKIP.has(t)||!QM[t]||q.table||q.together) return;
-    if((QM[t]||{}).sheet==='board'){ if(cur&&cur.set===q.set) cur.list.push(q); else{ cur={set:q.set,list:[q],g:ctGroupOf(q),ord}; out.push(cur); } }
-    else{ cur=null; out.push({set:q.set,list:[q],g:ctGroupOf(q),ord}); } });
+// a lesson's raw question sets (loaded once per lesson and subject). A "part" = one book exercise of the lesson.
+async function ctLesson(m){
+  if(CTX.L[m.id]) return CTX.L[m.id];
+  const file=m.file.replace(/lesson\.json$/,'questions.json'); let sets=[];
+  try{ const d=await get(file); sets=partSets(m,currSets(d.sets)); sets.forEach(s=>{ if(s._ct0==null) s._ct0=s.grp||''; s.grp='ct'+m.id+'-'+s.type+'-'+(s.page||0)+'-'+(s.ex==null?'':s.ex)+'-'+s._ct0; }); }catch(e){}   // one exercise per set of each lesson (the dots / the header are per exercise)
+  return CTX.L[m.id]={m,file,sets};
+}
+// what counts as ONE question ("unit"): one item, or a whole board / link set / one-page set (all its answers go together). Counted from the raw sets, so a test of the whole curriculum builds only the picked ones.
+function ctRawUnits(L){
+  const out=[]; L.sets.forEach((s,si)=>{ const t=s.type, M=QM[t], its=s.items||[]; if(CT_SKIP.has(t)||!M||!its.length) return;
+    const part=(s.book||'')+'|'+(s.page||0)+'|'+(s.ex==null?'':s.ex), base={kind:ctKindOf(t),lid:L.m.id,part,L,s,si};
+    if(M.sheet==='board'){ if(t==='link'||its.some(it=>it.answer)) out.push({...base,whole:1,key:t+'|'+(s.task||'')+(s.center||'')+its.length}); return; }
+    if(t==='colour'&&s.table) return; if(M.onePage&&s.scene){ out.push({...base,whole:1,key:t+'|'+(s.task||'')+its.length+(s.scene||'')}); return; }
+    its.forEach((q,k)=>out.push({...base,k,key:t+'|'+String(q.word||q.stem||q.text||q.ask||(q.chunks||[]).join(' ')||q.pic||q.img||q.nums||q.n||si+'.'+k)})); });   // the same question twice (it is in two lessons) is asked once
   return out;
 }
-// n units shared out between the chosen kinds (one of each kind in turn), then shown in the lessons' own order, kind by kind
-function ctPick(units,n,kinds){
-  const seen=new Set(), key=u=>{ const q=u.list[0]; return u.set.type+'|'+(u.list.length>1?(u.set.task||'')+(u.set.center||'')+u.list.length:String(q.word||q.stem||q.text||q.ask||(q.chunks||[]).join(' ')||q.pic||q.img||q.nums||q.n||u.ord)); };   // the same question twice (it is in two lessons) is asked once
-  const by={}; kinds.forEach(k=>by[k]=ctShuffle(units.filter(u=>u.g===k)).filter(u=>{ const kk=key(u); if(seen.has(kk)) return false; seen.add(kk); return true; })); const ks=kinds.filter(k=>by[k].length), out=[];
-  while(out.length<n&&ks.some(k=>by[k].length)) ks.forEach(k=>{ if(out.length<n&&by[k].length) out.push(by[k].pop()); });
-  return ks.flatMap(k=>out.filter(u=>u.g===k).sort((a,b)=>a.ord-b.ord));
+// EVEN SPREAD (Ahmed 2026-12-17): n questions taken in turns, kind after kind; for each kind from the lesson (paper) that has been used LEAST so far, and inside it from the part (exercise) used least; ties are random.
+// So every chosen lesson, every part and every kind is touched before any is touched twice; nothing is asked twice; when the pool is smaller than n all of it is used.
+function ctSpread(items,n,kinds){
+  const seen=new Set(), cell={}, lc={}, pc={}; ctShuffle(items).forEach(x=>{ if(seen.has(x.key)) return; seen.add(x.key); ((cell[x.kind]=cell[x.kind]||{})[x.lid]=cell[x.kind][x.lid]||{})[x.part]=(cell[x.kind][x.lid][x.part]||[]).concat(x); });
+  const take=k=>{ const ls=Object.keys(cell[k]||{}).filter(l=>Object.values(cell[k][l]).some(a=>a.length)); if(!ls.length) return null;
+    const m=Math.min(...ls.map(l=>lc[l]||0)), l=ctShuffle(ls.filter(x=>(lc[x]||0)===m))[0], ps=Object.keys(cell[k][l]).filter(p=>cell[k][l][p].length), pm=Math.min(...ps.map(p=>pc[l+'|'+p]||0)), p=ctShuffle(ps.filter(x=>(pc[l+'|'+x]||0)===pm))[0];
+    lc[l]=(lc[l]||0)+1; pc[l+'|'+p]=(pc[l+'|'+p]||0)+1; return cell[k][l][p].pop(); };
+  const out=[]; let go=true; while(out.length<n&&go){ go=false; ctShuffle(kinds).forEach(k=>{ if(out.length>=n) return; const x=take(k); if(x){ out.push(x); go=true; } }); }
+  return out;
 }
 async function ctStart(){
   if(CTX.mode==='paper') return ctStartPaper();
-  const ls=ctShuffle(ctTree().flatMap(x=>x.ls).filter(l=>l.open&&CTX.sel.has(l.m.id))).slice(0,10).map(l=>l.m);   // at most 10 lessons are read per test (fast on a phone)
-  if(!ls.length) return; busy(true);
+  const ms=ctSelLessons(); if(!ms.length) return; busy(true);
   try{
     if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
-    const all=[]; let base=0;
-    await Promise.all(ls.map(async(m,i)=>{ const file=m.file.replace(/lesson\.json$/,'questions.json'); try{ const d=await get(file), sets=partSets(m,currSets(d.sets));
-      sets.forEach(s=>{ s.grp='ct'+i+'-'+s.type+'-'+(s.page||0)+'-'+(s.ex==null?'':s.ex)+'-'+(s.grp||''); });   // one exercise per set of each lesson (the dots / the header are per exercise)
-      const es=qBuildAll(sets,file); es.forEach(q=>{ q._file=file; }); all[i]=es; }catch(e){ all[i]=[]; } }));
-    let units=[]; all.forEach(es=>{ const u=ctUnits(es||[]); u.forEach(x=>x.ord+=base); base+=1e5; units.push(...u); });
-    units=units.filter(u=>CTX.types.has(u.g));
-    const picked=ctPick(units,CTX.n,[...CTX.types]);
+    const Ls=await Promise.all(ms.map(ctLesson)), {on}=ctPlayKinds(), raw=Ls.flatMap(L=>ctRawUnits(L)).filter(u=>on.has(u.kind));
+    const pick=ctSpread(raw,CTX.n,[...on]), by=new Map();   // lesson -> set -> what was picked of it
+    pick.forEach(u=>{ let a=by.get(u.L); if(!a) by.set(u.L,a=new Map()); let b=a.get(u.s); if(!b) a.set(u.s,b={whole:false,ks:new Set(),kind:u.kind}); if(u.whole) b.whole=true; else b.ks.add(u.k); });
+    const units=[]; let ord=0;
+    by.forEach((a,L)=>{ const sets=[...a.keys()]; const es=qBuildAll(sets,L.file); es.forEach(q=>{ q._file=L.file; });   // only the picked sets are built (their pictures load, nothing else)
+      sets.forEach(s=>{ const w=a.get(s), qs=es.filter(q=>q.set===s); (QM[s.type].sheet==='board'||w.whole?[qs]:qs.map(q=>[q])).forEach(grp=>{ if(!grp.length||grp[0].table||grp[0].together) return; if(!w.whole&&!w.ks.has(grp[0].k)) return;
+        units.push({set:s,list:grp,g:w.kind,ord:Ls.indexOf(L)*1e5+L.sets.indexOf(s)*1e3+(grp[0].k||0)}); }); }); });
+    const kinds=CT_KINDS.filter(k=>on.has(k)), picked=kinds.flatMap(k=>units.filter(u=>u.g===k).sort((x,y)=>x.ord-y.ord));
     busy(false);
     if(!picked.length){ message(ctT('noqT'),ctT('noq'),`<span class="car">${CAR('sad')}</span>`); return; }
     ctPlay(picked);
@@ -4448,13 +4497,11 @@ async function ctStart(){
 async function ctStartPaper(){
   busy(true);
   try{
-    const pool=await ctLoadPool(), us=ctSelUnits(), {on}=ctKindsNow(), seen=new Set(), by={};
-    ctShuffle(pool.filter(x=>us.has(x.unit)&&on.has(x.kind))).forEach(x=>{ if(seen.has(x.sig)) return; seen.add(x.sig); (by[x.kind]=by[x.kind]||[]).push(x); });   // the same main question that two papers share is asked once
-    const ks=CT_PKINDS.filter(k=>by[k]), out=[];
-    while(out.length<CTX.n&&ks.some(k=>by[k].length)) ks.forEach(k=>{ if(out.length<CTX.n&&by[k].length) out.push(by[k].pop()); });
+    const pool=await ctLoadPool(), us=ctSelUnits(), {on}=ctKindsNow();
+    const out=ctSpread(pool.filter(x=>us.has(x.unit)&&on.has(x.kind)),CTX.n,[...on]);   // the same main question that two papers share is asked once (key = sig)
     busy(false);
     if(!out.length){ message(ctT('noqT'),ctT('noq'),`<span class="car">${CAR('sad')}</span>`); return; }
-    ctPaper(ks.flatMap(k=>out.filter(x=>x.kind===k).sort((a,b)=>a.idx-b.idx)));
+    ctPaper(CT_PKINDS.flatMap(k=>out.filter(x=>x.kind===k).sort((a,b)=>a.idx-b.idx)));
   }catch(e){ busy(false); message(ctT('oops'),ctT('fail')); }
 }
 
@@ -4504,7 +4551,7 @@ function ctLoadPool(){
   const sid=SUBJECT.id, files=ctPaperFiles(), cache={};
   return Promise.all(files.map(async r=>{ try{ cache[r.file]=cache[r.file]||get(r.file); const d=await cache[r.file], base=new URL(r.file,location.href).href, out=[];
       (d.pages||[]).forEach((pg,pi)=>{ if(r.pages&&!r.pages.has(pi)) return; (pg.blocks||[]).forEach(b=>{ if(b.t!=='q') return; const kind=ctPaperKind(b); if(!kind) return;
-        out.push({unit:r.unit,kind,b:ctAbs(b,base),style:pg.style||'',fs:pg.fs||null,lang:d.lang||'',dir:new URL('.',base).href,sig:r.file.replace(/[^/]*$/,'')+JSON.stringify([b.text,b.body])}); }); });
+        out.push({unit:r.unit,kind,lid:r.file,part:pi,key:r.file.replace(/[^/]*$/,'')+JSON.stringify([b.text,b.body]),b:ctAbs(b,base),style:pg.style||'',fs:pg.fs||null,lang:d.lang||'',dir:new URL('.',base).href,sig:1}); }); });
       return out; }catch(e){ return []; } })).then(a=>{ const pool=a.flat(); pool.forEach((x,i)=>x.idx=i); if(SUBJECT&&SUBJECT.id===sid){ CTX.pool=pool; CTX.poolFor=sid; } return pool; });
 }
 function ctPaper(items){
@@ -4747,7 +4794,7 @@ function xMcq(a,Q){
   let got=0; const bs=[], need=a.any?1:ans.length;
   const at={solved:false,el:d,help(){ const on=ans.filter(i=>!bs[i].classList.contains('ok')); on.forEach(i=>bs[i].classList.add('help')); return ()=>on.forEach(i=>bs[i].classList.remove('help')); }}; Q.atoms.push(at);
   a.opts.forEach((o,i)=>{ const b=el('button','xo',`${lab(i)?`<span class="xl">${lab(i)}</span>`:''}<span class="xv"></span>`); bs.push(b); const v=$('.xv',b);
-    if(o&&o.art){ v.innerHTML=xArt(o.art,X.base); if(o.h) v.style.setProperty('--ah',o.h+'em'); } else v.innerHTML=o; d.append(b);
+    if(o&&o.art){ v.innerHTML=xArt(o.art,X.base); if(o.h) v.style.setProperty('--ah',o.h+'em'); } else v.innerHTML=o; if(typeof o==='string'&&/\u0650/.test(o)) b.classList.add('xkasra'); d.append(b);
     b.addEventListener('click',()=>{ if(at.solved||b.classList.contains('ok')) return;
       if(ans.includes(i)){ b.classList.add('ok'); xYay(b); if(++got>=need) xAtomDone(Q,at); } else xWarn(b); }); });
   (a.preIdx||[]).forEach(i=>{ bs[i].classList.add('ok','pre'); got++; });   // a worked example INSIDE a multi-answer row (the book's circled example word): shown done, the rest still to solve
@@ -4848,12 +4895,13 @@ function xFit(){
   const sc=$('#xScroll'); if(!sc||$('#exam').hidden) return; const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,
     cw=sc.clientWidth-rem*.5, ch=sc.clientHeight-rem*.5, ratio=(X.d&&X.d.ratio)||.707, portrait=matchMedia('(max-aspect-ratio:1/1)').matches;
   const w=portrait?Math.min(cw,ch*ratio):cw;
-  sc.classList.toggle('portrait',portrait); X.pages.forEach(p=>{ p.style.setProperty('--pw',w+'px'); p.style.setProperty('--ph',w/ratio+'px'); });
+  const xd=portrait&&w<600?30:50, k=50/xd;   // bigger text (Ahmed 2026-12-17) on narrow portrait screens (--xd = sheet width in em; 50 = old)
+  sc.classList.toggle('portrait',portrait); X.pages.forEach(p=>{ p.style.setProperty('--pw',w+'px'); p.style.setProperty('--xd',xd); p.style.setProperty('--ph',w/ratio*k+'px'); p.style.setProperty('--x-link-gap',k>1?'3.2em':''); p.classList.toggle('xk',k>1); });
   X.pages.filter(p=>!p.hidden).forEach(xFitPage); X.links.forEach(xDrawLinks);
 }
 // a sheet's text can be a little too long for its page on some screens (the smallest sizes of text and icons do not shrink): make the questions' text smaller until all fits
 function xFitPage(p){
-  const base=+(X.d.pages[+p.dataset.i].fs||1), fl=$('.xflow',p), ft=$('.xfoot',p); let fs=base; p.style.setProperty('--fs',fs);
+  const base=p.classList.contains('xk')?1:+(X.d.pages[+p.dataset.i].fs||1), fl=$('.xflow',p), ft=$('.xfoot',p); let fs=base; p.style.setProperty('--fs',fs);
   for(let k=0;k<6;k++){ const last=fl.lastElementChild; if(!last) break; const top=fl.getBoundingClientRect().top, need=last.getBoundingClientRect().bottom-top, have=ft.getBoundingClientRect().top-top-2;
     if(need<=have||fs<=.72) break; fs=Math.max(.72,fs*Math.max(.7,have/need)*.99); p.style.setProperty('--fs',fs); }
 }
@@ -5736,12 +5784,22 @@ const FIG={
     } return {svg:g(blob(100,70,22)),from:[0,0]}; },
   arrow(d){ const rot={left:-90,right:90,straight:0}[d]; if(d==='stop') return {svg:`<svg viewBox="0 0 200 120" class="gr-svg"><polygon points="76,18 124,18 150,44 150,92 124,118 76,118 50,92 50,44" transform="translate(0 -6)" fill="#E8443A" stroke="#fff" stroke-width="6"/><text x="100" y="78" text-anchor="middle" font-size="30" fill="#fff" font-family="inherit">STOP</text></svg>`,from:[0,0]};
     return {svg:`<svg viewBox="0 0 200 120" class="gr-svg"><g transform="translate(100 60) rotate(${rot})"><path class="mv" d="M-18 40 V-6 H-40 L0 -48 L40 -6 H18 V40 Z" fill="#FFC928" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g></svg>`,from:[0,0],mv:d}; },
-  dist(f){ const x=f.dist==='near'?78:158, ys=f.n>1?[48,70,92]:[70]; const star=(cx,cy)=>`<g transform="translate(${cx} ${cy}) scale(${f.dist==='near'?1:.7})"><path class="mv" d="M0 -14 L4 -4 L15 -4 L6 3 L9 14 L0 7 L-9 14 L-6 3 L-15 -4 L-4 -4Z" fill="#FFC928" stroke="#6B2E0C" stroke-width="2.5" stroke-linejoin="round"/></g>`;
-    return {svg:`<svg viewBox="0 0 200 120" class="gr-svg">${blob(28,78,18,'#2E8FEA')}${ys.map((y,i)=>star(x+(f.n>1?[(i-1)*8,0,(1-i)*8][i]*0:0),y)).join('')}</svg>`,from:[40,0]}; },
+  /* near / far (Ahmed 2026-12-18): the child (blue) with the REAL thing of the sentence (desk, board, windows, doors): near = big and close with a short arrow, far = small and away with a long dotted arrow; the word near/far is written; 3 things = «many» */
+  dist(f,t){ const near=f.dist==='near', k=((String(t||'').toLowerCase().match(/desk|board|window|door|chair|book|bag|table/)||['box'])[0]), n=f.n>1?3:1, sc=near?1:.62, ww=26*sc, gap=ww*.35, x0=near?64:128, B=98;
+    const one=(cx)=>{ const w=ww, h=(k==='door'?46:k==='board'?26:k==='window'?30:34)*sc*1.25, x=cx-w/2, y=B-h;
+      switch(k){ case 'door': return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#B9733A" stroke="#6B2E0C" stroke-width="2.5"/><circle cx="${x+w*.8}" cy="${y+h*.55}" r="${2*sc+.8}" fill="#FFC928"/>`;
+        case 'window': return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#BFE6FF" stroke="#6B2E0C" stroke-width="2.5"/><path d="M${cx} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="#6B2E0C" stroke-width="2"/>`;
+        case 'board': return `<rect x="${x-w*.2}" y="${y}" width="${w*1.4}" height="${h*.8}" rx="2" fill="#2F7D4A" stroke="#8A5A2B" stroke-width="3"/>`;
+        case 'desk': case 'table': return `<rect x="${x-3}" y="${y+h*.2}" width="${w+6}" height="${h*.2}" rx="2" ${WOOD}/><rect x="${x}" y="${y+h*.4}" width="${w*.12}" height="${h*.6}" ${WOOD}/><rect x="${x+w*.88}" y="${y+h*.4}" width="${w*.12}" height="${h*.6}" ${WOOD}/>`;
+        default: return `<rect x="${x}" y="${y+h*.2}" width="${w}" height="${h*.8}" rx="3" ${WOOD}/>`; } };
+    const total=n*ww+(n-1)*gap, cxs=Array.from({length:n},(_,i)=>x0+ww/2+i*(ww+gap)), tip=x0-4, lab=near?'near':'far';
+    const arrow=`<path d="M50 ${B-8} H${tip}" stroke="#2E8FEA" stroke-width="3.5" stroke-linecap="round" ${near?'':'stroke-dasharray="1 7"'}/><path d="M${tip-9} ${B-16} L${tip} ${B-8} L${tip-9} ${B}" fill="none" stroke="#2E8FEA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return {svg:`<svg viewBox="0 0 200 120" class="gr-svg"><path d="M6 ${B+1} H194" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round" opacity=".5"/>${blob(26,B-18,17,'#2E8FEA')}${arrow}<g class="mv">${cxs.map(one).join('')}</g><text x="${x0+total/2}" y="${near?22:36}" text-anchor="middle" font-size="18" font-weight="700" fill="#6B2E0C" font-family="inherit">${lab}</text></svg>`,from:[near?-30:40,0]}; },
   mark(m){ return {svg:`<svg viewBox="0 0 200 120" class="gr-svg">${m==='yes'?'<path class="mv" d="M52 62 L88 96 L150 28" fill="none" stroke="#5BD13A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>':'<g class="mv" stroke="#E8443A" stroke-width="18" stroke-linecap="round"><path d="M56 22 L144 100"/><path d="M144 22 L56 100"/></g>'}</svg>`,from:[0,0]}; }
 };
-function figure(f){ if(f.place) return FIG.place(f.place); if(f.arrow) return FIG.arrow(f.arrow); if(f.dist) return FIG.dist(f); if(f.mark) return FIG.mark(f.mark); return null; }
+function figure(f,t){ if(f.place) return FIG.place(f.place); if(f.arrow) return FIG.arrow(f.arrow); if(f.dist) return FIG.dist(f,t); if(f.mark) return FIG.mark(f.mark); return null; }
 
+window.gramFigure=figure;   // (the figure drawer, also used by the sweep tools)
 window.gramAnim=function(cards){
   const wrap=el('div','quiz gan'); const title=el('h3','gan-title'), box=el('div','gan-box'), dots=el('div','gan-dots'); wrap.append(title,box,dots); stage.append(wrap);
   let gen=0, cur=0, playing=false; const done=new Set(STARS[LESSON.id]&&STARS[LESSON.id].grammar?cards.map((_,k)=>k):[]);
@@ -5783,7 +5841,7 @@ window.gramAnim=function(cards){
   }
   async function kReveal(a,g){
     box.innerHTML=''; const list=el('div','gr-list'+(a.one?' one':'')); box.append(list);
-    for(const it of a.items){ if(a.one) list.innerHTML=''; const row=el('div','gr-row'); const tx=el('div','gr-t'); rich(tx,it.t,it.hl); const fg=it.fig?figure(it.fig):null;
+    for(const it of a.items){ if(a.one) list.innerHTML=''; const row=el('div','gr-row'); const tx=el('div','gr-t'); rich(tx,it.t,it.hl); const fg=it.fig?figure(it.fig,it.t):null;
       if(fg){ const fw=el('div','gr-fig'); fw.innerHTML=fg.svg; row.append(fw); list.append(row); const mv=fw.querySelector('.mv');
         if(mv){ const sc=1; await an(mv,[{opacity:0,transform:`translate(${fg.from[0]}px,${fg.from[1]}px)`},{opacity:1,transform:'none'}].map(k=>k),{duration:fg.mv?500:800,easing:'cubic-bezier(.3,1.3,.5,1)'}); } }
       row.append(tx); if(!fg) list.append(row);
@@ -5793,7 +5851,7 @@ window.gramAnim=function(cards){
   }
   async function kPair(a,g){
     box.innerHTML=''; const list=el('div','gp-list'); box.append(list);
-    for(const it of a.items){ list.innerHTML=''; const row=el('div','gp-row'), l=el('div','gp-w c0'), m=el('div','gp-m'), r=el('div','gp-w c1'); l.textContent=it.l.t; r.textContent=it.r.t; m.innerHTML='<svg viewBox="0 0 80 40"><path d="M8 20 H72 M20 8 L6 20 L20 32 M60 8 L74 20 L60 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    for(const it of a.items){ list.innerHTML=''; const row=el('div','gp-row'), l=el('div','gp-w c0'), m=el('div','gp-m'), r=el('div','gp-w c1'); l.textContent=it.l.t; r.textContent=it.r.t; m.innerHTML='<svg viewBox="0 0 80 40"><path d="M8 20 H72 M20 8 L6 20 L20 32 M60 8 L74 20 L60 32" fill="none" stroke="#6B2E0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       row.append(l,m,r); list.append(row);
       await Promise.all([an(l,[{opacity:0,transform:'translateX(-40vw)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.2,.5,1)'}),an(r,[{opacity:0,transform:'translateX(40vw)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.2,.5,1)'})]); live(g);
       await an(m,[{transform:'scale(0)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:350}); await say(it.l.a,it.l.t,g); an(l,[{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:350});
@@ -5849,8 +5907,9 @@ function rpCtx(){
     const m=X.lesson; if(m){ c.lesson=m.folder||m.id; c.unit=m.unit; } return c; }
   if(!LESSON) return c;
   const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id)||{};
-  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab;
-  if(inQ()&&typeof qz!=='undefined'&&qz.list[qz.i]){ const s=qz.list[qz.i].set; c.book=qz.src; c.page=s.page; c.ex=s.ex; c.part=s.part||s.model||''; c.qi=qz.i+1; c.qn=qz.list.length; c.qtype=s.type; c.task=String(s.task||'').slice(0,120); }
+  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab; try{ if(typeof tabName==='function') c.tabName=tabName(tab)||''; }catch(e){}   // the tab's name in THIS subject (math: هيا نتدرب / Exercise) for the dashboard header; c.go = the deep link (js/deeplink.js)
+  c.go=[SUBJECT?SUBJECT.id:'',m.folder||'',tab].join('/');
+  if(inQ()&&typeof qz!=='undefined'&&qz.list[qz.i]){ const s=qz.list[qz.i].set; c.book=qz.src; c.page=s.page; c.ex=s.ex; c.part=s.part||s.model||''; c.qi=qz.i+1; c.qn=qz.list.length; { const g=qGrp(s), L=qz.list.filter(q=>qGrp(q.set)===g); c.qp=L.indexOf(qz.list[qz.i])+1; c.qpn=L.length; }   /* qi/qn = place in the WHOLE tab list (old reports); qp/qpn = place inside this exercise = the stars the child sees (2026-12-18: «3 of 3» was the tab total) */ if(s.page!=null&&s.page!=='') c.go+='/p'+s.page; c.qtype=s.type; c.task=String(s.task||'').slice(0,120); }
   else if(tab==='words'&&LESSON.vocab&&LESSON.vocab[vs.i]){ c.wordNo=vs.i+1; c.word=LESSON.vocab[vs.i].word; const ps=m.pages&&[].concat(m.pages.words||[]); if(ps&&ps.length) c.page=ps[0]; }
   else if(tab==='read'){ const ps=m.pages&&[].concat(m.pages.read||[]); if(ps&&ps.length){ const pn=LESSON.pageNums||ps; c.page=nPages()>1?pn[Math.min(rd.page-1,pn.length-1)]:ps[0]; } if(nPages()>1) c.readPage=rd.page; }
   return c;
@@ -5859,10 +5918,10 @@ function rpCtx(){
 function rpLine(c){ const t=rpT(), n=v=>isAr()?num(v):v, out=[];
   if(c.subjectName) out.push(c.subjectName);
   if(c.unit!=null&&c.unit!=='') out.push(t.unit+' '+n(c.unit)); if(c.lessonNo!=null&&c.lessonNo!=='') out.push(t.lesson+' '+n(c.lessonNo));
-  if(c.tab) out.push(t.tab[c.tab]||c.tab);
+  if(c.tab) out.push(c.tabName||t.tab[c.tab]||c.tab);
   if(c.title) out.push(c.title);
   if(c.page!=null&&c.page!=='') out.push(t.page+' '+n(c.page));
-  if(c.ex!=null&&c.ex!=='') out.push(t.q+' '+n(c.ex)); else if(c.qi) out.push(t.q+' #'+n(c.qi));
+  if(c.ex!=null&&c.ex!=='') out.push(t.q+' '+n(c.ex)); else if(c.qp) out.push(t.q+' #'+n(c.qp)+(c.qpn>1?' / '+n(c.qpn):'')); else if(c.qi) out.push(t.q+' #'+n(c.qi));
   if(c.word) out.push(t.word+' '+c.word);
   if(c.part&&c.tab==='exam') out.push(c.part);
   return out.join(' — '); }

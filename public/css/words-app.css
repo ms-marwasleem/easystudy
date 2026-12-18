@@ -43,6 +43,9 @@
   --f-text-en:"Andika","Comic Neue","Trebuchet MS",sans-serif;
   --f-thin:var(--f-text-en);   /* thin letters (subject line under a lesson / unit name) */
   --f-ui:var(--f-text-ar);
+  --f-login:system-ui,-apple-system,"Geeza Pro","Tahoma",sans-serif;   /* the parent login: a thin system font (Ahmed 2026-12-17) */
+  --fw-login:300;
+  --rot-msg:"\21BB\A لف جهازك طولي";   /* portrait-only overlay text (css/base.css) */
   --f-read:var(--f-text-en);
   --f-ar:var(--f-text-ar);
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -138,7 +141,8 @@
 
 
   /* lesson on the game background (no beige card): text colours that show on the page colour, light and dark */
-  --c-on-bg:#FFFFFF;        /* normal text on the page colour */
+  --c-on-bg:var(--c-text);   /* normal text on the page colour = the DARK ink (Ahmed 2026-12-18: all Easy Study text is dark on the coloured pages; Easy Words sets its own in words.css). White text only via --c-on-dark on dark buttons/badges */
+  --c-on-dark:#FFFFFF;      /* the ONLY white text token of Easy Study: text on a dark/coloured button, badge or chip (guard: foundations_check.py) */
   --q-head-color:var(--c-text);   /* RULE (Ahmed 2026-11-21): the QUESTION HEADER (instruction line + its speaker) is the dark ink; Easy Words keeps its own (words.css) */
   --q-head-icon:var(--q-head-color); --q-body-icon:var(--q-body-color);   /* the speakers sitting on the page in the header / inside a question follow their text */
   --q-body-color:var(--c-text);
@@ -146,8 +150,8 @@
   --q-blank-color:var(--q-body-color);   /* the blank line of a sentence / place to fill */   /* RULE: the text INSIDE a question (words, sentences, options) is the dark ink; Easy Words keeps its own (words.css) */
   --c-now-bg:#FFE45C;       /* the thing being read / "this one now" on the page colour (glow, no box) */
   --c-newword:#FFC6DF;      /* a new word of the lesson inside a text */
-  --c-on-bg-line:rgba(255,255,255,.45);   /* thin lines under letters */
-  --dot-off:rgba(255,255,255,.42); --dot-on:#FFFFFF;   /* the dots above the tabs */
+  --c-on-bg-line:rgba(46,27,12,.45);   /* thin lines under letters (dark, like the text) */
+  --dot-off:rgba(46,27,12,.28); --dot-on:var(--c-text);   /* the dots above the tabs */
   --text-ol:0.04rem;        /* the thin outline of light text laid on a picture */
   --icon-on-color:#FFFFFF;  /* RULE: icon on a coloured background = white */
   --icon-on-white:#111111;  /* RULE: icon on a white / paper surface = black */
@@ -199,6 +203,8 @@
   --sign-pts:#2E7BD8;  /* map sign: Assessments */
   --sign-pts-bg:#DCEBFF;  /* map sign background: Assessments */
   --sign-tl:#B07A00;  /* map sign: Tool */
+  --tab-gr-1:#F2574B;  /* lesson tab: Grammar (top), red (Ahmed 2026-12-18; was undefined = colourless) */
+  --tab-gr-2:#C62F25;  /* lesson tab: Grammar (bottom) */
   --tab-bk:#FF9A2E;  /* map tab: Booklet (top) */
   --tab-bk-dk:#E0701E;  /* map tab: Booklet (bottom) */
   --tab-bk0:#4DB830;  /* map tab: Book (top) */
@@ -427,18 +433,15 @@
   --en-al-alline-bg:rgba(255,255,255,.55);
   --en-al-almdrag-bg:#fff;
   --en-al-almdrag-text:#3a2410;
-  --en-al-almgo-bg:#7ED957;
-  --en-al-almgo-line:#5A3418;
-  --en-al-almgo-text:#2a5a10;
-  --en-al-almhint-text:#FFE08A;
-  --en-al-almin-line:#fff;
-  --en-al-almin-text:#fff;
-  --en-al-almsent-text:#fff;
-  --en-al-almslot-bg:rgba(255,255,255,.2);
-  --en-al-almslot-bg-2:#6B3FC4;
-  --en-al-almslot-line:rgba(255,255,255,.8);
-  --en-al-almslot-text:#FFE08A;
-  --en-al-almval-text:#fff;
+  --en-al-almhint-text:var(--c-text);
+  --en-al-almin-line:var(--c-text);
+  --en-al-almin-text:var(--c-text);
+  --en-al-almsent-text:var(--c-text);
+  --en-al-almslot-bg:rgba(255,255,255,.75);
+  --en-al-almslot-bg-2:var(--c-white);
+  --en-al-almslot-line:var(--c-text);
+  --en-al-almslot-text:var(--c-text);
+  --en-al-almval-text:var(--c-text);
   --en-al-alpassage-bg:rgba(255,255,255,.92);
   --en-al-alpassage-text:#3a2410;
   --en-al-alph-text:#BFA67A;
@@ -629,7 +632,7 @@
   --fs-en-al-altx-3:clamp(.95rem,min(3.6cqw,4cqh),1.7rem);
   --fs-en-al-altx-4:clamp(.95rem,min(3.4cqw,3.8cqh),1.6rem);
   --fs-en-al-altx-5:clamp(.9rem,min(4cqw,3.2cqh),1.9rem);
-  --fs-en-al-altx-6:clamp(.8rem,3.5cqw,1.2rem);
+  --fs-en-al-altx-6:clamp(1.15rem,5cqw,1.6rem);
   --fs-en-al-altx-7:clamp(.9rem,min(3.5cqw,3.1cqh),1.7rem);
   --fs-en-al-altx-8:clamp(1.2rem,min(5cqw,5cqh),2.2rem);
   --fs-en-al-tab:min(1.25rem,3.9vw);
@@ -844,13 +847,13 @@
   --gramanim-gan-box-bg:rgba(255,255,255,.18);
   --gramanim-gan-box-line:rgba(255,255,255,.35);
   --gramanim-gan-box-shadow:rgba(90,52,24,.3);
-  --gramanim-gan-dot-line:#fff;
-  --gramanim-gm-ans-text:#E8F4EA;
+  --gramanim-gan-dot-line:var(--c-text);
+  --gramanim-gm-ans-text:#1D6B12;
   --gramanim-gm-ap-text:#FF6A5C;
-  --gramanim-gm-w-text:#fff;
+  --gramanim-gm-w-text:var(--c-text);
   --gramanim-gp-w-text:#fff;
   --gramanim-gr-hl-text:#E5352B;
-  --gramanim-gr-t-text:#fff;
+  --gramanim-gr-t-text:var(--c-text);
   --gramanim-gs-chip-bg:rgba(255,255,255,.22);
   --gramanim-gs-chip-line:#fff;
   --gramanim-gs-chip-text:#fff;
@@ -975,8 +978,8 @@
   --math-got-bg:#fff;
   --math-got-text:#E8560C;
   --math-mark-line:#2E8FEA;
-  --math-mlend-shadow:rgba(0,0,0,.2);
-  --math-mlend-text:#fff;
+  --math-mlend-shadow:transparent;
+  --math-mlend-text:var(--c-text);
   --math-mlframe-line:#FF8A1F;
   --math-mlthings-bg:#fff;
   --math-mwcard-bg:#FFF7E8;
@@ -1007,8 +1010,8 @@
   --nahw-lit-shadow:rgba(0,0,0,.3);
   --nahw-nh-b-text:#fff;
   --nahw-nh-capt-shadow:rgba(90,52,24,.4);
-  --nahw-nh-line-shadow:rgba(90,52,24,.45);
-  --nahw-nh-line-text:#fff;
+  --nahw-nh-line-shadow:transparent;
+  --nahw-nh-line-text:var(--c-text);
   --nahw-nh-m-text:#E8443A;
   --nahw-nh-suk-bg:#fff;
   --nahw-nh-suk-line:#E8443A;
@@ -1016,12 +1019,12 @@
   --nahw-nh-tag-text:#fff;
   --nahw-nh-tile-bg:#fff;
   --nahw-nh-tile-shadow:rgba(90,52,24,.3);
-  --nahw-nh-title-shadow:rgba(90,52,24,.45);
-  --nahw-nh-title-text:#fff;
+  --nahw-nh-title-shadow:transparent;
+  --nahw-nh-title-text:var(--c-text);
   --nahw-nh-x-col:#fff;
   --nahw-nh-x-text:#E8443A;
-  --nahw-word-shadow:rgba(90,52,24,.45);
-  --nahw-word-text:#fff;
+  --nahw-word-shadow:transparent;
+  --nahw-word-text:var(--c-text);
   --push-pushdot-bg:#D8432F;
   --push-pushdot-shadow:rgba(0,0,0,.35);
   --push-pushdot-text:#fff;
@@ -1734,6 +1737,13 @@ body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
 #levelUp .btns,#ewDone .btns{flex-wrap:nowrap;gap:.5rem;width:100%}
 #levelUp .btns .pill,#ewDone .btns .pill{flex:1 1 0;min-height:3rem;min-width:0;padding-inline:.4rem;display:flex;align-items:center;justify-content:center;gap:.3em;white-space:nowrap;font-size:min(var(--fs-pill,1.1rem),4.6vw)}
 body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
+
+/* PORTRAIT ONLY on phones and tablets (Ahmed 2026-12-17; manifest orientation:portrait covers installed Android; iOS ignores it, so a full-screen overlay asks to turn the device).
+   Touch-only devices (no mouse/hover) in landscape: computers and laptops (fine pointer) are never locked. Screen only, so printing/paper exams are untouched. */
+@media screen and (orientation:landscape) and (pointer:coarse) and (hover:none){
+  html::after{content:var(--rot-msg);white-space:pre;position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:var(--pa);color:var(--c-white);font-family:var(--f-login);font-weight:var(--fw-login);font-size:var(--fs-1p5rem);line-height:1.8;direction:rtl}
+}
 /* ===== css/subjects.css ===== */
 /* ---------- Subject boxes (3D cardboard) ---------- */
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(0.375rem,1.5vw,1.125rem);min-height:0}
@@ -1921,7 +1931,7 @@ html:not([data-theme="words"]) .mview{width:2.8rem;height:2.8rem;top:1rem;right:
 .l-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"nav track hud" "sign sign sign";align-items:center;gap:var(--head-gap) 0.75rem}
 .l-head .navbtns{grid-area:nav}.l-head .sign{grid-area:sign}.l-head .track{grid-area:track}.l-head .hud{grid-area:hud}
 .sign{min-width:0;text-align:center;display:flex;flex-direction:column-reverse;align-items:center}   /* name first, subject under it (the subject line stays first in the html) */
-.sign small{display:block;max-width:100%;font-family:var(--f-thin);font-weight:var(--thin-weight);font-size:var(--head-sub-size);letter-spacing:.02em;color:var(--c-white);-webkit-text-stroke:var(--head-sub-stroke) var(--ol);paint-order:stroke fill}
+.sign small{display:block;max-width:100%;font-family:var(--f-thin);font-weight:var(--thin-weight);font-size:var(--head-sub-size);letter-spacing:.02em;color:var(--c-on-bg);-webkit-text-stroke:var(--head-sub-stroke) var(--ol);paint-order:stroke fill}
 .sign h1{margin:0;font-size:var(--head-title-size);-webkit-text-stroke-width:var(--head-title-stroke)}
 .track{position:relative;height:var(--head-track-h);border-radius:var(--r-62p4375rem);background:var(--lesson-track-bg);border:0.2188rem solid var(--ol);box-shadow:inset 0 -0.3125rem 0 var(--lesson-track-shadow),0 0.25rem 0 var(--ol);overflow:hidden}
 .track::before{content:"";position:absolute;left:0.875rem;right:2.75rem;top:50%;height:0.3125rem;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--lesson-track-bg-2) 0 1.125rem,transparent 1.125rem 2.125rem)}
@@ -2073,14 +2083,35 @@ html:not([data-theme="words"]) .mview{width:2.8rem;height:2.8rem;top:1rem;right:
 @media (max-aspect-ratio:5/4){
   .scene.pics .pkarea.sents .pk{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;column-gap:.5rem;row-gap:0;padding:0 .2rem;justify-items:start}
   .scene.pics .pkarea.sents .pkpic{grid-row:1 / span 6;align-self:center}
-  .scene.pics .pkarea.sents .pk .pkpic img,.scene.pics .pkarea.sents .pk.sent .pkpic img{width:min(17cqw,calc(.8 * 100cqh / var(--pr,2) * var(--ar,1)));height:auto}
-  .scene.pics .pkarea.sents .pk .txt{grid-column:2;text-align:left;max-width:100%;font-size:calc(var(--focus-word-size) * .6);line-height:1.12;padding-top:.3rem}
+  /* every sentence-page picture sits on the SAME white card (same size, picture centred, shapes included) */
+  .scene.pics .pkarea.sents .pk .pkpic{width:min(24cqw,9rem);aspect-ratio:1;display:grid;place-items:center;padding:.4rem;box-sizing:border-box;background:var(--c-white);border-radius:var(--r-1p2em);border:.13em solid var(--lesson-bkb-line)}
+  .scene.pics .pkarea.sents .pk .pkpic img,.scene.pics .pkarea.sents .pk.sent .pkpic img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+  .scene.pics .pkarea.sents .pk .txt{grid-column:2;text-align:left;max-width:100%;font-size:calc(var(--focus-word-size) * .72);line-height:1.2;padding-top:.3rem}
+  /* BIG text (Ahmed 2026-12-18): the sentence pages never shrink the words; the page is taller and scrolls, nothing is clipped */
+  .scene.pics .pkarea.sents{flex-wrap:nowrap;flex-direction:column;justify-content:flex-start;align-content:stretch;overflow-y:auto;overscroll-behavior:contain}
+  .scene.pics .pkarea.sents .pk{flex:none;height:auto;width:100%;padding:.55rem .2rem}
   .scene.pics .pkarea.sents .pk .w{padding:0 .08em}
 }
 
 /* dark ink on the coloured page: the task line + its speaker, the "heard" speaker marks, the label under each round rail button, the number of a question */
 :root:not([data-theme="words"]) #lesson :is(.task,.lst){color:var(--c-text)}
 :root:not([data-theme="words"]) #lesson.story .rail .dash>span:last-child{color:var(--c-text);text-shadow:none;-webkit-text-stroke:0;paint-order:normal}
+
+/* LINE SPEAKER + WRITING PENS on sentence-line lesson pages (Ahmed 2026-12-18; lineSay() in lesson.js): one small speaker at the start of every line, bigger pencils beside the words to write */
+.lsay{display:inline-flex;vertical-align:middle;margin-inline:0 .35em;position:relative;top:-.05em}
+.scene.pics .pkarea.sents .wpn,.bkb .wpn{--pen:1.45rem;margin-inline:.15em .35em}
+:is(#lesson,#exam,#map,.exam) .bkb .lsay{color:var(--c-text)}
+:is(#lesson,#exam,#map,.exam) .bkb .lsay svg{stroke:var(--c-text)!important}   /* black speaker on the white bubble (rule: black icon on a white surface) */
+.bkb .w.nw,.bkb .w.nw.reading{color:var(--game-nw-text)}   /* the new word on the WHITE bubble is a strong pink, not the pale page colour */
+/* speech-bubble pages on a tall screen: bubbles + picture stacked one under the other at the full page width, BIG text, the page scrolls (no tiny absolute bubbles) */
+@media (max-aspect-ratio:5/4){
+  .bkwrap{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .bk{aspect-ratio:auto;width:100%;display:flex;flex-direction:column;gap:1.5rem;padding:.2rem .3rem 1rem}
+  .bkpic,.bkb{position:static;left:auto;top:auto}
+  .bkpic{width:100%}
+  .bkb{width:100%;font-size:clamp(1.15rem,5.6cqw,1.7rem);order:0}
+  .bkpic{order:5}
+}
 /* ===== css/vocab.css ===== */
 /* ---------- Vocabulary ----------
    ONE fixed layout, the same while learning and while writing: nothing moves, nothing appears or disappears.
@@ -2950,7 +2981,7 @@ button.qpic{cursor:pointer}
 .qxeq{align-self:center;font-family:var(--f-ar);font-weight:700;font-size:var(--fs-letter-qxeq);color:var(--q-body-color)}
 
 /* split = analyse a word into syllables/letters (js/quiz-letters.js qxSplit): one place per part, "/" between, one box per letter (reuses .qxbc) */
-.qxsplit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(.3rem,1.6vh,.8rem) .5rem;width:min(94%,40rem);margin:clamp(.6rem,2.4vh,1.2rem) auto 0;font-family:var(--f-ar);font-size:var(--fs-letter-qxsplit);line-height:1}
+.qxsplit{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;gap:clamp(.3rem,1.6vh,.8rem) .5rem;width:min(94%,40rem);margin:clamp(.6rem,2.4vh,1.2rem) auto 0;font-family:var(--f-ar);font-size:var(--fs-letter-qxsplit);line-height:1}
 .qxsy{color:var(--c-text);font-weight:700;display:flex;gap:.2rem;padding:.3rem;border-radius:var(--r-p875rem);border:.25rem dashed var(--c-accent);background:var(--c-paper2)}
 .qxsy.got{border-style:solid}
 .qxsy.got .qxbc{border-color:var(--c-ok,var(--letter-qxbc-line))}
@@ -3417,7 +3448,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xscroll.portrait .xpage{scroll-snap-align:center}
 #xPages{display:contents}
 
-.xpage{--ink:var(--exam-ink-val);--blue:var(--exam-blue-val);--wine:var(--exam-wine-val);position:relative;flex:none;width:var(--pw,50rem);height:var(--ph,66rem);font-size:calc(var(--pw,800px)/50);line-height:1.25;
+.xpage{--ink:var(--exam-ink-val);--blue:var(--exam-blue-val);--wine:var(--exam-wine-val);position:relative;flex:none;width:var(--pw,50rem);height:var(--ph,66rem);font-size:calc(var(--pw,800px)/var(--xd,50));line-height:1.25;
   background:var(--exam-xpage-bg);border-radius:var(--r-1em);box-shadow:0 .3em 0 var(--exam-xpage-shadow),0 .6em 1.2em var(--exam-xpage-shadow-2);padding:1.1em 2.4em .5em;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);font-family:var(--f-read);user-select:none;-webkit-user-select:none}
 .xpage input{user-select:text;-webkit-user-select:text}
 .xtop{display:flex;justify-content:space-between;align-items:flex-start;font-weight:700;font-size:var(--fs-1p2em);line-height:1.15;position:relative;padding-bottom:1.1em}
@@ -3510,8 +3541,8 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xlink .xit{position:relative;border:.14em dashed var(--blue);border-radius:var(--r-p8em);background:var(--exam-xit-bg);font:inherit;color:inherit;padding:.25em .6em;cursor:pointer;text-align:center;min-width:2.6em}
 .xlink .xit.sel{outline:.2em solid var(--exam-sel-line)}
 .xlink .xit .xart{width:var(--aw,7em)}
-.xlink.v{display:flex;flex-direction:column;gap:1.7em}
-.xlink.v.circ{gap:1.2em}
+.xlink.v{display:flex;flex-direction:column;gap:var(--x-link-gap,1.7em)}
+.xlink.v.circ{gap:var(--x-link-gap,1.2em)}
 .xlink.v .xla,.xlink.v .xlb{display:flex;justify-content:space-around;align-items:center;gap:1em}
 .xlink.h{display:flex;justify-content:space-between;gap:6em}
 .xlink.h .xla,.xlink.h .xlb{display:flex;flex-direction:column;gap:.7em;justify-content:space-around}
@@ -3613,6 +3644,31 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 
 /* paper option "style":"bold" (German revision, Ahmed 2026-12-08: text bigger + thicker so it reads well) */
 .xpage.bold .xq,.xpage.bold .xtext,.xpage.bold .xo,.xpage.bold .xit,.xpage.bold .xin{font-weight:700}
+
+/* bigger text on narrow portrait screens (--xd < 50, class .xk; Ahmed 2026-12-17): rows that held 3-4 side-by-side cells wrap instead of overflowing */
+.xpage.xk .xrow.cards,.xpage.xk .xrow:has(>.xgrp){grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
+.xpage.xk .xrow>*{min-width:0}
+.xpage.xk{height:auto;min-height:var(--ph);padding-inline:1em}
+.xpage.xk .xlink.v .xla,.xpage.xk .xlink.v .xlb{gap:.3em}
+.xpage.xk .xlink.circ .xla .xit{width:2.3em;height:2.3em;font-size:var(--fs-1p3em)}
+.xpage.xk .xlink.v .xit{padding-inline:.2em;min-width:0}
+.xpage.xk .xmcq.cells{gap:.2em;margin-inline-end:0}
+.xpage.xk .xmcq.cells .xo{min-width:1.7em;padding:.05em .15em}
+.xpage.xk .xmcq.letters{gap:.3em .25em;justify-content:center}
+.xpage.xk .xmcq.letters .xo{min-width:0;width:2.3em;padding:.05em 0;font-size:var(--fs-1p3em)}
+.xpage.xk .xrow:has(.xmcq.letters){grid-template-columns:repeat(3,minmax(0,1fr));gap:.9em .3em}
+.xpage.xk .xmodel b{font-size:var(--fs-1p3em);padding:0 .8em}
+.xpage.xk .xmcq.letters .xo{height:2.5em;line-height:2;padding-block:.25em;box-sizing:border-box;justify-content:center;align-items:center}
+.xpage.xk .xmcq.letters{gap:.4em .25em}
+/* letter cells: a mark above the letter needs room above, a kasra room below (centre the INK, not the line box) */
+.xpage.xk .xmcq.letters .xo{padding-top:.75em;padding-bottom:.05em}
+.xpage.xk .xmcq.letters .xo.xkasra{padding-top:.1em;padding-bottom:.5em}
+.xpage.xk .xmcq:not(.cells):not(.dots):not(.letters):not(.stack){display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em .8em}
+.xpage.xk .xmcq.letters{grid-template-columns:repeat(var(--cols,4),minmax(0,2.3em));max-width:100%}
+.xpage.xk .xmcq.letters .xo{width:100%}
+.xpage.xk .xlink.h{gap:2em}.xpage.xk .xlink.h.pics{gap:2em}
+.xpage.xk .xlink.h .xit img,.xpage.xk .xlink.h.pics .xit img{height:3.4em}
+.xpage.xk .xflow{padding-bottom:1.2em}
 /* ===== css/tool.css ===== */
 /* TOOLS (js/tool.js): the round yellow marker on the map, the arcs button on lessons, the Make-numbers slide in a popup */
 .toolpop{z-index:30}
@@ -3765,7 +3821,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .algcell.on{background:var(--en-al-on-bg-2);border-color:var(--c-hint)}
 .algcell .alw.lit{color:var(--c-text)}
 .algcell.b{color:var(--c-hint)}
-.alcap{position:static;transform:none;margin-top:.2rem;padding:.05em .6em .12em;border-radius:var(--r-62rem);border:.15rem solid var(--ol);background:var(--c-paper2);color:var(--en-al-alcap-text);font:700 clamp(.85rem,min(3.4cqw,3.2cqh),1.5rem)/1.25 var(--f-read);box-shadow:0 .15rem 0 var(--en-al-alcap-shadow)}
+.alcap{position:static;transform:none;margin-top:.2rem;padding:.05em .6em .12em;border-radius:var(--r-62rem);border:.15rem solid var(--ol);background:var(--c-paper2);color:var(--en-al-alcap-text);font:700 clamp(1rem,min(3.4cqw,3.2cqh),1.5rem)/1.25 var(--f-read);box-shadow:0 .15rem 0 var(--en-al-alcap-shadow)}
 .alcap.lit{background:var(--c-hint)}
 .alfig:has(.alcap){grid-template-rows:minmax(0,1fr) auto}
 .alfig:has(.alcap) img{align-self:center}
@@ -3839,7 +3895,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .alprose .alline{display:inline;background:none;border:0;padding:0}
 .alprose .alline .altx{display:inline;font-size:var(--fs-en-al-altx-7);color:var(--c-on-bg);text-shadow:0 .08rem .2rem var(--en-al-altx-shadow)}
 .alprose .alline.al-head,.alprose .alline.al-red,.alprose .alline.al-blue,.alprose .alline.al-note{display:block;margin:.2rem 0}
-.alprose .alline.al-head .altx,.alprose .alline.al-red .altx{display:block;color:var(--c-hint)}
+.alprose .alline.al-head .altx,.alprose .alline.al-red .altx{display:block;color:var(--c-text)}
 .alprose .alline.al-blue .altx,.alprose .alline.al-note .altx{display:block}
 .alw.rd{background:var(--c-hint);color:var(--c-text);text-shadow:none}
 .alprose .alline.on{background:none}
@@ -3900,8 +3956,8 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .almslot small{position:absolute;left:.7rem;top:-.75rem;background:var(--en-al-almslot-bg-2);border-radius:var(--r-p5rem);padding:0 .5rem;font:700 .8rem var(--f-ui);color:var(--en-al-almslot-text)}
 .almslot.off{opacity:.5}.almslot.over{background:var(--en-al-over-bg-2)}.almslot.no{animation:qxshake .4s}.almslot.got{border-style:solid;border-color:var(--en-al-got-line)}
 .almval{font:700 1.5rem var(--f-read);color:var(--en-al-almval-text)}
+.almval.almph{font:400 1rem var(--f-ui);opacity:.6}
 .almin{font:700 1.5rem var(--f-read);background:transparent;border:0;border-bottom:.15rem solid var(--en-al-almin-line);color:var(--en-al-almin-text);width:9rem;text-align:center;outline:none}
-.almgo{width:2.4rem;height:2.4rem;border-radius:var(--r-50pc);border:.14rem solid var(--en-al-almgo-line);background:var(--en-al-almgo-bg);font:700 1.3rem var(--f-ui);color:var(--en-al-almgo-text)}
 .almdrag{background:var(--en-al-almdrag-bg);color:var(--en-al-almdrag-text);border-radius:var(--r-p6rem);padding:.2rem .6rem;font:700 1.6rem var(--f-read)}
 .almistake .almw{touch-action:none}
 /* a long tick list (8 sentences on a phone) scrolls inside its box instead of running over the heading and the bottom bar */
@@ -3909,6 +3965,11 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .alcheck::-webkit-scrollbar{display:none}
 .alcheck>:first-child{margin-top:auto}
 .alcheck>:last-child{margin-bottom:auto}
+
+/* AL Lesson-tab reading/listening slides (Ahmed 2026-12-18): the text sits in a LIGHT text box (same as the other subjects' story cards) in a bigger font, not tiny on the page colour */
+.altext.alprose{background:var(--c-white);border:.13em solid var(--lesson-bkb-line);border-radius:var(--r-1p2em);padding:.6rem .8rem}
+.alprose .alline .altx{font-size:calc(var(--fs-en-al-altx-7) * 1.3);line-height:1.4;text-shadow:none;color:var(--c-text)}
+.alprose .alline.al-head .altx{font-size:calc(var(--fs-en-al-altx-8) * 1.2)}
 /* ===== css/responsive.css ===== */
 /* ---------- Screen fit ----------
    All sizes are rem and the root font-size (base.css) follows the screen, so the whole design scales together.
@@ -4257,7 +4318,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 /* English AL too (Marwa 2026-11-06): the read sentence gets NO coloured box; only the WORD lights, colour only, transparent background */
 .alline.on{background:var(--game-on-bg);border-color:transparent}
 .alline .alw.lit,.alline .alw.rd,.alcloze .alw.lit{background:none;color:var(--story-now,var(--game-lit-text));text-shadow:none}
-.alprose .alw.lit,.alprose .alw.rd{background:none;color:var(--c-hint);text-shadow:0 0 .4em var(--c-hint)}
+.alprose .alw.lit,.alprose .alw.rd{background:var(--c-hint);color:var(--c-text);text-shadow:none;border-radius:var(--r-p4rem)}   /* the word being read: dark text on the yellow highlight (Ahmed 2026-12-18: text is never light) */
 /* no star on a single word (Marwa 2026-11-06): the star and the stars screen come only when the whole tab is done */
 .vthumb .vst{display:none}
 /* a question whose only question text is its header (e.g. "I say the sound of the letter...") gets the small speaker at the END of the header (Marwa 2026-11-06); questions with their own question line keep the speaker after that line */
@@ -4630,7 +4691,7 @@ body.dear-on .dsb{max-width:68%}
 /* ===== css/gramanim.css ===== */
 /* GRAMMAR ANIMATION template (js/gramanim.js): one animated page per grammar card. Relative units only; white text on colour. */
 .gan{display:grid;grid-template-areas:none;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:.5rem 1rem 4.2rem;gap:.4rem;container-type:size;overflow:hidden}
-.gan-title{margin:0;text-align:center;font:400 clamp(1.1rem,4cqw,1.8rem)/1.2 var(--f-title);color:var(--c-hint)}
+.gan-title{margin:0;text-align:center;font:400 clamp(1.1rem,4cqw,1.8rem)/1.2 var(--f-title);color:var(--c-text)}
 .gan-box{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;container-type:size;background:var(--gramanim-gan-box-bg);border:.15rem solid var(--gramanim-gan-box-line);border-radius:var(--r-1p2rem);box-shadow:0 .25rem 0 var(--gramanim-gan-box-shadow);padding:.6rem;color:var(--c-white);overflow:hidden}
 .gan-dots{display:flex;justify-content:center;gap:.7rem}
 .gan-dot{width:.9rem;height:.9rem;border-radius:var(--r-50pc);border:.14rem solid var(--gramanim-gan-dot-line);background:transparent;padding:0}
@@ -4658,6 +4719,7 @@ body.dear-on .dsb{max-width:68%}
 .gr-row{display:flex;flex-direction:column;align-items:center;gap:.3rem}
 .gr-list:not(.one) .gr-row{flex-direction:row;gap:1rem}
 .gr-fig{width:min(85cqw,52cqh)}
+.gr-list.one .gr-fig{width:min(96cqw,78cqh)}   /* one big picture: near / far must be easy to see (Ahmed 2026-12-18) */
 .gr-svg{width:100%;height:auto;display:block;overflow:visible}
 .gr-t{font:700 min(11cqh,9cqw)/1.3 var(--f-read);text-align:center;color:var(--gramanim-gr-t-text)}
 .gr-list:not(.one) .gr-t{font-size:var(--fs-gramanim-gr-t)}
@@ -5868,6 +5930,13 @@ html[data-view="welcome"] body{background:var(--pbg)}
 .offpop.schpop{position:relative;max-height:92vh;overflow-y:auto;padding-top:2.6rem}
 .offpop .offx{position:absolute;top:.6rem;left:.6rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-50pc);background:var(--pbg);color:var(--pm);cursor:pointer}
 .offpop .offx svg{width:50%;height:50%;stroke:currentColor;stroke-width:3;filter:none}
+
+/* ---- the parent LOGIN page in a thin font (Ahmed 2026-12-17, both apps): heading smaller + thin, labels, field values, notes ---- */
+#welcome .wl-body :is(.wl-h,.wl-form label > span,.wl-form input,.wl-nreg,.wl-sum,.wl-or,.wl-err){font-family:var(--f-login);font-weight:var(--fw-login)}
+#welcome .wl-body .wl-h{font-size:var(--fs-1p1rem)}
+#welcome .wl-body .wl-form input{font-weight:var(--fw-login)}
+/* unregistered account: «غير مسجل» above the phone/email line, «برجاء التأكد من البيانات» under it */
+#welcome .wl-nreg{margin:0;text-align:center;font-size:var(--fs-p95rem);line-height:1.6;color:var(--pm)}
 /* ===== css/install.css ===== */
 /* INSTALL-APP button + popup (js/install.js). Parent-area look: white card, soft shadow, flat buttons; accent --pa (orange / blue in Easy Words). */
 #instBtn{position:fixed;left:50%;bottom:max(.9rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:0;max-width:calc(100vw - 1.6rem);background:var(--install-instbtn-bg);border:1px solid var(--pb,var(--install-instbtn-line));border-radius:var(--r-2rem);box-shadow:0 6px 22px var(--install-instbtn-shadow);font-family:var(--f-ui,inherit);direction:rtl}
@@ -6370,4 +6439,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(70%,16rem);min-height:0;padding-block:.2rem;line-height:1.1}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}
-:root{--app-build:"21d766e281"}
+:root{--app-build:"19c07377f1"}

@@ -17,7 +17,7 @@ function fixPaths(L,file){
 }
 async function openLesson(m,_ok){
   if(!_ok&&lockGuard(m,()=>openLesson(m,1))) return;   // js/coins.js: a locked lesson shows the locked popup instead
-  stopVoice(); markOpened(m.id);
+  stopVoice(); markOpened(m.id); if(typeof trackLesson==='function') trackLesson(m.id);   // js/track.js
   if(!LESSON || LESSON.id!==m.id){
     busy(true);
     try{ LESSON=fixPaths(await get(m.file), m.file); LESSON.id=m.id; if(m.src){ LESSON.unit=m.unit; LESSON.lesson=m.lesson; LESSON.title=m.title||LESSON.title; if(m.tabs) LESSON.tabs=m.tabs.slice(); if(!(LESSON.tabs||[]).includes('words')) LESSON.vocab=[]; } if(m.head!=null) LESSON.head=m.head; if(LESSON.tabs) LESSON.tabs=currTabs(LESSON.tabs); /* m.src = the second lesson of a book unit (partSets, js/curriculum.js); m.head = the header text without "Unit n" (German) */ if(typeof libSplitFix==='function'&&SUBJECT&&SUBJECT.id==='arabic') libSplitFix(LESSON.vocab); }catch(e){ busy(false); message('Oops!','This lesson did not load. Check the internet and try again.'); return; }
@@ -246,7 +246,7 @@ function showStory(){
    and per line (optional) "mark": {x,y,w,h} or a list of them = centre and size in % of the picture (h left out = a round circle of width w). A line with no mark draws no circle. */
 function pointFigure(f){
   const w=el('div','pfx'); if(f.formula){ const r=el('div','pfx-f'); f.formula.forEach(x=>{ const b=el('span',x.img?'pfx-p pfx-i':x.id?'pfx-p':'pfx-o',x.img?'':x.t); if(x.img){ const im=el('img'); im.src=x.img; im.alt=''; im.draggable=false; b.append(im); } if(x.id) b.dataset.id=x.id; r.append(b); }); w.append(r); }
-  if(f.word){ const r=el('div','pfx-w'); glyphs(f.word).forEach((g,i)=>{ const b=el('span','pfx-g',g); b.dataset.id='g'+i; r.append(b); }); w.append(r); }
+  if(f.word){ const r=el('div','pfx-w'); { const gs=glyphs(f.word); gs.forEach((g,i)=>{ const b=el('span','pfx-g',(typeof qxJz==='function'?qxJz(gs,i):g)); b.dataset.id='g'+i; r.append(b); }); } w.append(r); }
   return w; }
 function showPoint(){
   $('#lesson').classList.add('story');
@@ -345,12 +345,13 @@ function showPics(){
     if(np>1&&l.page!==rd.page) return;
     // tall pictures (the teacher) are made a bit taller, so all look about the same size
     if(l.more){ const prev=area.lastElementChild, row=el('span','txt'); l.words.forEach(([w,s,e],k)=>{ const sp=el('span','w',w); rd.words.push({el:sp,s,e}); sp.addEventListener('click',()=>playFrom(Math.max(0,s-.04),e+.06)); row.append(sp); if(k<l.words.length-1) row.append(' '); });
-      row.addEventListener('click',ev=>{ if(ev.target===row) playLine(li); }); prev.append(row); prev.classList.add('sent'); rd.lineEls[li]=row; return; }   // "more": true = another sentence under the previous picture
+      row.prepend(lineSay(li)); row.addEventListener('click',ev=>{ if(ev.target===row) playLine(li); }); prev.append(row); prev.classList.add('sent'); rd.lineEls[li]=row; return; }   // "more": true = another sentence under the previous picture
     const it=el('div','pk'), pic=el('button','pkpic',`<img src="${l.pic}" alt="">`), txt=el('span','txt');
     // (no hand-placed position any more: lesson.json "pos"/"posP" are ignored, the cells decide)
     if(l.mw) it.style.setProperty('--mw',l.mw+'cqw');   // optional per line: "k" = size factor, "mw" = widest it may be (% of the stage)
     pic.setAttribute('aria-label','Listen: '+l.words.map(w=>w[0]).join(' ')); pic.addEventListener('click',()=>playLine(li));
     l.words.forEach(([w,s,e],k)=>{ const sp=el('span','w',w); rd.words.push({el:sp,s,e}); sp.addEventListener('click',()=>playFrom(Math.max(0,s-.04),e+.06)); txt.append(sp); if(k<l.words.length-1) txt.append(' '); });
+    if(sents) txt.prepend(lineSay(li));   // a cell with sentences: every line has its own speaker
     it.append(pic,txt); area.append(it); rd.lineEls[li]=it;
   });
   readPager(scene);
@@ -359,7 +360,7 @@ function showPics(){
 }
 /* every cell keeps its picture AND its sentences inside it (Marwa 2026-11-04, Shapes and Colors page 3 was all on top of each other): the text of the page
    shrinks together (one size for the whole page) until no cell spills over. Any screen, any lesson; no per-lesson sizes. */
-function fitPk(){ requestAnimationFrame(()=>{ const ar=$('.scene.pics .pkarea'); if(!ar) return; const ts=$$('.pk .txt',ar), pks=$$('.pk',ar); if(!ts.length) return;
+function fitPk(){ requestAnimationFrame(()=>{ const ar=$('.scene.pics .pkarea'); if(!ar) return; const ts=$$('.pk .txt',ar), pks=$$('.pk',ar); if(!ts.length) return; if(ar.classList.contains('sents')&&matchMedia('(max-aspect-ratio:5/4)').matches) return;   // tall screen, sentences: big text, the page scrolls (never shrinks / clips)
   ts.forEach(t=>t.style.fontSize=''); let fs=parseFloat(getComputedStyle(ts[0]).fontSize);
   const over=()=>pks.some(p=>p.scrollHeight>p.clientHeight+1||[...p.children].some(c=>c.scrollWidth>p.clientWidth+1));
   if(!over()) return; let lo=8, hi=fs; const set=v=>ts.forEach(t=>t.style.fontSize=v+'px');
@@ -378,7 +379,7 @@ function showBubbles(){
   LESSON.lines.forEach((l,li)=>{
     if(np>1&&l.page!==rd.page) return;
     const row=el('p','bks'); l.words.forEach(([w,s,e],k)=>{ const sp=el('span','w',w); rd.words.push({el:sp,s,e}); sp.addEventListener('click',ev=>{ ev.stopPropagation(); playFrom(Math.max(0,s-.04),e+.06); }); row.append(sp); if(k<l.words.length-1) row.append(' '); });
-    row.addEventListener('click',()=>playLine(li)); bs[l.bub||0].append(row); rd.lineEls[li]=row;
+    row.prepend(lineSay(li)); row.addEventListener('click',()=>playLine(li)); bs[l.bub||0].append(row); rd.lineEls[li]=row;
   });
   readPager(scene);
   stage.append(scene);
@@ -392,6 +393,8 @@ const ACT_ICONS=[[/shake hands/i,`<svg viewBox="0 13 80 40" aria-hidden="true"><
   <path d="M42 27C38 29 33 31 30 30M44 31C40 33 35 35 31 34M46 35C42 37 38 38 34 38" fill="none" stroke-width="2.2"/>
   <path d="M35 26C33 22 36 17 40 17C44 17 45 20 43 23" fill="#F7C99A"/></g></svg>`]];
 function actIcon(text){ const f=ACT_ICONS.find(([re])=>re.test(text)); if(!f) return null; const s=el('span','acticon',f[1]); return s; }
+// ONE small speaker beside a line (Ahmed 2026-12-18): a child can hear that line alone; used by every sentence-line lesson page (pictures + sentences, speech bubbles)
+function lineSay(li){ const b=el('button','qsay lsay',typeof SAY_LN==='string'?SAY_LN:ICON.sound); b.type='button'; b.setAttribute('aria-label','Listen to this line'); b.addEventListener('click',e=>{ e.stopPropagation(); playLine(li); }); return b; }
 function playLine(li){ const l=LESSON.lines[li]; playFrom(Math.max(0,l.words[0][1]-.05),l.words[l.words.length-1][2]+.15); }
 /* story pages: the text panel starts BELOW the whole button column (RULES.md, story page). --rail-h = height of the rail */
 function railH(){ const r=$('#rail'),l=$('#lesson'); if(r&&l) l.style.setProperty('--rail-h',(((c=>c?c.offsetTop+c.offsetHeight:0)(r.lastElementChild))||0)+'px'); if($('.scene.story .in')) fitStory(); }   // the panel's room changed: fit the text again

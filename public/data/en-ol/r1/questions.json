@@ -58,13 +58,13 @@
     {
      "word": "The sky is yellow.",
      "audio": "q/the-sky-is-yellow.mp3",
-     "pic": "../../pics/sun.png",
+     "pic": "../../pics/sky-toon.png",
      "answer": false
     },
     {
      "word": "The sun is blue.",
      "audio": "q/the-sun-is-blue.mp3",
-     "pic": "../../pics/clouds.png",
+     "pic": "../../pics/sun.png",
      "answer": false
     },
     {
