@@ -29,6 +29,7 @@ async function boot(){
   S.coins.referral=S.coins.referral||{on:false,coins:15}; if(S.coins.shareCoins==null) S.coins.shareCoins=1; if(!S.coins.dailyCap||S.coins.dailyCap>20) S.coins.dailyCap=20; if(!S.coins.lessonCost) S.coins.lessonCost=3;
   S.subs=S.subs||{}; S.subs.prices=S.subs.prices||{}; S.currOff=S.currOff||{}; S.schoolPerm=S.schoolPerm||{}; S.promos=S.promos||[]; if(S.promoOn==null) S.promoOn=true;
   Object.keys(S.items).forEach(k=>{ if(S.items[k].st!=='soon') delete S.items[k]; else S.items[k]={st:'soon'}; });   // old open/locked/price options removed: only "soon" is kept
+  if(typeof aoDraw==='function') aoDraw();   // 2026-12-18: admin-notice options drawn as soon as the saved settings are here (a later draw step failing must not leave the defaults showing)
   COURSE=await get('data/course.json');
     COURSE.subjects=COURSE.subjects.filter(s=>!s.hidden);   // hidden:true in data/course.json = subject switched off for now (German, Science); remove the flag to restore
   const CJ=await get('data/curriculum.json').catch(()=>({grades:[],types:[]})); GRADES=CJ.grades.filter(g=>g.open!==false); CTYPES=CJ.types||[]; window.CSCH=CJ.schools||[];
