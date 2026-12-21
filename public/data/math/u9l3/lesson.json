@@ -230,19 +230,22 @@
       "say": "Eight minus three equals five.",
       "do": [
        {
-        "add": "8",
-        "card": true,
-        "color": "blue"
+        "expr": {
+         "t": [
+          "8",
+          "− 3"
+         ],
+         "more": [
+          "+ 2"
+         ]
+        }
        },
        {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "5"
+        }
        }
       ],
       "audio": "explain/v5-d9bd8a7f18.mp3"
@@ -270,22 +273,25 @@
       "say": "Now, five plus two equals seven.",
       "do": [
        {
-        "line": "break"
+        "expr": {
+         "add": [
+          "+ 2"
+         ]
+        }
        },
        {
-        "add": "5",
-        "card": true,
-        "color": "blue"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "7"
+        }
        },
        {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 7"
+         ]
+        }
        },
        {
         "cheer": true
@@ -453,19 +459,22 @@
       "say": "Six minus two equals four.",
       "do": [
        {
-        "add": "6",
-        "card": true,
-        "color": "blue"
+        "expr": {
+         "t": [
+          "6",
+          "− 2"
+         ],
+         "more": [
+          "+ 3"
+         ]
+        }
        },
        {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 4",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "4"
+        }
        }
       ],
       "audio": "explain/v5-f5b9ab7d56.mp3"
@@ -494,22 +503,25 @@
       "say": "Now, four plus three equals seven.",
       "do": [
        {
-        "line": "break"
+        "expr": {
+         "add": [
+          "+ 3"
+         ]
+        }
        },
        {
-        "add": "4",
-        "card": true,
-        "color": "blue"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "7"
+        }
        },
        {
-        "add": "+ 3",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 7"
+         ]
+        }
        },
        {
         "cheer": true
@@ -545,19 +557,13 @@
       "say": "Warm up! ten minus three plus one. Start from the left.",
       "do": [
        {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "10",
+          "− 3",
+          "+ 1"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-19c2e94e2b.mp3",
@@ -567,22 +573,11 @@
       "say": "Ten minus three equals seven.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "7"
+        }
        }
       ],
       "audio": "explain/v5-9a67c95122.mp3"
@@ -591,22 +586,18 @@
       "say": "Seven plus one equals eight.",
       "do": [
        {
-        "line": "break"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "8"
+        }
        },
        {
-        "add": "7",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 8",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 8"
+         ]
+        }
        },
        {
         "cheer": true
@@ -625,19 +616,13 @@
       "say": "Warm up! three plus five minus seven. Start from the left.",
       "do": [
        {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "3",
+          "+ 5",
+          "− 7"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-d88274c769.mp3",
@@ -647,22 +632,11 @@
       "say": "Three plus five equals eight.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 8",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "8"
+        }
        }
       ],
       "audio": "explain/v5-fe73af75f6.mp3"
@@ -671,22 +645,18 @@
       "say": "Eight minus seven equals one.",
       "do": [
        {
-        "line": "break"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "1"
+        }
        },
        {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 1",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 1"
+         ]
+        }
        },
        {
         "cheer": true
@@ -705,24 +675,14 @@
       "say": "Warm up! one plus one plus one plus one. Start from the left.",
       "do": [
        {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "1",
+          "+ 1",
+          "+ 1",
+          "+ 1"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-801ec35ae2.mp3",
@@ -732,22 +692,11 @@
       "say": "One plus one equals two.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 2",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "2"
+        }
        }
       ],
       "audio": "explain/v5-802986975a.mp3"
@@ -756,22 +705,11 @@
       "say": "Two plus one equals three.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "2",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 3",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "3"
+        }
        }
       ],
       "audio": "explain/v5-3c3a81fd3f.mp3"
@@ -780,22 +718,18 @@
       "say": "Three plus one equals four.",
       "do": [
        {
-        "line": "break"
+        "brace": {
+         "a": 0,
+         "b": 3,
+         "r": "4"
+        }
        },
        {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 4",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 4"
+         ]
+        }
        },
        {
         "cheer": true
@@ -951,19 +885,22 @@
       "say": "Seven plus two equals nine.",
       "do": [
        {
-        "add": "7",
-        "card": true,
-        "color": "blue"
+        "expr": {
+         "t": [
+          "7",
+          "+ 2"
+         ],
+         "more": [
+          "− 3"
+         ]
+        }
        },
        {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 9",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "9"
+        }
        }
       ],
       "audio": "explain/v5-cce1eee03b.mp3"
@@ -1008,17 +945,18 @@
       "say": "Now, nine minus three?",
       "do": [
        {
-        "line": "break"
+        "expr": {
+         "add": [
+          "− 3"
+         ]
+        }
        },
        {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-e8d0cf768f.mp3"
@@ -1043,9 +981,16 @@
       "say": "Yes! nine minus three equals six.",
       "do": [
        {
-        "add": "= 6",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "6"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 6"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1081,19 +1026,13 @@
       "say": "Try! nine minus one plus two. Start from the left.",
       "do": [
        {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 1",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "9",
+          "− 1",
+          "+ 2"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-cc81efc21f.mp3",
@@ -1103,17 +1042,11 @@
       "say": "What is nine minus one?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 1",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-2a6147a392.mp3"
@@ -1138,9 +1071,9 @@
       "say": "Yes! Nine minus one equals eight.",
       "do": [
        {
-        "add": "= 8",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "8"
+        }
        }
       ],
       "audio": "explain/v5-da92c611bc.mp3"
@@ -1149,17 +1082,11 @@
       "say": "What is eight plus two?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-8a39049de3.mp3"
@@ -1184,9 +1111,16 @@
       "say": "Yes! Eight plus two equals ten.",
       "do": [
        {
-        "add": "= 10",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "10"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 10"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1205,19 +1139,13 @@
       "say": "Try! ten minus seven plus two. Start from the left.",
       "do": [
        {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "10",
+          "− 7",
+          "+ 2"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-eb74748b62.mp3",
@@ -1227,17 +1155,11 @@
       "say": "What is ten minus seven?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-d52ecffc38.mp3"
@@ -1262,9 +1184,9 @@
       "say": "Yes! Ten minus seven equals three.",
       "do": [
        {
-        "add": "= 3",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "3"
+        }
        }
       ],
       "audio": "explain/v5-f0a77b5bb9.mp3"
@@ -1273,17 +1195,11 @@
       "say": "What is three plus two?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-e2642f6e2f.mp3"
@@ -1308,9 +1224,16 @@
       "say": "Yes! Three plus two equals five.",
       "do": [
        {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "5"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 5"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1329,19 +1252,13 @@
       "say": "Try! one plus eight minus four. Start from the left.",
       "do": [
        {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 8",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 4",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "1",
+          "+ 8",
+          "− 4"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-d5f6ca7869.mp3",
@@ -1351,17 +1268,11 @@
       "say": "What is one plus eight?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 8",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-557dfd4ae3.mp3"
@@ -1386,9 +1297,9 @@
       "say": "Yes! One plus eight equals nine.",
       "do": [
        {
-        "add": "= 9",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "9"
+        }
        }
       ],
       "audio": "explain/v5-db9b770527.mp3"
@@ -1397,17 +1308,11 @@
       "say": "What is nine minus four?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 4",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-607832e032.mp3"
@@ -1432,9 +1337,16 @@
       "say": "Yes! Nine minus four equals five.",
       "do": [
        {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "5"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 5"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1453,19 +1365,13 @@
       "say": "Try! five plus five minus three. Start from the left.",
       "do": [
        {
-        "add": "5",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "5",
+          "+ 5",
+          "− 3"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-2ba3aed0a9.mp3",
@@ -1475,17 +1381,11 @@
       "say": "What is five plus five?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "5",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-31f7c3aeb8.mp3"
@@ -1510,9 +1410,9 @@
       "say": "Yes! Five plus five equals ten.",
       "do": [
        {
-        "add": "= 10",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "10"
+        }
        }
       ],
       "audio": "explain/v5-1b1f651d19.mp3"
@@ -1521,17 +1421,11 @@
       "say": "What is ten minus three?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-42d18c7edb.mp3"
@@ -1556,9 +1450,16 @@
       "say": "Yes! Ten minus three equals seven.",
       "do": [
        {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "7"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 7"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1577,19 +1478,13 @@
       "say": "Try! six plus four minus five. Start from the left.",
       "do": [
        {
-        "add": "6",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 5",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "6",
+          "+ 4",
+          "− 5"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-1e89f6ed81.mp3",
@@ -1599,17 +1494,11 @@
       "say": "What is six plus four?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "6",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-6e0368b874.mp3"
@@ -1634,9 +1523,9 @@
       "say": "Yes! Six plus four equals ten.",
       "do": [
        {
-        "add": "= 10",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "10"
+        }
        }
       ],
       "audio": "explain/v5-870c49ff23.mp3"
@@ -1645,17 +1534,11 @@
       "say": "What is ten minus five?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 5",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-bc3249b4fc.mp3"
@@ -1680,9 +1563,16 @@
       "say": "Yes! Ten minus five equals five.",
       "do": [
        {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "5"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 5"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1701,24 +1591,14 @@
       "say": "Try! eight minus two minus two minus two. Start from the left.",
       "do": [
        {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "8",
+          "− 2",
+          "− 2",
+          "− 2"
+         ]
+        }
        }
       ],
       "audio": "explain/v5-53a9845a02.mp3",
@@ -1728,17 +1608,11 @@
       "say": "What is eight minus two?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-e853ad1e17.mp3"
@@ -1763,9 +1637,9 @@
       "say": "Yes! Eight minus two equals six.",
       "do": [
        {
-        "add": "= 6",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "6"
+        }
        }
       ],
       "audio": "explain/v5-220299dd31.mp3"
@@ -1774,17 +1648,11 @@
       "say": "What is six minus two?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "6",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-c3965c2e69.mp3"
@@ -1809,9 +1677,9 @@
       "say": "Yes! Six minus two equals four.",
       "do": [
        {
-        "add": "= 4",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "4"
+        }
        }
       ],
       "audio": "explain/v5-234f1772b1.mp3"
@@ -1820,17 +1688,11 @@
       "say": "What is four minus two?",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "4",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 3,
+         "r": "?"
+        }
        }
       ],
       "audio": "explain/v5-1e1aa697ff.mp3"
@@ -1855,9 +1717,16 @@
       "say": "Yes! Four minus two equals two.",
       "do": [
        {
-        "add": "= 2",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "2"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 2"
+         ]
+        }
        },
        {
         "cheer": true

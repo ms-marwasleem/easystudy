@@ -16,8 +16,9 @@ function mDots(n,img){ if(n===0) return 'data:image/svg+xml,'+encodeURIComponent
   const c=Array.from({length:n},(_,k)=>`<circle cx="${(k%R)*s+s/2+(Math.floor(k/R)===rows-1?(R-(n-(rows-1)*R))*s/2:0)}" cy="${Math.floor(k/R)*s+s/2}" r="14" fill="#E0412C" stroke="#5A3418" stroke-width="3"/>`).join('');
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${c}</svg>`); }
 // the keypad / options row; onPick(value, button) -> true when right
-function mPad(box,values,onPick){ const row=el('div','qmpad'); values.forEach(v=>{ const b=qChBtn(v); b.classList.add('qmn'); b.setAttribute('aria-label',String(v));
-  b.addEventListener('click',()=>{ if(qz.busy) return; if(onPick(v,b)){ b.classList.add('on'); } else qxBad(b); }); row.append(b); }); box.append(row); return row; }
+function mPad(box,values,onPick,drag){ const row=el('div','qmpad'+(drag?' qmdrag':'')); values.forEach(v=>{ const b=qChBtn(v); b.classList.add('qmn'); b.setAttribute('aria-label',String(v));
+  b.addEventListener('click',()=>{ if(qz.busy) return; if(onPick(v,b)){ b.classList.add('on'); } else qxBad(b); }); row.append(b);
+  if(drag&&typeof cardDrag==='function') cardDrag(b,String(v),drag.targets,t=>{ if(qz.busy) return; if(drag.drop(t,v,b)) b.classList.add('on'); else qxBad(b); },()=>!qz.busy); }); box.append(row); return row; }   // drag = {targets(), drop(target,v)}: the cards can also be DRAGGED to their place (Ahmed 2026-12-21), a tap still works
 // Help: the answer shows faintly in the empty box for a moment, then is wiped; the question never says the answer on its own
 function mHelp(box,getCell,getVal){ const h=helpBtn('qxhelp qmhelp');
   h.onclick=()=>{ if(qz.busy) return; const c=getCell(); if(!c) return; const b=$('b',c); b.textContent=getVal(); c.classList.add('peek'); setTimeout(()=>{ if(c.classList.contains('peek')){ c.classList.remove('peek'); if(c.classList.contains('gap')) b.textContent=''; } },1500); }; qHelpHost(h); }
@@ -31,11 +32,13 @@ function mNumline(box,q,s,run){
   q.word=q.word||seq.map((v,k)=>mW(v==null?ans[seq.slice(0,k).filter(x=>x==null).length]:v)).join(', ');
   const line=el('div','qmline'+(isAr()?' rtl':'')); line.style.setProperty('--n',seq.length); const cells=[];
   seq.forEach(v=>{ const c=el('div','qmcell'+(v==null?' gap':''),`<b>${v==null?'':v}</b>`); line.append(c); cells.push(c); });
-  line.append(el('i','qmarrow')); box.append(line); let g=0; const gaps=cells.filter(c=>c.classList.contains('gap')); gaps[0].classList.add('cur');
+  line.append(el('i','qmarrow')); box.append(line); let g=0; const gaps=cells.filter(c=>c.classList.contains('gap'));
+  const cur=()=>{ gaps.forEach(c=>c.classList.remove('cur')); g=gaps.findIndex(c=>c.classList.contains('gap')); if(g<0) g=gaps.length; if(gaps[g]) gaps[g].classList.add('cur'); }; cur();
+  const fill=(k,v)=>{ const c=gaps[k]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+k*60,.05); cur(); if(g>=gaps.length) qxWin(line,q,1600); return true; };
   q.hush=1; mHelp(box,()=>gaps[g]&&gaps[g].classList.contains('gap')?gaps[g]:null,()=>ans[g]);
   mPad(box,q.options?mShuffle(q.options):mKeys(q.max||Math.max(10,...seq.filter(v=>v!=null),...ans)),(v)=>{
-    if(v!==ans[g]) return false; const c=gaps[g]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+g*60,.05); g++;
-    if(g<gaps.length) gaps[g].classList.add('cur'); else qxWin(line,q,1600); return true; });
+    if(v!==ans[g]) return false; return fill(g,v); },
+    {targets:()=>gaps.filter(c=>c.classList.contains('gap')), drop:(t,v)=>{ const k=gaps.indexOf(t); if(k<0||v!==ans[k]) return false; return fill(k,v); }});   // DRAG the number card into its box (any box), or tap it
 }
 function mBond(box,q,s,run){   // ONE look for every language/subject: numbers are written in SQUARE boxes (Ahmed 2026-11-21); the shape never depends on a set's task text or flag
 
@@ -164,12 +167,16 @@ function mNlorder(box,q,s,run){
   const want=q.cards.slice().sort((a,b)=>q.find==='greatest'?b-a:a-b); q.hush=1; q.word=q.word||want.join(', ');
   const row=el('div','qmask'); row.dir=isAr()?'rtl':'ltr'; const sp=el('button','qsay qmaskb',typeof SAY_LN==='string'?SAY_LN:ICON.sound); sp.setAttribute('aria-label','Hear the question'); sp.onclick=()=>{ if(!qz.busy) qSay(); };
   if(q.ask){ row.append(sp,el('span','qmaskt',q.ask)); box.append(row); }
+  /* the cards lie on top as tiles; the child DRAGS each one into its box in the row under them (Ahmed 2026-12-21; same look as the lesson "Try"); a tap puts the card in the first open box if it belongs there */
+  const qw=$('.qword'); if(qw) qw.hidden=true;   // ONE speaker only (the one beside the task): the second, centred one said the answer line
+  const pool=el('div','qxchoices qmbig qmdrag qmtiles'); box.append(pool);
   const slots=el('div','qmline qmord'+(isAr()?' rtl':'')); slots.style.setProperty('--n',want.length); const cells=want.map(()=>{ const c=el('div','qmcell gap',`<b></b>`); slots.append(c); return c; }); cells[0].classList.add('cur'); box.append(slots);
-  let g=0; const pool=el('div','qxchoices qmbig');
-  mShuffle(q.cards).forEach(n=>{ const b=qChBtn(n); b.dataset.v=n; b.addEventListener('click',()=>{ if(qz.busy||b.classList.contains('used')) return;
-    if(n!==want[g]) return qxBad(b); b.classList.add('used','dim'); const c=cells[g]; $('b',c).textContent=n; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+g*60,.05); g++;
-    if(g<want.length) cells[g].classList.add('cur'); else qxWin(slots,q,1600); }); pool.append(b); });
-  box.append(pool);
+  let n=0; const open=()=>cells.filter(c=>c.classList.contains('gap')), cur=()=>{ cells.forEach(c=>c.classList.remove('cur')); const f=open()[0]; if(f) f.classList.add('cur'); };
+  const put=(b,v,k)=>{ b.classList.add('used','dim'); const c=cells[k]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+n*60,.05); n++; cur(); if(n===want.length) qxWin(slots,q,1600); return true; };
+  mShuffle(q.cards).forEach(v=>{ const b=qChBtn(v); b.dataset.v=v; b.addEventListener('click',()=>{ if(qz.busy||b.classList.contains('used')) return;
+      const k=cells.findIndex(c=>c.classList.contains('gap')); if(v!==want[k]) return qxBad(b); put(b,v,k); });
+    if(typeof cardDrag==='function') cardDrag(b,String(v),()=>open(),t=>{ if(qz.busy||b.classList.contains('used')) return; const k=cells.indexOf(t); if(k<0||want[k]!==v) return qxBad(b); put(b,v,k); },()=>!qz.busy);
+    pool.append(b); });
 }
 QM.nline={sheet:'box', draw:mNline, help:(q,w)=>$$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.answer)).slice(0,1)};   // Help (every type has one, Ahmed 2026-12-18): the right number lights
 QM.nlorder={sheet:'box', draw:mNlorder, help:(q,w)=>{ const want=q.cards.slice().sort((a,b)=>q.find==='greatest'?b-a:a-b), g=$$('.qmbig [data-v].used',w).length; return $$('.qmbig [data-v]:not(.used)',w).filter(b=>b.dataset.v===String(want[g])).slice(0,1); }};   // Help: the next card in order lights

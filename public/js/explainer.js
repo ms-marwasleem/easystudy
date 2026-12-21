@@ -20,6 +20,7 @@
      {eq:["2","+","3","=","5"]} {eqState:"show"|"dim"} {lit:i,color,value} {pulse:i}   the number sentence on top
      {fly:"2", from:ringId, to:i, color}             a group's number flies into the sentence
      {add:"text", color, card} {line:"break"|"clear"} the story is WRITTEN as normal text (colour = underline of the group; card:true = one card, e.g. the answer "8 cats")
+     {split:{n,a,b}} {note:"Keep 10, then add 1 and 4"}   the book's number tree (n -> the ten + the rest) and its dotted note (Math 7-5, EN + AR)
      {order:{chunks, colors, audios}}                Try: the child taps or drags the pieces in order; they are written as text
      {ask:{options, answer, to, color}} {circles:{n,slots}} {cheer:true} {wait:ms}
      {write:{text:"2 + 3 = 5", keys}}              Try: the child WRITES the sentence with the app keypad (dash under each place)
@@ -198,11 +199,12 @@ function mount(root, data, opt){
   /* SEQ scene (book 7-3 number strips + the two cards to compare): d.seq = numbers or "?" (an empty box), joined by a line (d.plain = separate cards, no line).
      Boxes: width 110, height 100, centre y = 60 (relative to TOP), n boxes spread over the width with step=min(150, 880/n): centre x = 500+(i-(n-1)/2)*step (mirrored with d.rtl). The given numbers sit on grey, the empty ones are dashed.
      {seqset:{i:2, v:"16"}} writes the missing number into box i (orange, with a pop). d.rtl (Arabic book): the first number is at the RIGHT (the strip is mirrored; the number line itself still runs left to right). */
-  function seqScene(d){ PIC={k:1}; TOP=170; VH=TOP+170; const n=d.seq.length, st=Math.min(150,880/n), bw=110, bh=100, tag=[], R=!!d.rtl, cx=i=>500+(R?-1:1)*(i-(n-1)/2)*st;
-    if(!d.plain) tag.push(`<path d="M${cx(0)+(R?-1:1)*0} ${TOP+60} H${cx(n-1)+(R?-1:1)*(bw/2+30)}" stroke="#444" stroke-width="6" stroke-linecap="round"/>`);
+  function seqScene(d){ PIC={k:1}; const n=d.seq.length, few=n<=3, st=Math.min(few?330:190,960/n), bw=st-(few?50:20), bh=Math.min(bw*(few?.9:1),few?240:170), tag=[], R=!!d.rtl, cx=i=>500+(R?-1:1)*(i-(n-1)/2)*st;
+    TOP=110; const cy=TOP+bh/2+10; VH=TOP+bh+30;   // the top 110 = the free band under the Try / Warm Up label   // ONE big stage from the first word on (Ahmed 2026-12-21): the boxes/numbers are as large as the width allows and the picture never changes when the question is asked
+    if(!d.plain) tag.push(`<path d="M${cx(0)} ${cy} H${cx(n-1)+(R?-1:1)*(bw/2+20)}" stroke="#444" stroke-width="7" stroke-linecap="round"/>`);
     d.seq.forEach((v,i)=>{ const q=v==null||v==='?', x=cx(i);
-      tag.push(`<g class="xseq" data-si="${i}" data-sx="${x}" data-sy="${TOP+60}"><rect x="${x-bw/2}" y="${TOP+60-bh/2}" width="${bw}" height="${bh}" rx="12" fill="${q||d.plain?'#fff':'#d9d9d9'}" stroke="#333" stroke-width="6"${q?' stroke-dasharray="14 10"':''}/><text x="${x}" y="${TOP+60+22}" text-anchor="middle" style="font:800 64px var(--f-ui);fill:#2a2a2a">${q?'':v}</text></g>`); });
-    Leq.innerHTML=''; eqT=[]; Lbg.innerHTML=tag.join(''); LAB={}; SC={}; }
+      tag.push(`<g class="xseq" data-si="${i}" data-sx="${x}" data-sy="${cy}"><rect x="${x-bw/2}" y="${cy-bh/2}" width="${bw}" height="${bh}" rx="14" fill="${q||d.plain?'#fff':'#d9d9d9'}" stroke="#333" stroke-width="7"${q?' stroke-dasharray="16 11"':''}/><text x="${x}" y="${cy+bw*.2}" text-anchor="middle" style="font:800 ${Math.round(bw*(few?.62:.55))}px var(--f-ui);fill:#2a2a2a">${q?'':v}</text></g>`); });
+    Leq.innerHTML=''; eqT=[]; Lbg.innerHTML=tag.join(''); LAB={}; SC={seq:1,plain:!!d.plain,vals:d.seq.map(v=>v==null||v==='?'?null:+v)}; }
   async function seqSet(d){ const g=Lbg.querySelector(`[data-si="${d.i}"]`); if(!g) return; const t=g.querySelector('text'); t.textContent=d.v; t.style.fill='#E8560C'; g.querySelector('rect').removeAttribute('stroke-dasharray'); g.querySelector('rect').setAttribute('fill','#d9d9d9');
     const x=+g.dataset.sx, y=+g.dataset.sy; await tween(420,p=>{ g.setAttribute('transform',`translate(${x} ${y}) scale(${1+.3*Math.sin(p*Math.PI)}) translate(${-x} ${-y})`); }); g.removeAttribute('transform'); }
   /* DATA scene (Math 6-1 "Representing data with pictures"): the scattered things AND the table are DRAWN here (no pasted book picture, no white box).
@@ -410,9 +412,40 @@ function mount(root, data, opt){
       return {s,x:80+Math.random()*840,y:-30-Math.random()*120,r:Math.random()*360,v:.5+Math.random()*.5}; });
     await tween(1500,p=>stars.forEach(o=>o.s.setAttribute('transform',`translate(${o.x} ${o.y+p*700*o.v}) rotate(${o.r+p*300})`)),x=>x).finally(()=>stars.forEach(o=>o.s.remove()));
   }
+  /* SEQ answer templates (Ahmed 2026-12-21; shared with the Exercise "numline"/"nlorder"/"bigger" look): ONE picture from the head to the answer.
+     plain pair (compare)  : the two cards ARE the choices - tap the asked one (the numbers are never shown twice).
+     strip with empty boxes: DRAG the number card from the tray (o.options) into the box it belongs to (the box = the one whose number is o.answer); a tap on a right card also fills it. */
+  const seqShake=el=>{ el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no'); if(opt.wrong) opt.wrong(); };
+  const seqVal=(vals,i)=>{ const k=vals.map((v,j)=>v==null?-1:j).filter(j=>j>=0); if(k.length<2) return null; const a=k[0], b=k[k.length-1]; return vals[a]+(vals[b]-vals[a])/(b-a)*(i-a); };
+  function seqFill(c,v){ const t=c.querySelector('text'); t.textContent=v; t.style.fill='#E8560C'; const r=c.querySelector('rect'); r.removeAttribute('stroke-dasharray'); r.setAttribute('fill','#d9d9d9'); }
+  function seqAsk(o,g){
+    const cards=[...Lbg.querySelectorAll('.xseq')], txt=c=>c.querySelector('text').textContent;
+    return new Promise((res,rej)=>{ X.rejAsk=rej;
+      const done=async()=>{ try{ await lit(o.to,o.color,o.answer); cap.classList.remove('asking'); askRow.innerHTML=''; cards.forEach(c=>c.classList.remove('xseqpick')); res(); }catch(e){ rej(e); } };
+      if(SC.plain){ cards.forEach(c=>{ c.classList.add('xseqpick'); c.addEventListener('click',()=>{ if(g!==X.gen||c.classList.contains('yes')) return; if(txt(c)!==String(o.answer)) return seqShake(c); c.classList.add('yes'); done(); }); }); return; }
+      const blanks=cards.filter(c=>c.querySelector('rect').hasAttribute('stroke-dasharray')), target=blanks.find(c=>seqVal(SC.vals,+c.dataset.si)===+o.answer)||blanks[0];
+      target.classList.add('xseqpick'); let over=false;
+      o.options.forEach(v=>{ const b=hel('button','xpl-opt xtray',String(v)); const put=()=>{ if(over) return; over=true; seqFill(target,String(v)); b.classList.add('used','yes'); askRow.querySelectorAll('button').forEach(x=>x.disabled=true); done(); };
+        b.addEventListener('click',()=>{ if(g!==X.gen||over) return; if(String(v)!==String(o.answer)) return seqShake(b); put(); });
+        if(typeof cardDrag==='function') cardDrag(b,String(v),()=>blanks,t=>{ if(g!==X.gen||over) return; if(t===target&&String(v)===String(o.answer)) put(); else seqShake(b); },()=>g===X.gen&&!over);
+        askRow.append(b); }); });
+  }
+  /* put the cards in order: the cards stay on the stage; the child DRAGS (or taps) each one into its place in the row of boxes under it (o.chunks = the right order) */
+  function seqOrder(o,g){
+    const ch=o.chunks, cards=[...Lbg.querySelectorAll('.xseq')], txt=c=>c.querySelector('text').textContent; askRow.innerHTML=''; cap.classList.add('asking');
+    const row=hel('div','xslots'); if(data.lang==='ar') row.dir='rtl'; const slots=ch.map(()=>{ const s=hel('div','xslot'); row.append(s); return s; }); askRow.append(row);
+    return new Promise((res,rej)=>{ X.rejAsk=rej; let n=0;
+      const place=(c,s)=>{ s.textContent=txt(c); s.classList.add('got'); c.classList.add('used'); c.classList.remove('xseqpick'); if(typeof blip==='function') blip(560+n*60,.05); n++;
+        if(n===ch.length){ X.rejAsk=null; setTimeout(()=>{ if(g!==X.gen) return; askRow.innerHTML=''; cap.classList.remove('asking'); res(); },900); } };
+      cards.forEach(c=>{ c.classList.add('xseqpick'); const v=txt(c);
+        c.addEventListener('click',()=>{ if(g!==X.gen||c.classList.contains('used')) return; const i=slots.findIndex((s,k)=>ch[k]===v&&!s.classList.contains('got')); if(i<0) return seqShake(c); const first=slots.findIndex(s=>!s.classList.contains('got')); if(i!==first) return seqShake(c); place(c,slots[i]); });
+        if(typeof cardDrag==='function') cardDrag(c,v,()=>slots.filter(s=>!s.classList.contains('got')),s=>{ if(g!==X.gen||c.classList.contains('used')) return; const i=slots.indexOf(s); if(ch[i]===v) place(c,s); else seqShake(c); },()=>g===X.gen); });
+    }).then(()=>live(g));
+  }
   function ask(o){
     const g=X.gen; askRow.innerHTML=''; cap.classList.add('asking');
     if(X.fast){ cap.classList.remove('asking'); return lit(o.to,o.color,o.answer); }
+    if(SC&&SC.seq) return seqAsk(o,g);   // number strips / two cards to compare: the cards themselves are the answer places (no second row of the same numbers)
     return new Promise((res,rej)=>{
       o.options.forEach(v=>{ const b=/\D/.test(String(v))?xChip(v,'xans'):hel('button','xpl-opt',String(v)); b.addEventListener('click',async()=>{
         if(g!==X.gen) return; if(v!==o.answer){ b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); if(opt.wrong) opt.wrong(); return; }
@@ -469,6 +502,7 @@ function mount(root, data, opt){
     const g=X.gen, ch=o.chunks, cols=o.colors||[], snd=o.audios||[];
     const put=k=>{ const ws=words(ch[k],cols[k]); if(/[.?!]$/.test(ch[k])&&k<ch.length-1&&/^[A-Z]/.test(ch[k+1])) line.append(hel('br')); return ws; };   // a chosen piece is WRITTEN on the line like normal text
     if(X.fast){ ch.forEach((_,k)=>put(k)); return Promise.resolve(); }
+    if(SC&&SC.seq&&SC.plain) return seqOrder(o,g);   // cards on the stage -> drag each into its place
     askRow.innerHTML=''; cap.classList.add('asking','built');
     let mix=ch.map((_,k)=>k); for(let t=0;t<30;t++){ mix.sort(()=>Math.random()-.5); if(mix.some((v,k)=>v!==k)) break; }
     return new Promise((res,rej)=>{ let next=0; X.rejAsk=rej;
@@ -521,6 +555,28 @@ function mount(root, data, opt){
       hands.forEach(([e,w])=>{ if(e) e.setAttribute('stroke-width',w*(1+.9*g)); });
       ts.forEach(t=>{ const x=+t.dataset.x,y=+t.dataset.y-13, z=1+.55*g; t.setAttribute('transform',`translate(${x} ${y}) scale(${z}) translate(${-x} ${-y})`); });
       if(v>=1){ hands.forEach(([e,w])=>e&&e.setAttribute('stroke-width',w)); ts.forEach(t=>t.removeAttribute('transform')); } }); }
+  /* SPLIT = the book's number tree (7-5 "Keep 10, then ..."): {split:{n:"11", a:"10", b:"1"}} writes n, draws two branches and the two parts under it (the ten green, the rest orange; Arabic: the ten is on the RIGHT like the book).
+     {note:"Keep 10, then add 1 and 4"} = the book's dotted note box beside the tree. Both are written in the caption line, never over the picture. */
+  async function split(o){ cap.classList.add('built'); const R=data.lang==='ar';
+    const t=hel('span','xsplit'); if(R) t.dir='rtl';
+    t.innerHTML=`<span class="xs-top xs-c">${o.n}</span><svg class="xs-br" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 L20 36 M50 0 L80 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span class="xs-parts"><span class="xs-c xs-a">${o.a}</span><span class="xs-c xs-b">${o.b}</span></span>`;
+    t.style.opacity=0; line.append(t,' '); fitCap(); await tween(420,p=>t.style.opacity=p); }
+  async function note(txt){ cap.classList.add('built'); const n=hel('span','xnote'); n.textContent=txt; n.style.opacity=0; line.append(n,' '); fitCap(); await tween(350,p=>n.style.opacity=p); }
+  /* EXPR = the book's way of calculating three or more numbers (9-1, 9-2, 9-3): the WHOLE sum is written ONCE on one line; {expr:["8","− 1","− 2"]} (more later: {expr:{add:["= 5"]}});
+     {brace:{a:0,b:1,r:"7"}} puts a bracket under tokens a..b with their result written under it (r:"?" = an empty box the child fills, then {brace:{fill:"7"}}). Each new bracket sits one row lower (never repeated stacked sums). */
+  let EX=null;
+  async function expr(o){ cap.classList.add('built'); if(Array.isArray(o)) o={t:o};
+    if(o.t){ const e=hel('span','xexpr'); if(data.lang==='ar') e.dir='rtl'; e.dataset.lv='0'; EX=e; e.style.opacity=0;
+      o.t.forEach(t=>{ const c=hel('span','xs-c xe-t'); c.textContent=t; e.append(c); });
+      (o.more||[]).concat(['= 00']).forEach(t=>{ const c=hel('span','xs-c xe-ph'); c.textContent=t; e.append(c); });   // hidden places for what comes later, so the line is sized once and never moves
+      line.append(e,' '); let k=1.05; while(k>.5&&e.offsetWidth>line.clientWidth-6){ k-=.05; e.style.setProperty('--xek',k.toFixed(2)); } fitCap(); await tween(380,p=>e.style.opacity=p); return; }
+    if(!EX) return; const cs=(o.add||[]).map(t=>{ const c=EX.querySelector('.xe-ph'); if(!c) return null; c.textContent=t; c.classList.remove('xe-ph'); c.classList.add('xe-t'); c.style.opacity=0; return c; }).filter(Boolean); await tween(320,p=>cs.forEach(c=>c.style.opacity=p)); }
+  async function brace(o){ if(!EX) return; const e=EX;
+    if(o.fill!=null){ const r=[...e.querySelectorAll('.xe-r.xe-q')].pop(); if(!r) return; r.textContent=o.fill; r.classList.remove('xe-q'); await tween(300,p=>r.style.transform=`scale(${1+.25*Math.sin(p*Math.PI)})`); r.style.transform=''; return; }
+    const t=[...e.querySelectorAll('.xe-t')], A=t[o.a], B=t[o.b]; if(!A||!B) return; const lv=+e.dataset.lv; e.dataset.lv=lv+1;
+    const x0=Math.min(A.offsetLeft,B.offsetLeft), x1=Math.max(A.offsetLeft+A.offsetWidth,B.offsetLeft+B.offsetWidth), top=t[0].offsetTop+t[0].offsetHeight+lv*2.15*parseFloat(getComputedStyle(e).fontSize);
+    const br=hel('span','xe-br'); br.style.cssText=`left:${x0}px;width:${x1-x0}px;top:${top}px`; const r=hel('span','xs-c xe-r'+(o.r==='?'?' xe-q':'')); r.textContent=o.r==='?'?'?':o.r; r.style.cssText=`left:${(x0+x1)/2}px;top:${top+.5*parseFloat(getComputedStyle(e).fontSize)}px`;
+    br.style.opacity=0; r.style.opacity=0; e.append(br,r); e.style.paddingBottom=(lv+1)*2.15+'em'; fitCap(); await tween(420,p=>{ br.style.opacity=p; r.style.opacity=p; }); }
   async function act(d){
     if(d.scene) return scene(d.scene,d.actors,d);
     if(d.move) return move(d.move,d.ms);
@@ -537,6 +593,10 @@ function mount(root, data, opt){
     if(d.count) return count(d.count,d.start,d.color,d.pts,d.keep,d.r,d.out);
     if(d.hold) return hold(d.hold,d.on,d.color);
     if(d.ring) return ring(d.ring,d.color,d.id,d.box,d.pts,d.r);
+    if(d.expr) return expr(d.expr);
+    if(d.brace) return brace(d.brace);
+    if(d.split) return split(d.split);
+    if(d.note!=null) return note(d.note);
     if(d.add!=null) return add(d.add,d.color,d.card,d.big,d.pop);
     if(d.line) return d.line==='break'?line.append(hel('br')):(line.innerHTML='',cap.classList.remove('built'));
     if(d.unring) return unring(d.unring);
@@ -556,11 +616,14 @@ function mount(root, data, opt){
     if(d.order) return order(d.order);
     if(d.bondset) return bondSet(d.bondset);
     if(d.seqset) return seqSet(d.seqset);
+    if(d.res) return resBox(d.res);
     if(d.reveal) return reveal(d.reveal);
     if(d.cheer) return cheer();
     if(d.wait) return wait(d.wait);
   }
   /* the writing zone never overflows: if the text is too long for the (now bigger) letters, they shrink step by step until it fits */
+  /* the book's ANSWER BOX under the number sentence (Ahmed 2026-12-21, Warm Up "Write the number of hidden blocks"): an empty square appears on its own line, then the result is written into it (d.res = "10") */
+  async function resBox(v){ cap.classList.add('built'); line.append(hel('br')); const b=hel('span','xtw xresbox'); line.append(b); fitCap(); await wait(500); b.textContent=v; b.classList.add('xpop'); fitCap(); await wait(400); }
   function fitCap(){ cap.style.removeProperty('--xk'); let k=1; while(k>.45&&cap.scrollHeight>cap.clientHeight+2){ k-=.07; cap.style.setProperty('--xk',k.toFixed(2)); } }
   async function beat(b){
     if(b.say!=null){ capT.textContent=data.caption===false?'':b.say; cap.classList.toggle('empty',data.caption===false||!b.say); fitCap(); }   // caption:false = the spoken words are NOT written, only important things (Ahmed 2026-11-12)
@@ -599,7 +662,7 @@ function mount(root, data, opt){
     }catch(e){ if(e!==STOP) console.error(e); }
   }
   // phone held upright: the scene's sides are empty sky/grass, so show its middle bigger
-  function fit(){ root.classList.toggle('xar',!!PIC&&!root.classList.contains('xwide')&&!root.classList.contains('xtall')); root.style.setProperty('--xar',(1000/VH).toFixed(4)); const r=stageEl.getBoundingClientRect(); if(!r.height) return; svg.setAttribute('viewBox',PIC||r.width/r.height>=1.2?`0 0 ${W} ${VH}`:`185 0 630 ${H}`); }
+  function fit(){ root.classList.toggle('xseq',!!(SC&&SC.seq)); root.classList.toggle('xar',!!PIC&&!root.classList.contains('xwide')&&!root.classList.contains('xtall')); root.style.setProperty('--xar',(1000/VH).toFixed(4)); const r=stageEl.getBoundingClientRect(); if(!r.height) return; svg.setAttribute('viewBox',PIC||r.width/r.height>=1.2?`0 0 ${W} ${VH}`:`185 0 630 ${H}`); }
   if(window.ResizeObserver) new ResizeObserver(fit).observe(stageEl); fit();
   return { play:play1, show, stop:halt, playing:()=>X.playing };
 }

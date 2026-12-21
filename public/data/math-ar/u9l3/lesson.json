@@ -205,19 +205,22 @@
       "say": "ثمانية ناقص ثلاثة يساوي خمسة.",
       "do": [
        {
-        "add": "8",
-        "card": true,
-        "color": "blue"
+        "expr": {
+         "t": [
+          "8",
+          "− 3"
+         ],
+         "more": [
+          "+ 2"
+         ]
+        }
        },
        {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "5"
+        }
        }
       ],
       "audio": "../../math-ar-audio/81a691a989.mp3"
@@ -244,22 +247,25 @@
       "say": "الآن، خمسة زائد اثنين يساوي سبعة.",
       "do": [
        {
-        "line": "break"
+        "expr": {
+         "add": [
+          "+ 2"
+         ]
+        }
        },
        {
-        "add": "5",
-        "card": true,
-        "color": "blue"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "7"
+        }
        },
        {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 7"
+         ]
+        }
        },
        {
         "cheer": true
@@ -423,19 +429,22 @@
       "say": "ستة ناقص اثنين يساوي أربعة.",
       "do": [
        {
-        "add": "6",
-        "card": true,
-        "color": "blue"
+        "expr": {
+         "t": [
+          "6",
+          "− 2"
+         ],
+         "more": [
+          "+ 3"
+         ]
+        }
        },
        {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 4",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "4"
+        }
        }
       ],
       "audio": "../../math-ar-audio/232cc22032.mp3"
@@ -463,22 +472,25 @@
       "say": "الآن، أربعة زائد ثلاثة يساوي سبعة.",
       "do": [
        {
-        "line": "break"
+        "expr": {
+         "add": [
+          "+ 3"
+         ]
+        }
        },
        {
-        "add": "4",
-        "card": true,
-        "color": "blue"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "7"
+        }
        },
        {
-        "add": "+ 3",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 7"
+         ]
+        }
        },
        {
         "cheer": true
@@ -512,19 +524,13 @@
       "say": "استعدوا! عشرة ناقص ثلاثة زائد واحد. نبدأ من اليمين.",
       "do": [
        {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "10",
+          "− 3",
+          "+ 1"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -533,22 +539,11 @@
       "say": "عشرة ناقص ثلاثة يساوي سبعة.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "7"
+        }
        }
       ]
      },
@@ -556,22 +551,18 @@
       "say": "سبعة زائد واحد يساوي ثمانية.",
       "do": [
        {
-        "line": "break"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "8"
+        }
        },
        {
-        "add": "7",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 8",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 8"
+         ]
+        }
        },
        {
         "cheer": true
@@ -590,19 +581,13 @@
       "say": "استعدوا! ثلاثة زائد خمسة ناقص سبعة. نبدأ من اليمين.",
       "do": [
        {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "3",
+          "+ 5",
+          "− 7"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -611,22 +596,11 @@
       "say": "ثلاثة زائد خمسة يساوي ثمانية.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 8",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "8"
+        }
        }
       ]
      },
@@ -634,22 +608,18 @@
       "say": "ثمانية ناقص سبعة يساوي واحد.",
       "do": [
        {
-        "line": "break"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "1"
+        }
        },
        {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "= 1",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 1"
+         ]
+        }
        },
        {
         "cheer": true
@@ -667,24 +637,14 @@
       "say": "استعدوا! واحد زائد واحد زائد واحد زائد واحد. نبدأ من اليمين.",
       "do": [
        {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "1",
+          "+ 1",
+          "+ 1",
+          "+ 1"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -693,22 +653,11 @@
       "say": "واحد زائد واحد يساوي اثنان.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 2",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "2"
+        }
        }
       ]
      },
@@ -716,22 +665,11 @@
       "say": "اثنان زائد واحد يساوي ثلاثة.",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "2",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 3",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "3"
+        }
        }
       ]
      },
@@ -739,22 +677,18 @@
       "say": "ثلاثة زائد واحد يساوي أربعة.",
       "do": [
        {
-        "line": "break"
+        "brace": {
+         "a": 0,
+         "b": 3,
+         "r": "4"
+        }
        },
        {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 4",
-        "card": true,
-        "color": "green"
+        "expr": {
+         "add": [
+          "= 4"
+         ]
+        }
        },
        {
         "cheer": true
@@ -907,19 +841,22 @@
       "say": "سبعة زائد اثنين يساوي تسعة.",
       "do": [
        {
-        "add": "7",
-        "card": true,
-        "color": "blue"
+        "expr": {
+         "t": [
+          "7",
+          "+ 2"
+         ],
+         "more": [
+          "− 3"
+         ]
+        }
        },
        {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "= 9",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "9"
+        }
        }
       ],
       "audio": "../../math-ar-audio/96b0cddfa5.mp3"
@@ -963,17 +900,18 @@
       "say": "الآن، تسعة ناقص ثلاثة؟",
       "do": [
        {
-        "line": "break"
+        "expr": {
+         "add": [
+          "− 3"
+         ]
+        }
        },
        {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ]
      },
@@ -996,9 +934,16 @@
       "say": "نعم! تسعة ناقص ثلاثة يساوي ستة.",
       "do": [
        {
-        "add": "= 6",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "6"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 6"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1032,19 +977,13 @@
       "say": "جرّب! تسعة ناقص واحد زائد اثنين. نبدأ من اليمين.",
       "do": [
        {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 1",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "9",
+          "− 1",
+          "+ 2"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -1053,17 +992,11 @@
       "say": "كم ناتج تسعة ناقص واحد؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 1",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1086,9 +1019,9 @@
       "say": "نعم! تسعة ناقص واحد يساوي ثمانية.",
       "do": [
        {
-        "add": "= 8",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "8"
+        }
        }
       ]
      },
@@ -1096,17 +1029,11 @@
       "say": "كم ناتج ثمانية زائد اثنين؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1129,9 +1056,16 @@
       "say": "نعم! ثمانية زائد اثنين يساوي عشرة.",
       "do": [
        {
-        "add": "= 10",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "10"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 10"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1149,19 +1083,13 @@
       "say": "جرّب! عشرة ناقص سبعة زائد اثنين. نبدأ من اليمين.",
       "do": [
        {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "expr": {
+         "t": [
+          "10",
+          "− 7",
+          "+ 2"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -1170,17 +1098,11 @@
       "say": "كم ناتج عشرة ناقص سبعة؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 7",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1203,9 +1125,9 @@
       "say": "نعم! عشرة ناقص سبعة يساوي ثلاثة.",
       "do": [
        {
-        "add": "= 3",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "3"
+        }
        }
       ]
      },
@@ -1213,17 +1135,11 @@
       "say": "كم ناتج ثلاثة زائد اثنين؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "3",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1246,9 +1162,16 @@
       "say": "نعم! ثلاثة زائد اثنين يساوي خمسة.",
       "do": [
        {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "5"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 5"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1266,19 +1189,13 @@
       "say": "جرّب! واحد زائد ثمانية ناقص أربعة. نبدأ من اليمين.",
       "do": [
        {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 8",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 4",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "1",
+          "+ 8",
+          "− 4"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -1287,17 +1204,11 @@
       "say": "كم ناتج واحد زائد ثمانية؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "1",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 8",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1320,9 +1231,9 @@
       "say": "نعم! واحد زائد ثمانية يساوي تسعة.",
       "do": [
        {
-        "add": "= 9",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "9"
+        }
        }
       ]
      },
@@ -1330,17 +1241,11 @@
       "say": "كم ناتج تسعة ناقص أربعة؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "9",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 4",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1363,9 +1268,16 @@
       "say": "نعم! تسعة ناقص أربعة يساوي خمسة.",
       "do": [
        {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "5"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 5"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1383,19 +1295,13 @@
       "say": "جرّب! خمسة زائد خمسة ناقص ثلاثة. نبدأ من اليمين.",
       "do": [
        {
-        "add": "5",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "5",
+          "+ 5",
+          "− 3"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -1404,17 +1310,11 @@
       "say": "كم ناتج خمسة زائد خمسة؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "5",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1437,9 +1337,9 @@
       "say": "نعم! خمسة زائد خمسة يساوي عشرة.",
       "do": [
        {
-        "add": "= 10",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "10"
+        }
        }
       ]
      },
@@ -1447,17 +1347,11 @@
       "say": "كم ناتج عشرة ناقص ثلاثة؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 3",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1480,9 +1374,16 @@
       "say": "نعم! عشرة ناقص ثلاثة يساوي سبعة.",
       "do": [
        {
-        "add": "= 7",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "7"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 7"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1500,19 +1401,13 @@
       "say": "جرّب! ستة زائد أربعة ناقص خمسة. نبدأ من اليمين.",
       "do": [
        {
-        "add": "6",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
-       },
-       {
-        "add": "− 5",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "6",
+          "+ 4",
+          "− 5"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -1521,17 +1416,11 @@
       "say": "كم ناتج ستة زائد أربعة؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "6",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1554,9 +1443,9 @@
       "say": "نعم! ستة زائد أربعة يساوي عشرة.",
       "do": [
        {
-        "add": "= 10",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "10"
+        }
        }
       ]
      },
@@ -1564,17 +1453,11 @@
       "say": "كم ناتج عشرة ناقص خمسة؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "10",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 5",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1597,9 +1480,16 @@
       "say": "نعم! عشرة ناقص خمسة يساوي خمسة.",
       "do": [
        {
-        "add": "= 5",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "5"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 5"
+         ]
+        }
        },
        {
         "cheer": true
@@ -1617,24 +1507,14 @@
       "say": "جرّب! ثمانية ناقص اثنين ناقص اثنين ناقص اثنين. نبدأ من اليمين.",
       "do": [
        {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "expr": {
+         "t": [
+          "8",
+          "− 2",
+          "− 2",
+          "− 2"
+         ]
+        }
        }
       ],
       "gap": 700
@@ -1643,17 +1523,11 @@
       "say": "كم ناتج ثمانية ناقص اثنين؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "8",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 1,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1676,9 +1550,9 @@
       "say": "نعم! ثمانية ناقص اثنين يساوي ستة.",
       "do": [
        {
-        "add": "= 6",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "6"
+        }
        }
       ]
      },
@@ -1686,17 +1560,11 @@
       "say": "كم ناتج ستة ناقص اثنين؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "6",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 2,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1719,9 +1587,9 @@
       "say": "نعم! ستة ناقص اثنين يساوي أربعة.",
       "do": [
        {
-        "add": "= 4",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "4"
+        }
        }
       ]
      },
@@ -1729,17 +1597,11 @@
       "say": "كم ناتج أربعة ناقص اثنين؟",
       "do": [
        {
-        "line": "break"
-       },
-       {
-        "add": "4",
-        "card": true,
-        "color": "blue"
-       },
-       {
-        "add": "− 2",
-        "card": true,
-        "color": "red"
+        "brace": {
+         "a": 0,
+         "b": 3,
+         "r": "?"
+        }
        }
       ]
      },
@@ -1762,9 +1624,16 @@
       "say": "نعم! أربعة ناقص اثنين يساوي اثنان.",
       "do": [
        {
-        "add": "= 2",
-        "card": true,
-        "color": "green"
+        "brace": {
+         "fill": "2"
+        }
+       },
+       {
+        "expr": {
+         "add": [
+          "= 2"
+         ]
+        }
        },
        {
         "cheer": true

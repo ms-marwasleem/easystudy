@@ -1,4 +1,4 @@
-const EW_BUILD='19c07377f1';
+const EW_BUILD='2212b5c364';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -289,7 +289,7 @@ try{ HC=JSON.parse(localStorage.getItem('zoom-hints')||'{}')||{}; }catch(e){}
 const hintKid=()=>{ try{ return (typeof wlGet==='function'&&wlGet('es.kid',null))||''; }catch(e){ return ''; } };
 const hintSlot=key=>/^map$/.test(key)?key:hintKid()+'|'+key;   // the map note is for the device (the first time the app is ever opened), the others per child
 function hintDue(key){ const c=hintCfg(); if(!c.on) return false; const t=HC[hintSlot(key)]; if(!t) return true; if(key==='map'&&c.mapOnce) return false; return Date.now()-t>=c.days*86400000; }
-const OBST='.gamelogo,.hello .car,.note .in,.box .cube,.box .name,.stop .pop,.tab,.dash,.rb,.hud,.sign,.track,.vthumb,.vimg,.vword,.vmeaning,.pill,#lesson button,#lesson img,#lesson .qask,#lesson .alask,#lesson .altx,#lesson .qhead,#lesson .qword,#lesson .ws,#lesson .lhead,#lesson .qdots,#lesson .ws .lt,#lmeta,#lessonTitle,#lessonMeta,.l-head .track';   // the note and its arrow stand in EMPTY space: never over a word, picture or button (Ahmed 2026-12-03)
+const OBST='.gamelogo,.hello .car,.note .in,.box .cube,.box .name,.stop .pop,.tab,.dash,.rb,.hud,.sign,.track,.vthumb,.vimg,.vword,.vmeaning,.pill,#lesson button,#lesson img,#lesson .qask,#lesson .alask,#lesson .altx,#lesson .qhead,#lesson .qword,#lesson .ws,#lesson .lhead,#lesson .qdots,#lesson .qmcell,#lesson .qmb,#lesson .ws .lt,#lmeta,#lessonTitle,#lessonMeta,.l-head .track';   // the note and its arrow stand in EMPTY space: never over a word, picture or button (Ahmed 2026-12-03)
 // the usual guide notes when a lesson gives none (Ahmed 2026-12-03: the small arrows + notes had disappeared from lessons and questions)
 const HINT_DEF={read:['Tap here and listen!','اضغط هنا واسمع!'],choose:['Tap the right answer!','اضغط على الإجابة الصح!'],vocabPick:['Pick a picture!','اختار صورة'],vocabWrite:['Now you write it!','اكتب الكلمة حرف حرف'],write:['Tap here and write!','اضغط هنا واكتب!']};
 function showHint(target, text, delay=900, key=text, group=false){   // group: the note points at a WHOLE set of choices from a little further away, no pop on one of them (Ahmed 2026-12-04: it always pointed at choice 1, which is usually wrong)
@@ -723,6 +723,24 @@ function chipDrag(b,target,ok){
       if(!gh) return; gh.remove(); b.style.opacity=''; b._skip=true; setTimeout(()=>b._skip=false,80);
       const t=typeof target==='function'?target():target, r=t&&t.getBoundingClientRect(), m=40;
       if(ev.type==='pointerup'&&r&&ev.clientX>r.left-m&&ev.clientX<r.right+m&&ev.clientY>r.top-m&&ev.clientY<r.bottom+m){ b._skip=false; b.click(); b._skip=true; } };
+    addEventListener('pointermove',mv,{passive:false}); addEventListener('pointerup',up); addEventListener('pointercancel',up); });
+}
+/* cardDrag: THE drag-a-number-card template (Ahmed 2026-12-21; math Try / Exercise: fill the number strip, put the cards in order).
+   src = the card (HTML button or SVG group); label = the number shown on the dragged copy; targets() = the places it may land (elements);
+   drop(target) -> true when right (the caller writes it into the place). A tap/click stays a working fallback (the caller keeps its own click listener). Wrong place / nowhere = the card stays. */
+function cardDrag(src,label,targets,drop,ok){
+  src.style.touchAction='none';
+  src.addEventListener('click',e=>{ if(src._skip){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+  src.addEventListener('pointerdown',e=>{ if(e.button||src.disabled||src.classList.contains('used')||(ok&&!ok())) return; const sx=e.clientX, sy=e.clientY; let gh=null, r0=null;
+    const mv=ev=>{ const dx=ev.clientX-sx, dy=ev.clientY-sy;
+      if(!gh&&Math.hypot(dx,dy)>8){ r0=src.getBoundingClientRect(); gh=document.createElement('div'); gh.className='cdghost'; gh.textContent=label;
+        Object.assign(gh.style,{position:'fixed',left:r0.left+'px',top:r0.top+'px',width:r0.width+'px',height:r0.height+'px',margin:0,zIndex:999,pointerEvents:'none'}); document.body.append(gh); src.style.opacity=.35; }
+      if(gh){ ev.preventDefault(); gh.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`; } };
+    const up=ev=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up);
+      if(!gh) return; gh.remove(); src.style.opacity=''; src._skip=true; setTimeout(()=>src._skip=false,80);
+      if(ev.type!=='pointerup') return; const m=24; let best=null, bd=1e9;
+      (targets()||[]).forEach(t=>{ const r=t.getBoundingClientRect(); if(ev.clientX>r.left-m&&ev.clientX<r.right+m&&ev.clientY>r.top-m&&ev.clientY<r.bottom+m){ const d=Math.hypot(ev.clientX-(r.left+r.right)/2,ev.clientY-(r.top+r.bottom)/2); if(d<bd){ bd=d; best=t; } } });
+      if(best) drop(best); };
     addEventListener('pointermove',mv,{passive:false}); addEventListener('pointerup',up); addEventListener('pointercancel',up); });
 }
 ;
@@ -4209,7 +4227,7 @@ function qHelpEls(){ const q=qz.list[qz.i], w=$('.quiz'); if(!q||!w||qz.busy) re
   return m&&m.help&&m.bulb!==0?m.help(q,w).filter(Boolean):[]; }
 // a type with its own Help bulb (write, math) puts it at the right of the row above the tabs, where the generic bulb stands
 // the question text takes the whole line: one line, the font shrinks a little when it must (wraps only below 13px)
-function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c.parentElement&&$$('.qch',c.parentElement).length>1?c.parentElement:c,null,1200,'choose:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||''),true); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||'')); } },30); }
+function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c.parentElement&&$$('.qch',c.parentElement).length>1?c.parentElement:c,(c.closest('.qmdrag')?(isAr()?'اسحب الكارت لمكانه!':'Drag the card to its place!'):null),1200,(c.closest('.qmdrag')?'drag:':'choose:')+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||''),true); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||'')); } },30); }
 // the question line under the header (Ahmed 2026-12-03): ONE line with its speaker right after it; a long question shrinks a little (down to 75%) and
 // only wraps when it still cannot fit. One rule for every question type.
 // the speaker never stands alone on a line: it is glued to the last word before it (and that word's pen)

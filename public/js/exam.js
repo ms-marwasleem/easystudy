@@ -33,7 +33,7 @@ async function openExam(lesson,ex,_ok){
 function xPage(pg,pi,d){
   const p=el('article','xpage'); p.dataset.i=pi; X.pages.push(p); if(pg.fs) p.style.setProperty('--fs',pg.fs); if(pg.style) p.classList.add(...pg.style.split(' '));
   // no school header on any paper (Marwa 2026-11-05): the paper starts at the test / model name; "head" in the data is not shown
-  if(pg.title) p.append(el('h2','xmodel',`<span class="xs">${xArt('smilestars:1,1')}</span><b>${pg.title}</b><span class="xs b">${xArt('smilestars:1,1')}</span>`));
+  if(pg.title) p.append(el('h2','xmodel',`<b>${pg.title}</b>`));
   const flow=el('div','xflow'); p.append(flow);
   let sec=null;
   (pg.blocks||[]).forEach(b=>{
@@ -42,7 +42,7 @@ function xPage(pg,pi,d){
     else if(b.t==='q') flow.append(xQuestion(b,pi));
     else if(b.t==='clr') flow.append(el('div','xclr')); // clears the floated picture before the next question
   });
-  p.append(el('footer','xfoot',`<i class="xwave"></i><span class="xcloud">${xArt('cloudnum:'+(pg.foot||pi+1))}</span>`));
+  p.append(el('footer','xfoot'));   // no wave, no page number, no book / school / subject text on any paper (Ahmed 2026-12-21)
   return p;
 }
 
@@ -64,7 +64,7 @@ function xFinishCheck(){ if(X.qs.every(q=>q.atoms.every(a=>a.solved))){ celebrat
 // ---------- a question ----------
 function xQuestion(b,pi){
   const Q={el:el('section','xq'),atoms:[],say:b.say,audio:b.audio}; X.qs.push(Q);
-  if(b.n!=null) Q.el.append(el('b','xn',b.n+(/^\d+$/.test(b.n)?')':'')));
+  if(b.n!=null) Q.el.append(el('b','xn',String(b.n)));
   const body=el('div','xbody'); Q.el.append(body);
   const t=el('div','xqt'); Q.raw=b.text||''; xInline(Q.raw,Q,t);
   const tools=el('span','xtools',`<button class="xtool xlisten" aria-label="Listen to the question">${SAY_LN}</button><button class="xtool xhelp" aria-label="Help">${ICON.hint}</button>`);
@@ -95,7 +95,8 @@ function xAtom(a,Q){
   const f={text:xTextAtom,mcq:xMcq,link:xLink,fill:xFill,bond:xBond,art:xArtAtom,pins:xPins,row:xRow,col:xRow,say:xSayAtom,order:xOrder,clock:xClock}[a.t]; const e=f?f(a,Q):el('div');
   if(a.cls) e.classList.add(...a.cls.split(' ')); if(a.float) e.classList.add('xfl-'+a.float); return e;
 }
-function xTextAtom(a,Q){ const d=el('div','xtext '+(a.style||'')); xInline(a.text,Q,d);
+const xIsAna=t=>typeof t==='string'&&/\[\[[^\]]*:box[^\]]*\]\]\s*[+\/]\s*\[\[[^\]]*:box/.test(t);   // a word broken into its letters/syllables (boxes joined by + or /): ONE line, every box beside the others (Ahmed 2026-12-21)
+function xTextAtom(a,Q){ const d=el('div','xtext '+(a.style||'')+(xIsAna(a.text)?' xana':'')); xInline(a.text,Q,d);
   if(a.listen){ const b=el('button','xwl',SAY_LN); b.setAttribute('aria-label','Listen'); b.onclick=async()=>{ vStop(); stopAll(); if(a.laudio){ try{ await playFile(new URL(a.laudio,X.base).href); }catch(e){} return; } if(xNoTts()) return; await tts(a.listen,'en',.8); }; d.append(b); }   // a small speaker that reads the whole word (the blanks hide its spelling)
   return d; }
 // reorder: tap the words one after another to build the sentence; tap a placed word to take it back. {t:"order",words:[..],answer:"Nice to meet you"|[..],end:"."}
@@ -125,7 +126,7 @@ function xArtAtom(a){ const d=el('div','xartbox '+(a.frame?'frame':'')+(a.h?' fi
 function xPins(a,Q){ const d=el('div','xpins'); if(a.w) d.style.width=a.w+'em';
   const im=el('div','xpimg'); im.innerHTML=xArt(a.art,X.base); d.append(im);
   (a.pins||[]).forEach(p=>{ const s=el('div','xpin'); s.style.left=p.x+'%'; s.style.top=p.y+'%'; xInline(p.text,Q,s); d.append(s); }); return d; }
-function xRow(a,Q){ const d=el('div',(a.t==='col'?'xcol ':'xrow ')+(a.style||'')); d.style.setProperty('--cols',a.cols||a.items.length); if(a.gap!=null) d.style.gap=a.gap+'em'; a.items.forEach(i=>d.append(xAtom(i,Q))); return d; }
+function xRow(a,Q){ const d=el('div',(a.t==='col'?'xcol ':'xrow ')+(a.style||'')); d.style.setProperty('--cols',a.items.some(i=>i&&xIsAna(i.text))?1:(a.cols||a.items.length)); if(a.gap!=null) d.style.gap=a.gap+'em'; a.items.forEach(i=>d.append(xAtom(i,Q))); return d; }   // analysis words (xIsAna): one word per line
 function xInline(str,Q,host){
   String(str).split(/(\[\[.*?\]\]|\{\{.*?\}\})/).forEach(part=>{ const m=part.match(/^\[\[(.*)\]\]$/), g=part.match(/^\{\{(.*)\}\}$/); if(m) host.append(xBlank(m[1],Q)); else if(g) host.append(el('span','xia',xArt(g[1],X.base))); else if(part){ const s=el('span'); s.innerHTML=part; host.append(...s.childNodes); } });
 }
@@ -153,7 +154,7 @@ const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=
 function xMcq(a,Q){
   const d=el('div','xmcq '+(a.style||'')+(a.stack?' stack':'')), ans=[].concat(a.answer); d.style.setProperty('--cols',a.cols||(a.stack?1:a.opts.length));
   if(a.lead) d.append(el('span','xlead',a.lead));
-  const L=a.labels||'upper', lab=i=>L==='none'?'':L==='lower'?String.fromCharCode(97+i)+'.':L==='paren'?'('+String.fromCharCode(65+i)+')':String.fromCharCode(65+i)+'.';
+  const L=a.labels||'upper', lab=i=>L==='none'?'':isAr()?['أ','ب','ج','د','ه','و'][i]||'':L==='lower'?String.fromCharCode(97+i):String.fromCharCode(65+i);   // the letter alone, drawn in a circle (css .xl)
   let got=0; const bs=[], need=a.any?1:ans.length;
   const at={solved:false,el:d,help(){ const on=ans.filter(i=>!bs[i].classList.contains('ok')); on.forEach(i=>bs[i].classList.add('help')); return ()=>on.forEach(i=>bs[i].classList.remove('help')); }}; Q.atoms.push(at);
   a.opts.forEach((o,i)=>{ const b=el('button','xo',`${lab(i)?`<span class="xl">${lab(i)}</span>`:''}<span class="xv"></span>`); bs.push(b); const v=$('.xv',b);
@@ -244,7 +245,6 @@ function xPack(){
   let cur=first;
   merged.forEach(u=>{ const fl=$('.xflow',cur), had=fl.children.length; u.forEach(x=>fl.append(x));
     if(had&&over(cur)){ cur=mk(); cur.dataset.i=first.dataset.i; X.pages.push(cur); u.forEach(x=>$('.xflow',cur).append(x)); } });
-  X.pages.forEach((pg,i)=>{ const c=$('.xcloud',pg); if(c) c.innerHTML=xArt('cloudnum:'+(i+1)); });
 }
 
 // ---------- screen fit ----------

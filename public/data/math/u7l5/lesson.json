@@ -120,14 +120,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "11",
+         "a": "10",
+         "b": "1"
+        }
        }
       ],
       "audio": "explain/v4-c80ad244c1.mp3"
@@ -157,6 +154,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "Keep 10, then add 1 and 4"
        }
       ],
       "audio": "explain/v4-b4ae8ec36d.mp3"
@@ -250,14 +250,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "15",
+         "a": "10",
+         "b": "5"
+        }
        }
       ],
       "audio": "explain/v4-9efe1d3688.mp3"
@@ -287,6 +284,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "Keep 10, then subtract 4 from 5"
        }
       ],
       "audio": "explain/v4-81a4f5b00a.mp3"
@@ -380,14 +380,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "12",
+         "a": "10",
+         "b": "2"
+        }
        }
       ],
       "audio": "explain/v4-4b09b727e7.mp3"
@@ -409,6 +406,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "Keep 10, then add 2 and 2"
        }
       ],
       "audio": "explain/v4-4f35224a8f.mp3"
@@ -502,14 +502,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "15",
+         "a": "10",
+         "b": "5"
+        }
        }
       ],
       "audio": "explain/v4-9efe1d3688.mp3"
@@ -539,6 +536,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "Keep 10, then add 5 and 4"
        }
       ],
       "audio": "explain/v4-76f0ae33e0.mp3"
@@ -632,14 +632,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 6",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "16",
+         "a": "10",
+         "b": "6"
+        }
        }
       ],
       "audio": "explain/v4-f604bee855.mp3"
@@ -657,6 +654,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "Keep 10, then subtract 1 from 6"
        }
       ],
       "audio": "explain/v4-135a141abc.mp3"
@@ -750,14 +750,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 9",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "19",
+         "a": "10",
+         "b": "9"
+        }
        }
       ],
       "audio": "explain/v4-9159f9c3a0.mp3"
@@ -799,6 +796,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "Keep 10, then subtract 7 from 9"
        }
       ],
       "audio": "explain/v4-abc7baf8ce.mp3"
@@ -1129,14 +1129,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "14",
+         "a": "10",
+         "b": "4"
+        }
        }
       ],
       "audio": "explain/v4-12415b9f77.mp3"
@@ -1162,6 +1159,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "Keep 10, then add 4 and 3"
        }
       ],
       "audio": "explain/v4-73afdeea42.mp3"
@@ -1271,14 +1271,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 6",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "16",
+         "a": "10",
+         "b": "6"
+        }
        }
       ],
       "audio": "explain/v4-f604bee855.mp3"
@@ -1300,6 +1297,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "Keep 10, then add 6 and 2"
        }
       ],
       "audio": "explain/v4-43c108f70f.mp3"
@@ -1409,14 +1409,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 8",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "18",
+         "a": "10",
+         "b": "8"
+        }
        }
       ],
       "audio": "explain/v4-47eecd2b5d.mp3"
@@ -1434,6 +1431,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "Keep 10, then add 8 and 1"
        }
       ],
       "audio": "explain/v4-2d682f585f.mp3"
@@ -1543,14 +1543,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "12",
+         "a": "10",
+         "b": "2"
+        }
        }
       ],
       "audio": "explain/v4-4b09b727e7.mp3"
@@ -1568,6 +1565,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "Keep 10, then subtract 1 from 2"
        }
       ],
       "audio": "explain/v4-f9c75ae30a.mp3"
@@ -1677,14 +1677,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "14",
+         "a": "10",
+         "b": "4"
+        }
        }
       ],
       "audio": "explain/v4-12415b9f77.mp3"
@@ -1706,6 +1703,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "Keep 10, then subtract 2 from 4"
        }
       ],
       "audio": "explain/v4-baf85cbd7e.mp3"
@@ -1815,14 +1815,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 9",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "19",
+         "a": "10",
+         "b": "9"
+        }
        }
       ],
       "audio": "explain/v4-9159f9c3a0.mp3"
@@ -1852,6 +1849,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "Keep 10, then subtract 4 from 9"
        }
       ],
       "audio": "explain/v4-15502e0e75.mp3"

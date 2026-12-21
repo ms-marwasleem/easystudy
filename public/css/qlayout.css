@@ -347,3 +347,7 @@
   #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd{--q-word:max(2rem,min(13vh,6vw,56px));flex:none;max-width:100%;width:max-content!important}
   #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd>span{white-space:nowrap}
 }
+
+/* FEW CHOICES = BIG CHOICES (Ahmed 2026-12-21, all subjects): a row of only 2 or 3 round choices fills the free space so the child sees them well (token --q-choice-few in theme.css) */
+:is(.qans,.qxchoices,.alopts,.qmpad):not(:has(.qch.wd)):not(:has(>:nth-child(4))):has(>:nth-child(2)){--q-choice:var(--q-choice-few);gap:clamp(1.2rem,8cqw,3rem)}
+:is(.qans,.qxchoices,.alopts,.qmpad):not(:has(.qch.wd)):has(>:nth-child(3)):not(:has(>:nth-child(4))){--q-choice:var(--q-choice-few3);gap:clamp(.8rem,5cqw,2rem)}

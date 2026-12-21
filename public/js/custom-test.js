@@ -24,7 +24,7 @@ const CT_KINDS=[...new Set(Object.values(CT_KIND_OF))];
 const CT_SKIP=new Set(['explain','mxlearn','story','sound','dstory','qa']);
 const ctKindOf=t=>CT_KIND_OF[t]||t;
 /* THE LABELS of this screen (one source, Arabic for every subject: the child's own language, like Easy Words; Ahmed 2026-12-10). Subject content (lesson names) stays in the subject's language. */
-const CT_UI={ title:'اختبار / مراجعة', way:'الطريقة', play:'لعب', paper:'ورقة اختبار', count:'عدد الأسئلة', kinds:'نوع الأسئلة', choose:'اختيار من متعدد', link:'توصيل', write:'كتابة', order:'ترتيب', bond:'الروابط العددية', clock:'الساعة', fill:'تلوين',
+const CT_UI={ title:'اختبار / مراجعة', way:'الطريقة', play:'لعب', paper:'ورقة اختبار', count:'عدد الأسئلة', kinds:'نوع الأسئلة', choose:'اختيار من متعدد', link:'توصيل', write:'كتابة', order:'ترتيب', bond:'الروابط العددية', clock:'الساعة', fill:'تلوين', box:'كتابة في مربعات',
   pick:'اختيار الصورة', yesno:'صح أو خطأ', circle:'تحديد بدائرة', letter:'الحرف الأول', vowel:'الحركة المناسبة', check:'علّم الصح', position:'مكان الحرف', ring:'دوّر الحرف أو الكلمة', mistake:'صحّح الخطأ', underline:'ضع خطًا', complete:'أكمل', mwrite:'اكتب الجملة الرياضية', shade:'تلوين', bigger:'الأكبر والأصغر', count:'عدّ', line:'ترتيب الصف', numline:'خط الأعداد', nlorder:'رتّب الأعداد', calendar:'التقويم', first:'الحرف الأول من الصور', common:'الحرف المشترك', build:'كوّن كلمات', mad:'حروف المد', split:'تحليل الكلمات', puzzle:'دمج الحروف', arrange:'رتّب الحروف', act:'أنشطة', loading:'ثواني…',
   lessons:'الدروس', help:'اختار الوحدات أو الدروس اللي عايزة تراجعيها', unit:'الوحدة', start:'ابدأ', pick:'اختاري درسًا', lesson1:'درس', lessons3:'دروس', test:'اختبار',
   noqT:'ما فيش أسئلة', noq:'مفيش أسئلة من الأنواع دي في الدروس اللي اخترتيها. جرّبي دروسًا أو أنواعًا تانية.', fail:'مقدرناش نجهّز الاختبار. اتأكدي من الإنترنت وحاولي تاني.', back:'رجوع', great:'ممتاز!', oops:'أوبس!' };
@@ -63,21 +63,29 @@ function ctDraw(){
 // the KINDS group follows the way: Play = the game templates (4 kinds); Exam paper = the kinds that the subject's own papers have for the chosen units (loaded once per subject)
 // Play: the kinds that the CHOSEN lessons really have (their raw question sets, loaded once per lesson: ctLesson)
 const ctSelLessons=()=>ctTree().flatMap(x=>x.ls).filter(l=>l.open&&CTX.sel.has(l.m.id)).map(l=>l.m);
-function ctPlayKinds(){ const have=new Set(); ctSelLessons().forEach(m=>{ const L=CTX.L[m.id]; if(L) L.sets.forEach(s=>{ if(!CT_SKIP.has(s.type)&&QM[s.type]&&(s.items||[]).length) have.add(ctKindOf(s.type)); }); });
-  const list=CT_KINDS.filter(k=>have.has(k)); let on=new Set(list.filter(k=>!CTX.off.has(k))); if(!on.size) on=new Set(list); return {list,on}; }
-function ctKindsNow(){ if(CTX.mode!=='paper') return ctPlayKinds(); if(!CTX.pool) return {list:[],on:new Set()};
-  const us=ctSelUnits(), have=new Set(CTX.pool.filter(x=>us.has(x.unit)).map(x=>x.kind)), list=CT_PKINDS.filter(k=>have.has(k)); let on=new Set((CTX.pt||list).filter(k=>list.includes(k))); if(!on.size) on=new Set(list); return {list,on}; }
+// INVENTORY (Ahmed 2026-12-21): the list shows EVERY kind of question the subject has (Play: from all its lessons, loaded once; Paper: from all its papers). A kind that the CHOSEN lessons / units do not have is shown faded and cannot be switched on (avail).
+const ctAllLessons=()=>SUBJECT.lessons.filter(l=>!l.hidden&&l.file);
+const ctAllLoaded=()=>ctAllLessons().every(m=>CTX.L[m.id]);
+function ctPlayKinds(){ const have=new Set(), avail=new Set(), kindsOf=(m,into)=>{ const L=CTX.L[m.id]; if(L) L.sets.forEach(s=>{ if(!CT_SKIP.has(s.type)&&QM[s.type]&&(s.items||[]).length) into.add(ctKindOf(s.type)); }); };
+  ctAllLessons().forEach(m=>kindsOf(m,have)); ctSelLessons().forEach(m=>kindsOf(m,avail));
+  const list=CT_KINDS.filter(k=>have.has(k)||avail.has(k)), ok=list.filter(k=>avail.has(k)); let on=new Set(ok.filter(k=>!CTX.off.has(k))); if(!on.size) on=new Set(ok); return {list,avail,on}; }
+function ctKindsNow(){ if(CTX.mode!=='paper') return ctPlayKinds(); if(!CTX.pool) return {list:[],avail:new Set(),on:new Set()};
+  const us=ctSelUnits(), list=CT_PKINDS.filter(k=>CTX.pool.some(x=>x.kind===k)), avail=new Set(CTX.pool.filter(x=>us.has(x.unit)).map(x=>x.kind)), ok=list.filter(k=>avail.has(k)); let on=new Set((CTX.pt||ok).filter(k=>ok.includes(k))); if(!on.size) on=new Set(ok); return {list,avail,on}; }
 function ctKinds(){
-  const host=$('#ctKinds'); if(!host) return; const {list,on}=ctKindsNow();
-  host.innerHTML=`<b>${ctT('kinds')}</b><div class="ct-chips">${list.map(k=>`<button type="button" class="pill cream wl-chip ct-chip${on.has(k)?' on':''}" data-g="kind" data-v="${k}" aria-pressed="${on.has(k)}"><i class="ct-tk" aria-hidden="true">✓</i>${ctT(k)}</button>`).join('')||((CTX.mode==='paper'&&!CTX.pool)||(CTX.mode!=='paper'&&ctSelLessons().some(m=>!CTX.L[m.id]))?`<span class="ct-help">${ctT('loading')}</span>`:'')}</div>`;
+  const host=$('#ctKinds'); if(!host) return; const {list,avail,on}=ctKindsNow(), wait=CTX.mode==='paper'?!CTX.pool:(!ctAllLoaded()||ctSelLessons().some(m=>!CTX.L[m.id]));
+  host.innerHTML=`<b>${ctT('kinds')}</b><div class="ct-chips">${list.map(k=>`<button type="button" class="pill cream wl-chip ct-chip${on.has(k)?' on':''}" data-g="kind" data-v="${k}" aria-pressed="${on.has(k)}"${avail.has(k)?'':' disabled'}><i class="ct-tk" aria-hidden="true">✓</i>${ctT(k)}</button>`).join('')}${wait?`<span class="ct-help">${ctT('loading')}</span>`:''}</div>`;
   if(CTX.mode==='paper'&&!CTX.pool) ctLoadPool().then(()=>{ if(CTX.mode==='paper') { ctKinds(); ctPaint(true); } });
-  if(CTX.mode!=='paper'){ const miss=ctSelLessons().filter(m=>!CTX.L[m.id]); if(miss.length) Promise.all(miss.map(ctLesson)).then(()=>{ if(CTX.mode!=='paper'){ ctKinds(); ctPaint(true); } }); }
+  if(CTX.mode!=='paper'){ const miss=ctAllLessons().filter(m=>!CTX.L[m.id]); if(miss.length) ctLoadMany(miss).then(()=>{ if(CTX.mode!=='paper'){ ctKinds(); ctPaint(true); } }); }
 }
+// the subject's lessons' question sets, a few at a time (cached in CTX.L; the app's own cache serves them again)
+let ctLoading=null;
+function ctLoadMany(ms){ if(ctLoading&&ctLoading.sid===SUBJECT.id) return ctLoading.p; const sid=SUBJECT.id, q=ms.slice(); const worker=async()=>{ while(q.length&&SUBJECT&&SUBJECT.id===sid) await ctLesson(q.shift()); };
+  const p=Promise.all([worker(),worker(),worker(),worker()]).then(()=>{ if(ctLoading&&ctLoading.p===p) ctLoading=null; }); ctLoading={sid,p}; return p; }
 const ctSelUnits=()=>new Set(ctTree().flatMap(x=>x.ls).filter(l=>CTX.sel.has(l.m.id)).map(l=>l.m.unit));
 function ctPaint(noKinds){
   const body=$('#ctBody'); $$('.ct-l',body).forEach(b=>{ b.classList.toggle('on',CTX.sel.has(b.dataset.l)); b.setAttribute('aria-pressed',CTX.sel.has(b.dataset.l)); });
   $$('.ct-u',body).forEach(b=>{ const L=$$(`.ct-l:not([disabled])[data-u="${b.dataset.u}"]`,body); const on=L.length>0&&L.every(x=>CTX.sel.has(x.dataset.l)); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  const n=CTX.sel.size, go=$('#ctStart'); $('#ctStart b').textContent=ctT('start'); $('#ctStart .ct-sum').textContent=n?`${ctN(n)} ${n>2&&n<11?ctT('lessons3'):ctT('lesson1')}`:ctT('pick'); go.disabled=!n||(CTX.mode==='paper'&&CTX.pool&&!ctKindsNow().list.length);
+  const n=CTX.sel.size, go=$('#ctStart'); $('#ctStart b').textContent=ctT('start'); $('#ctStart .ct-sum').textContent=n?`${ctN(n)} ${n>2&&n<11?ctT('lessons3'):ctT('lesson1')}`:ctT('pick'); go.disabled=!n||(CTX.mode==='paper'&&CTX.pool&&!ctKindsNow().avail.size);
   if(!noKinds) ctKinds();
 }
 $('#ctBody').addEventListener('click',e=>{
@@ -87,7 +95,7 @@ $('#ctBody').addEventListener('click',e=>{
   if(c.dataset.g==='n'){ CTX.n=+c.dataset.v; $$('[data-g="n"]',body).forEach(x=>{ x.classList.toggle('on',x===c); x.setAttribute('aria-pressed',x===c); }); ctSave(); return; }
   if(c.dataset.g==='kind'){ const k=c.dataset.v;
     if(CTX.mode==='paper'){ const on=new Set(ctKindsNow().on); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); CTX.pt=[...on]; ctPaint(); return; }
-    { const {list,on}=ctPlayKinds(); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); list.forEach(x=>on.has(x)?CTX.off.delete(x):CTX.off.add(x)); ctSave(); ctPaint(); return; } }
+    { const {avail,on}=ctPlayKinds(); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); [...avail].forEach(x=>on.has(x)?CTX.off.delete(x):CTX.off.add(x)); ctSave(); ctPaint(); return; } }
   if(c.classList.contains('ct-u')){ const L=$$(`.ct-l:not([disabled])[data-u="${c.dataset.u}"]`,body), all=L.every(x=>CTX.sel.has(x.dataset.l)); L.forEach(x=>all?CTX.sel.delete(x.dataset.l):CTX.sel.add(x.dataset.l)); ctPaint(); return; }
   if(c.classList.contains('ct-l')){ const id=c.dataset.l; CTX.sel.has(id)?CTX.sel.delete(id):CTX.sel.add(id); ctPaint(); }
 });
@@ -139,14 +147,32 @@ async function ctStart(){
     ctPlay(picked);
   }catch(e){ busy(false); message(ctT('oops'),ctT('fail')); }
 }
+// THE SHAPE OF THE OFFICIAL PAPERS (Ahmed 2026-12-21): the test copies the Assessments' Books' papers of the subject: (1) how often each form of question comes (profile.w = its share of ALL the main questions of the subject's papers),
+// (2) where it comes in a paper (profile.pos = its average place from the top, 0..1), (3) the questions of one form follow the order of the units / lessons, like the book's papers go through their lessons.
+function ctProfile(pool){
+  const w={}, ps={}, grp={}; pool.forEach(x=>{ (grp[x.lid+'|'+x.part]=grp[x.lid+'|'+x.part]||[]).push(x); w[x.kind]=(w[x.kind]||0)+1; });
+  Object.values(grp).forEach(a=>{ a.sort((p,q)=>p.idx-q.idx); a.forEach((x,i)=>{ (ps[x.kind]=ps[x.kind]||[]).push((i+.5)/a.length); }); });
+  const pos={}; Object.keys(ps).forEach(k=>pos[k]=ps[k].reduce((p,q)=>p+q,0)/ps[k].length); return {w,pos};
+}
+// how many of each form: every form that is on offer gets one (a real paper has all its forms), the rest by the official shares (largest remainder), never more than the chosen units have
+function ctQuota(w,kinds,n,cap){
+  const q={}; kinds.forEach(k=>q[k]=0); let left=Math.min(n,kinds.reduce((a,k)=>a+cap[k],0)), act=kinds.slice();
+  if(left>=kinds.length){ kinds.forEach(k=>q[k]=1); left-=kinds.length; act=act.filter(k=>q[k]<cap[k]); }
+  while(left>0&&act.length){ const tw=act.reduce((a,k)=>a+(w[k]||1),0), raw=act.map(k=>({k,v:left*(w[k]||1)/tw})); let given=0;
+    raw.forEach(r=>{ const g=Math.min(Math.floor(r.v),cap[r.k]-q[r.k]); q[r.k]+=g; given+=g; }); left-=given;
+    if(!given){ raw.sort((a,b)=>(b.v%1)-(a.v%1)); for(const r of raw){ if(left<=0) break; if(q[r.k]<cap[r.k]){ q[r.k]++; left--; } } }
+    act=act.filter(k=>q[k]<cap[k]); }
+  return q;
+}
 async function ctStartPaper(){
   busy(true);
   try{
-    const pool=await ctLoadPool(), us=ctSelUnits(), {on}=ctKindsNow();
-    const out=ctSpread(pool.filter(x=>us.has(x.unit)&&on.has(x.kind)),CTX.n,[...on]);   // the same main question that two papers share is asked once (key = sig)
+    const pool=await ctLoadPool(), us=ctSelUnits(), {on}=ctKindsNow(), prof=ctProfile(pool), cand=pool.filter(x=>us.has(x.unit)&&on.has(x.kind));
+    const kinds=[...on].filter(k=>cand.some(x=>x.kind===k)), cap={}; kinds.forEach(k=>cap[k]=new Set(cand.filter(x=>x.kind===k).map(x=>x.key)).size);
+    const q=ctQuota(prof.w,kinds,CTX.n,cap), out=kinds.flatMap(k=>q[k]?ctSpread(cand.filter(x=>x.kind===k),q[k],[k]):[]);   // the same main question that two papers share is asked once (key = sig)
     busy(false);
     if(!out.length){ message(ctT('noqT'),ctT('noq'),`<span class="car">${CAR('sad')}</span>`); return; }
-    ctPaper(CT_PKINDS.flatMap(k=>out.filter(x=>x.kind===k).sort((a,b)=>a.idx-b.idx)));
+    ctPaper(out.sort((a,b)=>(prof.pos[a.kind]-prof.pos[b.kind])||(a.unit-b.unit)||(a.idx-b.idx)));   // forms in the official order, inside a form the units / lessons in order
   }catch(e){ busy(false); message(ctT('oops'),ctT('fail')); }
 }
 
@@ -167,14 +193,16 @@ function ctAward(id){
 }
 
 /* ---------- EXAM PAPER: the MAIN questions of the subject's own review / assessment papers, whole (docs/EXAMS.md) ---------- */
-const CT_PKINDS=['choose','link','write','order','bond','clock','fill'];
+const CT_PKINDS=['choose','circle','link','write','box','order','bond','clock','fill'];   // = the forms of the papers' main questions (choose = options, circle = circle / tick the letter or word, box = letters in boxes, write = blanks, fill = colour)
 // what a main question (exam block) asks the child to do: by its answer places (atoms are looked for inside rows / columns too)
 function ctPaperKind(b){
-  const f={}; const walk=a=>{ if(typeof a==='string'){ if(/\[\[/.test(a)) f.write=1; return; } if(!a) return; if(a.t==='row'||a.t==='col') return (a.items||[]).forEach(walk);
-    if(a.t==='link') f.link=1; else if(a.t==='order') f.order=1; else if(a.t==='bond') f.bond=1; else if(a.t==='clock') f.clock=1; else if(a.t==='fill') f.fill=1; else if(a.t==='mcq') f.choose=1;
-    else if(a.t==='text'||a.t==='pins'){ if(/\[\[/.test(JSON.stringify(a))) f.write=1; } };
-  (b.body||[]).forEach(walk); if(/\[\[/.test(b.text||'')) f.write=1;
-  return ['link','order','bond','clock','choose','write','fill'].find(k=>f[k])||null;
+  const f={}; const blank=t=>{ if(!/\[\[/.test(t)) return; f[/\[\[[^\]]*:(?:[a-z,]*,)?(?:box|circ)/.test(t)?'box':'write']=1; };
+  const walk=a=>{ if(typeof a==='string') return blank(a); if(!a) return; if(a.t==='row'||a.t==='col') return (a.items||[]).forEach(walk);
+    if(a.t==='link') f.link=1; else if(a.t==='order') f.order=1; else if(a.t==='bond') f.bond=1; else if(a.t==='clock') f.clock=1; else if(a.t==='fill') f.fill=1;
+    else if(a.t==='mcq') f[/letters|words|paint|dots|ul/.test(a.style||'')?'circle':'choose']=1;
+    else if(a.t==='text'||a.t==='pins') blank(JSON.stringify(a)); };
+  (b.body||[]).forEach(walk); blank(b.text||'');
+  return ['link','order','bond','clock','fill','circle','choose','box','write'].find(k=>f[k])||null;
 }
 // a paper's relative paths (pictures, recordings, inline {{pictures}}) -> absolute, because the blocks of different papers share ONE sheet
 const CT_MEDIA=/\.(svg|png|jpe?g|webp|mp3|wav|ogg|m4a)$/i;
@@ -200,7 +228,7 @@ function ctLoadPool(){
       return out; }catch(e){ return []; } })).then(a=>{ const pool=a.flat(); pool.forEach((x,i)=>x.idx=i); if(SUBJECT&&SUBJECT.id===sid){ CTX.pool=pool; CTX.poolFor=sid; } return pool; });
 }
 function ctPaper(items){
-  const title=ctT('title'), de=items.every(x=>x.lang==='de'), dirs=[...new Set(items.map(x=>x.dir))];
-  const pages=items.map((x,i)=>({title:i?'':title+' · '+SUBJECT.name,group:i+1,foot:1,style:x.style,fs:x.fs||undefined,blocks:[{...x.b,n:isAr()?num(i+1):String(i+1)}]}));   // one page per main question: openExam (d.pack) packs them onto sheets by what fits
+  const title=ctT('test'), de=items.every(x=>x.lang==='de'), dirs=[...new Set(items.map(x=>x.dir))];
+  const pages=items.map((x,i)=>({title:i?'':title,group:i+1,foot:1,style:x.style,fs:x.fs||undefined,blocks:[{...x.b,n:isAr()?num(i+1):String(i+1)}]}));   // one page per main question: openExam (d.pack) packs them onto sheets by what fits
   openExam({id:'ct:paper'},{title,data:{title,ratio:.707,virtual:true,pack:true,packs:dirs,lang:de?'de':undefined,pages}},1);   // packs = the papers' voice packs (English: the man's recorded voice for their own texts)
 }

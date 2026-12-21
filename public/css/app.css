@@ -163,6 +163,8 @@
   /* FIXED ZONES of the shade question page (Ahmed 2026-11-22): fixed rem sizes, never tied to the container. picture box / its circles / the scene / the table icon */
   --z-pic:9rem; --z-circ:1.7rem; --z-scene:11rem; --z-icon:2.4rem; --z-box:3.2rem; --z-gap:2.5rem; --z-key:3.4rem;
   --q-obj-h:clamp(9rem,34vh,17rem);  /* RULE: a single object picture in a question never grows past this height; MUST be defined (an undefined var() makes the whole width rule void and wide pictures spill out of the zone and get cut) */
+  --q-choice-few3:clamp(3.8rem,min(11vh,21vw),6rem);  /* 3 choices */
+  --q-choice-few:clamp(4.4rem,min(12.5vh,26vw),7rem);  /* 2-3 choices only: bigger (Ahmed 2026-12-21) */
   --q-choice:clamp(2.75rem,min(6.5vh,12vw),3.4rem);  /* RULE: every round choice button (letters, numbers) is this one size */
   --de-ar-size:.8rem; --de-ar-weight:400; --de-ar-icon:1.05rem; --de-ar-gap:.3rem; --de-ar-lift:.15rem;   /* Arabic translation lines (German + any translated subject): ONE size, thin, small speaker, tight (Ahmed 2026-12-10) */
   --icon-speaker:var(--spk-icon);    /* RULE (Marwa 2026-11-04): EVERY speaker icon in the app is this one size (end of hug.css applies it) */
@@ -477,58 +479,58 @@
   --exam-b-val:#E9B949;
   --exam-bad-bg:#FBD9D2;
   --exam-bank-line:#7FB77E;
-  --exam-blue-val:#7AB3DC;
-  --exam-dots-line:#8DBFE0;
-  --exam-frame-bg:#FFFDF4;
-  --exam-frame-line:#8DBFE0;
-  --exam-help-bg:#BBD7F3;
+  --exam-blue-val:#3AA6B5;
+  --exam-dots-line:#3AA6B5;
+  --exam-frame-bg:#FFFFFF;
+  --exam-frame-line:#C79BCB;
+  --exam-help-bg:#BFE6EB;
   --exam-help-bg-2:#BFD6C8;
-  --exam-help-line:#6A9ACB;
+  --exam-help-line:#3AA6B5;
   --exam-help-text:#E9A7A0;
-  --exam-ink-val:#243F5C;
+  --exam-ink-val:#2B2433;
   --exam-ok-bg:#2F7F5A;
   --exam-ok-line:#1F5A3E;
   --exam-ok-text:#D9473A;
-  --exam-on-bg:#3F8FDD;
-  --exam-on-line:#1F5DA8;
-  --exam-sel-line:#3D8FD4;
+  --exam-on-bg:#3AA6B5;
+  --exam-on-line:#2A93A3;
+  --exam-sel-line:#8E2C8C;
   --exam-t-val:#FFE08A;
-  --exam-wine-val:#B5365F;
+  --exam-wine-val:#2A93A3;
   --exam-xart-shadow:rgba(90,52,24,.28);
-  --exam-xbl-line:#6B7B8C;
+  --exam-xbl-line:#8A8294;
   --exam-xcol-bg:#fff;
-  --exam-xcol-line:#2F4A6B;
-  --exam-xdot-fill:#3D8FD4;
+  --exam-xcol-line:#3AA6B5;
+  --exam-xdot-fill:#3AA6B5;
   --exam-xex-text:#D6218B;
-  --exam-xgh-text:#7B8A99;
-  --exam-xgrp-bg:#FFF6FB;
-  --exam-xgrp-line:#F1B4D4;
-  --exam-xin-focus-bg:rgba(122,179,220,.18);
-  --exam-xin-text:#1F57B5;
+  --exam-xgh-text:#8A8294;
+  --exam-xgrp-bg:#FBF4FC;
+  --exam-xgrp-line:#C79BCB;
+  --exam-xin-focus-bg:rgba(58,166,181,.16);
+  --exam-xin-text:#1F6F7C;
   --exam-xin-text-2:#1E7F3A;
-  --exam-xit-bg:#FFFEFA;
-  --exam-xlead-text:#4D6479;
-  --exam-xlrub-fill:#3D8FD4;
-  --exam-xmodel-bg:#FFE8AE;
-  --exam-xmodel-line:#F3C463;
-  --exam-xmodel-text:#2E4A6B;
-  --exam-xn-bg:#3A8FD0;
-  --exam-xo-bg:#fff;
-  --exam-xo-line:#7B8A99;
-  --exam-xol-line:#6B7B8C;
-  --exam-xpage-bg:#FFFEFA;
+  --exam-xit-bg:#EAF8F9;
+  --exam-xlead-text:#5C4A66;
+  --exam-xlrub-fill:#3AA6B5;
+  --exam-xmodel-bg:#8E2C8C;
+  --exam-xmodel-line:#8E2C8C;
+  --exam-xmodel-text:#FFFFFF;
+  --exam-xn-bg:#8E2C8C;
+  --exam-xo-bg:#EAF8F9;
+  --exam-xo-line:#3AA6B5;
+  --exam-xol-line:#8A8294;
+  --exam-xpage-bg:#FFFFFF;
   --exam-xpage-shadow:rgba(90,52,24,.35);
   --exam-xpage-shadow-2:rgba(90,52,24,.25);
-  --exam-xqt-bg:#E3F1FB;
-  --exam-xqt-line:#A9D2EE;
-  --exam-xqt-text:#1F3C58;
-  --exam-xsec-bg:#D5E9F7;
-  --exam-xsec-line:#8DBFE0;
-  --exam-xsec-shadow:rgba(36,63,92,.15);
-  --exam-xtext-bg:#FFFAF2;
+  --exam-xqt-bg:#E7D5EA;
+  --exam-xqt-line:#E7D5EA;
+  --exam-xqt-text:#2B2433;
+  --exam-xsec-bg:#F3E7F5;
+  --exam-xsec-line:#C79BCB;
+  --exam-xsec-shadow:rgba(142,44,140,.15);
+  --exam-xtext-bg:#EAF8F9;
   --exam-xtext-bg-2:#fff;
-  --exam-xtext-line:#F0C79A;
-  --exam-xtr-text:#3A6C93;
+  --exam-xtext-line:#3AA6B5;
+  --exam-xtr-text:#8E2C8C;
   --exam-xw-text:#1E7F3A;
   --explainer-dim-fill:rgba(255,255,255,.55);
   --explainer-lit-fill:#fff;
@@ -3295,11 +3297,16 @@ button.qpic{cursor:pointer}
 
 .qmnl{width:min(96%,60rem);background:var(--math-qmnl-bg);border-radius:var(--r-1p2rem);padding:0.6rem 0.8rem;box-shadow:0 0.3rem 0.5rem var(--math-qmnl-shadow);direction:ltr}
 .qmnl svg{display:block;width:100%;height:auto}
-.qmord{display:flex;justify-content:center;gap:2.4rem;width:auto;max-width:96%}
+/* order boxes (Ahmed 2026-12-21): the boxes SHRINK with their count so the whole row always fits inside the page (never cut left/right); the arrow sits in the gap between two boxes */
+.qmord{--og:clamp(1.3rem,6cqw,2.4rem);display:flex;justify-content:center;gap:var(--og);width:100%;max-width:96%}
 .qmord::before{display:none}
-.qmord .qmcell{width:5.6rem;flex:none;border-radius:var(--r-0p9rem)}
-.qmord .qmcell:not(:last-child)::after{content:"\279C";position:absolute;inset-inline-end:-1.9rem;top:50%;transform:translateY(-50%);color:var(--math-qmcell-last-child-text);font-size:var(--fs-1p5rem)}
+.qmord .qmcell{width:min(5.6rem,calc((100% - (var(--n) - 1) * var(--og)) / var(--n)));flex:none;border-radius:var(--r-0p9rem)}
+.qmord .qmcell:not(:last-child)::after{content:"\279C";position:absolute;inset-inline-end:calc(var(--og) / -2 - .6rem);width:1.2rem;text-align:center;top:50%;transform:translateY(-50%);color:var(--math-qmcell-last-child-text);font-size:clamp(1rem,4cqw,1.5rem)}
 .qmord.rtl{direction:rtl}.qmord.rtl .qmcell:not(:last-child)::after{transform:translateY(-50%) scaleX(-1)}
+/* number cards you DRAG (qmtiles = cards on top, boxes under them): the same square tile in every order/sort question */
+.qmtiles{--q-choice:clamp(3.2rem,min(20cqw,11cqh),5.4rem)}
+.qxchoices.qmtiles .qch{border-radius:var(--r-0p9rem)!important}
+.qmtiles .qch.used{opacity:.25}
 .qmline.rtl{direction:rtl}.qmline.rtl::before{left:.75rem;right:0}.qmline.rtl .qmarrow{right:auto;left:0;transform:translateY(-50%) scaleX(-1)}
 .qmcal{display:grid;grid-template-columns:repeat(7,1fr);gap:0.3rem;width:min(96%,46rem)}.qmcal.rtl{direction:rtl}
 .qmch{font-weight:800;text-align:center;color:var(--math-qmch-text);font-size:var(--fs-math-qmch)}
@@ -3453,11 +3460,8 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xpage input{user-select:text;-webkit-user-select:text}
 .xtop{display:flex;justify-content:space-between;align-items:flex-start;font-weight:700;font-size:var(--fs-1p2em);line-height:1.15;position:relative;padding-bottom:1.1em}
 .xtop .xtr{text-align:start;font-size:var(--fs-p95em);max-width:9em;color:var(--exam-xtr-text)}
-.xwave{display:block;position:absolute;left:-1.4em;right:-1.4em;bottom:0;height:.9em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q50 -2 100 10T200 10T300 10T400 10' fill='none' stroke='%237AB3DC' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.xmodel{margin:.1em auto .3em;display:flex;align-items:center;gap:.8em;font-size:var(--fs-1p2em);font-weight:400}
-.xmodel b{font-family:var(--f-ui);font-weight:800;font-size:var(--fs-2em);line-height:1.1;padding:0 1em;border-radius:var(--r-1p2em);background:var(--exam-xmodel-bg);border:.1em solid var(--exam-xmodel-line);color:var(--exam-xmodel-text)}
-.xmodel .xs{width:1.6em;display:block}.xmodel .xs.b svg{transform:rotate(14deg)}
-.xmodel .xs svg{width:100%;height:auto;display:block}
+.xmodel{margin:.1em auto .5em;display:flex;align-items:center;justify-content:center;font-size:var(--fs-1p2em);font-weight:400;width:100%}
+.xmodel b{display:block;min-width:62%;text-align:center;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-2em);line-height:1.25;padding:.1em 1.2em .15em;border-radius:var(--r-1p2em);background:var(--exam-xmodel-bg);border:.1em solid var(--exam-xmodel-line);color:var(--exam-xmodel-text)}   /* the sample paper's banner: a rounded purple bar, white title ("اختبار" / "تقييم ٣") */
 .xflow{flex:1;min-height:0;position:relative;font-size:calc(1em*var(--fs,1))}
 .xlast{white-space:nowrap}
 .xsec{clear:both;position:relative;margin:.3em 0 .3em;padding:.15em 1.2em .2em 1.2em;border-radius:var(--r-1p4em);background:var(--exam-xsec-bg);border:.16em solid var(--exam-xsec-line);font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p35em);line-height:1.2;width:max-content;max-width:100%;box-shadow:0 .08em 0 var(--exam-xsec-shadow)}
@@ -3481,7 +3485,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xin:focus{background:var(--exam-xin-focus-bg)}
 .xgh{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:var(--exam-xgh-text);opacity:0;pointer-events:none;transition:opacity .2s}
 .xbl.help .xgh{opacity:.5}.xbl.help .xin{color:transparent}
-.xbl.f-box,.xbl.f-circ{border:.14em solid var(--blue);border-bottom:.14em solid var(--blue);border-radius:var(--r-p45em);background:var(--c-white);width:2.5em;padding:.05em 0;margin:0 .25em}
+.xbl.f-box,.xbl.f-circ{border:.14em solid var(--blue);border-bottom:.14em solid var(--blue);border-radius:var(--r-p45em);background:var(--exam-xo-bg);width:2.5em;padding:.05em 0;margin:0 .25em}
 .xbl.f-circ{border-radius:var(--r-50pc);width:2.3em;height:2.3em;display:inline-grid;align-items:center}
 .xbl.f-wide{width:7.5em}.xbl.f-tiny{width:2em}.xbl.f-box.f-wide{width:6.5em}.xbl.f-box.f-tiny{width:2.2em}
 .xbl.ok{border-color:var(--c-ok-ex)}.xbl.ok .xin{color:var(--exam-xin-text-2);font-weight:700}
@@ -3492,7 +3496,8 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xmcq{display:grid;grid-template-columns:repeat(var(--cols,4),auto);justify-content:space-between;align-items:center;gap:.3em .8em;margin-top:.25em}
 .xmcq.stack{justify-content:start;gap:.3em}
 .xo{position:relative;padding:.1em .4em;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer;display:inline-flex;align-items:center;gap:.3em;border-radius:var(--r-p5em)}
-.xl{color:var(--wine);font-weight:700}
+.xl{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;padding:0 .1em;box-sizing:border-box;border:.1em solid var(--wine);border-radius:var(--r-50pc);color:var(--wine);font-weight:700;font-size:var(--fs-p8em);line-height:1}   /* the sample's circled option letter (أ ب ج / A B C) */
+.xmcq:not(.letters):not(.dots):not(.paint):not(.words):not(.big):not(.cells) .xv{color:var(--wine)}
 .xv svg{height:var(--ah,4em);width:auto;display:block}
 .xia{display:inline-block;vertical-align:middle;margin:0 .3em}.xia svg{height:2.4em;width:auto;display:block}
 .xo::after{content:"";position:absolute;inset:-.12em -.15em;border:.16em solid transparent;border-radius:var(--r-exam-xo);transform:rotate(-1.5deg);pointer-events:none}
@@ -3538,7 +3543,7 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 
 /* match */
 .xlink{position:relative;margin:.3em 0;touch-action:none}
-.xlink .xit{position:relative;border:.14em dashed var(--blue);border-radius:var(--r-p8em);background:var(--exam-xit-bg);font:inherit;color:inherit;padding:.25em .6em;cursor:pointer;text-align:center;min-width:2.6em}
+.xlink .xit{position:relative;border:.14em solid var(--blue);border-radius:var(--r-2em);background:var(--exam-xit-bg);font:inherit;color:inherit;padding:.25em .6em;cursor:pointer;text-align:center;min-width:2.6em}
 .xlink .xit.sel{outline:.2em solid var(--exam-sel-line)}
 .xlink .xit .xart{width:var(--aw,7em)}
 .xlink.v{display:flex;flex-direction:column;gap:var(--x-link-gap,1.7em)}
@@ -3548,13 +3553,12 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xlink.h .xla,.xlink.h .xlb{display:flex;flex-direction:column;gap:.7em;justify-content:space-around}
 .xlink.h .xlb{flex:1}.xlink.h .xit{width:100%;display:flex;justify-content:center}
 .xlsvg{position:absolute;inset:0;pointer-events:none}.xlsvg svg{display:block;overflow:visible}
-.xdot{fill:var(--exam-xdot-fill)}
+.xdot{fill:var(--c-white);stroke:var(--exam-xdot-fill);stroke-width:.14em}   /* hollow connector circle like the sample paper */
+.xlink .xit:has(.xart){border-color:transparent;background:none}
 .xlok,.xlbad,.xlg,.xlrub{fill:none;stroke-linecap:round;stroke-width:.35em}
 .xlok{stroke:var(--c-ok-ex)}.xlbad{stroke:var(--c-bad)}.xlg{stroke:var(--c-grey);opacity:.5;stroke-dasharray:.8em .5em}.xlrub{stroke:var(--exam-xlrub-fill);stroke-dasharray:.8em .5em}
 
-.xfoot{position:relative;height:3.6em;margin-top:auto;flex:none}
-.xfoot .xwave{bottom:.5em}
-.xcloud{position:absolute;left:50%;bottom:0;width:6em;transform:translateX(-50%);display:block}.xcloud svg{width:100%;height:auto;display:block}
+.xfoot{position:relative;height:.8em;margin-top:auto;flex:none}   /* an empty strip: no page number, no wave, no book / school / subject text (Ahmed 2026-12-21) */
 @media (prefers-reduced-motion:reduce){.xgh{transition:none}}
 
 .xpage .xia svg.xart{width:auto;height:1.9em}
@@ -3571,11 +3575,13 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 /* Arabic papers: bar headers, colour pictures, circles for sounds */
 #exam.ar .xpage{font-family:var(--f-ar);line-height:1.5}
 .xpage .xtop{direction:ltr}
-.xpage.bar .xq{padding-inline-start:2.5em;margin:.35em 0 .5em}
-.xpage.bar .xqt{background:var(--exam-xqt-bg);border:.12em solid var(--exam-xqt-line);border-radius:var(--r-1p4em);padding:.1em .9em;font-weight:700;width:max-content;max-width:100%;color:var(--exam-xqt-text)}
-.xpage.bar .xn{width:1.9em;height:1.9em;border-radius:var(--r-50pc);background:var(--exam-xn-bg);color:var(--c-white);display:grid;place-items:center;font-family:var(--f-ui);font-size:var(--fs-p95em);top:.05em}
-.xpage.bar .xq.done .xn{background:var(--c-ok-ex)}
-.xpage.bar .xq.done .xn::after{display:none}
+/* QUESTION HEAD (Ahmed 2026-12-21, every paper): a lavender bar over the whole width, the question number in a purple circle at its start, then the head text; NO «نشاط» tag, no book / school / subject / page text */
+.xpage .xq{padding-inline-start:0;margin:.4em 0 .55em}
+.xpage .xqt{background:var(--exam-xqt-bg);border:.12em solid var(--exam-xqt-line);border-radius:var(--r-1p4em);padding:.12em .9em .12em .9em;padding-inline-start:2.5em;font-weight:700;width:100%;box-sizing:border-box;color:var(--exam-xqt-text)}
+.xpage .xn{width:1.9em;height:1.9em;border-radius:var(--r-50pc);background:var(--exam-xn-bg);color:var(--c-white);display:grid;place-items:center;font-family:var(--f-ui);font-size:var(--fs-p95em);top:.1em;inset-inline-start:.2em;z-index:1;box-shadow:0 0 0 .12em var(--c-white)}
+.xpage .xq.done .xn{background:var(--c-ok-ex)}
+.xpage .xq.done .xn::after{display:none}
+.xpage .xbody>:not(.xqt){margin-inline-start:.2em}
 .xpage img.xart{border:.18em solid var(--c-white);border-radius:var(--r-p6em);box-shadow:0 .1em .35em var(--exam-xart-shadow);background:var(--c-white)}
 .xpage .xia img.xart{width:auto;height:2.2em}
 .xmcq.big .xo{font-size:var(--fs-1p9em);padding:.05em .55em;font-weight:700}
@@ -3669,6 +3675,11 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xpage.xk .xlink.h{gap:2em}.xpage.xk .xlink.h.pics{gap:2em}
 .xpage.xk .xlink.h .xit img,.xpage.xk .xlink.h.pics .xit img{height:3.4em}
 .xpage.xk .xflow{padding-bottom:1.2em}
+
+/* a word broken into letters / syllables (xIsAna): the word and ALL its boxes on ONE line, never a box on the next line (Ahmed 2026-12-21; items 12 + 37) */
+.xtext.xana{display:flex;flex-wrap:nowrap;align-items:center;gap:.25em;white-space:nowrap}
+.xtext.xana .xbl{flex:1 1 0;width:auto;min-width:1.2em;max-width:2.4em;margin:0}
+.xrow>.xana{min-width:0}
 /* ===== css/tool.css ===== */
 /* TOOLS (js/tool.js): the round yellow marker on the map, the arcs button on lessons, the Make-numbers slide in a popup */
 .toolpop{z-index:30}
@@ -4492,6 +4503,40 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 
 /* Ahmed 2026-12-04 (Unit 1 Lesson 6): a Try page with a keypad (0-10) on a tall screen gets more of the height, so the keys are never cut by the Stop / Restart buttons */
 @media (orientation:portrait){.xpl:has(.xkeys){grid-template-rows:minmax(0,40fr) minmax(0,60fr)}}
+
+/* SPLIT: the book's number tree "Keep 10, then ..." (Math 7-5; Ahmed 2026-12-21): number on top, two branches, the ten (green) + the rest (orange) under it, and the dotted note box */
+.xpl-line .xsplit{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:.1em .5em;color:var(--t-dark)}
+.xpl-line .xs-c{display:inline-block;color:var(--c-text);background:var(--c-paper2,var(--explainer-xcard-bg));border-radius:var(--r-p7rem);padding:.02em .5em;box-shadow:0 .2rem 0 var(--c-paper3,var(--explainer-xcard-shadow));font:400 calc(var(--xf)*1.5)/1.1 var(--f-title)}
+.xpl-line .xs-br{width:calc(var(--xf)*3.4);height:calc(var(--xf)*.9);display:block}
+.xpl-line .xs-parts{display:flex;gap:calc(var(--xf)*1);justify-content:center}
+.xpl-line .xs-a{box-shadow:0 0 0 .12em var(--c-good,#3A9A2C),0 .2rem 0 .12em var(--c-paper3,var(--explainer-xcard-shadow))}
+.xpl-line .xs-b{box-shadow:0 0 0 .12em #FF8A1F,0 .2rem 0 .12em var(--c-paper3,var(--explainer-xcard-shadow))}
+.xpl-line .xnote{display:inline-block;vertical-align:middle;margin:.1em .4em;padding:.15em .6em;border:.1em dotted var(--t-dark);border-radius:var(--r-p7rem);font:700 calc(var(--xf)*.6)/1.25 var(--f-read);max-width:min(18em,90%)}
+
+/* SEQ answer templates (Ahmed 2026-12-21): the stage keeps its size when the question is asked (no second stage); cards are the answers; drag tiles + order slots */
+@media (orientation:portrait){.xpl.xar.xseq:has(.xpl-cap.asking){grid-template-rows:auto minmax(0,1fr)}.xpl.xar.xseq:has(.xpl-cap.asking) .xpl-stage{aspect-ratio:var(--xar);max-height:74cqh}.xpl.xar.xseq:has(.xpl-cap.asking) .xpl-cap{--xfs:min(30cqh,9cqw,2.8rem)}}
+.xseq.xseqpick{cursor:pointer}
+.xseq.no{animation:xshake .45s}
+.xseq.yes rect{fill:var(--c-good)!important}
+.xseq.used{opacity:.3}
+.xpl-ask .xtray{--q-choice:clamp(3.6rem,min(24cqw,20cqh),6rem);width:var(--q-choice);height:var(--q-choice);border-radius:.9rem!important;touch-action:none}
+.xpl-ask .xtray.used{opacity:0;pointer-events:none}
+.xslots{display:flex;justify-content:center;align-items:center;gap:clamp(.5rem,3cqw,1.2rem);width:100%}
+.xpl-ask:has(.xslots){width:100%;justify-content:center}
+.xslot{flex:none;width:clamp(3.2rem,19cqw,6.5rem);aspect-ratio:1;border:.22rem dashed var(--c-accent,#e8560c);border-radius:.8rem;background:var(--c-white,#fff);display:grid;place-items:center;font:800 clamp(1.6rem,min(8cqw,8cqh),3rem)/1 var(--f-ui);color:var(--t-dark,#222)}
+.xslot.got{border-style:solid;border-color:var(--c-good);background:var(--c-good-bg)}
+.cdghost{display:grid;place-items:center;border-radius:.8rem;background:var(--c-paper2,#fff7e6);border:.2rem solid var(--ol,#5a3418);color:var(--t-ink,#222);font:800 clamp(1.8rem,8vw,3rem)/1 var(--f-ui);box-shadow:0 .4rem .8rem rgba(0,0,0,.3)}
+.xpl.xseq .xpl-stage:has(.xkind:not([hidden])){padding-top:0}
+.xpl-line .xtw.xresbox{display:inline-block;min-width:1.6em;min-height:1.3em;box-sizing:border-box;margin-top:.25em;padding:.02em .35em;border:.1em solid var(--c-text,#222);border-radius:.14em;background:var(--c-white,#fff);color:var(--c-text,#222);font:400 calc(var(--xf)*2.1)/1.2 var(--f-title);text-align:center}
+
+/* EXPR: the whole sum on ONE line, brackets + results under it (book 9-1..9-3; Ahmed 2026-12-21) */
+.xpl-line .xexpr{display:inline-block;position:relative;vertical-align:top;margin:.1em .4em;font-size:calc(var(--xf)*var(--xek,1.05));line-height:1.2;white-space:nowrap}
+.xpl-line .xexpr .xe-t{margin:0 .12em}
+.xpl-line .xe-br{position:absolute;height:.45em;border:.1em solid var(--t-dark);border-top:none;border-radius:0 0 .5em .5em;box-sizing:border-box}
+.xpl-line .xe-r{position:absolute;translate:-50% 0;box-shadow:0 0 0 .1em var(--c-good,#3A9A2C),0 .2rem 0 .1em var(--c-paper3,var(--explainer-xcard-shadow))}
+.xpl-line .xe-r.xe-q{box-shadow:0 0 0 .1em var(--t-dark)}
+.xpl-line .xexpr .xs-c{font-size:1em;padding:.02em .35em}
+.xpl-line .xexpr .xe-ph{visibility:hidden}
 /* ===== css/dstory.css ===== */
 /* German dialog story (js/dstory.js): fixed-zone frame, the scene fills the picture zone, bubbles live INSIDE the scene */
 .qx.qx-dstory{position:relative;flex:1 1 0;min-height:0;width:100%;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -5422,6 +5467,10 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
   #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd{--q-word:max(2rem,min(13vh,6vw,56px));flex:none;max-width:100%;width:max-content!important}
   #lesson.q-land .quiz[data-type="choice"]:has(.qpic) .qans .qch.wd>span{white-space:nowrap}
 }
+
+/* FEW CHOICES = BIG CHOICES (Ahmed 2026-12-21, all subjects): a row of only 2 or 3 round choices fills the free space so the child sees them well (token --q-choice-few in theme.css) */
+:is(.qans,.qxchoices,.alopts,.qmpad):not(:has(.qch.wd)):not(:has(>:nth-child(4))):has(>:nth-child(2)){--q-choice:var(--q-choice-few);gap:clamp(1.2rem,8cqw,3rem)}
+:is(.qans,.qxchoices,.alopts,.qmpad):not(:has(.qch.wd)):has(>:nth-child(3)):not(:has(>:nth-child(4))){--q-choice:var(--q-choice-few3);gap:clamp(.8rem,5cqw,2rem)}
 /* ===== css/custom-test.css ===== */
 /* CUSTOM TEST / REVIEW builder (js/custom-test.js; Ahmed 2026-12-10). Chips = the shared pill chips (.pill.wl-chip, welcome.css), start = THE green pill; this file only lays them out. */
 #ctest{grid-template-rows:auto minmax(0,1fr) auto;gap:.5rem}
@@ -5961,4 +6010,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"b526eca429"}
+:root{--app-build:"72cf162eec"}

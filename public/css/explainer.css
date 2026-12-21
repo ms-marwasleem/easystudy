@@ -128,3 +128,37 @@
 
 /* Ahmed 2026-12-04 (Unit 1 Lesson 6): a Try page with a keypad (0-10) on a tall screen gets more of the height, so the keys are never cut by the Stop / Restart buttons */
 @media (orientation:portrait){.xpl:has(.xkeys){grid-template-rows:minmax(0,40fr) minmax(0,60fr)}}
+
+/* SPLIT: the book's number tree "Keep 10, then ..." (Math 7-5; Ahmed 2026-12-21): number on top, two branches, the ten (green) + the rest (orange) under it, and the dotted note box */
+.xpl-line .xsplit{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:.1em .5em;color:var(--t-dark)}
+.xpl-line .xs-c{display:inline-block;color:var(--c-text);background:var(--c-paper2,var(--explainer-xcard-bg));border-radius:var(--r-p7rem);padding:.02em .5em;box-shadow:0 .2rem 0 var(--c-paper3,var(--explainer-xcard-shadow));font:400 calc(var(--xf)*1.5)/1.1 var(--f-title)}
+.xpl-line .xs-br{width:calc(var(--xf)*3.4);height:calc(var(--xf)*.9);display:block}
+.xpl-line .xs-parts{display:flex;gap:calc(var(--xf)*1);justify-content:center}
+.xpl-line .xs-a{box-shadow:0 0 0 .12em var(--c-good,#3A9A2C),0 .2rem 0 .12em var(--c-paper3,var(--explainer-xcard-shadow))}
+.xpl-line .xs-b{box-shadow:0 0 0 .12em #FF8A1F,0 .2rem 0 .12em var(--c-paper3,var(--explainer-xcard-shadow))}
+.xpl-line .xnote{display:inline-block;vertical-align:middle;margin:.1em .4em;padding:.15em .6em;border:.1em dotted var(--t-dark);border-radius:var(--r-p7rem);font:700 calc(var(--xf)*.6)/1.25 var(--f-read);max-width:min(18em,90%)}
+
+/* SEQ answer templates (Ahmed 2026-12-21): the stage keeps its size when the question is asked (no second stage); cards are the answers; drag tiles + order slots */
+@media (orientation:portrait){.xpl.xar.xseq:has(.xpl-cap.asking){grid-template-rows:auto minmax(0,1fr)}.xpl.xar.xseq:has(.xpl-cap.asking) .xpl-stage{aspect-ratio:var(--xar);max-height:74cqh}.xpl.xar.xseq:has(.xpl-cap.asking) .xpl-cap{--xfs:min(30cqh,9cqw,2.8rem)}}
+.xseq.xseqpick{cursor:pointer}
+.xseq.no{animation:xshake .45s}
+.xseq.yes rect{fill:var(--c-good)!important}
+.xseq.used{opacity:.3}
+.xpl-ask .xtray{--q-choice:clamp(3.6rem,min(24cqw,20cqh),6rem);width:var(--q-choice);height:var(--q-choice);border-radius:.9rem!important;touch-action:none}
+.xpl-ask .xtray.used{opacity:0;pointer-events:none}
+.xslots{display:flex;justify-content:center;align-items:center;gap:clamp(.5rem,3cqw,1.2rem);width:100%}
+.xpl-ask:has(.xslots){width:100%;justify-content:center}
+.xslot{flex:none;width:clamp(3.2rem,19cqw,6.5rem);aspect-ratio:1;border:.22rem dashed var(--c-accent,#e8560c);border-radius:.8rem;background:var(--c-white,#fff);display:grid;place-items:center;font:800 clamp(1.6rem,min(8cqw,8cqh),3rem)/1 var(--f-ui);color:var(--t-dark,#222)}
+.xslot.got{border-style:solid;border-color:var(--c-good);background:var(--c-good-bg)}
+.cdghost{display:grid;place-items:center;border-radius:.8rem;background:var(--c-paper2,#fff7e6);border:.2rem solid var(--ol,#5a3418);color:var(--t-ink,#222);font:800 clamp(1.8rem,8vw,3rem)/1 var(--f-ui);box-shadow:0 .4rem .8rem rgba(0,0,0,.3)}
+.xpl.xseq .xpl-stage:has(.xkind:not([hidden])){padding-top:0}
+.xpl-line .xtw.xresbox{display:inline-block;min-width:1.6em;min-height:1.3em;box-sizing:border-box;margin-top:.25em;padding:.02em .35em;border:.1em solid var(--c-text,#222);border-radius:.14em;background:var(--c-white,#fff);color:var(--c-text,#222);font:400 calc(var(--xf)*2.1)/1.2 var(--f-title);text-align:center}
+
+/* EXPR: the whole sum on ONE line, brackets + results under it (book 9-1..9-3; Ahmed 2026-12-21) */
+.xpl-line .xexpr{display:inline-block;position:relative;vertical-align:top;margin:.1em .4em;font-size:calc(var(--xf)*var(--xek,1.05));line-height:1.2;white-space:nowrap}
+.xpl-line .xexpr .xe-t{margin:0 .12em}
+.xpl-line .xe-br{position:absolute;height:.45em;border:.1em solid var(--t-dark);border-top:none;border-radius:0 0 .5em .5em;box-sizing:border-box}
+.xpl-line .xe-r{position:absolute;translate:-50% 0;box-shadow:0 0 0 .1em var(--c-good,#3A9A2C),0 .2rem 0 .1em var(--c-paper3,var(--explainer-xcard-shadow))}
+.xpl-line .xe-r.xe-q{box-shadow:0 0 0 .1em var(--t-dark)}
+.xpl-line .xexpr .xs-c{font-size:1em;padding:.02em .35em}
+.xpl-line .xexpr .xe-ph{visibility:hidden}

@@ -968,6 +968,9 @@
         "color": "orange"
        },
        {
+        "res": "5"
+       },
+       {
         "cheer": true
        }
       ],
@@ -1040,6 +1043,9 @@
         "add": "+ 10",
         "card": true,
         "color": "orange"
+       },
+       {
+        "res": "10"
        },
        {
         "cheer": true

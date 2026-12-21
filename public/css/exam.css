@@ -14,11 +14,8 @@
 .xpage input{user-select:text;-webkit-user-select:text}
 .xtop{display:flex;justify-content:space-between;align-items:flex-start;font-weight:700;font-size:var(--fs-1p2em);line-height:1.15;position:relative;padding-bottom:1.1em}
 .xtop .xtr{text-align:start;font-size:var(--fs-p95em);max-width:9em;color:var(--exam-xtr-text)}
-.xwave{display:block;position:absolute;left:-1.4em;right:-1.4em;bottom:0;height:.9em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q50 -2 100 10T200 10T300 10T400 10' fill='none' stroke='%237AB3DC' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.xmodel{margin:.1em auto .3em;display:flex;align-items:center;gap:.8em;font-size:var(--fs-1p2em);font-weight:400}
-.xmodel b{font-family:var(--f-ui);font-weight:800;font-size:var(--fs-2em);line-height:1.1;padding:0 1em;border-radius:var(--r-1p2em);background:var(--exam-xmodel-bg);border:.1em solid var(--exam-xmodel-line);color:var(--exam-xmodel-text)}
-.xmodel .xs{width:1.6em;display:block}.xmodel .xs.b svg{transform:rotate(14deg)}
-.xmodel .xs svg{width:100%;height:auto;display:block}
+.xmodel{margin:.1em auto .5em;display:flex;align-items:center;justify-content:center;font-size:var(--fs-1p2em);font-weight:400;width:100%}
+.xmodel b{display:block;min-width:62%;text-align:center;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-2em);line-height:1.25;padding:.1em 1.2em .15em;border-radius:var(--r-1p2em);background:var(--exam-xmodel-bg);border:.1em solid var(--exam-xmodel-line);color:var(--exam-xmodel-text)}   /* the sample paper's banner: a rounded purple bar, white title ("اختبار" / "تقييم ٣") */
 .xflow{flex:1;min-height:0;position:relative;font-size:calc(1em*var(--fs,1))}
 .xlast{white-space:nowrap}
 .xsec{clear:both;position:relative;margin:.3em 0 .3em;padding:.15em 1.2em .2em 1.2em;border-radius:var(--r-1p4em);background:var(--exam-xsec-bg);border:.16em solid var(--exam-xsec-line);font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p35em);line-height:1.2;width:max-content;max-width:100%;box-shadow:0 .08em 0 var(--exam-xsec-shadow)}
@@ -42,7 +39,7 @@
 .xin:focus{background:var(--exam-xin-focus-bg)}
 .xgh{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:var(--exam-xgh-text);opacity:0;pointer-events:none;transition:opacity .2s}
 .xbl.help .xgh{opacity:.5}.xbl.help .xin{color:transparent}
-.xbl.f-box,.xbl.f-circ{border:.14em solid var(--blue);border-bottom:.14em solid var(--blue);border-radius:var(--r-p45em);background:var(--c-white);width:2.5em;padding:.05em 0;margin:0 .25em}
+.xbl.f-box,.xbl.f-circ{border:.14em solid var(--blue);border-bottom:.14em solid var(--blue);border-radius:var(--r-p45em);background:var(--exam-xo-bg);width:2.5em;padding:.05em 0;margin:0 .25em}
 .xbl.f-circ{border-radius:var(--r-50pc);width:2.3em;height:2.3em;display:inline-grid;align-items:center}
 .xbl.f-wide{width:7.5em}.xbl.f-tiny{width:2em}.xbl.f-box.f-wide{width:6.5em}.xbl.f-box.f-tiny{width:2.2em}
 .xbl.ok{border-color:var(--c-ok-ex)}.xbl.ok .xin{color:var(--exam-xin-text-2);font-weight:700}
@@ -53,7 +50,8 @@
 .xmcq{display:grid;grid-template-columns:repeat(var(--cols,4),auto);justify-content:space-between;align-items:center;gap:.3em .8em;margin-top:.25em}
 .xmcq.stack{justify-content:start;gap:.3em}
 .xo{position:relative;padding:.1em .4em;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer;display:inline-flex;align-items:center;gap:.3em;border-radius:var(--r-p5em)}
-.xl{color:var(--wine);font-weight:700}
+.xl{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;padding:0 .1em;box-sizing:border-box;border:.1em solid var(--wine);border-radius:var(--r-50pc);color:var(--wine);font-weight:700;font-size:var(--fs-p8em);line-height:1}   /* the sample's circled option letter (أ ب ج / A B C) */
+.xmcq:not(.letters):not(.dots):not(.paint):not(.words):not(.big):not(.cells) .xv{color:var(--wine)}
 .xv svg{height:var(--ah,4em);width:auto;display:block}
 .xia{display:inline-block;vertical-align:middle;margin:0 .3em}.xia svg{height:2.4em;width:auto;display:block}
 .xo::after{content:"";position:absolute;inset:-.12em -.15em;border:.16em solid transparent;border-radius:var(--r-exam-xo);transform:rotate(-1.5deg);pointer-events:none}
@@ -99,7 +97,7 @@
 
 /* match */
 .xlink{position:relative;margin:.3em 0;touch-action:none}
-.xlink .xit{position:relative;border:.14em dashed var(--blue);border-radius:var(--r-p8em);background:var(--exam-xit-bg);font:inherit;color:inherit;padding:.25em .6em;cursor:pointer;text-align:center;min-width:2.6em}
+.xlink .xit{position:relative;border:.14em solid var(--blue);border-radius:var(--r-2em);background:var(--exam-xit-bg);font:inherit;color:inherit;padding:.25em .6em;cursor:pointer;text-align:center;min-width:2.6em}
 .xlink .xit.sel{outline:.2em solid var(--exam-sel-line)}
 .xlink .xit .xart{width:var(--aw,7em)}
 .xlink.v{display:flex;flex-direction:column;gap:var(--x-link-gap,1.7em)}
@@ -109,13 +107,12 @@
 .xlink.h .xla,.xlink.h .xlb{display:flex;flex-direction:column;gap:.7em;justify-content:space-around}
 .xlink.h .xlb{flex:1}.xlink.h .xit{width:100%;display:flex;justify-content:center}
 .xlsvg{position:absolute;inset:0;pointer-events:none}.xlsvg svg{display:block;overflow:visible}
-.xdot{fill:var(--exam-xdot-fill)}
+.xdot{fill:var(--c-white);stroke:var(--exam-xdot-fill);stroke-width:.14em}   /* hollow connector circle like the sample paper */
+.xlink .xit:has(.xart){border-color:transparent;background:none}
 .xlok,.xlbad,.xlg,.xlrub{fill:none;stroke-linecap:round;stroke-width:.35em}
 .xlok{stroke:var(--c-ok-ex)}.xlbad{stroke:var(--c-bad)}.xlg{stroke:var(--c-grey);opacity:.5;stroke-dasharray:.8em .5em}.xlrub{stroke:var(--exam-xlrub-fill);stroke-dasharray:.8em .5em}
 
-.xfoot{position:relative;height:3.6em;margin-top:auto;flex:none}
-.xfoot .xwave{bottom:.5em}
-.xcloud{position:absolute;left:50%;bottom:0;width:6em;transform:translateX(-50%);display:block}.xcloud svg{width:100%;height:auto;display:block}
+.xfoot{position:relative;height:.8em;margin-top:auto;flex:none}   /* an empty strip: no page number, no wave, no book / school / subject text (Ahmed 2026-12-21) */
 @media (prefers-reduced-motion:reduce){.xgh{transition:none}}
 
 .xpage .xia svg.xart{width:auto;height:1.9em}
@@ -132,11 +129,13 @@
 /* Arabic papers: bar headers, colour pictures, circles for sounds */
 #exam.ar .xpage{font-family:var(--f-ar);line-height:1.5}
 .xpage .xtop{direction:ltr}
-.xpage.bar .xq{padding-inline-start:2.5em;margin:.35em 0 .5em}
-.xpage.bar .xqt{background:var(--exam-xqt-bg);border:.12em solid var(--exam-xqt-line);border-radius:var(--r-1p4em);padding:.1em .9em;font-weight:700;width:max-content;max-width:100%;color:var(--exam-xqt-text)}
-.xpage.bar .xn{width:1.9em;height:1.9em;border-radius:var(--r-50pc);background:var(--exam-xn-bg);color:var(--c-white);display:grid;place-items:center;font-family:var(--f-ui);font-size:var(--fs-p95em);top:.05em}
-.xpage.bar .xq.done .xn{background:var(--c-ok-ex)}
-.xpage.bar .xq.done .xn::after{display:none}
+/* QUESTION HEAD (Ahmed 2026-12-21, every paper): a lavender bar over the whole width, the question number in a purple circle at its start, then the head text; NO «نشاط» tag, no book / school / subject / page text */
+.xpage .xq{padding-inline-start:0;margin:.4em 0 .55em}
+.xpage .xqt{background:var(--exam-xqt-bg);border:.12em solid var(--exam-xqt-line);border-radius:var(--r-1p4em);padding:.12em .9em .12em .9em;padding-inline-start:2.5em;font-weight:700;width:100%;box-sizing:border-box;color:var(--exam-xqt-text)}
+.xpage .xn{width:1.9em;height:1.9em;border-radius:var(--r-50pc);background:var(--exam-xn-bg);color:var(--c-white);display:grid;place-items:center;font-family:var(--f-ui);font-size:var(--fs-p95em);top:.1em;inset-inline-start:.2em;z-index:1;box-shadow:0 0 0 .12em var(--c-white)}
+.xpage .xq.done .xn{background:var(--c-ok-ex)}
+.xpage .xq.done .xn::after{display:none}
+.xpage .xbody>:not(.xqt){margin-inline-start:.2em}
 .xpage img.xart{border:.18em solid var(--c-white);border-radius:var(--r-p6em);box-shadow:0 .1em .35em var(--exam-xart-shadow);background:var(--c-white)}
 .xpage .xia img.xart{width:auto;height:2.2em}
 .xmcq.big .xo{font-size:var(--fs-1p9em);padding:.05em .55em;font-weight:700}
@@ -230,3 +229,8 @@
 .xpage.xk .xlink.h{gap:2em}.xpage.xk .xlink.h.pics{gap:2em}
 .xpage.xk .xlink.h .xit img,.xpage.xk .xlink.h.pics .xit img{height:3.4em}
 .xpage.xk .xflow{padding-bottom:1.2em}
+
+/* a word broken into letters / syllables (xIsAna): the word and ALL its boxes on ONE line, never a box on the next line (Ahmed 2026-12-21; items 12 + 37) */
+.xtext.xana{display:flex;flex-wrap:nowrap;align-items:center;gap:.25em;white-space:nowrap}
+.xtext.xana .xbl{flex:1 1 0;width:auto;min-width:1.2em;max-width:2.4em;margin:0}
+.xrow>.xana{min-width:0}

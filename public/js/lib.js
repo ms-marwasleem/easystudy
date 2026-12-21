@@ -197,3 +197,21 @@ function chipDrag(b,target,ok){
       if(ev.type==='pointerup'&&r&&ev.clientX>r.left-m&&ev.clientX<r.right+m&&ev.clientY>r.top-m&&ev.clientY<r.bottom+m){ b._skip=false; b.click(); b._skip=true; } };
     addEventListener('pointermove',mv,{passive:false}); addEventListener('pointerup',up); addEventListener('pointercancel',up); });
 }
+/* cardDrag: THE drag-a-number-card template (Ahmed 2026-12-21; math Try / Exercise: fill the number strip, put the cards in order).
+   src = the card (HTML button or SVG group); label = the number shown on the dragged copy; targets() = the places it may land (elements);
+   drop(target) -> true when right (the caller writes it into the place). A tap/click stays a working fallback (the caller keeps its own click listener). Wrong place / nowhere = the card stays. */
+function cardDrag(src,label,targets,drop,ok){
+  src.style.touchAction='none';
+  src.addEventListener('click',e=>{ if(src._skip){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+  src.addEventListener('pointerdown',e=>{ if(e.button||src.disabled||src.classList.contains('used')||(ok&&!ok())) return; const sx=e.clientX, sy=e.clientY; let gh=null, r0=null;
+    const mv=ev=>{ const dx=ev.clientX-sx, dy=ev.clientY-sy;
+      if(!gh&&Math.hypot(dx,dy)>8){ r0=src.getBoundingClientRect(); gh=document.createElement('div'); gh.className='cdghost'; gh.textContent=label;
+        Object.assign(gh.style,{position:'fixed',left:r0.left+'px',top:r0.top+'px',width:r0.width+'px',height:r0.height+'px',margin:0,zIndex:999,pointerEvents:'none'}); document.body.append(gh); src.style.opacity=.35; }
+      if(gh){ ev.preventDefault(); gh.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`; } };
+    const up=ev=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up);
+      if(!gh) return; gh.remove(); src.style.opacity=''; src._skip=true; setTimeout(()=>src._skip=false,80);
+      if(ev.type!=='pointerup') return; const m=24; let best=null, bd=1e9;
+      (targets()||[]).forEach(t=>{ const r=t.getBoundingClientRect(); if(ev.clientX>r.left-m&&ev.clientX<r.right+m&&ev.clientY>r.top-m&&ev.clientY<r.bottom+m){ const d=Math.hypot(ev.clientX-(r.left+r.right)/2,ev.clientY-(r.top+r.bottom)/2); if(d<bd){ bd=d; best=t; } } });
+      if(best) drop(best); };
+    addEventListener('pointermove',mv,{passive:false}); addEventListener('pointerup',up); addEventListener('pointercancel',up); });
+}

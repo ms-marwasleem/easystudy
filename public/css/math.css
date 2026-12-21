@@ -234,11 +234,16 @@
 
 .qmnl{width:min(96%,60rem);background:var(--math-qmnl-bg);border-radius:var(--r-1p2rem);padding:0.6rem 0.8rem;box-shadow:0 0.3rem 0.5rem var(--math-qmnl-shadow);direction:ltr}
 .qmnl svg{display:block;width:100%;height:auto}
-.qmord{display:flex;justify-content:center;gap:2.4rem;width:auto;max-width:96%}
+/* order boxes (Ahmed 2026-12-21): the boxes SHRINK with their count so the whole row always fits inside the page (never cut left/right); the arrow sits in the gap between two boxes */
+.qmord{--og:clamp(1.3rem,6cqw,2.4rem);display:flex;justify-content:center;gap:var(--og);width:100%;max-width:96%}
 .qmord::before{display:none}
-.qmord .qmcell{width:5.6rem;flex:none;border-radius:var(--r-0p9rem)}
-.qmord .qmcell:not(:last-child)::after{content:"\279C";position:absolute;inset-inline-end:-1.9rem;top:50%;transform:translateY(-50%);color:var(--math-qmcell-last-child-text);font-size:var(--fs-1p5rem)}
+.qmord .qmcell{width:min(5.6rem,calc((100% - (var(--n) - 1) * var(--og)) / var(--n)));flex:none;border-radius:var(--r-0p9rem)}
+.qmord .qmcell:not(:last-child)::after{content:"\279C";position:absolute;inset-inline-end:calc(var(--og) / -2 - .6rem);width:1.2rem;text-align:center;top:50%;transform:translateY(-50%);color:var(--math-qmcell-last-child-text);font-size:clamp(1rem,4cqw,1.5rem)}
 .qmord.rtl{direction:rtl}.qmord.rtl .qmcell:not(:last-child)::after{transform:translateY(-50%) scaleX(-1)}
+/* number cards you DRAG (qmtiles = cards on top, boxes under them): the same square tile in every order/sort question */
+.qmtiles{--q-choice:clamp(3.2rem,min(20cqw,11cqh),5.4rem)}
+.qxchoices.qmtiles .qch{border-radius:var(--r-0p9rem)!important}
+.qmtiles .qch.used{opacity:.25}
 .qmline.rtl{direction:rtl}.qmline.rtl::before{left:.75rem;right:0}.qmline.rtl .qmarrow{right:auto;left:0;transform:translateY(-50%) scaleX(-1)}
 .qmcal{display:grid;grid-template-columns:repeat(7,1fr);gap:0.3rem;width:min(96%,46rem)}.qmcal.rtl{direction:rtl}
 .qmch{font-weight:800;text-align:center;color:var(--math-qmch-text);font-size:var(--fs-math-qmch)}

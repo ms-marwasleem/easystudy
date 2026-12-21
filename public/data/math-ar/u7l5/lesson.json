@@ -97,14 +97,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 1",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "11",
+         "a": "10",
+         "b": "1"
+        }
        }
       ],
       "audio": "../../math-ar-audio/6d98df31d6.mp3"
@@ -134,6 +131,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نجمع 1 و 4"
        }
       ]
      },
@@ -224,14 +224,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "15",
+         "a": "10",
+         "b": "5"
+        }
        }
       ],
       "audio": "../../math-ar-audio/1a27cc43f0.mp3"
@@ -261,6 +258,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نطرح 4 من 5"
        }
       ]
      },
@@ -351,14 +351,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "12",
+         "a": "10",
+         "b": "2"
+        }
        }
       ],
       "audio": "../../math-ar-audio/e3601e5a75.mp3"
@@ -380,6 +377,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نجمع 2 و 2"
        }
       ]
      },
@@ -471,14 +471,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 5",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "15",
+         "a": "10",
+         "b": "5"
+        }
        }
       ],
       "audio": "../../math-ar-audio/1a27cc43f0.mp3"
@@ -508,6 +505,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نجمع 5 و 4"
        }
       ]
      },
@@ -599,14 +599,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 6",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "16",
+         "a": "10",
+         "b": "6"
+        }
        }
       ],
       "audio": "../../math-ar-audio/326265cbd7.mp3"
@@ -624,6 +621,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نطرح 1 من 6"
        }
       ]
      },
@@ -715,14 +715,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 9",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "19",
+         "a": "10",
+         "b": "9"
+        }
        }
       ],
       "audio": "../../math-ar-audio/e1bdd23a28.mp3"
@@ -764,6 +761,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نطرح 7 من 9"
        }
       ]
      },
@@ -1086,14 +1086,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "14",
+         "a": "10",
+         "b": "4"
+        }
        }
       ],
       "audio": "../../math-ar-audio/fadc92f8bd.mp3"
@@ -1119,6 +1116,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نجمع 4 و 3"
        }
       ]
      },
@@ -1224,14 +1224,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 6",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "16",
+         "a": "10",
+         "b": "6"
+        }
        }
       ],
       "audio": "../../math-ar-audio/326265cbd7.mp3"
@@ -1253,6 +1250,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نجمع 6 و 2"
        }
       ]
      },
@@ -1358,14 +1358,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 8",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "18",
+         "a": "10",
+         "b": "8"
+        }
        }
       ],
       "audio": "../../math-ar-audio/49e6287071.mp3"
@@ -1383,6 +1380,9 @@
         ],
         "color": "orange",
         "r": 24
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نجمع 8 و 1"
        }
       ]
      },
@@ -1488,14 +1488,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 2",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "12",
+         "a": "10",
+         "b": "2"
+        }
        }
       ],
       "audio": "../../math-ar-audio/e3601e5a75.mp3"
@@ -1513,6 +1510,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نطرح 1 من 2"
        }
       ]
      },
@@ -1618,14 +1618,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 4",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "14",
+         "a": "10",
+         "b": "4"
+        }
        }
       ],
       "audio": "../../math-ar-audio/fadc92f8bd.mp3"
@@ -1647,6 +1644,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نطرح 2 من 4"
        }
       ]
      },
@@ -1752,14 +1752,11 @@
         }
        },
        {
-        "add": "10",
-        "card": true,
-        "color": "green"
-       },
-       {
-        "add": "+ 9",
-        "card": true,
-        "color": "orange"
+        "split": {
+         "n": "19",
+         "a": "10",
+         "b": "9"
+        }
        }
       ],
       "audio": "../../math-ar-audio/e1bdd23a28.mp3"
@@ -1789,6 +1786,9 @@
         ],
         "r": 36,
         "color": "red"
+       },
+       {
+        "note": "نحتفظ بالعدد 10، ثم نطرح 4 من 9"
        }
       ]
      },

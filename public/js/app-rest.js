@@ -2322,7 +2322,7 @@ function qHelpEls(){ const q=qz.list[qz.i], w=$('.quiz'); if(!q||!w||qz.busy) re
   return m&&m.help&&m.bulb!==0?m.help(q,w).filter(Boolean):[]; }
 // a type with its own Help bulb (write, math) puts it at the right of the row above the tabs, where the generic bulb stands
 // the question text takes the whole line: one line, the font shrinks a little when it must (wraps only below 13px)
-function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c.parentElement&&$$('.qch',c.parentElement).length>1?c.parentElement:c,null,1200,'choose:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||''),true); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||'')); } },30); }
+function qFitTask(){ const t=$('.quiz .qtask'); if(!t) return; t.style.fontSize=''; t.style.whiteSpace='nowrap'; requestAnimationFrame(()=>{ if(!t.isConnected) return; let fs=parseFloat(getComputedStyle(t).fontSize); for(let k=0;k<20&&t.scrollWidth>t.clientWidth+1&&fs>13;k++){ fs--; t.style.fontSize=fs+'px'; } if(t.scrollWidth>t.clientWidth+1) t.style.whiteSpace=''; }); setTimeout(()=>{ qFitAsk(); const c=$$('.quiz .qch').find(e=>e.getClientRects().length&&!e.disabled); if(c) showHint(c.parentElement&&$$('.qch',c.parentElement).length>1?c.parentElement:c,(c.closest('.qmdrag')?(isAr()?'اسحب الكارت لمكانه!':'Drag the card to its place!'):null),1200,(c.closest('.qmdrag')?'drag:':'choose:')+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||''),true); else { const w=$$('.quiz .ws .lt.hid.cur').find(e=>e.getClientRects().length); if(w&&!document.body.classList.contains('kb-open')) showHint(w,null,1200,'write:'+((qz.list[qz.i]&&qz.list[qz.i].set&&qz.list[qz.i].set.type)||'')); } },30); }
 // the question line under the header (Ahmed 2026-12-03): ONE line with its speaker right after it; a long question shrinks a little (down to 75%) and
 // only wraps when it still cannot fit. One rule for every question type.
 // the speaker never stands alone on a line: it is glued to the last word before it (and that word's pen)
@@ -3727,8 +3727,9 @@ function mDots(n,img){ if(n===0) return 'data:image/svg+xml,'+encodeURIComponent
   const c=Array.from({length:n},(_,k)=>`<circle cx="${(k%R)*s+s/2+(Math.floor(k/R)===rows-1?(R-(n-(rows-1)*R))*s/2:0)}" cy="${Math.floor(k/R)*s+s/2}" r="14" fill="#E0412C" stroke="#5A3418" stroke-width="3"/>`).join('');
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${c}</svg>`); }
 // the keypad / options row; onPick(value, button) -> true when right
-function mPad(box,values,onPick){ const row=el('div','qmpad'); values.forEach(v=>{ const b=qChBtn(v); b.classList.add('qmn'); b.setAttribute('aria-label',String(v));
-  b.addEventListener('click',()=>{ if(qz.busy) return; if(onPick(v,b)){ b.classList.add('on'); } else qxBad(b); }); row.append(b); }); box.append(row); return row; }
+function mPad(box,values,onPick,drag){ const row=el('div','qmpad'+(drag?' qmdrag':'')); values.forEach(v=>{ const b=qChBtn(v); b.classList.add('qmn'); b.setAttribute('aria-label',String(v));
+  b.addEventListener('click',()=>{ if(qz.busy) return; if(onPick(v,b)){ b.classList.add('on'); } else qxBad(b); }); row.append(b);
+  if(drag&&typeof cardDrag==='function') cardDrag(b,String(v),drag.targets,t=>{ if(qz.busy) return; if(drag.drop(t,v,b)) b.classList.add('on'); else qxBad(b); },()=>!qz.busy); }); box.append(row); return row; }   // drag = {targets(), drop(target,v)}: the cards can also be DRAGGED to their place (Ahmed 2026-12-21), a tap still works
 // Help: the answer shows faintly in the empty box for a moment, then is wiped; the question never says the answer on its own
 function mHelp(box,getCell,getVal){ const h=helpBtn('qxhelp qmhelp');
   h.onclick=()=>{ if(qz.busy) return; const c=getCell(); if(!c) return; const b=$('b',c); b.textContent=getVal(); c.classList.add('peek'); setTimeout(()=>{ if(c.classList.contains('peek')){ c.classList.remove('peek'); if(c.classList.contains('gap')) b.textContent=''; } },1500); }; qHelpHost(h); }
@@ -3742,11 +3743,13 @@ function mNumline(box,q,s,run){
   q.word=q.word||seq.map((v,k)=>mW(v==null?ans[seq.slice(0,k).filter(x=>x==null).length]:v)).join(', ');
   const line=el('div','qmline'+(isAr()?' rtl':'')); line.style.setProperty('--n',seq.length); const cells=[];
   seq.forEach(v=>{ const c=el('div','qmcell'+(v==null?' gap':''),`<b>${v==null?'':v}</b>`); line.append(c); cells.push(c); });
-  line.append(el('i','qmarrow')); box.append(line); let g=0; const gaps=cells.filter(c=>c.classList.contains('gap')); gaps[0].classList.add('cur');
+  line.append(el('i','qmarrow')); box.append(line); let g=0; const gaps=cells.filter(c=>c.classList.contains('gap'));
+  const cur=()=>{ gaps.forEach(c=>c.classList.remove('cur')); g=gaps.findIndex(c=>c.classList.contains('gap')); if(g<0) g=gaps.length; if(gaps[g]) gaps[g].classList.add('cur'); }; cur();
+  const fill=(k,v)=>{ const c=gaps[k]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+k*60,.05); cur(); if(g>=gaps.length) qxWin(line,q,1600); return true; };
   q.hush=1; mHelp(box,()=>gaps[g]&&gaps[g].classList.contains('gap')?gaps[g]:null,()=>ans[g]);
   mPad(box,q.options?mShuffle(q.options):mKeys(q.max||Math.max(10,...seq.filter(v=>v!=null),...ans)),(v)=>{
-    if(v!==ans[g]) return false; const c=gaps[g]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+g*60,.05); g++;
-    if(g<gaps.length) gaps[g].classList.add('cur'); else qxWin(line,q,1600); return true; });
+    if(v!==ans[g]) return false; return fill(g,v); },
+    {targets:()=>gaps.filter(c=>c.classList.contains('gap')), drop:(t,v)=>{ const k=gaps.indexOf(t); if(k<0||v!==ans[k]) return false; return fill(k,v); }});   // DRAG the number card into its box (any box), or tap it
 }
 function mBond(box,q,s,run){   // ONE look for every language/subject: numbers are written in SQUARE boxes (Ahmed 2026-11-21); the shape never depends on a set's task text or flag
 
@@ -3875,12 +3878,16 @@ function mNlorder(box,q,s,run){
   const want=q.cards.slice().sort((a,b)=>q.find==='greatest'?b-a:a-b); q.hush=1; q.word=q.word||want.join(', ');
   const row=el('div','qmask'); row.dir=isAr()?'rtl':'ltr'; const sp=el('button','qsay qmaskb',typeof SAY_LN==='string'?SAY_LN:ICON.sound); sp.setAttribute('aria-label','Hear the question'); sp.onclick=()=>{ if(!qz.busy) qSay(); };
   if(q.ask){ row.append(sp,el('span','qmaskt',q.ask)); box.append(row); }
+  /* the cards lie on top as tiles; the child DRAGS each one into its box in the row under them (Ahmed 2026-12-21; same look as the lesson "Try"); a tap puts the card in the first open box if it belongs there */
+  const qw=$('.qword'); if(qw) qw.hidden=true;   // ONE speaker only (the one beside the task): the second, centred one said the answer line
+  const pool=el('div','qxchoices qmbig qmdrag qmtiles'); box.append(pool);
   const slots=el('div','qmline qmord'+(isAr()?' rtl':'')); slots.style.setProperty('--n',want.length); const cells=want.map(()=>{ const c=el('div','qmcell gap',`<b></b>`); slots.append(c); return c; }); cells[0].classList.add('cur'); box.append(slots);
-  let g=0; const pool=el('div','qxchoices qmbig');
-  mShuffle(q.cards).forEach(n=>{ const b=qChBtn(n); b.dataset.v=n; b.addEventListener('click',()=>{ if(qz.busy||b.classList.contains('used')) return;
-    if(n!==want[g]) return qxBad(b); b.classList.add('used','dim'); const c=cells[g]; $('b',c).textContent=n; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+g*60,.05); g++;
-    if(g<want.length) cells[g].classList.add('cur'); else qxWin(slots,q,1600); }); pool.append(b); });
-  box.append(pool);
+  let n=0; const open=()=>cells.filter(c=>c.classList.contains('gap')), cur=()=>{ cells.forEach(c=>c.classList.remove('cur')); const f=open()[0]; if(f) f.classList.add('cur'); };
+  const put=(b,v,k)=>{ b.classList.add('used','dim'); const c=cells[k]; $('b',c).textContent=v; c.classList.remove('cur','gap'); c.classList.add('got'); blip(560+n*60,.05); n++; cur(); if(n===want.length) qxWin(slots,q,1600); return true; };
+  mShuffle(q.cards).forEach(v=>{ const b=qChBtn(v); b.dataset.v=v; b.addEventListener('click',()=>{ if(qz.busy||b.classList.contains('used')) return;
+      const k=cells.findIndex(c=>c.classList.contains('gap')); if(v!==want[k]) return qxBad(b); put(b,v,k); });
+    if(typeof cardDrag==='function') cardDrag(b,String(v),()=>open(),t=>{ if(qz.busy||b.classList.contains('used')) return; const k=cells.indexOf(t); if(k<0||want[k]!==v) return qxBad(b); put(b,v,k); },()=>!qz.busy);
+    pool.append(b); });
 }
 QM.nline={sheet:'box', draw:mNline, help:(q,w)=>$$('.qmn',w).filter(b=>b.getAttribute('aria-label')===String(q.answer)).slice(0,1)};   // Help (every type has one, Ahmed 2026-12-18): the right number lights
 QM.nlorder={sheet:'box', draw:mNlorder, help:(q,w)=>{ const want=q.cards.slice().sort((a,b)=>q.find==='greatest'?b-a:a-b), g=$$('.qmbig [data-v].used',w).length; return $$('.qmbig [data-v]:not(.used)',w).filter(b=>b.dataset.v===String(want[g])).slice(0,1); }};   // Help: the next card in order lights
@@ -4379,7 +4386,7 @@ const CT_KINDS=[...new Set(Object.values(CT_KIND_OF))];
 const CT_SKIP=new Set(['explain','mxlearn','story','sound','dstory','qa']);
 const ctKindOf=t=>CT_KIND_OF[t]||t;
 /* THE LABELS of this screen (one source, Arabic for every subject: the child's own language, like Easy Words; Ahmed 2026-12-10). Subject content (lesson names) stays in the subject's language. */
-const CT_UI={ title:'اختبار / مراجعة', way:'الطريقة', play:'لعب', paper:'ورقة اختبار', count:'عدد الأسئلة', kinds:'نوع الأسئلة', choose:'اختيار من متعدد', link:'توصيل', write:'كتابة', order:'ترتيب', bond:'الروابط العددية', clock:'الساعة', fill:'تلوين',
+const CT_UI={ title:'اختبار / مراجعة', way:'الطريقة', play:'لعب', paper:'ورقة اختبار', count:'عدد الأسئلة', kinds:'نوع الأسئلة', choose:'اختيار من متعدد', link:'توصيل', write:'كتابة', order:'ترتيب', bond:'الروابط العددية', clock:'الساعة', fill:'تلوين', box:'كتابة في مربعات',
   pick:'اختيار الصورة', yesno:'صح أو خطأ', circle:'تحديد بدائرة', letter:'الحرف الأول', vowel:'الحركة المناسبة', check:'علّم الصح', position:'مكان الحرف', ring:'دوّر الحرف أو الكلمة', mistake:'صحّح الخطأ', underline:'ضع خطًا', complete:'أكمل', mwrite:'اكتب الجملة الرياضية', shade:'تلوين', bigger:'الأكبر والأصغر', count:'عدّ', line:'ترتيب الصف', numline:'خط الأعداد', nlorder:'رتّب الأعداد', calendar:'التقويم', first:'الحرف الأول من الصور', common:'الحرف المشترك', build:'كوّن كلمات', mad:'حروف المد', split:'تحليل الكلمات', puzzle:'دمج الحروف', arrange:'رتّب الحروف', act:'أنشطة', loading:'ثواني…',
   lessons:'الدروس', help:'اختار الوحدات أو الدروس اللي عايزة تراجعيها', unit:'الوحدة', start:'ابدأ', pick:'اختاري درسًا', lesson1:'درس', lessons3:'دروس', test:'اختبار',
   noqT:'ما فيش أسئلة', noq:'مفيش أسئلة من الأنواع دي في الدروس اللي اخترتيها. جرّبي دروسًا أو أنواعًا تانية.', fail:'مقدرناش نجهّز الاختبار. اتأكدي من الإنترنت وحاولي تاني.', back:'رجوع', great:'ممتاز!', oops:'أوبس!' };
@@ -4418,21 +4425,29 @@ function ctDraw(){
 // the KINDS group follows the way: Play = the game templates (4 kinds); Exam paper = the kinds that the subject's own papers have for the chosen units (loaded once per subject)
 // Play: the kinds that the CHOSEN lessons really have (their raw question sets, loaded once per lesson: ctLesson)
 const ctSelLessons=()=>ctTree().flatMap(x=>x.ls).filter(l=>l.open&&CTX.sel.has(l.m.id)).map(l=>l.m);
-function ctPlayKinds(){ const have=new Set(); ctSelLessons().forEach(m=>{ const L=CTX.L[m.id]; if(L) L.sets.forEach(s=>{ if(!CT_SKIP.has(s.type)&&QM[s.type]&&(s.items||[]).length) have.add(ctKindOf(s.type)); }); });
-  const list=CT_KINDS.filter(k=>have.has(k)); let on=new Set(list.filter(k=>!CTX.off.has(k))); if(!on.size) on=new Set(list); return {list,on}; }
-function ctKindsNow(){ if(CTX.mode!=='paper') return ctPlayKinds(); if(!CTX.pool) return {list:[],on:new Set()};
-  const us=ctSelUnits(), have=new Set(CTX.pool.filter(x=>us.has(x.unit)).map(x=>x.kind)), list=CT_PKINDS.filter(k=>have.has(k)); let on=new Set((CTX.pt||list).filter(k=>list.includes(k))); if(!on.size) on=new Set(list); return {list,on}; }
+// INVENTORY (Ahmed 2026-12-21): the list shows EVERY kind of question the subject has (Play: from all its lessons, loaded once; Paper: from all its papers). A kind that the CHOSEN lessons / units do not have is shown faded and cannot be switched on (avail).
+const ctAllLessons=()=>SUBJECT.lessons.filter(l=>!l.hidden&&l.file);
+const ctAllLoaded=()=>ctAllLessons().every(m=>CTX.L[m.id]);
+function ctPlayKinds(){ const have=new Set(), avail=new Set(), kindsOf=(m,into)=>{ const L=CTX.L[m.id]; if(L) L.sets.forEach(s=>{ if(!CT_SKIP.has(s.type)&&QM[s.type]&&(s.items||[]).length) into.add(ctKindOf(s.type)); }); };
+  ctAllLessons().forEach(m=>kindsOf(m,have)); ctSelLessons().forEach(m=>kindsOf(m,avail));
+  const list=CT_KINDS.filter(k=>have.has(k)||avail.has(k)), ok=list.filter(k=>avail.has(k)); let on=new Set(ok.filter(k=>!CTX.off.has(k))); if(!on.size) on=new Set(ok); return {list,avail,on}; }
+function ctKindsNow(){ if(CTX.mode!=='paper') return ctPlayKinds(); if(!CTX.pool) return {list:[],avail:new Set(),on:new Set()};
+  const us=ctSelUnits(), list=CT_PKINDS.filter(k=>CTX.pool.some(x=>x.kind===k)), avail=new Set(CTX.pool.filter(x=>us.has(x.unit)).map(x=>x.kind)), ok=list.filter(k=>avail.has(k)); let on=new Set((CTX.pt||ok).filter(k=>ok.includes(k))); if(!on.size) on=new Set(ok); return {list,avail,on}; }
 function ctKinds(){
-  const host=$('#ctKinds'); if(!host) return; const {list,on}=ctKindsNow();
-  host.innerHTML=`<b>${ctT('kinds')}</b><div class="ct-chips">${list.map(k=>`<button type="button" class="pill cream wl-chip ct-chip${on.has(k)?' on':''}" data-g="kind" data-v="${k}" aria-pressed="${on.has(k)}"><i class="ct-tk" aria-hidden="true">✓</i>${ctT(k)}</button>`).join('')||((CTX.mode==='paper'&&!CTX.pool)||(CTX.mode!=='paper'&&ctSelLessons().some(m=>!CTX.L[m.id]))?`<span class="ct-help">${ctT('loading')}</span>`:'')}</div>`;
+  const host=$('#ctKinds'); if(!host) return; const {list,avail,on}=ctKindsNow(), wait=CTX.mode==='paper'?!CTX.pool:(!ctAllLoaded()||ctSelLessons().some(m=>!CTX.L[m.id]));
+  host.innerHTML=`<b>${ctT('kinds')}</b><div class="ct-chips">${list.map(k=>`<button type="button" class="pill cream wl-chip ct-chip${on.has(k)?' on':''}" data-g="kind" data-v="${k}" aria-pressed="${on.has(k)}"${avail.has(k)?'':' disabled'}><i class="ct-tk" aria-hidden="true">✓</i>${ctT(k)}</button>`).join('')}${wait?`<span class="ct-help">${ctT('loading')}</span>`:''}</div>`;
   if(CTX.mode==='paper'&&!CTX.pool) ctLoadPool().then(()=>{ if(CTX.mode==='paper') { ctKinds(); ctPaint(true); } });
-  if(CTX.mode!=='paper'){ const miss=ctSelLessons().filter(m=>!CTX.L[m.id]); if(miss.length) Promise.all(miss.map(ctLesson)).then(()=>{ if(CTX.mode!=='paper'){ ctKinds(); ctPaint(true); } }); }
+  if(CTX.mode!=='paper'){ const miss=ctAllLessons().filter(m=>!CTX.L[m.id]); if(miss.length) ctLoadMany(miss).then(()=>{ if(CTX.mode!=='paper'){ ctKinds(); ctPaint(true); } }); }
 }
+// the subject's lessons' question sets, a few at a time (cached in CTX.L; the app's own cache serves them again)
+let ctLoading=null;
+function ctLoadMany(ms){ if(ctLoading&&ctLoading.sid===SUBJECT.id) return ctLoading.p; const sid=SUBJECT.id, q=ms.slice(); const worker=async()=>{ while(q.length&&SUBJECT&&SUBJECT.id===sid) await ctLesson(q.shift()); };
+  const p=Promise.all([worker(),worker(),worker(),worker()]).then(()=>{ if(ctLoading&&ctLoading.p===p) ctLoading=null; }); ctLoading={sid,p}; return p; }
 const ctSelUnits=()=>new Set(ctTree().flatMap(x=>x.ls).filter(l=>CTX.sel.has(l.m.id)).map(l=>l.m.unit));
 function ctPaint(noKinds){
   const body=$('#ctBody'); $$('.ct-l',body).forEach(b=>{ b.classList.toggle('on',CTX.sel.has(b.dataset.l)); b.setAttribute('aria-pressed',CTX.sel.has(b.dataset.l)); });
   $$('.ct-u',body).forEach(b=>{ const L=$$(`.ct-l:not([disabled])[data-u="${b.dataset.u}"]`,body); const on=L.length>0&&L.every(x=>CTX.sel.has(x.dataset.l)); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  const n=CTX.sel.size, go=$('#ctStart'); $('#ctStart b').textContent=ctT('start'); $('#ctStart .ct-sum').textContent=n?`${ctN(n)} ${n>2&&n<11?ctT('lessons3'):ctT('lesson1')}`:ctT('pick'); go.disabled=!n||(CTX.mode==='paper'&&CTX.pool&&!ctKindsNow().list.length);
+  const n=CTX.sel.size, go=$('#ctStart'); $('#ctStart b').textContent=ctT('start'); $('#ctStart .ct-sum').textContent=n?`${ctN(n)} ${n>2&&n<11?ctT('lessons3'):ctT('lesson1')}`:ctT('pick'); go.disabled=!n||(CTX.mode==='paper'&&CTX.pool&&!ctKindsNow().avail.size);
   if(!noKinds) ctKinds();
 }
 $('#ctBody').addEventListener('click',e=>{
@@ -4442,7 +4457,7 @@ $('#ctBody').addEventListener('click',e=>{
   if(c.dataset.g==='n'){ CTX.n=+c.dataset.v; $$('[data-g="n"]',body).forEach(x=>{ x.classList.toggle('on',x===c); x.setAttribute('aria-pressed',x===c); }); ctSave(); return; }
   if(c.dataset.g==='kind'){ const k=c.dataset.v;
     if(CTX.mode==='paper'){ const on=new Set(ctKindsNow().on); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); CTX.pt=[...on]; ctPaint(); return; }
-    { const {list,on}=ctPlayKinds(); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); list.forEach(x=>on.has(x)?CTX.off.delete(x):CTX.off.add(x)); ctSave(); ctPaint(); return; } }
+    { const {avail,on}=ctPlayKinds(); if(on.has(k)&&on.size>1) on.delete(k); else on.add(k); [...avail].forEach(x=>on.has(x)?CTX.off.delete(x):CTX.off.add(x)); ctSave(); ctPaint(); return; } }
   if(c.classList.contains('ct-u')){ const L=$$(`.ct-l:not([disabled])[data-u="${c.dataset.u}"]`,body), all=L.every(x=>CTX.sel.has(x.dataset.l)); L.forEach(x=>all?CTX.sel.delete(x.dataset.l):CTX.sel.add(x.dataset.l)); ctPaint(); return; }
   if(c.classList.contains('ct-l')){ const id=c.dataset.l; CTX.sel.has(id)?CTX.sel.delete(id):CTX.sel.add(id); ctPaint(); }
 });
@@ -4494,14 +4509,32 @@ async function ctStart(){
     ctPlay(picked);
   }catch(e){ busy(false); message(ctT('oops'),ctT('fail')); }
 }
+// THE SHAPE OF THE OFFICIAL PAPERS (Ahmed 2026-12-21): the test copies the Assessments' Books' papers of the subject: (1) how often each form of question comes (profile.w = its share of ALL the main questions of the subject's papers),
+// (2) where it comes in a paper (profile.pos = its average place from the top, 0..1), (3) the questions of one form follow the order of the units / lessons, like the book's papers go through their lessons.
+function ctProfile(pool){
+  const w={}, ps={}, grp={}; pool.forEach(x=>{ (grp[x.lid+'|'+x.part]=grp[x.lid+'|'+x.part]||[]).push(x); w[x.kind]=(w[x.kind]||0)+1; });
+  Object.values(grp).forEach(a=>{ a.sort((p,q)=>p.idx-q.idx); a.forEach((x,i)=>{ (ps[x.kind]=ps[x.kind]||[]).push((i+.5)/a.length); }); });
+  const pos={}; Object.keys(ps).forEach(k=>pos[k]=ps[k].reduce((p,q)=>p+q,0)/ps[k].length); return {w,pos};
+}
+// how many of each form: every form that is on offer gets one (a real paper has all its forms), the rest by the official shares (largest remainder), never more than the chosen units have
+function ctQuota(w,kinds,n,cap){
+  const q={}; kinds.forEach(k=>q[k]=0); let left=Math.min(n,kinds.reduce((a,k)=>a+cap[k],0)), act=kinds.slice();
+  if(left>=kinds.length){ kinds.forEach(k=>q[k]=1); left-=kinds.length; act=act.filter(k=>q[k]<cap[k]); }
+  while(left>0&&act.length){ const tw=act.reduce((a,k)=>a+(w[k]||1),0), raw=act.map(k=>({k,v:left*(w[k]||1)/tw})); let given=0;
+    raw.forEach(r=>{ const g=Math.min(Math.floor(r.v),cap[r.k]-q[r.k]); q[r.k]+=g; given+=g; }); left-=given;
+    if(!given){ raw.sort((a,b)=>(b.v%1)-(a.v%1)); for(const r of raw){ if(left<=0) break; if(q[r.k]<cap[r.k]){ q[r.k]++; left--; } } }
+    act=act.filter(k=>q[k]<cap[k]); }
+  return q;
+}
 async function ctStartPaper(){
   busy(true);
   try{
-    const pool=await ctLoadPool(), us=ctSelUnits(), {on}=ctKindsNow();
-    const out=ctSpread(pool.filter(x=>us.has(x.unit)&&on.has(x.kind)),CTX.n,[...on]);   // the same main question that two papers share is asked once (key = sig)
+    const pool=await ctLoadPool(), us=ctSelUnits(), {on}=ctKindsNow(), prof=ctProfile(pool), cand=pool.filter(x=>us.has(x.unit)&&on.has(x.kind));
+    const kinds=[...on].filter(k=>cand.some(x=>x.kind===k)), cap={}; kinds.forEach(k=>cap[k]=new Set(cand.filter(x=>x.kind===k).map(x=>x.key)).size);
+    const q=ctQuota(prof.w,kinds,CTX.n,cap), out=kinds.flatMap(k=>q[k]?ctSpread(cand.filter(x=>x.kind===k),q[k],[k]):[]);   // the same main question that two papers share is asked once (key = sig)
     busy(false);
     if(!out.length){ message(ctT('noqT'),ctT('noq'),`<span class="car">${CAR('sad')}</span>`); return; }
-    ctPaper(CT_PKINDS.flatMap(k=>out.filter(x=>x.kind===k).sort((a,b)=>a.idx-b.idx)));
+    ctPaper(out.sort((a,b)=>(prof.pos[a.kind]-prof.pos[b.kind])||(a.unit-b.unit)||(a.idx-b.idx)));   // forms in the official order, inside a form the units / lessons in order
   }catch(e){ busy(false); message(ctT('oops'),ctT('fail')); }
 }
 
@@ -4522,14 +4555,16 @@ function ctAward(id){
 }
 
 /* ---------- EXAM PAPER: the MAIN questions of the subject's own review / assessment papers, whole (docs/EXAMS.md) ---------- */
-const CT_PKINDS=['choose','link','write','order','bond','clock','fill'];
+const CT_PKINDS=['choose','circle','link','write','box','order','bond','clock','fill'];   // = the forms of the papers' main questions (choose = options, circle = circle / tick the letter or word, box = letters in boxes, write = blanks, fill = colour)
 // what a main question (exam block) asks the child to do: by its answer places (atoms are looked for inside rows / columns too)
 function ctPaperKind(b){
-  const f={}; const walk=a=>{ if(typeof a==='string'){ if(/\[\[/.test(a)) f.write=1; return; } if(!a) return; if(a.t==='row'||a.t==='col') return (a.items||[]).forEach(walk);
-    if(a.t==='link') f.link=1; else if(a.t==='order') f.order=1; else if(a.t==='bond') f.bond=1; else if(a.t==='clock') f.clock=1; else if(a.t==='fill') f.fill=1; else if(a.t==='mcq') f.choose=1;
-    else if(a.t==='text'||a.t==='pins'){ if(/\[\[/.test(JSON.stringify(a))) f.write=1; } };
-  (b.body||[]).forEach(walk); if(/\[\[/.test(b.text||'')) f.write=1;
-  return ['link','order','bond','clock','choose','write','fill'].find(k=>f[k])||null;
+  const f={}; const blank=t=>{ if(!/\[\[/.test(t)) return; f[/\[\[[^\]]*:(?:[a-z,]*,)?(?:box|circ)/.test(t)?'box':'write']=1; };
+  const walk=a=>{ if(typeof a==='string') return blank(a); if(!a) return; if(a.t==='row'||a.t==='col') return (a.items||[]).forEach(walk);
+    if(a.t==='link') f.link=1; else if(a.t==='order') f.order=1; else if(a.t==='bond') f.bond=1; else if(a.t==='clock') f.clock=1; else if(a.t==='fill') f.fill=1;
+    else if(a.t==='mcq') f[/letters|words|paint|dots|ul/.test(a.style||'')?'circle':'choose']=1;
+    else if(a.t==='text'||a.t==='pins') blank(JSON.stringify(a)); };
+  (b.body||[]).forEach(walk); blank(b.text||'');
+  return ['link','order','bond','clock','fill','circle','choose','box','write'].find(k=>f[k])||null;
 }
 // a paper's relative paths (pictures, recordings, inline {{pictures}}) -> absolute, because the blocks of different papers share ONE sheet
 const CT_MEDIA=/\.(svg|png|jpe?g|webp|mp3|wav|ogg|m4a)$/i;
@@ -4555,8 +4590,8 @@ function ctLoadPool(){
       return out; }catch(e){ return []; } })).then(a=>{ const pool=a.flat(); pool.forEach((x,i)=>x.idx=i); if(SUBJECT&&SUBJECT.id===sid){ CTX.pool=pool; CTX.poolFor=sid; } return pool; });
 }
 function ctPaper(items){
-  const title=ctT('title'), de=items.every(x=>x.lang==='de'), dirs=[...new Set(items.map(x=>x.dir))];
-  const pages=items.map((x,i)=>({title:i?'':title+' · '+SUBJECT.name,group:i+1,foot:1,style:x.style,fs:x.fs||undefined,blocks:[{...x.b,n:isAr()?num(i+1):String(i+1)}]}));   // one page per main question: openExam (d.pack) packs them onto sheets by what fits
+  const title=ctT('test'), de=items.every(x=>x.lang==='de'), dirs=[...new Set(items.map(x=>x.dir))];
+  const pages=items.map((x,i)=>({title:i?'':title,group:i+1,foot:1,style:x.style,fs:x.fs||undefined,blocks:[{...x.b,n:isAr()?num(i+1):String(i+1)}]}));   // one page per main question: openExam (d.pack) packs them onto sheets by what fits
   openExam({id:'ct:paper'},{title,data:{title,ratio:.707,virtual:true,pack:true,packs:dirs,lang:de?'de':undefined,pages}},1);   // packs = the papers' voice packs (English: the man's recorded voice for their own texts)
 }
 ;
@@ -4670,7 +4705,7 @@ async function openExam(lesson,ex,_ok){
 function xPage(pg,pi,d){
   const p=el('article','xpage'); p.dataset.i=pi; X.pages.push(p); if(pg.fs) p.style.setProperty('--fs',pg.fs); if(pg.style) p.classList.add(...pg.style.split(' '));
   // no school header on any paper (Marwa 2026-11-05): the paper starts at the test / model name; "head" in the data is not shown
-  if(pg.title) p.append(el('h2','xmodel',`<span class="xs">${xArt('smilestars:1,1')}</span><b>${pg.title}</b><span class="xs b">${xArt('smilestars:1,1')}</span>`));
+  if(pg.title) p.append(el('h2','xmodel',`<b>${pg.title}</b>`));
   const flow=el('div','xflow'); p.append(flow);
   let sec=null;
   (pg.blocks||[]).forEach(b=>{
@@ -4679,7 +4714,7 @@ function xPage(pg,pi,d){
     else if(b.t==='q') flow.append(xQuestion(b,pi));
     else if(b.t==='clr') flow.append(el('div','xclr')); // clears the floated picture before the next question
   });
-  p.append(el('footer','xfoot',`<i class="xwave"></i><span class="xcloud">${xArt('cloudnum:'+(pg.foot||pi+1))}</span>`));
+  p.append(el('footer','xfoot'));   // no wave, no page number, no book / school / subject text on any paper (Ahmed 2026-12-21)
   return p;
 }
 
@@ -4701,7 +4736,7 @@ function xFinishCheck(){ if(X.qs.every(q=>q.atoms.every(a=>a.solved))){ celebrat
 // ---------- a question ----------
 function xQuestion(b,pi){
   const Q={el:el('section','xq'),atoms:[],say:b.say,audio:b.audio}; X.qs.push(Q);
-  if(b.n!=null) Q.el.append(el('b','xn',b.n+(/^\d+$/.test(b.n)?')':'')));
+  if(b.n!=null) Q.el.append(el('b','xn',String(b.n)));
   const body=el('div','xbody'); Q.el.append(body);
   const t=el('div','xqt'); Q.raw=b.text||''; xInline(Q.raw,Q,t);
   const tools=el('span','xtools',`<button class="xtool xlisten" aria-label="Listen to the question">${SAY_LN}</button><button class="xtool xhelp" aria-label="Help">${ICON.hint}</button>`);
@@ -4732,7 +4767,8 @@ function xAtom(a,Q){
   const f={text:xTextAtom,mcq:xMcq,link:xLink,fill:xFill,bond:xBond,art:xArtAtom,pins:xPins,row:xRow,col:xRow,say:xSayAtom,order:xOrder,clock:xClock}[a.t]; const e=f?f(a,Q):el('div');
   if(a.cls) e.classList.add(...a.cls.split(' ')); if(a.float) e.classList.add('xfl-'+a.float); return e;
 }
-function xTextAtom(a,Q){ const d=el('div','xtext '+(a.style||'')); xInline(a.text,Q,d);
+const xIsAna=t=>typeof t==='string'&&/\[\[[^\]]*:box[^\]]*\]\]\s*[+\/]\s*\[\[[^\]]*:box/.test(t);   // a word broken into its letters/syllables (boxes joined by + or /): ONE line, every box beside the others (Ahmed 2026-12-21)
+function xTextAtom(a,Q){ const d=el('div','xtext '+(a.style||'')+(xIsAna(a.text)?' xana':'')); xInline(a.text,Q,d);
   if(a.listen){ const b=el('button','xwl',SAY_LN); b.setAttribute('aria-label','Listen'); b.onclick=async()=>{ vStop(); stopAll(); if(a.laudio){ try{ await playFile(new URL(a.laudio,X.base).href); }catch(e){} return; } if(xNoTts()) return; await tts(a.listen,'en',.8); }; d.append(b); }   // a small speaker that reads the whole word (the blanks hide its spelling)
   return d; }
 // reorder: tap the words one after another to build the sentence; tap a placed word to take it back. {t:"order",words:[..],answer:"Nice to meet you"|[..],end:"."}
@@ -4762,7 +4798,7 @@ function xArtAtom(a){ const d=el('div','xartbox '+(a.frame?'frame':'')+(a.h?' fi
 function xPins(a,Q){ const d=el('div','xpins'); if(a.w) d.style.width=a.w+'em';
   const im=el('div','xpimg'); im.innerHTML=xArt(a.art,X.base); d.append(im);
   (a.pins||[]).forEach(p=>{ const s=el('div','xpin'); s.style.left=p.x+'%'; s.style.top=p.y+'%'; xInline(p.text,Q,s); d.append(s); }); return d; }
-function xRow(a,Q){ const d=el('div',(a.t==='col'?'xcol ':'xrow ')+(a.style||'')); d.style.setProperty('--cols',a.cols||a.items.length); if(a.gap!=null) d.style.gap=a.gap+'em'; a.items.forEach(i=>d.append(xAtom(i,Q))); return d; }
+function xRow(a,Q){ const d=el('div',(a.t==='col'?'xcol ':'xrow ')+(a.style||'')); d.style.setProperty('--cols',a.items.some(i=>i&&xIsAna(i.text))?1:(a.cols||a.items.length)); if(a.gap!=null) d.style.gap=a.gap+'em'; a.items.forEach(i=>d.append(xAtom(i,Q))); return d; }   // analysis words (xIsAna): one word per line
 function xInline(str,Q,host){
   String(str).split(/(\[\[.*?\]\]|\{\{.*?\}\})/).forEach(part=>{ const m=part.match(/^\[\[(.*)\]\]$/), g=part.match(/^\{\{(.*)\}\}$/); if(m) host.append(xBlank(m[1],Q)); else if(g) host.append(el('span','xia',xArt(g[1],X.base))); else if(part){ const s=el('span'); s.innerHTML=part; host.append(...s.childNodes); } });
 }
@@ -4790,7 +4826,7 @@ const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=
 function xMcq(a,Q){
   const d=el('div','xmcq '+(a.style||'')+(a.stack?' stack':'')), ans=[].concat(a.answer); d.style.setProperty('--cols',a.cols||(a.stack?1:a.opts.length));
   if(a.lead) d.append(el('span','xlead',a.lead));
-  const L=a.labels||'upper', lab=i=>L==='none'?'':L==='lower'?String.fromCharCode(97+i)+'.':L==='paren'?'('+String.fromCharCode(65+i)+')':String.fromCharCode(65+i)+'.';
+  const L=a.labels||'upper', lab=i=>L==='none'?'':isAr()?['أ','ب','ج','د','ه','و'][i]||'':L==='lower'?String.fromCharCode(97+i):String.fromCharCode(65+i);   // the letter alone, drawn in a circle (css .xl)
   let got=0; const bs=[], need=a.any?1:ans.length;
   const at={solved:false,el:d,help(){ const on=ans.filter(i=>!bs[i].classList.contains('ok')); on.forEach(i=>bs[i].classList.add('help')); return ()=>on.forEach(i=>bs[i].classList.remove('help')); }}; Q.atoms.push(at);
   a.opts.forEach((o,i)=>{ const b=el('button','xo',`${lab(i)?`<span class="xl">${lab(i)}</span>`:''}<span class="xv"></span>`); bs.push(b); const v=$('.xv',b);
@@ -4881,7 +4917,6 @@ function xPack(){
   let cur=first;
   merged.forEach(u=>{ const fl=$('.xflow',cur), had=fl.children.length; u.forEach(x=>fl.append(x));
     if(had&&over(cur)){ cur=mk(); cur.dataset.i=first.dataset.i; X.pages.push(cur); u.forEach(x=>$('.xflow',cur).append(x)); } });
-  X.pages.forEach((pg,i)=>{ const c=$('.xcloud',pg); if(c) c.innerHTML=xArt('cloudnum:'+(i+1)); });
 }
 
 // ---------- screen fit ----------
@@ -4977,6 +5012,7 @@ async function toolPick(a){
      {eq:["2","+","3","=","5"]} {eqState:"show"|"dim"} {lit:i,color,value} {pulse:i}   the number sentence on top
      {fly:"2", from:ringId, to:i, color}             a group's number flies into the sentence
      {add:"text", color, card} {line:"break"|"clear"} the story is WRITTEN as normal text (colour = underline of the group; card:true = one card, e.g. the answer "8 cats")
+     {split:{n,a,b}} {note:"Keep 10, then add 1 and 4"}   the book's number tree (n -> the ten + the rest) and its dotted note (Math 7-5, EN + AR)
      {order:{chunks, colors, audios}}                Try: the child taps or drags the pieces in order; they are written as text
      {ask:{options, answer, to, color}} {circles:{n,slots}} {cheer:true} {wait:ms}
      {write:{text:"2 + 3 = 5", keys}}              Try: the child WRITES the sentence with the app keypad (dash under each place)
@@ -5155,11 +5191,12 @@ function mount(root, data, opt){
   /* SEQ scene (book 7-3 number strips + the two cards to compare): d.seq = numbers or "?" (an empty box), joined by a line (d.plain = separate cards, no line).
      Boxes: width 110, height 100, centre y = 60 (relative to TOP), n boxes spread over the width with step=min(150, 880/n): centre x = 500+(i-(n-1)/2)*step (mirrored with d.rtl). The given numbers sit on grey, the empty ones are dashed.
      {seqset:{i:2, v:"16"}} writes the missing number into box i (orange, with a pop). d.rtl (Arabic book): the first number is at the RIGHT (the strip is mirrored; the number line itself still runs left to right). */
-  function seqScene(d){ PIC={k:1}; TOP=170; VH=TOP+170; const n=d.seq.length, st=Math.min(150,880/n), bw=110, bh=100, tag=[], R=!!d.rtl, cx=i=>500+(R?-1:1)*(i-(n-1)/2)*st;
-    if(!d.plain) tag.push(`<path d="M${cx(0)+(R?-1:1)*0} ${TOP+60} H${cx(n-1)+(R?-1:1)*(bw/2+30)}" stroke="#444" stroke-width="6" stroke-linecap="round"/>`);
+  function seqScene(d){ PIC={k:1}; const n=d.seq.length, few=n<=3, st=Math.min(few?330:190,960/n), bw=st-(few?50:20), bh=Math.min(bw*(few?.9:1),few?240:170), tag=[], R=!!d.rtl, cx=i=>500+(R?-1:1)*(i-(n-1)/2)*st;
+    TOP=110; const cy=TOP+bh/2+10; VH=TOP+bh+30;   // the top 110 = the free band under the Try / Warm Up label   // ONE big stage from the first word on (Ahmed 2026-12-21): the boxes/numbers are as large as the width allows and the picture never changes when the question is asked
+    if(!d.plain) tag.push(`<path d="M${cx(0)} ${cy} H${cx(n-1)+(R?-1:1)*(bw/2+20)}" stroke="#444" stroke-width="7" stroke-linecap="round"/>`);
     d.seq.forEach((v,i)=>{ const q=v==null||v==='?', x=cx(i);
-      tag.push(`<g class="xseq" data-si="${i}" data-sx="${x}" data-sy="${TOP+60}"><rect x="${x-bw/2}" y="${TOP+60-bh/2}" width="${bw}" height="${bh}" rx="12" fill="${q||d.plain?'#fff':'#d9d9d9'}" stroke="#333" stroke-width="6"${q?' stroke-dasharray="14 10"':''}/><text x="${x}" y="${TOP+60+22}" text-anchor="middle" style="font:800 64px var(--f-ui);fill:#2a2a2a">${q?'':v}</text></g>`); });
-    Leq.innerHTML=''; eqT=[]; Lbg.innerHTML=tag.join(''); LAB={}; SC={}; }
+      tag.push(`<g class="xseq" data-si="${i}" data-sx="${x}" data-sy="${cy}"><rect x="${x-bw/2}" y="${cy-bh/2}" width="${bw}" height="${bh}" rx="14" fill="${q||d.plain?'#fff':'#d9d9d9'}" stroke="#333" stroke-width="7"${q?' stroke-dasharray="16 11"':''}/><text x="${x}" y="${cy+bw*.2}" text-anchor="middle" style="font:800 ${Math.round(bw*(few?.62:.55))}px var(--f-ui);fill:#2a2a2a">${q?'':v}</text></g>`); });
+    Leq.innerHTML=''; eqT=[]; Lbg.innerHTML=tag.join(''); LAB={}; SC={seq:1,plain:!!d.plain,vals:d.seq.map(v=>v==null||v==='?'?null:+v)}; }
   async function seqSet(d){ const g=Lbg.querySelector(`[data-si="${d.i}"]`); if(!g) return; const t=g.querySelector('text'); t.textContent=d.v; t.style.fill='#E8560C'; g.querySelector('rect').removeAttribute('stroke-dasharray'); g.querySelector('rect').setAttribute('fill','#d9d9d9');
     const x=+g.dataset.sx, y=+g.dataset.sy; await tween(420,p=>{ g.setAttribute('transform',`translate(${x} ${y}) scale(${1+.3*Math.sin(p*Math.PI)}) translate(${-x} ${-y})`); }); g.removeAttribute('transform'); }
   /* DATA scene (Math 6-1 "Representing data with pictures"): the scattered things AND the table are DRAWN here (no pasted book picture, no white box).
@@ -5367,9 +5404,40 @@ function mount(root, data, opt){
       return {s,x:80+Math.random()*840,y:-30-Math.random()*120,r:Math.random()*360,v:.5+Math.random()*.5}; });
     await tween(1500,p=>stars.forEach(o=>o.s.setAttribute('transform',`translate(${o.x} ${o.y+p*700*o.v}) rotate(${o.r+p*300})`)),x=>x).finally(()=>stars.forEach(o=>o.s.remove()));
   }
+  /* SEQ answer templates (Ahmed 2026-12-21; shared with the Exercise "numline"/"nlorder"/"bigger" look): ONE picture from the head to the answer.
+     plain pair (compare)  : the two cards ARE the choices - tap the asked one (the numbers are never shown twice).
+     strip with empty boxes: DRAG the number card from the tray (o.options) into the box it belongs to (the box = the one whose number is o.answer); a tap on a right card also fills it. */
+  const seqShake=el=>{ el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no'); if(opt.wrong) opt.wrong(); };
+  const seqVal=(vals,i)=>{ const k=vals.map((v,j)=>v==null?-1:j).filter(j=>j>=0); if(k.length<2) return null; const a=k[0], b=k[k.length-1]; return vals[a]+(vals[b]-vals[a])/(b-a)*(i-a); };
+  function seqFill(c,v){ const t=c.querySelector('text'); t.textContent=v; t.style.fill='#E8560C'; const r=c.querySelector('rect'); r.removeAttribute('stroke-dasharray'); r.setAttribute('fill','#d9d9d9'); }
+  function seqAsk(o,g){
+    const cards=[...Lbg.querySelectorAll('.xseq')], txt=c=>c.querySelector('text').textContent;
+    return new Promise((res,rej)=>{ X.rejAsk=rej;
+      const done=async()=>{ try{ await lit(o.to,o.color,o.answer); cap.classList.remove('asking'); askRow.innerHTML=''; cards.forEach(c=>c.classList.remove('xseqpick')); res(); }catch(e){ rej(e); } };
+      if(SC.plain){ cards.forEach(c=>{ c.classList.add('xseqpick'); c.addEventListener('click',()=>{ if(g!==X.gen||c.classList.contains('yes')) return; if(txt(c)!==String(o.answer)) return seqShake(c); c.classList.add('yes'); done(); }); }); return; }
+      const blanks=cards.filter(c=>c.querySelector('rect').hasAttribute('stroke-dasharray')), target=blanks.find(c=>seqVal(SC.vals,+c.dataset.si)===+o.answer)||blanks[0];
+      target.classList.add('xseqpick'); let over=false;
+      o.options.forEach(v=>{ const b=hel('button','xpl-opt xtray',String(v)); const put=()=>{ if(over) return; over=true; seqFill(target,String(v)); b.classList.add('used','yes'); askRow.querySelectorAll('button').forEach(x=>x.disabled=true); done(); };
+        b.addEventListener('click',()=>{ if(g!==X.gen||over) return; if(String(v)!==String(o.answer)) return seqShake(b); put(); });
+        if(typeof cardDrag==='function') cardDrag(b,String(v),()=>blanks,t=>{ if(g!==X.gen||over) return; if(t===target&&String(v)===String(o.answer)) put(); else seqShake(b); },()=>g===X.gen&&!over);
+        askRow.append(b); }); });
+  }
+  /* put the cards in order: the cards stay on the stage; the child DRAGS (or taps) each one into its place in the row of boxes under it (o.chunks = the right order) */
+  function seqOrder(o,g){
+    const ch=o.chunks, cards=[...Lbg.querySelectorAll('.xseq')], txt=c=>c.querySelector('text').textContent; askRow.innerHTML=''; cap.classList.add('asking');
+    const row=hel('div','xslots'); if(data.lang==='ar') row.dir='rtl'; const slots=ch.map(()=>{ const s=hel('div','xslot'); row.append(s); return s; }); askRow.append(row);
+    return new Promise((res,rej)=>{ X.rejAsk=rej; let n=0;
+      const place=(c,s)=>{ s.textContent=txt(c); s.classList.add('got'); c.classList.add('used'); c.classList.remove('xseqpick'); if(typeof blip==='function') blip(560+n*60,.05); n++;
+        if(n===ch.length){ X.rejAsk=null; setTimeout(()=>{ if(g!==X.gen) return; askRow.innerHTML=''; cap.classList.remove('asking'); res(); },900); } };
+      cards.forEach(c=>{ c.classList.add('xseqpick'); const v=txt(c);
+        c.addEventListener('click',()=>{ if(g!==X.gen||c.classList.contains('used')) return; const i=slots.findIndex((s,k)=>ch[k]===v&&!s.classList.contains('got')); if(i<0) return seqShake(c); const first=slots.findIndex(s=>!s.classList.contains('got')); if(i!==first) return seqShake(c); place(c,slots[i]); });
+        if(typeof cardDrag==='function') cardDrag(c,v,()=>slots.filter(s=>!s.classList.contains('got')),s=>{ if(g!==X.gen||c.classList.contains('used')) return; const i=slots.indexOf(s); if(ch[i]===v) place(c,s); else seqShake(c); },()=>g===X.gen); });
+    }).then(()=>live(g));
+  }
   function ask(o){
     const g=X.gen; askRow.innerHTML=''; cap.classList.add('asking');
     if(X.fast){ cap.classList.remove('asking'); return lit(o.to,o.color,o.answer); }
+    if(SC&&SC.seq) return seqAsk(o,g);   // number strips / two cards to compare: the cards themselves are the answer places (no second row of the same numbers)
     return new Promise((res,rej)=>{
       o.options.forEach(v=>{ const b=/\D/.test(String(v))?xChip(v,'xans'):hel('button','xpl-opt',String(v)); b.addEventListener('click',async()=>{
         if(g!==X.gen) return; if(v!==o.answer){ b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); if(opt.wrong) opt.wrong(); return; }
@@ -5426,6 +5494,7 @@ function mount(root, data, opt){
     const g=X.gen, ch=o.chunks, cols=o.colors||[], snd=o.audios||[];
     const put=k=>{ const ws=words(ch[k],cols[k]); if(/[.?!]$/.test(ch[k])&&k<ch.length-1&&/^[A-Z]/.test(ch[k+1])) line.append(hel('br')); return ws; };   // a chosen piece is WRITTEN on the line like normal text
     if(X.fast){ ch.forEach((_,k)=>put(k)); return Promise.resolve(); }
+    if(SC&&SC.seq&&SC.plain) return seqOrder(o,g);   // cards on the stage -> drag each into its place
     askRow.innerHTML=''; cap.classList.add('asking','built');
     let mix=ch.map((_,k)=>k); for(let t=0;t<30;t++){ mix.sort(()=>Math.random()-.5); if(mix.some((v,k)=>v!==k)) break; }
     return new Promise((res,rej)=>{ let next=0; X.rejAsk=rej;
@@ -5478,6 +5547,28 @@ function mount(root, data, opt){
       hands.forEach(([e,w])=>{ if(e) e.setAttribute('stroke-width',w*(1+.9*g)); });
       ts.forEach(t=>{ const x=+t.dataset.x,y=+t.dataset.y-13, z=1+.55*g; t.setAttribute('transform',`translate(${x} ${y}) scale(${z}) translate(${-x} ${-y})`); });
       if(v>=1){ hands.forEach(([e,w])=>e&&e.setAttribute('stroke-width',w)); ts.forEach(t=>t.removeAttribute('transform')); } }); }
+  /* SPLIT = the book's number tree (7-5 "Keep 10, then ..."): {split:{n:"11", a:"10", b:"1"}} writes n, draws two branches and the two parts under it (the ten green, the rest orange; Arabic: the ten is on the RIGHT like the book).
+     {note:"Keep 10, then add 1 and 4"} = the book's dotted note box beside the tree. Both are written in the caption line, never over the picture. */
+  async function split(o){ cap.classList.add('built'); const R=data.lang==='ar';
+    const t=hel('span','xsplit'); if(R) t.dir='rtl';
+    t.innerHTML=`<span class="xs-top xs-c">${o.n}</span><svg class="xs-br" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 L20 36 M50 0 L80 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span class="xs-parts"><span class="xs-c xs-a">${o.a}</span><span class="xs-c xs-b">${o.b}</span></span>`;
+    t.style.opacity=0; line.append(t,' '); fitCap(); await tween(420,p=>t.style.opacity=p); }
+  async function note(txt){ cap.classList.add('built'); const n=hel('span','xnote'); n.textContent=txt; n.style.opacity=0; line.append(n,' '); fitCap(); await tween(350,p=>n.style.opacity=p); }
+  /* EXPR = the book's way of calculating three or more numbers (9-1, 9-2, 9-3): the WHOLE sum is written ONCE on one line; {expr:["8","− 1","− 2"]} (more later: {expr:{add:["= 5"]}});
+     {brace:{a:0,b:1,r:"7"}} puts a bracket under tokens a..b with their result written under it (r:"?" = an empty box the child fills, then {brace:{fill:"7"}}). Each new bracket sits one row lower (never repeated stacked sums). */
+  let EX=null;
+  async function expr(o){ cap.classList.add('built'); if(Array.isArray(o)) o={t:o};
+    if(o.t){ const e=hel('span','xexpr'); if(data.lang==='ar') e.dir='rtl'; e.dataset.lv='0'; EX=e; e.style.opacity=0;
+      o.t.forEach(t=>{ const c=hel('span','xs-c xe-t'); c.textContent=t; e.append(c); });
+      (o.more||[]).concat(['= 00']).forEach(t=>{ const c=hel('span','xs-c xe-ph'); c.textContent=t; e.append(c); });   // hidden places for what comes later, so the line is sized once and never moves
+      line.append(e,' '); let k=1.05; while(k>.5&&e.offsetWidth>line.clientWidth-6){ k-=.05; e.style.setProperty('--xek',k.toFixed(2)); } fitCap(); await tween(380,p=>e.style.opacity=p); return; }
+    if(!EX) return; const cs=(o.add||[]).map(t=>{ const c=EX.querySelector('.xe-ph'); if(!c) return null; c.textContent=t; c.classList.remove('xe-ph'); c.classList.add('xe-t'); c.style.opacity=0; return c; }).filter(Boolean); await tween(320,p=>cs.forEach(c=>c.style.opacity=p)); }
+  async function brace(o){ if(!EX) return; const e=EX;
+    if(o.fill!=null){ const r=[...e.querySelectorAll('.xe-r.xe-q')].pop(); if(!r) return; r.textContent=o.fill; r.classList.remove('xe-q'); await tween(300,p=>r.style.transform=`scale(${1+.25*Math.sin(p*Math.PI)})`); r.style.transform=''; return; }
+    const t=[...e.querySelectorAll('.xe-t')], A=t[o.a], B=t[o.b]; if(!A||!B) return; const lv=+e.dataset.lv; e.dataset.lv=lv+1;
+    const x0=Math.min(A.offsetLeft,B.offsetLeft), x1=Math.max(A.offsetLeft+A.offsetWidth,B.offsetLeft+B.offsetWidth), top=t[0].offsetTop+t[0].offsetHeight+lv*2.15*parseFloat(getComputedStyle(e).fontSize);
+    const br=hel('span','xe-br'); br.style.cssText=`left:${x0}px;width:${x1-x0}px;top:${top}px`; const r=hel('span','xs-c xe-r'+(o.r==='?'?' xe-q':'')); r.textContent=o.r==='?'?'?':o.r; r.style.cssText=`left:${(x0+x1)/2}px;top:${top+.5*parseFloat(getComputedStyle(e).fontSize)}px`;
+    br.style.opacity=0; r.style.opacity=0; e.append(br,r); e.style.paddingBottom=(lv+1)*2.15+'em'; fitCap(); await tween(420,p=>{ br.style.opacity=p; r.style.opacity=p; }); }
   async function act(d){
     if(d.scene) return scene(d.scene,d.actors,d);
     if(d.move) return move(d.move,d.ms);
@@ -5494,6 +5585,10 @@ function mount(root, data, opt){
     if(d.count) return count(d.count,d.start,d.color,d.pts,d.keep,d.r,d.out);
     if(d.hold) return hold(d.hold,d.on,d.color);
     if(d.ring) return ring(d.ring,d.color,d.id,d.box,d.pts,d.r);
+    if(d.expr) return expr(d.expr);
+    if(d.brace) return brace(d.brace);
+    if(d.split) return split(d.split);
+    if(d.note!=null) return note(d.note);
     if(d.add!=null) return add(d.add,d.color,d.card,d.big,d.pop);
     if(d.line) return d.line==='break'?line.append(hel('br')):(line.innerHTML='',cap.classList.remove('built'));
     if(d.unring) return unring(d.unring);
@@ -5513,11 +5608,14 @@ function mount(root, data, opt){
     if(d.order) return order(d.order);
     if(d.bondset) return bondSet(d.bondset);
     if(d.seqset) return seqSet(d.seqset);
+    if(d.res) return resBox(d.res);
     if(d.reveal) return reveal(d.reveal);
     if(d.cheer) return cheer();
     if(d.wait) return wait(d.wait);
   }
   /* the writing zone never overflows: if the text is too long for the (now bigger) letters, they shrink step by step until it fits */
+  /* the book's ANSWER BOX under the number sentence (Ahmed 2026-12-21, Warm Up "Write the number of hidden blocks"): an empty square appears on its own line, then the result is written into it (d.res = "10") */
+  async function resBox(v){ cap.classList.add('built'); line.append(hel('br')); const b=hel('span','xtw xresbox'); line.append(b); fitCap(); await wait(500); b.textContent=v; b.classList.add('xpop'); fitCap(); await wait(400); }
   function fitCap(){ cap.style.removeProperty('--xk'); let k=1; while(k>.45&&cap.scrollHeight>cap.clientHeight+2){ k-=.07; cap.style.setProperty('--xk',k.toFixed(2)); } }
   async function beat(b){
     if(b.say!=null){ capT.textContent=data.caption===false?'':b.say; cap.classList.toggle('empty',data.caption===false||!b.say); fitCap(); }   // caption:false = the spoken words are NOT written, only important things (Ahmed 2026-11-12)
@@ -5556,7 +5654,7 @@ function mount(root, data, opt){
     }catch(e){ if(e!==STOP) console.error(e); }
   }
   // phone held upright: the scene's sides are empty sky/grass, so show its middle bigger
-  function fit(){ root.classList.toggle('xar',!!PIC&&!root.classList.contains('xwide')&&!root.classList.contains('xtall')); root.style.setProperty('--xar',(1000/VH).toFixed(4)); const r=stageEl.getBoundingClientRect(); if(!r.height) return; svg.setAttribute('viewBox',PIC||r.width/r.height>=1.2?`0 0 ${W} ${VH}`:`185 0 630 ${H}`); }
+  function fit(){ root.classList.toggle('xseq',!!(SC&&SC.seq)); root.classList.toggle('xar',!!PIC&&!root.classList.contains('xwide')&&!root.classList.contains('xtall')); root.style.setProperty('--xar',(1000/VH).toFixed(4)); const r=stageEl.getBoundingClientRect(); if(!r.height) return; svg.setAttribute('viewBox',PIC||r.width/r.height>=1.2?`0 0 ${W} ${VH}`:`185 0 630 ${H}`); }
   if(window.ResizeObserver) new ResizeObserver(fit).observe(stageEl); fit();
   return { play:play1, show, stop:halt, playing:()=>X.playing };
 }
