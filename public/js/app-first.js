@@ -1,4 +1,4 @@
-const APP_BUILD='12ddedef25';
+const APP_BUILD='485d5a0183';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -1287,14 +1287,40 @@ async function puToggle(){
   if(puIOS()&&!puStandalone()) return message('🔔',T.ios);   // iOS only allows it from the Home Screen app
   if(PUSH.sub){ const e=PUSH.sub.endpoint; try{ await PUSH.sub.unsubscribe(); }catch(x){} PUSH.sub=null; apiCall('/push/unsub',{endpoint:e}); puPaint(); return; }
   if(Notification.permission==='denied') return message('🔔',T.denied);
+  let step='الإذن';
   try{
-    const perm=await Notification.requestPermission(); if(perm!=='granted') return puPaint();   // asked only now, after a tap
-    const k=await apiCall('/push/key'); if(!k||!k.key) throw 0;
-    const s=await (await puReg()).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puKey(k.key)});
-    const r=await apiCall('/push/sub',{endpoint:s.endpoint}); if(!r||!r.ok) throw 0;
+    const perm=await Notification.requestPermission(); if(perm!=='granted'){ puPaint(); return message('🔔','الإذن = '+perm+': الإشعارات ما اتفعلتش'); }   // asked only now, after a tap
+    step='مفتاح السيرفر'; const k=await apiCall('/push/key'); if(!k||!k.key) throw new Error('السيرفر ما ردّش أو مفتاح الإشعارات مش متضبط');
+    step='تجهيز الـ service worker'; const reg=await Promise.race([puReg(),new Promise((_,no)=>setTimeout(()=>no(new Error('الـ service worker مش جاهز بعد ١٠ ثواني: اقفلي التطبيق وافتحيه تاني')),10000))]);
+    step='الاشتراك عند Apple/Google'; const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puKey(k.key)});
+    step='حفظ الجهاز على السيرفر'; const r=await apiCall('/push/sub',{endpoint:s.endpoint}); if(!r||!r.ok) throw new Error('السيرفر رفض حفظ الجهاز'+(r&&r.error?' ('+r.error+')':''));
     PUSH.sub=s; puPaint();
-  }catch(e){ message('🔔',T.fail); }
+  }catch(e){ message('🔔',T.fail+'\n('+step+': '+String(e&&e.message||e).slice(0,100)+')'); }
 }
+/* «جرّبي إشعار على الجهاز ده» (2026-12-22): shows the REAL state step by step (permission, worker, subscription, saved on the server, what Apple/Google answer to a test push) and renews a dead subscription by itself.
+   Needed because the switch could look on while the server held no device (or a device that Apple no longer accepts). Returns the lines to show. */
+async function puSelfTest(say){
+  const L=[], add=t=>{ L.push(t); if(say) say(L.join('\n')); };
+  try{
+    if(typeof Notification==='undefined'||!('PushManager' in window)) return add('✘ الجهاز/المتصفح ده مش بيدعم الإشعارات (على الآيفون لازم من أيقونة الشاشة الرئيسية)'),L;
+    add('١) إذن الإشعارات: '+Notification.permission); if(Notification.permission!=='granted') return add('✘ الإذن مش «granted»: فعّلي المفتاح الأول'),L;
+    const k=await apiCall('/push/key'); if(!k||!k.key) return add('✘ السيرفر ما ردّش أو مفتاح الإشعارات مش متضبط عليه'),L; add('٢) السيرفر رد بمفتاح الإشعارات ✔');
+    const reg=await Promise.race([puReg(),new Promise((_,no)=>setTimeout(()=>no(new Error('الـ service worker مش جاهز بعد ١٠ ثواني')),10000))]); add('٣) الـ service worker شغّال ✔');
+    const want=puKey(k.key); let sub=await reg.pushManager.getSubscription();
+    const same=s=>{ const c=s&&s.options&&s.options.applicationServerKey; return !!c&&new Uint8Array(c).length===want.length&&new Uint8Array(c).every((v,i)=>v===want[i]); };
+    const fresh=async why=>{ try{ if(sub) await sub.unsubscribe(); }catch(x){} sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:want}); add('↻ اشتراك جديد اتعمل ('+why+')'); };
+    if(!sub) await fresh('مكانش فيه اشتراك على الجهاز رغم إن المفتاح أخضر'); else if(!same(sub)) await fresh('الاشتراك القديم بمفتاح مختلف'); else add('٤) اشتراك الجهاز موجود ومطابق لمفتاح السيرفر ✔');
+    PUSH.sub=sub;
+    const save=async()=>{ const r=await apiCall('/push/sub',{endpoint:sub.endpoint}); return r&&r.ok; };
+    if(!await save()) return add('✘ السيرفر رفض/ما حفظش الجهاز (/push/sub)'),L; add('٥) الجهاز اتحفظ على السيرفر ✔');
+    let t=await apiCall('/push/selftest',{endpoint:sub.endpoint}); if(!t) return add('✘ السيرفر ما ردّش على التجربة'),L; if(!t.keys) return add('✘ مفاتيح VAPID مش متضبطة على السيرفر'),L;
+    if(!t.stored){ await save(); }
+    if([400,401,403,404,410].includes(t.status)){ add('٦) '+t.host+' ردّ '+t.status+(t.text?' ('+t.text+')':'')+' → بنجدّد الاشتراك'); await fresh('رد '+t.status); if(!await save()) return add('✘ مش قادر يحفظ الجهاز الجديد'),L; t=await apiCall('/push/selftest',{endpoint:sub.endpoint})||{status:0}; }
+    if(t.status>=200&&t.status<300) add('✔ '+t.host+' قبل الإشعار (رد '+t.status+'): المفروض يظهر على الموبايل خلال ثواني. لو ما ظهرش: إعدادات الآيفون ← الإشعارات ← التطبيق، وتأكدي إن «السماح بالإشعارات» شغّال.');
+    else add('✘ '+t.host+' ردّ '+t.status+(t.text?' ('+t.text+')':'')+(t.status===0?' (مفيش رد)':''));
+    puPaint();
+  }catch(e){ add('✘ خطأ: '+String(e&&e.name||'')+' — '+String(e&&e.message||e).slice(0,140)); }
+  return L; }
 /* the bell on the home page (Ahmed 2026-11-17): shows the unread count and opens the notifications page (js/subs.js); it is there even when device notifications are not possible.
    The on / off switch moved into that page. */
 function puBadge(){ const b=$('#pushBtn'); if(!b) return; const n=typeof subNews==='function'?subNews().length:0; let d=$('.pushdot',b);
@@ -1317,7 +1343,7 @@ async function puInit(){
   const b=document.createElement('button'); b.id='pushBtn'; b.className='pushbtn rb'; b.type='button'; b.setAttribute('aria-label','الإشعارات');
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg>';
   b.addEventListener('click',()=>{ if(typeof notifsPage==='function') notifsPage(); }); $('#subjects').appendChild(b);
-  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub) apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); } }   // links an already-subscribed device to the signed-in account (targeted notices)
+  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub){ const r=await apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); PUSH.saved=!!(r&&r.ok); } } }   // links an already-subscribed device to the signed-in account (targeted notices)
   pmFetch();
 }
 /* THE MESSAGES in the notifications page (2026-12-08): the messages the admin sent (with their picture, if any) are listed in the app too, so a picture that the phone's
@@ -1942,7 +1968,8 @@ function notifPushRow(o){ const box=$('.nf-push',o); if(!box) return;
   const perm=typeof Notification!=='undefined'?Notification.permission:'default', on=!!PUSH.sub&&perm==='granted', first=!PUSH.sub&&perm==='default';
   box.hidden=false;
   box.innerHTML=first?`<span class="nf-ask-t">خلّي الإشعارات توصلك على الجهاز حتى لو التطبيق مقفول</span><button class="pill green nf-ask" type="button">فعّل الإشعارات</button>`
-    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>`;
+    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>${on?'<button class="pill yellow nf-test" type="button">جرّبي إشعار على الجهاز ده</button><p class="nf-testout" hidden style="white-space:pre-line;font-size:13px;line-height:1.8;margin:8px 0 0"></p>':''}`;
+  { const tb=$('.nf-test',box); if(tb) tb.addEventListener('click',async()=>{ const out=$('.nf-testout',box); tb.disabled=true; out.hidden=false; out.textContent='بنفحص…'; await puSelfTest(x=>{ out.textContent=x; }); tb.disabled=false; }); }
   const go=async()=>{ await puToggle(); notifPushRow(o); };
   const a=$('.nf-ask',box), w=$('.nf-sw',box); if(a) a.addEventListener('click',go); if(w) w.addEventListener('click',e=>{ e.preventDefault(); go(); }); }
 function notifsOpen(){ const on=subIsOn();

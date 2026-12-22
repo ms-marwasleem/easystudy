@@ -607,7 +607,12 @@ setInterval(nbRefresh,60000); document.addEventListener('visibilitychange',()=>{
 const apIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const apStand=navigator.standalone===true||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
 const apKey=k=>{ const p='='.repeat((4-k.length%4)%4), r=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r,c=>c.charCodeAt(0)); };
-async function apReg(){ return navigator.serviceWorker.register('admin/sw-admin.js',{scope:'/admin/'}).then(()=>navigator.serviceWorker.getRegistration('/admin/')).then(async r=>{ await navigator.serviceWorker.ready; return r; }); }
+// NOTE (2026-12-22 root cause): navigator.serviceWorker.ready never resolves here, because scope /admin/ does NOT cover the page /admin.html and no other worker controls it: the button hung silently. So we wait on the registration's own worker, with a time limit.
+async function apReg(){ const reg=await navigator.serviceWorker.register('admin/sw-admin.js',{scope:'/admin/'}); if(reg.active) return reg;
+  const w=reg.installing||reg.waiting; if(!w) throw new Error('الـ worker مش موجود بعد التسجيل');
+  await new Promise((ok,no)=>{ const t=setTimeout(()=>no(new Error('الـ worker ما اشتغلش خلال ١٠ ثواني (الحالة: '+w.state+')')),10000); const chk=()=>{ if(w.state==='activated'){ clearTimeout(t); ok(); } else if(w.state==='redundant'){ clearTimeout(t); no(new Error('الـ worker اتلغى')); } }; w.addEventListener('statechange',chk); chk(); });
+  return reg; }
+const apLog=t=>{ const o=$('#ap-testout'); if(o){ o.hidden=false; o.textContent=t; } };
 async function apState(){
   const st=$('#ap-st'), b=$('#ap-btn'); if(!st) return;
   if(!('serviceWorker' in navigator)||!('PushManager' in window)&&!apIOS){ st.textContent='المتصفح ده مش بيدعم الإشعارات'; b.hidden=true; return; }
@@ -622,16 +627,16 @@ $('#ap-btn').addEventListener('click',async()=>{
     if(b.dataset.on){ step='وقف'; const reg=await apReg(), cur=await reg.pushManager.getSubscription(); if(cur){ await apiPost('/admin/push/sub-admin',{endpoint:cur.endpoint,off:1}); await cur.unsubscribe(); } toast('اتوقفت'); }
     else{
       // iOS shows the permission prompt ONLY when it is asked straight from the tap: so this is the very first thing, before any await
-      step='الإذن'; if(typeof Notification==='undefined') return toast('الجهاز ده مش بيدعم الإشعارات هنا: افتحي الداشبورد من أيقونة الشاشة الرئيسية');
+      apLog('الخطوة ١: الإذن…'); step='الإذن'; if(typeof Notification==='undefined') return toast('الجهاز ده مش بيدعم الإشعارات هنا: افتحي الداشبورد من أيقونة الشاشة الرئيسية');
       const perm=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
       if(perm==='denied') return toast('الإشعارات متقفلة: إعدادات الآيفون ← الإشعارات ← Admin ← اسمحي بالإشعارات');
       if(perm!=='granted') return toast('ما وافقتيش على الإذن');
-      step='تسجيل الخدمة'; const reg=await apReg();
-      step='مفتاح السيرفر'; const k=await post('/push/key'); if(!k||!k.key) return toast('السيرفر مش جاهز للإشعارات لسه');
-      step='الاشتراك'; const cur=await reg.pushManager.getSubscription(), s=cur||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:apKey(k.key)});
-      step='حفظ الجهاز'; const r=await apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); toast(r&&r.ok?'اتفعّلت':'ما اتفعلتش، اتأكدي من كلمة السر');
+      apLog('الخطوة ٢: إذن الإشعارات = '+perm+'. تسجيل الـ service worker…'); step='تسجيل الخدمة'; const reg=await apReg();
+      apLog('الخطوة ٣: الـ worker اشتغل. بنجيب مفتاح السيرفر…'); step='مفتاح السيرفر'; const k=await post('/push/key'); if(!k||!k.key){ apLog('فشل عند «مفتاح السيرفر»: السيرفر ما ردّش أو مفتاح VAPID مش متضبط'); return; }
+      apLog('الخطوة ٤: بنشترك عند Apple…'); step='الاشتراك'; const cur=await reg.pushManager.getSubscription(), s=cur||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:apKey(k.key)});
+      apLog('الخطوة ٥: الاشتراك تم ('+new URL(s.endpoint).host+'). بنحفظ الجهاز على السيرفر…'); step='حفظ الجهاز'; const r=await apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); if(r&&r.ok){ apLog('✔ اتفعّلت: الجهاز اتسجّل على السيرفر. دوسي «جرّبي إشعار الأدمن دلوقتي».'); toast('اتفعّلت'); } else apLog('فشل عند «حفظ الجهاز»: السيرفر رفض الطلب (كلمة السر/الدخول؟)');
     }
-  }catch(e){ toast('ما اتفعلتش ('+step+'): '+String(e&&e.message||e).slice(0,80)); }
+  }catch(e){ apLog('فشل عند «'+step+'»: '+String(e&&e.name||'')+' — '+String(e&&e.message||e).slice(0,160)); toast('ما اتفعلتش ('+step+')'); }
   finally{ b.disabled=false; apState(); } });
 $('#ap-test').addEventListener('click',async()=>{ const b=$('#ap-test'), o=$('#ap-testout'); b.disabled=true; o.hidden=false; o.textContent='بنبعت…';
   try{ const r=await apiPost('/admin/push/test',{}); if(!r){ o.textContent='السيرفر ما ردّش: اتأكدي من الإنترنت وكلمة السر'; return; }

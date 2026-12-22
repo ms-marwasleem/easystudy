@@ -836,6 +836,15 @@ async function pushImg(env, id) {
   const bin = atob(r.img), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return new Response(u, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*' } });
 }
+// «جرّبي إشعار على الجهاز ده» (2026-12-22): from the app's notifications page. Pushes ONE empty push to THIS device's own endpoint (the endpoint is the device's secret) and answers what Apple/Google said
+// and whether the server holds the device. Never deletes anything: a 404/410 is only reported, the app then renews its subscription itself.
+async function pushSelfTest(req, env) {
+  const b = await body(req), e = b && clip(b.endpoint, 1000); if (!e || !ENDPOINT.test(e)) return ERR('bad-body');
+  const K = vk(env); if (!K.pub || !K.priv) return J({ ok: true, keys: false });
+  const row = await env.DB.prepare('SELECT 1 x FROM push_subs WHERE endpoint=? AND app=?').bind(e, appOf(env)).first();
+  let st = 0, txt = ''; try { const r = await fetch(e, { method: 'POST', headers: { Authorization: await vapidHeader(env, e, ''), TTL: '60', Urgency: 'high', 'Content-Length': '0' }, signal: AbortSignal.timeout(8000) }); st = r.status; if (st >= 300) txt = (await r.text().catch(() => '')).slice(0, 80); } catch (x) { txt = String(x && x.message || x).slice(0, 80); }
+  return J({ ok: true, keys: true, stored: !!row, status: st, text: txt, host: new URL(e).host, app: appOf(env), key: K.pub });
+}
 async function adminPush(env) {
   const subs = (await env.DB.prepare('SELECT COUNT(*) n FROM push_subs WHERE app=?').bind(appOf(env)).first()).n;
   const msgs = (await env.DB.prepare("SELECT id,at,title,body,url,sent,gone,img<>'' AS im FROM push_msgs WHERE app=? ORDER BY id DESC LIMIT 30").bind(appOf(env)).all()).results;
@@ -1116,6 +1125,7 @@ export default {
       if (path === '/api/report' && m === 'POST') return await reportIn(req, env, ip);
       if (path === '/api/track' && m === 'POST') return await trackIn(req, env, ip);
       if (path === '/api/school-codes/has' && m === 'GET') return await schoolCodesHas(env, url);
+      if (path === '/api/push/selftest' && m === 'POST') return await pushSelfTest(req, env);
       if (path === '/api/push/key' && m === 'GET') return J({ ok: true, key: env.VAPID_PUBLIC || '' });
       if (path === '/api/push/latest' && m === 'GET') {   // ?e=<this device's endpoint>: a notice written for ONE parent (report resolved) is read first, once; else the newest broadcast
         const e = clip(url.searchParams.get('e'), 1000);
