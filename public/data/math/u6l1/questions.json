@@ -1086,6 +1086,75 @@
    "taskAudio": "q/task-bk-shapes.mp3",
    "book": "booklet",
    "ex": 2
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "Count each kind of fruit. Then answer.",
+   "items": [
+    {
+     "stem": "Which fruit has the most?",
+     "options": [
+      "apples",
+      "bananas",
+      "oranges"
+     ],
+     "answer": 2,
+     "word": "Which fruit has the most?",
+     "pics": [
+      "../../math/charts/fruit-a.svg"
+     ],
+     "ask": "Which fruit has the most?",
+     "noStem": true
+    },
+    {
+     "stem": "Which fruit has the least?",
+     "options": [
+      "bananas",
+      "pears",
+      "apples"
+     ],
+     "answer": 0,
+     "word": "Which fruit has the least?",
+     "pics": [
+      "../../math/charts/fruit-a.svg"
+     ],
+     "ask": "Which fruit has the least?",
+     "noStem": true
+    },
+    {
+     "stem": "How many apples are there?",
+     "options": [
+      "4",
+      "5",
+      "6"
+     ],
+     "answer": 1,
+     "word": "How many apples are there?",
+     "pics": [
+      "../../math/charts/fruit-a.svg"
+     ],
+     "ask": "How many apples are there?",
+     "noStem": true
+    },
+    {
+     "stem": "Which fruit has 2 more than bananas?",
+     "options": [
+      "apples",
+      "pears",
+      "oranges"
+     ],
+     "answer": 0,
+     "word": "Which fruit has 2 more than bananas?",
+     "pics": [
+      "../../math/charts/fruit-a.svg"
+     ],
+     "ask": "Which fruit has 2 more than bananas?",
+     "noStem": true
+    }
+   ]
   }
  ]
 }

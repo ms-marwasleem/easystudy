@@ -606,6 +606,60 @@
     }
    ],
    "book": "booklet"
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "Count each kind of vehicle. Then answer.",
+   "items": [
+    {
+     "stem": "Which two have the same number?",
+     "options": [
+      "cars and buses",
+      "cars and bikes",
+      "bikes and buses"
+     ],
+     "answer": 0,
+     "word": "Which two have the same number?",
+     "pics": [
+      "../../math/charts/vehicles-b.svg"
+     ],
+     "ask": "Which two have the same number?",
+     "noStem": true
+    },
+    {
+     "stem": "Which has the most?",
+     "options": [
+      "cars",
+      "bikes",
+      "buses"
+     ],
+     "answer": 1,
+     "word": "Which has the most?",
+     "pics": [
+      "../../math/charts/vehicles-b.svg"
+     ],
+     "ask": "Which has the most?",
+     "noStem": true
+    },
+    {
+     "stem": "How many more bikes than cars?",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "answer": 1,
+     "word": "How many more bikes than cars?",
+     "pics": [
+      "../../math/charts/vehicles-b.svg"
+     ],
+     "ask": "How many more bikes than cars?",
+     "noStem": true
+    }
+   ]
   }
  ]
 }

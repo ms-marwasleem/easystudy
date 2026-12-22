@@ -138,9 +138,4 @@ body.kb-open .overlay>.popup,body.kb-open .overlay>.tlcard,body.kb-open .overlay
 #levelUp .btns .pill,#ewDone .btns .pill{flex:1 1 0;min-height:3rem;min-width:0;padding-inline:.4rem;display:flex;align-items:center;justify-content:center;gap:.3em;white-space:nowrap;font-size:min(var(--fs-pill,1.1rem),4.6vw)}
 body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
 
-/* PORTRAIT ONLY on phones and tablets (Ahmed 2026-12-17; manifest orientation:portrait covers installed Android; iOS ignores it, so a full-screen overlay asks to turn the device).
-   Touch-only devices (no mouse/hover) in landscape: computers and laptops (fine pointer) are never locked. Screen only, so printing/paper exams are untouched. */
-@media screen and (orientation:landscape) and (pointer:coarse) and (hover:none){
-  html::after{content:var(--rot-msg);white-space:pre;position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;text-align:center;
-    background:var(--pa);color:var(--c-white);font-family:var(--f-login);font-weight:var(--fw-login);font-size:var(--fs-1p5rem);line-height:1.8;direction:rtl}
-}
+/* PORTRAIT ALWAYS (2026-12-22): no overlay any more. A touch device in landscape opens rot.html, which holds the app in a portrait-sized frame turned to the device (js/rotshell.js, js/rot.js). */

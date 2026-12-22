@@ -1,1 +1,296 @@
-{"sets": [{"type": "mad", "ex": 1, "page": 141, "book": "booklet", "task": "اسْحَبْ حَرْفَ الْمَدِّ وَالْحَرْفَ الْمَمْدُودَ إِلَى مَكَانِهِمَا", "taskAudio": "q/task-mad.mp3", "hint": "اسحب حرف المد، ثم الحرف الممدود", "labels": ["حَرْفُ الْمَدِّ", "الْحَرْفُ الْمَمْدُودُ"], "items": [{"word": "طَبِيب", "pic": "../../pics/doctor-m.png", "mad": 2, "mm": 1}, {"word": "طَوِيل", "pic": "../../pics/tall-man.png", "mad": 2, "mm": 1}, {"word": "عَجِيب", "pic": "../../pics/amazing.jpg", "mad": 2, "mm": 1}, {"word": "نَخِيل", "pic": "../../pics/palm.png", "mad": 2, "mm": 1}, {"word": "ثِيرَان", "pic": "../../pics/bulls-fight.jpg", "mad": 1, "mm": 0}]}, {"type": "mad", "ex": 1, "page": 142, "book": "booklet", "task": "اسْحَبْ حَرْفَ الْمَدِّ وَالْحَرْفَ الْمَمْدُودَ إِلَى مَكَانِهِمَا", "taskAudio": "q/task-mad.mp3", "hint": "اسحب حرف المد، ثم الحرف الممدود", "labels": ["حَرْفُ الْمَدِّ", "الْحَرْفُ الْمَمْدُودُ"], "items": [{"word": "تِين", "pic": "../../pics/fig.png", "mad": 1, "mm": 0}, {"word": "أَبِي", "pic": "../../pics/fam-dad.jpg", "mad": 2, "mm": 1}, {"word": "طَرِيق", "pic": "../../pics/road.png", "mad": 2, "mm": 1}, {"word": "ثَقِيل", "pic": "../../pics/heavy-man.png", "mad": 2, "mm": 1}, {"word": "كَبِير", "pic": "../../pics/box.png", "mad": 2, "mm": 1}, {"word": "أُخْتِي", "pic": "../../pics/sisters.png", "mad": 3, "mm": 2}, {"word": "سَعِيد", "pic": "../../pics/smiley.png", "mad": 2, "mm": 1}, {"word": "صَغِير", "pic": "../../pics/boy-waving.png", "mad": 2, "mm": 1}, {"word": "أَمِير", "pic": "../../pics/prince.png", "mad": 2, "mm": 1}, {"word": "عَصِير", "pic": "../../pics/juice.png", "mad": 2, "mm": 1}, {"word": "مَرِيض", "pic": "../../pics/sickchild.png", "mad": 2, "mm": 1}, {"word": "حَلِيب", "pic": "../../pics/milk.png", "mad": 2, "mm": 1}]}]}
+{
+ "sets": [
+  {
+   "type": "mad",
+   "ex": 1,
+   "page": 141,
+   "book": "booklet",
+   "task": "اسْحَبْ حَرْفَ الْمَدِّ وَالْحَرْفَ الْمَمْدُودَ إِلَى مَكَانِهِمَا",
+   "taskAudio": "q/task-mad.mp3",
+   "hint": "اسحب حرف المد، ثم الحرف الممدود",
+   "labels": [
+    "حَرْفُ الْمَدِّ",
+    "الْحَرْفُ الْمَمْدُودُ"
+   ],
+   "items": [
+    {
+     "word": "طَبِيب",
+     "pic": "../../pics/doctor-m.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "طَوِيل",
+     "pic": "../../pics/tall-man.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "عَجِيب",
+     "pic": "../../pics/amazing.jpg",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "نَخِيل",
+     "pic": "../../pics/palm.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "ثِيرَان",
+     "pic": "../../pics/bulls-fight.jpg",
+     "mad": 1,
+     "mm": 0
+    }
+   ]
+  },
+  {
+   "type": "mad",
+   "ex": 1,
+   "page": 142,
+   "book": "booklet",
+   "task": "اسْحَبْ حَرْفَ الْمَدِّ وَالْحَرْفَ الْمَمْدُودَ إِلَى مَكَانِهِمَا",
+   "taskAudio": "q/task-mad.mp3",
+   "hint": "اسحب حرف المد، ثم الحرف الممدود",
+   "labels": [
+    "حَرْفُ الْمَدِّ",
+    "الْحَرْفُ الْمَمْدُودُ"
+   ],
+   "items": [
+    {
+     "word": "تِين",
+     "pic": "../../pics/fig.png",
+     "mad": 1,
+     "mm": 0
+    },
+    {
+     "word": "أَبِي",
+     "pic": "../../pics/fam-dad.jpg",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "طَرِيق",
+     "pic": "../../pics/road.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "ثَقِيل",
+     "pic": "../../pics/heavy-man.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "كَبِير",
+     "pic": "../../pics/box.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "أُخْتِي",
+     "pic": "../../pics/sisters.png",
+     "mad": 3,
+     "mm": 2
+    },
+    {
+     "word": "سَعِيد",
+     "pic": "../../pics/smiley.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "صَغِير",
+     "pic": "../../pics/boy-waving.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "أَمِير",
+     "pic": "../../pics/prince.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "عَصِير",
+     "pic": "../../pics/juice.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "مَرِيض",
+     "pic": "../../pics/sickchild.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "حَلِيب",
+     "pic": "../../pics/milk.png",
+     "mad": 2,
+     "mm": 1
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "ex": 11,
+   "book": "school",
+   "testOnly": true,
+   "hint": "اختار الإجابة الصح",
+   "task": "هَلْ فِي الْكَلِمَةِ مَدٌّ بِالْيَاءِ؟",
+   "items": [
+    {
+     "word": "طَبِيب",
+     "lead": "",
+     "tail": "طَبِيب",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "قَمَر",
+     "lead": "",
+     "tail": "قَمَر",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "سَفِينَة",
+     "lead": "",
+     "tail": "سَفِينَة",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "كُرَة",
+     "lead": "",
+     "tail": "كُرَة",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "كَبِير",
+     "lead": "",
+     "tail": "كَبِير",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "جَبَل",
+     "lead": "",
+     "tail": "جَبَل",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "صَغِير",
+     "lead": "",
+     "tail": "صَغِير",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "حِصَان",
+     "lead": "",
+     "tail": "حِصَان",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "ex": 12,
+   "book": "school",
+   "testOnly": true,
+   "hint": "اختار الإجابة الصح",
+   "task": "أَكْمِلِ الْكَلِمَةَ بِحَرْفِ الْمَدِّ الْمُنَاسِبِ",
+   "items": [
+    {
+     "word": "سَفِنَة",
+     "lead": "سَفِ",
+     "tail": "نَة",
+     "options": [
+      "ي",
+      "و"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "كَبِر",
+     "lead": "كَبِ",
+     "tail": "ر",
+     "options": [
+      "ي",
+      "ا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "طَبِب",
+     "lead": "طَبِ",
+     "tail": "ب",
+     "options": [
+      "ي",
+      "و"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "صَغِر",
+     "lead": "صَغِ",
+     "tail": "ر",
+     "options": [
+      "ي",
+      "ا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "حَدِقَة",
+     "lead": "حَدِ",
+     "tail": "قَة",
+     "options": [
+      "ي",
+      "و"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "قَرِب",
+     "lead": "قَرِ",
+     "tail": "ب",
+     "options": [
+      "ي",
+      "ا"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

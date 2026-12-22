@@ -77,9 +77,11 @@
 .xartbox.frame,.xfloat.frame{border:.16em solid var(--exam-frame-line);border-radius:var(--r-p8em);padding:.4em;background:var(--exam-frame-bg)}
 .xrow .xartbox svg{max-width:100%}
 .xartbox.fixh img.xart{height:var(--ah);width:auto;max-width:100%;object-fit:contain;display:block}
+.xartbox.xqpic{margin:.4em auto;display:block;clear:both}
 .xpins{position:relative;margin:.4em auto;padding:3.2em 0}.xpins .xpimg{width:58%;margin:0 auto}.xpins .xpimg img{display:block;width:100%;height:auto}
 .xpin{position:absolute;transform:translate(-50%,-50%);z-index:2;white-space:nowrap}.xpin .xbl{margin:0}
-.xfloat{float:right;margin:.2em 0 .5em 1em;z-index:1}.xfloat.left{float:left}
+/* a picture of a paper stands in its OWN place, centred above its questions, never floated over / under a question bar (Ahmed 2026-12-22) */
+.xfloat,.xfloat.left{float:none;display:block;margin:.4em auto .6em;clear:both;max-width:100%}
 .xfl-right{float:right;margin-inline-start:1em}
 
 /* colour the circles */

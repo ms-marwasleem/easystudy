@@ -390,6 +390,75 @@
     }
    ],
    "book": "booklet"
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "Read the graph. Then answer.",
+   "items": [
+    {
+     "stem": "How many kids liked bananas?",
+     "options": [
+      "3",
+      "4",
+      "5"
+     ],
+     "answer": 1,
+     "word": "How many kids liked bananas?",
+     "pics": [
+      "../../math/charts/likes.svg"
+     ],
+     "ask": "How many kids liked bananas?",
+     "noStem": true
+    },
+    {
+     "stem": "Which fruit did the most kids like?",
+     "options": [
+      "apples",
+      "bananas",
+      "pears"
+     ],
+     "answer": 0,
+     "word": "Which fruit did the most kids like?",
+     "pics": [
+      "../../math/charts/likes.svg"
+     ],
+     "ask": "Which fruit did the most kids like?",
+     "noStem": true
+    },
+    {
+     "stem": "How many more kids liked apples than oranges?",
+     "options": [
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": 1,
+     "word": "How many more kids liked apples than oranges?",
+     "pics": [
+      "../../math/charts/likes.svg"
+     ],
+     "ask": "How many more kids liked apples than oranges?",
+     "noStem": true
+    },
+    {
+     "stem": "Which fruit did the fewest kids like?",
+     "options": [
+      "pears",
+      "oranges",
+      "bananas"
+     ],
+     "answer": 1,
+     "word": "Which fruit did the fewest kids like?",
+     "pics": [
+      "../../math/charts/likes.svg"
+     ],
+     "ask": "Which fruit did the fewest kids like?",
+     "noStem": true
+    }
+   ]
   }
  ]
 }

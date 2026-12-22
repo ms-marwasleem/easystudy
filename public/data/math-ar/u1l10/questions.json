@@ -407,6 +407,55 @@
    "book": "workbook",
    "taskAudio": "../../math-ar-audio/c3b691a754.mp3",
    "sentence": true
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "أي عددين يكوّنان العدد 10؟",
+   "items": [
+    {
+     "stem": "10 = 6 + ___",
+     "options": [
+      "3",
+      "4",
+      "5"
+     ],
+     "answer": 1,
+     "word": "10 = 6 + 4"
+    },
+    {
+     "stem": "10 = 7 + ___",
+     "options": [
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": 1,
+     "word": "10 = 7 + 3"
+    },
+    {
+     "stem": "10 = 5 + ___",
+     "options": [
+      "4",
+      "5",
+      "6"
+     ],
+     "answer": 1,
+     "word": "10 = 5 + 5"
+    },
+    {
+     "stem": "10 = 1 + ___",
+     "options": [
+      "8",
+      "9",
+      "10"
+     ],
+     "answer": 1,
+     "word": "10 = 1 + 9"
+    }
+   ]
   }
  ]
 }

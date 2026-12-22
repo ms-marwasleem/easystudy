@@ -43,7 +43,6 @@
   --f-ui:var(--f-text-ar);
   --f-login:system-ui,-apple-system,"Geeza Pro","Tahoma",sans-serif;   /* the parent login: a thin system font (Ahmed 2026-12-17) */
   --fw-login:300;
-  --rot-msg:"\21BB\A لف جهازك طولي";   /* portrait-only overlay text (css/base.css) */
   --f-read:var(--f-text-en);
   --f-ar:var(--f-text-ar);
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");

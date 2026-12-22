@@ -1,4 +1,4 @@
-const EW_BUILD='7a3f53da2a';
+const EW_BUILD='cc0494d2f2';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -2665,11 +2665,11 @@ function wsParts(){ const a=document.activeElement, id=a&&a.id; if(!WS_IN.includ
   const bx=a.closest('.qx'), line=a.closest('.qxline'); if(!bx||!line) return null; const hd=qTopEl();
   return {word:$('.qxw',line)||line,movers:[bx],bottom:line,top:hd?hd.getBoundingClientRect().bottom+4:stTop,help:1,head:$('.quiz .qhead'),say:$('.qxsay',bx)}; }
 // how much of the screen the phone keyboard leaves: the visible top and bottom (page px). Inside a frame (preview) the phone does not tell the frame, so a touch screen guesses the keyboard.
-function framedTouch(){ try{ return window.top!==window&&matchMedia('(pointer:coarse)').matches; }catch(e){ return matchMedia('(pointer:coarse)').matches; } }
+function framedTouch(){ try{ return window.top!==window&&window.name!=='es-rot'&&matchMedia('(pointer:coarse)').matches; }catch(e){ return matchMedia('(pointer:coarse)').matches; } }
 let WS_GUESS=false;   // true while the room is only a guess (framed preview): then the keyboard never reports back, so nothing may react to scroll/resize events (that made the word jump up and down)
 function wsRoom(){ WS_GUESS=false; if(typeof kbEditing==='function'&&!kbEditing()) return null; const vv=window.visualViewport, H=document.documentElement.clientHeight||innerHeight; if(!vv) return null;   // the page height without the keyboard (js/core.js kbRoom)
   if(H-vv.height>120) return {top:vv.offsetTop,bottom:vv.offsetTop+vv.height};
-  let framed=false; try{ framed=window.top!==window; }catch(e){ framed=true; }
+  let framed=false; try{ framed=window.top!==window&&window.name!=='es-rot'; }catch(e){ framed=true; }
   if(framed&&matchMedia('(pointer:coarse)').matches){ WS_GUESS=true; return {top:0,bottom:Math.round(H*(innerWidth>H?.42:.55))}; }
   return null; }
 function wsKeep(){
@@ -2757,6 +2757,7 @@ function vpClip(text){ const k=VP.key(text); for(const p of VP.packs){ const c=p
 const TTSC={m:null,p:null,load(){ if(!TTSC.p) TTSC.p=fetch('data/tts-clips.json').then(r=>r.ok?r.json():{map:{}}).catch(()=>({map:{}})).then(j=>TTSC.m=j.map||{}); return TTSC.p; },
   key:(l,t)=>l+'|'+String(t||'').replace(/\s+/g,' ').trim().toLowerCase()};
 function tts(text,lang='en',rate=.8){
+  if(lang==='ar'&&text&&!/[\u0600-\u06FF]/.test(text)&&/[A-Za-z]/.test(text)) lang='en';   // English words inside an Arabic subject (math «ten and what make 12») = the English man voice, never the Arabic voice (Ahmed 2026-12-22)
   return TTSC.load().then(m=>{ const f=m[TTSC.key(lang,text)]; if(f) return playFile('data/'+f).catch(()=>ttsRaw(text,lang,rate)); return ttsRaw(text,lang,rate); });
 }
 function ttsRaw(text,lang='en',rate=.8){
@@ -3822,7 +3823,7 @@ async function qLoad(){
   const file=m.file.replace(/lesson\.json$/,'questions.json'), key=m.part!=null?file+'#'+m.part:file;   // two lessons of one folder (partSets) keep their own list
   if(qz.file===key&&qz.sets) return true;
   if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
-  try{ const d=await get(file); qz.sets=partSets(m,currSets(d.sets)); qz.file=key; }catch(e){ qz.sets=null; qz.file=null; return false; }
+  try{ const d=await get(file); qz.sets=partSets(m,currSets(d.sets)).filter(s=>!s.testOnly); qz.file=key;   /* testOnly sets (Ahmed 2026-12-22: grammar + math forms that only the custom test uses) never show in a lesson's own Questions tab */ }catch(e){ qz.sets=null; qz.file=null; return false; }
   qz.all=qBuildAll(qz.sets,file);
   qPick(qz.src); return true;
 }
@@ -4084,6 +4085,7 @@ function qSay(){ const q=qz.list[qz.i]; if(!q) return; vStop(); const w=$('.qwor
   if((q.askTask||(qChoiceLike(q.set.type)&&!q.askAudio&&!q.ask))&&!q.solved) return qTask().then(done,done);   // a choice with no question text of its own ("choose the title of the nasheed"): the speaker reads the exercise header only, never the item's sound (the answer / the whole nasheed) (Marwa 2026-11-05)
   if(q.askAudio&&!q.solved) return qSound(R_Q(q.askAudio),'').then(done,done);   // the QUESTION (with all its choices), never the answer: tools/lessons/choice_ask_audio.py; Arabic = a library slot, silent until recorded
   if(q.ask&&!q.solved) return tts(q.ask,isAr()?'ar':'en',.75).then(done,done);   // "q.ask": the question read without its answer (the full sentence is said once it is solved)
+  if(!q.audio&&(q.word==null||q.word==='')) return qTask().then(done,done);   // a question with no word of its own (colour / explain pages): the speaker reads the exercise head, never the text «undefined» (Ahmed 2026-12-22)
   return (q.audio?playFile(q.audio).catch(()=>tts(q.word,isAr()?'ar':'en',.75)):tts(q.word,isAr()?'ar':'en',.75)).then(done,done); }
 // read the exercise instruction aloud (its line lights up while it plays)
 /* the keyboard-writing question with its words in brackets ("... ثم أكتبها: ( أمي - أبي )"): the words stand in their own fixed block ABOVE the question, the question line itself stays short (Ahmed 2026-11-16).

@@ -1,4 +1,20 @@
-<!doctype html><html lang="ar" data-theme="words"><head><script>window.APP_V='3b45d6850e46'</script><script>window.APP_V='196597c848dd'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<!doctype html><html lang="ar" data-theme="words"><head><script>window.APP_V='2a96df901b54'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><script>/*rotshell*/(function(){
+  try{
+    if(window.name==='es-rot'){
+      var vvs={get width(){return innerWidth},get height(){return innerHeight},offsetTop:0,offsetLeft:0,pageTop:0,pageLeft:0,scale:1,addEventListener:function(){},removeEventListener:function(){}};
+      try{Object.defineProperty(window,'visualViewport',{configurable:true,get:function(){return vvs}})}catch(e){}
+      return;
+    }
+    if(window.top!==window) return;
+    if(!matchMedia('(pointer:coarse) and (hover:none)').matches) return;
+    var land=function(){return innerWidth>innerHeight};
+    var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
+    var shell=function(){ location.replace(base+'rot.html?u='+encodeURIComponent(location.href)); };
+    if(land()){ shell(); return; }
+    var go=function(){ setTimeout(function(){ if(land()) shell(); },250); };   // turned later: reopen inside the shell
+    addEventListener('orientationchange',go); addEventListener('resize',go);
+  }catch(e){}
+})();</script>
 <title>EasyWords</title>
 <!-- EASY WORDS: a second, separate app (own look, users, subscriptions, credits, dashboard). It uses the curriculum app's code parts, design parts and data BY REFERENCE
      (tools/build-words.py joins them), so a change to a word, its syllables, picture or sound in the curriculum data shows in both apps. -->
@@ -28,6 +44,21 @@ html{font-size:clamp(8px,min(1.75vw,2.5vh),30px)}@media (max-aspect-ratio:1/1){h
 <link rel="icon" type="image/png" sizes="192x192" href="words-icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="words-icons/apple-touch-icon.png">
 <meta name="theme-color" content="#62aef2">
+<meta name="description" content="بيحفظ كلمات المنهج ويدرب عليها. ألعاب تفاعلية على المنهج - ابتدائي، عام، تجريبي، لغات.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="Easy Words">
+<meta property="og:title" content="Easy Words | مذاكرة من غير زعيق">
+<meta property="og:description" content="بيحفظ كلمات المنهج ويدرب عليها. ألعاب تفاعلية على المنهج - ابتدائي، عام، تجريبي، لغات.">
+<meta property="og:url" content="https://easywords.marwasleem.workers.dev/">
+<meta property="og:image" content="https://easywords.marwasleem.workers.dev/og-words.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Easy Words | مذاكرة من غير زعيق">
+<meta name="twitter:description" content="بيحفظ كلمات المنهج ويدرب عليها. ألعاب تفاعلية على المنهج - ابتدائي، عام، تجريبي، لغات.">
+<meta name="twitter:image" content="https://easywords.marwasleem.workers.dev/og-words.jpg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EasyWords">

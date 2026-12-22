@@ -45,7 +45,6 @@
   --f-ui:var(--f-text-ar);
   --f-login:system-ui,-apple-system,"Geeza Pro","Tahoma",sans-serif;   /* the parent login: a thin system font (Ahmed 2026-12-17) */
   --fw-login:300;
-  --rot-msg:"\21BB\A لف جهازك طولي";   /* portrait-only overlay text (css/base.css) */
   --f-read:var(--f-text-en);
   --f-ar:var(--f-text-ar);
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -1743,12 +1742,7 @@ body.kb-open .overlay>.popup,body.kb-open .overlay>.tlcard,body.kb-open .overlay
 #levelUp .btns .pill,#ewDone .btns .pill{flex:1 1 0;min-height:3rem;min-width:0;padding-inline:.4rem;display:flex;align-items:center;justify-content:center;gap:.3em;white-space:nowrap;font-size:min(var(--fs-pill,1.1rem),4.6vw)}
 body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
 
-/* PORTRAIT ONLY on phones and tablets (Ahmed 2026-12-17; manifest orientation:portrait covers installed Android; iOS ignores it, so a full-screen overlay asks to turn the device).
-   Touch-only devices (no mouse/hover) in landscape: computers and laptops (fine pointer) are never locked. Screen only, so printing/paper exams are untouched. */
-@media screen and (orientation:landscape) and (pointer:coarse) and (hover:none){
-  html::after{content:var(--rot-msg);white-space:pre;position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;text-align:center;
-    background:var(--pa);color:var(--c-white);font-family:var(--f-login);font-weight:var(--fw-login);font-size:var(--fs-1p5rem);line-height:1.8;direction:rtl}
-}
+/* PORTRAIT ALWAYS (2026-12-22): no overlay any more. A touch device in landscape opens rot.html, which holds the app in a portrait-sized frame turned to the device (js/rotshell.js, js/rot.js). */
 /* ===== css/subjects.css ===== */
 /* ---------- Subject boxes (3D cardboard) ---------- */
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(0.375rem,1.5vw,1.125rem);min-height:0}
@@ -1854,7 +1848,7 @@ html:not([data-theme="words"]) .mtitle small{display:block;font-family:var(--f-u
 @media (min-aspect-ratio:1/1){.jpm small{display:block}.jpm{height:calc(var(--sb)*1.35)}.jpm b{font-size:calc(var(--sb)*.55)}}
 .jpm:active{transform:scale(.92)}
 /* the booklet sign is a map sign, NOT the page scene `.bk` (lesson.css/app.css: container-type:inline-size + width from --ar): that made its width ignore the number, so «P. 119» overflowed its box (Ahmed 2026-12-10). Guard: tools/check/map_frame.js */
-.jpm.bk{container-type:normal;aspect-ratio:auto;width:auto;max-width:none}
+.jpm.bk{container-type:normal;aspect-ratio:auto;width:auto;max-width:none;display:flex;flex-direction:column;gap:0;padding:0 .45em}  /* portrait page-scene rule `.bk{padding-bottom:1rem;gap:1.5rem}` must not push the label up out of the sign (Ahmed 2026-12-22) */
 .jpm.pts{--g:var(--sign-pts);--bg:var(--sign-pts-bg)}.jpm.bk{--g:var(--sign-bk);--bg:var(--sign-bk-bg)}.jpm.ex,.jpm.rv{--g:var(--sign-ex);--bg:var(--sign-ex-bg)}
 .jpm .jex{display:block;width:calc(var(--sb)*.62);height:calc(var(--sb)*.62)}.jpm .jex svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* a tool: an outline gear with the tool's name inside */
@@ -3526,9 +3520,11 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xartbox.frame,.xfloat.frame{border:.16em solid var(--exam-frame-line);border-radius:var(--r-p8em);padding:.4em;background:var(--exam-frame-bg)}
 .xrow .xartbox svg{max-width:100%}
 .xartbox.fixh img.xart{height:var(--ah);width:auto;max-width:100%;object-fit:contain;display:block}
+.xartbox.xqpic{margin:.4em auto;display:block;clear:both}
 .xpins{position:relative;margin:.4em auto;padding:3.2em 0}.xpins .xpimg{width:58%;margin:0 auto}.xpins .xpimg img{display:block;width:100%;height:auto}
 .xpin{position:absolute;transform:translate(-50%,-50%);z-index:2;white-space:nowrap}.xpin .xbl{margin:0}
-.xfloat{float:right;margin:.2em 0 .5em 1em;z-index:1}.xfloat.left{float:left}
+/* a picture of a paper stands in its OWN place, centred above its questions, never floated over / under a question bar (Ahmed 2026-12-22) */
+.xfloat,.xfloat.left{float:none;display:block;margin:.4em auto .6em;clear:both;max-width:100%}
 .xfl-right{float:right;margin-inline-start:1em}
 
 /* colour the circles */
@@ -5490,6 +5486,9 @@ i.wl-av{display:inline-flex;align-items:center;justify-content:center;width:5rem
 .pill.ct-chip b{font-family:var(--f-title);font-weight:400;margin-inline-end:.35em}
 .pill.ct-chip span{font-family:var(--f-ui);font-weight:800}
 .pill.ct-chip[disabled]{opacity:.4;pointer-events:none}
+.pill.ct-chip[aria-disabled=true]{opacity:.4}
+.ct-note{margin:0;min-height:0;font-family:var(--f-ui);font-weight:700;color:var(--c-on-bg);display:none}
+.ct-note.show{display:block}
 .pill.ct-chip.ct-l{opacity:.75}.pill.ct-chip.ct-l.on{opacity:1}
 .ct-go{display:flex;justify-content:center;padding:.4rem 0 calc(.6rem + env(safe-area-inset-bottom))}   /* the Start bar is its OWN row under the scrolling list: it never covers a lesson */
 .ct-start{flex-direction:column;gap:0;min-width:12rem;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p4rem);line-height:1.1;padding:.35em 1.4em .45em}
@@ -6022,4 +6021,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"485d5a0183"}
+:root{--app-build:"3e2c622809"}

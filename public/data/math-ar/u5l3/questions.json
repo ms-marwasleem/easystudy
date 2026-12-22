@@ -1780,6 +1780,55 @@
     }
    ],
    "ex": 3
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "هيا نقارن طول كل قلم.",
+   "items": [
+    {
+     "stem": "طول القلم الأحمر = ___ مربعات",
+     "options": [
+      "4",
+      "5",
+      "6"
+     ],
+     "answer": 1,
+     "word": "طول القلم الأحمر = 5 مربعات",
+     "pics": [
+      "../../math/charts/pencils-a.svg"
+     ]
+    },
+    {
+     "stem": "طول القلم الأزرق = ___ مربعات",
+     "options": [
+      "6",
+      "7",
+      "8"
+     ],
+     "answer": 1,
+     "word": "طول القلم الأزرق = 7 مربعات",
+     "pics": [
+      "../../math/charts/pencils-a.svg"
+     ]
+    },
+    {
+     "stem": "أيهما أطول؟",
+     "options": [
+      "القلم الأحمر",
+      "القلم الأزرق"
+     ],
+     "answer": 1,
+     "word": "أيهما أطول؟",
+     "pics": [
+      "../../math/charts/pencils-a.svg"
+     ],
+     "ask": "أيهما أطول؟",
+     "noStem": true
+    }
+   ]
   }
  ]
 }

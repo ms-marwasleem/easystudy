@@ -254,6 +254,31 @@
     }
    ],
    "book": "workbook"
+  },
+  {
+   "type": "link",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "نصل العملية بناتجها.",
+   "items": [
+    {
+     "word": "4 + 3",
+     "text2": "7"
+    },
+    {
+     "word": "7 + 2",
+     "text2": "9"
+    },
+    {
+     "word": "6 + 4",
+     "text2": "10"
+    },
+    {
+     "word": "2 + 2",
+     "text2": "4"
+    }
+   ]
   }
  ]
 }

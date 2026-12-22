@@ -324,6 +324,106 @@
    "book": "workbook",
    "act": "u7l2wb",
    "ex": 9
+  },
+  {
+   "type": "bond",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "نفصل العدد إلى عشرة وآحاد. نكتب العدد الناقص.",
+   "items": [
+    {
+     "whole": 13,
+     "parts": [
+      10,
+      null
+     ]
+    },
+    {
+     "whole": 15,
+     "parts": [
+      10,
+      null
+     ]
+    },
+    {
+     "whole": 12,
+     "parts": [
+      10,
+      null
+     ]
+    },
+    {
+     "whole": 18,
+     "parts": [
+      10,
+      null
+     ]
+    },
+    {
+     "whole": 16,
+     "parts": [
+      10,
+      null
+     ]
+    },
+    {
+     "whole": 19,
+     "parts": [
+      10,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "ex": 92,
+   "book": "school",
+   "testOnly": true,
+   "task": "نكمل.",
+   "items": [
+    {
+     "stem": "27 = 10 + 10 + ___",
+     "options": [
+      "5",
+      "7",
+      "17"
+     ],
+     "answer": 1,
+     "word": "27 = 10 + 10 + 7"
+    },
+    {
+     "stem": "10 و ___ يكوّنان 19",
+     "options": [
+      "8",
+      "9",
+      "10"
+     ],
+     "answer": 1,
+     "word": "10 و 9 يكوّنان 19"
+    },
+    {
+     "stem": "13 يأتي بعد ___",
+     "options": [
+      "11",
+      "12",
+      "14"
+     ],
+     "answer": 1,
+     "word": "13 يأتي بعد 12"
+    },
+    {
+     "stem": "16 = 10 + ___",
+     "options": [
+      "5",
+      "6",
+      "7"
+     ],
+     "answer": 1,
+     "word": "16 = 10 + 6"
+    }
+   ]
   }
  ]
 }

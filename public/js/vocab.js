@@ -36,6 +36,7 @@ function vpClip(text){ const k=VP.key(text); for(const p of VP.packs){ const c=p
 const TTSC={m:null,p:null,load(){ if(!TTSC.p) TTSC.p=fetch('data/tts-clips.json').then(r=>r.ok?r.json():{map:{}}).catch(()=>({map:{}})).then(j=>TTSC.m=j.map||{}); return TTSC.p; },
   key:(l,t)=>l+'|'+String(t||'').replace(/\s+/g,' ').trim().toLowerCase()};
 function tts(text,lang='en',rate=.8){
+  if(lang==='ar'&&text&&!/[\u0600-\u06FF]/.test(text)&&/[A-Za-z]/.test(text)) lang='en';   // English words inside an Arabic subject (math «ten and what make 12») = the English man voice, never the Arabic voice (Ahmed 2026-12-22)
   return TTSC.load().then(m=>{ const f=m[TTSC.key(lang,text)]; if(f) return playFile('data/'+f).catch(()=>ttsRaw(text,lang,rate)); return ttsRaw(text,lang,rate); });
 }
 function ttsRaw(text,lang='en',rate=.8){

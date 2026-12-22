@@ -87,7 +87,7 @@ async function qLoad(){
   const file=m.file.replace(/lesson\.json$/,'questions.json'), key=m.part!=null?file+'#'+m.part:file;   // two lessons of one folder (partSets) keep their own list
   if(qz.file===key&&qz.sets) return true;
   if(/^math/.test(SUBJECT.id)&&typeof mathNumsLoad==='function') await mathNumsLoad();
-  try{ const d=await get(file); qz.sets=partSets(m,currSets(d.sets)); qz.file=key; }catch(e){ qz.sets=null; qz.file=null; return false; }
+  try{ const d=await get(file); qz.sets=partSets(m,currSets(d.sets)).filter(s=>!s.testOnly); qz.file=key;   /* testOnly sets (Ahmed 2026-12-22: grammar + math forms that only the custom test uses) never show in a lesson's own Questions tab */ }catch(e){ qz.sets=null; qz.file=null; return false; }
   qz.all=qBuildAll(qz.sets,file);
   qPick(qz.src); return true;
 }
@@ -349,6 +349,7 @@ function qSay(){ const q=qz.list[qz.i]; if(!q) return; vStop(); const w=$('.qwor
   if((q.askTask||(qChoiceLike(q.set.type)&&!q.askAudio&&!q.ask))&&!q.solved) return qTask().then(done,done);   // a choice with no question text of its own ("choose the title of the nasheed"): the speaker reads the exercise header only, never the item's sound (the answer / the whole nasheed) (Marwa 2026-11-05)
   if(q.askAudio&&!q.solved) return qSound(R_Q(q.askAudio),'').then(done,done);   // the QUESTION (with all its choices), never the answer: tools/lessons/choice_ask_audio.py; Arabic = a library slot, silent until recorded
   if(q.ask&&!q.solved) return tts(q.ask,isAr()?'ar':'en',.75).then(done,done);   // "q.ask": the question read without its answer (the full sentence is said once it is solved)
+  if(!q.audio&&(q.word==null||q.word==='')) return qTask().then(done,done);   // a question with no word of its own (colour / explain pages): the speaker reads the exercise head, never the text «undefined» (Ahmed 2026-12-22)
   return (q.audio?playFile(q.audio).catch(()=>tts(q.word,isAr()?'ar':'en',.75)):tts(q.word,isAr()?'ar':'en',.75)).then(done,done); }
 // read the exercise instruction aloud (its line lights up while it plays)
 /* the keyboard-writing question with its words in brackets ("... ثم أكتبها: ( أمي - أبي )"): the words stand in their own fixed block ABOVE the question, the question line itself stays short (Ahmed 2026-11-16).

@@ -445,6 +445,55 @@
    ],
    "book": "booklet",
    "ex": 21
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "Write the number in words.",
+   "items": [
+    {
+     "stem": "37 = ___",
+     "options": [
+      "thirty-seven",
+      "seventy-three",
+      "thirty-one"
+     ],
+     "answer": 0,
+     "word": "37 = thirty-seven"
+    },
+    {
+     "stem": "42 = ___",
+     "options": [
+      "fourteen",
+      "forty-two",
+      "forty-four"
+     ],
+     "answer": 1,
+     "word": "42 = forty-two"
+    },
+    {
+     "stem": "29 = ___",
+     "options": [
+      "twenty-nine",
+      "nineteen",
+      "twenty-one"
+     ],
+     "answer": 0,
+     "word": "29 = twenty-nine"
+    },
+    {
+     "stem": "50 = ___",
+     "options": [
+      "fifteen",
+      "fifty",
+      "forty"
+     ],
+     "answer": 1,
+     "word": "50 = fifty"
+    }
+   ]
   }
  ]
 }

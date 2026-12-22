@@ -2198,6 +2198,55 @@
     }
    ],
    "book": "booklet"
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "Let's compare the length of each pencil.",
+   "items": [
+    {
+     "stem": "The red pencil = ___ blocks",
+     "options": [
+      "4",
+      "5",
+      "6"
+     ],
+     "answer": 1,
+     "word": "The red pencil = 5 blocks",
+     "pics": [
+      "../../math/charts/pencils-a.svg"
+     ]
+    },
+    {
+     "stem": "The blue pencil = ___ blocks",
+     "options": [
+      "6",
+      "7",
+      "8"
+     ],
+     "answer": 1,
+     "word": "The blue pencil = 7 blocks",
+     "pics": [
+      "../../math/charts/pencils-a.svg"
+     ]
+    },
+    {
+     "stem": "Which is longer?",
+     "options": [
+      "the red pencil",
+      "the blue pencil"
+     ],
+     "answer": 1,
+     "word": "Which is longer?",
+     "pics": [
+      "../../math/charts/pencils-a.svg"
+     ],
+     "ask": "Which is longer?",
+     "noStem": true
+    }
+   ]
   }
  ]
 }

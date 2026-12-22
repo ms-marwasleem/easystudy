@@ -1,4 +1,20 @@
-<!doctype html><html><head><script>window.APP_V='3b45d6850e46'</script><script>window.APP_V='196597c848dd'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<!doctype html><html><head><script>window.APP_V='2a96df901b54'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><script>/*rotshell*/(function(){
+  try{
+    if(window.name==='es-rot'){
+      var vvs={get width(){return innerWidth},get height(){return innerHeight},offsetTop:0,offsetLeft:0,pageTop:0,pageLeft:0,scale:1,addEventListener:function(){},removeEventListener:function(){}};
+      try{Object.defineProperty(window,'visualViewport',{configurable:true,get:function(){return vvs}})}catch(e){}
+      return;
+    }
+    if(window.top!==window) return;
+    if(!matchMedia('(pointer:coarse) and (hover:none)').matches) return;
+    var land=function(){return innerWidth>innerHeight};
+    var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
+    var shell=function(){ location.replace(base+'rot.html?u='+encodeURIComponent(location.href)); };
+    if(land()){ shell(); return; }
+    var go=function(){ setTimeout(function(){ if(land()) shell(); },250); };   // turned later: reopen inside the shell
+    addEventListener('orientationchange',go); addEventListener('resize',go);
+  }catch(e){}
+})();</script>
 <title>EasyStudy</title>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);background:#FFA926}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 @keyframes ldb{to{transform:translateY(-6px)}}@keyframes ldw{to{transform:rotate(360deg)}}@keyframes ldr{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
@@ -38,6 +54,21 @@ html{font-size:clamp(8px,min(1.75vw,2.5vh),30px)}@media (max-aspect-ratio:1/1){h
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFA926">
+<meta name="description" content="بيشرح الدروس، بيحفظ الكلمات، وبيدرب على الأسئلة. ألعاب تفاعلية على المنهج - ابتدائي، عام، تجريبي، لغات.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="Easy Study">
+<meta property="og:title" content="Easy Study | مذاكرة من غير زعيق">
+<meta property="og:description" content="بيشرح الدروس، بيحفظ الكلمات، وبيدرب على الأسئلة. ألعاب تفاعلية على المنهج - ابتدائي، عام، تجريبي، لغات.">
+<meta property="og:url" content="https://easystudy.marwasleem.workers.dev/">
+<meta property="og:image" content="https://easystudy.marwasleem.workers.dev/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Easy Study | مذاكرة من غير زعيق">
+<meta name="twitter:description" content="بيشرح الدروس، بيحفظ الكلمات، وبيدرب على الأسئلة. ألعاب تفاعلية على المنهج - ابتدائي، عام، تجريبي، لغات.">
+<meta name="twitter:image" content="https://easystudy.marwasleem.workers.dev/og.jpg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EasyStudy">

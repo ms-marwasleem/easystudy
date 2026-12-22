@@ -85,7 +85,7 @@ html:not([data-theme="words"]) .mtitle small{display:block;font-family:var(--f-u
 @media (min-aspect-ratio:1/1){.jpm small{display:block}.jpm{height:calc(var(--sb)*1.35)}.jpm b{font-size:calc(var(--sb)*.55)}}
 .jpm:active{transform:scale(.92)}
 /* the booklet sign is a map sign, NOT the page scene `.bk` (lesson.css/app.css: container-type:inline-size + width from --ar): that made its width ignore the number, so «P. 119» overflowed its box (Ahmed 2026-12-10). Guard: tools/check/map_frame.js */
-.jpm.bk{container-type:normal;aspect-ratio:auto;width:auto;max-width:none}
+.jpm.bk{container-type:normal;aspect-ratio:auto;width:auto;max-width:none;display:flex;flex-direction:column;gap:0;padding:0 .45em}  /* portrait page-scene rule `.bk{padding-bottom:1rem;gap:1.5rem}` must not push the label up out of the sign (Ahmed 2026-12-22) */
 .jpm.pts{--g:var(--sign-pts);--bg:var(--sign-pts-bg)}.jpm.bk{--g:var(--sign-bk);--bg:var(--sign-bk-bg)}.jpm.ex,.jpm.rv{--g:var(--sign-ex);--bg:var(--sign-ex-bg)}
 .jpm .jex{display:block;width:calc(var(--sb)*.62);height:calc(var(--sb)*.62)}.jpm .jex svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* a tool: an outline gear with the tool's name inside */

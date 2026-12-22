@@ -240,6 +240,75 @@
    "act": "u7l1wb",
    "taskAudio": "q/wb71-task-u7l1wb.mp3",
    "ex": 3
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "Write the number in words.",
+   "items": [
+    {
+     "stem": "17 = ___",
+     "options": [
+      "seventeen",
+      "seventy",
+      "sixteen"
+     ],
+     "answer": 0,
+     "word": "17 = seventeen"
+    },
+    {
+     "stem": "12 = ___",
+     "options": [
+      "twenty",
+      "twelve",
+      "eleven"
+     ],
+     "answer": 1,
+     "word": "12 = twelve"
+    },
+    {
+     "stem": "18 = ___",
+     "options": [
+      "eight",
+      "eighty",
+      "eighteen"
+     ],
+     "answer": 2,
+     "word": "18 = eighteen"
+    },
+    {
+     "stem": "14 = ___",
+     "options": [
+      "fourteen",
+      "forty",
+      "thirteen"
+     ],
+     "answer": 0,
+     "word": "14 = fourteen"
+    }
+   ]
+  },
+  {
+   "type": "shade",
+   "ex": 93,
+   "book": "school",
+   "testOnly": true,
+   "task": "Colour the given number of circles.",
+   "slots": 20,
+   "items": [
+    {
+     "img": "../../math/charts/num-12.svg",
+     "group": true,
+     "n": 12
+    },
+    {
+     "img": "../../math/charts/num-18.svg",
+     "group": true,
+     "n": 18
+    }
+   ]
   }
  ]
 }

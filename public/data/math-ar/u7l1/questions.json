@@ -228,6 +228,75 @@
     }
    ],
    "book": "workbook"
+  },
+  {
+   "type": "mcq",
+   "ex": 91,
+   "book": "school",
+   "testOnly": true,
+   "task": "نكتب العدد بالكلمات.",
+   "items": [
+    {
+     "stem": "17 = ___",
+     "options": [
+      "سبعة عشر",
+      "سبعون",
+      "ستة عشر"
+     ],
+     "answer": 0,
+     "word": "17 = سبعة عشر"
+    },
+    {
+     "stem": "12 = ___",
+     "options": [
+      "عشرون",
+      "اثنا عشر",
+      "أحد عشر"
+     ],
+     "answer": 1,
+     "word": "12 = اثنا عشر"
+    },
+    {
+     "stem": "18 = ___",
+     "options": [
+      "ثمانية",
+      "ثمانون",
+      "ثمانية عشر"
+     ],
+     "answer": 2,
+     "word": "18 = ثمانية عشر"
+    },
+    {
+     "stem": "14 = ___",
+     "options": [
+      "أربعة عشر",
+      "أربعون",
+      "ثلاثة عشر"
+     ],
+     "answer": 0,
+     "word": "14 = أربعة عشر"
+    }
+   ]
+  },
+  {
+   "type": "shade",
+   "ex": 93,
+   "book": "school",
+   "testOnly": true,
+   "task": "نلوّن العدد المطلوب من الدوائر.",
+   "slots": 20,
+   "items": [
+    {
+     "img": "../../math/charts/num-12.svg",
+     "group": true,
+     "n": 12
+    },
+    {
+     "img": "../../math/charts/num-18.svg",
+     "group": true,
+     "n": 18
+    }
+   ]
   }
  ]
 }

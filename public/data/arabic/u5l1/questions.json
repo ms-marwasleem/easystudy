@@ -1,1 +1,324 @@
-{"sets": [{"type": "mad", "ex": 1, "page": 139, "book": "booklet", "task": "لَاحِظْ ثُمَّ أَكْمِلْ كَالْمِثَالِ", "taskAudio": "q/task-1.mp3", "hint": "اسحب حرف المد، ثم الحرف الممدود", "labels": ["حَرْفُ الْمَدِّ", "الْحَرْفُ الْمَمْدُودُ"], "items": [{"word": "كِتَاب", "pic": "../../pics/book.png", "mad": 2, "mm": 1}, {"word": "ضَابِط", "pic": "../../pics/police.png", "mad": 1, "mm": 0}, {"word": "اثْنَانِ", "pic": "../../pics/two.png", "mad": 3, "mm": 2}, {"word": "سَاعَة", "pic": "../../pics/clock.png", "mad": 1, "mm": 0}, {"word": "تِمْسَاح", "pic": "../../pics/crocodile.png", "mad": 3, "mm": 2}, {"word": "غُرَاب", "pic": "../../pics/crow.png", "mad": 2, "mm": 1}, {"word": "شِرَاع", "pic": "../../pics/sail.png", "mad": 2, "mm": 1}]}, {"type": "mad", "ex": 1, "page": 140, "book": "booklet", "task": "لَاحِظْ ثُمَّ أَكْمِلْ كَالْمِثَالِ", "taskAudio": "q/task-1.mp3", "hint": "اسحب حرف المد، ثم الحرف الممدود", "labels": ["حَرْفُ الْمَدِّ", "الْحَرْفُ الْمَمْدُودُ"], "items": [{"word": "ذِرَاع", "pic": "../../pics/arm.png", "mad": 2, "mm": 1}, {"word": "زَرَافَة", "pic": "../../pics/giraffe-u6l1.png", "mad": 2, "mm": 1}, {"word": "بُرْتُقَال", "pic": "../../pics/orange.png", "mad": 4, "mm": 3}, {"word": "مِنْشَار", "pic": "../../pics/saw.png", "mad": 3, "mm": 2}, {"word": "غَزَال", "pic": "../../pics/gazelle-f.png", "mad": 2, "mm": 1}, {"word": "فَرَاشَة", "pic": "../../pics/butterfly.png", "mad": 2, "mm": 1}, {"word": "طَائِرَة", "pic": "../../pics/airplane.png", "mad": 1, "mm": 0}, {"word": "حِمَار", "pic": "../../pics/donkey.png", "mad": 2, "mm": 1}, {"word": "أَشْجَار", "pic": "../../pics/tree.png", "mad": 3, "mm": 2}, {"word": "بَاب", "pic": "../../pics/door-u3l4.png", "mad": 1, "mm": 0}]}]}
+{
+ "sets": [
+  {
+   "type": "mad",
+   "ex": 1,
+   "page": 139,
+   "book": "booklet",
+   "task": "لَاحِظْ ثُمَّ أَكْمِلْ كَالْمِثَالِ",
+   "taskAudio": "q/task-1.mp3",
+   "hint": "اسحب حرف المد، ثم الحرف الممدود",
+   "labels": [
+    "حَرْفُ الْمَدِّ",
+    "الْحَرْفُ الْمَمْدُودُ"
+   ],
+   "items": [
+    {
+     "word": "كِتَاب",
+     "pic": "../../pics/book.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "ضَابِط",
+     "pic": "../../pics/police.png",
+     "mad": 1,
+     "mm": 0
+    },
+    {
+     "word": "اثْنَانِ",
+     "pic": "../../pics/two.png",
+     "mad": 3,
+     "mm": 2
+    },
+    {
+     "word": "سَاعَة",
+     "pic": "../../pics/clock.png",
+     "mad": 1,
+     "mm": 0
+    },
+    {
+     "word": "تِمْسَاح",
+     "pic": "../../pics/crocodile.png",
+     "mad": 3,
+     "mm": 2
+    },
+    {
+     "word": "غُرَاب",
+     "pic": "../../pics/crow.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "شِرَاع",
+     "pic": "../../pics/sail.png",
+     "mad": 2,
+     "mm": 1
+    }
+   ]
+  },
+  {
+   "type": "mad",
+   "ex": 1,
+   "page": 140,
+   "book": "booklet",
+   "task": "لَاحِظْ ثُمَّ أَكْمِلْ كَالْمِثَالِ",
+   "taskAudio": "q/task-1.mp3",
+   "hint": "اسحب حرف المد، ثم الحرف الممدود",
+   "labels": [
+    "حَرْفُ الْمَدِّ",
+    "الْحَرْفُ الْمَمْدُودُ"
+   ],
+   "items": [
+    {
+     "word": "ذِرَاع",
+     "pic": "../../pics/arm.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "زَرَافَة",
+     "pic": "../../pics/giraffe-u6l1.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "بُرْتُقَال",
+     "pic": "../../pics/orange.png",
+     "mad": 4,
+     "mm": 3
+    },
+    {
+     "word": "مِنْشَار",
+     "pic": "../../pics/saw.png",
+     "mad": 3,
+     "mm": 2
+    },
+    {
+     "word": "غَزَال",
+     "pic": "../../pics/gazelle-f.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "فَرَاشَة",
+     "pic": "../../pics/butterfly.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "طَائِرَة",
+     "pic": "../../pics/airplane.png",
+     "mad": 1,
+     "mm": 0
+    },
+    {
+     "word": "حِمَار",
+     "pic": "../../pics/donkey.png",
+     "mad": 2,
+     "mm": 1
+    },
+    {
+     "word": "أَشْجَار",
+     "pic": "../../pics/tree.png",
+     "mad": 3,
+     "mm": 2
+    },
+    {
+     "word": "بَاب",
+     "pic": "../../pics/door-u3l4.png",
+     "mad": 1,
+     "mm": 0
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "ex": 11,
+   "book": "school",
+   "testOnly": true,
+   "hint": "اختار الإجابة الصح",
+   "task": "هَلْ فِي الْكَلِمَةِ مَدٌّ بِالْأَلِفِ؟",
+   "items": [
+    {
+     "word": "كِتَاب",
+     "lead": "",
+     "tail": "كِتَاب",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "جَمَل",
+     "lead": "",
+     "tail": "جَمَل",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "بَاب",
+     "lead": "",
+     "tail": "بَاب",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "قَلَم",
+     "lead": "",
+     "tail": "قَلَم",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "سَمَاء",
+     "lead": "",
+     "tail": "سَمَاء",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "وَلَد",
+     "lead": "",
+     "tail": "وَلَد",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "طَائِر",
+     "lead": "",
+     "tail": "طَائِر",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "شَجَرَة",
+     "lead": "",
+     "tail": "شَجَرَة",
+     "options": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "ex": 12,
+   "book": "school",
+   "testOnly": true,
+   "hint": "اختار الإجابة الصح",
+   "task": "مَا حَرْفُ الْمَدِّ فِي الْكَلِمَةِ؟",
+   "items": [
+    {
+     "word": "كِتَاب",
+     "lead": "",
+     "tail": "كِتَاب",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "طَبِيب",
+     "lead": "",
+     "tail": "طَبِيب",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "نُور",
+     "lead": "",
+     "tail": "نُور",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "بَاب",
+     "lead": "",
+     "tail": "بَاب",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "سَفِينَة",
+     "lead": "",
+     "tail": "سَفِينَة",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "عُصْفُور",
+     "lead": "",
+     "tail": "عُصْفُور",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "هِلَال",
+     "lead": "",
+     "tail": "هِلَال",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "كَبِير",
+     "lead": "",
+     "tail": "كَبِير",
+     "options": [
+      "ا",
+      "و",
+      "ي"
+     ],
+     "answer": 2
+    }
+   ]
+  }
+ ]
+}
