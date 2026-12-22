@@ -214,7 +214,7 @@
 .lchant{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;gap:4cqw;padding:0.25rem 2px 0.5rem;font-family:var(--f-ar)}
 .lchant .cpic{flex:0 1 46%;min-width:0;height:100%;}
 .lchant .cpic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r-1rem);box-shadow:0 0.25rem 0.75rem var(--letter-cpic-shadow)}
-.lchant .ctx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3cqh;justify-content:center}
+.lchant .ctx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3cqh;justify-content:center;background:var(--c-white);border-radius:var(--r-1rem);padding:.6rem .8rem;box-shadow:0 .2rem 0 var(--quiz-qxstory-shadow)}
 .lchant .cl{border:0;background:none;font-family:inherit;font-weight:700;color:var(--c-text);cursor:pointer;line-height:1.5;padding:0.25em 0.4em;border-radius:var(--r-0p6em);font-size:var(--fs-letter-cl)}
 .lchant .cl.now{background:none}   /* the WORD lights (.w.reading), never a box round the line */
 @media (orientation:portrait){.lchant{flex-direction:column}.lchant .cpic{flex:0 1 56%;width:100%;height:auto;min-height:0}.lchant .ctx{flex:1 1 0;width:100%;min-height:0}.lchant .cl{font-size:var(--fs-letter-cl-2)}}

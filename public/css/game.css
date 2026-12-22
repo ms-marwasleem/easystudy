@@ -351,3 +351,7 @@
 #lesson .foot .tabs .tab[data-tab="workbook"]{--tt:var(--tab-pts);--tb:var(--tab-pts-dk)}
 #lesson .foot .tabs .tab[data-tab="booklet"]{--tt:var(--tab-bk);--tb:var(--tab-bk-dk)}
 #lesson .foot .tabs .tab[data-tab="grammar"]{--tt:var(--tab-gr-1);--tb:var(--tab-gr-2)}
+
+/* ONE «word being read» look in every subject (Ahmed 2026-12-22): the word's TEXT turns --c-read (orange); no background, no box, no glow, no other colour. Keep this block LAST. */
+.w.reading,.note .w.reading,.bkb .w.nw.reading,.scene.pics .pk .w.reading,.scene.story .w.reading,.scene.story .note .w.reading,.scene.poem .ph .w.reading,.qxstory .w.reading,.qx.qa-slides .scene.qasl .note .w.reading,.lchant .w.reading,.qx.qa-slides .w.reading{color:var(--c-read)!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
+.alline .alw.lit,.alline .alw.rd,.alcloze .alw.lit,.alprose .alw.lit,.alprose .alw.rd,.xpl-line .xtw.reading{color:var(--c-read)!important;background:none!important;box-shadow:none!important;text-shadow:none!important}

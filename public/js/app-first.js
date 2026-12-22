@@ -1,4 +1,4 @@
-const APP_BUILD='3e2c622809';
+const APP_BUILD='8163dc05f8';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -1499,13 +1499,13 @@ function wlMain(b){
   const ed=WL.edit&&kids().find(k=>k.id===WL.edit), onlyKid=WL.adding||!!ed, L=WL.login||(WL.login={email:'',phone:''}), reg=WL.stage>1;
   let h=onlyKid?'':wlAbout(reg?'sm':'');
   if(!onlyKid){
-    h+=wlHead('تسجيل/دخول ولي الأمر','Parent sign up / login')+(reg&&WL.newAcct?'<p class="wl-nreg">هذا الحساب غير مسجل، سيتم تسجيل حساب جديد</p>':'')+(reg?`<div class="wl-sum"><span dir="ltr">${wlEsc([L.email,L.phone].filter(Boolean).join('  ·  '))}</span><button type="button" class="pill cream wl-chip wl-chg">تعديل</button></div>`+(WL.newAcct?'<p class="wl-nreg wl-nchk">برجاء التأكد من البيانات</p>':''):
+    h+=wlHead('ادخل بحسابك أو سجّل حساب جديد','Log in or sign up')+(reg?'':'<p class="wl-sub">اكتب إيميلك أو رقم موبايلك. لو مفيش حساب هنعمله لك تلقائيًا في خطوة واحدة</p>')+(reg&&WL.newAcct?'<p class="wl-nreg">هذا الحساب غير مسجل، سيتم تسجيل حساب جديد</p>':'')+(reg?`<div class="wl-sum"><span dir="ltr">${wlEsc([L.email,L.phone].filter(Boolean).join('  ·  '))}</span><button type="button" class="pill cream wl-chip wl-chg">تعديل</button></div>`+(WL.newAcct?'<p class="wl-nreg wl-nchk">برجاء التأكد من البيانات</p>':''):
     `<form class="wl-form wl-login" novalidate>
       <label><span>البريد الإلكتروني <small>Email</small></span><input name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" value="${wlEsc(L.email)}"></label>
       <div class="wl-or" aria-hidden="true"><span>أو</span></div>
       <label><span>رقم الموبايل <small>Mobile</small></span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" value="${wlEsc(L.phone)}"></label>
       <p class="wl-err" hidden></p>
-      <button class="pill wl-big wl-go" type="submit"><span class="wl-ar">دخول</span><small>Continue</small></button></form>`);
+      <button class="pill wl-big wl-go" type="submit"><span class="wl-ar">متابعة</span><small>Continue</small></button></form>`);
   }
   if(onlyKid||reg) h+=wlStudentHTML(ed);
   b.innerHTML=h;

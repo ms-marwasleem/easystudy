@@ -13,7 +13,7 @@
    (the page / app switches with <html data-theme="name">). Default = no attribute = today's look.
    ===================================================================== */
 :root{
-  --ds-hl-1:#d9482b; --ds-hl-2:#2a7fd1; --ds-hl-3:#2e9e55; --ds-hl-4:#8e4bc2;   /* story bubble: word being spoken, one colour per word (dstory.css) */
+  --c-read:#D9560B;   /* THE colour of the word being read aloud, every subject, both apps: text colour only, never a background (Ahmed 2026-12-22; RULES.md) */
   color-scheme:light;
 
   /* ---- 1. PALETTE ---- */
@@ -2918,7 +2918,7 @@ button.qpic{cursor:pointer}
 .lchant{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;gap:4cqw;padding:0.25rem 2px 0.5rem;font-family:var(--f-ar)}
 .lchant .cpic{flex:0 1 46%;min-width:0;height:100%;}
 .lchant .cpic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r-1rem);box-shadow:0 0.25rem 0.75rem var(--letter-cpic-shadow)}
-.lchant .ctx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3cqh;justify-content:center}
+.lchant .ctx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3cqh;justify-content:center;background:var(--c-white);border-radius:var(--r-1rem);padding:.6rem .8rem;box-shadow:0 .2rem 0 var(--quiz-qxstory-shadow)}
 .lchant .cl{border:0;background:none;font-family:inherit;font-weight:700;color:var(--c-text);cursor:pointer;line-height:1.5;padding:0.25em 0.4em;border-radius:var(--r-0p6em);font-size:var(--fs-letter-cl)}
 .lchant .cl.now{background:none}   /* the WORD lights (.w.reading), never a box round the line */
 @media (orientation:portrait){.lchant{flex-direction:column}.lchant .cpic{flex:0 1 56%;width:100%;height:auto;min-height:0}.lchant .ctx{flex:1 1 0;width:100%;min-height:0}.lchant .cl{font-size:var(--fs-letter-cl-2)}}
@@ -4364,6 +4364,10 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 #lesson .foot .tabs .tab[data-tab="workbook"]{--tt:var(--tab-pts);--tb:var(--tab-pts-dk)}
 #lesson .foot .tabs .tab[data-tab="booklet"]{--tt:var(--tab-bk);--tb:var(--tab-bk-dk)}
 #lesson .foot .tabs .tab[data-tab="grammar"]{--tt:var(--tab-gr-1);--tb:var(--tab-gr-2)}
+
+/* ONE «word being read» look in every subject (Ahmed 2026-12-22): the word's TEXT turns --c-read (orange); no background, no box, no glow, no other colour. Keep this block LAST. */
+.w.reading,.note .w.reading,.bkb .w.nw.reading,.scene.pics .pk .w.reading,.scene.story .w.reading,.scene.story .note .w.reading,.scene.poem .ph .w.reading,.qxstory .w.reading,.qx.qa-slides .scene.qasl .note .w.reading,.lchant .w.reading,.qx.qa-slides .w.reading{color:var(--c-read)!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
+.alline .alw.lit,.alline .alw.rd,.alcloze .alw.lit,.alprose .alw.lit,.alprose .alw.rd,.xpl-line .xtw.reading{color:var(--c-read)!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
 /* ===== css/clarity.css ===== */
 /* CLARITY (2026-11-03, Marwa): NO outline, stroke or shadow on any text (they blur small letters). Colours are NOT changed here.
    Loaded last (before explainer, which has its own file). */
@@ -4678,8 +4682,8 @@ body.dear-on .dsb{max-width:68%}
 .dsch.g-paint .dsarmF{animation:dspaint .3s ease-in-out 6 both}@keyframes dspaint{50%{transform:rotate(-9deg) translateX(5px)}}   /* Dino paints on the table (Kursbuch p32 ex1) */
 .dsx-run{transform-box:fill-box;animation:dsxrun .45s linear infinite}@keyframes dsxrun{0%{transform:translateX(14px);opacity:0}30%{opacity:1}100%{transform:translateX(-14px);opacity:0}}   /* speed lines while Jana runs */
 
-/* word-by-word teaching colours while a line is spoken (dsHiWords) */
-.dsb .alw.dshl{border-radius:.3em;padding:0 .12em;color:#fff;background:var(--ds-hl-1)}.dsb .alw.dshl2{background:var(--ds-hl-2)}.dsb .alw.dshl3{background:var(--ds-hl-3)}.dsb .alw.dshl4{background:var(--ds-hl-4)}
+/* the word being spoken: orange text only, no background (one token --c-read, Ahmed 2026-12-22) */
+.dsb .alw.dshl,.dsb .alw.dshl1,.dsb .alw.dshl2,.dsb .alw.dshl3,.dsb .alw.dshl4{color:var(--c-read);background:none;padding:0}
 /* ===== css/nahw.css ===== */
 /* NAHW template (js/nahw.js): animated grammar lessons. FIXED zones (board + sentence), relative units only; colours from theme.css. */
 .scene.nhhost{background:none;border:0;box-shadow:none;overflow:visible;justify-content:flex-start;align-items:stretch;padding:0}
@@ -5985,8 +5989,9 @@ html[data-view="welcome"] body{background:var(--pbg)}
 .offpop .offx svg{width:50%;height:50%;stroke:currentColor;stroke-width:3;filter:none}
 
 /* ---- the parent LOGIN page in a thin font (Ahmed 2026-12-17, both apps): heading smaller + thin, labels, field values, notes ---- */
-#welcome .wl-body :is(.wl-h,.wl-form label > span,.wl-form input,.wl-nreg,.wl-sum,.wl-or,.wl-err){font-family:var(--f-login);font-weight:var(--fw-login)}
-#welcome .wl-body .wl-h{font-size:var(--fs-1p1rem)}
+#welcome .wl-body :is(.wl-h,.wl-form label > span,.wl-form input,.wl-nreg,.wl-sub,.wl-sum,.wl-or,.wl-err){font-family:var(--f-login);font-weight:var(--fw-login)}
+#welcome .wl-body .wl-h{font-size:var(--fs-1p1rem);margin:.2rem 0 .5rem;line-height:1.5}
+#welcome .wl-sub{margin:-.3rem 0 .4rem;text-align:center;font-size:var(--fs-p85rem,.85rem);line-height:1.7;color:var(--pm)}
 #welcome .wl-body .wl-form input{font-weight:var(--fw-login)}
 /* unregistered account: «غير مسجل» above the phone/email line, «برجاء التأكد من البيانات» under it */
 #welcome .wl-nreg{margin:0;text-align:center;font-size:var(--fs-p95rem);line-height:1.6;color:var(--pm)}
@@ -6021,6 +6026,9 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
+/* landing page (z 70) is a full-screen cover: the install button must stay above it (Ahmed 2026-12-22) */
+body:has(#landing) #instBtn{z-index:75}
+body:has(#landing) .inst-back{z-index:80}
 /* ===== css/words.css ===== */
 /* =====================================================================
    EASY WORDS — the look of the words app (teal paper notebook) and its own screens.
@@ -6499,4 +6507,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(70%,16rem);min-height:0;padding-block:.2rem;line-height:1.1}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}
-:root{--app-build:"cc0494d2f2"}
+:root{--app-build:"4390c38bc5"}

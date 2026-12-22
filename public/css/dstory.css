@@ -139,5 +139,5 @@ body.dear-on .dsb{max-width:68%}
 .dsch.g-paint .dsarmF{animation:dspaint .3s ease-in-out 6 both}@keyframes dspaint{50%{transform:rotate(-9deg) translateX(5px)}}   /* Dino paints on the table (Kursbuch p32 ex1) */
 .dsx-run{transform-box:fill-box;animation:dsxrun .45s linear infinite}@keyframes dsxrun{0%{transform:translateX(14px);opacity:0}30%{opacity:1}100%{transform:translateX(-14px);opacity:0}}   /* speed lines while Jana runs */
 
-/* word-by-word teaching colours while a line is spoken (dsHiWords) */
-.dsb .alw.dshl{border-radius:.3em;padding:0 .12em;color:#fff;background:var(--ds-hl-1)}.dsb .alw.dshl2{background:var(--ds-hl-2)}.dsb .alw.dshl3{background:var(--ds-hl-3)}.dsb .alw.dshl4{background:var(--ds-hl-4)}
+/* the word being spoken: orange text only, no background (one token --c-read, Ahmed 2026-12-22) */
+.dsb .alw.dshl,.dsb .alw.dshl1,.dsb .alw.dshl2,.dsb .alw.dshl3,.dsb .alw.dshl4{color:var(--c-read);background:none;padding:0}
