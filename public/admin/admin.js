@@ -44,7 +44,7 @@ async function boot(){
       s.units=(s.units||[]).filter(u=>s.lessons.some(l=>l.unit===u.unit)); });
   }
   $('#where').textContent=LOCKED?'مش قادرين نجيب الإعدادات الحالية دلوقتي، فالحفظ متوقف عشان ما يتمسحش حاجة. اتأكدي من الإنترنت ومن كلمة السر (زرار «كلمة السر») وافتحي الصفحة تاني.':'';
-  drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports(); if(typeof aoDraw==='function') aoDraw();
+  puInit(); drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports(); if(typeof aoDraw==='function') aoDraw();
   if(S.api){ const [ac,st]=await Promise.all([api('/admin/accounts'),api('/admin/stats')]); if(ac&&ac.accounts){ SRV.accounts=ac.accounts; drawUsers(); loadSubs(); } if(st&&st.hist){ SRV.stats=st; drawStats(); }
     if(st&&st.promoUses){ SRV.promoUses=st.promoUses; drawPromos(); }
     loadReports(); loadTrack().then(()=>drawUsers());
@@ -285,7 +285,7 @@ function trkNote(a){ const t=SRV.track&&SRV.track.accounts&&SRV.track.accounts[a
   return `<small class="u-trk" dir="auto">${src?'المصدر: '+esc(src):''}${t.first?'<br>أول درس: '+fmtD(t.first):''}${t.lessons?'<br>دروس: '+ar(t.lessons):''}${t.shares?'<br>مشاركات: '+ar(t.shares):''}</small>`; }
 function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, all=nrm($('#u-q').value);
   $('#u-where').textContent=srv?'اكتبي في أي خانة وهتتحفظ على طول.':'قائمة المستخدمين مش ظاهرة دلوقتي. اتأكدي من الإنترنت وكلمة السر وافتحي الصفحة تاني.';
-  const rows=A.map((a,i)=>({a,idx:i+1,kids:(a.kids||[]).map(k=>({k,sub:TERMS.map(x=>x[0]).map(t=>{ const r=subRow(k.id,t); return {t,r,st:subState(r)}; })}))}));
+  const rows=A.map((a,i)=>({a,idx:i+1,kids:(a.kids||[]).map(k=>({k,sub:TERMS.map(x=>x[0]).flatMap(t=>[t,t+'m']).map(t=>{ const r=subRow(k.id,t); return {t,r,st:subState(r)}; })}))}));
   const L=rows.filter(o=>{ const a=o.a;
     if(UF.num&&!nrm(o.idx).includes(UF.num)) return false; if(UF.email&&!nrm(mailOf(a)).includes(UF.email)) return false; if(UF.phone&&!nrm(a.phone).includes(UF.phone)) return false; if(!inRange(a.created,'date')) return false; if(UF.app){ const s=!!a.s_last, w=!!a.w_last; if(UF.app==='study'&&!(s&&!w)) return false; if(UF.app==='words'&&!(w&&!s)) return false; if(UF.app==='both'&&!(s&&w)) return false; if(UF.app==='none'&&(s||w)) return false; }
     o.show=o.kids.filter(x=>(!UF.kid||nrm(x.k.name+' '+gradeName(x.k.grade)).includes(UF.kid))&&inRange(x.k.created,'kdate')
@@ -303,7 +303,7 @@ function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, a
     const last=`<td rowspan="${n}" class="u-act"><button type="button" class="u-del" data-a="del"${dis}>حذف</button></td>`;
     const rowsK=K.map((x,j)=>{ const k=x.k, g=k.grade||'p1', blk=f=>x.sub.map(s=>`<div class="trm" data-k="${esc(k.id)}" data-g="${esc(g)}" data-t="${s.t}">${f(s)}</div>`).join('');
       return `<tr data-p="${esc(P)}" data-k="${esc(k.id)}">`+(j?'':first)+`<td class="u-kc"><input class="u-in" data-f="kid" value="${esc(k.name)}"${dis}><select class="u-in" data-f="grade"${dis}>${gradeOpts(g)}</select><button type="button" class="u-del u-kdel" data-a="delk"${dis}>حذف الطالب</button>${k.school?`<small class="u-sch">${esc(schoolName(k.school))}</small>${schoolPerm(k.school)?`<label class="sw u-grant"><input type="checkbox" data-a="grant"${k.grant?' checked':''}${dis}><span></span> مسموح له بمنهج المدرسة</label>`:''}`:''}</td><td class="u-dt">${fmtD(k.created)||'—'}</td>`+
-        `<td>${blk(s=>`<label class="sw"><input type="checkbox" data-a="tog"${s.st==='on'?' checked':''}${dis}><span></span></label><span class="nm">${TNAME[s.t]}</span><span class="stb ${s.st==='on'?'open':''}">${s.st==='on'?'مشترك':s.st==='wait'?'منتظر':'غير مشترك'}</span>${s.r&&s.r.promo?`<small class="sbpr">${s.r.by==='promo'?'فُعّل بكود':'كود'}: <b dir="ltr">${esc(s.r.promo)}</b>${s.r.by==='promo'?'':' · '+ar(s.r.price||0)+' جنيه'}</small>`:s.r&&s.r.price?`<small class="sbpr">${ar(s.r.price)} جنيه</small>`:''}`)}</td>`+
+        `<td>${blk(s=>`<label class="sw"><input type="checkbox" data-a="tog"${s.st==='on'?' checked':''}${dis}><span></span></label><span class="nm">${/m$/.test(s.t)?'فتح شهر':TNAME[s.t]}</span><span class="stb ${s.st==='on'?'open':''}">${s.st==='on'?'مشترك':s.st==='wait'?'منتظر':'غير مشترك'}</span>${s.st==='on'&&s.r&&s.r.until?`<small class="sbpr">حتى ${fmtD(s.r.until)}</small>`:''}${s.r&&s.r.promo?`<small class="sbpr">${s.r.by==='promo'?'فُعّل بكود':'كود'}: <b dir="ltr">${esc(s.r.promo)}</b>${s.r.by==='promo'?'':' · '+ar(s.r.price||0)+' جنيه'}</small>`:s.r&&s.r.price?`<small class="sbpr">${ar(s.r.price)} جنيه</small>`:''}`)}</td>`+
         `<td class="u-dt">${blk(s=>fmtD(s.r&&s.r.at)||'—')}</td>`+
         `<td>${blk(s=>s.r&&s.r.receipt?`<button type="button" class="ghost" data-a="rc">عرض الإيصال</button>`:'—')}</td>`+(j?'':last)+'</tr>'; }).join('');
     const addRow=`<tr data-p="${esc(P)}" class="u-addk">`+(K.length?'':first)+`<td colspan="6" class="u-akc"><button type="button" class="ghost" data-a="addk"${dis}>+ إضافة طالب</button></td>`+(K.length?'':last)+'</tr>';
@@ -485,10 +485,11 @@ function puTabs(){ const s=puSubj(), v=$('#pu-i').value; if(!v.startsWith('l:'))
   const l=(s.lessons||[]).find(x=>x.folder===v.slice(2)); if(!l) return [];
   const ks=(l.tabs&&l.tabs.length?l.tabs:Object.keys(l.pages||{}).filter(k=>(l.pages[k]||[]).length)); return ks.filter(k=>PU_TABS[k]).map(k=>[k,PU_TABS[k]]); }
 function puLink(){ const s=$('#pu-s').value, u=$('#pu-u').value, i=$('#pu-i').value, t=$('#pu-t').value; let go='';
-  if(s){ go=s; if(i.startsWith('l:')){ go+='/'+i.slice(2)+(t?'/'+t:''); } else if(i.startsWith('x:')) go+='/x-'+i.slice(2); else if(u) go+='/unit-'+u; }
+  if(s&&s.charAt(0)==='@') go=s; else if(s){ go=s; if(i.startsWith('l:')){ go+='/'+i.slice(2)+(t?'/'+t:''); } else if(i.startsWith('x:')) go+='/x-'+i.slice(2); else if(u) go+='/unit-'+u; }
   $('#pu-url').value=go?'/?go='+go:''; }
-function puInit(){ if(!COURSE||$("#pu-s").options.length) return;
-  puOpts($('#pu-s'),COURSE.subjects.filter(x=>x.lessons).map(x=>[x.id,x.name]),'الصفحة الرئيسية للتطبيق (من غير مكان)'); $('#pu-u').hidden=$('#pu-i').hidden=$('#pu-t').hidden=true; puLink(); }
+const PU_APP=[['@notifications','صفحة الإشعارات'],['@subscription','صفحة الاشتراك'],['@invite','دعوة صديق (الكريدت)'],['@account','حساب ولي الأمر']];   // places of the app that are not a subject (js/deeplink.js)
+function puInit(){ if(!COURSE||!COURSE.subjects.some(x=>x.lessons)||$("#pu-s").options.length) return;   // 2026-12-22: waits for the lesson lists (was left EMPTY when the tab opened before they were read)
+  puOpts($('#pu-s'),[...COURSE.subjects.filter(x=>x.lessons).map(x=>[x.id,x.name]),...(window.ADMIN_WORDS?[]:PU_APP)],'الصفحة الرئيسية للتطبيق (من غير مكان)'); $('#pu-u').hidden=$('#pu-i').hidden=$('#pu-t').hidden=true; puLink(); }
 $('#pu-s').addEventListener('change',()=>{ const s=puSubj(); puOpts($('#pu-u'),s?(s.units||[]).map(u=>[String(u.unit),puUnitName(u)]):[],'خريطة المادة كلها'); puOpts($('#pu-i'),[],''); puOpts($('#pu-t'),[],''); puLink(); });
 $('#pu-u').addEventListener('change',()=>{ puOpts($('#pu-i'),$('#pu-u').value?puItems():[],'الوحدة نفسها (الخريطة)'); puOpts($('#pu-t'),[],''); puLink(); });
 $('#pu-i').addEventListener('change',()=>{ puOpts($('#pu-t'),puTabs(),'الدرس من أوله'); puLink(); });
@@ -500,7 +501,7 @@ async function loadPush(){ const r=await api('/admin/push'); const c=$('#pu-coun
   c.textContent=ar(r.subs)+' جهاز مفعّل الإشعارات'+(r.ready?'':' — الإشعارات لسه مش جاهزة للإرسال');
   $('#pu-list').innerHTML=r.msgs.length?r.msgs.map(m=>`<div class="rep"><div class="rep-top"><b>${esc(m.title)}</b><span class="rep-at">${fmt(m.at)}</span></div><p class="rep-c">${esc(m.body)}</p>${m.im?'<span class="rep-kind">📷 مع صورة</span> ':''}<span class="rep-kind">وصلت لـ ${ar(m.sent)} جهاز${m.gone?' — اتشال '+ar(m.gone)+' جهاز مقفول':''}</span></div>`).join(''):'<p class="empty">لسه ما بعتّيش حاجة.</p>'; }
 /* the picture of a notification (2026-12-08): shrunk here to at most 720 px wide and a JPEG under ~100 KB; the server keeps it with the message */
-let PU_IMG='';
+let PU_IMG='', PU_CODES={};
 function puShrink(file){ return new Promise(res=>{ const im=new Image(), u=URL.createObjectURL(file); im.onload=()=>{ URL.revokeObjectURL(u);
   let w=im.naturalWidth, h=im.naturalHeight, k=Math.min(1,720/w,720/h); w=Math.round(w*k); h=Math.round(h*k);
   const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
@@ -516,12 +517,13 @@ $('#pu-send').addEventListener('click',async()=>{
   if(!confirm('تبعتي الإشعار ده لكل الأجهزة المفعّلة؟\n\n'+title+'\n'+body)) return;
   const btn=$('#pu-send'); btn.disabled=true;
   try{ const r=await apiPost('/admin/push/send',{title,body,url,img:PU_IMG}); if(!r||!r.id) return toast('ماتبعتش');
-    let left=1, tries=0; while(left>0&&tries++<200){ const d=await apiPost('/admin/push/deliver/'+r.id,{}); if(!d) { toast('وقف في النص، دوسي ابعت تاني'); break; } left=d.left; btn.textContent='بيتبعت… باقي '+ar(left); }
-    $('#pu-title').value=$('#pu-body').value=''; puImgSet(''); toast('اتبعت'); }
+    let left=1, tries=0; PU_CODES={}; while(left>0&&tries++<200){ const d=await apiPost('/admin/push/deliver/'+r.id,{}); if(!d) { toast('وقف في النص، دوسي ابعت تاني'); break; } left=d.left; Object.entries(d.codes||{}).forEach(([k,v])=>PU_CODES[k]=(PU_CODES[k]||0)+v); btn.textContent='بيتبعت… باقي '+ar(left); }
+    $('#pu-title').value=$('#pu-body').value=''; puImgSet(''); const cs=Object.entries(PU_CODES); toast(!cs.length?'مفيش أجهزة مفعّلة تتبعتلها':cs.some(([k])=>k>=200&&k<300)?'اتبعت':'اتبعت بس خدمة الإشعارات ردّت: '+cs.map(([k,v])=>k+'×'+v).join(' ')); }
   finally{ btn.disabled=false; btn.textContent='ابعت لكل الأجهزة'; loadPush(); } });
 
 /* ---------- tabs + save / download / reset ---------- */
 function showTab(p,keep){ const b=$('#tabs button[data-p="'+p+'"]'); if(!b) return; $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.page').forEach(q=>q.hidden=q.id!=='p-'+p); if(!keep){ try{ localStorage.setItem('es.adminTab',p); }catch(e){} try{ history.replaceState(null,'','#'+p); }catch(e){} }
+  if(p==='push'&&typeof puInit==='function') puInit();
   if(keep) return; if(p==='stats') drawStats(); if(p==='users') drawUsers(); if(p==='subs') drawSubs(); if(p==='push'){ puInit(); loadPush(); if(typeof aoDraw==='function'&&S) aoDraw(); } if(p==='editors') edLoad(); }
 $$('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.p)));
 { let t=location.hash.replace('#',''); if(!t){ try{ t=localStorage.getItem('es.adminTab')||''; }catch(e){} } if(t) showTab(t,true); }   // a refresh stays on the same tab
@@ -631,6 +633,12 @@ $('#ap-btn').addEventListener('click',async()=>{
     }
   }catch(e){ toast('ما اتفعلتش ('+step+'): '+String(e&&e.message||e).slice(0,80)); }
   finally{ b.disabled=false; apState(); } });
+$('#ap-test').addEventListener('click',async()=>{ const b=$('#ap-test'), o=$('#ap-testout'); b.disabled=true; o.hidden=false; o.textContent='بنبعت…';
+  try{ const r=await apiPost('/admin/push/test',{}); if(!r){ o.textContent='السيرفر ما ردّش: اتأكدي من الإنترنت وكلمة السر'; return; }
+    if(!r.keys){ o.textContent='مفاتيح الإشعارات (VAPID) مش متضبطة على السيرفر'; return; }
+    const why=d=>d.status>=200&&d.status<300?'اتقبل من خدمة الإشعارات ✔ (المفروض يظهر على الموبايل خلال ثواني)':d.status===404||d.status===410?'الاشتراك ده منتهي واتشال: دوسي «فعّلي إشعارات الأدمن» تاني':d.status===403||d.status===401?'خدمة الإشعارات رفضت مفتاح السيرفر (VAPID): اتأكدي من VAPID_SUBJECT ('+(r.subject||'')+')':d.status===0?'مفيش رد من خدمة الإشعارات '+(d.text||''):'رد غريب '+d.status+' '+(d.text||'');
+    o.textContent=r.devices.length?r.devices.map((d,i)=>'جهاز '+ar(i+1)+' ('+d.host+'): '+why(d)).join('\n'):'مفيش ولا جهاز أدمن متسجّل على السيرفر. دوسي «فعّلي إشعارات الأدمن» من أيقونة Admin على الشاشة الرئيسية.';
+  }catch(e){ o.textContent='حصل خطأ: '+String(e&&e.message||e).slice(0,80); } finally{ b.disabled=false; } });
 apState();
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data||{}; if(d.type==='admin-refresh') nbRefresh(); if(d.type==='admin-go'){ const g=(/[?&]go=(\w+)/.exec(d.url)||[])[1]; if(g) showTab(g); nbRefresh(); } });
 { const g=(/[?&]go=(\w+)/.exec(location.search)||[])[1]; if(g&&$('#tabs button[data-p="'+g+'"]')) setTimeout(()=>showTab(g),400); }

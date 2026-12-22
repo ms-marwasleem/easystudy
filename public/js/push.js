@@ -34,12 +34,23 @@ function puBadge(){ const b=$('#pushBtn'); if(!b) return; const n=typeof subNews
   if(!n){ if(d) d.remove(); b.classList.remove('unread'); b.setAttribute('aria-label','الإشعارات'); return; }
   if(!d){ d=document.createElement('i'); d.className='pushdot'; b.appendChild(d); }
   d.textContent=n>99?'99+':(typeof num==='function'?num(n):n); b.classList.add('unread'); b.setAttribute('aria-label','الإشعارات ('+n+')'); }
+/* a device subscribed with an OLD server key (or whose subscription ran out) can never receive anything, and the server drops it after the first failed push (2026-12-22):
+   at every start the device's subscription is compared with the server's current key; when it differs it is renewed with the same permission (no new question). */
+async function puFresh(){ try{
+  const k=await apiCall('/push/key'); if(!k||!k.key||!PUSH.sub) return;
+  const cur=PUSH.sub.options&&PUSH.sub.options.applicationServerKey, want=puKey(k.key), same=cur&&new Uint8Array(cur).length===want.length&&new Uint8Array(cur).every((v,i)=>v===want[i]);
+  const gone=PUSH.sub.expirationTime&&PUSH.sub.expirationTime<Date.now();
+  if(same&&!gone) return;
+  try{ await PUSH.sub.unsubscribe(); }catch(x){}
+  PUSH.sub=await (await puReg()).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:want}); puPaint();
+}catch(e){} }
 async function puInit(){
+  try{ if(navigator.clearAppBadge) navigator.clearAppBadge(); }catch(e){}   // opening the app clears the icon's red dot (set by sw.js on a push)
   if($('#pushBtn')) return;
   const b=document.createElement('button'); b.id='pushBtn'; b.className='pushbtn rb'; b.type='button'; b.setAttribute('aria-label','الإشعارات');
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg>';
   b.addEventListener('click',()=>{ if(typeof notifsPage==='function') notifsPage(); }); $('#subjects').appendChild(b);
-  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted') apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); }   // links an already-subscribed device to the signed-in account (targeted notices)
+  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub) apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); } }   // links an already-subscribed device to the signed-in account (targeted notices)
   pmFetch();
 }
 /* THE MESSAGES in the notifications page (2026-12-08): the messages the admin sent (with their picture, if any) are listed in the app too, so a picture that the phone's

@@ -277,6 +277,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     const s = await (await fetch(new URL('/api/push/latest', self.location.origin).href + (ep ? '?e=' + encodeURIComponent(ep) : ''), { cache: 'no-store' })).json(); m = s && s.msg; } catch (e) {}
   // a notification must always be shown (iOS drops the permission otherwise): if the text could not be read, a plain one
   await self.registration.showNotification((m && m.title) || (WORDS ? 'Easy Words' : 'EasyStudy'), { body: (m && m.body) || '', icon: at_(WORDS ? 'words-icons/icon-192.png' : 'icon-192.png'), badge: at_(WORDS ? 'words-icons/icon-192.png' : 'icon-192.png'), data: { url: (m && m.url) || '' }, tag: 'es-msg', ...(m && m.img ? { image: new URL(m.img, self.location.origin).href } : {}) });
+  try { if (self.navigator.setAppBadge) await self.navigator.setAppBadge(1); } catch (e) {}   // the red dot on the app icon (cleared when the app is opened: js/push.js)
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();

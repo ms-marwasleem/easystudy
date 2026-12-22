@@ -1675,6 +1675,9 @@ svg{overflow:visible}
 html,body{overscroll-behavior:none}
 .screen{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.kb-open .screen:not(#lesson){height:calc(100% - var(--kb,0px))}
+/* every popup (overlay) that holds a text box ends right above the keyboard too (Ahmed 2026-12-22: the promo-code field + «فعّل» sat under it): the card scrolls inside that room, kbShow brings the box into sight */
+body.kb-open .overlay:not([hidden]){bottom:var(--kb,0px);grid-template-rows:minmax(0,1fr);padding-block:.5rem}
+body.kb-open .overlay>.popup,body.kb-open .overlay>.tlcard,body.kb-open .overlay>.rp-card{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
 #subjects{grid-template-rows:auto 1fr;gap:0.625rem}
 #map{grid-template-rows:auto 1fr auto;gap:0.25rem}
 .top{display:flex;justify-content:space-between;align-items:center;gap:0.75rem}
@@ -5942,7 +5945,9 @@ html[data-view="welcome"] body{background:var(--pbg)}
 .wl-dd .wl-sbtn:active{background:var(--pg-soft)}
 .wl-dd .wl-sbtn svg{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .wl-dd .wl-sbtn.wl-invsch svg{fill:currentColor;stroke:none}
-.wl-dd .wl-ddi{font-size:var(--fs-1rem);padding:.55rem .8rem}
+.wl-dd .wl-ddi{font-size:var(--fs-1rem);padding:.5rem 1rem;font-weight:500;color:var(--pt);background:var(--account-acctpage-bg);border:1px solid var(--account-acctpage-line);border-radius:var(--r-1rem);text-align:center}   /* each school = a thin bordered frame like the «اختر مدرسة» box, same size, thin weight (Ahmed 2026-12-22) */
+.wl-dd .wl-ddi.on{background:var(--pa-soft);color:var(--pa-dk);border:1.5px solid var(--pa)}
+.wl-dd .wl-sbtn,.wl-dd .wl-addsch.wl-sbtn{font-weight:500}   /* «إضافة مدرسة» / «دعوة مدرسة»: thin text */
 
 /* school list stays in the page flow (the page grows and scrolls) so the floating install button never covers the add/invite buttons */
 #welcome .wl-ddhost{padding-bottom:.2rem}
@@ -5986,6 +5991,13 @@ html[data-view="welcome"] body{background:var(--pbg)}
 #welcome .wl-body .wl-form input{font-weight:var(--fw-login)}
 /* unregistered account: «غير مسجل» above the phone/email line, «برجاء التأكد من البيانات» under it */
 #welcome .wl-nreg{margin:0;text-align:center;font-size:var(--fs-p95rem);line-height:1.6;color:var(--pm)}
+
+/* the promo / lesson-pick popups are parent popups too: the same white card as the lock + subscribe popups (Ahmed 2026-12-22) */
+#coinPop.pro .cpick-u{color:var(--pm);-webkit-text-stroke:0;paint-order:normal;font-family:var(--f-ui);font-weight:800}
+#coinPop.pro .cpick-i,#coinPop.pro .cpick-s{font-weight:500;border:1px solid var(--account-acctpage-line);background:var(--account-acctpage-bg);color:var(--pt)}
+#coinPop.pro .cpick-i.on{background:var(--pa-soft);color:var(--pa-dk);border:1.5px solid var(--pa);box-shadow:none}
+#coinPop.pro .cpromoin{box-shadow:none;border:1px solid var(--account-acctpage-line);background:var(--account-acctpage-bg);color:var(--pt)}
+#coinPop.pro .cpromoerr{color:var(--coins-cpromoerr-text);-webkit-text-stroke:0;paint-order:normal}
 /* ===== css/install.css ===== */
 /* INSTALL-APP button + popup (js/install.js). Parent-area look: white card, soft shadow, flat buttons; accent --pa (orange / blue in Easy Words). */
 #instBtn{position:fixed;left:50%;bottom:max(.9rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:0;max-width:calc(100vw - 1.6rem);background:var(--install-instbtn-bg);border:1px solid var(--pb,var(--install-instbtn-line));border-radius:var(--r-2rem);box-shadow:0 6px 22px var(--install-instbtn-shadow);font-family:var(--f-ui,inherit);direction:rtl}
@@ -6010,4 +6022,4 @@ html[data-view="map"] #instBtn,html[data-view="lesson"] #instBtn,html[data-view=
 .inst-card .pill{display:block;width:100%;margin-top:.5rem;background:var(--pa);border:0;border-radius:var(--r-p9rem);color:var(--install-pill-text);font:700 1.1rem var(--f-ui,inherit);padding:.7rem;min-height:3rem;box-shadow:none;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;transform:none}
 .inst-card .pill::before,.inst-card .pill::after{display:none}
 .inst-card .pill.cream{background:var(--install-cream-bg);color:var(--pt,var(--install-cream-text));border:1px solid var(--install-cream-line)}
-:root{--app-build:"72cf162eec"}
+:root{--app-build:"12ddedef25"}

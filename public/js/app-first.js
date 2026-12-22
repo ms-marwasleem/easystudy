@@ -1,4 +1,4 @@
-const APP_BUILD='72cf162eec';
+const APP_BUILD='12ddedef25';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -956,7 +956,7 @@ const GATEW=['','واحد','اثنين','ثلاثة','أربعة','خمسة','س
 function parentGate(then){
   if(gateOk||CS().parentGate===false) return then();
   const want=[0,0,0].map(()=>1+Math.floor(Math.random()*9)); let got=[];
-  coinPop(`<h2 class="outline">لولي الأمر</h2><p class="msg-text">اضغط الأرقام دي بالترتيب:</p><p class="msg-text gate-w">${want.map(n=>GATEW[n]).join(' - ')}</p>
+  coinPopPro(`<h2 class="outline">لولي الأمر</h2><p class="msg-text">اضغط الأرقام دي بالترتيب:</p><p class="msg-text gate-w">${want.map(n=>GATEW[n]).join(' - ')}</p>
     <div class="gate-dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="gate-pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="gate-k" data-n="${n}">${GATED[n]}</button>`).join('')}<span></span><button type="button" class="gate-k gate-x" aria-label="مسح">⌫</button></div>`, p=>{
     p.parentNode.classList.add('pro');   // the parent area is soft and calm, not the game look (css/account.css)
@@ -993,6 +993,12 @@ function shareGo(k,text,url){ if(text==null){ text=CS().shareText||CS().appName|
   if(k==='ms'){ try{ navigator.clipboard.writeText((text+' '+(url||'')).trim()); }catch(x){} COPIED=!shareMobile(); }   // Messenger cannot take a text: the full message is copied, the parent pastes it there
   if(/^https?:/.test(h)) window.open(h,'_blank'); else location.href=h; }
 let COPIED=false;
+/* ONE «شارك» button = the device's own share sheet (Ahmed 2026-12-22; replaces the WhatsApp/Facebook/Messenger/Telegram popup). Resolves 'sent' when the share was completed,
+   'cancel' when the sheet was closed without sending. A browser without navigator.share: the message + link is copied ('copied', the fallback). */
+async function shareNative(text,url){
+  if(navigator.share){ try{ await navigator.share({text:text||'',url:url||undefined}); return 'sent'; }catch(e){ return 'cancel'; } }
+  try{ await navigator.clipboard.writeText(((text||'')+' '+(url||'')).trim()); }catch(e){ return 'none'; }
+  return 'copied'; }
 /* SHARE-TO-UNLOCK (Ahmed 2026-12-07, replaces the credits system): a locked lesson opens right after ONE share of THAT lesson. No credits, no counting, no daily cap.
    The lock popup (lockTap below) shows the four app buttons; the share check = the app must really LEAVE (WhatsApp / Facebook / Messenger opened over it) within a few seconds,
    stay away at least coins.shareMinSec (8 s) and come BACK; then the lesson opens. Switch: dashboard coins.enabled ("فتح الدروس بالشير"); off = no share button, subscribe only. */
@@ -1042,13 +1048,14 @@ function invitePage(tried,after){
   o.innerHTML=`<div class="ac-top"><button class="rb ac-back inv-back" aria-label="Back">${ICON.back}</button><h2>دعوة صديق</h2></div>
     <div class="ac-in inv-card"><section class="ac-card inv-hero"><i class="inv-ic">${ACH.inv}</i><h3>شارك لينكك مع أصحابك</h3><p>ابعت لينك التطبيق لأي صاحب ليك.</p></section>
       <section class="ac-card">${ok?`<label class="inv-l"><span>لينكك</span></label><div class="inv-row"><input class="inv-url" type="text" readonly dir="ltr" value="${wlEsc(url)}"><button class="pill green inv-copy" type="button">نسخ</button></div><p class="pf-ok inv-ok" hidden>اتنسخ</p>
-        <p class="inv-or">أو ابعته على</p><div class="inv-apps">${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${a[1]}</span></button>`).join('')}</div>`
+        <p class="inv-or">أو</p><button class="pill green inv-share" type="button">شارك</button>`
       :wait?`<p class="inv-wait">جاري تجهيز لينكك…</p>`
       :`<p class="wl-err">مقدرناش نجهز لينكك دلوقتي. اتأكد إنك متصل بالإنترنت وجرب تاني.</p><button class="pill green inv-retry" type="button">جرب تاني</button>`}</section></div>`;
   $('.inv-back',o).addEventListener('click',()=>{ o.hidden=true; if(after) after(); });
   const cp=$('.inv-copy',o), rt=$('.inv-retry',o);
   if(cp) cp.addEventListener('click',async()=>{ const f=$('.inv-url',o), t=(CS().shareText||'')+' '+url; try{ await navigator.clipboard.writeText(t.trim()); }catch(e){ f.select(); try{ document.execCommand('copy'); }catch(x){} } $('.inv-ok',o).hidden=false; });
-  $$('[data-sh]',o).forEach(b=>b.addEventListener('click',()=>{ if(typeof trackShare==='function') trackShare(); shareGo(b.dataset.sh); }));
+  const sh=$('.inv-share',o);
+  if(sh) sh.addEventListener('click',async()=>{ const r=await shareNative(CS().shareText||CS().appName||'EasyStudy',url); if(r==='sent'&&typeof trackShare==='function') trackShare(); if(r==='copied') $('.inv-ok',o).hidden=false; });
   if(rt) rt.addEventListener('click',()=>invitePage(null,after));
   if(!tried) document.body.append(o); o.hidden=false; if(!tried) pop('.ac-card',{y:14});
   if(!ok&&!tried) inviteEnsure().then(g=>{ if(!o.hidden) invitePage('done',after); }); }
@@ -1066,8 +1073,7 @@ function lockTap(kind,item,cost,art,onOpen){
   const lid='l:'+item.id, again=()=>lockTap(kind,item,cost,art,onOpen), t=subTermNow(), pr=subOk?subPrice(kid.grade||'p1',t):null, pm=subOk?subPrice(kid.grade||'p1',t+'m'):null, tn=subOk?((SUBT_ALL.find(x=>x[0]===t)||[])[1]||''):'';
   coinPopPro(`<div class="lkart">${art||''}</div><h2 class="outline">${title}</h2>
     ${shOk?`<p class="msg-text lkmsg">${CT('شارك','Share')} <b>${CT('الدرس ده','this lesson')}</b>${CT('، ابعته لصاحبك. أول ما ترجع، الدرس هيتفتح','. Send it to a friend. As soon as you come back, the lesson opens')}</p>
-      <button class="pill lkshare" data-share>${CT('شارك','Share')}</button>
-      <div class="shgrid lkapps" hidden>${SHAPPS.map(a=>`<button type="button" class="shbtn" data-sh="${a[0]}" style="--shc:${a[3]}"><i>${a[4]}</i><span>${CT(a[1],a[2])}</span></button>`).join('')}</div>`:''}
+      <button class="pill lkshare" data-share>${CT('شارك','Share')}</button>`:''}
     ${subOk?`<div class="lksub">${shOk?`<div class="lkor"><span>${CT('أو','or')}</span></div>`:''}
       <div class="lkcols${pm.fin>0?'':' one'}">
         ${pm.fin>0?lkCol(t+'m',CT('اشتراك شهري','Monthly'),CT('كل المواد وكل الدروس المتاحة لمدة 30 يوم','Every subject and available lesson for 30 days'),pm,CT('اشترك شهر','Subscribe 1 month'),''):''}
@@ -1075,11 +1081,12 @@ function lockTap(kind,item,cost,art,onOpen){
       </div></div>`:''}
     ${promoLine()}`, p=>{
     promoWire(p,onOpen);
-    const sb=$('[data-share]',p), ap=$('.lkapps',p);
-    if(sb) sb.addEventListener('click',()=>{ sb.hidden=true; ap.hidden=false; });
-    $$('[data-sh]',p).forEach(b=>b.addEventListener('click',()=>{
+    const sb=$('[data-share]',p);
+    if(sb) sb.addEventListener('click',async()=>{
       const txt=(CS().shareText||CS().appName||'EasyStudy')+(item.title?' — '+item.title:'');
-      shareArm(b.dataset.sh,{id:lid,onOpen},again); if(typeof trackShare==='function') trackShare(); shareGo(b.dataset.sh,txt,shareLink()); }));
+      const r=await shareNative(txt,shareLink());
+      if(r==='sent'){ if(typeof trackShare==='function') trackShare(); shareUnlocked({id:lid,onOpen}); }   // the share was sent: the lesson opens
+      else if(r==='copied') shareNote('copied',again); });
     $$('[data-sub]',p).forEach(b=>b.addEventListener('click',()=>parentGate(()=>{ coinClose(); subBuy(kid.id,b.dataset.sub,again,onOpen); }))); });
 }
 
@@ -1128,7 +1135,7 @@ function promoWire(pp,onOpen,ctx){
     if(anim) G.fromTo(inp,{x:0},{x:8,duration:.06,repeat:5,yoyo:true,clearProps:'transform'}); };
   inp.addEventListener('input',()=>{ er.hidden=true; inp.classList.remove('bad'); });
   const ok=p=>{ coinClose(); paintHud(); if(typeof chime==='function') chime(3);
-    coinPop(`<h2 class="outline">${CT('اتفتح!','Unlocked!')}</h2><div class="msg-art">${typeof CAR==='function'?`<span class="car">${CAR('happy')}</span>`:''}</div>
+    coinPopPro(`<h2 class="outline">${CT('اتفتح!','Unlocked!')}</h2><div class="msg-art">${typeof CAR==='function'?`<span class="car">${CAR('happy')}</span>`:''}</div>
       <p class="msg-text">${CT('الكود فتح لك:','The code opened:')}<br><b>${promoWhat(p)}</b></p><button class="pill green" data-pgo>${CT('يلا نذاكر','Let\'s go')}</button>`,
       q=>{ const go=()=>{ coinClose(); onOpen&&onOpen(); }; $('[data-pgo]',q).addEventListener('click',go); $('.popx',q).addEventListener('click',()=>onOpen&&onOpen()); }); };
   f.addEventListener('submit',async e=>{ e.preventDefault(); const code=inp.value; if(!promoNorm(code)) return bad('empty');
@@ -1136,12 +1143,12 @@ function promoWire(pp,onOpen,ctx){
     if(r.err) return bad(r.err);
     if(r.pick) return promoPick(code,ok,onOpen);
     if(r.term){ coinClose(); if(typeof chime==='function') chime(3); if(typeof drawSubjects==='function'&&$('#subjects')&&!$('#subjects').hidden) drawSubjects();
-      return coinPop(`<h2 class="outline">${CT('تم التفعيل!','Activated!')}</h2><div class="msg-art">${typeof CAR==='function'?`<span class="car">${CAR('happy')}</span>`:''}</div>
+      return coinPopPro(`<h2 class="outline">${CT('تم التفعيل!','Activated!')}</h2><div class="msg-art">${typeof CAR==='function'?`<span class="car">${CAR('happy')}</span>`:''}</div>
         <p class="msg-text">${CT('تم تفعيل الاشتراك حتى ','The subscription is active until ')}<b>${typeof subDateL==='function'?subDateL(r.term.until):''}</b></p><button class="pill green" data-pgo>${CT('يلا نذاكر','Let\'s go')}</button>`,
         q=>{ const go=()=>{ coinClose(); onOpen&&onOpen(); }; $('[data-pgo]',q).addEventListener('click',go); $('.popx',q).addEventListener('click',()=>onOpen&&onOpen()); }); }
     if(r.pct){   // a percent-off code: it works on the subscription price (subs.js hands us ctx.pct); anywhere else it only tells what it is, nothing is used
       if(ctx&&ctx.pct) return ctx.pct(r.pct,code);
-      return coinPop(`<h2 class="outline">${CT('كود خصم','Discount code')}</h2><p class="msg-text">${CT('الكود ده خصم ','This code gives ')}<b>${num(r.pct)}%</b>${CT(' على الاشتراك. بتكتبه في صفحة الاشتراك وقت الدفع.',' off a subscription. Type it on the subscription page when you pay.')}</p><button class="pill green" data-pgo>${CT('تمام','OK')}</button>`,
+      return coinPopPro(`<h2 class="outline">${CT('كود خصم','Discount code')}</h2><p class="msg-text">${CT('الكود ده خصم ','This code gives ')}<b>${num(r.pct)}%</b>${CT(' على الاشتراك. بتكتبه في صفحة الاشتراك وقت الدفع.',' off a subscription. Type it on the subscription page when you pay.')}</p><button class="pill green" data-pgo>${CT('تمام','OK')}</button>`,
         q=>{ $('[data-pgo]',q).addEventListener('click',coinClose); }); }
     ok(r.p); });
 }
@@ -1216,10 +1223,10 @@ function promoPickable(){ const un=new Set(cGet(unlockKey(),[])), out=[];
     if(ls.length) out.push({s,ls}); }); return out; }
 function promoPick(code,ok,onOpen){
   const G2=promoPickable();
-  if(!G2.length){ coinPop(`<h2 class="outline">${CT('كل الدروس مفتوحة','All lessons are open')}</h2><p class="msg-text">${CT('مفيش درس مقفول تفتحه بالكود ده دلوقتي.','There is no locked lesson left to open.')}</p><button class="pill green" data-pgo>${CT('تمام','OK')}</button>`,
+  if(!G2.length){ coinPopPro(`<h2 class="outline">${CT('كل الدروس مفتوحة','All lessons are open')}</h2><p class="msg-text">${CT('مفيش درس مقفول تفتحه بالكود ده دلوقتي.','There is no locked lesson left to open.')}</p><button class="pill green" data-pgo>${CT('تمام','OK')}</button>`,
       q=>{ $('[data-pgo]',q).addEventListener('click',coinClose); }); return; }
   let cur=G2[0].s.id, chosen='';
-  coinPop(`<h2 class="outline">${CT('اختار الدرس','Choose a lesson')}</h2>
+  coinPopPro(`<h2 class="outline">${CT('اختار الدرس','Choose a lesson')}</h2>
     ${G2.length>1?`<select class="cpick-s" aria-label="${CT('المادة','Subject')}">${G2.map(g=>`<option value="${g.s.id}">${g.s.name}</option>`).join('')}</select>`:''}
     <div class="cpick-l" role="listbox"></div><p class="cpromoerr" role="alert" hidden></p>
     <button class="pill green" data-pgo disabled>${CT('افتح الدرس','Open the lesson')}</button>`,
@@ -1294,12 +1301,23 @@ function puBadge(){ const b=$('#pushBtn'); if(!b) return; const n=typeof subNews
   if(!n){ if(d) d.remove(); b.classList.remove('unread'); b.setAttribute('aria-label','الإشعارات'); return; }
   if(!d){ d=document.createElement('i'); d.className='pushdot'; b.appendChild(d); }
   d.textContent=n>99?'99+':(typeof num==='function'?num(n):n); b.classList.add('unread'); b.setAttribute('aria-label','الإشعارات ('+n+')'); }
+/* a device subscribed with an OLD server key (or whose subscription ran out) can never receive anything, and the server drops it after the first failed push (2026-12-22):
+   at every start the device's subscription is compared with the server's current key; when it differs it is renewed with the same permission (no new question). */
+async function puFresh(){ try{
+  const k=await apiCall('/push/key'); if(!k||!k.key||!PUSH.sub) return;
+  const cur=PUSH.sub.options&&PUSH.sub.options.applicationServerKey, want=puKey(k.key), same=cur&&new Uint8Array(cur).length===want.length&&new Uint8Array(cur).every((v,i)=>v===want[i]);
+  const gone=PUSH.sub.expirationTime&&PUSH.sub.expirationTime<Date.now();
+  if(same&&!gone) return;
+  try{ await PUSH.sub.unsubscribe(); }catch(x){}
+  PUSH.sub=await (await puReg()).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:want}); puPaint();
+}catch(e){} }
 async function puInit(){
+  try{ if(navigator.clearAppBadge) navigator.clearAppBadge(); }catch(e){}   // opening the app clears the icon's red dot (set by sw.js on a push)
   if($('#pushBtn')) return;
   const b=document.createElement('button'); b.id='pushBtn'; b.className='pushbtn rb'; b.type='button'; b.setAttribute('aria-label','الإشعارات');
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg>';
   b.addEventListener('click',()=>{ if(typeof notifsPage==='function') notifsPage(); }); $('#subjects').appendChild(b);
-  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted') apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); }   // links an already-subscribed device to the signed-in account (targeted notices)
+  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub) apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); } }   // links an already-subscribed device to the signed-in account (targeted notices)
   pmFetch();
 }
 /* THE MESSAGES in the notifications page (2026-12-08): the messages the admin sent (with their picture, if any) are listed in the app too, so a picture that the phone's
@@ -1348,6 +1366,9 @@ function deepGo(g){   // g = the ?go= text when a tap on a notification arrives 
   let go=g||''; if(!go){ try{ go=new URLSearchParams(location.search).get('go')||''; }catch(e){} }
   if(!go) return;
   try{ const u=new URL(location.href); u.searchParams.delete('go'); history.replaceState(null,'',u.pathname+(u.search||'')+u.hash); }catch(e){}   // a reload does not repeat it
+  // app places that are not a subject (2026-12-22): @notifications | @subscription | @invite | @account (the notification link picker, admin.html)
+  if(go.charAt(0)==='@'){ const f={'@notifications':()=>typeof notifsPage==='function'&&notifsPage(),'@subscription':()=>typeof subsOpen==='function'&&subsOpen(),'@invite':()=>typeof invitePage==='function'&&invitePage(),'@account':()=>typeof profilePage==='function'&&profilePage()}[go.split('/')[0]];
+    if(f&&kidNow()) try{ f(); }catch(e){} return; }
   const [sid,place,tabName,pg]=go.split('/'), s=COURSE.subjects.find(x=>x.id===sid&&x.open&&x.lessons);
   if(!s||!kidNow()) return;
   SUBJECT=s;

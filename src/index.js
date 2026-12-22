@@ -808,10 +808,12 @@ const b64 = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/
 // the VAPID keys of an app: the Easy Words devices were subscribed with the Easy Words Worker's key. The dashboard (on the Easy Study Worker) sends to them with VAPID_*_WORDS when those secrets are set; the Easy Words Worker itself uses its own VAPID_*
 const vk = env => appOf(env) === 'words' && env.VAPID_PUBLIC_WORDS && env.VAPID_PRIVATE_WORDS ? { pub: env.VAPID_PUBLIC_WORDS, priv: env.VAPID_PRIVATE_WORDS, sub: env.VAPID_SUBJECT_WORDS || env.VAPID_SUBJECT } : { pub: env.VAPID_PUBLIC, priv: env.VAPID_PRIVATE, sub: env.VAPID_SUBJECT };
 const VKEYS = {};
+// the VAPID «sub» claim must be mailto:<address> or https://...: a bare address (secret saved without «mailto:») is refused by Apple (403 BadJwtToken) and nothing is ever delivered (2026-12-22)
+const vapidSub = v => { v = String(v || '').trim(); if (/^(mailto:|https:\/\/)/i.test(v)) return v; return /^[^@\s]+@[^@\s]+$/.test(v) ? 'mailto:' + v : 'mailto:admin@example.com'; };
 async function vapidHeader(env, endpoint, subject, KK) {
   const K = KK || vk(env); if (!VKEYS[K.pub]) VKEYS[K.pub] = await crypto.subtle.importKey('jwk', JSON.parse(K.priv), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const head = b64(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
-  const pl = b64(enc.encode(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(now() / 1000) + 12 * 3600, sub: K.sub || (subject ? 'mailto:' + subject : 'mailto:admin@example.com') })));
+  const pl = b64(enc.encode(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(now() / 1000) + 12 * 3600, sub: vapidSub(K.sub || subject) })));
   const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, VKEYS[K.pub], enc.encode(head + '.' + pl)));
   return `vapid t=${head}.${pl}.${b64(sig)}, k=${K.pub}`;
 }
@@ -851,17 +853,18 @@ async function adminPushSend(req, env) {
 async function adminPushDeliver(env, id) {
   const m = await env.DB.prepare('SELECT id FROM push_msgs WHERE id=? AND app=?').bind(id, appOf(env)).first(); if (!m) return ERR('not-found', 404);
   const rows = (await env.DB.prepare('SELECT endpoint FROM push_subs WHERE last_msg<? AND app=? ORDER BY created LIMIT 40').bind(id, appOf(env)).all()).results;
-  let sent = 0, gone = 0;
+  let sent = 0, gone = 0; const codes = {};   // codes = what the push services answered (e.g. {"201":3,"403":1}); 0 = no answer
   const adminMail = (await settings(env).catch(() => ({}))).adminEmail || '';   // dashboard "إيميل الإدارة"
   await Promise.all(rows.map(async ({ endpoint }) => {
     let st = 0;
-    try { st = (await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, adminMail), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' } })).status; } catch (e) { st = 0; }
+    try { st = (await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, adminMail), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' }, signal: AbortSignal.timeout(8000) })).status; } catch (e) { st = 0; }
+    codes[st] = (codes[st] || 0) + 1;
     if (st === 404 || st === 410) { gone++; await env.DB.prepare('DELETE FROM push_subs WHERE endpoint=?').bind(endpoint).run(); }
     else { if (st >= 200 && st < 300) sent++; await env.DB.prepare('UPDATE push_subs SET last_msg=? WHERE endpoint=?').bind(id, endpoint).run(); }   // other errors: skipped, not retried forever
   }));
   await env.DB.prepare('UPDATE push_msgs SET sent=sent+?, gone=gone+? WHERE id=?').bind(sent, gone, id).run();
   const left = (await env.DB.prepare('SELECT COUNT(*) n FROM push_subs WHERE last_msg<? AND app=?').bind(id, appOf(env)).first()).n;
-  return J({ ok: true, sent, gone, left });
+  return J({ ok: true, sent, gone, left, codes });
 }
 
 
@@ -900,6 +903,20 @@ async function adminPushSubAdmin(req, env) {
   const top = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM admin_events').first()).m;
   await env.DB.prepare('INSERT OR IGNORE INTO admin_subs(endpoint,created,last_ev,seen_ev) VALUES(?,?,?,?)').bind(e, now(), top, top).run();
   return J({ ok: true, key: adminVk(env).pub || '' });
+}
+// «جرّبي إشعار الأدمن» (2026-12-22): pushes to every admin device NOW and answers what each push service said, so a failure is seen instead of guessed.
+// 201 = accepted by Apple/Google (the phone shows it), 410/404 = that device's subscription is dead (removed: enable again), 403 = refused (key / subject), 0 = no answer
+async function adminPushTest(env) {
+  const K = adminVk(env); if (!K.pub || !K.priv) return J({ ok: true, keys: false, devices: [] });
+  await env.DB.prepare('INSERT INTO admin_events(at,kind,title,body,app) VALUES(?,?,?,?,?)').bind(now(), 'test', 'تجربة إشعار الأدمن', 'لو وصلك ده يبقى الإشعارات شغّالة', appOf(env)).run();
+  const top = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM admin_events').first()).m;
+  const rows = (await env.DB.prepare('SELECT endpoint FROM admin_subs LIMIT 20').all()).results, devices = [];
+  await Promise.all(rows.map(async ({ endpoint }) => {
+    let st = 0, txt = ''; try { const r = await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, '', K), TTL: '86400', Urgency: 'high', 'Content-Length': '0' }, signal: AbortSignal.timeout(8000) }); st = r.status; if (st >= 300) txt = (await r.text().catch(() => '')).slice(0, 80); } catch (e) { txt = String(e && e.message || e).slice(0, 80); }
+    if (st === 404 || st === 410) await env.DB.prepare('DELETE FROM admin_subs WHERE endpoint=?').bind(endpoint).run(); else await env.DB.prepare('UPDATE admin_subs SET last_ev=? WHERE endpoint=?').bind(top, endpoint).run();
+    devices.push({ host: new URL(endpoint).host, status: st, text: txt });
+  }));
+  return J({ ok: true, keys: true, subject: vapidSub(K.sub), devices });
 }
 // a reminder of the subscriptions still waiting for activation, every `remindHours` while there is any (checked lazily on API calls, at most once every 5 minutes per Worker; no cron needed)
 let REMIND_AT = 0;
@@ -1135,6 +1152,7 @@ export default {
         if (path === '/api/admin/reports' && m === 'GET') return await adminReports(env, url);
         if (path === '/api/admin/push' && m === 'GET') return await adminPush(env);
         if (path === '/api/admin/push/sub-admin' && m === 'POST') return await adminPushSubAdmin(req, env);
+        if (path === '/api/admin/push/test' && m === 'POST') return await adminPushTest(env);
         if (path === '/api/admin/push/send' && m === 'POST') return await adminPushSend(req, env);
         const pd = path.match(/^\/api\/admin\/push\/deliver\/(\d{1,12})$/); if (pd && m === 'POST') return await adminPushDeliver(env, +pd[1]);
         if (path === '/api/admin/school-codes' && m === 'GET') return await adminSchoolCodes(env);

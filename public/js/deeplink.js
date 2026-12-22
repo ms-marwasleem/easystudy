@@ -6,6 +6,9 @@ function deepGo(g){   // g = the ?go= text when a tap on a notification arrives 
   let go=g||''; if(!go){ try{ go=new URLSearchParams(location.search).get('go')||''; }catch(e){} }
   if(!go) return;
   try{ const u=new URL(location.href); u.searchParams.delete('go'); history.replaceState(null,'',u.pathname+(u.search||'')+u.hash); }catch(e){}   // a reload does not repeat it
+  // app places that are not a subject (2026-12-22): @notifications | @subscription | @invite | @account (the notification link picker, admin.html)
+  if(go.charAt(0)==='@'){ const f={'@notifications':()=>typeof notifsPage==='function'&&notifsPage(),'@subscription':()=>typeof subsOpen==='function'&&subsOpen(),'@invite':()=>typeof invitePage==='function'&&invitePage(),'@account':()=>typeof profilePage==='function'&&profilePage()}[go.split('/')[0]];
+    if(f&&kidNow()) try{ f(); }catch(e){} return; }
   const [sid,place,tabName,pg]=go.split('/'), s=COURSE.subjects.find(x=>x.id===sid&&x.open&&x.lessons);
   if(!s||!kidNow()) return;
   SUBJECT=s;
