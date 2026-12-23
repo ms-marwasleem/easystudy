@@ -6,7 +6,8 @@
 .xchip{font-size:var(--fs-p95rem);padding:.15em .8em .25em}
 .xscroll{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:.2rem 0 1rem;-webkit-overflow-scrolling:touch;min-height:0}
 .xscroll.portrait{scroll-snap-type:y proximity}
-.xscroll.portrait .xpage{scroll-snap-align:center}
+.xscroll.portrait .xpage{scroll-snap-align:start}   /* start, never center: a sheet taller than the screen was snapped by its middle and its top (title + first question) went under the header (Ahmed 2026-12-23, every paper, both apps) */
+.xscroll.portrait{scroll-padding-top:0}
 #xPages{display:contents}
 
 .xpage{--ink:var(--exam-ink-val);--blue:var(--exam-blue-val);--wine:var(--exam-wine-val);position:relative;flex:none;width:var(--pw,50rem);height:var(--ph,66rem);font-size:calc(var(--pw,800px)/var(--xd,50));line-height:1.25;

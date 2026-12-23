@@ -17,6 +17,8 @@ async function trkPost(kind,extra){ try{ await ESET_P; }catch(e){} const base=ty
   try{ fetch(base+'/track',{method:'POST',headers:h,keepalive:true,body:JSON.stringify({kind,src:trkSrc(),dev:typeof syDevice==='function'?syDevice():'',...(extra||{})})}).catch(()=>{}); }catch(e){} }
 // the first open of this device (once)
 (function(){ try{ if(localStorage.getItem('es.trkV')) return; localStorage.setItem('es.trkV','1'); }catch(e){ return; } setTimeout(()=>trkPost('visit'),1200); })();
+// opened from the Home Screen (installed app): counted once per device (and the account is added the first time a parent is signed in there); dashboard الإشعارات > الإحصائيات
+(function(){ try{ const sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches; if(!sa) return; setTimeout(()=>{ try{ const has=typeof sySession==='function'&&sySession()&&sySession().token, k=localStorage.getItem('es.trkI'); if(k==='2'||(k==='1'&&!has)) return; localStorage.setItem('es.trkI',has?'2':'1'); trkPost('install'); }catch(e){} },3000); }catch(e){} })();
 function trackLesson(id){ if(!id) return; fbx('ViewContent',{content_ids:[String(id)],content_type:'lesson'}); trkPost('lesson',{lesson:String(id)}); }
 function trackShare(){ fbx('Share',{},true); trkPost('share'); }
 function trackSignup(){ fbx('CompleteRegistration'); }

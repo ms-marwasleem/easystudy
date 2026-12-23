@@ -1,4 +1,11 @@
 <!doctype html><html lang="ar"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><meta name=theme-color content="#FFA926"><title>EasyStudy</title>
+<script>/* the shell is the page the device really opens (js/rotshell.js): it carries the install details of the app inside it, so "Add to Home Screen" still makes the right app */
+(function(){var w=/words\.html|easywords/i.test(location.search+location.hostname),H=document.head;
+function a(t,o){var e=document.createElement(t);for(var k in o)e.setAttribute(k,o[k]);H.appendChild(e)}
+a('link',{rel:'manifest',href:w?'words.webmanifest':'manifest.webmanifest'});
+a('link',{rel:'apple-touch-icon',sizes:'180x180',href:w?'words-icons/apple-touch-icon.png':'apple-touch-icon.png'});
+a('meta',{name:'apple-mobile-web-app-capable',content:'yes'});a('meta',{name:'mobile-web-app-capable',content:'yes'});
+a('meta',{name:'apple-mobile-web-app-title',content:w?'EasyWords':'EasyStudy'});a('meta',{name:'apple-mobile-web-app-status-bar-style',content:'black-translucent'});})();</script>
 <!-- The turning shell: holds the app in a portrait-sized frame turned to the device (portrait always). Opened by js/rotshell.js; logic in js/rot.js. -->
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#FFA926;overscroll-behavior:none}
 #rotf{position:fixed;left:0;top:0;width:100%;height:100%;border:0;display:block;transform-origin:0 0}

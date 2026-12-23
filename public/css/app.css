@@ -3449,7 +3449,8 @@ img[src*="/clock-"][src$=".svg"]:not([src^="data:"]),img[src*="/hand-"][src$=".s
 .xchip{font-size:var(--fs-p95rem);padding:.15em .8em .25em}
 .xscroll{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:.2rem 0 1rem;-webkit-overflow-scrolling:touch;min-height:0}
 .xscroll.portrait{scroll-snap-type:y proximity}
-.xscroll.portrait .xpage{scroll-snap-align:center}
+.xscroll.portrait .xpage{scroll-snap-align:start}   /* start, never center: a sheet taller than the screen was snapped by its middle and its top (title + first question) went under the header (Ahmed 2026-12-23, every paper, both apps) */
+.xscroll.portrait{scroll-padding-top:0}
 #xPages{display:contents}
 
 .xpage{--ink:var(--exam-ink-val);--blue:var(--exam-blue-val);--wine:var(--exam-wine-val);position:relative;flex:none;width:var(--pw,50rem);height:var(--ph,66rem);font-size:calc(var(--pw,800px)/var(--xd,50));line-height:1.25;
@@ -6037,4 +6038,4 @@ body:has(#landing) .inst-back{z-index:80}
 .tdlg .tcard{background:var(--c-paper2);color:var(--c-text);border-radius:var(--r-1p2rem);padding:1.2em 1.4em;max-width:22em;width:100%;text-align:center;direction:rtl;font-weight:800;font-size:var(--fs-1em)}
 .tdlg h3{margin:0 0 .5em;font-size:var(--fs-1p25em)}.tdlg p{margin:0 0 .9em;font-size:var(--fs-1em);line-height:1.5}
 .tdlg .tbtns{display:flex;flex-direction:column;gap:.6em}
-:root{--app-build:"5fda5dbeae"}
+:root{--app-build:"8ba938a8a7"}

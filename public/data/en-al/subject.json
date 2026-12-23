@@ -15,6 +15,57 @@
   },
   {
    "unit": 5
+  },
+  {
+   "unit": 6,
+   "label": "Final Revision",
+   "exams": [
+    {
+     "id": "alfinal1",
+     "title": "Model 1",
+     "label": "Model 1",
+     "file": "data/en-al/exams/final/exam.json",
+     "only": [
+      0
+     ]
+    },
+    {
+     "id": "alfinal2",
+     "title": "Model 2",
+     "label": "Model 2",
+     "file": "data/en-al/exams/final/exam.json",
+     "only": [
+      1
+     ]
+    },
+    {
+     "id": "alfinal3",
+     "title": "Model 3",
+     "label": "Model 3",
+     "file": "data/en-al/exams/final/exam.json",
+     "only": [
+      2
+     ]
+    },
+    {
+     "id": "alfinal4",
+     "title": "Model 4",
+     "label": "Model 4",
+     "file": "data/en-al/exams/final/exam.json",
+     "only": [
+      3
+     ]
+    },
+    {
+     "id": "alfinal5",
+     "title": "Model 5",
+     "label": "Model 5",
+     "file": "data/en-al/exams/final/exam.json",
+     "only": [
+      4
+     ]
+    }
+   ]
   }
  ],
  "lessons": [

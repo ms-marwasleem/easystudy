@@ -5,7 +5,7 @@
    Inside the frame the app sees a real portrait screen: every layout rule, unit, query and drag/touch coordinate is exactly the portrait one.
    This file does three small things:
    - computer / laptop (mouse, hover) or any frame that is not ours: nothing.
-   - phone/tablet (touch only) in landscape at start, or turned to landscape while the app runs: goes to rot.html?u=<this address> (once; a turn in the middle of a question starts the app again).
+   - phone/tablet (touch only), ALWAYS (portrait too; Ahmed 2026-12-23): goes to rot.html?u=<this address> at start, so turning the device never reloads or re-lays out the app (before, a turn to landscape showed the landscape layout, reloaded, then laid out again); the shell only changes the frame's size/turn.
    - inside the turned frame (window.name es-rot): window.visualViewport becomes a still one, because the shell owns the keyboard (it shrinks the frame to the part above the keyboard).
    Guard: tools/check/rot_check.js. Rule: app/docs/RULES.md "Portrait only". */
 (function(){
@@ -13,15 +13,13 @@
     if(window.name==='es-rot'){
       var vvs={get width(){return innerWidth},get height(){return innerHeight},offsetTop:0,offsetLeft:0,pageTop:0,pageLeft:0,scale:1,addEventListener:function(){},removeEventListener:function(){}};
       try{Object.defineProperty(window,'visualViewport',{configurable:true,get:function(){return vvs}})}catch(e){}
+      try{ if(window.parent.navigator.standalone===true) Object.defineProperty(navigator,'standalone',{configurable:true,get:function(){return true}}); }catch(e){}   // the Home Screen app: the frame says so too
       return;
     }
     if(window.top!==window) return;
+    if(navigator.webdriver&&!window.__shellTest) return;   // the automatic checks (tools/check) drive a touch page directly; only rot_check.js sets __shellTest
     if(!matchMedia('(pointer:coarse) and (hover:none)').matches) return;
-    var land=function(){return innerWidth>innerHeight};
     var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
-    var shell=function(){ location.replace(base+'rot.html?u='+encodeURIComponent(location.href)); };
-    if(land()){ shell(); return; }
-    var go=function(){ setTimeout(function(){ if(land()) shell(); },250); };   // turned later: reopen inside the shell
-    addEventListener('orientationchange',go); addEventListener('resize',go);
+    location.replace(base+'rot.html?u='+encodeURIComponent(location.href));
   }catch(e){}
 })();

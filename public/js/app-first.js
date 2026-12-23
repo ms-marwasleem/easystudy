@@ -1,4 +1,4 @@
-const APP_BUILD='5fda5dbeae';
+const APP_BUILD='8ba938a8a7';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -1260,6 +1260,8 @@ async function trkPost(kind,extra){ try{ await ESET_P; }catch(e){} const base=ty
   try{ fetch(base+'/track',{method:'POST',headers:h,keepalive:true,body:JSON.stringify({kind,src:trkSrc(),dev:typeof syDevice==='function'?syDevice():'',...(extra||{})})}).catch(()=>{}); }catch(e){} }
 // the first open of this device (once)
 (function(){ try{ if(localStorage.getItem('es.trkV')) return; localStorage.setItem('es.trkV','1'); }catch(e){ return; } setTimeout(()=>trkPost('visit'),1200); })();
+// opened from the Home Screen (installed app): counted once per device (and the account is added the first time a parent is signed in there); dashboard الإشعارات > الإحصائيات
+(function(){ try{ const sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches; if(!sa) return; setTimeout(()=>{ try{ const has=typeof sySession==='function'&&sySession()&&sySession().token, k=localStorage.getItem('es.trkI'); if(k==='2'||(k==='1'&&!has)) return; localStorage.setItem('es.trkI',has?'2':'1'); trkPost('install'); }catch(e){} },3000); }catch(e){} })();
 function trackLesson(id){ if(!id) return; fbx('ViewContent',{content_ids:[String(id)],content_type:'lesson'}); trkPost('lesson',{lesson:String(id)}); }
 function trackShare(){ fbx('Share',{},true); trkPost('share'); }
 function trackSignup(){ fbx('CompleteRegistration'); }
@@ -1385,7 +1387,7 @@ async function puAsk(){
     if(await puCurrent()) return;
     const done=()=>{ wlSet('es.pushAsked',1); coinClose(); };
     coinPopPro(`<div class="pu-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg></div>
-      <h2 class="outline">فعّل الإشعارات</h2><p class="msg-text">لاستقبال الرسائل المهمة والمميزات الجديدة</p>
+      <h2 class="outline">فعّل الإشعارات</h2><p class="msg-text">فعّل الإشعارات لتصلك الدروس الجديدة والمراجعات والاختبارات والعروض</p>
       <button class="pill" data-en>فعّل الإشعارات</button><button class="pill cream" data-later>لاحقًا</button>`,p=>{
       $('[data-en]',p).addEventListener('click',async()=>{ done(); await puToggle(); });
       $('[data-later]',p).addEventListener('click',done); });

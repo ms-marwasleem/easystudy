@@ -37,7 +37,7 @@ async function shellGet(pg) {
   const db = await idb();
   try { const v = await new Promise((ok, no) => { const q = db.transaction('p').objectStore('p').get(pg); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); return v && v.buf ? new Response(v.buf, { status: 200, headers: { 'Content-Type': v.ct } }) : null; } finally { db.close(); }
 }
-const PAGES = { '': HOME, 'index.html': 'index.html', 'index': 'index.html', 'words.html': 'words.html', 'words': 'words.html' };
+const PAGES = { '': HOME, 'index.html': 'index.html', 'index': 'index.html', 'words.html': 'words.html', 'words': 'words.html', 'rot.html': 'rot.html' };
 
 // ---------- 0b. sounds, pictures and the keeping-book in IndexedDB (2026-12-17, Ahmed) ----------
 // Why: every sound/picture used to sit in Cache Storage (17k entries) and WebKit reads the index of ALL of them whenever any cache is opened. Now only the app files (about 700) stay in
@@ -118,7 +118,7 @@ function sync() {   // one run at a time; safe to call as often as wanted
       const gone_ = Object.keys(have).filter(p => !(p in all) && !MEDIA.test(p));   // app files that no longer exist
       for (const p of gone_) await fc.delete(at_(p));
       await hSet(put, gone_);
-      try { const sh2 = await caches.open(SHELL); for (const pg of ['index.html', 'words.html']) { const r = await fc.match(at_(pg)); if (r) { await shellPut(pg, r.clone()).catch(() => {}); await sh2.put(at_(pg), r); } } } catch (e) {}
+      try { const sh2 = await caches.open(SHELL); for (const pg of ['index.html', 'words.html', 'rot.html']) { const r = await fc.match(at_(pg)); if (r) { await shellPut(pg, r.clone()).catch(() => {}); await sh2.put(at_(pg), r); } } } catch (e) {}
       await meta('stage', {});
       ver = { v: nv.v }; await meta('app-ver', ver);
       tell({ type: 'es-updated', v: nv.v });

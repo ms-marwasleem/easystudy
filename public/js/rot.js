@@ -1,5 +1,5 @@
 /* The turning shell (rot.html). See js/rotshell.js for the whole idea. Holds the app (address in ?u=, same origin only) in one iframe "es-rot":
-   landscape = the frame is portrait-sized (width = available height, height = available width) and turned -90deg (device turned counter-clockwise, screen.orientation.angle 90)
+   Always used on touch devices (portrait too, so a turn never reloads the app). Landscape = the frame is portrait-sized (width = available height, height = available width) and turned -90deg (device turned counter-clockwise, screen.orientation.angle 90)
    or +90deg (angle 270 / -90); portrait = the frame fills the screen. Safe areas stay around the frame; the keyboard shrinks the frame (virtual width when turned). */
 (function(){
   var f=document.getElementById('rotf'), p=document.getElementById('rotp');
@@ -26,6 +26,7 @@
     }
   };
   layout();
+  try{ var x2=new URL(u); history.replaceState(null,'',x2.pathname+x2.search+x2.hash); }catch(e){}   // the address bar / Add to Home Screen show the app's own address (opening it comes back through the shell)
   f.src=u;
   var again=function(){ layout(); setTimeout(layout,150); setTimeout(layout,500); };
   addEventListener('resize',again); addEventListener('orientationchange',again);

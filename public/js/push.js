@@ -117,7 +117,7 @@ async function puAsk(){
     if(await puCurrent()) return;
     const done=()=>{ wlSet('es.pushAsked',1); coinClose(); };
     coinPopPro(`<div class="pu-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg></div>
-      <h2 class="outline">فعّل الإشعارات</h2><p class="msg-text">لاستقبال الرسائل المهمة والمميزات الجديدة</p>
+      <h2 class="outline">فعّل الإشعارات</h2><p class="msg-text">فعّل الإشعارات لتصلك الدروس الجديدة والمراجعات والاختبارات والعروض</p>
       <button class="pill" data-en>فعّل الإشعارات</button><button class="pill cream" data-later>لاحقًا</button>`,p=>{
       $('[data-en]',p).addEventListener('click',async()=>{ done(); await puToggle(); });
       $('[data-later]',p).addEventListener('click',done); });

@@ -478,32 +478,32 @@ function drawReports(){
 
 /* the notification link picker: subject > unit > lesson or exam > tab. Builds ?go=<subject>[/<lesson folder>[/<tab>]] | /x-<exam id> | unit-<n> (js/deeplink.js reads it). Only built lessons are listed. */
 const PU_TABS={read:'الدرس',words:'الكلمات',quiz:'أسئلة الكتاب',booklet:'الكُتيب',workbook:'كتاب التقييمات',grammar:'القواعد'};
-const puOpts=(sel,list,first)=>{ sel.innerHTML=`<option value="">${first}</option>`+list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(''); sel.hidden=!list.length; };
-function puSubj(){ return COURSE&&COURSE.subjects.find(x=>x.id===$('#pu-s').value); }
-function puUnitName(u){ return u.label||u.title||('الوحدة '+ar(u.unit)); }
-function puItems(){ const s=puSubj(), un=(s.units||[]).find(u=>String(u.unit)===$('#pu-u').value); if(!un) return [];
-  const out=[]; (s.lessons||[]).filter(l=>l.unit===un.unit&&l.built&&!l.hidden).forEach(l=>{ out.push(['l:'+l.folder,'الدرس '+ar(l.lesson)+' — '+l.title]);
-    (l.exams||[]).forEach(e=>out.push(['x:'+e.id,'اختبار: '+(e.title||e.label)+' (مع الدرس '+ar(l.lesson)+')']));
-    });
-  (un.exams||[]).forEach(e=>out.push(['x:'+e.id,'اختبار: '+(e.title||e.label)])); return out; }
-function puTabs(){ const s=puSubj(), v=$('#pu-i').value; if(!v.startsWith('l:')) return [];
-  const l=(s.lessons||[]).find(x=>x.folder===v.slice(2)); if(!l) return [];
-  const ks=(l.tabs&&l.tabs.length?l.tabs:Object.keys(l.pages||{}).filter(k=>(l.pages[k]||[]).length)); return ks.filter(k=>PU_TABS[k]).map(k=>[k,PU_TABS[k]]); }
-function puLink(){ const s=$('#pu-s').value, u=$('#pu-u').value, i=$('#pu-i').value, t=$('#pu-t').value; let go='';
-  if(s&&s.charAt(0)==='@') go=s; else if(s){ go=s; if(i.startsWith('l:')){ go+='/'+i.slice(2)+(t?'/'+t:''); } else if(i.startsWith('x:')) go+='/x-'+i.slice(2); else if(u) go+='/unit-'+u; }
-  $('#pu-url').value=go?'/?go='+go:''; }
 const PU_APP=[['@notifications','صفحة الإشعارات'],['@subscription','صفحة الاشتراك'],['@invite','دعوة صديق (الكريدت)'],['@account','حساب ولي الأمر']];   // places of the app that are not a subject (js/deeplink.js)
-function puInit(){ if(!COURSE||!COURSE.subjects.some(x=>x.lessons)||$("#pu-s").options.length) return;   // 2026-12-22: waits for the lesson lists (was left EMPTY when the tab opened before they were read)
-  puOpts($('#pu-s'),[...COURSE.subjects.filter(x=>x.lessons).map(x=>[x.id,x.name]),...(window.ADMIN_WORDS?[]:PU_APP)],'الصفحة الرئيسية للتطبيق (من غير مكان)'); $('#pu-u').hidden=$('#pu-i').hidden=$('#pu-t').hidden=true; puLink(); }
-$('#pu-s').addEventListener('change',()=>{ const s=puSubj(); puOpts($('#pu-u'),s?(s.units||[]).map(u=>[String(u.unit),puUnitName(u)]):[],'خريطة المادة كلها'); puOpts($('#pu-i'),[],''); puOpts($('#pu-t'),[],''); puLink(); });
-$('#pu-u').addEventListener('change',()=>{ puOpts($('#pu-i'),$('#pu-u').value?puItems():[],'الوحدة نفسها (الخريطة)'); puOpts($('#pu-t'),[],''); puLink(); });
-$('#pu-i').addEventListener('change',()=>{ puOpts($('#pu-t'),puTabs(),'الدرس من أوله'); puLink(); });
-$('#pu-t').addEventListener('change',puLink);
+/* the link picker is a COLLAPSED TREE (Ahmed 2026-12-23): subject > unit > lessons + that unit's tests / revisions (no book pages); a unit that only holds papers (e.g. English AL «Final Revision» with Model 1..5) opens to its papers.
+   Picking a leaf fills the link: ?go=<subject>[/<lesson folder>[/<tab>]] | /x-<exam id> | /unit-<n> | @place (js/deeplink.js reads it). A lesson also offers its tabs. Only built lessons are listed. */
+let PU_SEL='';   // the chosen link (go value, '' = the app's home page)
+function puUnitName(u){ return u.label||u.title||('الوحدة '+ar(u.unit)); }
+function puTabsOf(l){ const ks=(l.tabs&&l.tabs.length?l.tabs:Object.keys(l.pages||{}).filter(k=>(l.pages[k]||[]).length)); return ks.filter(k=>PU_TABS[k]); }
+function puLink(go){ PU_SEL=go||''; $('#pu-url').value=PU_SEL?'/?go='+PU_SEL:''; let nm=''; document.querySelectorAll('#pu-tree .pu-leaf').forEach(b=>{ const on=b.dataset.go===PU_SEL; b.classList.toggle('on',on); if(on&&!nm) nm=b.dataset.name; }); $('#pu-pick').textContent=PU_SEL?'المختار: '+nm:'المختار: الصفحة الرئيسية للتطبيق (من غير مكان)'; }
+function puLeaf(go,name,cls){ return `<button type="button" class="pu-leaf ${cls||''}" data-go="${esc(go)}" data-name="${esc(name)}">${esc(name)}</button>`; }
+const puNode=(title,inner,cls)=>`<details class="pu-n ${cls||''}"><summary>${esc(title)}</summary><div class="pu-in">${inner}</div></details>`;
+function puUnitHtml(s,un){ let h=puLeaf(s.id+'/unit-'+un.unit,'خريطة '+puUnitName(un)+' كلها','map');
+  (s.lessons||[]).filter(l=>l.unit===un.unit&&l.built&&!l.hidden).forEach(l=>{
+    const tabs=puTabsOf(l), ex=(l.exams||[]);
+    h+=puNode('الدرس '+ar(l.lesson)+' — '+l.title,puLeaf(s.id+'/'+l.folder,'الدرس '+ar(l.lesson)+' من أوله')+tabs.map(k=>puLeaf(s.id+'/'+l.folder+'/'+k,'الدرس '+ar(l.lesson)+' › '+PU_TABS[k])).join('')+ex.map(e=>puLeaf(s.id+'/x-'+e.id,'اختبار: '+(e.title||e.label)+' (مع الدرس '+ar(l.lesson)+')','ex')).join(''),'les'); });
+  (un.exams||[]).forEach(e=>{ h+=puLeaf(s.id+'/x-'+e.id,(un.exams.length>1?puUnitName(un)+' › ':'اختبار: ')+(e.title||e.label),'ex'); });
+  return h; }
+function puInit(){ if(!COURSE||!COURSE.subjects.some(x=>x.lessons)||$('#pu-tree').dataset.ok) return;   // waits for the lesson lists
+  $('#pu-tree').dataset.ok=1;
+  let h=puLeaf('','الصفحة الرئيسية للتطبيق (من غير مكان)','home')+(window.ADMIN_WORDS?'':PU_APP.map(([g,n])=>puLeaf(g,n)).join(''));
+  COURSE.subjects.filter(x=>x.lessons).forEach(s=>{ h+=puNode(s.name,(s.units||[]).map(un=>puNode(puUnitName(un),puUnitHtml(s,un),'unit')).join(''),'subj'); });
+  $('#pu-tree').innerHTML=h; puLink(''); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#pu-tree .pu-leaf'); if(b) puLink(b.dataset.go); });
 
 /* ---------- notifications (2026-11-09): written and sent by hand only. Server: GET api/admin/push, POST api/admin/push/send, POST api/admin/push/deliver/<id> ---------- */
 async function loadPush(){ const r=await api('/admin/push'); const c=$('#pu-count');
   if(!r){ c.textContent='الإشعارات مش متاحة دلوقتي. اتأكدي من الإنترنت وكلمة السر.'; $('#pu-list').innerHTML=''; return; }
-  c.textContent=ar(r.subs)+' جهاز مفعّل الإشعارات'+(r.ready?'':' — الإشعارات لسه مش جاهزة للإرسال')+(PU_RES?'\n'+PU_RES:''); c.style.whiteSpace='pre-line';
+  const st=r.stats||{}; c.textContent=ar(r.subs)+' جهاز مفعّل الإشعارات'+(st.parents?' ('+ar(st.parents)+' حساب)':'')+'\n📲 نزّلوا التطبيق على الشاشة الرئيسية: '+ar(st.installs||0)+' جهاز'+(st.installParents?' ('+ar(st.installParents)+' حساب)':'')+' — بتتحسب من التحديث ده، وأي جهاز بيتحسب أول مرة يفتح فيها التطبيق من الأيقونة'+(r.ready?'':'\n⚠️ الإشعارات لسه مش جاهزة للإرسال')+(PU_RES?'\n'+PU_RES:''); c.style.whiteSpace='pre-line';
   $('#pu-list').innerHTML=r.msgs.length?r.msgs.map(m=>`<div class="rep"><div class="rep-top"><b>${esc(m.title)}</b><span class="rep-at">${fmt(m.at)}</span></div><p class="rep-c">${esc(m.body)}</p>${m.im?'<span class="rep-kind">📷 مع صورة</span> ':''}<span class="rep-kind">وصلت لـ ${ar(m.sent)} جهاز${m.gone?' — اتشال '+ar(m.gone)+' جهاز مقفول':''}</span></div>`).join(''):'<p class="empty">لسه ما بعتّيش حاجة.</p>'; }
 /* the picture of a notification (2026-12-08): shrunk here to at most 720 px wide and a JPEG under ~100 KB; the server keeps it with the message */
 let PU_IMG='', PU_CODES={}, PU_RES='';   // PU_RES = the result of the last sending, stays on the page

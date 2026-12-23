@@ -1,18 +1,16 @@
-<!doctype html><html><head><script>window.APP_V='0df4ea503e44'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><script>/*rotshell*/(function(){
+<!doctype html><html><head><script>window.APP_V='3dff97985038'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><script>/*rotshell*/(function(){
   try{
     if(window.name==='es-rot'){
       var vvs={get width(){return innerWidth},get height(){return innerHeight},offsetTop:0,offsetLeft:0,pageTop:0,pageLeft:0,scale:1,addEventListener:function(){},removeEventListener:function(){}};
       try{Object.defineProperty(window,'visualViewport',{configurable:true,get:function(){return vvs}})}catch(e){}
+      try{ if(window.parent.navigator.standalone===true) Object.defineProperty(navigator,'standalone',{configurable:true,get:function(){return true}}); }catch(e){}   // the Home Screen app: the frame says so too
       return;
     }
     if(window.top!==window) return;
+    if(navigator.webdriver&&!window.__shellTest) return;   // the automatic checks (tools/check) drive a touch page directly; only rot_check.js sets __shellTest
     if(!matchMedia('(pointer:coarse) and (hover:none)').matches) return;
-    var land=function(){return innerWidth>innerHeight};
     var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
-    var shell=function(){ location.replace(base+'rot.html?u='+encodeURIComponent(location.href)); };
-    if(land()){ shell(); return; }
-    var go=function(){ setTimeout(function(){ if(land()) shell(); },250); };   // turned later: reopen inside the shell
-    addEventListener('orientationchange',go); addEventListener('resize',go);
+    location.replace(base+'rot.html?u='+encodeURIComponent(location.href));
   }catch(e){}
 })();</script>
 <title>EasyStudy</title>

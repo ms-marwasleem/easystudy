@@ -1,0 +1,2358 @@
+{
+ "title": "Final Revision",
+ "ratio": 0.707,
+ "head": {
+  "l": "Department of English<br>1st term Final Revision (AL) Grade 1<br>2026/2027",
+  "r": "Noor El Elm<br>Modern School"
+ },
+ "pages": [
+  {
+   "title": "Model 1",
+   "chip": "Model 1",
+   "group": 1,
+   "foot": 1,
+   "blocks": [
+    {
+     "t": "section",
+     "text": "A. Listening"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Listen and write the missing sounds:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/dad.png"
+          },
+          {
+           "t": "text",
+           "text": "d[[a:tiny]]d",
+           "listen": "dad"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/chair.png"
+          },
+          {
+           "t": "text",
+           "text": "ch[[a:tiny]]ir",
+           "listen": "chair"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/ball-blue.png"
+          },
+          {
+           "t": "text",
+           "text": "b[[a:tiny]]ll",
+           "listen": "ball"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/turtle.png"
+          },
+          {
+           "t": "text",
+           "text": "sl[[o:tiny]]w",
+           "listen": "slow"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "B. Reading"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Read and match with the correct picture:",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "She is my baby sister.",
+        "The teacher writes on the board.",
+        "I like to play with my car.",
+        "The cat is sleeping on the bed."
+       ],
+       "b": [
+        {
+         "art": "../../../pics/board.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/bed.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/baby.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/car.png",
+         "w": 4.6
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Read and circle:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/window.png"
+          },
+          {
+           "t": "text",
+           "text": "Look out the"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "desk",
+            "window"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/fast.png"
+          },
+          {
+           "t": "text",
+           "text": "He is very"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "fast",
+            "slow"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/puppet.png"
+          },
+          {
+           "t": "text",
+           "text": "I have a funny"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "puppet",
+            "puzzle"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l1-w-grandma.jpg"
+          },
+          {
+           "t": "text",
+           "text": "This is my"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "grandma",
+            "grandpa"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "C. Writing"
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Choose the correct answer:",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "1- I"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "am",
+          "is"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "happy today."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "2- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "This",
+          "These"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "is my new desk."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "3- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Do",
+          "Does"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "she have a puzzle?"
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "4- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Stand up",
+          "Don't talk"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "in the library."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "6",
+     "text": "Write the words in order:",
+     "body": [
+      {
+       "t": "order",
+       "words": [
+        "is",
+        "My",
+        "tall",
+        "mom"
+       ],
+       "answer": "My mom is tall",
+       "end": "."
+      },
+      {
+       "t": "order",
+       "words": [
+        "book",
+        "is",
+        "This",
+        "my"
+       ],
+       "answer": "This is my book",
+       "end": "."
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "7",
+     "text": "Complete the missing letter(s):",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/baby.png"
+          },
+          {
+           "t": "text",
+           "text": "b[[a:tiny]]by",
+           "listen": "baby"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/door-brown.png"
+          },
+          {
+           "t": "text",
+           "text": "do[[o:tiny]]r",
+           "listen": "door"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/kick.png"
+          },
+          {
+           "t": "text",
+           "text": "k[[i:tiny]]ck",
+           "listen": "kick"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/quiet.png"
+          },
+          {
+           "t": "text",
+           "text": "q[[u:tiny]]iet",
+           "listen": "quiet"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "8",
+     "text": "Copy the following sentence:",
+     "body": [
+      {
+       "t": "text",
+       "text": "My mom is kind."
+      },
+      {
+       "t": "text",
+       "text": "[[My mom is kind.:wide]]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model 2",
+   "chip": "Model 2",
+   "group": 2,
+   "foot": 2,
+   "blocks": [
+    {
+     "t": "section",
+     "text": "A. Listening"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Listen and write the missing sounds:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l1-w-mom.jpg"
+          },
+          {
+           "t": "text",
+           "text": "m[[o:tiny]]m",
+           "listen": "mom"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/mouse.png"
+          },
+          {
+           "t": "text",
+           "text": "mo[[u:tiny]]se",
+           "listen": "mouse"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/hop.png"
+          },
+          {
+           "t": "text",
+           "text": "h[[o:tiny]]p",
+           "listen": "hop"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/wall.png"
+          },
+          {
+           "t": "text",
+           "text": "w[[a:tiny]]ll",
+           "listen": "wall"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "B. Reading"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Read and match with the correct picture:",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "Close the door, please.",
+        "This is a red cup.",
+        "My brother is very loud.",
+        "The train moves on the track."
+       ],
+       "b": [
+        {
+         "art": "../../../pics/cup-u4l4.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/train.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/door-brown.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/loud.png",
+         "w": 4.6
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Read and circle:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/computer.png"
+          },
+          {
+           "t": "text",
+           "text": "We use a"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "bookcase",
+            "computer"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/asleep.png"
+          },
+          {
+           "t": "text",
+           "text": "The baby is"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "awake",
+            "asleep"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/ask.png"
+          },
+          {
+           "t": "text",
+           "text": "She wants to"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "ask",
+            "write"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u3l2-w-team.jpg"
+          },
+          {
+           "t": "text",
+           "text": "They are a great"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "race",
+            "team"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "C. Writing"
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Choose the correct answer:",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "1- She"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "is",
+          "are"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "my aunt."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "2- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "That",
+          "Those"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "are my crayons."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "3- Can a frog jump? Yes, it"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "can",
+          "can't"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "4- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Open",
+          "Don't open"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "your book and read."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "6",
+     "text": "Write the words in order:",
+     "body": [
+      {
+       "t": "order",
+       "words": [
+        "window,",
+        "the",
+        "Close",
+        "please"
+       ],
+       "answer": "Close the window, please",
+       "end": "."
+      },
+      {
+       "t": "order",
+       "words": [
+        "my",
+        "are",
+        "These",
+        "toys"
+       ],
+       "answer": "These are my toys",
+       "end": "."
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "7",
+     "text": "Complete the missing letter(s):",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/desk.png"
+          },
+          {
+           "t": "text",
+           "text": "d[[e:tiny]]sk",
+           "listen": "desk"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/uncle.png"
+          },
+          {
+           "t": "text",
+           "text": "[[u:tiny]]ncle",
+           "listen": "uncle"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/teddy-r1.png"
+          },
+          {
+           "t": "text",
+           "text": "n[[e:tiny]]w",
+           "listen": "new"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/busy.png"
+          },
+          {
+           "t": "text",
+           "text": "b[[u:tiny]]sy",
+           "listen": "busy"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "8",
+     "text": "Copy the following sentence:",
+     "body": [
+      {
+       "t": "text",
+       "text": "Open the classroom door."
+      },
+      {
+       "t": "text",
+       "text": "[[Open the classroom door.:wide]]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model 3",
+   "chip": "Model 3",
+   "group": 3,
+   "foot": 3,
+   "blocks": [
+    {
+     "t": "section",
+     "text": "A. Listening"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Listen and write the missing sounds:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/sister.png"
+          },
+          {
+           "t": "text",
+           "text": "s[[i:tiny]]ster",
+           "listen": "sister"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/bookcase.png"
+          },
+          {
+           "t": "text",
+           "text": "b[[o:tiny]]okcase",
+           "listen": "bookcase"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/monster.png"
+          },
+          {
+           "t": "text",
+           "text": "m[[o:tiny]]nster",
+           "listen": "monster"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u3l2-w-throw.jpg"
+          },
+          {
+           "t": "text",
+           "text": "thr[[o:tiny]]w",
+           "listen": "throw"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "B. Reading"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Read and match with the correct picture:",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "We are in the classroom.",
+        "The yellow sun is shining.",
+        "I can jump very high.",
+        "Let's do this puzzle together."
+       ],
+       "b": [
+        {
+         "art": "../../../pics/sun.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/puzzle.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/al-u2l1-w-classroom.jpg",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/jumper.png",
+         "w": 4.6
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Read and circle:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/teddy-r1.png"
+          },
+          {
+           "t": "text",
+           "text": "My toy is very"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "new",
+            "old"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/standup-u2.png"
+          },
+          {
+           "t": "text",
+           "text": "Please"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "sit down",
+            "stand up"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l1-w-grandpa.jpg"
+          },
+          {
+           "t": "text",
+           "text": "He is my"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "cousin",
+            "grandpa"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/read.png"
+          },
+          {
+           "t": "text",
+           "text": "I can"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "read",
+            "hit"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          },
+          {
+           "t": "text",
+           "text": "a book."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "C. Writing"
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Choose the correct answer:",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "1- They"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "is",
+          "are"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "my cousins."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "2- Do you"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "have",
+          "has"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "a toy train?"
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "3- The cat is"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "under",
+          "in"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "the chair."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "4- Are you busy? Yes, I"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "am",
+          "are"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "6",
+     "text": "Write the words in order:",
+     "body": [
+      {
+       "t": "order",
+       "words": [
+        "you",
+        "have",
+        "Do",
+        "puzzle",
+        "a"
+       ],
+       "answer": "Do you have a puzzle",
+       "end": "?"
+      },
+      {
+       "t": "order",
+       "words": [
+        "busy",
+        "I'm",
+        "today",
+        "very"
+       ],
+       "answer": "I'm very busy today",
+       "end": "."
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "7",
+     "text": "Complete the missing letter(s):",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l1-w-brother.jpg"
+          },
+          {
+           "t": "text",
+           "text": "br[[o:tiny]]ther",
+           "listen": "brother"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l2-w-lazy.jpg"
+          },
+          {
+           "t": "text",
+           "text": "l[[a:tiny]]zy",
+           "listen": "lazy"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/board.png"
+          },
+          {
+           "t": "text",
+           "text": "bo[[a:tiny]]rd",
+           "listen": "board"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/run.png"
+          },
+          {
+           "t": "text",
+           "text": "r[[u:tiny]]n",
+           "listen": "run"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "8",
+     "text": "Copy the following sentence:",
+     "body": [
+      {
+       "t": "text",
+       "text": "We are a team."
+      },
+      {
+       "t": "text",
+       "text": "[[We are a team.:wide]]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model 4",
+   "chip": "Model 4",
+   "group": 4,
+   "foot": 4,
+   "blocks": [
+    {
+     "t": "section",
+     "text": "A. Listening"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Listen and write the missing sounds:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/aunt.png"
+          },
+          {
+           "t": "text",
+           "text": "a[[u:tiny]]nt",
+           "listen": "aunt"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/pretty.png"
+          },
+          {
+           "t": "text",
+           "text": "pre[[t:tiny]]ty",
+           "listen": "pretty"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/write.png"
+          },
+          {
+           "t": "text",
+           "text": "wr[[i:tiny]]te",
+           "listen": "write"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/catch.png"
+          },
+          {
+           "t": "text",
+           "text": "ca[[t:tiny]]ch",
+           "listen": "catch"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "B. Reading"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Read and match with the correct picture:",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "The green pot is big.",
+        "I can bounce the ball.",
+        "My cousin is very happy.",
+        "Point to the board, please."
+       ],
+       "b": [
+        {
+         "art": "../../../pics/bounce.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/point.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/pot.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/al-u1l1-w-cousin.jpg",
+         "w": 4.6
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Read and circle:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/ugly.png"
+          },
+          {
+           "t": "text",
+           "text": "The witch looks"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "ugly",
+            "pretty"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/hit.png"
+          },
+          {
+           "t": "text",
+           "text": "I can"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "hit",
+            "sleep"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          },
+          {
+           "t": "text",
+           "text": "the ball."
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l2-w-fun.jpg"
+          },
+          {
+           "t": "text",
+           "text": "This game is"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "boring",
+            "fun"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/open-books.jpg"
+          },
+          {
+           "t": "text",
+           "text": "Please"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "open",
+            "close"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          },
+          {
+           "t": "text",
+           "text": "your book."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "C. Writing"
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Choose the correct answer:",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "1- Is it loud? No, it"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "isn't",
+          "aren't"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "2- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Does",
+          "Do"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "he want a ball?"
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "3- Can you swim? No, I"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "can",
+          "can't"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "4- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "Don't run",
+          "Run"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "in the classroom."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "6",
+     "text": "Write the words in order:",
+     "body": [
+      {
+       "t": "order",
+       "words": [
+        "class",
+        "in",
+        "talk",
+        "Don't"
+       ],
+       "answer": "Don't talk in class",
+       "end": "."
+      },
+      {
+       "t": "order",
+       "words": [
+        "your",
+        "Is",
+        "lazy",
+        "cat"
+       ],
+       "answer": "Is your cat lazy",
+       "end": "?"
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "7",
+     "text": "Complete the missing letter(s):",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/boring.png"
+          },
+          {
+           "t": "text",
+           "text": "bor[[i:tiny]]ng",
+           "listen": "boring"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/awake.png"
+          },
+          {
+           "t": "text",
+           "text": "aw[[a:tiny]]ke",
+           "listen": "awake"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l1-w-cousin.jpg"
+          },
+          {
+           "t": "text",
+           "text": "co[[u:tiny]]sin",
+           "listen": "cousin"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/race.png"
+          },
+          {
+           "t": "text",
+           "text": "r[[a:tiny]]ce",
+           "listen": "race"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "8",
+     "text": "Copy the following sentence:",
+     "body": [
+      {
+       "t": "text",
+       "text": "Listen to your teacher."
+      },
+      {
+       "t": "text",
+       "text": "[[Listen to your teacher.:wide]]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model 5",
+   "chip": "Model 5",
+   "group": 5,
+   "foot": 5,
+   "blocks": [
+    {
+     "t": "section",
+     "text": "A. Listening"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Listen and write the missing sounds:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/answer.png"
+          },
+          {
+           "t": "text",
+           "text": "ans[[w:tiny]]er",
+           "listen": "answer"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u2l1-w-classroom.jpg"
+          },
+          {
+           "t": "text",
+           "text": "classr[[o:tiny]]om",
+           "listen": "classroom"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l2-w-fun.jpg"
+          },
+          {
+           "t": "text",
+           "text": "f[[u:tiny]]n",
+           "listen": "fun"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/bounce.png"
+          },
+          {
+           "t": "text",
+           "text": "bo[[u:tiny]]nce",
+           "listen": "bounce"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "B. Reading"
+    },
+    {
+     "t": "q",
+     "n": "2",
+     "text": "Read and match with the correct picture:",
+     "body": [
+      {
+       "t": "link",
+       "dir": "h",
+       "cls": "pics",
+       "a": [
+        "The white sheep is on the grass.",
+        "I want to say hello.",
+        "My grandpa tells stories.",
+        "Stand up, please."
+       ],
+       "b": [
+        {
+         "art": "../../../pics/say.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/standup-u2.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/sheep.png",
+         "w": 4.6
+        },
+        {
+         "art": "../../../pics/al-u1l1-w-grandpa.jpg",
+         "w": 4.6
+        }
+       ],
+       "pairs": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "3",
+     "text": "Read and circle:",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/desk.png"
+          },
+          {
+           "t": "text",
+           "text": "I sit at my"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "wall",
+            "desk"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/ball-blue.png"
+          },
+          {
+           "t": "text",
+           "text": "I kick the"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "ball",
+            "chair"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l2-w-lazy.jpg"
+          },
+          {
+           "t": "text",
+           "text": "The cat is"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "lazy",
+            "loud"
+           ],
+           "answer": 0,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/aunt.png"
+          },
+          {
+           "t": "text",
+           "text": "She is my"
+          },
+          {
+           "t": "mcq",
+           "opts": [
+            "uncle",
+            "aunt"
+           ],
+           "answer": 1,
+           "labels": "none",
+           "cols": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "C. Writing"
+    },
+    {
+     "t": "q",
+     "n": "5",
+     "text": "Choose the correct answer:",
+     "body": [
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "1- We"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "am",
+          "are"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "ready for school."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "2- "
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "This",
+          "These"
+         ],
+         "answer": 1,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "are my new books."
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "3- Does she"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "want",
+          "wants"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "a puppet?"
+        }
+       ]
+      },
+      {
+       "t": "row",
+       "style": "flex",
+       "items": [
+        {
+         "t": "text",
+         "text": "4- The ball is"
+        },
+        {
+         "t": "mcq",
+         "opts": [
+          "next to",
+          "in"
+         ],
+         "answer": 0,
+         "labels": "none",
+         "style": "inl"
+        },
+        {
+         "t": "text",
+         "text": "the chair."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "6",
+     "text": "Write the words in order:",
+     "body": [
+      {
+       "t": "order",
+       "words": [
+        "frog",
+        "a",
+        "Can",
+        "jump"
+       ],
+       "answer": "Can a frog jump",
+       "end": "?"
+      },
+      {
+       "t": "order",
+       "words": [
+        "can't",
+        "swim",
+        "I",
+        "today"
+       ],
+       "answer": "I can't swim today",
+       "end": "."
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "7",
+     "text": "Complete the missing letter(s):",
+     "body": [
+      {
+       "t": "row",
+       "cols": 4,
+       "style": "pics",
+       "items": [
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/computer.png"
+          },
+          {
+           "t": "text",
+           "text": "com[[p:tiny]]uter",
+           "listen": "computer"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/open-books.jpg"
+          },
+          {
+           "t": "text",
+           "text": "o[[p:tiny]]en",
+           "listen": "open"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/puzzle.png"
+          },
+          {
+           "t": "text",
+           "text": "pu[[z:tiny]]zle",
+           "listen": "puzzle"
+          }
+         ]
+        },
+        {
+         "t": "col",
+         "items": [
+          {
+           "t": "art",
+           "art": "../../../pics/al-u1l1-w-grandma.jpg"
+          },
+          {
+           "t": "text",
+           "text": "gr[[a:tiny]]ndma",
+           "listen": "grandma"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "q",
+     "n": "8",
+     "text": "Copy the following sentence:",
+     "body": [
+      {
+       "t": "text",
+       "text": "I love my family."
+      },
+      {
+       "t": "text",
+       "text": "[[I love my family.:wide]]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

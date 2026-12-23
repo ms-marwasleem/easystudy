@@ -35,6 +35,7 @@ async function migrate(env) {
     "ALTER TABLE parents ADD COLUMN src TEXT NOT NULL DEFAULT ''", "ALTER TABLE parents ADD COLUMN signup_app TEXT NOT NULL DEFAULT ''", "ALTER TABLE subs ADD COLUMN src TEXT NOT NULL DEFAULT ''",
     "CREATE TABLE IF NOT EXISTS track_ev (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, app TEXT NOT NULL, kind TEXT NOT NULL, src TEXT NOT NULL DEFAULT '', parent_id TEXT NOT NULL DEFAULT '', dev TEXT NOT NULL DEFAULT '')",
     "CREATE UNIQUE INDEX IF NOT EXISTS track_visit_dev ON track_ev(app, dev) WHERE kind='visit'",
+    "CREATE UNIQUE INDEX IF NOT EXISTS track_install_dev ON track_ev(app, dev) WHERE kind='install'",
     "CREATE TABLE IF NOT EXISTS track_lessons (parent_id TEXT NOT NULL, app TEXT NOT NULL, lesson TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(parent_id, app, lesson))",
     "CREATE TABLE IF NOT EXISTS kid_alias (old_id TEXT PRIMARY KEY, child_id TEXT NOT NULL)",
     // which app each account signed in from (2026-12-03): one row per account and app; src 'tracked' = seen by that app's Worker, 'inferred' = guessed once from older data (credits events / progress)
@@ -686,8 +687,11 @@ const isAdmin = async (req, env) => env.DEV_ADMIN === '1' || (!!env.ADMIN_TOKEN 
 async function trackIn(req, env, ip) {
   const b = await body(req); if (!b) return ERR('bad-body');
   const kind = b.kind, dev = clip(b.dev, 40), t = now(), app = appOf(env), d = day(t), lk = 'track:' + ip + ':' + d;
-  if (!['visit', 'lesson', 'share'].includes(kind)) return ERR('bad-kind');
+  if (!['visit', 'lesson', 'share', 'install'].includes(kind)) return ERR('bad-kind');
   if (ip) { const r = await env.DB.prepare('SELECT n FROM limits WHERE key=?').bind(lk).first(); if (r && r.n >= 600) return J({ ok: true }); await env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(lk, d).run(); }
+  // install (2026-12-23): this device opened the app from the Home Screen (standalone); once per device and app, the account is filled in later when the parent signs in on it
+  if (kind === 'install') { if (!dev) return ERR('bad-body'); const ip_ = await who(req, env).catch(() => null);
+    await env.DB.prepare("INSERT INTO track_ev(at,app,kind,src,parent_id,dev) VALUES(?,?,'install',?,?,?) ON CONFLICT(app,dev) WHERE kind='install' DO UPDATE SET parent_id=excluded.parent_id WHERE excluded.parent_id<>''").bind(t, app, srcOf(b.src), ip_ ? ip_.id : '', dev).run(); return J({ ok: true }); }
   if (kind === 'visit') { if (!dev) return ERR('bad-body'); await env.DB.prepare("INSERT OR IGNORE INTO track_ev(at,app,kind,src,dev) VALUES(?,?,'visit',?,?)").bind(t, app, srcOf(b.src), dev).run(); return J({ ok: true }); }
   const p = await who(req, env).catch(() => null); if (!p) return J({ ok: true });   // not signed in: nothing to count for an account
   if (kind === 'lesson') { const l = clip(b.lesson, 80); if (!/^[\w:.-]{1,80}$/.test(l)) return ERR('bad-body'); await env.DB.prepare('INSERT OR IGNORE INTO track_lessons(parent_id,app,lesson,at) VALUES(?,?,?,?)').bind(p.id, app, l, t).run(); return J({ ok: true }); }
@@ -864,7 +868,11 @@ async function pushSelfTest(req, env) {
 async function adminPush(env) {
   const subs = (await env.DB.prepare('SELECT COUNT(*) n FROM push_subs WHERE app=?').bind(appOf(env)).first()).n;
   const msgs = (await env.DB.prepare("SELECT id,at,title,body,url,sent,gone,img<>'' AS im FROM push_msgs WHERE app=? ORDER BY id DESC LIMIT 30").bind(appOf(env)).all()).results;
-  return J({ ok: true, subs, ready: !!(vk(env).pub && vk(env).priv), msgs });
+  // numbers for the dashboard (2026-12-23): devices with notifications on, how many accounts those are, devices opened from the Home Screen (counted from the update on), and their accounts
+  const one = async (q, ...a) => (await env.DB.prepare(q).bind(...a).first()) || {}, A = appOf(env);
+  const st = { devices: subs, parents: (await one("SELECT COUNT(DISTINCT parent_id) n FROM push_subs WHERE app=? AND parent_id<>''", A)).n || 0,
+    installs: (await one("SELECT COUNT(*) n FROM track_ev WHERE app=? AND kind='install'", A)).n || 0, installParents: (await one("SELECT COUNT(DISTINCT parent_id) n FROM track_ev WHERE app=? AND kind='install' AND parent_id<>''", A)).n || 0 };
+  return J({ ok: true, subs, stats: st, ready: !!(vk(env).pub && vk(env).priv), msgs });
 }
 async function adminPushSend(req, env) {
   const b = await body(req), title = b && clip(b.title, 80), text = b && clip(b.body, 300), url = b && clip(b.url, 200);

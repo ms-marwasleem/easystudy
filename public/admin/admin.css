@@ -249,3 +249,10 @@ button{font-weight:400;line-height:1.25}
 .u-modal-in .pr-top{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.u-modal-in .pr-top .pr-code{flex:1 1 10rem;width:auto;margin:0}
 .rep-go{color:var(--acc-dk);font-weight:600}
 .u-trk{display:block;font-size:.72rem;color:var(--mut);line-height:1.5;margin-top:.2rem}
+
+/* notification link picker: collapsed tree (2026-12-23) */
+.pu-tree{border:1px solid var(--line,#e5d7c3);border-radius:.7rem;padding:.4rem;max-height:22rem;overflow:auto;background:#fff}
+.pu-tree details{margin:.15rem 0}.pu-tree summary{cursor:pointer;padding:.35rem .5rem;border-radius:.5rem;font-weight:700}
+.pu-tree summary:hover{background:rgba(0,0,0,.05)}.pu-tree .pu-in{padding-inline-start:.9rem;border-inline-start:2px solid rgba(0,0,0,.08);margin-inline-start:.6rem}
+.pu-leaf{display:block;width:100%;text-align:start;padding:.35rem .6rem;margin:.1rem 0;border:1px solid transparent;border-radius:.5rem;background:none;font:inherit;cursor:pointer}
+.pu-leaf:hover{background:rgba(0,0,0,.05)}.pu-leaf.on{background:var(--pri,#FFA926);color:#fff;font-weight:700}
