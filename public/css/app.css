@@ -6038,4 +6038,4 @@ body:has(#landing) .inst-back{z-index:80}
 .tdlg .tcard{background:var(--c-paper2);color:var(--c-text);border-radius:var(--r-1p2rem);padding:1.2em 1.4em;max-width:22em;width:100%;text-align:center;direction:rtl;font-weight:800;font-size:var(--fs-1em)}
 .tdlg h3{margin:0 0 .5em;font-size:var(--fs-1p25em)}.tdlg p{margin:0 0 .9em;font-size:var(--fs-1em);line-height:1.5}
 .tdlg .tbtns{display:flex;flex-direction:column;gap:.6em}
-:root{--app-build:"8ba938a8a7"}
+:root{--app-build:"0e8db2c626"}

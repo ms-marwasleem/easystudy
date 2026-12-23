@@ -1,4 +1,4 @@
-const APP_BUILD='8ba938a8a7';
+const APP_BUILD='0e8db2c626';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -1974,12 +1974,14 @@ async function nfSync(){ if(NF_BUSY||!API()||typeof sySession!=='function'||!syS
 function notifRefresh(){ if(typeof puBadge==='function') puBadge(); const ap=$('#acctPage'); if(ap&&!ap.hidden) subDot(ap); }
 function notifMark(keys,quiet){ if(!quiet) nfPost(keys||subNotices().filter(notifUnread).map(nfKey)); const A=subAll(); let ch=false; Object.entries(A).forEach(([kid,m])=>Object.entries(m).forEach(([key,r])=>{ if(r&&!r.seen&&(!keys||keys.includes(kid+'|'+key))){ r.seen=true; ch=true; } })); if(ch) cSet('es.subs',A); if(typeof refMark==='function') refMark(keys); if(typeof pmMark==='function') pmMark(keys); notifRefresh(); if(!quiet||($('#notifPage')&&!$('#notifPage').hidden)) notifsOpen(); }
 function notifsPage(){ notifsOpen(); }
+/* Diagnostic tools are never shown to users (RULES.md «no test tools for users»): hidden flag, set only by the admin in the browser console: localStorage.setItem('es.debug','1') */
+function nfDebug(){ try{ return localStorage.getItem('es.debug')==='1'; }catch(e){ return false; } }
 function notifPushRow(o){ const box=$('.nf-push',o); if(!box) return;
   if(typeof puCan!=='function'||!puCan()){ box.hidden=true; return; }
   const perm=typeof Notification!=='undefined'?Notification.permission:'default', on=!!PUSH.sub&&perm==='granted', first=!PUSH.sub&&perm==='default';
   box.hidden=false;
   box.innerHTML=first?`<span class="nf-ask-t">خلّي الإشعارات توصلك على الجهاز حتى لو التطبيق مقفول</span><button class="pill green nf-ask" type="button">فعّل الإشعارات</button>`
-    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>${on?'<button class="pill yellow nf-test" type="button">جرّبي إشعار على الجهاز ده</button><p class="nf-testout" hidden style="white-space:pre-line;font-size:13px;line-height:1.8;margin:8px 0 0"></p>':''}`;
+    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>${on&&nfDebug()?'<button class="pill yellow nf-test" type="button">جرّبي إشعار على الجهاز ده</button><p class="nf-testout" hidden style="white-space:pre-line;font-size:13px;line-height:1.8;margin:8px 0 0"></p>':''}`;
   { const tb=$('.nf-test',box); if(tb) tb.addEventListener('click',async()=>{ const out=$('.nf-testout',box); tb.disabled=true; out.hidden=false; out.textContent='بنفحص…'; await puSelfTest(x=>{ out.textContent=x; }); tb.disabled=false; }); }
   const go=async()=>{ await puToggle(); notifPushRow(o); };
   const a=$('.nf-ask',box), w=$('.nf-sw',box); if(a) a.addEventListener('click',go); if(w) w.addEventListener('click',e=>{ e.preventDefault(); go(); }); }
