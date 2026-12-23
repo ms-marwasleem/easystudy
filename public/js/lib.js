@@ -160,6 +160,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 function swNeed(){ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!c||typeof currPlan!=='function'||typeof CURR==='undefined'||!CURR) return;
   const ps=(typeof kids==='function'?kids():[]).map(k=>k&&k.curr).filter(Boolean), cp=currPick(); if(cp) ps.unshift(cp);   // the chosen child's curriculum first: its files are downloaded first
   const set=new Set(); ps.forEach(p=>{ const pl=currPlan(p); if(pl) pl.subjects.forEach(s=>set.add(s)); });
+  try{ if(termOn('t2')){ [...set].forEach(s=>set.add('t2:'+s)); set.add('t2'); } }catch(e){}   // Term 2 visible: its files are kept on the device too, so the switch also works offline (js/terms.js)
   c.postMessage({type:'need',list:[...set]}); }catch(e){} }
 // the percentage of keeping the app on the device (2026-12-17): a thin strip at the bottom while the files come (the first time on this device, or when a new subject's files are fetched after a curriculum change). Updates of a few files stay silent.
 function dlBar(d){ try{ let done=false; try{ done=localStorage.getItem('es.dl')==='1'; }catch(e){}

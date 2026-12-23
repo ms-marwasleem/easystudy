@@ -1,4 +1,4 @@
-const EW_BUILD='4390c38bc5';
+const EW_BUILD='d5ed069443';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -688,6 +688,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 function swNeed(){ try{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(!c||typeof currPlan!=='function'||typeof CURR==='undefined'||!CURR) return;
   const ps=(typeof kids==='function'?kids():[]).map(k=>k&&k.curr).filter(Boolean), cp=currPick(); if(cp) ps.unshift(cp);   // the chosen child's curriculum first: its files are downloaded first
   const set=new Set(); ps.forEach(p=>{ const pl=currPlan(p); if(pl) pl.subjects.forEach(s=>set.add(s)); });
+  try{ if(termOn('t2')){ [...set].forEach(s=>set.add('t2:'+s)); set.add('t2'); } }catch(e){}   // Term 2 visible: its files are kept on the device too, so the switch also works offline (js/terms.js)
   c.postMessage({type:'need',list:[...set]}); }catch(e){} }
 // the percentage of keeping the app on the device (2026-12-17): a thin strip at the bottom while the files come (the first time on this device, or when a new subject's files are fetched after a curriculum change). Updates of a few files stay silent.
 function dlBar(d){ try{ let done=false; try{ done=localStorage.getItem('es.dl')==='1'; }catch(e){}
@@ -1299,7 +1300,7 @@ async function puToggle(){
     step='تجهيز الـ service worker'; const reg=await Promise.race([puReg(),new Promise((_,no)=>setTimeout(()=>no(new Error('الـ service worker مش جاهز بعد ١٠ ثواني: اقفلي التطبيق وافتحيه تاني')),10000))]);
     step='الاشتراك عند Apple/Google'; const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puKey(k.key)});
     step='حفظ الجهاز على السيرفر'; const r=await apiCall('/push/sub',{endpoint:s.endpoint}); if(!r||!r.ok) throw new Error('السيرفر رفض حفظ الجهاز'+(r&&r.error?' ('+r.error+')':''));
-    PUSH.sub=s; puPaint();
+    PUSH.sub=s; try{ localStorage.setItem('es.pushEp',s.endpoint); }catch(x){} puPaint();
   }catch(e){ message('🔔',T.fail+'\n('+step+': '+String(e&&e.message||e).slice(0,100)+')'); }
 }
 /* «جرّبي إشعار على الجهاز ده» (2026-12-22): shows the REAL state step by step (permission, worker, subscription, saved on the server, what Apple/Google answer to a test push) and renews a dead subscription by itself.
@@ -1332,6 +1333,12 @@ function puBadge(){ const b=$('#pushBtn'); if(!b) return; const n=typeof subNews
   if(!n){ if(d) d.remove(); b.classList.remove('unread'); b.setAttribute('aria-label','الإشعارات'); return; }
   if(!d){ d=document.createElement('i'); d.className='pushdot'; b.appendChild(d); }
   d.textContent=n>99?'99+':(typeof num==='function'?num(n):n); b.classList.add('unread'); b.setAttribute('aria-label','الإشعارات ('+n+')'); }
+/* saves this device on the server. When the server answers «new» for a device it already had, it had dropped it (Apple / Google said the subscription is dead): a fresh subscription is made and saved instead (2026-12-23). */
+async function puSave(){ if(!PUSH.sub) return false; let r=await apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); if(!r||!r.ok) return false;
+  let had=''; try{ had=localStorage.getItem('es.pushEp')||''; }catch(e){}
+  if(r.isNew&&had===PUSH.sub.endpoint) try{ const k=await apiCall('/push/key'); if(k&&k.key){ const reg=await puReg(); await PUSH.sub.unsubscribe(); PUSH.sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puKey(k.key)}); r=await apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); } }catch(e){ PUSH.sub=await puCurrent(); puPaint(); return false; }
+  try{ if(r&&r.ok) localStorage.setItem('es.pushEp',PUSH.sub.endpoint); }catch(e){}
+  return !!(r&&r.ok); }
 /* a device subscribed with an OLD server key (or whose subscription ran out) can never receive anything, and the server drops it after the first failed push (2026-12-22):
    at every start the device's subscription is compared with the server's current key; when it differs it is renewed with the same permission (no new question). */
 async function puFresh(){ try{
@@ -1348,9 +1355,11 @@ async function puInit(){
   const b=document.createElement('button'); b.id='pushBtn'; b.className='pushbtn rb'; b.type='button'; b.setAttribute('aria-label','الإشعارات');
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg>';
   b.addEventListener('click',()=>{ if(typeof notifsPage==='function') notifsPage(); }); $('#subjects').appendChild(b);
-  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub){ const r=await apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); PUSH.saved=!!(r&&r.ok); } } }   // links an already-subscribed device to the signed-in account (targeted notices)
-  pmFetch();
+  puBadge(); pmFetch();   // the messages first: they never wait for the device's push set-up (serviceWorker.ready may stay pending for a long time while the app is still downloading)
+  if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub)PUSH.saved=await puSave(); } }   // links an already-subscribed device to the signed-in account (targeted notices)
 }
+// back to the app (an installed app is not restarted, only shown again): the bell gets the new messages at once and the icon's dot is cleared
+document.addEventListener('visibilitychange',()=>{ if(document.hidden||!$('#pushBtn')) return; pmFetch(); try{ if(navigator.clearAppBadge) navigator.clearAppBadge(); }catch(e){} });
 /* THE MESSAGES in the notifications page (2026-12-08): the messages the admin sent (with their picture, if any) are listed in the app too, so a picture that the phone's
    banner does not show (iPhone) is still seen here. Fetched when the page opens / the home page starts, kept on the device (es.pushMsgs), read marks in es.pushSeen. */
 function pmAll(){ try{ return JSON.parse(localStorage.getItem('es.pushMsgs')||'[]'); }catch(e){ return []; } }
@@ -1358,8 +1367,8 @@ function pmSeen(){ try{ return JSON.parse(localStorage.getItem('es.pushSeen')||'
 function pmNotices(){ const S=new Set(pmSeen()); return pmAll().map(m=>({k:{id:'push',name:''},key:'m'+m.id,t:m.at,r:{st:'msg',seen:S.has(m.id),title:m.title,body:m.body,img:m.img,url:m.url,id:m.id}})); }
 function pmMark(keys){ const S=new Set(pmSeen()); pmNotices().forEach(x=>{ if(!keys||keys.includes('push|'+x.key)) S.add(x.r.id); }); try{ localStorage.setItem('es.pushSeen',JSON.stringify([...S].slice(-200))); }catch(e){} }
 async function pmFetch(){ try{ const r=await apiCall('/push/list'); if(r&&r.msgs){
-  // a device that never saw a message before: the old ones count as read (only newer ones show as new)
-  if(localStorage.getItem('es.pushMsgs')===null&&localStorage.getItem('es.pushSeen')===null) localStorage.setItem('es.pushSeen',JSON.stringify(r.msgs.map(m=>m.id)));
+  // a device that never saw a message before (new install): only messages older than a week count as read, so a message just sent still shows on the bell
+  if(localStorage.getItem('es.pushMsgs')===null&&localStorage.getItem('es.pushSeen')===null) localStorage.setItem('es.pushSeen',JSON.stringify(r.msgs.filter(m=>Date.now()-m.at>7*864e5).map(m=>m.id)));
   localStorage.setItem('es.pushMsgs',JSON.stringify(r.msgs.map(m=>({...m,img:m.img?new URL(m.img,API()).href:''})))); if(typeof puBadge==='function') puBadge(); if(typeof nfSync==='function') nfSync(); } }catch(e){} }
 /* a tap on a device notification while the app is open: the service worker (sw.js notificationclick) sends the link here and the app goes there without a reload.
    The link is ?go=... (js/deeplink.js, EasyStudy) or another address of this app. It answers on the port so the worker knows it was handled. */
@@ -1406,8 +1415,8 @@ function currLabel(p){ if(!p||!CURR) return ''; const sc=p.school&&CURR.schools.
 const gradeLabel=g=>((CURR&&CURR.grades||[]).find(x=>x.id===g)||{}).ar||'';
 // change child: keep the current child's progress under its own name, bring the other child's back, open the app again
 function kidSwitch(id){ const cur=kidNow(); if(cur&&cur.id===id) return;
-  try{ KID_KEYS.forEach(k=>{ const v=localStorage.getItem(k); if(cur){ if(v==null) localStorage.removeItem(`es.kid.${cur.id}.${k}`); else localStorage.setItem(`es.kid.${cur.id}.${k}`,v); }
-    const n=localStorage.getItem(`es.kid.${id}.${k}`); if(n==null) localStorage.removeItem(k); else localStorage.setItem(k,n); }); }catch(e){}
+  try{ KID_KEYS.forEach(k=>{ const v=localStorage.getItem(k); if(cur){ if(v==null) localStorage.removeItem(kidKeyPrefix(cur)+k); else localStorage.setItem(kidKeyPrefix(cur)+k,v); }
+    const n=localStorage.getItem(kidKeyPrefix(kids().find(x=>x.id===id))+k); if(n==null) localStorage.removeItem(k); else localStorage.setItem(k,n); }); }catch(e){}
   const kd=kids().find(k=>k.id===id); wlSet('es.kid',id); if(kd) currSave(kd.curr); location.reload(); }
 
 /* ---------- the welcome steps ---------- */
@@ -1532,7 +1541,7 @@ function wlStudentBind(b,ed){
     if(pk.type==='private'&&!pk.school) return wlBad(f,null,'اختار المدرسة (أو اطلب إضافة مدرستك)');
     const gr=WL.grade||(ed&&ed.grade)||G[0].id;
     if(ed){ kidSave(ed.id,{name:n,grade:gr,curr:(ed.curr&&ed.curr.grant&&pk.school&&ed.curr.school===pk.school)?{...pk,grant:1}:pk}); if(typeof codePendSet==='function') setTimeout(()=>codePendSet(ed.id),1500); return; }
-    const kd={id:'k'+Date.now().toString(36),name:n,grade:gr,curr:pk,created:new Date().toISOString()};
+    const kd={id:'k'+Date.now().toString(36),name:n,grade:gr,curr:pk,term:termActive(),created:new Date().toISOString()};
     // a different parent than the one kept on this device: that device list starts again (the server brings its own children back)
     const A0=acct(), other=!WL.adding&&A0&&!wlSameId(A0,WL.login);
     const go=()=>{
@@ -1750,7 +1759,7 @@ function syRestore(me){
 // send this device's children (name, grade, curriculum) to the server
 function syPushKids(){ if(!sySession()) return; kids().forEach(k=>syCall('/kids/'+k.id,{name:k.name,grade:k.grade,curr:k.curr},'PUT')); }
 // send the active child's progress (stars, map place, opened lessons, words); unlocks / free picks go through js/coins.js
-function syPushProgress(){ const k=kidNow(); if(!k||!sySession()) return; const P={}, at=Date.now();
+function syPushProgress(){ const k=kidNow(); if(!k||!sySession()) return; if(typeof kidTerm==='function'&&kidTerm(k)==='t2') return;   // Term 2 progress stays on the device until the server keeps a progress set per term (it would overwrite the Term 1 progress there) const P={}, at=Date.now();
   ['zoom-stars','zoom-opened','zoom-last','zoom-vocab'].forEach(x=>{ const v=localStorage.getItem(x); if(v!=null) P[x]=v; });
   const key=JSON.stringify(P); if(SY.lastProg===key) return; SY.lastProg=key;
   syCall('/kids/'+k.id+'/progress',{progress:P,at},'PUT').then(r=>{ if(r&&r.j.ok) wlSet('es.progAt.'+k.id,at); else SY.lastProg=null; }); }
@@ -1802,7 +1811,7 @@ setTimeout(()=>{ const c=typeof refCode==='function'?refCode():null; if(c&&sySes
 const SUBT_ALL=[['t1','الترم الأول'],['t2','الترم التاني'],['t1m','اشتراك شهري'],['t2m','اشتراك شهري']], SUBT=SUBT_ALL.filter(x=>x[0]==='t1'||x[0]==='t1m');   /* 't1m' = the MONTHLY plan of term 1 (Ahmed 2026-12-08): own price in the dashboard (prices['p1:t1m']), opens 30 days, never past 31 Aug */
 const subIsMonth=t=>/m$/.test(String(t||''));   // الترم التاني مخفي لحد ما يتبني (ضيفي 't2' في الفلتر يرجع)
 const subKey=(k,t)=>(k&&k.grade||'p1')+':'+t;
-const subTermNow=()=>/2/.test((window.COURSE&&COURSE.term)||'')?'t2':'t1';   // the term this app's lessons belong to
+const subTermNow=()=>/2/.test((typeof COURSE!=='undefined'&&COURSE&&COURSE.term)||'')?'t2':'t1';   // (COURSE is a top-level let: it is not on window, so the old window.COURSE test was always Term 1)   // the term this app's lessons belong to
 const subAll=()=>cGet('es.subs',{});
 const subRec=(kid,t)=>{ const k=typeof kid==='string'?kids().find(x=>x.id===kid):kid; return k?((subAll()[k.id]||{})[subKey(k,t)]||null):null; };
 function subSave(kidId,key,rec){ const A=subAll(); A[kidId]=A[kidId]||{}; if(rec) A[kidId][key]=rec; else delete A[kidId][key]; cSet('es.subs',A); }
@@ -1996,6 +2005,46 @@ function subBuy(kidId,t,back,done){ const k=kids().find(x=>x.id===kidId); if(!k)
         subSave(k.id,key,rec); if(typeof trackReceipt==='function') trackReceipt(rec.price); coinClose(); if(typeof chime==='function') chime(3);
         coinPopPro(`<h2 class="outline">وصلنا الإيصال</h2><p class="msg-text">الدروس اتفتحت لـ <b>${wlEsc(k.name)}</b> لمدة 24 ساعة لحد ما نتأكد من الإيصال.</p><button class="pill green" data-ok>تمام</button>`,
           p2=>$('[data-ok]',p2).addEventListener('click',()=>{ coinClose(); if(typeof drawSubjects==='function'&&!$('#subjects').hidden) drawSubjects(); const sp=$('#subsPage'); if(sp&&!sp.hidden) subsOpen(); if(done) done(); })); }); }); }
+;
+/* ===== js/terms.js ===== */
+/* TERMS (Ahmed 2026-12-23) — the school term of a student. ONE place for: which terms exist and are visible, the term of the student, switching, the selector under the logo
+   and the «Term 2 is available» notice. Rules: a term shows only when it is enabled (data/terms.json, the dashboard setting settings.terms overrides it) AND its course file has built subjects;
+   until then NOTHING of Term 2 is visible and none of its files are downloaded. A student's term is kid.term ('t2' or nothing = Term 1); a new student starts in the active term.
+   Progress of Term 2 is kept apart from Term 1 (key prefix es.kid.<id>.t2.). The term follows the app's course file: COURSE.term decides the subscription term (subs.js subTermNow). */
+let TERMS=null, T2COURSE=null;
+const TERM_DEF={active:'t1',terms:[{id:'t1',en:'Term 1',ar:'الترم الأول',enabled:true,course:'data/course.json'},{id:'t2',en:'Term 2',ar:'الترم التاني',enabled:false,course:'term2/data/course.json'}]};
+const termCfg=id=>{ const t=(TERMS||TERM_DEF).terms.find(x=>x.id===id)||{}, o=((typeof ESET!=='undefined'&&ESET&&ESET.terms)||{})[id]; return {...t,enabled:o&&o.enabled!=null?!!o.enabled:!!t.enabled}; };
+async function termsLoad(){
+  try{ TERMS=await get('data/terms.json'); }catch(e){ TERMS=TERM_DEF; }
+  try{ if(typeof ESET_P!=='undefined') await ESET_P; }catch(e){}
+  try{ if(termCfg('t2').enabled) T2COURSE=await get(termCfg('t2').course||'term2/data/course.json'); }catch(e){ T2COURSE=null; }
+  try{ if(termOn('t2')&&typeof SUBT!=='undefined'&&!SUBT.some(x=>x[0]==='t2')) SUBT.push(['t2','الترم التاني'],['t2m','اشتراك شهري']); }catch(e){}   // the subscription page offers Term 2 (when the dashboard has its price)
+}
+const termOn=id=>id==='t1'||(termCfg(id).enabled&&!!T2COURSE&&(T2COURSE.subjects||[]).some(s=>s&&!s.hidden));
+const termList=()=>((TERMS||TERM_DEF).terms).filter(t=>termOn(t.id));
+function termActive(){ try{ const o=(typeof ESET!=='undefined'&&ESET&&ESET.terms&&ESET.terms.active)||(TERMS||TERM_DEF).active; return termOn(o)?o:'t1'; }catch(e){ return 't1'; } }
+const kidTerm=k=>(k&&k.term==='t2'&&termOn('t2'))?'t2':'t1';
+const kidKeyPrefix=k=>k?`es.kid.${k.id}.${kidTerm(k)==='t2'?'t2.':''}`:'es.kid.';
+const termCourseFile=()=>kidTerm(typeof kidNow==='function'?kidNow():null)==='t2'?termCfg('t2').course:'data/course.json';
+// change the student's term: Term 1 and Term 2 progress each stay under their own keys, then the app opens again on the other term
+function termSwitch(to){ const cur=kidNow(); if(!cur||kidTerm(cur)===to) return; const next={...cur,term:to};
+  try{ KID_KEYS.forEach(k=>{ const v=localStorage.getItem(k), a=kidKeyPrefix(cur)+k; if(v==null) localStorage.removeItem(a); else localStorage.setItem(a,v);
+    const n=localStorage.getItem(kidKeyPrefix(next)+k); if(n==null) localStorage.removeItem(k); else localStorage.setItem(k,n); }); }catch(e){}
+  const K=kids(), k=K.find(x=>x.id===cur.id); if(k){ k.term=to; k.t2seen=true; wlSet('es.kids',K); if(typeof syPushKids==='function') syPushKids(); } location.reload(); }
+function termDlg(title,sub,buttons){
+  let o=document.getElementById('termDlg'); if(o) o.remove();
+  o=document.createElement('div'); o.id='termDlg'; o.className='tdlg'; o.setAttribute('role','dialog');
+  o.innerHTML=`<div class="tcard"><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}<div class="tbtns">${buttons.map((b,i)=>`<button type="button" class="pill ${b.on?'':'cream'}" data-i="${i}">${b.label}</button>`).join('')}</div></div>`;
+  o.addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(b){ o.remove(); buttons[+b.dataset.i].go(); } else if(e.target===o){ o.remove(); } });
+  document.body.appendChild(o); }
+// the selector under the logo: shown only when there is more than one visible term (today: never)
+function termPicker(){ const k=kidNow(), cur=kidTerm(k);
+  termDlg('اختار الترم','',termList().map(t=>({label:t.ar+' · '+t.en,on:t.id===cur,go:()=>termSwitch(t.id)}))); }
+function termHello(id){ const s=document.getElementById(id); if(!s) return; const many=termList().length>1; s.classList.toggle('tsel',many); s.onclick=many?termPicker:null; if(many) s.setAttribute('role','button'); else s.removeAttribute('role'); }
+// once, when Term 2 first becomes available to a student who is still on Term 1
+function termNotice(){ try{ const k=kidNow(); if(!k||!termOn('t2')||kidTerm(k)==='t2'||k.t2seen) return;
+  const mark=()=>{ const K=kids(), x=K.find(y=>y.id===k.id); if(x){ x.t2seen=true; wlSet('es.kids',K); } };
+  termDlg('الترم التاني متاح!','تحبي تنتقلي للترم التاني دلوقتي؟ تقدر ترجع للترم الأول في أي وقت من تحت اللوجو.',[{label:'انتقل للترم التاني',on:1,go:()=>{ mark(); termSwitch('t2'); }},{label:'أكمل الترم الأول',go:mark}]); }catch(e){} }
 ;
 /* ===== js/install.js ===== */
 /* INSTALL-APP BUTTON (Ahmed 2026-11-20): in a normal phone browser a floating button "نزّل التطبيق على جهازك" opens a popup with the steps to put the app
@@ -4390,7 +4439,8 @@ const ewN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);   // the wor
 
 async function ewLoad(){
   let CURR0;
-  [COURSE,CURR0,EW.cfg]=await Promise.all([get('data/course.json'),get('data/curriculum.json'),get('data/words/words.json').catch(()=>({open:[]}))]);
+  await termsLoad();
+  [COURSE,CURR0,EW.cfg]=await Promise.all([get(termCourseFile()),get('data/curriculum.json'),get('data/words/words.json').catch(()=>({open:[]}))]);
   EW.CURR=CURR0; CURR=CURR0;   // CURR = what the shared welcome / account code reads
   await Promise.all(Object.keys(EW_SUBJ).map(async id=>{
     const s=COURSE.subjects.find(x=>x.id===id); if(!s||!s.file) return;
@@ -4503,7 +4553,7 @@ function openSubjects(){
 }
 function ewHome(){
   $('#ewHomeLogo').innerHTML=ewIcon('app'); paintHud();
-  $('#ewGrade').textContent=ewGradeLine();
+  $('#ewGrade').textContent=ewGradeLine(); termHello('ewGrade');
   const subs=ewSubjects(); const box=$('#ewHome'); box.dataset.n=subs.length;
   box.innerHTML=subs.map(s=>`<button class="ew-subj" data-id="${s.id}" aria-label="${EW_SUBJ[s.id].name}"><span class="ew-icon">${ewIcon(s.id)}</span></button>`).join('')||'<p class="ew-empty">قريبًا</p>';
   $$('#ewHome .ew-subj').forEach(b=>b.addEventListener('click',()=>{ blip(600); EW.cur=COURSE.subjects.find(s=>s.id===b.dataset.id); openMap(); }));
@@ -4953,7 +5003,7 @@ async function ewStart(){
   ewDefs(); await cssReady;
   if(document.fonts&&document.fonts.ready) await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,350))]);
   $('#ewWlLogo').innerHTML=ewIcon('app'); paintHud(); kidPaint(); busy(false);
-  if(!kidNow()||!EW.curr||!ewChoices().some(c=>c.id===EW.curr)){ landingOrWelcome(); } else openSubjects();
+  if(!kidNow()||!EW.curr||!ewChoices().some(c=>c.id===EW.curr)){ landingOrWelcome(); } else{ openSubjects(); setTimeout(termNotice,1500); }
   setTimeout(()=>{ document.documentElement.classList.remove('ldfirst'); document.documentElement.classList.add('ldlive'); try{ localStorage.setItem('es.seen','1'); }catch(e){} },400);   // from now on the logo + bar are for in-app waits only
 }
 ewStart();

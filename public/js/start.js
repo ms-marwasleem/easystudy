@@ -25,7 +25,8 @@ async function start(){
   busy(true);
   migrateStars();
   try{
-    [COURSE,CURR]=await Promise.all([get('data/course.json'),get('data/curriculum.json').catch(()=>null)]);
+    await termsLoad();   // js/terms.js: which terms are visible; the student's term picks the course file (Term 2 stays invisible until enabled + built)
+    [COURSE,CURR]=await Promise.all([get(termCourseFile()),get('data/curriculum.json').catch(()=>null)]);
     COURSE.subjects=COURSE.subjects.filter(s=>!s.hidden);   // hidden:true in data/course.json = subject switched off for now (German, Science); remove the flag to restore
     await Promise.all(COURSE.subjects.filter(s=>s.file).map(async s=>{
       const d=await get(s.file), base=s.file.slice(0,s.file.lastIndexOf('/')+1);
@@ -40,7 +41,7 @@ async function start(){
   await cssReady;
   if(await buildMixed()) return;
   if(document.fonts&&document.fonts.ready) await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,350))]);
-  $('#helloSub').textContent=`${COURSE.grade} · ${COURSE.term}`; paintHud(); busy(false); kidPaint(); if(!kidNow()) landingOrWelcome(); else if((()=>{ try{ const v=sessionStorage.getItem('es.pick'); sessionStorage.removeItem('es.pick'); return v; }catch(e){ return null; } })()){ show('welcome'); WL.step='pick'; wlDraw(); } else { openSubjects(); pop('#subjects .top > *',{y:-20}); deepGo(); }   // first launch: curriculum + accounts (js/welcome.js)
+  $('#helloSub').textContent=`${COURSE.grade} · ${COURSE.term}`; termHello('helloSub'); setTimeout(termNotice,1500); paintHud(); busy(false); kidPaint(); if(!kidNow()) landingOrWelcome(); else if((()=>{ try{ const v=sessionStorage.getItem('es.pick'); sessionStorage.removeItem('es.pick'); return v; }catch(e){ return null; } })()){ show('welcome'); WL.step='pick'; wlDraw(); } else { openSubjects(); pop('#subjects .top > *',{y:-20}); deepGo(); }   // first launch: curriculum + accounts (js/welcome.js)
   setTimeout(()=>{ const n=$('#splashName'); if(n) n.remove(); $('#loadingText').hidden=false; document.documentElement.classList.remove('ldfirst'); document.documentElement.classList.add('ldlive'); try{ localStorage.setItem('es.seen','1'); }catch(e){} },400);   // from now on the logo + bar are for in-app waits only   // the app name shows on the first screen only; later loads say Loading...
 }
 // sw.js keeps the app, lessons, sounds and pictures on the device (later opens are instant) and shows library pictures that replaced shipped ones

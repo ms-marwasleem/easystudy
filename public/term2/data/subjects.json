@@ -1,0 +1,12 @@
+{
+ "_note": "الترم التاني: قدرات المواد. مفيش دروس لسه.",
+ "term": "Term 2",
+ "subjects": [
+  {"id":"arabic","lang":"ar","dir":"rtl","keyboard":"ar","harakat":true},
+  {"id":"en-ol","lang":"en","dir":"ltr","keyboard":"en","harakat":false},
+  {"id":"en-al","lang":"en","dir":"ltr","keyboard":"en","harakat":false},
+  {"id":"math","lang":"en","dir":"ltr","keyboard":"num","harakat":false},
+  {"id":"math-ar","lang":"ar","dir":"rtl","keyboard":"num-ar","harakat":false},
+  {"id":"german","lang":"de","dir":"ltr","keyboard":"de","harakat":false}
+ ]
+}

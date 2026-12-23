@@ -15,8 +15,8 @@ function currLabel(p){ if(!p||!CURR) return ''; const sc=p.school&&CURR.schools.
 const gradeLabel=g=>((CURR&&CURR.grades||[]).find(x=>x.id===g)||{}).ar||'';
 // change child: keep the current child's progress under its own name, bring the other child's back, open the app again
 function kidSwitch(id){ const cur=kidNow(); if(cur&&cur.id===id) return;
-  try{ KID_KEYS.forEach(k=>{ const v=localStorage.getItem(k); if(cur){ if(v==null) localStorage.removeItem(`es.kid.${cur.id}.${k}`); else localStorage.setItem(`es.kid.${cur.id}.${k}`,v); }
-    const n=localStorage.getItem(`es.kid.${id}.${k}`); if(n==null) localStorage.removeItem(k); else localStorage.setItem(k,n); }); }catch(e){}
+  try{ KID_KEYS.forEach(k=>{ const v=localStorage.getItem(k); if(cur){ if(v==null) localStorage.removeItem(kidKeyPrefix(cur)+k); else localStorage.setItem(kidKeyPrefix(cur)+k,v); }
+    const n=localStorage.getItem(kidKeyPrefix(kids().find(x=>x.id===id))+k); if(n==null) localStorage.removeItem(k); else localStorage.setItem(k,n); }); }catch(e){}
   const kd=kids().find(k=>k.id===id); wlSet('es.kid',id); if(kd) currSave(kd.curr); location.reload(); }
 
 /* ---------- the welcome steps ---------- */
@@ -141,7 +141,7 @@ function wlStudentBind(b,ed){
     if(pk.type==='private'&&!pk.school) return wlBad(f,null,'اختار المدرسة (أو اطلب إضافة مدرستك)');
     const gr=WL.grade||(ed&&ed.grade)||G[0].id;
     if(ed){ kidSave(ed.id,{name:n,grade:gr,curr:(ed.curr&&ed.curr.grant&&pk.school&&ed.curr.school===pk.school)?{...pk,grant:1}:pk}); if(typeof codePendSet==='function') setTimeout(()=>codePendSet(ed.id),1500); return; }
-    const kd={id:'k'+Date.now().toString(36),name:n,grade:gr,curr:pk,created:new Date().toISOString()};
+    const kd={id:'k'+Date.now().toString(36),name:n,grade:gr,curr:pk,term:termActive(),created:new Date().toISOString()};
     // a different parent than the one kept on this device: that device list starts again (the server brings its own children back)
     const A0=acct(), other=!WL.adding&&A0&&!wlSameId(A0,WL.login);
     const go=()=>{

@@ -45,7 +45,7 @@ function openSubjects(){
 }
 function ewHome(){
   $('#ewHomeLogo').innerHTML=ewIcon('app'); paintHud();
-  $('#ewGrade').textContent=ewGradeLine();
+  $('#ewGrade').textContent=ewGradeLine(); termHello('ewGrade');
   const subs=ewSubjects(); const box=$('#ewHome'); box.dataset.n=subs.length;
   box.innerHTML=subs.map(s=>`<button class="ew-subj" data-id="${s.id}" aria-label="${EW_SUBJ[s.id].name}"><span class="ew-icon">${ewIcon(s.id)}</span></button>`).join('')||'<p class="ew-empty">قريبًا</p>';
   $$('#ewHome .ew-subj').forEach(b=>b.addEventListener('click',()=>{ blip(600); EW.cur=COURSE.subjects.find(s=>s.id===b.dataset.id); openMap(); }));

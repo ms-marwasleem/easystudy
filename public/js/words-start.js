@@ -9,7 +9,7 @@ async function ewStart(){
   ewDefs(); await cssReady;
   if(document.fonts&&document.fonts.ready) await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,350))]);
   $('#ewWlLogo').innerHTML=ewIcon('app'); paintHud(); kidPaint(); busy(false);
-  if(!kidNow()||!EW.curr||!ewChoices().some(c=>c.id===EW.curr)){ landingOrWelcome(); } else openSubjects();
+  if(!kidNow()||!EW.curr||!ewChoices().some(c=>c.id===EW.curr)){ landingOrWelcome(); } else{ openSubjects(); setTimeout(termNotice,1500); }
   setTimeout(()=>{ document.documentElement.classList.remove('ldfirst'); document.documentElement.classList.add('ldlive'); try{ localStorage.setItem('es.seen','1'); }catch(e){} },400);   // from now on the logo + bar are for in-app waits only
 }
 ewStart();

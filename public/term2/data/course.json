@@ -1,0 +1,50 @@
+{
+ "grade": "Primary 1",
+ "term": "Term 2",
+ "_note": "منهج الترم التاني: الصفحة الرئيسية بتقراه لما الطفل يكون على الترم التاني. المواد بتتضاف هنا (بنفس شكل data/course.json) لما الدروس تنزل؛ لحد وقتها الترم التاني مش بيظهر خالص (انظر app/js/terms.js).",
+ "subjects": [],
+ "hints": {
+  "subjects": "Pick a box!",
+  "map": "Tap here to start!",
+  "soonSubject": "This box opens soon!",
+  "soonLesson": "This lesson is coming soon!",
+  "garage": "This part is still in the garage. Start with the lesson."
+ },
+ "themes": {
+  "default": "",
+  "list": [
+   {
+    "id": "",
+    "name": "Orange Car",
+    "ar": "برتقالي سيارة",
+    "active": true
+   },
+   {
+    "id": "cardboard",
+    "name": "Boxes (cardboard)",
+    "ar": "الكرتون (boxes)",
+    "active": false
+   },
+   {
+    "id": "plum",
+    "name": "Plum try-out",
+    "ar": "تجربة: بنفسجي",
+    "active": false
+   },
+   {
+    "id": "sea",
+    "name": "Sea try-out",
+    "ar": "تجربة: أخضر مزرق",
+    "active": false
+   }
+  ]
+ },
+ "access": {
+  "enabled": false,
+  "trial": {
+   "units": 1
+  },
+  "coins": 50,
+  "_note": "Free-trial rule, OFF for now. When enabled, units after the first N of each subject are locked (cost = coins). Any subject/unit/lesson can also carry its own \"status\": open|soon|locked and \"coins\"; the admin dashboard will write these."
+ }
+}

@@ -27,7 +27,7 @@ async function boot(){
   S.coins=S.coins||{}; S.access=S.access||{}; S.access.free=S.access.free||{}; S.items=S.items||{};
   const F=S.access.free; F.mode='first'; delete F.perSubject; if(F.count==null||F.count>5) F.count=1; F.per=F.per||{}; F.list=F.list||[];   // free = first lessons of unit 1 per subject
   S.coins.referral=S.coins.referral||{on:false,coins:15}; if(S.coins.shareCoins==null) S.coins.shareCoins=1; if(!S.coins.dailyCap||S.coins.dailyCap>20) S.coins.dailyCap=20; if(!S.coins.lessonCost) S.coins.lessonCost=3;
-  S.subs=S.subs||{}; S.subs.prices=S.subs.prices||{}; S.currOff=S.currOff||{}; S.schoolPerm=S.schoolPerm||{}; S.promos=S.promos||[]; if(S.promoOn==null) S.promoOn=true;
+  S.subs=S.subs||{}; S.subs.prices=S.subs.prices||{}; S.currOff=S.currOff||{}; S.schoolPerm=S.schoolPerm||{}; S.terms=S.terms||{}; S.promos=S.promos||[]; if(S.promoOn==null) S.promoOn=true;
   Object.keys(S.items).forEach(k=>{ if(S.items[k].st!=='soon') delete S.items[k]; else S.items[k]={st:'soon'}; });   // old open/locked/price options removed: only "soon" is kept
   if(typeof aoDraw==='function') aoDraw();   // 2026-12-18: admin-notice options drawn as soon as the saved settings are here (a later draw step failing must not leave the defaults showing)
   COURSE=await get('data/course.json');
@@ -47,7 +47,7 @@ async function boot(){
   puInit(); drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports(); if(typeof aoDraw==='function') aoDraw();
   if(S.api){ const [ac,st]=await Promise.all([api('/admin/accounts'),api('/admin/stats')]); if(ac&&ac.accounts){ SRV.accounts=ac.accounts; drawUsers(); loadSubs(); } if(st&&st.hist){ SRV.stats=st; drawStats(); }
     if(st&&st.promoUses){ SRV.promoUses=st.promoUses; drawPromos(); }
-    loadReports(); loadTrack().then(()=>drawUsers());
+    apState(); loadReports(); loadTrack().then(()=>drawUsers());
     if(!ac&&!LOCKED) $('#where').textContent='المستخدمين والإحصائيات مش ظاهرين دلوقتي. اتأكدي من الإنترنت وكلمة السر.'; }
 }
 
@@ -63,7 +63,7 @@ function drawSettings(){ $('#u-grade').innerHTML=GRADES.map(g=>`<option value="$
   $('#c-wa').value=S.whatsapp||''; $('#c-email').value=S.adminEmail||''; $('#s-name').value=B.name||''; $('#s-link').value=B.link||'';
   $('#c-shareText').value=C.shareText||''; $('#c-shareUrl').value=C.shareUrl||'';
   $('#s-on').checked=!!B.on; $('#p-on').checked=S.promoOn!==false;
-  $('#f-count').value=S.access.free.count; drawPrices(); drawFreePer(); drawCurr(); drawSchools(); drawWa();
+  $('#f-count').value=S.access.free.count; drawPrices(); drawFreePer(); drawCurr(); drawSchools(); drawTerms(); drawWa();
 }
 // curricula on/off (S.currOff[id]=true = closed in the signup / student step)
 function drawCurr(){ const box=$('#curr-on'); box.innerHTML=CTYPES.map(t=>`<div class="row" data-t="${t.id}"><b class="nm">${esc(t.id==='private'?'لغات':t.ar)}</b><label class="sw"><input type="checkbox"${S.currOff[t.id]?'':' checked'}><span></span> متاح</label></div>`).join('');
@@ -74,6 +74,11 @@ const schoolName=id=>((window.CSCH||[]).find(x=>x.id===id)||{}).ar||id||'';
 function drawSchools(){ const box=$('#school-perm'); if(!box) return; const L=window.CSCH||[];
   box.innerHTML=L.length?`<div class="utwrap"><table class="utbl sctbl"><thead><tr><th>المدرسة</th><th>محتاجة سماح</th></tr></thead><tbody>`+L.map(c=>`<tr data-sc="${esc(c.id)}"><td><b>${esc(c.ar)}</b></td><td><label class="sw"><input type="checkbox"${schoolPerm(c.id)?' checked':''}><span></span></label></td></tr>`).join('')+`</tbody></table></div>`:'<p class="empty">مفيش مدارس.</p>';
   $$('tr[data-sc]',box).forEach(r=>$('input',r).addEventListener('change',e=>{ S.schoolPerm[r.dataset.sc]=e.target.checked; mark(); drawUsers(); })); }
+// terms (Ahmed 2026-12-23): S.terms = {t2:{enabled}, active:'t1'|'t2'}; the apps read it as settings.terms (js/terms.js); nothing saved = data/terms.json
+function drawTerms(){ const box=$('#term-set'); if(!box) return; const T=S.terms=S.terms||{}, on=!!(T.t2&&T.t2.enabled), act=T.active==='t2'?'t2':'t1';
+  box.innerHTML=`<div class="utwrap"><table class="utbl sctbl"><tbody><tr><td><b>تفعيل الترم التاني</b></td><td><label class="sw"><input type="checkbox" id="t2on"${on?' checked':''}><span></span></label></td></tr><tr><td><b>الترم الافتراضي للطلاب الجدد</b></td><td><select id="tact" class="u-in"><option value="t1"${act==='t1'?' selected':''}>الترم الأول</option><option value="t2"${act==='t2'?' selected':''}>الترم التاني</option></select></td></tr></tbody></table></div>`;
+  $('#t2on',box).addEventListener('change',e=>{ T.t2=T.t2||{}; T.t2.enabled=e.target.checked; mark(); });
+  $('#tact',box).addEventListener('change',e=>{ T.active=e.target.value; mark(); }); }
 function drawPrices(){ const P=S.subs.prices, box=$('#prices'), rows=[];
   GRADES.forEach(g=>TERMS.flatMap(([t,tn])=>[[t,tn],[t+'m','اشتراك شهري (30 يوم)']]).forEach(([t,tn])=>{ const k=g.id+':'+t, p=P[k]||{}, fin=p.discOn&&+p.disc>0?+p.disc:(+p.price||0);
     rows.push(`<div class="row prc" data-k="${k}"><b class="nm">${esc(g.ar)} — ${tn}</b>
@@ -498,10 +503,10 @@ $('#pu-t').addEventListener('change',puLink);
 /* ---------- notifications (2026-11-09): written and sent by hand only. Server: GET api/admin/push, POST api/admin/push/send, POST api/admin/push/deliver/<id> ---------- */
 async function loadPush(){ const r=await api('/admin/push'); const c=$('#pu-count');
   if(!r){ c.textContent='الإشعارات مش متاحة دلوقتي. اتأكدي من الإنترنت وكلمة السر.'; $('#pu-list').innerHTML=''; return; }
-  c.textContent=ar(r.subs)+' جهاز مفعّل الإشعارات'+(r.ready?'':' — الإشعارات لسه مش جاهزة للإرسال');
+  c.textContent=ar(r.subs)+' جهاز مفعّل الإشعارات'+(r.ready?'':' — الإشعارات لسه مش جاهزة للإرسال')+(PU_RES?'\n'+PU_RES:''); c.style.whiteSpace='pre-line';
   $('#pu-list').innerHTML=r.msgs.length?r.msgs.map(m=>`<div class="rep"><div class="rep-top"><b>${esc(m.title)}</b><span class="rep-at">${fmt(m.at)}</span></div><p class="rep-c">${esc(m.body)}</p>${m.im?'<span class="rep-kind">📷 مع صورة</span> ':''}<span class="rep-kind">وصلت لـ ${ar(m.sent)} جهاز${m.gone?' — اتشال '+ar(m.gone)+' جهاز مقفول':''}</span></div>`).join(''):'<p class="empty">لسه ما بعتّيش حاجة.</p>'; }
 /* the picture of a notification (2026-12-08): shrunk here to at most 720 px wide and a JPEG under ~100 KB; the server keeps it with the message */
-let PU_IMG='', PU_CODES={};
+let PU_IMG='', PU_CODES={}, PU_RES='';   // PU_RES = the result of the last sending, stays on the page
 function puShrink(file){ return new Promise(res=>{ const im=new Image(), u=URL.createObjectURL(file); im.onload=()=>{ URL.revokeObjectURL(u);
   let w=im.naturalWidth, h=im.naturalHeight, k=Math.min(1,720/w,720/h); w=Math.round(w*k); h=Math.round(h*k);
   const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
@@ -518,7 +523,8 @@ $('#pu-send').addEventListener('click',async()=>{
   const btn=$('#pu-send'); btn.disabled=true;
   try{ const r=await apiPost('/admin/push/send',{title,body,url,img:PU_IMG}); if(!r||!r.id) return toast('ماتبعتش');
     let left=1, tries=0; PU_CODES={}; while(left>0&&tries++<200){ const d=await apiPost('/admin/push/deliver/'+r.id,{}); if(!d) { toast('وقف في النص، دوسي ابعت تاني'); break; } left=d.left; Object.entries(d.codes||{}).forEach(([k,v])=>PU_CODES[k]=(PU_CODES[k]||0)+v); btn.textContent='بيتبعت… باقي '+ar(left); }
-    $('#pu-title').value=$('#pu-body').value=''; puImgSet(''); const cs=Object.entries(PU_CODES); toast(!cs.length?'مفيش أجهزة مفعّلة تتبعتلها':cs.some(([k])=>k>=200&&k<300)?'اتبعت':'اتبعت بس خدمة الإشعارات ردّت: '+cs.map(([k,v])=>k+'×'+v).join(' ')); }
+    $('#pu-title').value=$('#pu-body').value=''; puImgSet(''); const cs=Object.entries(PU_CODES); const good=cs.filter(([k])=>k>=200&&k<300).reduce((a,[,v])=>a+v,0), dead=(PU_CODES[404]||0)+(PU_CODES[410]||0), bad=cs.filter(([k])=>!(k>=200&&k<300)&&k!=404&&k!=410);
+    PU_RES='آخر إرسال: ظهر في صفحة الإشعارات جوه التطبيق لكل المستخدمين. '+(cs.length?'على الموبايل نفسه: وصل لـ '+ar(good)+' جهاز'+(dead?'، '+ar(dead)+' اشتراكهم انتهى واتشالوا':'')+(bad.length?'، واترفض من خدمة الإشعارات: '+bad.map(([k,v])=>ar(v)+' (رد '+k+')').join('، '):'')+'.':'على الموبايل نفسه: مفيش ولا جهاز مفعّل الإشعارات.'); toast(good?'اتبعت':'شوفي نتيجة الإرسال'); }
   finally{ btn.disabled=false; btn.textContent='ابعت لكل الأجهزة'; loadPush(); } });
 
 /* ---------- tabs + save / download / reset ---------- */
@@ -532,7 +538,7 @@ async function doSave(){ if(LOCKED||!dirty) return; if(saving){ saveAgain=true; 
     if(!(st===200&&r&&r.ok)){ dirty=true; stat('ما اتحفظش',1); return toast(st===-1?'ما اتحفظش: مفيش اتصال بالسيرفر':(st===401||st===403)?'ما اتحفظش: كلمة السر مش مظبوطة':'ما اتحفظش: السيرفر رجّع خطأ ('+st+(r&&r.error?' '+r.error:'')+')'); }
     const back=await api('/admin/settings'), A=JSON.parse(snap);   // read it back from the server: success is shown only if it is really there
     const same=k=>JSON.stringify(back&&back[k]||null)===JSON.stringify(A[k]||null);
-    if(!(back&&back.coins&&same('coins')&&same('subs')&&same('promos')&&same('schoolPerm')&&same('adminNotify'))){ dirty=true; stat('ما اتحفظش بشكل مؤكد',1); return toast('ما اتحفظش بشكل مؤكد: السيرفر ما رجّعش اللي اتكتب'); }
+    if(!(back&&back.coins&&same('coins')&&same('subs')&&same('promos')&&same('schoolPerm')&&same('terms')&&same('adminNotify'))){ dirty=true; stat('ما اتحفظش بشكل مؤكد',1); return toast('ما اتحفظش بشكل مؤكد: السيرفر ما رجّعش اللي اتكتب'); }
     if(!saveAgain&&!dirty) stat('اتحفظ ✓'); }
   finally{ saving=false; if(saveAgain){ saveAgain=false; clearTimeout(saveT); saveT=setTimeout(doSave,300); } } }
 addEventListener('pagehide',()=>{ if(dirty&&!LOCKED&&S){ try{ fetch(S.api+AQ('/admin/settings'),{method:'PUT',keepalive:true,credentials:'include',headers:hdr(),body:JSON.stringify(S)}); }catch(e){} } });
@@ -613,6 +619,15 @@ async function apReg(){ const reg=await navigator.serviceWorker.register('admin/
   await new Promise((ok,no)=>{ const t=setTimeout(()=>no(new Error('الـ worker ما اشتغلش خلال ١٠ ثواني (الحالة: '+w.state+')')),10000); const chk=()=>{ if(w.state==='activated'){ clearTimeout(t); ok(); } else if(w.state==='redundant'){ clearTimeout(t); no(new Error('الـ worker اتلغى')); } }; w.addEventListener('statechange',chk); chk(); });
   return reg; }
 const apLog=t=>{ const o=$('#ap-testout'); if(o){ o.hidden=false; o.textContent=t; } };
+/* the button can say «شغّالة» while the server no longer holds this device (it drops a device that Apple says is dead) or holds it with an old key: once per opening the device is saved again, and renewed when needed (2026-12-23) */
+let AP_SYNC=false;
+async function apSync(sub){ if(AP_SYNC) return; AP_SYNC=true;
+  try{ const k=await post('/push/key'); if(!k||!k.key){ AP_SYNC=false; return; } const want=apKey(k.key), c=sub.options&&sub.options.applicationServerKey, same=!c||(new Uint8Array(c).length===want.length&&new Uint8Array(c).every((v,i)=>v===want[i]));
+    const save=s=>apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); let r=same?await save(sub):null;
+    if(same&&!r){ AP_SYNC=false; return; }
+    if(!same||(r.isNew&&localStorage.getItem('es.adminPushEp')===sub.endpoint)){ const old=sub.endpoint, reg=await apReg(); await sub.unsubscribe(); await apiPost('/admin/push/sub-admin',{endpoint:old,off:1}); sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:want}); await save(sub); }
+    localStorage.setItem('es.adminPushEp',sub.endpoint);
+  }catch(e){ apLog('الجهاز محتاج يتفعّل تاني: دوسي «وقّفي» وبعدين «فعّلي» ('+String(e&&e.message||e).slice(0,100)+')'); } }
 async function apState(){
   const st=$('#ap-st'), b=$('#ap-btn'); if(!st) return;
   if(!('serviceWorker' in navigator)||!('PushManager' in window)&&!apIOS){ st.textContent='المتصفح ده مش بيدعم الإشعارات'; b.hidden=true; return; }
@@ -620,6 +635,7 @@ async function apState(){
   let sub=null; try{ const r=await navigator.serviceWorker.getRegistration('/admin/'); sub=r&&await r.pushManager.getSubscription(); }catch(e){}
   const on=!!sub&&Notification.permission==='granted';
   st.textContent=on?'إشعارات الأدمن شغّالة على الجهاز ده':(Notification.permission==='denied'?'الإشعارات متقفلة من إعدادات الجهاز':'الإشعارات مش مفعّلة على الجهاز ده');
+  if(on&&S&&S.api&&!LOCKED) apSync(sub);
   b.hidden=false; b.textContent=on?'وقّفي إشعارات الأدمن':'فعّلي إشعارات الأدمن'; b.dataset.on=on?'1':''; }
 $('#ap-btn').addEventListener('click',async()=>{
   const b=$('#ap-btn'); b.disabled=true; let step='';
@@ -634,7 +650,7 @@ $('#ap-btn').addEventListener('click',async()=>{
       apLog('الخطوة ٢: إذن الإشعارات = '+perm+'. تسجيل الـ service worker…'); step='تسجيل الخدمة'; const reg=await apReg();
       apLog('الخطوة ٣: الـ worker اشتغل. بنجيب مفتاح السيرفر…'); step='مفتاح السيرفر'; const k=await post('/push/key'); if(!k||!k.key){ apLog('فشل عند «مفتاح السيرفر»: السيرفر ما ردّش أو مفتاح VAPID مش متضبط'); return; }
       apLog('الخطوة ٤: بنشترك عند Apple…'); step='الاشتراك'; const cur=await reg.pushManager.getSubscription(), s=cur||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:apKey(k.key)});
-      apLog('الخطوة ٥: الاشتراك تم ('+new URL(s.endpoint).host+'). بنحفظ الجهاز على السيرفر…'); step='حفظ الجهاز'; const r=await apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); if(r&&r.ok){ apLog('✔ اتفعّلت: الجهاز اتسجّل على السيرفر. دوسي «جرّبي إشعار الأدمن دلوقتي».'); toast('اتفعّلت'); } else apLog('فشل عند «حفظ الجهاز»: السيرفر رفض الطلب (كلمة السر/الدخول؟)');
+      apLog('الخطوة ٥: الاشتراك تم ('+new URL(s.endpoint).host+'). بنحفظ الجهاز على السيرفر…'); step='حفظ الجهاز'; const r=await apiPost('/admin/push/sub-admin',{endpoint:s.endpoint}); if(r&&r.ok){ localStorage.setItem('es.adminPushEp',s.endpoint); apLog('✔ اتفعّلت: الجهاز اتسجّل على السيرفر. دوسي «جرّبي إشعار الأدمن دلوقتي».'); toast('اتفعّلت'); } else apLog('فشل عند «حفظ الجهاز»: السيرفر رفض الطلب (كلمة السر/الدخول؟)');
     }
   }catch(e){ apLog('فشل عند «'+step+'»: '+String(e&&e.name||'')+' — '+String(e&&e.message||e).slice(0,160)); toast('ما اتفعلتش ('+step+')'); }
   finally{ b.disabled=false; apState(); } });

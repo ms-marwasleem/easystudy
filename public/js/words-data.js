@@ -20,7 +20,8 @@ const ewN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);   // the wor
 
 async function ewLoad(){
   let CURR0;
-  [COURSE,CURR0,EW.cfg]=await Promise.all([get('data/course.json'),get('data/curriculum.json'),get('data/words/words.json').catch(()=>({open:[]}))]);
+  await termsLoad();
+  [COURSE,CURR0,EW.cfg]=await Promise.all([get(termCourseFile()),get('data/curriculum.json'),get('data/words/words.json').catch(()=>({open:[]}))]);
   EW.CURR=CURR0; CURR=CURR0;   // CURR = what the shared welcome / account code reads
   await Promise.all(Object.keys(EW_SUBJ).map(async id=>{
     const s=COURSE.subjects.find(x=>x.id===id); if(!s||!s.file) return;

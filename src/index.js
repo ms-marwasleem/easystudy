@@ -65,7 +65,10 @@ async function settings(env) {
   // nothing saved from the dashboard yet = the app's own data/settings.json (served by the assets binding)
   if (!s && env.ASSETS) s = await env.ASSETS.fetch('https://assets/' + (appOf(env) === 'words' ? 'data/words/settings.json' : 'data/settings.json')).then(r => r.ok ? r.json() : null).catch(() => null);
   s = s || { coins: { enabled: false, shares: [] } }; s.coins = s.coins || { shares: [] }; s.coins.referral = s.coins.referral || { on: false, coins: 0 };
-  s.access = s.access || {}; s.items = s.items || {}; return s;
+  s.access = s.access || {}; s.items = s.items || {};
+  // the term setting (Term 2 on/off, default term) is ONE set for both apps: set in the Easy Study dashboard, Easy Words reads the same value (2026-12-23)
+  if (appOf(env) === 'words') { try { const r2 = await env.DB.prepare("SELECT json FROM settings WHERE key='app'").first(); const t2 = r2 && JSON.parse(r2.json).terms; if (t2) s.terms = t2; } catch (e) {} }
+  return s;
 }
 
 /* ---------- auth ---------- */
@@ -784,7 +787,7 @@ async function reportResolvedNotice(env, o) {
   const rows = (await env.DB.prepare('SELECT endpoint FROM push_subs WHERE parent_id=? AND app=? LIMIT 10').bind(o.parent_id, appOf(env)).all()).results; let sent = 0;
   await Promise.all(rows.map(async ({ endpoint }) => {
     await env.DB.prepare('UPDATE push_subs SET note=? WHERE endpoint=?').bind(n.meta.last_row_id, endpoint).run();
-    let st = 0; try { st = (await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, ''), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' }, signal: AbortSignal.timeout(5000) })).status; } catch (e) { st = 0; }
+    const { st } = await pushTo(env, endpoint, { wait: 5000 });
     if (st === 404 || st === 410) await env.DB.prepare('DELETE FROM push_subs WHERE endpoint=?').bind(endpoint).run(); else if (st >= 200 && st < 300) sent++;
   }));
   return sent;
@@ -808,14 +811,27 @@ const b64 = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/
 // the VAPID keys of an app: the Easy Words devices were subscribed with the Easy Words Worker's key. The dashboard (on the Easy Study Worker) sends to them with VAPID_*_WORDS when those secrets are set; the Easy Words Worker itself uses its own VAPID_*
 const vk = env => appOf(env) === 'words' && env.VAPID_PUBLIC_WORDS && env.VAPID_PRIVATE_WORDS ? { pub: env.VAPID_PUBLIC_WORDS, priv: env.VAPID_PRIVATE_WORDS, sub: env.VAPID_SUBJECT_WORDS || env.VAPID_SUBJECT } : { pub: env.VAPID_PUBLIC, priv: env.VAPID_PRIVATE, sub: env.VAPID_SUBJECT };
 const VKEYS = {};
-// the VAPID «sub» claim must be mailto:<address> or https://...: a bare address (secret saved without «mailto:») is refused by Apple (403 BadJwtToken) and nothing is ever delivered (2026-12-22)
-const vapidSub = v => { v = String(v || '').trim(); if (/^(mailto:|https:\/\/)/i.test(v)) return v; return /^[^@\s]+@[^@\s]+$/.test(v) ? 'mailto:' + v : 'mailto:admin@example.com'; };
+// the VAPID «sub» claim must be a REAL mailto:<name@site.tld> or https://site: Apple refuses anything else (403 BadJwtToken) and nothing is ever delivered. The saved secret was «mailto:» with an address
+// that has no @, so the whole value is checked, not only its beginning; a bad one is replaced by the site's own address (2026-12-23: tested against web.push.apple.com, test/push-test.mjs)
+const PUSH_SITE = 'https://easystudy.marwasleem.workers.dev';
+const vapidSub = v => { v = String(v || '').trim(); if (/^https:\/\/[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(v)) return v; const m = v.replace(/^mailto:\s*/i, '').replace(/^<|>$/g, ''); return /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(m) ? 'mailto:' + m : PUSH_SITE; };
 async function vapidHeader(env, endpoint, subject, KK) {
   const K = KK || vk(env); if (!VKEYS[K.pub]) VKEYS[K.pub] = await crypto.subtle.importKey('jwk', JSON.parse(K.priv), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const head = b64(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
   const pl = b64(enc.encode(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(now() / 1000) + 12 * 3600, sub: vapidSub(K.sub || subject) })));
   const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, VKEYS[K.pub], enc.encode(head + '.' + pl)));
   return `vapid t=${head}.${pl}.${b64(sig)}, k=${K.pub}`;
+}
+// THE one place that sends a push (empty: the device's worker then reads the text). Answers {st, txt} = what Apple / Google said (st 0 = no answer). KK = other keys than the app's own (the admin's devices).
+// Easy Words devices accept only the Easy Words key: when the dashboard (Easy Study Worker) does not hold it (no VAPID_*_WORDS secrets) the Easy Words Worker sends it (service binding WORDS)
+async function pushTo(env, endpoint, { KK, sub = '', ttl = 86400, urgency = 'high', wait = 8000 } = {}) {
+  try {
+    if (!KK && appOf(env) === 'words' && !env.VAPID_PUBLIC_WORDS && env.WORDS) {
+      const j = await (await env.WORDS.fetch('https://easywords/api/push/selftest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) })).json(); return { st: j.status || 0, txt: j.text || (j.keys ? '' : 'no-keys') };
+    }
+    const r = await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, sub, KK), TTL: String(ttl), Urgency: urgency, 'Content-Length': '0' }, signal: AbortSignal.timeout(wait) });
+    return { st: r.status, txt: r.status >= 300 ? (await r.text().catch(() => '')).slice(0, 80) : '' };
+  } catch (e) { return { st: 0, txt: String(e && e.message || e).slice(0, 80) }; }
 }
 const ENDPOINT = /^https:\/\/[\w.-]{3,100}\/[\w\-./~%+=?&:@]{8,900}$/;
 async function pushSub(req, env, ip, on) {
@@ -828,7 +844,7 @@ async function pushSub(req, env, ip, on) {
   const last = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM push_msgs WHERE app=?').bind(appOf(env)).first()).m;   // a new device does not get the old messages
   const ins = await env.DB.prepare('INSERT OR IGNORE INTO push_subs(endpoint,created,last_msg,app,parent_id) VALUES(?,?,?,?,?)').bind(e, now(), last, appOf(env), pp ? pp.id : '').run();
   if (ip && ins.meta.changes) await env.DB.prepare('INSERT INTO limits(key,n,day) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1').bind(k, d).run();
-  return J({ ok: true });
+  return J({ ok: true, isNew: !!ins.meta.changes });   // isNew for a device that was saved before = the server dropped it (Apple / Google said it is dead): the app renews its subscription
 }
 // the picture of a message (2026-12-08): a small JPEG kept as base64 in push_msgs.img, shown in the device notification and in the app's notifications page
 async function pushImg(env, id) {
@@ -842,7 +858,7 @@ async function pushSelfTest(req, env) {
   const b = await body(req), e = b && clip(b.endpoint, 1000); if (!e || !ENDPOINT.test(e)) return ERR('bad-body');
   const K = vk(env); if (!K.pub || !K.priv) return J({ ok: true, keys: false });
   const row = await env.DB.prepare('SELECT 1 x FROM push_subs WHERE endpoint=? AND app=?').bind(e, appOf(env)).first();
-  let st = 0, txt = ''; try { const r = await fetch(e, { method: 'POST', headers: { Authorization: await vapidHeader(env, e, ''), TTL: '60', Urgency: 'high', 'Content-Length': '0' }, signal: AbortSignal.timeout(8000) }); st = r.status; if (st >= 300) txt = (await r.text().catch(() => '')).slice(0, 80); } catch (x) { txt = String(x && x.message || x).slice(0, 80); }
+  const { st, txt } = await pushTo(env, e);
   return J({ ok: true, keys: true, stored: !!row, status: st, text: txt, host: new URL(e).host, app: appOf(env), key: K.pub });
 }
 async function adminPush(env) {
@@ -865,8 +881,7 @@ async function adminPushDeliver(env, id) {
   let sent = 0, gone = 0; const codes = {};   // codes = what the push services answered (e.g. {"201":3,"403":1}); 0 = no answer
   const adminMail = (await settings(env).catch(() => ({}))).adminEmail || '';   // dashboard "إيميل الإدارة"
   await Promise.all(rows.map(async ({ endpoint }) => {
-    let st = 0;
-    try { st = (await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, adminMail), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' }, signal: AbortSignal.timeout(8000) })).status; } catch (e) { st = 0; }
+    const { st } = await pushTo(env, endpoint, { sub: adminMail });
     codes[st] = (codes[st] || 0) + 1;
     if (st === 404 || st === 410) { gone++; await env.DB.prepare('DELETE FROM push_subs WHERE endpoint=?').bind(endpoint).run(); }
     else { if (st >= 200 && st < 300) sent++; await env.DB.prepare('UPDATE push_subs SET last_msg=? WHERE endpoint=?').bind(id, endpoint).run(); }   // other errors: skipped, not retried forever
@@ -891,7 +906,7 @@ async function adminEvent(env, kind, title, body) {
   try {
     const O = await adminOpts(env); if (!(kind === 'promo' ? O.sub : O[kind])) return;
     await env.DB.prepare('INSERT INTO admin_events(at,kind,title,body,app) VALUES(?,?,?,?,?)').bind(now(), kind, clip(title, 120), clip(body, 300), appOf(env)).run();
-    if (appOf(env) === 'words') { if (env.STUDY_ORIGIN) await fetch(env.STUDY_ORIGIN.replace(/\/$/, '') + '/api/push/admin-ping', { signal: AbortSignal.timeout(4000) }).catch(() => {}); }
+    if (appOf(env) === 'words') { const u = (env.STUDY_ORIGIN || PUSH_SITE).replace(/\/$/, '') + '/api/push/admin-ping', o = { signal: AbortSignal.timeout(4000) }; await (env.STUDY ? env.STUDY.fetch(u, o) : fetch(u, o)).catch(() => {}); }   // service binding STUDY: a plain fetch between two workers.dev Workers is refused by Cloudflare (error 1042)
     else await adminNoteDeliver(env);
   } catch (e) { /* the notice never blocks anything */ }
 }
@@ -900,9 +915,9 @@ async function adminNoteDeliver(env) {
   const top = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM admin_events').first()).m;
   const rows = (await env.DB.prepare('SELECT endpoint FROM admin_subs WHERE last_ev<? LIMIT 20').bind(top).all()).results; let sent = 0;
   await Promise.all(rows.map(async ({ endpoint }) => {
-    let st = 0; try { st = (await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, '', K), TTL: '86400', Urgency: 'high', 'Content-Length': '0' }, signal: AbortSignal.timeout(5000) })).status; } catch (e) { st = 0; }
+    const { st } = await pushTo(env, endpoint, { KK: K, wait: 5000 });
     if (st === 404 || st === 410) await env.DB.prepare('DELETE FROM admin_subs WHERE endpoint=?').bind(endpoint).run();
-    else { if (st >= 200 && st < 300) sent++; await env.DB.prepare('UPDATE admin_subs SET last_ev=? WHERE endpoint=?').bind(top, endpoint).run(); }
+    else if (st >= 200 && st < 300) { sent++; await env.DB.prepare('UPDATE admin_subs SET last_ev=? WHERE endpoint=?').bind(top, endpoint).run(); }   // refused / no answer: not marked, tried again with the next event or by remindCheck
   }));
   return { sent };
 }
@@ -910,8 +925,8 @@ async function adminPushSubAdmin(req, env) {
   const b = await body(req), e = b && clip(b.endpoint, 1000); if (!e || !ENDPOINT.test(e)) return ERR('bad-body');
   if (b.off) { await env.DB.prepare('DELETE FROM admin_subs WHERE endpoint=?').bind(e).run(); return J({ ok: true }); }
   const top = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM admin_events').first()).m;
-  await env.DB.prepare('INSERT OR IGNORE INTO admin_subs(endpoint,created,last_ev,seen_ev) VALUES(?,?,?,?)').bind(e, now(), top, top).run();
-  return J({ ok: true, key: adminVk(env).pub || '' });
+  const ins = await env.DB.prepare('INSERT OR IGNORE INTO admin_subs(endpoint,created,last_ev,seen_ev) VALUES(?,?,?,?)').bind(e, now(), top, top).run();
+  return J({ ok: true, isNew: !!ins.meta.changes, key: adminVk(env).pub || '' });
 }
 // «جرّبي إشعار الأدمن» (2026-12-22): pushes to every admin device NOW and answers what each push service said, so a failure is seen instead of guessed.
 // 201 = accepted by Apple/Google (the phone shows it), 410/404 = that device's subscription is dead (removed: enable again), 403 = refused (key / subject), 0 = no answer
@@ -921,7 +936,7 @@ async function adminPushTest(env) {
   const top = (await env.DB.prepare('SELECT COALESCE(MAX(id),0) m FROM admin_events').first()).m;
   const rows = (await env.DB.prepare('SELECT endpoint FROM admin_subs LIMIT 20').all()).results, devices = [];
   await Promise.all(rows.map(async ({ endpoint }) => {
-    let st = 0, txt = ''; try { const r = await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, endpoint, '', K), TTL: '86400', Urgency: 'high', 'Content-Length': '0' }, signal: AbortSignal.timeout(8000) }); st = r.status; if (st >= 300) txt = (await r.text().catch(() => '')).slice(0, 80); } catch (e) { txt = String(e && e.message || e).slice(0, 80); }
+    const { st, txt } = await pushTo(env, endpoint, { KK: K });
     if (st === 404 || st === 410) await env.DB.prepare('DELETE FROM admin_subs WHERE endpoint=?').bind(endpoint).run(); else await env.DB.prepare('UPDATE admin_subs SET last_ev=? WHERE endpoint=?').bind(top, endpoint).run();
     devices.push({ host: new URL(endpoint).host, status: st, text: txt });
   }));
@@ -931,6 +946,7 @@ async function adminPushTest(env) {
 let REMIND_AT = 0;
 async function remindCheck(env, timer) {
   if (!timer && now() - REMIND_AT < 300e3) return; REMIND_AT = now();
+  if (appOf(env) === 'study') await adminNoteDeliver(env).catch(() => {});   // events whose push did not go out (refused, no answer, or written by Easy Words)
   try {
     const O = await adminOpts(env); if (!O.remind) return;
     await env.DB.prepare("INSERT OR IGNORE INTO settings(key,json,updated) VALUES('admin-remind-at','{}',0)").run();

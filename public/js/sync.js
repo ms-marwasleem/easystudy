@@ -87,7 +87,7 @@ function syRestore(me){
 // send this device's children (name, grade, curriculum) to the server
 function syPushKids(){ if(!sySession()) return; kids().forEach(k=>syCall('/kids/'+k.id,{name:k.name,grade:k.grade,curr:k.curr},'PUT')); }
 // send the active child's progress (stars, map place, opened lessons, words); unlocks / free picks go through js/coins.js
-function syPushProgress(){ const k=kidNow(); if(!k||!sySession()) return; const P={}, at=Date.now();
+function syPushProgress(){ const k=kidNow(); if(!k||!sySession()) return; if(typeof kidTerm==='function'&&kidTerm(k)==='t2') return;   // Term 2 progress stays on the device until the server keeps a progress set per term (it would overwrite the Term 1 progress there) const P={}, at=Date.now();
   ['zoom-stars','zoom-opened','zoom-last','zoom-vocab'].forEach(x=>{ const v=localStorage.getItem(x); if(v!=null) P[x]=v; });
   const key=JSON.stringify(P); if(SY.lastProg===key) return; SY.lastProg=key;
   syCall('/kids/'+k.id+'/progress',{progress:P,at},'PUT').then(r=>{ if(r&&r.j.ok) wlSet('es.progAt.'+k.id,at); else SY.lastProg=null; }); }

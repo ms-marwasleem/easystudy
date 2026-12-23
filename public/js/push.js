@@ -27,7 +27,7 @@ async function puToggle(){
     step='تجهيز الـ service worker'; const reg=await Promise.race([puReg(),new Promise((_,no)=>setTimeout(()=>no(new Error('الـ service worker مش جاهز بعد ١٠ ثواني: اقفلي التطبيق وافتحيه تاني')),10000))]);
     step='الاشتراك عند Apple/Google'; const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puKey(k.key)});
     step='حفظ الجهاز على السيرفر'; const r=await apiCall('/push/sub',{endpoint:s.endpoint}); if(!r||!r.ok) throw new Error('السيرفر رفض حفظ الجهاز'+(r&&r.error?' ('+r.error+')':''));
-    PUSH.sub=s; puPaint();
+    PUSH.sub=s; try{ localStorage.setItem('es.pushEp',s.endpoint); }catch(x){} puPaint();
   }catch(e){ message('🔔',T.fail+'\n('+step+': '+String(e&&e.message||e).slice(0,100)+')'); }
 }
 /* «جرّبي إشعار على الجهاز ده» (2026-12-22): shows the REAL state step by step (permission, worker, subscription, saved on the server, what Apple/Google answer to a test push) and renews a dead subscription by itself.
@@ -60,6 +60,12 @@ function puBadge(){ const b=$('#pushBtn'); if(!b) return; const n=typeof subNews
   if(!n){ if(d) d.remove(); b.classList.remove('unread'); b.setAttribute('aria-label','الإشعارات'); return; }
   if(!d){ d=document.createElement('i'); d.className='pushdot'; b.appendChild(d); }
   d.textContent=n>99?'99+':(typeof num==='function'?num(n):n); b.classList.add('unread'); b.setAttribute('aria-label','الإشعارات ('+n+')'); }
+/* saves this device on the server. When the server answers «new» for a device it already had, it had dropped it (Apple / Google said the subscription is dead): a fresh subscription is made and saved instead (2026-12-23). */
+async function puSave(){ if(!PUSH.sub) return false; let r=await apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); if(!r||!r.ok) return false;
+  let had=''; try{ had=localStorage.getItem('es.pushEp')||''; }catch(e){}
+  if(r.isNew&&had===PUSH.sub.endpoint) try{ const k=await apiCall('/push/key'); if(k&&k.key){ const reg=await puReg(); await PUSH.sub.unsubscribe(); PUSH.sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puKey(k.key)}); r=await apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); } }catch(e){ PUSH.sub=await puCurrent(); puPaint(); return false; }
+  try{ if(r&&r.ok) localStorage.setItem('es.pushEp',PUSH.sub.endpoint); }catch(e){}
+  return !!(r&&r.ok); }
 /* a device subscribed with an OLD server key (or whose subscription ran out) can never receive anything, and the server drops it after the first failed push (2026-12-22):
    at every start the device's subscription is compared with the server's current key; when it differs it is renewed with the same permission (no new question). */
 async function puFresh(){ try{
@@ -76,9 +82,11 @@ async function puInit(){
   const b=document.createElement('button'); b.id='pushBtn'; b.className='pushbtn rb'; b.type='button'; b.setAttribute('aria-label','الإشعارات');
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg>';
   b.addEventListener('click',()=>{ if(typeof notifsPage==='function') notifsPage(); }); $('#subjects').appendChild(b);
-  puBadge(); if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub){ const r=await apiCall('/push/sub',{endpoint:PUSH.sub.endpoint}); PUSH.saved=!!(r&&r.ok); } } }   // links an already-subscribed device to the signed-in account (targeted notices)
-  pmFetch();
+  puBadge(); pmFetch();   // the messages first: they never wait for the device's push set-up (serviceWorker.ready may stay pending for a long time while the app is still downloading)
+  if(puCan()){ PUSH.sub=await puCurrent(); if(PUSH.sub&&Notification.permission==='granted'){ await puFresh(); if(PUSH.sub)PUSH.saved=await puSave(); } }   // links an already-subscribed device to the signed-in account (targeted notices)
 }
+// back to the app (an installed app is not restarted, only shown again): the bell gets the new messages at once and the icon's dot is cleared
+document.addEventListener('visibilitychange',()=>{ if(document.hidden||!$('#pushBtn')) return; pmFetch(); try{ if(navigator.clearAppBadge) navigator.clearAppBadge(); }catch(e){} });
 /* THE MESSAGES in the notifications page (2026-12-08): the messages the admin sent (with their picture, if any) are listed in the app too, so a picture that the phone's
    banner does not show (iPhone) is still seen here. Fetched when the page opens / the home page starts, kept on the device (es.pushMsgs), read marks in es.pushSeen. */
 function pmAll(){ try{ return JSON.parse(localStorage.getItem('es.pushMsgs')||'[]'); }catch(e){ return []; } }
@@ -86,8 +94,8 @@ function pmSeen(){ try{ return JSON.parse(localStorage.getItem('es.pushSeen')||'
 function pmNotices(){ const S=new Set(pmSeen()); return pmAll().map(m=>({k:{id:'push',name:''},key:'m'+m.id,t:m.at,r:{st:'msg',seen:S.has(m.id),title:m.title,body:m.body,img:m.img,url:m.url,id:m.id}})); }
 function pmMark(keys){ const S=new Set(pmSeen()); pmNotices().forEach(x=>{ if(!keys||keys.includes('push|'+x.key)) S.add(x.r.id); }); try{ localStorage.setItem('es.pushSeen',JSON.stringify([...S].slice(-200))); }catch(e){} }
 async function pmFetch(){ try{ const r=await apiCall('/push/list'); if(r&&r.msgs){
-  // a device that never saw a message before: the old ones count as read (only newer ones show as new)
-  if(localStorage.getItem('es.pushMsgs')===null&&localStorage.getItem('es.pushSeen')===null) localStorage.setItem('es.pushSeen',JSON.stringify(r.msgs.map(m=>m.id)));
+  // a device that never saw a message before (new install): only messages older than a week count as read, so a message just sent still shows on the bell
+  if(localStorage.getItem('es.pushMsgs')===null&&localStorage.getItem('es.pushSeen')===null) localStorage.setItem('es.pushSeen',JSON.stringify(r.msgs.filter(m=>Date.now()-m.at>7*864e5).map(m=>m.id)));
   localStorage.setItem('es.pushMsgs',JSON.stringify(r.msgs.map(m=>({...m,img:m.img?new URL(m.img,API()).href:''})))); if(typeof puBadge==='function') puBadge(); if(typeof nfSync==='function') nfSync(); } }catch(e){} }
 /* a tap on a device notification while the app is open: the service worker (sw.js notificationclick) sends the link here and the app goes there without a reload.
    The link is ?go=... (js/deeplink.js, EasyStudy) or another address of this app. It answers on the port so the worker knows it was handled. */
