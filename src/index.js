@@ -737,7 +737,10 @@ async function adminAccounts(env, url) {
     for (const r of (await env.DB.prepare("SELECT parent_id, COUNT(*) n FROM track_ev WHERE app=? AND kind='install' AND parent_id<>'' GROUP BY parent_id").bind(A_).all()).results) ins[r.parent_id] = r.n;
     for (const r of rows) { const o = ou[r.id] || {}; r.dv_sa = o.sa || 0; r.dv_web = o.wb || 0; r.dv_inst = ins[r.id] || 0; }
   } catch (e) { console.error('accounts device-use', e); }
-  const kids = rows.length ? (await env.DB.prepare(`SELECT id,parent_id,name,grade,created,curr,sgrant FROM children WHERE deleted=0 AND parent_id IN (${rows.map(() => '?').join(',')}) ORDER BY created`).bind(...rows.map(r => r.id)).all()).results : [];
+  // D1 allows only ~100 bound variables in one query (2026-12-24: «too many SQL variables» with 100+ accounts): the students are read in groups of 50 parents
+  const kids = [];
+  for (let i = 0; i < rows.length; i += 50) { const ids = rows.slice(i, i + 50).map(r => r.id);
+    kids.push(...(await env.DB.prepare(`SELECT id,parent_id,name,grade,created,curr,sgrant FROM children WHERE deleted=0 AND parent_id IN (${ids.map(() => '?').join(',')}) ORDER BY created`).bind(...ids).all()).results); }
   const pj = s => { try { return JSON.parse(s); } catch (e) { return {}; } };
   return J({ ok: true, accounts: rows.map(r => ({ ...r, dev_use: useState(r.dv_sa, r.dv_web, r.dv_inst, now() - 30 * 864e5), dev_last: Math.max(r.dv_sa || 0, r.dv_web || 0), curr: pj(r.curr), created: new Date(r.created).toISOString(), last_seen: new Date(r.last_seen).toISOString(),
     kids: kids.filter(k => k.parent_id === r.id).map(k => ({ id: k.id, name: k.name, grade: k.grade, created: new Date(k.created).toISOString(), school: pj(k.curr).school || '', grant: k.sgrant ? 1 : 0 })) })) });
