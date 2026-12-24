@@ -21,7 +21,49 @@
   },
   {
    "unit": 7,
-   "label": "Revision"
+   "label": "Final Revision",
+   "exams": [
+    {
+     "id": "olmodel1",
+     "title": "Model 1",
+     "label": "Model 1",
+     "file": "data/en-ol/exams/models/exam.json",
+     "only": [
+      0
+     ],
+     "book": "booklet"
+    },
+    {
+     "id": "olmodel2",
+     "title": "Model 2",
+     "label": "Model 2",
+     "file": "data/en-ol/exams/models/exam.json",
+     "only": [
+      1
+     ],
+     "book": "booklet"
+    },
+    {
+     "id": "olmodel3",
+     "title": "Model 3",
+     "label": "Model 3",
+     "file": "data/en-ol/exams/models/exam.json",
+     "only": [
+      2
+     ],
+     "book": "booklet"
+    },
+    {
+     "id": "olmodel4",
+     "title": "Model 4",
+     "label": "Model 4",
+     "file": "data/en-ol/exams/models/exam.json",
+     "only": [
+      3
+     ],
+     "book": "booklet"
+    }
+   ]
   }
  ],
  "lessons": [
@@ -121,14 +163,14 @@
    "exams": [
     {
      "id": "rev1m1",
-     "title": "Test 1",
-     "label": "Test 1",
+     "title": "Unit Test 1",
+     "label": "Unit Test 1",
      "file": "data/en-ol/exams/rev1/m1.json"
     },
     {
      "id": "rev1m2",
-     "title": "Test 2",
-     "label": "Test 2",
+     "title": "Unit Test 2",
+     "label": "Unit Test 2",
      "file": "data/en-ol/exams/rev1/m2.json"
     }
    ]
@@ -230,14 +272,14 @@
    "exams": [
     {
      "id": "rev2m1",
-     "title": "Test 1",
-     "label": "Test 1",
+     "title": "Unit Test 1",
+     "label": "Unit Test 1",
      "file": "data/en-ol/exams/rev2/m1.json"
     },
     {
      "id": "rev2m2",
-     "title": "Test 2",
-     "label": "Test 2",
+     "title": "Unit Test 2",
+     "label": "Unit Test 2",
      "file": "data/en-ol/exams/rev2/m2.json"
     }
    ]
@@ -344,14 +386,14 @@
    "exams": [
     {
      "id": "rev3m1",
-     "title": "Test 1",
-     "label": "Test 1",
+     "title": "Unit Test 1",
+     "label": "Unit Test 1",
      "file": "data/en-ol/exams/rev3/m1.json"
     },
     {
      "id": "rev3m2",
-     "title": "Test 2",
-     "label": "Test 2",
+     "title": "Unit Test 2",
+     "label": "Unit Test 2",
      "file": "data/en-ol/exams/rev3/m2.json"
     }
    ]
@@ -360,7 +402,7 @@
    "unit": 3,
    "lesson": 5,
    "folder": "r1",
-   "title": "Review 1",
+   "title": "Unit Revision 1",
    "pages": {
     "quiz": [
      61,
@@ -480,14 +522,14 @@
    "exams": [
     {
      "id": "rev4m1",
-     "title": "Test 1",
-     "label": "Test 1",
+     "title": "Unit Test 1",
+     "label": "Unit Test 1",
      "file": "data/en-ol/exams/rev4/m1.json"
     },
     {
      "id": "rev4m2",
-     "title": "Test 2",
-     "label": "Test 2",
+     "title": "Unit Test 2",
+     "label": "Unit Test 2",
      "file": "data/en-ol/exams/rev4/m2.json"
     }
    ]
@@ -595,14 +637,14 @@
    "exams": [
     {
      "id": "rev5m1",
-     "title": "Test 1",
-     "label": "Test 1",
+     "title": "Unit Test 1",
+     "label": "Unit Test 1",
      "file": "data/en-ol/exams/rev5/m1.json"
     },
     {
      "id": "rev5m2",
-     "title": "Test 2",
-     "label": "Test 2",
+     "title": "Unit Test 2",
+     "label": "Unit Test 2",
      "file": "data/en-ol/exams/rev5/m2.json"
     }
    ]
@@ -709,14 +751,14 @@
    "exams": [
     {
      "id": "rev6m1",
-     "title": "Test 1",
-     "label": "Test 1",
+     "title": "Unit Test 1",
+     "label": "Unit Test 1",
      "file": "data/en-ol/exams/rev6/m1.json"
     },
     {
      "id": "rev6m2",
-     "title": "Test 2",
-     "label": "Test 2",
+     "title": "Unit Test 2",
+     "label": "Unit Test 2",
      "file": "data/en-ol/exams/rev6/m2.json"
     }
    ]
@@ -725,7 +767,7 @@
    "unit": 6,
    "lesson": 5,
    "folder": "r2",
-   "title": "Review 2",
+   "title": "Unit Revision 2",
    "pages": {
     "quiz": [
      122,
@@ -748,7 +790,7 @@
    "unit": 7,
    "lesson": 1,
    "folder": "fr",
-   "title": "Final Revision",
+   "title": "Play Revision",
    "pages": {
     "booklet": [
      37,
@@ -764,32 +806,32 @@
    "exams": [
     {
      "id": "revfinalm1",
-     "title": "Test 1",
-     "label": "Test 1",
+     "title": "Model 5",
+     "label": "Model 5",
      "file": "data/en-ol/exams/revfinal/m1.json"
     },
     {
      "id": "revfinalm2",
-     "title": "Test 2",
-     "label": "Test 2",
+     "title": "Model 6",
+     "label": "Model 6",
      "file": "data/en-ol/exams/revfinal/m2.json"
     },
     {
      "id": "revfinalm3",
-     "title": "Test 3",
-     "label": "Test 3",
+     "title": "Model 7",
+     "label": "Model 7",
      "file": "data/en-ol/exams/revfinal/m3.json"
     },
     {
      "id": "revfinalm4",
-     "title": "Test 4",
-     "label": "Test 4",
+     "title": "Model 8",
+     "label": "Model 8",
      "file": "data/en-ol/exams/revfinal/m4.json"
     },
     {
      "id": "revfinalm5",
-     "title": "Test 5",
-     "label": "Test 5",
+     "title": "Model 9",
+     "label": "Model 9",
      "file": "data/en-ol/exams/revfinal/m5.json"
     }
    ]

@@ -1,4 +1,4 @@
-const APP_BUILD='0e8db2c626';
+const APP_BUILD='06f9ef1c34';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -1262,6 +1262,12 @@ async function trkPost(kind,extra){ try{ await ESET_P; }catch(e){} const base=ty
 (function(){ try{ if(localStorage.getItem('es.trkV')) return; localStorage.setItem('es.trkV','1'); }catch(e){ return; } setTimeout(()=>trkPost('visit'),1200); })();
 // opened from the Home Screen (installed app): counted once per device (and the account is added the first time a parent is signed in there); dashboard الإشعارات > الإحصائيات
 (function(){ try{ const sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches; if(!sa) return; setTimeout(()=>{ try{ const has=typeof sySession==='function'&&sySession()&&sySession().token, k=localStorage.getItem('es.trkI'); if(k==='2'||(k==='1'&&!has)) return; localStorage.setItem('es.trkI',has?'2':'1'); trkPost('install'); }catch(e){} },3000); }catch(e){} })();
+/* app or website (2026-12-23, Ahmed): every start (and every return to the app) tells the server whether this device is open from the Home Screen («app») or in a browser tab («web»), at most once every 6 hours per mode
+   (again at once when a parent signed in since). The server keeps the LAST time per device: dashboard الإحصائيات + the «الجهاز» column of المستخدمين (app / website / probably removed after 30 days without a Home Screen open). */
+function trkOpen(){ try{ const mode=(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)?'app':'web', has=!!(typeof sySession==='function'&&sySession()&&sySession().token), k='es.trkO.'+mode;
+  let o={}; try{ o=JSON.parse(localStorage.getItem(k)||'{}')||{}; }catch(e){}
+  if(o.t&&Date.now()-o.t<6*36e5&&(o.s||!has)) return; localStorage.setItem(k,JSON.stringify({t:Date.now(),s:has?1:0})); trkPost('open',{mode}); }catch(e){} }
+setTimeout(trkOpen,3500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(trkOpen,800); });
 function trackLesson(id){ if(!id) return; fbx('ViewContent',{content_ids:[String(id)],content_type:'lesson'}); trkPost('lesson',{lesson:String(id)}); }
 function trackShare(){ fbx('Share',{},true); trkPost('share'); }
 function trackSignup(){ fbx('CompleteRegistration'); }
@@ -1378,21 +1384,32 @@ if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('messa
 // the settings (api address) arrive a moment after the page opens
 if(typeof ESET_P!=='undefined') ESET_P.then(()=>puInit()).catch(()=>{}); else puInit();
 
-/* after sign-up, in the INSTALLED app only (Ahmed 2026-11-20): one calm popup (parent-account look) asks to turn notifications on.
-   Not shown in a browser tab, nor when the permission is already granted / blocked, nor when the parent already answered (es.pushAsked). Both buttons count as an answer; closing with X / outside does not. */
-async function puAsk(){
+/* THE NOTIFICATIONS REMINDER (Ahmed 2026-11-20, changed 2026-12-23): one calm popup (parent-account look) asks to turn notifications on, in the INSTALLED app only.
+   It first shows after sign-up, then AGAIN every 3 days counted from the LAST TIME THE POPUP WAS SHOWN (es.pushAskedAt), not from the last app open: a parent who opens after 5 days sees it at once, and the 3 days restart.
+   It stops for good once notifications are on (permission granted + this device subscribed), and is never shown in a browser tab, when the browser blocked notifications, on the welcome / sign-up screens, or over a lesson (only on the subjects page).
+   Both buttons just close it (the next one comes 3 days later); closing with X / outside counts too. Wording: Easy Study speaks to a woman (فعّلي), Easy Words to a man (فعّل). */
+const PU_EVERY=3*864e5;
+async function puAsk(force){
   try{
-    if(!puStandalone()||!puCan()||typeof coinPopPro!=='function') return;
-    if(wlGet('es.pushAsked',0)||!('Notification' in window)||Notification.permission!=='default') return;
-    if(await puCurrent()) return;
-    const done=()=>{ wlSet('es.pushAsked',1); coinClose(); };
+    if(!puStandalone()||!puCan()||typeof coinPopPro!=='function'||!('Notification' in window)) return;
+    if(Notification.permission==='denied') return;
+    if(Notification.permission==='granted'&&(PUSH.sub||await puCurrent())) return;   // already on: the reminder is finished
+    if(!force&&Date.now()-wlGet('es.pushAskedAt',0)<PU_EVERY) return;
+    if(document.hidden||!wlGet('es.kid',0)) return;   // not signed up yet
+    const sj=$('#subjects'); if(!sj||sj.hidden||getComputedStyle(sj).display==='none'||$('.overlay:not([hidden])')) return;   // only on the subjects page, never over another popup
+    wlSet('es.pushAskedAt',Date.now());
+    const man=document.documentElement.dataset.theme==='words', en=man?'فعّل':'فعّلي';
+    const done=()=>{ coinClose(); };
     coinPopPro(`<div class="pu-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg></div>
-      <h2 class="outline">فعّل الإشعارات</h2><p class="msg-text">فعّل الإشعارات لتصلك الدروس الجديدة والمراجعات والاختبارات والعروض</p>
-      <button class="pill" data-en>فعّل الإشعارات</button><button class="pill cream" data-later>لاحقًا</button>`,p=>{
+      <h2 class="outline">${en} الإشعارات</h2><p class="msg-text">${en} الإشعارات لتصلك الدروس الجديدة والمراجعات والاختبارات والعروض</p>
+      <button class="pill" data-en>${en} الإشعارات</button><button class="pill cream" data-later>لاحقًا</button>`,p=>{
       $('[data-en]',p).addEventListener('click',async()=>{ done(); await puToggle(); });
       $('[data-later]',p).addEventListener('click',done); });
   }catch(e){}
 }
+// at every start (after the device state is known) and every return to the app: the reminder checks itself (puAsk decides if 3 days passed)
+setTimeout(()=>{ try{ puAsk(); }catch(e){} },4000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(()=>{ try{ puAsk(); }catch(e){} },1500); });
 ;
 /* ===== js/deeplink.js ===== */
 /* DEEP LINK (2026-11-09, Ahmed): an address ending in ?go=<subject>[/<place>[/<tab>]] opens that place inside the app. Used by the notification link

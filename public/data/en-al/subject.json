@@ -66,6 +66,18 @@
      ]
     }
    ]
+  },
+  {
+   "unit": 7,
+   "label": "Story Revision",
+   "exams": [
+    {
+     "id": "alstory1",
+     "title": "Story Revision",
+     "label": "Story Revision",
+     "file": "data/en-al/exams/story/exam.json"
+    }
+   ]
   }
  ],
  "lessons": [

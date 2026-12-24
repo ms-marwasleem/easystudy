@@ -1,0 +1,608 @@
+{
+ "title": "Story Revision",
+ "ratio": 0.707,
+ "head": {
+  "l": "Department of English<br>Story Revision – The Lazy Grasshopper<br>Grade 1 (AL) 2026/2027",
+  "r": "Noor El Elm<br>Modern School"
+ },
+ "pages": [
+  {
+   "title": "Story Revision",
+   "chip": "Story Revision",
+   "group": 1,
+   "foot": 1,
+   "blocks": [
+    {
+     "t": "section",
+     "text": "The Reader (The Lazy Grasshopper)"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Read and tick (✓) or cross (✗):",
+     "body": [
+      {
+       "t": "text",
+       "text": "1- Grasshopper says, “Thank you, Ant!”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "2- Ant says, “Come and work with me.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "3- Grasshopper says, “Come and rest with me, Ant.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "4- Ant stops working and sleeps, too."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "5- Ant and Frog are ready for the winter."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "6- The sky is gray and the grass is brown."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "7- Ant and Frog are lazy all summer."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "8- Grasshopper laughs when Ant talks about winter."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "9- Grasshopper sees Ant working very hard."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "10- Ant says, “Yes! Let’s have fun now.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "11- Frog says, “I can’t help you.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "12- Grasshopper says, “I am starving.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "13- Grasshopper is happy and he sings a song."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "14- Grasshopper has a warm winter house."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "15- After some days, Grasshopper sees Frog."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "16- Frog listens to Grasshopper and stops working."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "17- It is good to leave today’s work for tomorrow."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "18- Ant says, “I must find food and store it for the winter.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "19- Grasshopper thinks about asking his friends for help."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "20- It is a hot summer day."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Story Revision",
+   "chip": "Story Revision",
+   "group": 1,
+   "foot": 2,
+   "blocks": [
+    {
+     "t": "section",
+     "text": "The Reader (The Lazy Grasshopper)"
+    },
+    {
+     "t": "q",
+     "n": "1",
+     "text": "Read and tick (✓) or cross (✗):",
+     "body": [
+      {
+       "t": "text",
+       "text": "21- Ant does not let Grasshopper into her house."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "22- Grasshopper sleeps all day."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "23- Grasshopper is really hungry and cold."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "24- All summer, Grasshopper gets ready for winter."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "25- In summer, there is food everywhere."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "26- Grasshopper relaxes in the shade."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "27- Snow covers everything in winter."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "28- Grasshopper helps Ant carry the food."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "29- Ant gives Grasshopper food."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "30- At the end, Grasshopper is inside Ant’s house."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "31- Ant is collecting food for her house."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "32- Frog is busy building her summer house."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "33- After Frog says no, Grasshopper asks Ant for help."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "34- Grasshopper says, “But it is very hot.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "35- Frog has lots of food to give to Grasshopper."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "36- Frog says, “Winter is coming soon!”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "37- First, Grasshopper goes to Ant for help."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "38- In winter, it is very hot."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "39- Grasshopper is crying under the tree."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "40- Grasshopper says, “It is too early to think about winter.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

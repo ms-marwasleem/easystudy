@@ -19,6 +19,12 @@ async function trkPost(kind,extra){ try{ await ESET_P; }catch(e){} const base=ty
 (function(){ try{ if(localStorage.getItem('es.trkV')) return; localStorage.setItem('es.trkV','1'); }catch(e){ return; } setTimeout(()=>trkPost('visit'),1200); })();
 // opened from the Home Screen (installed app): counted once per device (and the account is added the first time a parent is signed in there); dashboard الإشعارات > الإحصائيات
 (function(){ try{ const sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches; if(!sa) return; setTimeout(()=>{ try{ const has=typeof sySession==='function'&&sySession()&&sySession().token, k=localStorage.getItem('es.trkI'); if(k==='2'||(k==='1'&&!has)) return; localStorage.setItem('es.trkI',has?'2':'1'); trkPost('install'); }catch(e){} },3000); }catch(e){} })();
+/* app or website (2026-12-23, Ahmed): every start (and every return to the app) tells the server whether this device is open from the Home Screen («app») or in a browser tab («web»), at most once every 6 hours per mode
+   (again at once when a parent signed in since). The server keeps the LAST time per device: dashboard الإحصائيات + the «الجهاز» column of المستخدمين (app / website / probably removed after 30 days without a Home Screen open). */
+function trkOpen(){ try{ const mode=(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)?'app':'web', has=!!(typeof sySession==='function'&&sySession()&&sySession().token), k='es.trkO.'+mode;
+  let o={}; try{ o=JSON.parse(localStorage.getItem(k)||'{}')||{}; }catch(e){}
+  if(o.t&&Date.now()-o.t<6*36e5&&(o.s||!has)) return; localStorage.setItem(k,JSON.stringify({t:Date.now(),s:has?1:0})); trkPost('open',{mode}); }catch(e){} }
+setTimeout(trkOpen,3500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(trkOpen,800); });
 function trackLesson(id){ if(!id) return; fbx('ViewContent',{content_ids:[String(id)],content_type:'lesson'}); trkPost('lesson',{lesson:String(id)}); }
 function trackShare(){ fbx('Share',{},true); trkPost('share'); }
 function trackSignup(){ fbx('CompleteRegistration'); }

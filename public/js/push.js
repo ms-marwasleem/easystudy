@@ -108,18 +108,29 @@ if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('messa
 // the settings (api address) arrive a moment after the page opens
 if(typeof ESET_P!=='undefined') ESET_P.then(()=>puInit()).catch(()=>{}); else puInit();
 
-/* after sign-up, in the INSTALLED app only (Ahmed 2026-11-20): one calm popup (parent-account look) asks to turn notifications on.
-   Not shown in a browser tab, nor when the permission is already granted / blocked, nor when the parent already answered (es.pushAsked). Both buttons count as an answer; closing with X / outside does not. */
-async function puAsk(){
+/* THE NOTIFICATIONS REMINDER (Ahmed 2026-11-20, changed 2026-12-23): one calm popup (parent-account look) asks to turn notifications on, in the INSTALLED app only.
+   It first shows after sign-up, then AGAIN every 3 days counted from the LAST TIME THE POPUP WAS SHOWN (es.pushAskedAt), not from the last app open: a parent who opens after 5 days sees it at once, and the 3 days restart.
+   It stops for good once notifications are on (permission granted + this device subscribed), and is never shown in a browser tab, when the browser blocked notifications, on the welcome / sign-up screens, or over a lesson (only on the subjects page).
+   Both buttons just close it (the next one comes 3 days later); closing with X / outside counts too. Wording: Easy Study speaks to a woman (فعّلي), Easy Words to a man (فعّل). */
+const PU_EVERY=3*864e5;
+async function puAsk(force){
   try{
-    if(!puStandalone()||!puCan()||typeof coinPopPro!=='function') return;
-    if(wlGet('es.pushAsked',0)||!('Notification' in window)||Notification.permission!=='default') return;
-    if(await puCurrent()) return;
-    const done=()=>{ wlSet('es.pushAsked',1); coinClose(); };
+    if(!puStandalone()||!puCan()||typeof coinPopPro!=='function'||!('Notification' in window)) return;
+    if(Notification.permission==='denied') return;
+    if(Notification.permission==='granted'&&(PUSH.sub||await puCurrent())) return;   // already on: the reminder is finished
+    if(!force&&Date.now()-wlGet('es.pushAskedAt',0)<PU_EVERY) return;
+    if(document.hidden||!wlGet('es.kid',0)) return;   // not signed up yet
+    const sj=$('#subjects'); if(!sj||sj.hidden||getComputedStyle(sj).display==='none'||$('.overlay:not([hidden])')) return;   // only on the subjects page, never over another popup
+    wlSet('es.pushAskedAt',Date.now());
+    const man=document.documentElement.dataset.theme==='words', en=man?'فعّل':'فعّلي';
+    const done=()=>{ coinClose(); };
     coinPopPro(`<div class="pu-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg></div>
-      <h2 class="outline">فعّل الإشعارات</h2><p class="msg-text">فعّل الإشعارات لتصلك الدروس الجديدة والمراجعات والاختبارات والعروض</p>
-      <button class="pill" data-en>فعّل الإشعارات</button><button class="pill cream" data-later>لاحقًا</button>`,p=>{
+      <h2 class="outline">${en} الإشعارات</h2><p class="msg-text">${en} الإشعارات لتصلك الدروس الجديدة والمراجعات والاختبارات والعروض</p>
+      <button class="pill" data-en>${en} الإشعارات</button><button class="pill cream" data-later>لاحقًا</button>`,p=>{
       $('[data-en]',p).addEventListener('click',async()=>{ done(); await puToggle(); });
       $('[data-later]',p).addEventListener('click',done); });
   }catch(e){}
 }
+// at every start (after the device state is known) and every return to the app: the reminder checks itself (puAsk decides if 3 days passed)
+setTimeout(()=>{ try{ puAsk(); }catch(e){} },4000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(()=>{ try{ puAsk(); }catch(e){} },1500); });
