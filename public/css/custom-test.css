@@ -17,7 +17,7 @@
 .ct-note{margin:0;min-height:0;font-family:var(--f-ui);font-weight:700;color:var(--c-on-bg);display:none}
 .ct-note.show{display:block}
 .pill.ct-chip.ct-l{opacity:.75}.pill.ct-chip.ct-l.on{opacity:1}
-.ct-go{display:flex;justify-content:center;padding:.4rem 0 calc(.6rem + env(safe-area-inset-bottom))}   /* the Start bar is its OWN row under the scrolling list: it never covers a lesson */
+.ct-go{display:flex;justify-content:center;padding:.4rem 0 calc(.6rem + var(--sa-b))}   /* the Start bar is its OWN row under the scrolling list: it never covers a lesson */
 .ct-start{flex-direction:column;gap:0;min-width:12rem;font-family:var(--f-ui);font-weight:800;font-size:var(--fs-1p4rem);line-height:1.1;padding:.35em 1.4em .45em}
 .ct-start small{font-family:var(--f-ui);font-weight:700;font-size:var(--fs-p8rem);opacity:.95}
 .ct-start:disabled{opacity:.5}

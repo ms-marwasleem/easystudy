@@ -101,7 +101,7 @@
         "✓",
         "✗"
        ],
-       "answer": 0,
+       "answer": 1,
        "labels": "none",
        "style": "cells big"
       },
@@ -582,7 +582,7 @@
         "✓",
         "✗"
        ],
-       "answer": 0,
+       "answer": 1,
        "labels": "none",
        "style": "cells big"
       },

@@ -252,6 +252,45 @@
     },
     {
      "t": "section",
+     "text": "The Reader (The Lazy Grasshopper)"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Read and tick (✓) or cross (✗):",
+     "body": [
+      {
+       "t": "text",
+       "text": "1- All summer, Grasshopper works very hard."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "2- Ant collects food and takes it to her house."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      }
+     ]
+    },
+    {
+     "t": "section",
      "text": "C. Writing"
     },
     {
@@ -714,6 +753,45 @@
          ]
         }
        ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "The Reader (The Lazy Grasshopper)"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Read and tick (✓) or cross (✗):",
+     "body": [
+      {
+       "t": "text",
+       "text": "1- Frog is busy building her winter house."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "2- Grasshopper is ready for the winter."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
       }
      ]
     },
@@ -1185,6 +1263,45 @@
          ]
         }
        ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "The Reader (The Lazy Grasshopper)"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Read and tick (✓) or cross (✗):",
+     "body": [
+      {
+       "t": "text",
+       "text": "1- In winter, snow covers everything and it is very cold."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "2- Grasshopper asks Frog first and Frog helps him."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
       }
      ]
     },
@@ -1666,6 +1783,45 @@
     },
     {
      "t": "section",
+     "text": "The Reader (The Lazy Grasshopper)"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Read and tick (✓) or cross (✗):",
+     "body": [
+      {
+       "t": "text",
+       "text": "1- Ant lets Grasshopper into her house and gives him food."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "2- Grasshopper says, “I can’t rest now.”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 1,
+       "labels": "none",
+       "style": "cells big"
+      }
+     ]
+    },
+    {
+     "t": "section",
      "text": "C. Writing"
     },
     {
@@ -2128,6 +2284,45 @@
          ]
         }
        ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "text": "The Reader (The Lazy Grasshopper)"
+    },
+    {
+     "t": "q",
+     "n": "4",
+     "text": "Read and tick (✓) or cross (✗):",
+     "body": [
+      {
+       "t": "text",
+       "text": "1- It is a hot summer day when Grasshopper meets Ant."
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
+      },
+      {
+       "t": "text",
+       "text": "2- At the end, Grasshopper says, “Thank you, Ant!”"
+      },
+      {
+       "t": "mcq",
+       "opts": [
+        "✓",
+        "✗"
+       ],
+       "answer": 0,
+       "labels": "none",
+       "style": "cells big"
       }
      ]
     },

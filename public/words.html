@@ -1,8 +1,10 @@
-<!doctype html><html lang="ar" data-theme="words"><head><script>window.APP_V='89044dc8e798'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><script>/*rotshell*/(function(){
+<!doctype html><html lang="ar" data-theme="words"><head><script>window.APP_V='45acaf7e1fa4'</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><script>/*rotshell*/(function(){
   try{
     if(window.name==='es-rot'){
       var vvs={get width(){return innerWidth},get height(){return innerHeight},offsetTop:0,offsetLeft:0,pageTop:0,pageLeft:0,scale:1,addEventListener:function(){},removeEventListener:function(){}};
       try{Object.defineProperty(window,'visualViewport',{configurable:true,get:function(){return vvs}})}catch(e){}
+      window.__setSA=function(a){try{var st=document.documentElement.style;st.setProperty('--sa-t',a[0]+'px');st.setProperty('--sa-r',a[1]+'px');st.setProperty('--sa-b',a[2]+'px');st.setProperty('--sa-l',a[3]+'px')}catch(e){}};   // SAFE AREAS: the shell hands over the device insets (js/rot.js); inside a turned frame the browser's own env() is wrong. Every css rule reads var(--sa-t/-r/-b/-l) (theme.css)
+      try{ if(window.parent.__rotSA) window.__setSA(window.parent.__rotSA); }catch(e){}
       try{ if(window.parent.navigator.standalone===true) Object.defineProperty(navigator,'standalone',{configurable:true,get:function(){return true}}); }catch(e){}   // the Home Screen app: the frame says so too
       return;
     }
@@ -16,7 +18,7 @@
 <title>EasyWords</title>
 <!-- EASY WORDS: a second, separate app (own look, users, subscriptions, credits, dashboard). It uses the curriculum app's code parts, design parts and data BY REFERENCE
      (tools/build-words.py joins them), so a change to a word, its syllables, picture or sound in the curriculum data shows in both apps. -->
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{background:#69b8f0}body{margin:0;padding:0;font:14px -apple-system,sans-serif;background:linear-gradient(#8ff0e6,#62aef2) fixed}
+<style>:root{color-scheme:light;box-sizing:border-box;--sa-t:env(safe-area-inset-top,0px);--sa-r:env(safe-area-inset-right,0px);--sa-b:env(safe-area-inset-bottom,0px);--sa-l:env(safe-area-inset-left,0px);padding-top:var(--sa-t);padding-bottom:var(--sa-b)}html{background:#69b8f0}body{margin:0;padding:0;font:14px -apple-system,sans-serif;background:linear-gradient(#8ff0e6,#62aef2) fixed}
 #loading{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:linear-gradient(#8ff0e6,#62aef2);transition:opacity .3s}
 #loading .ld{display:flex;flex-direction:column;align-items:center;gap:18px}
 #loading .ldlogo{opacity:1;transition:opacity .25s}body.ldok #loading .ldlogo{opacity:1}#loading .ldlogo{width:min(70vw,17rem);height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(22,52,107,.3))}#loading text{paint-order:stroke fill}#loading .ldt{font-family:"ESplashLG","Luckiest Guy","Baloo Bhaijaan 2",sans-serif;paint-order:stroke fill;stroke-linejoin:round}

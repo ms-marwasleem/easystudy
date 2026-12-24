@@ -27,6 +27,64 @@
   },
   {
    "unit": 9
+  },
+  {
+   "unit": 10,
+   "label": "المراجعة النهائية",
+   "exams": [
+    {
+     "id": "finrev1",
+     "title": "نموذج 1",
+     "label": "نموذج 1",
+     "file": "data/math-ar/exams/finrev/exam.json",
+     "only": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "finrev2",
+     "title": "نموذج 2",
+     "label": "نموذج 2",
+     "file": "data/math-ar/exams/finrev/exam.json",
+     "only": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "finrev3",
+     "title": "نموذج 3",
+     "label": "نموذج 3",
+     "file": "data/math-ar/exams/finrev/exam.json",
+     "only": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "finrev4",
+     "title": "نموذج 4",
+     "label": "نموذج 4",
+     "file": "data/math-ar/exams/finrev/exam.json",
+     "only": [
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    }
+   ]
   }
  ],
  "lessons": [

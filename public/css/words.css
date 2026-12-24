@@ -471,7 +471,7 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 /* floating start button (Ahmed 2026-12-06): fixed to the bottom of the picking screen, the count lives inside it in small light grey, the label is bolder; the page keeps a safe space at the end so the last content is never covered */
 /* (2026-12-10) a sticky bottom offset is measured from the scroller's CONTENT edge, so any padding-bottom on the scroller lifts the button off the bottom and leaves an empty band: the scroller keeps NO bottom padding, the button is the last item in the flow (so nothing is ever hidden under it) and sticks at the true bottom */
 #ewTestBody{padding-bottom:0}
-#ewTestBody .ewt-go{position:sticky;bottom:calc(.5rem + env(safe-area-inset-bottom));z-index:20;margin:.8rem auto 0;pointer-events:none}
+#ewTestBody .ewt-go{position:sticky;bottom:calc(.5rem + var(--sa-b));z-index:20;margin:.8rem auto 0;pointer-events:none}
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(70%,16rem);min-height:0;padding-block:.2rem;line-height:1.1}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}

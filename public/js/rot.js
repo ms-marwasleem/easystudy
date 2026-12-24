@@ -1,6 +1,6 @@
 /* The turning shell (rot.html). See js/rotshell.js for the whole idea. Holds the app (address in ?u=, same origin only) in one iframe "es-rot":
    Always used on touch devices (portrait too, so a turn never reloads the app). Landscape = the frame is portrait-sized (width = available height, height = available width) and turned -90deg (device turned counter-clockwise, screen.orientation.angle 90)
-   or +90deg (angle 270 / -90); portrait = the frame fills the screen. Safe areas stay around the frame; the keyboard shrinks the frame (virtual width when turned). */
+   or +90deg (angle 270 / -90); portrait = the frame fills the screen. The frame covers the WHOLE screen and the device safe areas are passed to the app as --sa-* (window.__setSA); the keyboard shrinks the frame (virtual width when turned). */
 (function(){
   var f=document.getElementById('rotf'), p=document.getElementById('rotp');
   var words=false, u=location.href.replace(/[^\/]*$/,'')+'index.html';
@@ -18,12 +18,19 @@
     var t=parseFloat(cs.paddingTop)||0,r=parseFloat(cs.paddingRight)||0,b=parseFloat(cs.paddingBottom)||0,l=parseFloat(cs.paddingLeft)||0;
     var vv=window.visualViewport,kb=0;
     if(vv){ kb=Math.max(0,H-vv.height-vv.offsetTop); if(kb<100) kb=0; }
-    if(W<=H){ s.left='0px';s.top='0px';s.width=W+'px';s.height=(H-kb)+'px';s.transform='none'; }
-    else{
-      var aw=W-l-r, ah=H-t-b-kb, a=angle();
-      s.left=l+'px';s.top=t+'px';s.width=ah+'px';s.height=aw+'px';
-      s.transform=(a===270||a===-90)?'translate('+aw+'px,0) rotate(90deg)':'translate(0,'+ah+'px) rotate(-90deg)';
+    var bb=kb?0:b, sa;   // keyboard open: the home bar is under it, no bottom inset
+    // THE FRAME ALWAYS COVERS THE WHOLE SCREEN (2026-12-24, Ahmed: a strip of another colour under the app): the safe areas are NOT left around the frame any more (the plain shell colour showed there);
+    // the shell hands the 4 device insets, turned to the frame's own sides, to the app (window.__setSA -> --sa-t/-r/-b/-l in theme.css) and the app keeps its content clear of them while its background reaches the edges.
+    if(W<=H){
+      s.left='0px';s.top='0px';s.width='100%';s.height=kb?(H-kb)+'px':'100%';s.transform='none'; sa=[t,r,bb,l];
+    }else{
+      var fw=H-kb, a=angle();
+      s.left='0px';s.top='0px';s.width=fw+'px';s.height=W+'px';
+      if(a===270||a===-90){ s.transform='translate('+W+'px,0) rotate(90deg)'; sa=[r,bb,l,t]; }   // local top = screen right, right = bottom, bottom = left, left = top
+      else{ s.transform='translate(0,'+fw+'px) rotate(-90deg)'; sa=[l,t,r,bb]; }                 // local top = screen left, right = top, bottom = right, left = bottom
     }
+    window.__rotSA=sa;
+    try{ if(f.contentWindow&&f.contentWindow.__setSA) f.contentWindow.__setSA(sa); }catch(e){}
   };
   layout();
   try{ var x2=new URL(u); history.replaceState(null,'',x2.pathname+x2.search+x2.hash); }catch(e){}   // the address bar / Add to Home Screen show the app's own address (opening it comes back through the shell)

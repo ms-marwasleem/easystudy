@@ -11,6 +11,8 @@
    (the page / app switches with <html data-theme="name">). Default = no attribute = today's look.
    ===================================================================== */
 :root{
+  /* SAFE AREAS (2026-12-24, Ahmed): the ONE place the device insets are read. The turning shell (rot.js) overrides these on the app's <html> (inline) because inside a turned frame the browser's own env() is wrong. Never write env(safe-area-inset-*) anywhere else: use var(--sa-t/-r/-b/-l). */
+  --sa-t:env(safe-area-inset-top,0px);--sa-r:env(safe-area-inset-right,0px);--sa-b:env(safe-area-inset-bottom,0px);--sa-l:env(safe-area-inset-left,0px);
   --c-read:#D9560B;   /* THE colour of the word being read aloud, every subject, both apps: text colour only, never a background (Ahmed 2026-12-22; RULES.md) */
   color-scheme:light;
 

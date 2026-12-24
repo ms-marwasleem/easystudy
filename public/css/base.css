@@ -12,7 +12,7 @@ html{font-size:var(--fs-base-html)}
 html,body{height:100%;margin:0}
 html{background:linear-gradient(var(--bg-dim),var(--bg-dim)),var(--bg-pat) center/cover no-repeat,radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%);background-attachment:scroll;background-repeat:no-repeat;background-size:100% 100%,cover,100% 100%;background-color:var(--bg-lo);min-height:100vh;min-height:100lvh}
 body{font-size:var(--fs-0p875rem);color:var(--t-ink);font-family:var(--f-ui);overflow:hidden;background:none;
-  padding-left:max(0.875rem,env(safe-area-inset-left,0px));padding-right:max(0.875rem,env(safe-area-inset-right,0px))}
+  padding-left:max(0.875rem,var(--sa-l));padding-right:max(0.875rem,var(--sa-r))}
 @media (max-aspect-ratio:1/1){html{background-image:linear-gradient(var(--bg-dim),var(--bg-dim)),var(--bg-patp),radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%)}}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border:0;background:none;padding:0}
 button:focus-visible{outline:0.25rem solid var(--c-accent);outline-offset:0.1875rem;border-radius:var(--r-62p4375rem)}
@@ -64,6 +64,8 @@ svg{overflow:visible}
 .hud .ic svg{width:100%;height:100%}
 
 .screen{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,1fr);padding-block:0.75rem}
+/* FULL-BLEED SCREEN BACKGROUND (2026-12-24, Ahmed: the strip under the screen had another colour): the page keeps the safe areas as root padding, so a screen that paints its OWN background (login, exam, ...) stopped before the status bar / home bar and the plain page colour showed there. Every screen paints a copy of its own background over the whole window, behind its content. A screen with no own background (home, map, lesson) copies «nothing». */
+.screen:not([hidden])::before{content:"";position:fixed;inset:0;z-index:-1;background:inherit;pointer-events:none}
 .screen[hidden]{display:none}
 /* the phone keyboard (js/core.js kbSync): the page never rubber-bands; while the keyboard is open every screen but the lesson ends right above it,
    so its own scroll reaches every field (the lesson lifts the word itself: js/wordslots.js) */

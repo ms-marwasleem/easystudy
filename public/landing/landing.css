@@ -2,7 +2,7 @@
    (--pa: orange in EasyStudy, blue in Easy Words). Loaded on demand by landingOrWelcome() (js/welcome.js); files: app/landing/. Text is addressed to the PARENT in the masculine. */
 #landing{position:fixed;inset:0;z-index:70;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--pbg);color:var(--pt);font-family:var(--f-ui);font-size:16px;line-height:1.7;direction:rtl;text-align:right}
 #landing *{box-sizing:border-box}
-#landing .lp-wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 90px;display:flex;flex-direction:column;gap:16px}
+#landing .lp-wrap{max-width:640px;margin:0 auto;padding:max(14px,var(--sa-t)) 16px 90px;display:flex;flex-direction:column;gap:16px}
 #landing .lp-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #landing .lp-logo{font-weight:800;font-size:24px;color:var(--pa-dk);letter-spacing:.2px;direction:ltr}
 #landing .lp-card{background:#fff;border:1px solid var(--pb);border-radius:18px;box-shadow:var(--pshadow);padding:20px 18px}

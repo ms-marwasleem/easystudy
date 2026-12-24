@@ -8906,6 +8906,206 @@
    "kind": "cut",
    "cut": true
   },
+  "mfr-animals": {
+   "file": "mfr-animals.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 106,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-apples-tray": {
+   "file": "mfr-apples-tray.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 495,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-ballbox": {
+   "file": "mfr-ballbox.jpg",
+   "tags": [],
+   "w": 193,
+   "h": 232,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-bells": {
+   "file": "mfr-bells.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 89,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-blocks-8-5": {
+   "file": "mfr-blocks-8-5.jpg",
+   "tags": [],
+   "w": 209,
+   "h": 83,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-blocks16": {
+   "file": "mfr-blocks16.jpg",
+   "tags": [],
+   "w": 498,
+   "h": 240,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-book-units": {
+   "file": "mfr-book-units.jpg",
+   "tags": [],
+   "w": 559,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-boyhouse": {
+   "file": "mfr-boyhouse.jpg",
+   "tags": [],
+   "w": 266,
+   "h": 241,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-car-units": {
+   "file": "mfr-car-units.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 375,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-column": {
+   "file": "mfr-column.jpg",
+   "tags": [],
+   "w": 198,
+   "h": 413,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-flowers-garden": {
+   "file": "mfr-flowers-garden.jpg",
+   "tags": [],
+   "w": 376,
+   "h": 94,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-graph-g1": {
+   "file": "mfr-graph-g1.jpg",
+   "tags": [],
+   "w": 568,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-graph-g2": {
+   "file": "mfr-graph-g2.jpg",
+   "tags": [],
+   "w": 569,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-graph-veg": {
+   "file": "mfr-graph-veg.jpg",
+   "tags": [],
+   "w": 562,
+   "h": 600,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-grid-pencil-a": {
+   "file": "mfr-grid-pencil-a.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 187,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-grid-pencil-b": {
+   "file": "mfr-grid-pencil-b.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 170,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-hats": {
+   "file": "mfr-hats.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 91,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-horses": {
+   "file": "mfr-horses.jpg",
+   "tags": [],
+   "w": 372,
+   "h": 84,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-kids": {
+   "file": "mfr-kids.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 109,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-pencil-clips": {
+   "file": "mfr-pencil-clips.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 217,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-pencils-heights": {
+   "file": "mfr-pencils-heights.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 290,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-people-heights": {
+   "file": "mfr-people-heights.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 297,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-shapes": {
+   "file": "mfr-shapes.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 556,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-stars14": {
+   "file": "mfr-stars14.jpg",
+   "tags": [],
+   "w": 376,
+   "h": 257,
+   "kind": "photo",
+   "cut": false
+  },
+  "mfr-tiger-cat": {
+   "file": "mfr-tiger-cat.jpg",
+   "tags": [],
+   "w": 600,
+   "h": 291,
+   "kind": "photo",
+   "cut": false
+  },
   "mice": {
    "file": "mice.png",
    "tags": [],

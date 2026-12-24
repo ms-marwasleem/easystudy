@@ -242,8 +242,8 @@ html[data-view="welcome"] body{background:var(--pbg)}
 .acctpage .coinbig .lab{font-size:var(--fs-1p1rem);font-weight:700;color:var(--pm);-webkit-text-stroke:0;font-family:var(--f-ui)}
 .cr-tot{gap:.6rem}
 /* the page title bar and the login page keep clear of the notch / Dynamic Island (viewport-fit=cover) */
-.ac-top{padding-top:calc(.8rem + env(safe-area-inset-top,0px))}
-#welcome{padding-top:max(calc(1.2rem + env(safe-area-inset-top,0px)),4vh)}
+.ac-top{padding-top:calc(.8rem + var(--sa-t))}
+#welcome{padding-top:max(calc(1.2rem + var(--sa-t)),4vh)}
 
 /* ---- «إضافة مدرسة» popup (Ahmed 2026-12-09): a parent popup = the professional white card, form inputs like the account pages, small flat close button ---- */
 .offback .wl-form{gap:.8rem;text-align:start}

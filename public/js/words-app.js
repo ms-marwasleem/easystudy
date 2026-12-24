@@ -1,4 +1,4 @@
-const EW_BUILD='b53d2d8631';
+const EW_BUILD='862f114e4d';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -1778,7 +1778,8 @@ function syRestore(me){
 // send this device's children (name, grade, curriculum) to the server
 function syPushKids(){ if(!sySession()) return; kids().forEach(k=>syCall('/kids/'+k.id,{name:k.name,grade:k.grade,curr:k.curr},'PUT')); }
 // send the active child's progress (stars, map place, opened lessons, words); unlocks / free picks go through js/coins.js
-function syPushProgress(){ const k=kidNow(); if(!k||!sySession()) return; if(typeof kidTerm==='function'&&kidTerm(k)==='t2') return;   // Term 2 progress stays on the device until the server keeps a progress set per term (it would overwrite the Term 1 progress there) const P={}, at=Date.now();
+function syPushProgress(){ const k=kidNow(); if(!k||!sySession()) return; if(typeof kidTerm==='function'&&kidTerm(k)==='t2') return;   // Term 2 progress stays on the device until the server keeps a progress set per term (it would overwrite the Term 1 progress there)
+  const P={}, at=Date.now();   // (never put code after a // comment on the same line: that is what made sign-out stop in 2026-12-24)
   ['zoom-stars','zoom-opened','zoom-last','zoom-vocab'].forEach(x=>{ const v=localStorage.getItem(x); if(v!=null) P[x]=v; });
   const key=JSON.stringify(P); if(SY.lastProg===key) return; SY.lastProg=key;
   syCall('/kids/'+k.id+'/progress',{progress:P,at},'PUT').then(r=>{ if(r&&r.j.ok) wlSet('es.progAt.'+k.id,at); else SY.lastProg=null; }); }
@@ -1813,8 +1814,9 @@ async function syMenuButtons(p,close){
   const b=el('button','arow wl-acct',`<i>${ACH.out}</i><b>تسجيل الخروج</b><s></s>`);
   list.append(b);
   b.addEventListener('click',async()=>{ close(); if(!confirm('تسجيل الخروج من الجهاز ده؟')) return;
-    const s=sySession(); if(s){ syPushProgress(); await syCall('/auth/signout',{}); syForget(); }
-    ['es.account','es.kids','es.kid'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); location.reload(); });
+    try{ const s=sySession(); if(s){ try{ syPushProgress(); }catch(e){} await syCall('/auth/signout',{}); } }catch(e){}   // whatever fails above, the device still signs out below
+    try{ syForget(); }catch(e){}
+    ['es.account','es.kids','es.kid','es.session'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); location.reload(); });
 }
 
 // a link opened while already signed in: tell the server (a fresh one-off pending referral for this parent), then forget it on this device
