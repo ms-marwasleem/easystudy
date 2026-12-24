@@ -13,16 +13,25 @@
     try{ if(screen.orientation&&typeof screen.orientation.angle==='number') return screen.orientation.angle; }catch(e){}
     return typeof window.orientation==='number'?window.orientation:90;
   };
+  // THE FRAME MUST REACH THE REAL SCREEN EDGES (2026-12-24, Ahmed, 2nd report: an orange strip ~60pt under the map / every page in the installed iPhone app, shell colour showing under the app).
+  // On the installed iOS app innerHeight / 100% can be SHORTER than the screen, so the frame (sized from them) stopped above the bottom. Only in the installed app (standalone) the frame takes the biggest of
+  // innerHeight, the large viewport (100lvh/100lvw probe) and the real screen side, if that is at most 120px more (a windowed iPad is never stretched). Guard: tools/check/safe_area_check.js (screen taller than viewport).
+  var stand=false; try{ stand=window.navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches; }catch(e){}
+  var pr=document.createElement('div'); pr.style.cssText='position:fixed;left:0;top:0;width:100lvw;height:100lvh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr);
+  var reach=function(cur,probe,real){ if(!stand) return cur; var best=cur; [probe,real].forEach(function(v){ if(v>best&&v-cur<=120) best=v; }); return best; };
   var layout=function(){
     var W=innerWidth,H=innerHeight,cs=getComputedStyle(p),s=f.style;
+    var lg=Math.max(screen.width||0,screen.height||0),sm=Math.min(screen.width||0,screen.height||0),portrait=W<=H;
+    var H0=H; if(portrait){ H=reach(H,pr.offsetHeight,lg); } else { H=reach(H,pr.offsetHeight,sm); W=reach(W,pr.offsetWidth,lg); }
+    window.__rotBox=[W,H];
     var t=parseFloat(cs.paddingTop)||0,r=parseFloat(cs.paddingRight)||0,b=parseFloat(cs.paddingBottom)||0,l=parseFloat(cs.paddingLeft)||0;
     var vv=window.visualViewport,kb=0;
-    if(vv){ kb=Math.max(0,H-vv.height-vv.offsetTop); if(kb<100) kb=0; }
+    if(vv){ kb=Math.max(0,H0-vv.height-vv.offsetTop); if(kb<100) kb=0; }
     var bb=kb?0:b, sa;   // keyboard open: the home bar is under it, no bottom inset
     // THE FRAME ALWAYS COVERS THE WHOLE SCREEN (2026-12-24, Ahmed: a strip of another colour under the app): the safe areas are NOT left around the frame any more (the plain shell colour showed there);
     // the shell hands the 4 device insets, turned to the frame's own sides, to the app (window.__setSA -> --sa-t/-r/-b/-l in theme.css) and the app keeps its content clear of them while its background reaches the edges.
-    if(W<=H){
-      s.left='0px';s.top='0px';s.width='100%';s.height=kb?(H-kb)+'px':'100%';s.transform='none'; sa=[t,r,bb,l];
+    if(portrait){
+      s.left='0px';s.top='0px';s.width='100%';s.height=(H-kb)+'px';s.transform='none'; sa=[t,r,bb,l];
     }else{
       var fw=H-kb, a=angle();
       s.left='0px';s.top='0px';s.width=fw+'px';s.height=W+'px';

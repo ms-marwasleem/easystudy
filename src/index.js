@@ -38,6 +38,8 @@ async function migrate(env) {
     "CREATE UNIQUE INDEX IF NOT EXISTS track_install_dev ON track_ev(app, dev) WHERE kind='install'",
     // app or website (2026-12-23): per device and app, the last time it was opened from the Home Screen (sa_at, standalone) and in a browser tab (web_at); parent_id filled when a parent is signed in there
     "CREATE TABLE IF NOT EXISTS open_use (app TEXT NOT NULL, dev TEXT NOT NULL, parent_id TEXT NOT NULL DEFAULT '', sa_at INTEGER NOT NULL DEFAULT 0, web_at INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(app, dev))",
+    "CREATE INDEX IF NOT EXISTS track_ev_parent ON track_ev(parent_id, kind)",
+    "CREATE INDEX IF NOT EXISTS open_use_parent ON open_use(parent_id, app)",
     "CREATE TABLE IF NOT EXISTS track_lessons (parent_id TEXT NOT NULL, app TEXT NOT NULL, lesson TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(parent_id, app, lesson))",
     "CREATE TABLE IF NOT EXISTS kid_alias (old_id TEXT PRIMARY KEY, child_id TEXT NOT NULL)",
     // which app each account signed in from (2026-12-03): one row per account and app; src 'tracked' = seen by that app's Worker, 'inferred' = guessed once from older data (credits events / progress)
@@ -724,11 +726,17 @@ async function adminAccounts(env, url) {
   const rows = (await env.DB.prepare(`SELECT p.id,p.email,p.name,p.phone,p.curr,p.ref_by,p.${BAL(env)} AS bal,p.bal AS bal_study,p.bal_w AS bal_words,p.blocked,p.created,p.last_seen,p.notify,p.src,
       (SELECT first_at FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_first, (SELECT last_at FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_last, (SELECT src FROM app_use u WHERE u.parent_id=p.id AND u.app='study') s_src,
       (SELECT first_at FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_first, (SELECT last_at FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_last, (SELECT src FROM app_use u WHERE u.parent_id=p.id AND u.app='words') w_src,
-      (SELECT MAX(sa_at) FROM open_use o WHERE o.parent_id=p.id AND o.app='${appOf(env)}') dv_sa, (SELECT MAX(web_at) FROM open_use o WHERE o.parent_id=p.id AND o.app='${appOf(env)}') dv_web, (SELECT COUNT(*) FROM track_ev e WHERE e.parent_id=p.id AND e.kind='install' AND e.app='${appOf(env)}') dv_inst,
       (SELECT COUNT(*) FROM parents r WHERE r.ref_by=p.id) referred,
       (SELECT COUNT(*) FROM coin_events e WHERE e.parent_id=p.id AND e.kind='referral' AND e.app='${appOf(env)}') referred_paid
     FROM parents p WHERE p.created>=? AND (?='' OR p.email LIKE ? OR p.name LIKE ? OR p.phone LIKE ?) ORDER BY p.created DESC LIMIT ?`)
     .bind(since, q, '%' + q + '%', '%' + q + '%', '%' + q + '%', lim).all()).results;
+  // app / website columns (2026-12-24): two grouped queries instead of per-row sub-selects, and in their own try: if they ever fail the users list still loads (just without that column)
+  try {
+    const A_ = appOf(env), ou = {}, ins = {};
+    for (const r of (await env.DB.prepare("SELECT parent_id, MAX(sa_at) sa, MAX(web_at) wb FROM open_use WHERE app=? AND parent_id<>'' GROUP BY parent_id").bind(A_).all()).results) ou[r.parent_id] = r;
+    for (const r of (await env.DB.prepare("SELECT parent_id, COUNT(*) n FROM track_ev WHERE app=? AND kind='install' AND parent_id<>'' GROUP BY parent_id").bind(A_).all()).results) ins[r.parent_id] = r.n;
+    for (const r of rows) { const o = ou[r.id] || {}; r.dv_sa = o.sa || 0; r.dv_web = o.wb || 0; r.dv_inst = ins[r.id] || 0; }
+  } catch (e) { console.error('accounts device-use', e); }
   const kids = rows.length ? (await env.DB.prepare(`SELECT id,parent_id,name,grade,created,curr,sgrant FROM children WHERE deleted=0 AND parent_id IN (${rows.map(() => '?').join(',')}) ORDER BY created`).bind(...rows.map(r => r.id)).all()).results : [];
   const pj = s => { try { return JSON.parse(s); } catch (e) { return {}; } };
   return J({ ok: true, accounts: rows.map(r => ({ ...r, dev_use: useState(r.dv_sa, r.dv_web, r.dv_inst, now() - 30 * 864e5), dev_last: Math.max(r.dv_sa || 0, r.dv_web || 0), curr: pj(r.curr), created: new Date(r.created).toISOString(), last_seen: new Date(r.last_seen).toISOString(),
@@ -747,9 +755,15 @@ async function adminStats(env) {
   const tracked = (await one("SELECT COUNT(DISTINCT parent_id) n FROM app_use WHERE src='tracked'")).n;
   // app or website (2026-12-23): accounts and devices by how they open this app (same rule as devUse() in the dashboard: standalone within 30 days = app; had the app but not for 30 days = probably removed; browser only = website)
   const cut = now() - 30 * 864e5, A_ = appOf(env), du = { app: 0, gone: 0, web: 0, unknown: 0 };
-  for (const r of (await env.DB.prepare("SELECT (SELECT MAX(sa_at) FROM open_use o WHERE o.parent_id=p.id AND o.app=?) sa, (SELECT MAX(web_at) FROM open_use o WHERE o.parent_id=p.id AND o.app=?) wb, (SELECT COUNT(*) FROM track_ev e WHERE e.parent_id=p.id AND e.kind='install' AND e.app=?) inst FROM parents p").bind(A_, A_, A_).all()).results) du[useState(r.sa, r.wb, r.inst, cut)]++;
-  const dd = await one("SELECT SUM(sa_at>=?) app, SUM(sa_at>0 AND sa_at<?) gone, SUM(sa_at=0 AND web_at>0) web FROM open_use WHERE app=?", cut, cut, A_);
-  const devUse = { parents: du, devices: { app: dd.app || 0, gone: dd.gone || 0, web: dd.web || 0 } };
+  let devUse = { parents: du, devices: { app: 0, gone: 0, web: 0 } };
+  try {   // grouped queries, own try: a failure here only empties the app/website numbers, never the whole statistics page
+    const ou = {}, ins = {};
+    for (const r of (await env.DB.prepare("SELECT parent_id, MAX(sa_at) sa, MAX(web_at) wb FROM open_use WHERE app=? AND parent_id<>'' GROUP BY parent_id").bind(A_).all()).results) ou[r.parent_id] = r;
+    for (const r of (await env.DB.prepare("SELECT parent_id, COUNT(*) n FROM track_ev WHERE app=? AND kind='install' AND parent_id<>'' GROUP BY parent_id").bind(A_).all()).results) ins[r.parent_id] = r.n;
+    for (const r of (await env.DB.prepare("SELECT id FROM parents").all()).results) { const o = ou[r.id] || {}; du[useState(o.sa, o.wb, ins[r.id], cut)]++; }
+    const dd = await one("SELECT SUM(sa_at>=?) app, SUM(sa_at>0 AND sa_at<?) gone, SUM(sa_at=0 AND web_at>0) web FROM open_use WHERE app=?", cut, cut, A_);
+    devUse = { parents: du, devices: { app: dd.app || 0, gone: dd.gone || 0, web: dd.web || 0 } };
+  } catch (e) { console.error('stats device-use', e); }
   return J({ ok: true, totals: { parents: parents.n, week: week.n, kids: kids.n, active7: active.n }, appUse: { ...au, tracked }, devUse, byDay: byDay.results, promoUses,
     hist: hist.results.map(h => ({ k: h.kind, n: h.amount, at: h.at, parent: h.name, pid: h.parent_id, email: h.email, phone: h.phone, bal: h.bal, ...(h.kid ? { kid: h.kid } : {}), ...(h.kind === 'share' ? { t: h.ref } : h.ref ? { id: h.ref } : {}) })) });
 }
@@ -1241,6 +1255,6 @@ export default {
       if (path === '/api/promo' && m === 'POST') return await promo(req, env, p, ip);
       if (path === '/api/school-code' && m === 'POST') return await promo(req, env, p, ip, true);   // the app's school-code popup {child, code}: same answers as /api/promo but ONLY school codes; error 'wrong-school' = the code belongs to another school
       return ERR('not-found', 404);
-    } catch (e) { console.error(e); return ERR('server', 500); }
+    } catch (e) { console.error(e); return ERR('server', 500, path.startsWith('/api/admin/') ? { detail: String(e && e.message || e).slice(0, 200) } : undefined); }
   },
 };

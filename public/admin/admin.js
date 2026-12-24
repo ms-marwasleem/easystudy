@@ -48,7 +48,7 @@ async function boot(){
   if(S.api){ const [ac,st]=await Promise.all([api('/admin/accounts'),api('/admin/stats')]); if(ac&&ac.accounts){ SRV.accounts=ac.accounts; drawUsers(); loadSubs(); } if(st&&st.hist){ SRV.stats=st; drawStats(); }
     if(st&&st.promoUses){ SRV.promoUses=st.promoUses; drawPromos(); }
     apState(); loadReports(); loadTrack().then(()=>drawUsers());
-    if(!ac&&!LOCKED) $('#where').textContent='المستخدمين والإحصائيات مش ظاهرين دلوقتي. اتأكدي من الإنترنت وكلمة السر.'; }
+    if(!ac&&!LOCKED) $('#where').textContent='المستخدمين والإحصائيات مش ظاهرين دلوقتي. اتأكدي من الإنترنت وكلمة السر.'+admErr(); }
 }
 
 
@@ -269,7 +269,8 @@ const fmt=t=>{ try{ return new Date(t).toLocaleString('en-GB',{dateStyle:'medium
 // with a server (settings "api"): the real lists come from GET api/admin/accounts and api/admin/stats (same shapes as the local ones below)
 const tokGet=()=>{ try{ return localStorage.getItem('es.adminToken')||''; }catch(e){ return ''; } };
 const hdr=()=>{ const t=tokGet(), h={'Content-Type':'application/json'}; if(t) h.Authorization='Bearer '+t; return h; }; // no-domain admin: ADMIN_TOKEN as Bearer
-const api=(path,body)=>S.api?fetch(S.api+AQ(path)+(body?'':(AQ(path).includes('?')?'&':'?')+'_='+Date.now()),{method:body?'PUT':'GET',cache:'no-store',credentials:'include',headers:hdr(),body:body?JSON.stringify(body):undefined}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+const api=(path,body)=>S.api?fetch(S.api+AQ(path)+(body?'':(AQ(path).includes('?')?'&':'?')+'_='+Date.now()),{method:body?'PUT':'GET',cache:'no-store',credentials:'include',headers:hdr(),body:body?JSON.stringify(body):undefined}).then(async r=>{ if(r.ok) return r.json(); const j=await r.json().catch(()=>({})); ADM_ERR.push(path+' → '+r.status+(j.error?' '+j.error:'')+(j.detail?' ('+j.detail+')':'')); return null; }).catch(e=>{ ADM_ERR.push(path+' → '+(e&&e.message||'no answer')); return null; }):Promise.resolve(null);   // 2026-12-24: the reason a call failed is kept and shown under the message
+const ADM_ERR=[], admErr=()=>ADM_ERR.length?' [التفاصيل: '+[...new Set(ADM_ERR)].slice(-3).join(' | ')+']':'';
 let SRV={subs:null,accounts:null,stats:null,promoUses:null,reports:null};
 function accounts(){ if(SRV.accounts) return SRV.accounts; const a=lsGet('es.account',null); if(!a) return []; return [{...a,kids:lsGet('es.kids',[])}]; }
 const subRow=(kid,t)=>(SRV.subs||[]).find(x=>x.child===kid&&x.term.split(':')[1]===t);
@@ -291,7 +292,7 @@ const hasKF=()=>UF.kid||UF.kdate||UD.kdate.from||UD.kdate.to||UF.sub||UD.sdate.f
 function trkNote(a){ const t=SRV.track&&SRV.track.accounts&&SRV.track.accounts[a.id]||{}, src=a.src||t.src||''; if(!src&&!t.lessons&&!t.shares) return '';
   return `<small class="u-trk" dir="auto">${src?'المصدر: '+esc(src):''}${t.first?'<br>أول درس: '+fmtD(t.first):''}${t.lessons?'<br>دروس: '+ar(t.lessons):''}${t.shares?'<br>مشاركات: '+ar(t.shares):''}</small>`; }
 function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, all=nrm($('#u-q').value);
-  $('#u-where').textContent=srv?'اكتبي في أي خانة وهتتحفظ على طول.':'قائمة المستخدمين مش ظاهرة دلوقتي. اتأكدي من الإنترنت وكلمة السر وافتحي الصفحة تاني.';
+  $('#u-where').textContent=srv?'اكتبي في أي خانة وهتتحفظ على طول.':'قائمة المستخدمين مش ظاهرة دلوقتي. اتأكدي من الإنترنت وكلمة السر وافتحي الصفحة تاني.'+admErr();
   const rows=A.map((a,i)=>({a,idx:i+1,kids:(a.kids||[]).map(k=>({k,sub:TERMS.map(x=>x[0]).flatMap(t=>[t,t+'m']).map(t=>{ const r=subRow(k.id,t); return {t,r,st:subState(r)}; })}))}));
   const L=rows.filter(o=>{ const a=o.a;
     if(UF.num&&!nrm(o.idx).includes(UF.num)) return false; if(UF.email&&!nrm(mailOf(a)).includes(UF.email)) return false; if(UF.phone&&!nrm(a.phone).includes(UF.phone)) return false; if(!inRange(a.created,'date')) return false; if(UF.dev&&(a.dev_use||'unknown')!==UF.dev) return false; if(UF.app){ const s=!!a.s_last, w=!!a.w_last; if(UF.app==='study'&&!(s&&!w)) return false; if(UF.app==='words'&&!(w&&!s)) return false; if(UF.app==='both'&&!(s&&w)) return false; if(UF.app==='none'&&(s||w)) return false; }
