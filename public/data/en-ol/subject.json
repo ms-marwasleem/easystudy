@@ -30,8 +30,7 @@
      "file": "data/en-ol/exams/models/exam.json",
      "only": [
       0
-     ],
-     "book": "booklet"
+     ]
     },
     {
      "id": "olmodel2",
@@ -40,8 +39,7 @@
      "file": "data/en-ol/exams/models/exam.json",
      "only": [
       1
-     ],
-     "book": "booklet"
+     ]
     },
     {
      "id": "olmodel3",
@@ -50,8 +48,7 @@
      "file": "data/en-ol/exams/models/exam.json",
      "only": [
       2
-     ],
-     "book": "booklet"
+     ]
     },
     {
      "id": "olmodel4",
@@ -60,8 +57,37 @@
      "file": "data/en-ol/exams/models/exam.json",
      "only": [
       3
-     ],
-     "book": "booklet"
+     ]
+    },
+    {
+     "id": "revfinalm1",
+     "title": "Model 5",
+     "label": "Model 5",
+     "file": "data/en-ol/exams/revfinal/m1.json"
+    },
+    {
+     "id": "revfinalm2",
+     "title": "Model 6",
+     "label": "Model 6",
+     "file": "data/en-ol/exams/revfinal/m2.json"
+    },
+    {
+     "id": "revfinalm3",
+     "title": "Model 7",
+     "label": "Model 7",
+     "file": "data/en-ol/exams/revfinal/m3.json"
+    },
+    {
+     "id": "revfinalm4",
+     "title": "Model 8",
+     "label": "Model 8",
+     "file": "data/en-ol/exams/revfinal/m4.json"
+    },
+    {
+     "id": "revfinalm5",
+     "title": "Model 9",
+     "label": "Model 9",
+     "file": "data/en-ol/exams/revfinal/m5.json"
     }
    ]
   }
@@ -802,38 +828,6 @@
    },
    "tabs": [
     "booklet"
-   ],
-   "exams": [
-    {
-     "id": "revfinalm1",
-     "title": "Model 5",
-     "label": "Model 5",
-     "file": "data/en-ol/exams/revfinal/m1.json"
-    },
-    {
-     "id": "revfinalm2",
-     "title": "Model 6",
-     "label": "Model 6",
-     "file": "data/en-ol/exams/revfinal/m2.json"
-    },
-    {
-     "id": "revfinalm3",
-     "title": "Model 7",
-     "label": "Model 7",
-     "file": "data/en-ol/exams/revfinal/m3.json"
-    },
-    {
-     "id": "revfinalm4",
-     "title": "Model 8",
-     "label": "Model 8",
-     "file": "data/en-ol/exams/revfinal/m4.json"
-    },
-    {
-     "id": "revfinalm5",
-     "title": "Model 9",
-     "label": "Model 9",
-     "file": "data/en-ol/exams/revfinal/m5.json"
-    }
    ]
   }
  ],
