@@ -13,4 +13,4 @@ async function ewStart(){
   setTimeout(()=>{ document.documentElement.classList.remove('ldfirst'); document.documentElement.classList.add('ldlive'); try{ localStorage.setItem('es.seen','1'); }catch(e){} },400);   // from now on the logo + bar are for in-app waits only
 }
 ewStart();
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(swKick).catch(()=>{});   // keeps the app on the device (and the bell works): same file as the curriculum app
+esSwStart();   // keeps the app on the device (and the bell works): same file as the curriculum app

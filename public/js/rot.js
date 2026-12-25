@@ -4,7 +4,7 @@
 (function(){
   var f=document.getElementById('rotf'), p=document.getElementById('rotp');
   var words=false, u=location.href.replace(/[^\/]*$/,'')+'index.html';
-  try{ var q=new URLSearchParams(location.search).get('u'); if(q){ var x=new URL(q,location.href); if(x.origin===location.origin&&!/rot\.html$/.test(x.pathname)) u=x.href; } }catch(e){}
+  try{ var q=new URLSearchParams(location.search).get('u'); if(q){ var x=new URL(q,location.href); if(x.origin===location.origin&&!/rot(-words)?\.html$/.test(x.pathname)) u=x.href; } }catch(e){}
   words=/words\.html/.test(u)||/easywords/i.test(location.hostname);
   var bg=words?'#69b8f0':'#FFA926';   // the app's own html background (index.html / words.html)
   document.documentElement.style.background=bg; document.body.style.background=bg; f.style.background=bg;

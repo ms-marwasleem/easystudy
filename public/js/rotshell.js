@@ -5,7 +5,7 @@
    Inside the frame the app sees a real portrait screen: every layout rule, unit, query and drag/touch coordinate is exactly the portrait one.
    This file does three small things:
    - computer / laptop (mouse, hover) or any frame that is not ours: nothing.
-   - phone/tablet (touch only), ALWAYS (portrait too; Ahmed 2026-12-23): goes to rot.html?u=<this address> at start, so turning the device never reloads or re-lays out the app (before, a turn to landscape showed the landscape layout, reloaded, then laid out again); the shell only changes the frame's size/turn.
+   - phone/tablet (touch only) in landscape at start, or turned to landscape while the app runs: goes to rot.html (rot-words.html for Easy Words)?u=<this address>. PORTRAIT opens the page directly (Ahmed 2026-12-25: the always-on shell of 12-23 left a strip under the installed app and made the icon wrong; every install detail must stay in the page that iOS reads).
    - inside the turned frame (window.name es-rot): window.visualViewport becomes a still one, because the shell owns the keyboard (it shrinks the frame to the part above the keyboard); and window.__setSA receives the safe areas (the frame now covers the WHOLE screen, so its background reaches the screen edges).
    Guard: tools/check/rot_check.js. Rule: app/docs/RULES.md "Portrait only". */
 (function(){
@@ -22,6 +22,10 @@
     if(navigator.webdriver&&!window.__shellTest) return;   // the automatic checks (tools/check) drive a touch page directly; only rot_check.js sets __shellTest
     if(!matchMedia('(pointer:coarse) and (hover:none)').matches) return;
     var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
-    location.replace(base+'rot.html?u='+encodeURIComponent(location.href));
+    var land=function(){return innerWidth>innerHeight};
+    var shell=function(){ location.replace(base+((/\/words(\.html)?$/.test(location.pathname)||/easywords/i.test(location.hostname))?'rot-words.html':'rot.html')+'?u='+encodeURIComponent(location.href)); };   // one static shell file per app (icon/name must be in the page itself)
+    if(land()){ shell(); return; }   // PORTRAIT (the normal case) opens the app page DIRECTLY, as it always did: the shell frame was what left a strip under the installed app (Ahmed 2026-12-25)
+    var go=function(){ setTimeout(function(){ if(land()) shell(); },250); };   // turned to landscape: reopen inside the shell
+    addEventListener('orientationchange',go); addEventListener('resize',go);
   }catch(e){}
 })();

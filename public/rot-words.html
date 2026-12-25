@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><meta name=theme-color content="#62aef2"><title>EasyWords</title>
+<link rel="manifest" href="words.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="words-icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="words-icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EasyWords"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!-- STATIC on purpose (Ahmed 2026-12-25): iOS reads the Home Screen icon/name from the page as it is loaded; when they were added by a script (before) the icon came out small with a big white frame. One shell file per app (rot.html = EasyStudy, rot-words.html = EasyWords); never add these with JS. Guard: tools/check/rot_check.js -->
+<!-- The turning shell: holds the app in a portrait-sized frame turned to the device (portrait always). Opened by js/rotshell.js; logic in js/rot.js. -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#FFA926;overscroll-behavior:none}
+#rotf{position:fixed;left:0;top:0;width:100%;height:100%;border:0;display:block;transform-origin:0 0}
+#rotp{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}</style></head>
+<body><div id=rotp></div><iframe id=rotf name=es-rot allow="autoplay;fullscreen;microphone;camera" title="app"></iframe><script src="js/rot.js"></script></body></html>

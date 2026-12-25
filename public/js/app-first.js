@@ -1,4 +1,4 @@
-const APP_BUILD='1737b372eb';
+const APP_BUILD='a4e3defbfb';
 /* MADE BY tools/build-app.py from the files named below. Do not edit here: edit those files, then run the script again. */
 /* ===== js/core.js ===== */
 // Arabic-Indic (٠-٩) and Eastern Persian (۰-۹) digits typed anywhere count as Western digits: one helper, applied to every text box before any answer check
@@ -698,6 +698,14 @@ function dlBar(d){ try{ let done=false; try{ done=localStorage.getItem('es.dl')=
     b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:80;height:5px;background:rgba(40,24,10,.35);pointer-events:none';   // a thin line on the very bottom edge: covers no button, tab or content (Ahmed 2026-12-17)
     b.innerHTML='<div class="dlt" style="position:absolute;left:6px;bottom:7px;padding:1px 8px;border-radius:99px;background:rgba(40,24,10,.7);color:#fff;font:700 .62rem/1.4 system-ui,sans-serif;direction:rtl;white-space:nowrap"></div><i style="display:block;height:100%;width:0;background:#FFCB2E;transition:width .3s"></i>'; document.body.appendChild(b); }
   b.firstChild.textContent=(d.phase==='wait'?'مستني الإنترنت لإكمال تجهيز التطبيق ':'جاري تجهيز التطبيق للعمل بدون إنترنت ')+pct+'%'; b.querySelector('i').style.width=pct+'%'; }catch(e){} }
+// OFFLINE ONLY IN THE INSTALLED APP (Ahmed 2026-12-25): sw.js (offline copy, sounds/pictures on the device, background sync) is registered ONLY when the page runs as the Home Screen / installed app.
+// In a normal browser tab nothing is kept on the device and an old copy left by an earlier version is removed once. (esInstalled also tells the shell frame: rotshell.js copies navigator.standalone into the frame.)
+function esInstalled(){ try{ return navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches); }catch(e){ return false; } }
+function esSwStart(){ try{
+  if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol)) return;
+  if(esInstalled()){ navigator.serviceWorker.register('sw.js').then(swKick).catch(()=>{}); return; }
+  navigator.serviceWorker.getRegistrations().then(r=>{ if(!r.length) return; return Promise.all(r.map(x=>x.unregister())).then(()=>{ try{ if(window.caches) caches.keys().then(k=>k.forEach(n=>caches.delete(n))); indexedDB.deleteDatabase('es-data'); indexedDB.deleteDatabase('es-shell'); localStorage.removeItem('es.dl'); localStorage.removeItem('es.dlp'); }catch(e){} }); }).catch(()=>{});
+}catch(e){} }
 function swKick(reg){ try{ if(reg.sync) reg.sync.register('es-sync').catch(()=>{}); if(reg.periodicSync) reg.periodicSync.register('es-update',{minInterval:6*3600*1000}).catch(()=>{}); }catch(e){}
   setTimeout(()=>{ try{ const c=navigator.serviceWorker.controller||reg.active; swNeed(); if(c) c.postMessage('sync'); }catch(e){} },3000);   // not while the app is opening: the page's own files go first
   // a long download goes on in the background: while it is not finished, the page reminds sw.js every 20 s (a phone may stop it when idle)
@@ -1285,7 +1293,7 @@ const PUT={
 const puT=()=>PUT.ar;   // the home page has no subject language yet: Egyptian Arabic (parents)
 const puIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const puStandalone=()=>navigator.standalone===true||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
-const puCan=()=>!!API()&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&(puIOS()?true:('PushManager' in window&&'Notification' in window));
+const puCan=()=>!!API()&&'serviceWorker' in navigator&&esInstalled()&&/^https?:/.test(location.protocol)&&(puIOS()?true:('PushManager' in window&&'Notification' in window));
 const puKey=k=>{ const p='='.repeat((4-k.length%4)%4), r=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r,c=>c.charCodeAt(0)); };
 async function puReg(){ return navigator.serviceWorker.ready; }
 async function puCurrent(){ try{ if(!('PushManager' in window)) return null; return await (await puReg()).pushManager.getSubscription(); }catch(e){ return null; } }
@@ -2240,7 +2248,7 @@ async function start(){
   setTimeout(()=>{ const n=$('#splashName'); if(n) n.remove(); $('#loadingText').hidden=false; document.documentElement.classList.remove('ldfirst'); document.documentElement.classList.add('ldlive'); try{ localStorage.setItem('es.seen','1'); }catch(e){} },400);   // from now on the logo + bar are for in-app waits only   // the app name shows on the first screen only; later loads say Loading...
 }
 // sw.js keeps the app, lessons, sounds and pictures on the device (later opens are instant) and shows library pictures that replaced shipped ones
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(swKick).catch(()=>{});
+esSwStart();
 start();
 window.__app={award,levelUp,openLesson:m=>openLesson(m),openMap:()=>openMap(),vTeach:()=>vTeach(),vWrite:()=>vWrite(),get LESSON(){return LESSON}};
 
