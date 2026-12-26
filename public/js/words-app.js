@@ -1,4 +1,4 @@
-const EW_BUILD='70a05c9dd5';
+const EW_BUILD='63ccacf40c';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -444,7 +444,10 @@ const num=n=>isAr()?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String
 // Everything inside follows it (logical css: inline-start/end); only parts that must keep their place say direction:ltr themselves (page/question arrows, the lesson road).
 function subjDir(){ const ar=isAr(); ['map','lesson','exam','ctest'].forEach(s=>{ const e=$('#'+s); if(!e) return; e.dir='ltr'; e.lang=ar?'ar':'en'; e.classList.toggle('ar',ar); }); }   // (#ctest = the custom test builder, Easy Study only)
 function setLook(t){ const sj=(typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; const k=(t==='booklet'||t==='workbook')?'booklet':'school'; const v=sj?sj+'-'+k:''; if(v) document.documentElement.dataset.look=v; else delete document.documentElement.dataset.look; }   // book look = subject + which printed book the tab belongs to (theme.css BOOK LOOKS)
-function show(id){ if(id!=='lesson') setLook(''); stopVoice(); if(id!=='subjects') subjDir(); { const sj=(id!=='subjects'&&id!=='welcome'&&typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; [document.documentElement,document.body].forEach(e=>{ e.dataset.view=id; e.dataset.subj=sj; }); } ['welcome','subjects','map','lesson','exam','ctest'].forEach(s=>{ const e=$('#'+s); if(e) e.hidden=s!==id; }); hideHint(); if(typeof appNav==='function') appNav(id); fadeIn('#'+id); }
+/* barSync (Ahmed 2026-12-26, Easy Study): the browser/system bar colour = the colour the screen's top/bottom edge fades into (--bar-top), set as <meta theme-color>. One token, no per-device measurements. Easy Words keeps its own colour. */
+function barSync(){ try{ const R=document.documentElement; if(R.dataset.theme==='words') return; const e=document.createElement('i'); e.style.color='var(--bar-top)'; R.appendChild(e); const c=getComputedStyle(e).color.match(/[\d.]+/g).map(Number); e.remove(); const hex='#'+[0,1,2].map(i=>Math.round(c[i]).toString(16).padStart(2,'0')).join('');
+  let m=document.querySelector('meta[name=theme-color]'); if(!m){ m=document.createElement('meta'); m.name='theme-color'; document.head.appendChild(m); } if(m.content!==hex) m.content=hex; }catch(e){} }
+function show(id){ if(id!=='lesson') setLook(''); stopVoice(); if(id!=='subjects') subjDir(); { const sj=(id!=='subjects'&&id!=='welcome'&&typeof SUBJECT!=='undefined'&&SUBJECT)?SUBJECT.id:''; [document.documentElement,document.body].forEach(e=>{ e.dataset.view=id; e.dataset.subj=sj; }); } ['welcome','subjects','map','lesson','exam','ctest'].forEach(s=>{ const e=$('#'+s); if(e) e.hidden=s!==id; }); hideHint(); if(typeof appNav==='function') appNav(id); fadeIn('#'+id); barSync(); }
 $$('[data-icon]').forEach(b=>b.innerHTML=ICON[b.dataset.icon]);
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>b.dataset.go==='map'?openMap():openSubjects()));
 
@@ -1313,19 +1316,19 @@ async function puToggle(){
   try{
     const perm=await Notification.requestPermission(); if(perm!=='granted'){ puPaint(); return message('🔔','الإذن = '+perm+': الإشعارات ما اتفعلتش'); }   // asked only now, after a tap
     step='مفتاح السيرفر'; const k=await apiCall('/push/key'); if(!k||!k.key) throw new Error('السيرفر ما ردّش أو مفتاح الإشعارات مش متضبط');
-    step='تجهيز الـ service worker'; const reg=await Promise.race([puReg(),new Promise((_,no)=>setTimeout(()=>no(new Error('الـ service worker مش جاهز بعد ١٠ ثواني: اقفلي التطبيق وافتحيه تاني')),10000))]);
+    step='تجهيز الـ service worker'; const reg=await Promise.race([puReg(),new Promise((_,no)=>setTimeout(()=>no(new Error('الـ service worker مش جاهز بعد ١٠ ثواني: اقفل التطبيق وافتحه تاني')),10000))]);
     step='الاشتراك عند Apple/Google'; const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puKey(k.key)});
     step='حفظ الجهاز على السيرفر'; const r=await apiCall('/push/sub',{endpoint:s.endpoint}); if(!r||!r.ok) throw new Error('السيرفر رفض حفظ الجهاز'+(r&&r.error?' ('+r.error+')':''));
     PUSH.sub=s; try{ localStorage.setItem('es.pushEp',s.endpoint); }catch(x){} puPaint();
   }catch(e){ message('🔔',T.fail+'\n('+step+': '+String(e&&e.message||e).slice(0,100)+')'); }
 }
-/* «جرّبي إشعار على الجهاز ده» (2026-12-22): shows the REAL state step by step (permission, worker, subscription, saved on the server, what Apple/Google answer to a test push) and renews a dead subscription by itself.
+/* «جرّب إشعار على الجهاز ده» (2026-12-22): shows the REAL state step by step (permission, worker, subscription, saved on the server, what Apple/Google answer to a test push) and renews a dead subscription by itself.
    Needed because the switch could look on while the server held no device (or a device that Apple no longer accepts). Returns the lines to show. */
 async function puSelfTest(say){
   const L=[], add=t=>{ L.push(t); if(say) say(L.join('\n')); };
   try{
     if(typeof Notification==='undefined'||!('PushManager' in window)) return add('✘ الجهاز/المتصفح ده مش بيدعم الإشعارات (على الآيفون لازم من أيقونة الشاشة الرئيسية)'),L;
-    add('١) إذن الإشعارات: '+Notification.permission); if(Notification.permission!=='granted') return add('✘ الإذن مش «granted»: فعّلي المفتاح الأول'),L;
+    add('١) إذن الإشعارات: '+Notification.permission); if(Notification.permission!=='granted') return add('✘ الإذن مش «granted»: فعّل المفتاح الأول'),L;
     const k=await apiCall('/push/key'); if(!k||!k.key) return add('✘ السيرفر ما ردّش أو مفتاح الإشعارات مش متضبط عليه'),L; add('٢) السيرفر رد بمفتاح الإشعارات ✔');
     const reg=await Promise.race([puReg(),new Promise((_,no)=>setTimeout(()=>no(new Error('الـ service worker مش جاهز بعد ١٠ ثواني')),10000))]); add('٣) الـ service worker شغّال ✔');
     const want=puKey(k.key); let sub=await reg.pushManager.getSubscription();
@@ -1338,7 +1341,7 @@ async function puSelfTest(say){
     let t=await apiCall('/push/selftest',{endpoint:sub.endpoint}); if(!t) return add('✘ السيرفر ما ردّش على التجربة'),L; if(!t.keys) return add('✘ مفاتيح VAPID مش متضبطة على السيرفر'),L;
     if(!t.stored){ await save(); }
     if([400,401,403,404,410].includes(t.status)){ add('٦) '+t.host+' ردّ '+t.status+(t.text?' ('+t.text+')':'')+' → بنجدّد الاشتراك'); await fresh('رد '+t.status); if(!await save()) return add('✘ مش قادر يحفظ الجهاز الجديد'),L; t=await apiCall('/push/selftest',{endpoint:sub.endpoint})||{status:0}; }
-    if(t.status>=200&&t.status<300) add('✔ '+t.host+' قبل الإشعار (رد '+t.status+'): المفروض يظهر على الموبايل خلال ثواني. لو ما ظهرش: إعدادات الآيفون ← الإشعارات ← التطبيق، وتأكدي إن «السماح بالإشعارات» شغّال.');
+    if(t.status>=200&&t.status<300) add('✔ '+t.host+' قبل الإشعار (رد '+t.status+'): المفروض يظهر على الموبايل خلال ثواني. لو ما ظهرش: إعدادات الآيفون ← الإشعارات ← التطبيق، وتأكد إن «السماح بالإشعارات» شغّال.');
     else add('✘ '+t.host+' ردّ '+t.status+(t.text?' ('+t.text+')':'')+(t.status===0?' (مفيش رد)':''));
     puPaint();
   }catch(e){ add('✘ خطأ: '+String(e&&e.name||'')+' — '+String(e&&e.message||e).slice(0,140)); }
@@ -1400,7 +1403,7 @@ if(typeof ESET_P!=='undefined') ESET_P.then(()=>puInit()).catch(()=>{}); else pu
 /* THE NOTIFICATIONS REMINDER (Ahmed 2026-11-20, changed 2026-12-23): one calm popup (parent-account look) asks to turn notifications on, in the INSTALLED app only.
    It first shows after sign-up, then AGAIN every 3 days counted from the LAST TIME THE POPUP WAS SHOWN (es.pushAskedAt), not from the last app open: a parent who opens after 5 days sees it at once, and the 3 days restart.
    It stops for good once notifications are on (permission granted + this device subscribed), and is never shown in a browser tab, when the browser blocked notifications, on the welcome / sign-up screens, or over a lesson (only on the subjects page).
-   Both buttons just close it (the next one comes 3 days later); closing with X / outside counts too. Wording: Easy Study speaks to a woman (فعّلي), Easy Words to a man (فعّل). */
+   Both buttons just close it (the next one comes 3 days later); closing with X / outside counts too. Wording: both apps speak to a man (فعّل). */
 const PU_EVERY=3*864e5;
 async function puAsk(force){
   try{
@@ -1411,7 +1414,7 @@ async function puAsk(force){
     if(document.hidden||!wlGet('es.kid',0)) return;   // not signed up yet
     const sj=$('#subjects'); if(!sj||sj.hidden||getComputedStyle(sj).display==='none'||$('.overlay:not([hidden])')) return;   // only on the subjects page, never over another popup
     wlSet('es.pushAskedAt',Date.now());
-    const man=document.documentElement.dataset.theme==='words', en=man?'فعّل':'فعّلي';
+    const man=document.documentElement.dataset.theme==='words', en='فعّل';
     const done=()=>{ coinClose(); };
     coinPopPro(`<div class="pu-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></svg></div>
       <h2 class="outline">${en} الإشعارات</h2><p class="msg-text">${en} الإشعارات لتصلك الدروس الجديدة والمراجعات والاختبارات والعروض</p>
@@ -1627,7 +1630,7 @@ function kidDeleteAsk(id){ const k=kids().find(x=>x.id===id); if(!k||typeof coin
     $('[data-no]',p).addEventListener('click',()=>coinClose());
     const yes=$('[data-yes]',p), er=$('.kd-err',p); yes.addEventListener('click',async()=>{ yes.disabled=true; er.hidden=true;
       const s=typeof sySession==='function'&&sySession();
-      if(s&&s.token){ const r=await syCall('/kids/'+id,null,'DELETE'); if(!r||!r.j.ok){ er.textContent=r?'ما اتحذفش، جرب تاني':'مفيش اتصال بالإنترنت، جرب تاني'; er.hidden=false; yes.disabled=false; return; } }
+      if(s&&s.token){ const r=await syCall('/kids/'+id,null,'DELETE'); if(!r||!r.j.ok){ er.textContent=r?'ما اتحذفش، جرّب تاني':'مفيش اتصال بالإنترنت، جرّب تاني'; er.hidden=false; yes.disabled=false; return; } }
       kidDeleted(id); }); }); }
 // take the student off this device (also used when the server says another device already deleted it)
 function kidDeleted(id){ const cur=kidNow(), was=cur&&cur.id===id, K=kids().filter(x=>x.id!==id);
@@ -1838,7 +1841,7 @@ setTimeout(()=>{ const c=typeof refCode==='function'?refCode():null; if(c&&sySes
    Records live in es.subs = {childId:{"p1:t1":{st,at,trial,until,price,ref,seen}}}: st = pending | active | rejected | closed; trial = ms the 24 h run to.
    With the server (settings "api") the server is the truth: GET /subs fills es.subs, POST /subs sends the receipt (server/src/index.js subs). */
 const SUBT_ALL=[['t1','الترم الأول'],['t2','الترم التاني'],['t1m','اشتراك شهري'],['t2m','اشتراك شهري']], SUBT=SUBT_ALL.filter(x=>x[0]==='t1'||x[0]==='t1m');   /* 't1m' = the MONTHLY plan of term 1 (Ahmed 2026-12-08): own price in the dashboard (prices['p1:t1m']), opens 30 days, never past 31 Aug */
-const subIsMonth=t=>/m$/.test(String(t||''));   // الترم التاني مخفي لحد ما يتبني (ضيفي 't2' في الفلتر يرجع)
+const subIsMonth=t=>/m$/.test(String(t||''));   // الترم التاني مخفي لحد ما يتبني (ضيف 't2' في الفلتر يرجع)
 const subKey=(k,t)=>(k&&k.grade||'p1')+':'+t;
 const subTermNow=()=>/2/.test((typeof COURSE!=='undefined'&&COURSE&&COURSE.term)||'')?'t2':'t1';   // (COURSE is a top-level let: it is not on window, so the old window.COURSE test was always Term 1)   // the term this app's lessons belong to
 const subAll=()=>cGet('es.subs',{});
@@ -1956,7 +1959,7 @@ function notifPushRow(o){ const box=$('.nf-push',o); if(!box) return;
   const perm=typeof Notification!=='undefined'?Notification.permission:'default', on=!!PUSH.sub&&perm==='granted', first=!PUSH.sub&&perm==='default';
   box.hidden=false;
   box.innerHTML=first?`<span class="nf-ask-t">خلّي الإشعارات توصلك على الجهاز حتى لو التطبيق مقفول</span><button class="pill green nf-ask" type="button">فعّل الإشعارات</button>`
-    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>${on&&nfDebug()?'<button class="pill yellow nf-test" type="button">جرّبي إشعار على الجهاز ده</button><p class="nf-testout" hidden style="white-space:pre-line;font-size:13px;line-height:1.8;margin:8px 0 0"></p>':''}`;
+    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>${on&&nfDebug()?'<button class="pill yellow nf-test" type="button">جرّب إشعار على الجهاز ده</button><p class="nf-testout" hidden style="white-space:pre-line;font-size:13px;line-height:1.8;margin:8px 0 0"></p>':''}`;
   { const tb=$('.nf-test',box); if(tb) tb.addEventListener('click',async()=>{ const out=$('.nf-testout',box); tb.disabled=true; out.hidden=false; out.textContent='بنفحص…'; await puSelfTest(x=>{ out.textContent=x; }); tb.disabled=false; }); }
   const go=async()=>{ await puToggle(); notifPushRow(o); };
   const a=$('.nf-ask',box), w=$('.nf-sw',box); if(a) a.addEventListener('click',go); if(w) w.addEventListener('click',e=>{ e.preventDefault(); go(); }); }
@@ -2075,7 +2078,7 @@ function termHello(id){ const s=document.getElementById(id); if(!s) return; cons
 // once, when Term 2 first becomes available to a student who is still on Term 1
 function termNotice(){ try{ const k=kidNow(); if(!k||!termOn('t2')||kidTerm(k)==='t2'||k.t2seen) return;
   const mark=()=>{ const K=kids(), x=K.find(y=>y.id===k.id); if(x){ x.t2seen=true; wlSet('es.kids',K); } };
-  termDlg('الترم التاني متاح!','تحبي تنتقلي للترم التاني دلوقتي؟ تقدر ترجع للترم الأول في أي وقت من تحت اللوجو.',[{label:'انتقل للترم التاني',on:1,go:()=>{ mark(); termSwitch('t2'); }},{label:'أكمل الترم الأول',go:mark}]); }catch(e){} }
+  termDlg('الترم التاني متاح!','تحب تنتقل للترم التاني دلوقتي؟ تقدر ترجع للترم الأول في أي وقت من تحت اللوجو.',[{label:'انتقل للترم التاني',on:1,go:()=>{ mark(); termSwitch('t2'); }},{label:'أكمل الترم الأول',go:mark}]); }catch(e){} }
 ;
 /* ===== js/install.js ===== */
 /* INSTALL-APP BUTTON (Ahmed 2026-11-20): in a normal phone browser a floating button "نزّل التطبيق على جهازك" opens a popup with the steps to put the app

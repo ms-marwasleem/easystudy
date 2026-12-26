@@ -55,6 +55,8 @@
   /* scene (the game background). Each subject sets its own --bg-* in the blocks below. */
   --bg-hi:#FFDD66; --bg-mid:#FFA825; --bg-lo:#F27A0C;
   --bg-dim:rgba(0,0,0,0);
+  /* BARS (Ahmed 2026-12-26, Easy Study): the top and bottom edge of every screen fade into ONE flat colour per subject = the system/browser bar colour (the same colour is set as <meta theme-color> by barSync in core.js). Follows the subject's --bg-mid; no per-device measurements */
+  --bar:var(--bg-mid); --bar-top:var(--bar); --bar-fade:14%;   /* --bar-top = the colour set as theme-color; a screen that paints its own page background (the map: sky) sets it to that colour */
   --bg-pat:var(--pat-home); --bg-patp:var(--patp-home); --page-tint:#FFE9A8;
   --bubble:rgba(255,255,255,.22); --bubble-edge:rgba(255,255,255,.35);
   --book-pages:#FFF3D6; --book-ribbon:#FF5E8A;   /* subject book on the home page */
@@ -1620,6 +1622,9 @@ html{background:linear-gradient(var(--bg-dim),var(--bg-dim)),var(--bg-pat) cente
 body{font-size:var(--fs-0p875rem);color:var(--t-ink);font-family:var(--f-ui);overflow:hidden;background:none;
   padding-left:max(0.875rem,var(--sa-l));padding-right:max(0.875rem,var(--sa-r))}
 @media (max-aspect-ratio:1/1){html{background-image:linear-gradient(var(--bg-dim),var(--bg-dim)),var(--bg-patp),radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%)}}
+/* BARS (Ahmed 2026-12-26, Easy Study only): top and bottom edge fade into the flat --bar colour (= the bar colour barSync puts in theme-color); the middle keeps the pattern + gradient. The map dim stays on top so bars and screen darken together. */
+html:not([data-theme="words"]){background-image:linear-gradient(var(--bg-dim),var(--bg-dim)),linear-gradient(to bottom,var(--bar),transparent var(--bar-fade)),linear-gradient(to top,var(--bar),transparent var(--bar-fade)),var(--bg-pat),radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%);background-size:100% 100%,100% 100%,100% 100%,cover,100% 100%;background-position:0 0,0 0,0 0,center,0 0;background-color:var(--bar)}
+@media (max-aspect-ratio:1/1){html:not([data-theme="words"]){background-image:linear-gradient(var(--bg-dim),var(--bg-dim)),linear-gradient(to bottom,var(--bar),transparent var(--bar-fade)),linear-gradient(to top,var(--bar),transparent var(--bar-fade)),var(--bg-patp),radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%)}}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border:0;background:none;padding:0}
 button:focus-visible{outline:0.25rem solid var(--c-accent);outline-offset:0.1875rem;border-radius:var(--r-62p4375rem)}
 svg{overflow:visible}
@@ -1772,7 +1777,7 @@ body.isar .btns .pill #lvlNext svg,#lvlNext.rtl .bic svg{transform:scaleX(-1)}
 /* Easy Study only: the scrolling map starts BELOW the title + icons (one top safe zone --map-top-safe, Ahmed 2026-12-06): content never runs behind the school, title or grid icon */
 html:not([data-theme="words"]) .map-wrap{border-top-width:.3rem;margin-top:var(--map-top-safe)}   /* no bottom border: the map runs right down to the bookmarks (Marwa 2026-11-05) */
 /* map scene (Ahmed 2026-12-06, approved v3): bright meadow with a small school at the top centre, drawn as 3 light pictures (data/mapbg: school, sky strip repeats sideways, meadow repeats both ways) at ONE fixed scale (405px per tile) on every screen; no filter, no shadow on repeated items (iPad). */
-html:not([data-theme="words"])[data-view="map"]{background:url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow);background-color:var(--map-meadow)}
+html:not([data-theme="words"])[data-view="map"]{--bar-top:#50b4f1;background:url(../data/mapbg/sky.jpg) top center/405px auto repeat-x,url(../data/mapbg/meadow.jpg) top center/405px auto repeat,var(--map-meadow);background-color:var(--map-meadow)}
 html:not([data-theme="words"])[data-view="map"] body{background:none}
 html:not([data-theme="words"]) #map{background:none}   /* the picture is painted on the page itself (the whole screen incl. safe areas + side padding), not on the padded #map box (Ahmed 2026-12-07) */
 #map>.top{grid-row:1}#map>.map-wrap{grid-row:2;grid-column:1}#map>.mtabs{grid-row:3;margin-top:-.25rem}
@@ -6520,4 +6525,4 @@ html[data-theme="words"],html[data-theme="words"] body{background:radial-gradien
 #ewTestBody .ewt-start{pointer-events:auto;flex-direction:column;gap:0;min-width:min(70%,16rem);min-height:0;padding-block:.2rem;line-height:1.1}
 #ewTestBody .ewt-lbl{font-weight:800}
 #ewTestBody .ewt-sum{flex:none;font-weight:300;font-size:.72em;line-height:1.1;color:rgba(255,255,255,.72);text-shadow:none;text-align:center}
-:root{--app-build:"70a05c9dd5"}
+:root{--app-build:"63ccacf40c"}

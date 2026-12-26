@@ -35,4 +35,4 @@ function termHello(id){ const s=document.getElementById(id); if(!s) return; cons
 // once, when Term 2 first becomes available to a student who is still on Term 1
 function termNotice(){ try{ const k=kidNow(); if(!k||!termOn('t2')||kidTerm(k)==='t2'||k.t2seen) return;
   const mark=()=>{ const K=kids(), x=K.find(y=>y.id===k.id); if(x){ x.t2seen=true; wlSet('es.kids',K); } };
-  termDlg('الترم التاني متاح!','تحبي تنتقلي للترم التاني دلوقتي؟ تقدر ترجع للترم الأول في أي وقت من تحت اللوجو.',[{label:'انتقل للترم التاني',on:1,go:()=>{ mark(); termSwitch('t2'); }},{label:'أكمل الترم الأول',go:mark}]); }catch(e){} }
+  termDlg('الترم التاني متاح!','تحب تنتقل للترم التاني دلوقتي؟ تقدر ترجع للترم الأول في أي وقت من تحت اللوجو.',[{label:'انتقل للترم التاني',on:1,go:()=>{ mark(); termSwitch('t2'); }},{label:'أكمل الترم الأول',go:mark}]); }catch(e){} }

@@ -4390,8 +4390,8 @@ const ctKindOf=t=>CT_KIND_OF[t]||t;
 /* THE LABELS of this screen (one source, Arabic for every subject: the child's own language, like Easy Words; Ahmed 2026-12-10). Subject content (lesson names) stays in the subject's language. */
 const CT_UI={ title:'اختبار / مراجعة', way:'الطريقة', play:'لعب', paper:'ورقة اختبار', count:'عدد الأسئلة', kinds:'نوع الأسئلة', choose:'اختيار من متعدد', link:'توصيل', write:'كتابة', order:'ترتيب', bond:'الروابط العددية', clock:'الساعة', fill:'تلوين', box:'كتابة في مربعات',
   pick:'اختيار الصورة', yesno:'صح أو خطأ', circle:'تحديد بدائرة', letter:'الحرف الأول', vowel:'الحركة المناسبة', check:'علّم الصح', position:'مكان الحرف', ring:'دوّر الحرف أو الكلمة', mistake:'صحّح الخطأ', underline:'ضع خطًا', complete:'أكمل', mwrite:'اكتب الجملة الرياضية', chart:'عدّ وقارن (صور ورسم بياني)', words:'العدد بالكلمات', compare:'قارن (< > =)', shade:'تلوين', bigger:'الأكبر والأصغر', count:'عدّ', line:'ترتيب الصف', numline:'خط الأعداد', nlorder:'رتّب الأعداد', calendar:'التقويم', first:'الحرف الأول من الصور', common:'الحرف المشترك', build:'كوّن كلمات', mad:'حروف المد', split:'تحليل الكلمات', puzzle:'دمج الحروف', arrange:'رتّب الحروف', act:'أنشطة', loading:'ثواني…',
-  lessons:'الدروس', help:'اختار الوحدات أو الدروس اللي عايزة تراجعيها', unit:'الوحدة', start:'ابدأ', pickL:'اختاري درسًا', whole:'المنهج كامل', kindsHelp:'الأنواع بتظهر حسب الدروس اللي اخترتيها فوق. النوع الباهت مش موجود فيها.', noKind:'النوع ده مش موجود في الدروس اللي اخترتيها. اضغطي «المنهج كامل» أو اختاري دروسًا فيها منه.', lesson1:'درس', lessons3:'دروس', test:'اختبار',
-  noqT:'ما فيش أسئلة', noq:'مفيش أسئلة من الأنواع دي في الدروس اللي اخترتيها. جرّبي دروسًا أو أنواعًا تانية.', fail:'مقدرناش نجهّز الاختبار. اتأكدي من الإنترنت وحاولي تاني.', back:'رجوع', great:'ممتاز!', oops:'أوبس!' };
+  lessons:'الدروس', help:'اختار الوحدات أو الدروس اللي عايز تراجعها', unit:'الوحدة', start:'ابدأ', pickL:'اختار درسًا', whole:'المنهج كامل', kindsHelp:'الأنواع بتظهر حسب الدروس اللي اخترتها فوق. النوع الباهت مش موجود فيها.', noKind:'النوع ده مش موجود في الدروس اللي اخترتها. اضغط «المنهج كامل» أو اختار دروسًا فيها منه.', lesson1:'درس', lessons3:'دروس', test:'اختبار',
+  noqT:'ما فيش أسئلة', noq:'مفيش أسئلة من الأنواع دي في الدروس اللي اخترتها. جرّب دروسًا أو أنواعًا تانية.', fail:'مقدرناش نجهّز الاختبار. اتأكد من الإنترنت وحاول تاني.', back:'رجوع', great:'ممتاز!', oops:'أوبس!' };
 const ctT=k=>CT_UI[k]||k;
 const ctN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ctShuffle=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
@@ -4556,7 +4556,7 @@ function ctPlay(units){
 // award(LESSON.id,...) is called when the last question is done: a test earns nothing, it says well done
 function ctAward(id){
   if(id!==CTX.id||!LESSON||!LESSON.virtual) return false;
-  qz.busy=false; honk(); setTimeout(()=>{ if(LESSON&&LESSON.virtual) message(ctT('great'),`أنهيتي ${ctN(CTX.n_run)} من الأسئلة! اضغطي زر الاختبار في الخريطة عشان تبدأي اختبار جديد.`,`<span class="car">${CAR('happy')}</span>`); },450);
+  qz.busy=false; honk(); setTimeout(()=>{ if(LESSON&&LESSON.virtual) message(ctT('great'),`أنهيت ${ctN(CTX.n_run)} من الأسئلة! اضغط زر الاختبار في الخريطة عشان تبدأ اختبار جديد.`,`<span class="car">${CAR('happy')}</span>`); },450);
   return true;
 }
 

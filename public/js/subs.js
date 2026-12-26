@@ -5,7 +5,7 @@
    Records live in es.subs = {childId:{"p1:t1":{st,at,trial,until,price,ref,seen}}}: st = pending | active | rejected | closed; trial = ms the 24 h run to.
    With the server (settings "api") the server is the truth: GET /subs fills es.subs, POST /subs sends the receipt (server/src/index.js subs). */
 const SUBT_ALL=[['t1','الترم الأول'],['t2','الترم التاني'],['t1m','اشتراك شهري'],['t2m','اشتراك شهري']], SUBT=SUBT_ALL.filter(x=>x[0]==='t1'||x[0]==='t1m');   /* 't1m' = the MONTHLY plan of term 1 (Ahmed 2026-12-08): own price in the dashboard (prices['p1:t1m']), opens 30 days, never past 31 Aug */
-const subIsMonth=t=>/m$/.test(String(t||''));   // الترم التاني مخفي لحد ما يتبني (ضيفي 't2' في الفلتر يرجع)
+const subIsMonth=t=>/m$/.test(String(t||''));   // الترم التاني مخفي لحد ما يتبني (ضيف 't2' في الفلتر يرجع)
 const subKey=(k,t)=>(k&&k.grade||'p1')+':'+t;
 const subTermNow=()=>/2/.test((typeof COURSE!=='undefined'&&COURSE&&COURSE.term)||'')?'t2':'t1';   // (COURSE is a top-level let: it is not on window, so the old window.COURSE test was always Term 1)   // the term this app's lessons belong to
 const subAll=()=>cGet('es.subs',{});
@@ -123,7 +123,7 @@ function notifPushRow(o){ const box=$('.nf-push',o); if(!box) return;
   const perm=typeof Notification!=='undefined'?Notification.permission:'default', on=!!PUSH.sub&&perm==='granted', first=!PUSH.sub&&perm==='default';
   box.hidden=false;
   box.innerHTML=first?`<span class="nf-ask-t">خلّي الإشعارات توصلك على الجهاز حتى لو التطبيق مقفول</span><button class="pill green nf-ask" type="button">فعّل الإشعارات</button>`
-    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>${on&&nfDebug()?'<button class="pill yellow nf-test" type="button">جرّبي إشعار على الجهاز ده</button><p class="nf-testout" hidden style="white-space:pre-line;font-size:13px;line-height:1.8;margin:8px 0 0"></p>':''}`;
+    :`<label class="pf-sw"><input type="checkbox" class="nf-sw"${on?' checked':''}><i></i><span>تفعيل/إيقاف الإشعارات</span></label>${on&&nfDebug()?'<button class="pill yellow nf-test" type="button">جرّب إشعار على الجهاز ده</button><p class="nf-testout" hidden style="white-space:pre-line;font-size:13px;line-height:1.8;margin:8px 0 0"></p>':''}`;
   { const tb=$('.nf-test',box); if(tb) tb.addEventListener('click',async()=>{ const out=$('.nf-testout',box); tb.disabled=true; out.hidden=false; out.textContent='بنفحص…'; await puSelfTest(x=>{ out.textContent=x; }); tb.disabled=false; }); }
   const go=async()=>{ await puToggle(); notifPushRow(o); };
   const a=$('.nf-ask',box), w=$('.nf-sw',box); if(a) a.addEventListener('click',go); if(w) w.addEventListener('click',e=>{ e.preventDefault(); go(); }); }

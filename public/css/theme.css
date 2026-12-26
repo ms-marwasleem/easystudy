@@ -53,6 +53,8 @@
   /* scene (the game background). Each subject sets its own --bg-* in the blocks below. */
   --bg-hi:#FFDD66; --bg-mid:#FFA825; --bg-lo:#F27A0C;
   --bg-dim:rgba(0,0,0,0);
+  /* BARS (Ahmed 2026-12-26, Easy Study): the top and bottom edge of every screen fade into ONE flat colour per subject = the system/browser bar colour (the same colour is set as <meta theme-color> by barSync in core.js). Follows the subject's --bg-mid; no per-device measurements */
+  --bar:var(--bg-mid); --bar-top:var(--bar); --bar-fade:14%;   /* --bar-top = the colour set as theme-color; a screen that paints its own page background (the map: sky) sets it to that colour */
   --bg-pat:var(--pat-home); --bg-patp:var(--patp-home); --page-tint:#FFE9A8;
   --bubble:rgba(255,255,255,.22); --bubble-edge:rgba(255,255,255,.35);
   --book-pages:#FFF3D6; --book-ribbon:#FF5E8A;   /* subject book on the home page */

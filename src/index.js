@@ -990,7 +990,7 @@ async function remindCheck(env, timer) {
     await env.DB.prepare("INSERT OR IGNORE INTO settings(key,json,updated) VALUES('admin-remind-at','{}',0)").run();
     const n = (await env.DB.prepare("SELECT COUNT(*) n FROM subs WHERE st='pending'").first()).n; if (!n) return;
     const t = now(), u = await env.DB.prepare("UPDATE settings SET updated=? WHERE key='admin-remind-at' AND updated<=?").bind(t, t - O.remindHours * 3600e3).run();   // one Worker wins
-    if (u.meta.changes) await adminEvent(env, 'remind', 'تذكير: ' + n + ' اشتراك منتظر التفعيل', 'افتحي «الاشتراكات» في الداشبورد');
+    if (u.meta.changes) await adminEvent(env, 'remind', 'تذكير: ' + n + ' اشتراك منتظر التفعيل', 'افتح «الاشتراكات» في الداشبورد');
   } catch (e) {}
 }
 // called by the admin service worker (no login there): the endpoint itself is the secret of that device; answers what is new since it last asked

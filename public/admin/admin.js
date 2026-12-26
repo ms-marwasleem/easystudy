@@ -364,7 +364,7 @@ const STN={pending:'منتظر المراجعة',active:'مفعّل',rejected:'�
 const post=(path,body)=>fetch(S.api+AQ(path),{method:body?'POST':'GET',credentials:'include',headers:hdr(),body:body?JSON.stringify(body):undefined}).then(r=>r.json()).catch(()=>null);
 const subOf=id=>{ const r=(SRV.subs||[]).filter(x=>x.child===id&&x.st==='active'&&x.until>Date.now()); return r.length?'مفعّل: '+r.map(x=>TNAME[x.term.split(':')[1]]).join('، '):'بدون اشتراك'; };
 async function loadSubs(){ if(!S.api){ drawSubs(); return; } const r=await post('/admin/subs?st=all'); if(r&&r.subs){ SRV.subs=r.subs; } drawSubs(); drawUsers(); }
-const SB_MSG='مقدرناش نتأكد من الدفع. ابعتي صورة الإيصال تاني من صفحة اشتراكاتي.';
+const SB_MSG='مقدرناش نتأكد من الدفع. ابعت صورة الإيصال تاني من صفحة اشتراكاتي.';
 function drawSubs(){ const box=$('#subsList'), all=$('#sb-all').checked; $('#sb-lbl').textContent=all?'كل الاشتراكات':'بإنتظار التفعيل'; const L=(SRV.subs||[]).filter(x=>all||x.st==='pending');
   $('#sb-where').textContent=SRV.subs?'الإيصالات المرفوعة من التطبيق. التفعيل بيفضل لحد 31 أغسطس، والرفض بيقفل الدروس فورًا وبيبعت رسالتك لولي الأمر.':'الاشتراكات مش ظاهرة دلوقتي. اتأكدي من الإنترنت وكلمة السر.';
   box.innerHTML=L.length?`<div class="utwrap"><table class="utbl sbtbl"><thead><tr><th>المستخدم</th><th>الطالب</th><th>الترم</th><th>تاريخ الاشتراك</th><th>الإيصال</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>`+L.map(x=>`<tr data-c="${esc(x.child)}" data-t="${esc(x.term)}">

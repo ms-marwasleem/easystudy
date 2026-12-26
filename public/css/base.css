@@ -14,6 +14,9 @@ html{background:linear-gradient(var(--bg-dim),var(--bg-dim)),var(--bg-pat) cente
 body{font-size:var(--fs-0p875rem);color:var(--t-ink);font-family:var(--f-ui);overflow:hidden;background:none;
   padding-left:max(0.875rem,var(--sa-l));padding-right:max(0.875rem,var(--sa-r))}
 @media (max-aspect-ratio:1/1){html{background-image:linear-gradient(var(--bg-dim),var(--bg-dim)),var(--bg-patp),radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%)}}
+/* BARS (Ahmed 2026-12-26, Easy Study only): top and bottom edge fade into the flat --bar colour (= the bar colour barSync puts in theme-color); the middle keeps the pattern + gradient. The map dim stays on top so bars and screen darken together. */
+html:not([data-theme="words"]){background-image:linear-gradient(var(--bg-dim),var(--bg-dim)),linear-gradient(to bottom,var(--bar),transparent var(--bar-fade)),linear-gradient(to top,var(--bar),transparent var(--bar-fade)),var(--bg-pat),radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%);background-size:100% 100%,100% 100%,100% 100%,cover,100% 100%;background-position:0 0,0 0,0 0,center,0 0;background-color:var(--bar)}
+@media (max-aspect-ratio:1/1){html:not([data-theme="words"]){background-image:linear-gradient(var(--bg-dim),var(--bg-dim)),linear-gradient(to bottom,var(--bar),transparent var(--bar-fade)),linear-gradient(to top,var(--bar),transparent var(--bar-fade)),var(--bg-patp),radial-gradient(ellipse at 50% 25%,var(--bg-hi) 0%,var(--bg-mid) 58%,var(--bg-lo) 100%)}}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border:0;background:none;padding:0}
 button:focus-visible{outline:0.25rem solid var(--c-accent);outline-offset:0.1875rem;border-radius:var(--r-62p4375rem)}
 svg{overflow:visible}

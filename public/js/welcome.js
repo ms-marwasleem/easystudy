@@ -200,7 +200,7 @@ function kidDeleteAsk(id){ const k=kids().find(x=>x.id===id); if(!k||typeof coin
     $('[data-no]',p).addEventListener('click',()=>coinClose());
     const yes=$('[data-yes]',p), er=$('.kd-err',p); yes.addEventListener('click',async()=>{ yes.disabled=true; er.hidden=true;
       const s=typeof sySession==='function'&&sySession();
-      if(s&&s.token){ const r=await syCall('/kids/'+id,null,'DELETE'); if(!r||!r.j.ok){ er.textContent=r?'ما اتحذفش، جربي تاني':'مفيش اتصال بالإنترنت، جربي تاني'; er.hidden=false; yes.disabled=false; return; } }
+      if(s&&s.token){ const r=await syCall('/kids/'+id,null,'DELETE'); if(!r||!r.j.ok){ er.textContent=r?'ما اتحذفش، جرّب تاني':'مفيش اتصال بالإنترنت، جرّب تاني'; er.hidden=false; yes.disabled=false; return; } }
       kidDeleted(id); }); }); }
 // take the student off this device (also used when the server says another device already deleted it)
 function kidDeleted(id){ const cur=kidNow(), was=cur&&cur.id===id, K=kids().filter(x=>x.id!==id);
