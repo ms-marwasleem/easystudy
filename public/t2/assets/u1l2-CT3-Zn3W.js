@@ -1,0 +1,1 @@
+var e={tabs:[{id:`lesson`,questions:[{type:`choose`,task:[`نصل`,`كل صورة`,`بالعدد الصحيح.`],ex:1,page:12,show:{pic:`pics/ball-blue.png`,count:11},options:[`11`,`12`,`13`],answer:0},{type:`write`,task:[`نكتب`,`عدد الأشياء`,`التي نراها.`],ex:2,page:12,show:{pic:`pics/ant.png`,count:12},lang:`num`,answer:`12`}]}]};export{e as default};

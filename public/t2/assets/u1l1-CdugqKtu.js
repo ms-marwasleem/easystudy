@@ -1,0 +1,1 @@
+var e={tabs:[{id:`lesson`,questions:[{type:`write`,task:[`Look and write`,`the missing letters.`],page:14,show:{pic:`pics/flower.png`},lang:`en`,answer:`flower`,hide:[2,3]},{type:`write`,task:[`Look and write.`],page:14,show:{pic:`pics/flower.png`},lang:`en`,answer:`flower`}]}]};export{e as default};

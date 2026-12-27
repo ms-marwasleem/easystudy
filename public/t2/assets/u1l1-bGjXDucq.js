@@ -1,0 +1,1 @@
+var e={tabs:[{id:`lesson`,questions:[{type:`write`,task:[`أكمل`,`الحرف الناقص.`],page:14,show:{pic:`pics/flower.png`},lang:`ar`,answer:`زهرة`,hide:[1]},{type:`write`,task:[`ادمج الحروف،`,`واكتب الكلمة.`],page:14,show:{pic:`pics/flower.png`},lang:`ar`,answer:`زهرة`}]}]};export{e as default};

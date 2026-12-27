@@ -1,0 +1,1 @@
+var e={tabs:[{id:`lesson`,questions:[{type:`write`,task:[`Ergänze bitte!`],page:14,show:{pic:`pics/de-apple.png`},lang:`de`,answer:`Apfel`,hide:[1,2]},{type:`write`,task:[`Höre und schreibe!`],page:14,show:{pic:`pics/de-apple.png`},lang:`de`,answer:`Apfel`}]}]};export{e as default};
