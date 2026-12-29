@@ -21,32 +21,42 @@ const EP_CAN={
   puzzle:(v)=>!!v.img&&epPuz(v)!==null,
   match:(v,pool)=>!!v.img&&pool.filter(x=>x.img).length>=3
 };
-// the round is made of GROUPS, one per question template (like the exercise groups of the curriculum app); each group has `per` questions, the words at random,
-// never the same word twice in a row. The dots under the question are the groups; the stars above it are the questions of the group on screen.
+// the round is MIXED (Ahmed 2026-12-29): each question template gets `per` questions (words at random), then all of them are mixed so two questions in a row are
+// never of the same kind (and not of the same word when it can be helped). The dots under the question and the stars are the questions of the whole round.
 function epBuild(pool,per,types){
-  const out=[]; let last=null; ep.groups=[];
+  const lists=[];
   types.forEach((t,ti)=>{
     const per_=Array.isArray(per)?per[ti]:per; if(!per_) return;   // (a test: the number asked for is shared out between the kinds, so it is exact)
     const ok=pool.filter(v=>EP_CAN[t](v,pool)); if(!ok.length) return;
-    const g=ep.groups.length, start=out.length; let bag=[];
+    const list=[]; let bag=[], last=null;
     for(let k=0;k<per_;k++){
       if(!bag.length) bag=epShuffle(ok);
       let v=bag.pop(); if(ok.length>1&&v===last&&bag.length){ const w=bag.pop(); bag.push(v); v=w; }
-      last=v; const q={t,v,g};
+      last=v; const q={t,v};
       if(t==='missing'){ const ix=epIdx(v.word), many=ix.length>=6; q.hide=epShuffle(ix).slice(0,many?2:1).sort((a,b)=>a-b); }
       if(t==='match'){ const others=epShuffle(pool.filter(x=>x.img&&x!==v&&x.word!==v.word)); q.set=epShuffle([v,...others.slice(0,Math.min(3,others.length))]); }
-      out.push(q);
+      list.push(q);
     }
-    ep.groups.push({t,start,n:per_});
+    lists.push(list);
   });
-  return out;
+  return epMix(lists);
+}
+function epMix(lists){
+  const out=[]; let prev=null;
+  for(;;){
+    const left=lists.filter(l=>l.length); if(!left.length) return out;
+    let c=left.filter(l=>!prev||l[0].t!==prev.t); if(!c.length) c=left;
+    const max=Math.max(...c.map(l=>l.length)); c=c.filter(l=>l.length>=max-1);   // the kind with many left goes first, so no kind piles up at the end
+    const other=l=>l.findIndex(q=>!prev||q.v!==prev.v), fresh=c.filter(l=>other(l)>=0), list=epShuffle(fresh.length?fresh:c)[0];
+    prev=list.splice(Math.max(0,other(list)),1)[0]; out.push(prev);
+  }
 }
 // start a round. o = {pool,n,types,src,title} or nothing = the open lesson's own words
 function epStart(o){
   o=o||{}; ep.run++; ep.pool=(o.pool||(LESSON.ep&&LESSON.ep.pool)||LESSON.vocab).filter(v=>v&&v.word);
   ep.n=o.n||(LESSON.ep&&LESSON.ep.n)||(EW.cfg&&EW.cfg.questions)||5;
   ep.types=(o.types||(LESSON.ep&&LESSON.ep.types)||(EW.cfg&&EW.cfg.types)||['match','puzzle','missing','order','picture']).filter(t=>EP_CAN[t]&&ep.pool.some(v=>EP_CAN[t](v,ep.pool)));
-  ep.src=o.src||LESSON.epSrc||'lesson'; ep.i=0; ep.bad=0; ep.busy=false; ep.lastG=-1;
+  ep.src=o.src||LESSON.epSrc||'lesson'; ep.i=0; ep.bad=0; ep.busy=false; ep.lastT='';
   if(!ep.pool.length){ $('#stage').innerHTML='<div class="ew-empty">مفيش كلمات للتدريب</div>'; return; }
   if(!ep.types.length) ep.types=['order'];
   const total=!!(o.n||(LESSON.ep&&LESSON.ep.n)); let per=ep.n; if(total){ const k=ep.types.length, b=Math.floor(ep.n/k), r=ep.n%k; ep.types=epShuffle(ep.types); per=ep.types.map((_,i)=>b+(i<r?1:0)); }
@@ -54,8 +64,7 @@ function epStart(o){
 }
 function epLayout(){ const L=$('#lesson'), land=innerWidth>innerHeight*1.1; L.classList.toggle('q-land',land); L.classList.toggle('q-port',!land); }
 addEventListener('resize',()=>{ if(tab==='practice') epLayout(); });
-function epGrp(){ return ep.groups[ep.qs[ep.i].g]; }
-function epDots(){ const g=epGrp(); return Array.from({length:g.n},(_,k)=>`<i data-i="${g.start+k}">${STAR(false)}</i>`).join(''); }
+function epDots(){ return ep.qs.map((_,k)=>`<i data-i="${k}">${STAR(false)}</i>`).join(''); }
 function epHelpBtn(fn){   // the Help bulb always stands right beside the speaker (in the word row; the link question has no word row, so it stands in the header row): the page never moves
   const r=$('#lmeta .lm-r'); if(r) r.replaceChildren(); const w=$('#stage .quiz.ep'); if(!w) return;
   let hb=$('.qhelpb',w); if(!hb){ hb=helpBtn('qhelpb','ساعدني'); const wd=$('.qword',w); (wd&&!wd.hidden?wd:$('.qhead',w)).append(hb); }
@@ -67,22 +76,23 @@ function epShow(){
   w.dataset.type=q.t==='match'?'link':q.t==='puzzle'?'puzzle':'type'; w.dataset.ep=q.t; w.lang=EW_SUBJ[(ewSubjOf(q.v.lid||'')||{}).id]?.lang==='ar'?'ar':'en';
   w.innerHTML=`<div class="qhead"><span class="qtask">${EP_TASK[lg][task]}</span></div><div class="qdots"></div>
     <div class="qword" dir="ltr"><b></b><button class="qsay" aria-label="اسمع">${say}</button></div><div class="qplay"></div><div class="qans"></div>`;
-  st.append(w); const dots=$('.qdots',w); dots.style.setProperty('--n',epGrp().n); dots.innerHTML=epDots();
+  st.append(w); const dots=$('.qdots',w); dots.style.setProperty('--n',ep.qs.length); dots.innerHTML=epDots();
   $$('i',dots).forEach(d=>{ const k=+d.dataset.i; d.classList.toggle('cur',k===ep.i); if(k<ep.i){ d.innerHTML=STAR(true); d.classList.add('got'); } });
   $('.qword .qsay',w).addEventListener('click',e=>{ e.stopPropagation(); epSay(q.v); });
   q.bad=0; q.try=0;
-  // the header is read once when a new group (exercise) starts, and again when it is tapped (same as the curriculum app's qTask)
+  // the header is read when the KIND of question changes from the one before, and again when it is tapped
   const tk=$('.qtask',w), say_task=()=>{ tk.classList.add('lit'); const dn=()=>tk.classList.remove('lit'); return epTaskSay(lg,task).then(dn,dn); };
-  ep.taskP=ep.lastG!==q.g?say_task():Promise.resolve(); ep.lastG=q.g; tk.addEventListener('click',()=>{ if(!ep.busy) say_task(); });
+  ep.taskP=ep.lastT!==task?say_task():Promise.resolve(); ep.lastT=task; tk.addEventListener('click',()=>{ if(!ep.busy) say_task(); });
   ({missing:epMissing,order:epOrder,picture:epPicture,match:epMatch,puzzle:epPuzzle})[q.t](q,w,run); lnavPaint(); if(q.t==='order'||q.t==='match'||q.t==='puzzle') kbDrop();
   if(anim) G.fromTo(w,{opacity:0,y:14},{opacity:1,y:0,duration:.25});
 }
 // the right answer: celebrate, say the word, record it for the report, next question
-async function epRight(q,w,run,wordsOk){
+async function epRight(q,w,run,wordsOk,lastV){
   if(ep.busy||run!==ep.run) return; ep.busy=true; epHelpBtn(null);
   const bad=q.t==='match'?(wordsOk.some(x=>!x.ok)):q.bad; if(bad) ep.bad++;
   if(q.t==='match') wordsOk.forEach(x=>ewRec(x.v,x.ok)); else ewRec(q.v,!q.bad);
   q.done=1; const d=$(`.qdots i[data-i="${ep.i}"]`,w); if(d){ d.innerHTML=STAR(true); d.classList.add('got'); if(anim) G.fromTo(d,{scale:1.8},{scale:1,duration:.6,ease:'elastic.out(1.2,.4)'}); }
+  if(lastV){ vStop(); try{ await epSay(lastV); }catch(e){} if(run!==ep.run) return; }   // link: the LAST pair's word is read to the end before the celebration (Ahmed 2026-12-29)
   celebrate(q.t==='match'?$('.epm',w):q.t==='puzzle'?($('.qxpword',w)||w):($('.qword b',w)||w));
   { const nq=ep.qs[ep.i+1], ip=$('#qin'); if(nq&&(nq.t==='missing'||nq.t==='picture')) { if(!ip||document.activeElement!==ip) kbKeep(); } else if(ip) ip.blur(); }
   try{ if(q.t!=='match'&&q.t!=='puzzle') await epSay(q.v); await epWait(900,run); }catch(e){ return; }
@@ -154,7 +164,7 @@ function epMatch(q,w,run){
     if(wb.dataset.k!==pb.dataset.k){ const l=qLinkLine(bd,wb,pb,'qlj bad'); setTimeout(()=>l.remove(),500); qBad([wb,pb]); ok[+wb.dataset.k].ok=false; return; }
     wb.classList.add('done'); pb.classList.add('done'); bd._pairs.push([wb,pb]); const l=qLinkLine(bd,wb,pb);
     if(anim){ const len=l.getTotalLength?l.getTotalLength():300; G.fromTo(l,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.35,ease:'power2.out'}); }
-    celebrate(pb); blip(620+done*60,.06); done++; if(done>=n) epRight(q,w,run,ok); else epSay(set[+wb.dataset.k]); };
+    blip(620+done*60,.06); done++; if(done>=n) return epRight(q,w,run,ok,set[+wb.dataset.k]); celebrate(pb); epSay(set[+wb.dataset.k]); };
   bd.addEventListener('pointerdown',e=>{ const b=e.target.closest('.qlk'); if(!b||ep.busy||run!==ep.run) return; e.preventDefault(); hideHint();
     if(b.classList.contains('done')){ if(kind(b)==='w') epSay(set[+b.dataset.k]); return; }
     drag={b,x:e.clientX,y:e.clientY,moved:false}; try{ bd.setPointerCapture(e.pointerId); }catch(_){} });
@@ -181,7 +191,7 @@ function epFinish(){
   epHelpBtn(null); ewPopup('practice',{right,n});
 }
 
-// move between QUESTIONS (not groups): the dots under the question, or a swipe with the finger / drag with the mouse on the question
+// move between QUESTIONS: the dots under the question, or a swipe with the finger / drag with the mouse on the question
 function epGo(i){ if(ep.busy||i<0||i>=ep.qs.length||i===ep.i) return; blip(600); ep.i=i; epShow(); }
 (()=>{ let d=null; const st=$('#stage');
   st.addEventListener('pointerdown',e=>{ if(tab!=='practice'||e.target.closest('.qlk,.eptile,input,button')) return; d={x:e.clientX,y:e.clientY}; });

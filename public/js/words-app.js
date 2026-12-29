@@ -1,4 +1,4 @@
-const EW_BUILD='63ccacf40c';
+const EW_BUILD='7486b4ce08';
 /* MADE BY tools/build-words.py from the files named below. Do not edit here. */
 /* ===== js/words-boot.js ===== */
 /* EASY WORDS — first file of the bundle: tells the shared accounts / credits code (welcome, sync, subs, coins, push) which settings file and server to use. */
@@ -2166,7 +2166,9 @@ const RPT={
   en:{title:'Report a problem',kinds:[['answer','Wrong answer'],['picture','Wrong picture'],['sound','Wrong sound'],['text','Spelling mistake'],['other','Something else']],
     ph:'Tell us what is wrong (optional)',send:'Send',cancel:'Cancel',thanks:'Thank you! Report sent',kept:'Saved. It will be sent when the internet is back',unit:'Unit',lesson:'Lesson',page:'Page',q:'Question',word:'Word',
     tab:{...Object.fromEntries(Object.entries(TABDEF).map(([k,d])=>[k,d.rpEn])),exam:'Exam paper'}}};
-const rpT=()=>RPT[isAr()?'ar':'en'];
+const rpT=()=>RPT.ar;   // 2026-12-26 (Ahmed): everything said to a parent is ARABIC whatever the subject's language (RPT.en kept only as data, never used)
+const RPSUB={arabic:'عربي','en-ol':'إنجليزي OL','en-al':'إنجليزي AL',math:'رياضيات (إنجليزي)','math-ar':'رياضيات',german:'ألماني'};
+const rpTab=k=>{ const id=(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id)||''; return TABNAMES[/^math/.test(id)?'mar':'ar'][k]; };   // the tab's ARABIC name (math: هيا نتدرب)
 const RPFLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg>';
 
 // the place the child / parent is looking at, read from the app's state
@@ -2176,7 +2178,7 @@ function rpCtx(){
     const m=X.lesson; if(m){ c.lesson=m.folder||m.id; c.unit=m.unit; } return c; }
   if(!LESSON) return c;
   const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id)||{};
-  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab; try{ if(typeof tabName==='function') c.tabName=tabName(tab)||''; }catch(e){}   // the tab's name in THIS subject (math: هيا نتدرب / Exercise) for the dashboard header; c.go = the deep link (js/deeplink.js)
+  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab; try{ if(typeof tabName==='function') c.tabName=rpTab(tab)||''; }catch(e){}   // the tab's name in THIS subject (math: هيا نتدرب / Exercise) for the dashboard header; c.go = the deep link (js/deeplink.js)
   c.go=[SUBJECT?SUBJECT.id:'',m.folder||'',tab].join('/');
   if(inQ()&&typeof qz!=='undefined'&&qz.list[qz.i]){ const s=qz.list[qz.i].set; c.book=qz.src; c.page=s.page; c.ex=s.ex; c.part=s.part||s.model||''; c.qi=qz.i+1; c.qn=qz.list.length; { const g=qGrp(s), L=qz.list.filter(q=>qGrp(q.set)===g); c.qp=L.indexOf(qz.list[qz.i])+1; c.qpn=L.length; }   /* qi/qn = place in the WHOLE tab list (old reports); qp/qpn = place inside this exercise = the stars the child sees (2026-12-18: «3 of 3» was the tab total) */ if(s.page!=null&&s.page!=='') c.go+='/p'+s.page; c.qtype=s.type; c.task=String(s.task||'').slice(0,120); }
   else if(tab==='words'&&LESSON.vocab&&LESSON.vocab[vs.i]){ c.wordNo=vs.i+1; c.word=LESSON.vocab[vs.i].word; const ps=m.pages&&[].concat(m.pages.words||[]); if(ps&&ps.length) c.page=ps[0]; }
@@ -2184,8 +2186,8 @@ function rpCtx(){
   return c;
 }
 // a short human line for the popup, e.g. "الوحدة ١ · الدرس ٣ · أسئلة الكتاب · صفحة ١٤ · سؤال ٢"
-function rpLine(c){ const t=rpT(), n=v=>isAr()?num(v):v, out=[];
-  if(c.subjectName) out.push(c.subjectName);
+function rpLine(c){ const t=rpT(), n=v=>String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), out=[];
+  if(c.subjectName) out.push(RPSUB[c.subject]||c.subjectName);
   if(c.unit!=null&&c.unit!=='') out.push(t.unit+' '+n(c.unit)); if(c.lessonNo!=null&&c.lessonNo!=='') out.push(t.lesson+' '+n(c.lessonNo));
   if(c.tab) out.push(c.tabName||t.tab[c.tab]||c.tab);
   if(c.title) out.push(c.title);
@@ -2211,7 +2213,7 @@ async function rpRetry(){ const q=rpQueue(), todo=q.filter(r=>!r.sent); for(cons
 // ---------- the popup ----------
 function rpOpen(){
   if(RP.open) return; RP.open=true; hideHint(); if(typeof stopVoice==='function') stopVoice();
-  const t=rpT(), c=rpCtx(), o=el('div','overlay rp-ov','<div class="rays"></div>'); o.dir=isAr()?'rtl':'ltr';
+  const t=rpT(), c=rpCtx(), o=el('div','overlay rp-ov','<div class="rays"></div>'); o.dir='rtl';
   let kind='';
   o.insertAdjacentHTML('beforeend',`<div class="popup rp-pop" role="dialog" aria-label="${t.title}"><h2 class="outline">${t.title}</h2>
     <p class="rp-where">${rpLine(c)}</p>
@@ -2231,7 +2233,7 @@ function rpOpen(){
 }
 
 // ---------- the button: lesson row (beside the page tag) and the exam header ----------
-function rpButton(){ const b=el('button','rpbtn',RPFLAG); b.type='button'; b.setAttribute('aria-label','Report a problem'); b.addEventListener('click',e=>{ e.stopPropagation(); rpOpen(); }); return b; }
+function rpButton(){ const b=el('button','rpbtn',RPFLAG); b.type='button'; b.setAttribute('aria-label','بلّغ عن مشكلة'); b.addEventListener('click',e=>{ e.stopPropagation(); rpOpen(); }); return b; }
 (function(){
   const sg=$('#lesson .sign'); if(sg) sg.append(rpButton());   // end of the subject·term line (2026-11-14), no longer beside the page tag
   const xh=$('#exam > header'); if(xh) xh.append(rpButton());
@@ -4108,8 +4110,10 @@ async function qMatch(btn,it,s){
   // a line from the picture to the letter in the middle, drawn out like a pencil line
   const ring=btn.closest('.qboard.ring'); if(!ring) qLines(btn);
   if(ring&&anim) G.fromTo(btn,{'--ring':1.5},{'--ring':1,duration:.4,ease:'back.out(2)'});
-  celebrate(btn); if(!s.silent) qSound(it.src,it.word);
-  if(qMore(s)) return; return qDone(s,run,1100);
+  const said=s.silent?null:qSound(it.src,it.word);
+  if(qMore(s)) return celebrate(btn);
+  try{ await said; }catch(_){}   // the LAST answer of the board is read to the end, THEN the celebration (Ahmed 2026-12-29)
+  if(run!==qz.run) return; celebrate(btn); return qDone(s,run,1100);
 }
 // a right answer of a board that has more answers still to find: its star, and on to the next one at once (nothing waits, so the child can tap the next right picture straight away)
 const qBoardHelp=(q,w)=>{ const s=q.set, ps=$$('.qmp',w), it=s.items.find((x,k)=>x.answer&&ps[k]&&!ps[k].classList.contains('done')); return it?[ps[s.items.indexOf(it)]]:[]; };
@@ -4329,10 +4333,10 @@ async function qLinkTry(bd,s,a,b){
   if(wb.dataset.k!==pb.dataset.k&&!(s.group&&(it.text2?s.items[+pb.dataset.k].text2===it.text2:it.pic&&s.items[+pb.dataset.k].word===it.word))){ const l=qLinkLine(bd,wb,pb,'qlj bad'); setTimeout(()=>l.remove(),500); return qBad([wb,pb]); }
   if(!qSetMoreAfter(s)) qz.busy=true; wb.classList.add('done'); pb.classList.add('done'); bd._pairs.push([wb,pb]);
   const l=qLinkLine(bd,wb,pb); if(anim){ const len=l.getTotalLength?l.getTotalLength():300; G.fromTo(l,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.35,ease:'power2.out'}); }
-  celebrate(pb); const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
-  if(qMore(s)) return;
-  try{ await said; }catch(_){}   // the LAST pair: wait until its word has really finished (loading + playing) before the next page / award can cut it
-  if(run!==qz.run) return; return qDone(s,run,900);
+  const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
+  if(qMore(s)) return celebrate(pb);
+  try{ await said; }catch(_){}   // the LAST pair is read to the end (loading + playing), THEN the celebration, then the next page / award (Ahmed 2026-12-29)
+  if(run!==qz.run) return; celebrate(pb); return qDone(s,run,900);
 }
 /* choice: tap the right word of the two; it gets a hand-drawn ring */
 async function qChoose(btn,k,q){
@@ -4636,11 +4640,11 @@ function ewDrawMap(s){
 /* EASY WORDS — the lesson screen. It IS the curriculum app's lesson screen (js/lesson.js tab bar + js/vocab.js words template: say the word 2 times with its syllables,
    helper buttons, then the child writes it). Only two tabs: Words (that template, untouched) and Practice (js/words-practice.js). */
 TABS.practice=['Practice','quiz']; PARTS.push(['practice','Practice']);
-// the dots under the question: one per QUESTION of the round, a gap between the groups; the one on screen is solid; tap a dot to go to that question
+// the dots under the question: one per QUESTION of the round; the one on screen is solid; tap a dot to go to that question
 function lnavPaint(){
   const d=$('#lmDots'); if(!d) return;
-  if(tab!=='practice'||!ep.groups||ep.qs.length<2||!ep.qs[ep.i]){ d.hidden=true; d.innerHTML=''; return; }
-  const cur=ep.i; d.hidden=false; d.innerHTML=ep.qs.map((q,k)=>`<button class="ldot${k===cur?' on':''}${q.done?' done':''}${k&&q.g!==ep.qs[k-1].g?' gs':''}" aria-label="${k+1}"></button>`).join('');
+  if(tab!=='practice'||!ep.qs||ep.qs.length<2||!ep.qs[ep.i]){ d.hidden=true; d.innerHTML=''; return; }
+  const cur=ep.i; d.hidden=false; d.innerHTML=ep.qs.map((q,k)=>`<button class="ldot${k===cur?' on':''}${q.done?' done':''}" aria-label="${k+1}"></button>`).join('');
   $$('.ldot',d).forEach((b,k)=>b.addEventListener('click',()=>epGo(k)));
   const on=$('.ldot.on',d); if(on) d.scrollLeft=on.offsetLeft-d.clientWidth/2+on.offsetWidth/2;
 }
@@ -4707,32 +4711,42 @@ const EP_CAN={
   puzzle:(v)=>!!v.img&&epPuz(v)!==null,
   match:(v,pool)=>!!v.img&&pool.filter(x=>x.img).length>=3
 };
-// the round is made of GROUPS, one per question template (like the exercise groups of the curriculum app); each group has `per` questions, the words at random,
-// never the same word twice in a row. The dots under the question are the groups; the stars above it are the questions of the group on screen.
+// the round is MIXED (Ahmed 2026-12-29): each question template gets `per` questions (words at random), then all of them are mixed so two questions in a row are
+// never of the same kind (and not of the same word when it can be helped). The dots under the question and the stars are the questions of the whole round.
 function epBuild(pool,per,types){
-  const out=[]; let last=null; ep.groups=[];
+  const lists=[];
   types.forEach((t,ti)=>{
     const per_=Array.isArray(per)?per[ti]:per; if(!per_) return;   // (a test: the number asked for is shared out between the kinds, so it is exact)
     const ok=pool.filter(v=>EP_CAN[t](v,pool)); if(!ok.length) return;
-    const g=ep.groups.length, start=out.length; let bag=[];
+    const list=[]; let bag=[], last=null;
     for(let k=0;k<per_;k++){
       if(!bag.length) bag=epShuffle(ok);
       let v=bag.pop(); if(ok.length>1&&v===last&&bag.length){ const w=bag.pop(); bag.push(v); v=w; }
-      last=v; const q={t,v,g};
+      last=v; const q={t,v};
       if(t==='missing'){ const ix=epIdx(v.word), many=ix.length>=6; q.hide=epShuffle(ix).slice(0,many?2:1).sort((a,b)=>a-b); }
       if(t==='match'){ const others=epShuffle(pool.filter(x=>x.img&&x!==v&&x.word!==v.word)); q.set=epShuffle([v,...others.slice(0,Math.min(3,others.length))]); }
-      out.push(q);
+      list.push(q);
     }
-    ep.groups.push({t,start,n:per_});
+    lists.push(list);
   });
-  return out;
+  return epMix(lists);
+}
+function epMix(lists){
+  const out=[]; let prev=null;
+  for(;;){
+    const left=lists.filter(l=>l.length); if(!left.length) return out;
+    let c=left.filter(l=>!prev||l[0].t!==prev.t); if(!c.length) c=left;
+    const max=Math.max(...c.map(l=>l.length)); c=c.filter(l=>l.length>=max-1);   // the kind with many left goes first, so no kind piles up at the end
+    const other=l=>l.findIndex(q=>!prev||q.v!==prev.v), fresh=c.filter(l=>other(l)>=0), list=epShuffle(fresh.length?fresh:c)[0];
+    prev=list.splice(Math.max(0,other(list)),1)[0]; out.push(prev);
+  }
 }
 // start a round. o = {pool,n,types,src,title} or nothing = the open lesson's own words
 function epStart(o){
   o=o||{}; ep.run++; ep.pool=(o.pool||(LESSON.ep&&LESSON.ep.pool)||LESSON.vocab).filter(v=>v&&v.word);
   ep.n=o.n||(LESSON.ep&&LESSON.ep.n)||(EW.cfg&&EW.cfg.questions)||5;
   ep.types=(o.types||(LESSON.ep&&LESSON.ep.types)||(EW.cfg&&EW.cfg.types)||['match','puzzle','missing','order','picture']).filter(t=>EP_CAN[t]&&ep.pool.some(v=>EP_CAN[t](v,ep.pool)));
-  ep.src=o.src||LESSON.epSrc||'lesson'; ep.i=0; ep.bad=0; ep.busy=false; ep.lastG=-1;
+  ep.src=o.src||LESSON.epSrc||'lesson'; ep.i=0; ep.bad=0; ep.busy=false; ep.lastT='';
   if(!ep.pool.length){ $('#stage').innerHTML='<div class="ew-empty">مفيش كلمات للتدريب</div>'; return; }
   if(!ep.types.length) ep.types=['order'];
   const total=!!(o.n||(LESSON.ep&&LESSON.ep.n)); let per=ep.n; if(total){ const k=ep.types.length, b=Math.floor(ep.n/k), r=ep.n%k; ep.types=epShuffle(ep.types); per=ep.types.map((_,i)=>b+(i<r?1:0)); }
@@ -4740,8 +4754,7 @@ function epStart(o){
 }
 function epLayout(){ const L=$('#lesson'), land=innerWidth>innerHeight*1.1; L.classList.toggle('q-land',land); L.classList.toggle('q-port',!land); }
 addEventListener('resize',()=>{ if(tab==='practice') epLayout(); });
-function epGrp(){ return ep.groups[ep.qs[ep.i].g]; }
-function epDots(){ const g=epGrp(); return Array.from({length:g.n},(_,k)=>`<i data-i="${g.start+k}">${STAR(false)}</i>`).join(''); }
+function epDots(){ return ep.qs.map((_,k)=>`<i data-i="${k}">${STAR(false)}</i>`).join(''); }
 function epHelpBtn(fn){   // the Help bulb always stands right beside the speaker (in the word row; the link question has no word row, so it stands in the header row): the page never moves
   const r=$('#lmeta .lm-r'); if(r) r.replaceChildren(); const w=$('#stage .quiz.ep'); if(!w) return;
   let hb=$('.qhelpb',w); if(!hb){ hb=helpBtn('qhelpb','ساعدني'); const wd=$('.qword',w); (wd&&!wd.hidden?wd:$('.qhead',w)).append(hb); }
@@ -4753,22 +4766,23 @@ function epShow(){
   w.dataset.type=q.t==='match'?'link':q.t==='puzzle'?'puzzle':'type'; w.dataset.ep=q.t; w.lang=EW_SUBJ[(ewSubjOf(q.v.lid||'')||{}).id]?.lang==='ar'?'ar':'en';
   w.innerHTML=`<div class="qhead"><span class="qtask">${EP_TASK[lg][task]}</span></div><div class="qdots"></div>
     <div class="qword" dir="ltr"><b></b><button class="qsay" aria-label="اسمع">${say}</button></div><div class="qplay"></div><div class="qans"></div>`;
-  st.append(w); const dots=$('.qdots',w); dots.style.setProperty('--n',epGrp().n); dots.innerHTML=epDots();
+  st.append(w); const dots=$('.qdots',w); dots.style.setProperty('--n',ep.qs.length); dots.innerHTML=epDots();
   $$('i',dots).forEach(d=>{ const k=+d.dataset.i; d.classList.toggle('cur',k===ep.i); if(k<ep.i){ d.innerHTML=STAR(true); d.classList.add('got'); } });
   $('.qword .qsay',w).addEventListener('click',e=>{ e.stopPropagation(); epSay(q.v); });
   q.bad=0; q.try=0;
-  // the header is read once when a new group (exercise) starts, and again when it is tapped (same as the curriculum app's qTask)
+  // the header is read when the KIND of question changes from the one before, and again when it is tapped
   const tk=$('.qtask',w), say_task=()=>{ tk.classList.add('lit'); const dn=()=>tk.classList.remove('lit'); return epTaskSay(lg,task).then(dn,dn); };
-  ep.taskP=ep.lastG!==q.g?say_task():Promise.resolve(); ep.lastG=q.g; tk.addEventListener('click',()=>{ if(!ep.busy) say_task(); });
+  ep.taskP=ep.lastT!==task?say_task():Promise.resolve(); ep.lastT=task; tk.addEventListener('click',()=>{ if(!ep.busy) say_task(); });
   ({missing:epMissing,order:epOrder,picture:epPicture,match:epMatch,puzzle:epPuzzle})[q.t](q,w,run); lnavPaint(); if(q.t==='order'||q.t==='match'||q.t==='puzzle') kbDrop();
   if(anim) G.fromTo(w,{opacity:0,y:14},{opacity:1,y:0,duration:.25});
 }
 // the right answer: celebrate, say the word, record it for the report, next question
-async function epRight(q,w,run,wordsOk){
+async function epRight(q,w,run,wordsOk,lastV){
   if(ep.busy||run!==ep.run) return; ep.busy=true; epHelpBtn(null);
   const bad=q.t==='match'?(wordsOk.some(x=>!x.ok)):q.bad; if(bad) ep.bad++;
   if(q.t==='match') wordsOk.forEach(x=>ewRec(x.v,x.ok)); else ewRec(q.v,!q.bad);
   q.done=1; const d=$(`.qdots i[data-i="${ep.i}"]`,w); if(d){ d.innerHTML=STAR(true); d.classList.add('got'); if(anim) G.fromTo(d,{scale:1.8},{scale:1,duration:.6,ease:'elastic.out(1.2,.4)'}); }
+  if(lastV){ vStop(); try{ await epSay(lastV); }catch(e){} if(run!==ep.run) return; }   // link: the LAST pair's word is read to the end before the celebration (Ahmed 2026-12-29)
   celebrate(q.t==='match'?$('.epm',w):q.t==='puzzle'?($('.qxpword',w)||w):($('.qword b',w)||w));
   { const nq=ep.qs[ep.i+1], ip=$('#qin'); if(nq&&(nq.t==='missing'||nq.t==='picture')) { if(!ip||document.activeElement!==ip) kbKeep(); } else if(ip) ip.blur(); }
   try{ if(q.t!=='match'&&q.t!=='puzzle') await epSay(q.v); await epWait(900,run); }catch(e){ return; }
@@ -4840,7 +4854,7 @@ function epMatch(q,w,run){
     if(wb.dataset.k!==pb.dataset.k){ const l=qLinkLine(bd,wb,pb,'qlj bad'); setTimeout(()=>l.remove(),500); qBad([wb,pb]); ok[+wb.dataset.k].ok=false; return; }
     wb.classList.add('done'); pb.classList.add('done'); bd._pairs.push([wb,pb]); const l=qLinkLine(bd,wb,pb);
     if(anim){ const len=l.getTotalLength?l.getTotalLength():300; G.fromTo(l,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.35,ease:'power2.out'}); }
-    celebrate(pb); blip(620+done*60,.06); done++; if(done>=n) epRight(q,w,run,ok); else epSay(set[+wb.dataset.k]); };
+    blip(620+done*60,.06); done++; if(done>=n) return epRight(q,w,run,ok,set[+wb.dataset.k]); celebrate(pb); epSay(set[+wb.dataset.k]); };
   bd.addEventListener('pointerdown',e=>{ const b=e.target.closest('.qlk'); if(!b||ep.busy||run!==ep.run) return; e.preventDefault(); hideHint();
     if(b.classList.contains('done')){ if(kind(b)==='w') epSay(set[+b.dataset.k]); return; }
     drag={b,x:e.clientX,y:e.clientY,moved:false}; try{ bd.setPointerCapture(e.pointerId); }catch(_){} });
@@ -4867,7 +4881,7 @@ function epFinish(){
   epHelpBtn(null); ewPopup('practice',{right,n});
 }
 
-// move between QUESTIONS (not groups): the dots under the question, or a swipe with the finger / drag with the mouse on the question
+// move between QUESTIONS: the dots under the question, or a swipe with the finger / drag with the mouse on the question
 function epGo(i){ if(ep.busy||i<0||i>=ep.qs.length||i===ep.i) return; blip(600); ep.i=i; epShow(); }
 (()=>{ let d=null; const st=$('#stage');
   st.addEventListener('pointerdown',e=>{ if(tab!=='practice'||e.target.closest('.qlk,.eptile,input,button')) return; d={x:e.clientX,y:e.clientY}; });

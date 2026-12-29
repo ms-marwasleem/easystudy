@@ -1,11 +1,11 @@
 /* EASY WORDS — the lesson screen. It IS the curriculum app's lesson screen (js/lesson.js tab bar + js/vocab.js words template: say the word 2 times with its syllables,
    helper buttons, then the child writes it). Only two tabs: Words (that template, untouched) and Practice (js/words-practice.js). */
 TABS.practice=['Practice','quiz']; PARTS.push(['practice','Practice']);
-// the dots under the question: one per QUESTION of the round, a gap between the groups; the one on screen is solid; tap a dot to go to that question
+// the dots under the question: one per QUESTION of the round; the one on screen is solid; tap a dot to go to that question
 function lnavPaint(){
   const d=$('#lmDots'); if(!d) return;
-  if(tab!=='practice'||!ep.groups||ep.qs.length<2||!ep.qs[ep.i]){ d.hidden=true; d.innerHTML=''; return; }
-  const cur=ep.i; d.hidden=false; d.innerHTML=ep.qs.map((q,k)=>`<button class="ldot${k===cur?' on':''}${q.done?' done':''}${k&&q.g!==ep.qs[k-1].g?' gs':''}" aria-label="${k+1}"></button>`).join('');
+  if(tab!=='practice'||!ep.qs||ep.qs.length<2||!ep.qs[ep.i]){ d.hidden=true; d.innerHTML=''; return; }
+  const cur=ep.i; d.hidden=false; d.innerHTML=ep.qs.map((q,k)=>`<button class="ldot${k===cur?' on':''}${q.done?' done':''}" aria-label="${k+1}"></button>`).join('');
   $$('.ldot',d).forEach((b,k)=>b.addEventListener('click',()=>epGo(k)));
   const on=$('.ldot.on',d); if(on) d.scrollLeft=on.offsetLeft-d.clientWidth/2+on.offsetWidth/2;
 }

@@ -289,8 +289,10 @@ async function qMatch(btn,it,s){
   // a line from the picture to the letter in the middle, drawn out like a pencil line
   const ring=btn.closest('.qboard.ring'); if(!ring) qLines(btn);
   if(ring&&anim) G.fromTo(btn,{'--ring':1.5},{'--ring':1,duration:.4,ease:'back.out(2)'});
-  celebrate(btn); if(!s.silent) qSound(it.src,it.word);
-  if(qMore(s)) return; return qDone(s,run,1100);
+  const said=s.silent?null:qSound(it.src,it.word);
+  if(qMore(s)) return celebrate(btn);
+  try{ await said; }catch(_){}   // the LAST answer of the board is read to the end, THEN the celebration (Ahmed 2026-12-29)
+  if(run!==qz.run) return; celebrate(btn); return qDone(s,run,1100);
 }
 // a right answer of a board that has more answers still to find: its star, and on to the next one at once (nothing waits, so the child can tap the next right picture straight away)
 const qBoardHelp=(q,w)=>{ const s=q.set, ps=$$('.qmp',w), it=s.items.find((x,k)=>x.answer&&ps[k]&&!ps[k].classList.contains('done')); return it?[ps[s.items.indexOf(it)]]:[]; };
@@ -510,10 +512,10 @@ async function qLinkTry(bd,s,a,b){
   if(wb.dataset.k!==pb.dataset.k&&!(s.group&&(it.text2?s.items[+pb.dataset.k].text2===it.text2:it.pic&&s.items[+pb.dataset.k].word===it.word))){ const l=qLinkLine(bd,wb,pb,'qlj bad'); setTimeout(()=>l.remove(),500); return qBad([wb,pb]); }
   if(!qSetMoreAfter(s)) qz.busy=true; wb.classList.add('done'); pb.classList.add('done'); bd._pairs.push([wb,pb]);
   const l=qLinkLine(bd,wb,pb); if(anim){ const len=l.getTotalLength?l.getTotalLength():300; G.fromTo(l,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.35,ease:'power2.out'}); }
-  celebrate(pb); const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
-  if(qMore(s)) return;
-  try{ await said; }catch(_){}   // the LAST pair: wait until its word has really finished (loading + playing) before the next page / award can cut it
-  if(run!==qz.run) return; return qDone(s,run,900);
+  const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
+  if(qMore(s)) return celebrate(pb);
+  try{ await said; }catch(_){}   // the LAST pair is read to the end (loading + playing), THEN the celebration, then the next page / award (Ahmed 2026-12-29)
+  if(run!==qz.run) return; celebrate(pb); return qDone(s,run,900);
 }
 /* choice: tap the right word of the two; it gets a hand-drawn ring */
 async function qChoose(btn,k,q){

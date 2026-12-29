@@ -2075,8 +2075,10 @@ async function qMatch(btn,it,s){
   // a line from the picture to the letter in the middle, drawn out like a pencil line
   const ring=btn.closest('.qboard.ring'); if(!ring) qLines(btn);
   if(ring&&anim) G.fromTo(btn,{'--ring':1.5},{'--ring':1,duration:.4,ease:'back.out(2)'});
-  celebrate(btn); if(!s.silent) qSound(it.src,it.word);
-  if(qMore(s)) return; return qDone(s,run,1100);
+  const said=s.silent?null:qSound(it.src,it.word);
+  if(qMore(s)) return celebrate(btn);
+  try{ await said; }catch(_){}   // the LAST answer of the board is read to the end, THEN the celebration (Ahmed 2026-12-29)
+  if(run!==qz.run) return; celebrate(btn); return qDone(s,run,1100);
 }
 // a right answer of a board that has more answers still to find: its star, and on to the next one at once (nothing waits, so the child can tap the next right picture straight away)
 const qBoardHelp=(q,w)=>{ const s=q.set, ps=$$('.qmp',w), it=s.items.find((x,k)=>x.answer&&ps[k]&&!ps[k].classList.contains('done')); return it?[ps[s.items.indexOf(it)]]:[]; };
@@ -2296,10 +2298,10 @@ async function qLinkTry(bd,s,a,b){
   if(wb.dataset.k!==pb.dataset.k&&!(s.group&&(it.text2?s.items[+pb.dataset.k].text2===it.text2:it.pic&&s.items[+pb.dataset.k].word===it.word))){ const l=qLinkLine(bd,wb,pb,'qlj bad'); setTimeout(()=>l.remove(),500); return qBad([wb,pb]); }
   if(!qSetMoreAfter(s)) qz.busy=true; wb.classList.add('done'); pb.classList.add('done'); bd._pairs.push([wb,pb]);
   const l=qLinkLine(bd,wb,pb); if(anim){ const len=l.getTotalLength?l.getTotalLength():300; G.fromTo(l,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.35,ease:'power2.out'}); }
-  celebrate(pb); const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
-  if(qMore(s)) return;
-  try{ await said; }catch(_){}   // the LAST pair: wait until its word has really finished (loading + playing) before the next page / award can cut it
-  if(run!==qz.run) return; return qDone(s,run,900);
+  const said=qLinkSay(it);   // "full": the joined phrase of the pair (word + its partner), said on a right join
+  if(qMore(s)) return celebrate(pb);
+  try{ await said; }catch(_){}   // the LAST pair is read to the end (loading + playing), THEN the celebration, then the next page / award (Ahmed 2026-12-29)
+  if(run!==qz.run) return; celebrate(pb); return qDone(s,run,900);
 }
 /* choice: tap the right word of the two; it gets a hand-drawn ring */
 async function qChoose(btn,k,q){
@@ -6030,7 +6032,9 @@ const RPT={
   en:{title:'Report a problem',kinds:[['answer','Wrong answer'],['picture','Wrong picture'],['sound','Wrong sound'],['text','Spelling mistake'],['other','Something else']],
     ph:'Tell us what is wrong (optional)',send:'Send',cancel:'Cancel',thanks:'Thank you! Report sent',kept:'Saved. It will be sent when the internet is back',unit:'Unit',lesson:'Lesson',page:'Page',q:'Question',word:'Word',
     tab:{...Object.fromEntries(Object.entries(TABDEF).map(([k,d])=>[k,d.rpEn])),exam:'Exam paper'}}};
-const rpT=()=>RPT[isAr()?'ar':'en'];
+const rpT=()=>RPT.ar;   // 2026-12-26 (Ahmed): everything said to a parent is ARABIC whatever the subject's language (RPT.en kept only as data, never used)
+const RPSUB={arabic:'عربي','en-ol':'إنجليزي OL','en-al':'إنجليزي AL',math:'رياضيات (إنجليزي)','math-ar':'رياضيات',german:'ألماني'};
+const rpTab=k=>{ const id=(typeof SUBJECT!=='undefined'&&SUBJECT&&SUBJECT.id)||''; return TABNAMES[/^math/.test(id)?'mar':'ar'][k]; };   // the tab's ARABIC name (math: هيا نتدرب)
 const RPFLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg>';
 
 // the place the child / parent is looking at, read from the app's state
@@ -6040,7 +6044,7 @@ function rpCtx(){
     const m=X.lesson; if(m){ c.lesson=m.folder||m.id; c.unit=m.unit; } return c; }
   if(!LESSON) return c;
   const m=SUBJECT&&SUBJECT.lessons.find(l=>l.id===LESSON.id)||{};
-  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab; try{ if(typeof tabName==='function') c.tabName=tabName(tab)||''; }catch(e){}   // the tab's name in THIS subject (math: هيا نتدرب / Exercise) for the dashboard header; c.go = the deep link (js/deeplink.js)
+  c.lesson=m.folder||LESSON.id; c.unit=m.unit; c.lessonNo=m.lesson; c.lessonTitle=m.title||LESSON.title||''; c.tab=tab; try{ if(typeof tabName==='function') c.tabName=rpTab(tab)||''; }catch(e){}   // the tab's name in THIS subject (math: هيا نتدرب / Exercise) for the dashboard header; c.go = the deep link (js/deeplink.js)
   c.go=[SUBJECT?SUBJECT.id:'',m.folder||'',tab].join('/');
   if(inQ()&&typeof qz!=='undefined'&&qz.list[qz.i]){ const s=qz.list[qz.i].set; c.book=qz.src; c.page=s.page; c.ex=s.ex; c.part=s.part||s.model||''; c.qi=qz.i+1; c.qn=qz.list.length; { const g=qGrp(s), L=qz.list.filter(q=>qGrp(q.set)===g); c.qp=L.indexOf(qz.list[qz.i])+1; c.qpn=L.length; }   /* qi/qn = place in the WHOLE tab list (old reports); qp/qpn = place inside this exercise = the stars the child sees (2026-12-18: «3 of 3» was the tab total) */ if(s.page!=null&&s.page!=='') c.go+='/p'+s.page; c.qtype=s.type; c.task=String(s.task||'').slice(0,120); }
   else if(tab==='words'&&LESSON.vocab&&LESSON.vocab[vs.i]){ c.wordNo=vs.i+1; c.word=LESSON.vocab[vs.i].word; const ps=m.pages&&[].concat(m.pages.words||[]); if(ps&&ps.length) c.page=ps[0]; }
@@ -6048,8 +6052,8 @@ function rpCtx(){
   return c;
 }
 // a short human line for the popup, e.g. "الوحدة ١ · الدرس ٣ · أسئلة الكتاب · صفحة ١٤ · سؤال ٢"
-function rpLine(c){ const t=rpT(), n=v=>isAr()?num(v):v, out=[];
-  if(c.subjectName) out.push(c.subjectName);
+function rpLine(c){ const t=rpT(), n=v=>String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), out=[];
+  if(c.subjectName) out.push(RPSUB[c.subject]||c.subjectName);
   if(c.unit!=null&&c.unit!=='') out.push(t.unit+' '+n(c.unit)); if(c.lessonNo!=null&&c.lessonNo!=='') out.push(t.lesson+' '+n(c.lessonNo));
   if(c.tab) out.push(c.tabName||t.tab[c.tab]||c.tab);
   if(c.title) out.push(c.title);
@@ -6075,7 +6079,7 @@ async function rpRetry(){ const q=rpQueue(), todo=q.filter(r=>!r.sent); for(cons
 // ---------- the popup ----------
 function rpOpen(){
   if(RP.open) return; RP.open=true; hideHint(); if(typeof stopVoice==='function') stopVoice();
-  const t=rpT(), c=rpCtx(), o=el('div','overlay rp-ov','<div class="rays"></div>'); o.dir=isAr()?'rtl':'ltr';
+  const t=rpT(), c=rpCtx(), o=el('div','overlay rp-ov','<div class="rays"></div>'); o.dir='rtl';
   let kind='';
   o.insertAdjacentHTML('beforeend',`<div class="popup rp-pop" role="dialog" aria-label="${t.title}"><h2 class="outline">${t.title}</h2>
     <p class="rp-where">${rpLine(c)}</p>
@@ -6095,7 +6099,7 @@ function rpOpen(){
 }
 
 // ---------- the button: lesson row (beside the page tag) and the exam header ----------
-function rpButton(){ const b=el('button','rpbtn',RPFLAG); b.type='button'; b.setAttribute('aria-label','Report a problem'); b.addEventListener('click',e=>{ e.stopPropagation(); rpOpen(); }); return b; }
+function rpButton(){ const b=el('button','rpbtn',RPFLAG); b.type='button'; b.setAttribute('aria-label','بلّغ عن مشكلة'); b.addEventListener('click',e=>{ e.stopPropagation(); rpOpen(); }); return b; }
 (function(){
   const sg=$('#lesson .sign'); if(sg) sg.append(rpButton());   // end of the subject·term line (2026-11-14), no longer beside the page tag
   const xh=$('#exam > header'); if(xh) xh.append(rpButton());
