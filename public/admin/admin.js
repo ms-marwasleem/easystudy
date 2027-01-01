@@ -28,7 +28,7 @@ async function boot(){
   const F=S.access.free; F.mode='first'; delete F.perSubject; if(F.count==null||F.count>5) F.count=1; F.per=F.per||{}; F.list=F.list||[];   // free = first lessons of unit 1 per subject
   S.coins.referral=S.coins.referral||{on:false,coins:15}; if(S.coins.shareCoins==null) S.coins.shareCoins=1; if(!S.coins.dailyCap||S.coins.dailyCap>20) S.coins.dailyCap=20; if(!S.coins.lessonCost) S.coins.lessonCost=3;
   S.subs=S.subs||{}; S.subs.prices=S.subs.prices||{}; S.currOff=S.currOff||{}; S.schoolPerm=S.schoolPerm||{}; S.terms=S.terms||{}; S.promos=S.promos||[]; if(S.promoOn==null) S.promoOn=true;
-  Object.keys(S.items).forEach(k=>{ if(S.items[k].st!=='soon') delete S.items[k]; else S.items[k]={st:'soon'}; });   // old open/locked/price options removed: only "soon" is kept
+  Object.keys(S.items).forEach(k=>{ if(isT2Item(k)) return; if(S.items[k].st!=='soon') delete S.items[k]; else S.items[k]={st:'soon'}; });   // old open/locked/price options removed: only "soon" is kept (Term 1; Term 2 items keep open / soon / locked)
   if(typeof aoDraw==='function') aoDraw();   // 2026-12-18: admin-notice options drawn as soon as the saved settings are here (a later draw step failing must not leave the defaults showing)
   COURSE=await get('data/course.json');
     COURSE.subjects=COURSE.subjects.filter(s=>!s.hidden);   // hidden:true in data/course.json = subject switched off for now (German, Science); remove the flag to restore
@@ -44,7 +44,7 @@ async function boot(){
       s.units=(s.units||[]).filter(u=>s.lessons.some(l=>l.unit===u.unit)); });
   }
   $('#where').textContent=LOCKED?'مش قادرين نجيب الإعدادات الحالية دلوقتي، فالحفظ متوقف عشان ما يتمسحش حاجة. اتأكدي من الإنترنت ومن كلمة السر (زرار «كلمة السر») وافتحي الصفحة تاني.':'';
-  puInit(); drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports(); if(typeof aoDraw==='function') aoDraw();
+  await t2Load(); puInit(); drawSettings(); drawTree(); drawPromos(); drawUsers(); drawStats(); drawReports(); if(typeof aoDraw==='function') aoDraw();
   if(S.api){ const [ac,st]=await Promise.all([api('/admin/accounts'),api('/admin/stats')]); if(ac&&ac.accounts){ SRV.accounts=ac.accounts; drawUsers(); loadSubs(); } if(st&&st.hist){ SRV.stats=st; drawStats(); }
     if(st&&st.promoUses){ SRV.promoUses=st.promoUses; drawPromos(); }
     apState(); loadReports(); loadTrack().then(()=>drawUsers());
@@ -55,7 +55,8 @@ async function boot(){
 /* ---------- settings page ---------- */
 let CTYPES=[];
 const NUMS=[];   // credits are gone (Ahmed 2026-12-07): no price / reward / daily-cap fields
-const TERMS_ALL=[['t1','الترم الأول'],['t2','الترم الثاني']], TERMS=TERMS_ALL.filter(x=>x[0]==='t1');   // الترم الثاني مخفي لحد ما يتبني: ضيفي 't2' هنا ويرجع
+const TERMS_ALL=[['t1','الترم الأول'],['t2','الترم الثاني']], TERMS=TERMS_ALL.filter(x=>x[0]==='t1');   // جدول المستخدمين: الترم الأول بس
+const PRICE_TERMS=window.ADMIN_WORDS?TERMS:TERMS_ALL;   // الأسعار: الترمين (Ahmed 2027-01-01). الترم التاني في Easy Study بس، وتطبيق /t2 بيقرا p1:t2 و p1:t2m
 function drawSettings(){ $('#u-grade').innerHTML=GRADES.map(g=>`<option value="${esc(g.id)}">${esc(g.ar)}</option>`).join('');
   const C=S.coins, B=S.subs;
   $('#c-enabled').checked=!!C.enabled; $('#c-parentGate').checked=C.parentGate!==false;
@@ -63,7 +64,7 @@ function drawSettings(){ $('#u-grade').innerHTML=GRADES.map(g=>`<option value="$
   $('#c-wa').value=S.whatsapp||''; $('#c-email').value=S.adminEmail||''; $('#s-name').value=B.name||''; $('#s-link').value=B.link||'';
   $('#c-shareText').value=C.shareText||''; $('#c-shareUrl').value=C.shareUrl||'';
   $('#s-on').checked=!!B.on; $('#p-on').checked=S.promoOn!==false;
-  $('#f-count').value=S.access.free.count; drawPrices(); drawFreePer(); drawCurr(); drawSchools(); drawTerms(); drawWa();
+  $('#f-count').value=S.access.free.count; drawPrices(); drawFreePer(); drawCurr(); drawSchools(); drawTerms(); drawDevices(); drawWa();
 }
 // curricula on/off (S.currOff[id]=true = closed in the signup / student step)
 function drawCurr(){ const box=$('#curr-on'); box.innerHTML=CTYPES.map(t=>`<div class="row" data-t="${t.id}"><b class="nm">${esc(t.id==='private'?'لغات':t.ar)}</b><label class="sw"><input type="checkbox"${S.currOff[t.id]?'':' checked'}><span></span> متاح</label></div>`).join('');
@@ -80,7 +81,7 @@ function drawTerms(){ const box=$('#term-set'); if(!box) return; const T=S.terms
   $('#t2on',box).addEventListener('change',e=>{ T.t2=T.t2||{}; T.t2.enabled=e.target.checked; mark(); });
   $('#tact',box).addEventListener('change',e=>{ T.active=e.target.value; mark(); }); }
 function drawPrices(){ const P=S.subs.prices, box=$('#prices'), rows=[];
-  GRADES.forEach(g=>TERMS.flatMap(([t,tn])=>[[t,tn],[t+'m','اشتراك شهري (30 يوم)']]).forEach(([t,tn])=>{ const k=g.id+':'+t, p=P[k]||{}, fin=p.discOn&&+p.disc>0?+p.disc:(+p.price||0);
+  GRADES.forEach(g=>PRICE_TERMS.flatMap(([t,tn])=>[[t,tn],[t+'m',t==='t1'?'اشتراك شهري (30 يوم)':tn+' شهري (30 يوم)']]).forEach(([t,tn])=>{ const k=g.id+':'+t, p=P[k]||{}, fin=p.discOn&&+p.disc>0?+p.disc:(+p.price||0);
     rows.push(`<div class="row prc" data-k="${k}"><b class="nm">${esc(g.ar)} — ${tn}</b>
       <label>السعر <input type="number" min="0" data-f="price" value="${p.price!=null?p.price:''}" placeholder="500"></label>
       <label class="sw"><input type="checkbox" data-f="discOn"${p.discOn?' checked':''}><span></span> خصم</label>
@@ -103,6 +104,17 @@ $('#c-wa').addEventListener('input',e=>{ S.whatsapp=e.target.value.trim(); mark(
 $('#c-email').addEventListener('input',e=>{ S.adminEmail=e.target.value.trim(); mark(); });
 $('#s-name').addEventListener('input',e=>{ S.subs.name=e.target.value; mark(); });
 $('#s-link').addEventListener('input',e=>{ S.subs.link=e.target.value.trim(); mark(); });
+// devices limit of Term 2, per STUDENT (Ahmed 2027-01-01): S.devices = {on, max, removals (per 30 days), minutes (code life), one (one device at a time per subscribed student)}; a missing key = DEV_DEF. Read by Term 2's own Worker.
+const DEV_DEF={on:true,max:3,removals:2,minutes:10,one:true};
+const devVal=k=>{ const v=(S.devices||{})[k]; return v==null||v===''?DEV_DEF[k]:v; };
+function drawDevices(){ const box=$('#dev-set'); if(!box) return;
+  const sw=(k,t)=>`<tr><td><b>${t}</b></td><td><label class="sw"><input type="checkbox" data-v="${k}"${devVal(k)?' checked':''}><span></span></label></td></tr>`;
+  const num=(k,t,a,b)=>`<tr><td><b>${t}</b></td><td><input type="number" class="u-in" data-v="${k}" min="${a}" max="${b}" value="${devVal(k)}"></td></tr>`;
+  box.innerHTML=`<div class="utwrap"><table class="utbl sctbl"><tbody>${sw('on','تشغيل حد الأجهزة')}${num('max','أقصى عدد أجهزة للطالب',1,20)}${num('removals','مرات حذف جهاز للطالب كل 30 يوم',0,50)}${num('minutes','مدة كود إضافة جهاز (بالدقايق)',1,60)}${sw('one','جهاز واحد في نفس الوقت للطالب المشترك')}</tbody></table></div>`;
+  $$('[data-v]',box).forEach(i=>i.addEventListener('change',()=>{ const k=i.dataset.v; let v=i.checked;
+    if(i.type==='number'){ v=Math.round(+i.value); if(i.value===''||!(v>=+i.min&&v<=+i.max)) v=Math.min(+i.max,Math.max(+i.min,i.value===''?DEV_DEF[k]:v||0)); i.value=v; }
+    S.devices={...(S.devices||{}),[k]:v}; mark(); })); }
+if(window.ADMIN_WORDS) $('#dev-card').remove();   // Term 2 is in Easy Study only
 /* WhatsApp texts (2026-12-10): S.waTexts {perm,invite,school}; empty/missing = the app's own default (WA_DEF in js/coins.js, copied here) */
 const WA_FIELDS=[['perm','طلب السماح من المدرسة','برجاء السماح لى باستخدام المدرسة على {app} :\n{link}','{app} اسم التطبيق · {link} لينك التطبيق · {school} اسم المدرسة'],
  ['invite','دعوة مدرسة','اشتركوا لنا في التطبيق ده عشان الأولاد تستفيد\n{link}','{link} لينك التطبيق'],
@@ -121,23 +133,24 @@ const SEL=new Set(), OPEN=new Set();   // OPEN = expanded subject/unit ids (coll
 const kidsOf=s=>(s.units||[]).map(u=>({u,ls:(s.lessons||[]).filter(l=>l.unit===u.unit&&!l.hidden)}));
 function lessonOpen(l){ return l.built&&!(S.items['l:'+l.id]||{}).st; }
 function stOf(kind,s,u,ls,l){
+  if(s.t2) return t2State(kind,s,u,ls,l);
   if(kind==='les') return lessonOpen(l)?'open':'soon';
   const own=(S.items[kind==='subj'?'s:'+s.id:`u:${s.id}:${u.unit}`]||{}).st==='soon';
   const L=kind==='subj'?(s.lessons||[]).filter(x=>!x.hidden):ls, n=L.filter(lessonOpen).length;
   if(own||!n) return 'soon'; return n===L.length?'open':'mixed'; }
-const STLBL={open:'مفتوح',soon:'قريبًا',mixed:'مختلط'};
+const STLBL={open:'مفتوح',soon:'قريبًا',mixed:'مختلط',locked:'مقفول',auto:'تلقائي'};
 function row(cls,id,name,built,st,par){ return `<div class="it ${cls}" data-id="${id}"${par?` data-par="${par}"`:''}><input type="checkbox" class="sel"${SEL.has(id)?' checked':''} aria-label="تعليم">${cls==='les'?'':'<b class="car">◂</b>'}<i class="dot${built?' b':''}"></i><span class="nm" title="${esc(name)}">${esc(name)}</span><span class="stb ${st}">${STLBL[st]}</span></div>`; }
 // the subjects of one curriculum: its type's list (+ English AL for the experimental one); لغات = the base book of every private school + the school's own subjects
 function currSubjects(id){ const ty=CTYPES.find(c=>c.id===id)||{}; if(id!=='private'&&ty.subjects) return ty.subjects.concat(id==='tajribi'?['en-al']:[]);
   const out=[]; (window.CSCH||[]).forEach(sc=>{ const b=CTYPES.find(c=>c.id===sc.base)||{}; out.push(...(b.subjects||[]),...(sc.subjects||[])); }); return out; }
 function drawTree(){
-  const sel=$('#l-subj'), cur=sel.value; sel.innerHTML='<option value="">كل المواد</option>'+(window.ADMIN_WORDS?`<optgroup label="حسب المنهج">${(CTYPES||[]).map(c=>`<option value="c:${c.id}">${esc(c.id==='private'?'لغات':c.ar||c.id)}</option>`).join('')}</optgroup>`:'')+COURSE.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join(''); sel.value=cur;
+  const SUBJ=treeSubjects(), sel=$('#l-subj'), cur=sel.value; sel.innerHTML='<option value="">كل المواد</option>'+(window.ADMIN_WORDS?`<optgroup label="حسب المنهج">${(CTYPES||[]).map(c=>`<option value="c:${c.id}">${esc(c.id==='private'?'لغات':c.ar||c.id)}</option>`).join('')}</optgroup>`:'')+SUBJ.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join(''); sel.value=cur;
   const inSel=s=>!sel.value||s.id===sel.value||(sel.value.startsWith('c:')&&currSubjects(sel.value.slice(2)).includes(s.id));   // a curriculum (عام / تجريبي) shows its subjects
-  $('#tree').innerHTML=COURSE.subjects.filter(inSel).map(s=>{
-    let h=row('subj','s:'+s.id,s.name,!!s.lessons,s.lessons?stOf('subj',s):'soon');
+  $('#tree').innerHTML=SUBJ.filter(inSel).map(s=>{
+    let h=row('subj','s:'+s.id,s.name,s.t2?s.lessons.some(l=>l.built):!!s.lessons,s.lessons?stOf('subj',s):'soon');
     kidsOf(s).forEach(({u,ls})=>{ h+=row('unit',`u:${s.id}:${u.unit}`,u.label||`الوحدة ${ar(u.unit)}`,ls.some(l=>l.built),stOf('unit',s,u,ls),'s:'+s.id);
       ls.forEach(l=>h+=row('les','l:'+l.id,`${ar(l.lesson)}. ${l.title||l.planned||'—'}`,l.built,stOf('les',s,u,ls,l),`u:${s.id}:${u.unit}`)); });
-    return h; }).join('');
+    return h; }).join('')||t2Empty();
   $$('#tree .it').forEach(r=>$('.sel',r).addEventListener('change',e=>{ const id=r.dataset.id, on=e.target.checked, rows=$$('#tree .it'), i=rows.indexOf(r), cls=r.classList.contains('subj')?'subj':r.classList.contains('unit')?'unit':'les';
     const set=(x,v)=>{ v?SEL.add(x.dataset.id):SEL.delete(x.dataset.id); $('.sel',x).checked=v; }; set(r,on);
     if(cls!=='les') for(let k=i+1;k<rows.length;k++){ const c=rows[k].classList; if(c.contains('subj')||(cls==='unit'&&c.contains('unit'))) break; set(rows[k],on); }
@@ -150,10 +163,33 @@ function applyOpen(){   // a unit shows only when its subject is open, a lesson 
     if(p){ hide=!OPEN.has(p); if(!hide&&r.classList.contains('les')) hide=!OPEN.has('s:'+p.split(':')[1]); }
     r.classList.toggle('cl',hide); r.classList.toggle('xo',OPEN.has(r.dataset.id)); }); }
 function bulkInfo(){ const n=SEL.size; $('#bulk-n').textContent=n?'معلّم '+ar(n):'مفيش حاجة معلّمة'; $$('#bulk button').forEach(b=>b.disabled=!n); }
-$$('#bulk button').forEach(b=>b.addEventListener('click',()=>{ const st=b.dataset.st;
+$$('#bulk button').forEach(b=>b.addEventListener('click',()=>{ const st=b.dataset.st; if(LTERM==='t2') return t2Bulk(st);
   SEL.forEach(id=>{ if(st==='soon') S.items[id]={st:'soon'}; else delete S.items[id]; });
   SEL.clear(); mark(); drawTree(); toast(st==='soon'?'اتحطت "قريبًا"':st==='open'?'اتفتحت (اللي جاهز بس)':'اتلغى التعليم'); }));
 $('#l-subj').addEventListener('change',drawTree);
+
+/* ---------- lessons page, Term 2 (Ahmed 2027-01-01): open | soon | locked | automatic ----------
+   The lesson list is Term 2's own (t2/course.json, written by its build); nothing is copied here. Its ids are the ones the /t2 app reads in settings.items:
+   s:t2-<subject>, u:t2-<subject>:<unit>, l:t2-<subject>-<lesson>. Rule (same as /t2 access.ts): lesson wins over unit, unit over subject; a lesson with no content (a unit test: no unit.exam) is always "soon";
+   no entry = automatic (free trial / share / subscription decide). Term 1 items are never touched here. */
+let LTERM='t1', T2SUBJ=[];
+const isT2Item=k=>/^[sul]:t2-/.test(k);
+async function t2Load(){ if(window.ADMIN_WORDS) return;   // Term 2 is in Easy Study only
+  const c=await get('t2/course.json').catch(()=>null), list=(c&&Array.isArray(c.subjects)&&c.subjects)||[];
+  T2SUBJ=list.map(s=>{ const id='t2-'+s.id, units=s.units||[]; return {id,t2:true,name:s.arabic||(s.tag?`${s.name} ${s.tag}`:s.name),units:units.map(u=>({unit:u.id,label:u.name})),
+    lessons:units.flatMap(u=>(u.lessons||[]).map((l,i)=>({id:`${id}-${l.id}`,unit:u.id,lesson:i+1,title:l.name,built:!!(l.kind==='test'?u.exam:l.file)})))}; }); }
+const treeSubjects=()=>LTERM==='t2'?T2SUBJ:COURSE.subjects;
+const t2Empty=()=>LTERM==='t2'?'<p class="empty">دروس الترم التاني هتظهر هنا بعد نشر نسخة الترم التاني الجديدة.</p>':'';
+const t2Say=k=>(S.items[k]||{}).st;
+function t2LessonState(s,l){ return !l.built?'soon':t2Say('l:'+l.id)||t2Say(`u:${s.id}:${l.unit}`)||t2Say('s:'+s.id)||'auto'; }
+function t2State(kind,s,u,ls,l){ if(kind==='les') return t2LessonState(s,l);
+  const L=(kind==='subj'?s.lessons:ls).filter(x=>x.built), got=new Set(L.map(x=>t2LessonState(s,x)));   // lessons with no content yet do not count
+  return got.size===1?[...got][0]:got.size?'mixed':'soon'; }
+function t2Bulk(st){ if(st) SEL.forEach(id=>{ if(st==='auto') delete S.items[id]; else S.items[id]={st}; });
+  SEL.clear(); if(st) mark(); drawTree(); toast({open:'اتفتحت للكل (اللي جاهز بس)',soon:'اتحطت "قريبًا"',locked:'اتقفلت',auto:'رجعت تلقائي'}[st]||'اتلغى التعليم'); }
+function lessonsTerm(t){ LTERM=t; SEL.clear(); $('#l-subj').value=''; $$('#p-lessons [data-term]').forEach(x=>x.hidden=x.dataset.term!==t); drawTree(); }
+if(window.ADMIN_WORDS) $('#l-term').hidden=true;
+$('#l-term').addEventListener('change',e=>lessonsTerm(e.target.value));
 
 /* ---------- promo codes (Marwa 2026-11-05): S.promos = [{code, what, target, uses, max, until, on, note}] — js/coins.js PROMO CODES ---------- */
 const WHAT=[['lesson','درس واحد'],['any','أي درس يختاره المستخدم'],['unit','وحدة كاملة'],['subject','مادة كاملة']];   // 'percent' (discount) is its own code TYPE, chosen in "نوع الكود"
@@ -310,7 +346,7 @@ function drawUsers(){ const A=accounts(), box=$('#users'), srv=!!SRV.accounts, a
       <td rowspan="${n}"><input class="u-in" data-f="phone" dir="ltr" type="tel" value="${esc(a.phone||'')}" placeholder="—"${dis}></td><td rowspan="${n}" class="u-dt">${appCell(a)}</td><td rowspan="${n}" class="u-dt">${devCell(a)}</td>`;
     const last=`<td rowspan="${n}" class="u-act"><button type="button" class="u-del" data-a="del"${dis}>حذف</button></td>`;
     const rowsK=K.map((x,j)=>{ const k=x.k, g=k.grade||'p1', blk=f=>x.sub.map(s=>`<div class="trm" data-k="${esc(k.id)}" data-g="${esc(g)}" data-t="${s.t}">${f(s)}</div>`).join('');
-      return `<tr data-p="${esc(P)}" data-k="${esc(k.id)}">`+(j?'':first)+`<td class="u-kc"><input class="u-in" data-f="kid" value="${esc(k.name)}"${dis}><select class="u-in" data-f="grade"${dis}>${gradeOpts(g)}</select><button type="button" class="u-del u-kdel" data-a="delk"${dis}>حذف الطالب</button>${k.school?`<small class="u-sch">${esc(schoolName(k.school))}</small>${schoolPerm(k.school)?`<label class="sw u-grant"><input type="checkbox" data-a="grant"${k.grant?' checked':''}${dis}><span></span> مسموح له بمنهج المدرسة</label>`:''}`:''}</td><td class="u-dt">${fmtD(k.created)||'—'}</td>`+
+      return `<tr data-p="${esc(P)}" data-k="${esc(k.id)}">`+(j?'':first)+`<td class="u-kc"><input class="u-in" data-f="kid" value="${esc(k.name)}"${dis}><select class="u-in" data-f="grade"${dis}>${gradeOpts(g)}</select>${window.ADMIN_WORDS?'':`<button type="button" class="ghost" data-a="dev"${dis}>الأجهزة</button>`}<button type="button" class="u-del u-kdel" data-a="delk"${dis}>حذف الطالب</button>${k.school?`<small class="u-sch">${esc(schoolName(k.school))}</small>${schoolPerm(k.school)?`<label class="sw u-grant"><input type="checkbox" data-a="grant"${k.grant?' checked':''}${dis}><span></span> مسموح له بمنهج المدرسة</label>`:''}`:''}</td><td class="u-dt">${fmtD(k.created)||'—'}</td>`+
         `<td>${blk(s=>`<label class="sw"><input type="checkbox" data-a="tog"${s.st==='on'?' checked':''}${dis}><span></span></label><span class="nm">${/m$/.test(s.t)?'فتح شهر':TNAME[s.t]}</span><span class="stb ${s.st==='on'?'open':''}">${s.st==='on'?'مشترك':s.st==='wait'?'منتظر':'غير مشترك'}</span>${s.st==='on'&&s.r&&s.r.until?`<small class="sbpr">حتى ${fmtD(s.r.until)}</small>`:''}${s.r&&s.r.promo?`<small class="sbpr">${s.r.by==='promo'?'فُعّل بكود':'كود'}: <b dir="ltr">${esc(s.r.promo)}</b>${s.r.by==='promo'?'':' · '+ar(s.r.price||0)+' جنيه'}</small>`:s.r&&s.r.price?`<small class="sbpr">${ar(s.r.price)} جنيه</small>`:''}`)}</td>`+
         `<td class="u-dt">${blk(s=>fmtD(s.r&&s.r.at)||'—')}</td>`+
         `<td>${blk(s=>s.r&&s.r.receipt?`<button type="button" class="ghost" data-a="rc">عرض الإيصال</button>`:'—')}</td>`+(j?'':last)+'</tr>'; }).join('');
@@ -358,6 +394,16 @@ $('#u-form').addEventListener('submit',async e=>{ e.preventDefault(); const f=e.
   if(!body.email&&!body.phone){ er.textContent='اكتبي الإيميل أو الموبايل'; er.hidden=false; return; } if(!body.kid){ er.textContent='اكتبي اسم الطالب'; er.hidden=false; return; }
   const x=await post('/admin/user',body); if(!x||!x.ok){ er.textContent=U_ERR[x&&x.error]||'ما اتضافش، جربي تاني'; er.hidden=false; return; }
   f.reset(); toast('اتضاف المستخدم'); await refreshUsers(); });
+// «الأجهزة» beside a STUDENT (Ahmed 2027-01-01, Term 2 devices limit, per student): the student's registered devices + «تصفير الأجهزة». Nothing is deleted: a reset only marks the devices as removed.
+const DEV_KIND={iphone:'آيفون',ipad:'آيباد',android:'موبايل أندرويد',tablet:'تابلت أندرويد',windows:'كمبيوتر ويندوز',mac:'كمبيوتر ماك',computer:'كمبيوتر'};
+async function devicesOpen(kid,name){ const r=await post('/admin/kid/'+kid+'/devices'), L=(r&&r.devices)||[], x='<button type="button" class="ghost" data-m="x">إغلاق</button>';
+  const body=!r||!r.ok?'<p class="empty">الأجهزة مش ظاهرة دلوقتي. جرّب تاني بعد شوية.</p>':!r.ready?'<p class="empty">حد الأجهزة لسه ما اشتغلش. هيشتغل مع نشر الترم التاني.</p>':!L.length?'<p class="empty">مفيش أجهزة مسجلة.</p>':
+    `<div class="utwrap"><table class="utbl"><thead><tr><th>الجهاز</th><th>اتسجل</th><th>آخر استخدام</th></tr></thead><tbody>${L.map(d=>`<tr><td>${esc(d.name||DEV_KIND[d.kind]||'جهاز')}</td><td class="u-dt">${fmtD(d.added)||'—'}</td><td class="u-dt">${fmtD(d.seen)||'—'}</td></tr>`).join('')}</tbody></table></div>`;
+  uModal(`<h3>أجهزة الطالب ${esc(name)}</h3>${body}<div class="u-btns">${L.length?'<button type="button" class="u-del" data-m="reset">تصفير الأجهزة</button>':''}${x}</div>`,'big');
+  const b=$('#u-modal-in [data-m=reset]'); if(b) b.onclick=async()=>{ if(!(await ask('تصفير كل أجهزة الطالب ده؟ أول جهاز يفتح بعدها هيتسجل من غير كود.','تصفير'))) return;
+    const q=await post('/admin/kid/'+kid+'/devices/reset',{}); toast(q&&q.ok&&q.ready?'الأجهزة اتصفّرت':'ما اتصفّرتش، جرّب تاني'); devicesOpen(kid,name); }; }
+$('#users').addEventListener('click',e=>{ const b=e.target.closest('[data-a=dev]'); if(b&&!b.disabled) { const r=b.closest('tr'); devicesOpen(r.dataset.k,$('[data-f=kid]',r).value.trim()); } });
+
 /* ---------- term subscriptions (server only; docs/subscriptions-spec.md): pending receipts first, activate / reject / close, grant with no receipt ---------- */
 const termNow=()=>/2/.test((COURSE&&COURSE.term)||'')?'t2':'t1', TNAME={t1:'الترم الأول',t2:'الترم التاني',t1m:'شهري',t2m:'شهري'};
 const STN={pending:'منتظر المراجعة',active:'مفعّل',rejected:'مرفوض',closed:'مقفول'};

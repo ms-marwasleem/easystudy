@@ -128,6 +128,12 @@
       <div class="tbl" id="term-set"></div>
     </div>
 
+    <div class="card" data-st="curr" id="dev-card">
+      <h2>أجهزة الطالب (الترم التاني)</h2>
+      <p class="hint">كل طالب مشترك له عدد محدود من الأجهزة في الترم التاني. لو ولي الأمر فقد كل الأجهزة: من جدول المستخدمين، زرار «الأجهزة» جنب الطالب، وبعدين «تصفير الأجهزة». الترم الأول وEasy Words من غير حد.</p>
+      <div class="tbl" id="dev-set"></div>
+    </div>
+
     <div class="card" data-st="free">
       <h2>الدروس المجانية</h2>
       <p class="hint">عدد الدروس المفتوحة مجانًا من أول وحدة في كل مادة. الباقي بالشير (لو شغّال) أو بالاشتراك.</p>
@@ -142,10 +148,11 @@
   <section id="p-lessons" class="page" hidden>
     <div class="card">
       <h2>الدروس</h2>
-      <p class="hint">الدرس الجاهز مفتوح تلقائيًا، واللي لسه ما اتعملش "قريبًا". علّمي على مادة أو وحدة أو دروس (مجموعة أو خليط) وبعدين اضغطي الزرار. تعليم الوحدة بيعلّم دروسها كلها.</p>
-      <div class="filters"><select id="l-subj"></select><span class="legend"><i class="b"></i> جاهز <i class="n"></i> لسه</span></div>
+      <p class="hint" data-term="t1">الدرس الجاهز مفتوح تلقائيًا، واللي لسه ما اتعملش "قريبًا". علّمي على مادة أو وحدة أو دروس (مجموعة أو خليط) وبعدين اضغطي الزرار. تعليم الوحدة بيعلّم دروسها كلها.</p>
+      <p class="hint" data-term="t2" hidden>«فتح»: مفتوح لكل الطلاب. «قريبًا»: لسه مش متاح. «قفل»: بيفتح بالمشاركة أو الاشتراك. «تلقائي»: حسب التجربة المجانية والاشتراك. الدرس اللي لسه ما اتعملش بيفضل "قريبًا". الترم الأول مش بيتأثر.</p>
+      <div class="filters"><select id="l-term" aria-label="الترم"><option value="t1">الترم الأول</option><option value="t2">الترم التاني</option></select><select id="l-subj"></select><span class="legend"><i class="b"></i> جاهز <i class="n"></i> لسه</span></div>
       <div class="bulk" id="bulk"><span id="bulk-n">مفيش حاجة معلّمة</span>
-        <button data-st="open" class="ok">فتح</button><button data-st="soon" class="sn">قريبًا</button><button data-st="" class="ghost">إلغاء التعليم</button></div>
+        <button data-st="open" class="ok">فتح</button><button data-st="soon" class="sn">قريبًا</button><button data-st="locked" class="lk" data-term="t2" hidden>قفل</button><button data-st="auto" data-term="t2" hidden>تلقائي</button><button data-st="" class="ghost">إلغاء التعليم</button></div>
       <div id="tree"></div>
     </div>
   </section>

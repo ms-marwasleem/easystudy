@@ -543,6 +543,18 @@ async function adminKidAdd(req, env, pid) {
   await env.DB.prepare('INSERT INTO children(id,parent_id,name,grade,curr,created) VALUES(?,?,?,?,?,?)').bind(cid, pid, name, grade, '{}', t).run(); return J({ ok: true, child: cid });
 }
 
+// DEVICES LIMIT, dashboard side, per STUDENT (Ahmed 2027-01-01). The table child_devices belongs to Term 2's Worker (it registers the devices); until it exists the answer is ready:false and an empty list.
+// GET /api/admin/kid/<id>/devices -> {ok, ready, devices:[{kind,name,added,seen}]} (never the device ids or the network mark)
+// POST /api/admin/kid/<id>/devices/reset -> marks every registered device as removed by the admin; rows are never deleted
+const noTable = e => /no such table/i.test(String(e && e.message || e));
+async function adminDevices(env, id) {
+  try { const r = await env.DB.prepare('SELECT kind,name,added,seen FROM child_devices WHERE child_id=? AND removed=0 ORDER BY added').bind(id).all(); return J({ ok: true, ready: true, devices: r.results }); }
+  catch (e) { if (noTable(e)) return J({ ok: true, ready: false, devices: [] }); throw e; }
+}
+async function adminDevicesReset(env, id) {
+  try { const r = await env.DB.prepare("UPDATE child_devices SET removed=?, by='admin' WHERE child_id=? AND removed=0").bind(now(), id).run(); return J({ ok: true, ready: true, count: (r.meta && r.meta.changes) || 0 }); }
+  catch (e) { if (noTable(e)) return J({ ok: true, ready: false, count: 0 }); throw e; }
+}
 /* ---------- invite a friend (Ahmed 2026-11-17): a parent whose PENDING referral (parents.pending_ref = the last link they opened; one-off, no lasting tie) earns the link owner credits when a SUBSCRIPTION of theirs is activated by the admin
    (activate or grant). Credits = settings.coins.referral.subCoins (dashboard). One award per child+term (coin_events kind 'refsub', ref = child:term, never twice); never to oneself.
    The referrer gets the credits, a notice in the app (the wallet history row carries the student's name in `note`) and an email when notices are on. ---------- */
@@ -1225,6 +1237,7 @@ export default {
         const rp = path.match(/^\/api\/admin\/report\/(r_[\w-]+)$/); if (rp && m === 'POST') return await adminReport(req, env, rp[1]);
         const ka = path.match(/^\/api\/admin\/user\/(p_\w+)\/kid$/); if (ka && m === 'POST') return await adminKidAdd(req, env, ka[1]);
         const ue = path.match(/^\/api\/admin\/user\/(p_\w+)(\/delete)?$/); if (ue && m === 'POST') return ue[2] ? await adminUserDelete(env, ue[1]) : await adminUserEdit(req, env, ue[1]);
+        const ud = path.match(/^\/api\/admin\/kid\/(k\w+)\/devices(\/reset)?$/); if (ud && m === (ud[2] ? 'POST' : 'GET')) return ud[2] ? await adminDevicesReset(env, ud[1]) : await adminDevices(env, ud[1]);
         const ke = path.match(/^\/api\/admin\/kid\/(k\w+)$/); if (ke && m === 'POST') return await adminKidEdit(req, env, ke[1]);
         const kd = path.match(/^\/api\/admin\/kid\/(k\w+)\/delete$/); if (kd && m === 'POST') return await adminKidDelete(env, kd[1]);
         const kg = path.match(/^\/api\/admin\/kid\/(k\w+)\/grant$/); if (kg && m === 'POST') return await adminKidGrant(req, env, kg[1]);
